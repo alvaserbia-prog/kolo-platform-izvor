@@ -1376,11 +1376,11 @@
     },
     "whitepaper": {
       "naslov": "KOLO Whitepaper",
-      "ver": "5.1.7"
+      "ver": "5.1.9"
     },
     "pravilnik": {
       "naslov": "Pravilnici KOLO sustava",
-      "ver": "5.1.7",
+      "ver": "5.1.8",
       "sviPravilnici": "← Svi pravilnici",
       "pravilnici": "Pravilnici"
     },
@@ -1413,9 +1413,9 @@
     "meta_rizici_title": "Izjava o prihvaćanju rizika · KOLO",
     "meta_rizici_desc": "Izjava o prihvaćanju rizika sudjelovanja u KOLO sustavu, verzija 5.1.7",
     "meta_whitepaper_title": "Whitepaper · KOLO",
-    "meta_whitepaper_desc": "KOLO Whitepaper, verzija 5.1.7",
+    "meta_whitepaper_desc": "KOLO Whitepaper, verzija 5.1.9",
     "meta_pravilnik_title": "Pravilnici KOLO sustava · KOLO",
-    "meta_pravilnik_desc": "Indeks pravilnika KOLO sustava, verzija 5.1.7",
+    "meta_pravilnik_desc": "Indeks pravilnika KOLO sustava, verzija 5.1.8",
     "rb": {
       "kolo-sistem": {
         "naziv": "Pravilnik o KOLO sustavu",
@@ -2752,19 +2752,19 @@
     "dalje": "Dalje →",
     "ekran1_oznaka": "Dobrodošli",
     "ekran1_naslov": "Račun ti je otvoren",
-    "ekran1_p1": "KOLO je sustav u kojem ljudi iz istog kraja razmjenjuju rad, dobra i znanje bez novca, a svaki doprinos ostaje zapisan. Ono što daš zajednici upisuje ti se u POENIMA. POEN nije novac: ne kupuje se i ne mijenja se za dinare.",
+    "ekran1_p1": "KOLO je sustav u kojem ljudi iz istog kraja razmjenjuju rad, dobra i znanje bez novca. Ono što daš zajednici upisuje ti se u POENIMA.",
     "ekran1_p2": "POEN služi zato da razmjena ne mora biti istodobna ni uzajamna. Možeš danas pomoći susjedu, a ono što tebi treba naći kod trećeg čovjeka za mjesec dana.",
     "ekran2_oznaka": "Tvoja ponuda",
     "ekran2_naslov": "Objavi što nudiš",
-    "ekran2_p1": "Objavi ono što stvarno imaš ili znaš: prijevoz do grada, čuvanje djece, pomoć u vrtu, satove, popravak bicikla, višak iz vrta. Za to ti ne treba potvrda.",
+    "ekran2_p1": "Objavi ono što stvarno imaš ili znaš: prijevoz do grada, čuvanje djece, pomoć u vrtu, satove, popravak bicikla, višak iz vrta…",
     "ekran2_p2": "Za prvi oglas kojim nešto nudiš upisuje ti se {oglas} POENA, kad ga Zaklada odobri.",
-    "ekran2_p3": "Proizvodiš hranu? Prijavi i gospodarstvo: kad ga Zaklada odobri, dobiva točku na karti, a tvoji oglasi u njegovo ime oznaku DOMAĆE.",
+    "ekran2_p3": "Proizvodiš hranu? Prijavi i gospodarstvo i dobivaš točku na karti.",
     "ekran2_cta": "Objavi ponudu",
     "ekran2_cta_gazdinstvo": "Prijavi gospodarstvo",
     "ekran3_oznaka": "Kolo",
     "ekran3_naslov": "Uđi u Kolo",
-    "ekran3_p1": "U Kolo te uvodi netko tko te osobno poznaje. To je jedina provjera; dokumenti se ne traže.",
-    "ekran3_p2": "U Kolu ti se otvaraju kontakt s oglasa, razgovor sa svakim, programi, nabave i vaučeri. Tebi i onome tko te uveo upisuje se po {potvrda} POENA kad ostvariš prvi doprinos.",
+    "ekran3_p1": "U Kolo te uvodi netko tko te osobno poznaje. Dokumenti se ne traže.",
+    "ekran3_p2": "Tebi i onome tko te uveo upisuje se po {potvrda} POENA kad ostvariš prvi doprinos.",
     "ekran3_p3": "Poznaješ nekoga tko je već u Kolu? Otvori Potvrde, pritisni „Pokaži kod“ i pokaži mu ga.",
     "ekran3_p4": "Ne poznaješ nikoga? Odaberi „Želim da me netko nazove“: član Kola će te nazvati i nakon razgovora može te uvesti.",
     "ekran3_cta": "Otvori Potvrde",

@@ -616,7 +616,11 @@ Gornje Kolo posebno je tijelo Zaklade koje se obrazuje ovim pravilnikom, na teme
 
 ### Članak 45. — Granice odlučivanja Gornjeg Kola
 
-Odluka Gornjeg Kola ne može izmijeniti načela i granice zajedničkog dobra (članak 10.) ni zaobići zakonske obveze Upravnog odbora.
+(1) Odluka Gornjeg Kola ne može izmijeniti načela i granice zajedničkog dobra (članak 10.) ni zaobići zakonske obveze Upravnog odbora.
+
+(2) Odluka Gornjeg Kola ne može izmijeniti ni ukupan broj ZRNA (članak 21. stavak 2.), ni način izračunavanja obračunskog koeficijenta (članak 25. stavak 2.), ni pravilo glasovanja po kvadratnom korijenu (članak 44. stavak 1.).
+
+(3) Ograničenje iz stavka 2. obvezuje i Upravni odbor: Zaklada se obvezuje da ta pravila neće mijenjati ni u Fazi 1. ni u Fazi 2.
 
 ### Članak 46. — Provedba odluka Gornjeg Kola
 

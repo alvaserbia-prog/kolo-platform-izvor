@@ -430,7 +430,7 @@ Gornje Kolo odlučuje glasovanjem po kvadratnom korijenu: glasačka moć čuvara
 
 ## Granice odlučivanja
 
-Gornje Kolo nema neograničenu moć. Nijedna odluka ne može ukinuti četiri načela, jer bi time sustav promijenio pravnu prirodu, ni granice zajedničkog dobra: minimizaciju podataka i otvorene licencije. Odluka koja zahtijeva trošenje dinarskih sredstava Zaklade ima učinak preporuke, a zakonske obveze Upravnog odbora ostaju u svakom slučaju. Zaklada nakon prijelaza u drugu fazu zadržava ove kočnice: o dinarskim sredstvima Upravni odbor odlučuje sam, uz obrazložen odgovor na preporuku; projekti se financiraju samo iz sredstava iznad operativne pričuve; nedopušten prijedlog ne stavlja se na glasovanje; a odluku Upravni odbor odbija ako je suprotna zakonu ili Statutu ili zadire u pitanje izuzeto iz nadležnosti Gornjeg Kola.
+Gornje Kolo nema neograničenu moć. Nijedna odluka ne može ukinuti četiri načela, jer bi time sustav promijenio pravnu prirodu, ni granice zajedničkog dobra: minimizaciju podataka i otvorene licencije. Ne može izmijeniti ni ukupan broj ZRNA, ni način izračunavanja obračunskog koeficijenta, ni glasovanje po kvadratnom korijenu; ta pravila ne mijenja ni Upravni odbor. Odluka koja zahtijeva trošenje dinarskih sredstava Zaklade ima učinak preporuke, a zakonske obveze Upravnog odbora ostaju u svakom slučaju. Zaklada nakon prijelaza u drugu fazu zadržava ove kočnice: o dinarskim sredstvima Upravni odbor odlučuje sam, uz obrazložen odgovor na preporuku; projekti se financiraju samo iz sredstava iznad operativne pričuve; nedopušten prijedlog ne stavlja se na glasovanje; a odluku Upravni odbor odbija ako je suprotna zakonu ili Statutu ili zadire u pitanje izuzeto iz nadležnosti Gornjeg Kola.
 
 ## Što upravljanje nije
 

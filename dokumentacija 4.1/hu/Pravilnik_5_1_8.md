@@ -616,7 +616,11 @@ A Felső Kolo az Alapítvány külön testülete, amelyet e szabályzat hoz lét
 
 ### 45. cikk — A Felső Kolo döntéshozatalának korlátai
 
-A Felső Kolo határozata nem módosíthatja a közjó elveit és korlátait (10. cikk), és nem kerülheti meg az Igazgatótanács törvényes kötelezettségeit.
+(1) A Felső Kolo határozata nem módosíthatja a közjó elveit és korlátait (10. cikk), és nem kerülheti meg az Igazgatótanács törvényes kötelezettségeit.
+
+(2) A Felső Kolo határozata nem módosíthatja a ZRNO-k teljes számát (21. cikk (2) bekezdés), az elszámolási együttható kiszámításának módját (25. cikk (2) bekezdés), sem a négyzetgyök szerinti szavazás szabályát (44. cikk (1) bekezdés).
+
+(3) A (2) bekezdés szerinti korlátozás az Igazgatótanácsot is köti: az Alapítvány vállalja, hogy e szabályokat sem az 1., sem a 2. szakaszban nem módosítja.
 
 ### 46. cikk — A Felső Kolo határozatainak végrehajtása
 

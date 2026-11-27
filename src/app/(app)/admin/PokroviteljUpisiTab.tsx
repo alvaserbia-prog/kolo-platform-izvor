@@ -12,6 +12,7 @@ import { klaseKartice } from "@/components/ui/Kartica";
 import { klaseDugmeta } from "@/components/ui/Dugme";
 import PraznoStanje from "@/components/ui/PraznoStanje";
 import { useDijalog } from "@/components/ui/Dijalog";
+import { aprPretragaUrl } from "@/lib/pokroviteljstvo-dobrima-pravila";
 
 /**
  * Admin → Pokrovitelji → Upisi (Pravilnik o pokroviteljstvu i donacijama čl. 16–18).
@@ -62,7 +63,7 @@ export default function PokroviteljUpisiTab({ onDone }: { onDone?: () => void })
   const locale = useLocale();
   const { data, isLoading, refetch } = useQuery({
     queryKey: ["admin-pokroviteljstvo-upisi"],
-    queryFn: async (): Promise<{ upisi: Upis[]; aprUrl: string }> => {
+    queryFn: async (): Promise<{ upisi: Upis[] }> => {
       const r = await fetch("/api/admin/pokroviteljstvo/upisi");
       if (!r.ok) throw new Error("Greška pri učitavanju");
       return r.json();
@@ -114,9 +115,9 @@ export default function PokroviteljUpisiTab({ onDone }: { onDone?: () => void })
         const firma = u.vrsta === "FIRMA";
         const potvrda = apr[u.id] === true;
         const izmenaRegistra = firma && !!(u.izmenaNaziv || u.izmenaMaticniBroj);
-        const aprAlat = (mb: string | null) => firma && data?.aprUrl && (
+        const aprAlat = (mb: string | null) => firma && (
           <div className="flex flex-wrap items-center gap-2">
-            <a href={data.aprUrl} target="_blank" rel="noreferrer noopener"
+            <a href={aprPretragaUrl(u.pravniOblik)} target="_blank" rel="noreferrer noopener"
               className={klaseDugmeta({ varijanta: "sekundarno", velicina: "sm" })}>
               {t("dobra_apr_otvori")}
             </a>

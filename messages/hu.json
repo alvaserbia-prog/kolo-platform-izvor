@@ -1376,11 +1376,11 @@
     },
     "whitepaper": {
       "naslov": "KOLO Whitepaper",
-      "ver": "5.1.7"
+      "ver": "5.1.9"
     },
     "pravilnik": {
       "naslov": "KOLO rendszer szabályzatai",
-      "ver": "5.1.7",
+      "ver": "5.1.8",
       "sviPravilnici": "← Összes szabályzat",
       "pravilnici": "Szabályzatok"
     },
@@ -1413,9 +1413,9 @@
     "meta_rizici_title": "Kockázatvállalási nyilatkozat · KOLO",
     "meta_rizici_desc": "A KOLO rendszerben való részvétel kockázatainak elfogadásáról szóló nyilatkozat, 5.1.7-ös verzió",
     "meta_whitepaper_title": "Whitepaper · KOLO",
-    "meta_whitepaper_desc": "KOLO Whitepaper, 5.1.7-ös verzió",
+    "meta_whitepaper_desc": "KOLO Whitepaper, 5.1.9-ös verzió",
     "meta_pravilnik_title": "KOLO rendszer szabályzatai · KOLO",
-    "meta_pravilnik_desc": "A KOLO rendszer szabályzatainak indexe, 5.1.7-ös verzió",
+    "meta_pravilnik_desc": "A KOLO rendszer szabályzatainak indexe, 5.1.8-ös verzió",
     "rb": {
       "kolo-sistem": {
         "naziv": "Szabályzat a KOLO rendszerről",
@@ -2752,19 +2752,19 @@
     "dalje": "Tovább →",
     "ekran1_oznaka": "Üdvözlünk",
     "ekran1_naslov": "A fiókod meg van nyitva",
-    "ekran1_p1": "A KOLO olyan rendszer, amelyben az egy környéken élők pénz nélkül cserélnek munkát, javakat és tudást, és minden hozzájárulás nyilvántartásban marad. Amit a közösségnek adsz, azt POEN-ben jegyezzük be neked. A POEN nem pénz: nem vásárolható, és nem váltható dinárra.",
+    "ekran1_p1": "A KOLO olyan rendszer, amelyben az egy környéken élők pénz nélkül cserélnek munkát, javakat és tudást. Amit a közösségnek adsz, azt POEN-ben jegyezzük be neked.",
     "ekran1_p2": "A POEN azt szolgálja, hogy a csere ne kelljen egyidejű és kölcsönös legyen. Ma segíthetsz a szomszédnak, azt pedig, amire neked van szükséged, egy hónap múlva egy harmadik embernél találod meg.",
     "ekran2_oznaka": "A te ajánlatod",
     "ekran2_naslov": "Tedd közzé, mit kínálsz",
-    "ekran2_p1": "Add fel, amid valóban van, vagy amihez értesz: fuvar a városba, gyermekfelügyelet, segítség a kertben, órák, kerékpárjavítás, kerti felesleg. Ehhez nincs szükséged megerősítésre.",
+    "ekran2_p1": "Add fel, amid valóban van, vagy amihez értesz: fuvar a városba, gyermekfelügyelet, segítség a kertben, órák, kerékpárjavítás, kerti felesleg…",
     "ekran2_p2": "Az első hirdetésért, amellyel felkínálsz valamit, {oglas} POEN kerül bejegyzésre, amikor az Alapítvány jóváhagyja.",
-    "ekran2_p3": "Élelmiszert termelsz? Jelents be egy gazdaságot is: amikor az Alapítvány jóváhagyja, pontot kap a térképen, a nevében feladott hirdetéseid pedig DOMAĆE jelölést.",
+    "ekran2_p3": "Élelmiszert termelsz? Jelents be egy gazdaságot is, és pontot kapsz a térképen.",
     "ekran2_cta": "Ajánlat közzététele",
     "ekran2_cta_gazdinstvo": "Gazdaság bejelentése",
     "ekran3_oznaka": "Kolo",
     "ekran3_naslov": "Lépj be a Kolóba",
-    "ekran3_p1": "A Kolóba olyasvalaki vezet be, aki személyesen ismer. Ez az egyetlen ellenőrzés; dokumentumokat nem kérünk.",
-    "ekran3_p2": "A Kolóban megnyílik a hirdetések elérhetősége, a beszélgetés bárkivel, a programok, a beszerzések és az utalványok. Neked és annak, aki bevezetett, fejenként {potvrda} POEN kerül bejegyzésre, amikor teljesíted az első hozzájárulásodat.",
+    "ekran3_p1": "A Kolóba olyasvalaki vezet be, aki személyesen ismer. Dokumentumokat nem kérünk.",
+    "ekran3_p2": "Neked és annak, aki bevezetett, fejenként {potvrda} POEN kerül bejegyzésre, amikor teljesíted az első hozzájárulásodat.",
     "ekran3_p3": "Ismersz valakit, aki már a Kolóban van? Nyisd meg a Megerősítések oldalt, nyomd meg a „Kód mutatása” gombot, és mutasd meg neki.",
     "ekran3_p4": "Nem ismersz senkit? Válaszd a „Szeretném, ha felhívna valaki” lehetőséget: egy Kolo-tag felhív, és a beszélgetés után bevezethet.",
     "ekran3_cta": "Megerősítések megnyitása",

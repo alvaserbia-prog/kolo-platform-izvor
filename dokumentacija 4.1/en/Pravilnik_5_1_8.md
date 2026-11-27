@@ -616,7 +616,11 @@ The Upper Kolo is a special body of the Foundation established by this Rulebook,
 
 ### Article 45 — Limits of the Upper Kolo's decision-making
 
-A decision of the Upper Kolo may neither change the principles and limits of the common good (Article 10) nor circumvent the statutory obligations of the Management Board.
+(1) A decision of the Upper Kolo may neither change the principles and limits of the common good (Article 10) nor circumvent the statutory obligations of the Management Board.
+
+(2) Nor may a decision of the Upper Kolo change the total number of ZRNO (Article 21, paragraph 2), the manner of calculating the accounting coefficient (Article 25, paragraph 2) or the rule of square-root voting (Article 44, paragraph 1).
+
+(3) The limitation in paragraph 2 also binds the Management Board: the Foundation undertakes not to change those rules either in Phase 1 or in Phase 2.
 
 ### Article 46 — Implementation of Upper Kolo decisions
 

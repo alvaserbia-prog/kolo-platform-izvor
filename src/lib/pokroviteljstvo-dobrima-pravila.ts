@@ -95,11 +95,22 @@ export const POTPIS_KOD_MAX_POKUSAJA = 5;
 export const POTPIS_KOD_RAZMAK_SEKUNDI = 60;
 
 /**
- * APR — javna objedinjena pretraga registra privrednih subjekata. Pretraga ne
- * prima matični broj kroz adresu, pa admin ekran prikazuje MB za kopiranje
- * (čl. 18 st. 1: Fondacija proverava da podaci odgovaraju registru).
+ * APR — javne pretrage registara, adrese kako ih daje naslovna strana apr.gov.rs
+ * (provereno 26.11.2026). Privredna društva, preduzetnici, fondacije i zadužbine,
+ * ustanove kulture: nova pretraga `pretraga.apr.gov.rs/search`. Udruženja su i dalje
+ * na staroj pretrazi `pretraga2.apr.gov.rs/unifiedentitysearch`. 🔴 Adresa
+ * `pretraga.apr.gov.rs/unifiedentitysearch` (nov domen, stara putanja) ne postoji —
+ * dugme „Otvori u APR-u" sa njom nije radilo. Pretraga ne prima matični broj kroz
+ * adresu, pa admin ekran prikazuje MB za kopiranje (čl. 18 st. 1: Fondacija
+ * proverava da podaci odgovaraju registru).
  */
-export const APR_PRETRAGA_URL = "https://pretraga.apr.gov.rs/unifiedentitysearch";
+export const APR_PRETRAGA_URL = "https://pretraga.apr.gov.rs/search";
+export const APR_PRETRAGA_UDRUZENJA_URL = "https://pretraga2.apr.gov.rs/unifiedentitysearch";
+
+/** Koja APR pretraga za pravni oblik pokrovitelja; zatečeni upis bez oblika ide na opštu. */
+export function aprPretragaUrl(oblik: string | null | undefined): string {
+  return oblik === "UDRUZENJE" ? APR_PRETRAGA_UDRUZENJA_URL : APR_PRETRAGA_URL;
+}
 
 // ─── Odnos podnosioca prema davaocu (čl. 16 st. 2 t. 4, čl. 17) ───────────────────────
 

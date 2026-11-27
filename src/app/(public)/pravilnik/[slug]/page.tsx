@@ -110,9 +110,11 @@ const PRAVILNICI: Record<string, { fajl: string; verzija: string }> = {
   // (zapis iz koga glas proizlazi aktiviranjem), čl. 27 st. 1 (naziv zapisa; t. 3).
   // 5.1.6 — čl. 17 st. 5: ukupan broj POEN-a uvećava se i evidentiranjem pri otpisu ZRNA
   // (čl. 23 st. 3), a umanjuje i pri upisu ZRNA (čl. 22 st. 5); usklađeno sa čl. 23 i 25.
+  // 5.1.8 — čl. 45 st. 2 i 3: ukupan broj ZRNA, način izračunavanja obračunskog koeficijenta
+  // i glasanje po kvadratnom korenu ne menja ni Gornje Kolo ni Upravni odbor.
   "kolo-sistem": {
-    fajl: "Pravilnik_5_1_7.md",
-    verzija: "5.1.7",
+    fajl: "Pravilnik_5_1_8.md",
+    verzija: "5.1.8",
   },
   // 4.4.6 — čl. 12 st. 4 više ne prenosi nadležnost za opšte akte na Gornje Kolo
   // (akt nižeg ranga to ne može po sopstvenom čl. 8 st. 2); nov st. 6.
