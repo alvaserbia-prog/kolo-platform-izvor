@@ -15,6 +15,7 @@ import Dugme from "@/components/ui/Dugme";
 import Obavestenje from "@/components/ui/Obavestenje";
 import { klaseKartice } from "@/components/ui/Kartica";
 import { KLASE_UNOSA } from "@/components/ui/Polje";
+import SklopivaIzjava from "@/components/SklopivaIzjava";
 
 const MapaGazdinstava = dynamic(() => import("@/components/MapaGazdinstava"), { ssr: false });
 
@@ -186,12 +187,12 @@ export default function PrijavaForma({
         ) : (
           <p className="text-sm text-kolo-text">{upisanoIme}</p>
         )}
-        <p className="mt-1 text-xs text-kolo-muted">{t("polje_ime_prezime_napomena")}</p>
       </div>
 
       {trebaTelefon && (
         <div>
-          <label htmlFor="gaz-telefon" className={oznaka}>{t("polje_telefon")}</label>
+          {/* Fondacija razgovara sa nosiocem (gazdinstva čl. 8): član upisuje broj nosioca. */}
+          <label htmlFor="gaz-telefon" className={oznaka}>{t(uloga === "CLAN" ? "polje_telefon_nosioca" : "polje_telefon")}</label>
           <input
             id="gaz-telefon"
             className={polje}
@@ -201,7 +202,6 @@ export default function PrijavaForma({
             value={telefon}
             onChange={(e) => setTelefon(e.target.value)}
           />
-          <p className="mt-1 text-xs text-kolo-muted">{t("polje_telefon_napomena")}</p>
         </div>
       )}
 
@@ -283,9 +283,8 @@ export default function PrijavaForma({
             {trazi ? t("adresa_trazim") : t("adresa_pronadji")}
           </Dugme>
         </div>
-        <p className="mb-4 text-xs text-kolo-muted">{porukaAdrese ?? t("polje_adresa_napomena")}</p>
+        {porukaAdrese && <p className="mb-4 text-xs text-kolo-muted">{porukaAdrese}</p>}
         <p className={oznaka}>{t("polje_lokacija")}</p>
-        <p className="mb-2 text-xs text-kolo-muted">{t("polje_lokacija_napomena")}</p>
         <MapaGazdinstava
           izbor={tacka}
           onIzbor={setTacka}
@@ -295,18 +294,26 @@ export default function PrijavaForma({
         />
       </div>
 
+      {/* Saglasnosti: kućica i kratka rečenica vidljive, pun tekst se otvara strelicom
+          (odluka vlasnika 28.11.2026). Pun tekst je isti kao do sada. */}
       {trebaIzjavaAdrese && (
-        <label className="flex items-start gap-2 text-sm">
-          <input type="checkbox" className="mt-1" checked={izjavaAdresa} onChange={(e) => setIzjavaAdresa(e.target.checked)} />
-          <span>{t("izjava_adresa")}</span>
-        </label>
+        <SklopivaIzjava
+          naslov={t("izjava_adresa_naslov")}
+          tekst={t("izjava_adresa")}
+          oznaceno={izjavaAdresa}
+          onOznaci={setIzjavaAdresa}
+          otvoriLabela={t("izjava_prikazi_tekst")}
+        />
       )}
 
       {!izmenaId && (
-        <label className="flex items-start gap-2 text-sm">
-          <input type="checkbox" className="mt-1" checked={izjava} onChange={(e) => setIzjava(e.target.checked)} />
-          <span>{t("izjava")}</span>
-        </label>
+        <SklopivaIzjava
+          naslov={t("izjava_naslov")}
+          tekst={t("izjava")}
+          oznaceno={izjava}
+          onOznaci={setIzjava}
+          otvoriLabela={t("izjava_prikazi_tekst")}
+        />
       )}
 
       {/* Obaveštenje pri prikupljanju podataka: akt koji uređuje prijavu i
