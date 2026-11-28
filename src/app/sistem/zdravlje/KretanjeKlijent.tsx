@@ -107,6 +107,8 @@ export default function KretanjeKlijent({ niz }: { niz: DanNiza[] }) {
           ]}
         />
         <p className="text-xs text-kolo-muted">{t("legenda")}</p>
+        {/* Napomena o pokazateljima (boja i cilj ništa ne odlučuju) — sa kartice je skinuta 28.11.2026, ovde ostaje. */}
+        <p className="text-xs text-kolo-muted">{t("napomena")}</p>
       </div>
 
       <div className="grid gap-4 md:grid-cols-2">
