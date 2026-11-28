@@ -5445,7 +5445,7 @@
   },
   "vauceri": {
     "naslov": "Vaučeri",
-    "uvod": "Pokrovitelji iz tvog kraja daju dobra bez naknade. Uzmi vaučer i pokaži ga pokrovitelju.",
+    "uvod": "Pokrovitelji daju dobra bez naknade onima koji uzmu vaučer. Uzmi vaučer i prikaži ga pokrovitelju pri preuzimanju dobra.",
     "zaglavlje_dostupno": "dostupno",
     "zaglavlje_moji": "važi kod tebe",
     "zakljucano": "Vaučere uzima ko je u Kolu.",
@@ -5509,7 +5509,6 @@
     "zaposleni_opoziv_potvrda": "Opozvati ovlašćenje korisniku {pseudonim}?",
     "zaposleni_dodat": "Korisnik je određen.",
     "zaposleni_opozvan": "Ovlašćenje je opozvano.",
-    "dostupni_opis": "Vaučer dobija ko ga prvi zatraži.",
     "dostupni_prazno": "Sad nema vaučera.",
     "preostalo": "preostalo: {broj}",
     "pristanak_prikaz": "Izričito pristajem da se zapis o poništenju POENA, sa opisom dobra i nazivom pokrovitelja, prikazuje uz moj pseudonim u evidenciji doprinosa koja je dostupna drugim učesnicima, i da pokrovitelj, odnosno učesnik koga je on odredio da potvrđuje vaučere, pri proveri vaučera vidi moj pseudonim. Svestan sam da takav prikaz može otkriti podatke o meni, uključujući i podatke o zdravlju kada se vaučer odnosi na takvu uslugu. Pristanak mogu povući u svakom trenutku, u odeljku Moji vaučeri.",
@@ -5582,7 +5581,6 @@
     "dostupni_prazno_opis": "Pojaviće se ovde čim ih pokrovitelji ponude.",
     "pogledaj_dostupne": "Pogledaj dostupne",
     "detalj_mesta": "Gde se roba predaje, odnosno usluga pruža",
-    "detalj_napomena": "Vaučer glasi na tačno određeno dobro, vodi se pod tvojim pseudonimom i ne može se preneti. Dobro primaš neposredno od pokrovitelja.",
     "tacka_ponistenje": "Broj POEN-a za vaučer poništava se u tvom zapisu čim ga uzmeš.",
     "tacka_najvise_dva": "Istovremeno možeš imati najviše dva neiskorišćena vaučera, a iz istog ugovora najviše jedan. Kad ga iskoristiš, možeš da uzmeš sledeći.",
     "uzmi_zakljucano": "Označi obe kućice da bi uzeo vaučer."

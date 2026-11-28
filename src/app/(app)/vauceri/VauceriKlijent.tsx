@@ -284,6 +284,7 @@ export default function VauceriKlijent({ mojaLokacija = null }: { mojaLokacija?:
                   opis={d.opis}
                   mesto={d.mestaPrikaz.join("; ")}
                   km={d.km}
+                  poen={t("poen_po_vauceru", { poen: broj(d.poen) })}
                   onClick={() => setIzabran(d.id)}
                   pecati={
                     <>
@@ -294,22 +295,15 @@ export default function VauceriKlijent({ mojaLokacija = null }: { mojaLokacija?:
                     </>
                   }
                   dno={
-                    <>
-                      <span className="rounded-kontrola bg-kolo-green-100 px-3 py-1 text-base font-bold text-kolo-green-700">
-                        {t("poen_po_vauceru", { poen: broj(d.poen) })}
-                      </span>
-                      <span className="text-right text-xs text-kolo-muted">
-                        {t("preostalo", { broj: d.preostalo })}
-                        <br />
-                        {t("vazi_do", { datum: datum(d.vaziDo) })}
-                      </span>
-                    </>
+                    <div className="flex flex-col gap-1 text-xs text-kolo-muted">
+                      <span>{t("preostalo", { broj: d.preostalo })}</span>
+                      <span>{t("vazi_do", { datum: datum(d.vaziDo) })}</span>
+                    </div>
                   }
                 />
               ))}
             </div>
           )}
-          <p className="text-sm text-kolo-muted">{t("dostupni_opis")}</p>
         </section>
       ) : (
         <section className="space-y-4">
@@ -395,25 +389,30 @@ export default function VauceriKlijent({ mojaLokacija = null }: { mojaLokacija?:
       {/* ── Fioka: detalj vaučera, izjava, pristanak, „Uzmi vaučer" ─────────── */}
       {r && (
         <Fioka naslov={r.opis} onZatvori={() => setIzabran(null)}>
-          <div className="flex items-center gap-3">
-            <div className="flex size-16 shrink-0 items-center justify-center rounded-kontrola bg-kolo-gold-100 text-kolo-green-700">
-              <IkonaVaucera ikona={ikonaVaucera(r.opis, r.vrsta)} velicina={40} />
+          {/* Vaučer kao tiket, isti raspored kao kartica u listi: gore logotip i naziv
+              pokrovitelja preko cele širine, dole levo ikona i POEN, desno preostalo i rok. */}
+          <div className={`${klaseKartice({ padding: "nema" })} overflow-hidden`}>
+            <div className="flex min-w-0 items-center gap-3 px-4 py-3">
+              <LogotipPokrovitelja url={r.logoUrl} velicina={64} />
+              <span className="min-w-0 text-lg font-semibold leading-snug text-kolo-green-700">{r.davalac}</span>
             </div>
-            <div className="min-w-0">
-              <p className="flex items-center gap-2 text-sm font-semibold text-kolo-green-700">
-                <LogotipPokrovitelja url={r.logoUrl} />
-                <span className="min-w-0">{r.davalac}</span>
-              </p>
+            <div className="relative h-0 border-t-2 border-dashed border-kolo-border" aria-hidden="true">
+              <span className="absolute -left-3 -top-[13px] size-6 rounded-full border border-kolo-border bg-kolo-surface" />
+              <span className="absolute -right-3 -top-[13px] size-6 rounded-full border border-kolo-border bg-kolo-surface" />
             </div>
-          </div>
-
-          <div className="flex items-center justify-between gap-3 rounded-kontrola bg-kolo-bg px-4 py-3">
-            <span className="text-xl font-bold text-kolo-green-700">{t("poen_po_vauceru", { poen: broj(r.poen) })}</span>
-            <span className="text-right text-sm text-kolo-muted">
-              {t("preostalo", { broj: r.preostalo })}
-              <br />
-              {t("vazi_do", { datum: datum(r.vaziDo) })}
-            </span>
+            <div className="flex min-w-0">
+              {/* Tri kolone: ruka levo, broj POEN-a u sredini, ostalo desno (odluka vlasnika 28.11.2026). */}
+              <div className="flex w-16 shrink-0 items-center justify-center bg-kolo-gold-100 py-4 text-kolo-green-700">
+                <IkonaVaucera ikona={ikonaVaucera(r.opis, r.vrsta)} velicina={40} />
+              </div>
+              <div className="flex w-24 shrink-0 items-center justify-center border-r border-kolo-border px-2 py-4">
+                <span className="text-center text-lg font-bold leading-tight text-kolo-green-700">{t("poen_po_vauceru", { poen: broj(r.poen) })}</span>
+              </div>
+              <div className="flex min-w-0 flex-1 flex-col justify-center gap-1.5 p-4 text-sm text-kolo-muted">
+                <span>{t("preostalo", { broj: r.preostalo })}</span>
+                <span>{t("vazi_do", { datum: datum(r.vaziDo) })}</span>
+              </div>
+            </div>
           </div>
 
           <div className="space-y-1 text-sm">
@@ -423,12 +422,7 @@ export default function VauceriKlijent({ mojaLokacija = null }: { mojaLokacija?:
             </ul>
           </div>
 
-          <p className="text-xs leading-relaxed text-kolo-muted">{t("detalj_napomena")}</p>
-
-          <ul className="list-disc space-y-1 pl-5 text-sm text-kolo-text">
-            <li>{t("tacka_ponistenje")}</li>
-            <li>{t("tacka_najvise_dva")}</li>
-          </ul>
+          <p className="text-sm text-kolo-text">{t("tacka_najvise_dva")}</p>
 
           {zakljucano ? (
             <ZakljucanModul poruka={t("zakljucano")} />
@@ -511,8 +505,10 @@ function Pin() {
 }
 
 /**
- * Vaučer kao tiket (flajer za firme i gazdinstva): levo traka sa ikonom, isprekidana
- * linija sa isečenim krajevima, desno naziv pokrovitelja, opis, mesto i dno.
+ * Vaučer kao tiket (flajer za firme i gazdinstva), u dva dela: gore, krupno, logotip
+ * i naziv pokrovitelja, dobro, mesto i pečati preko cele širine; pa isprekidana linija
+ * sa isečenim krajevima; dole tri kolone — ikona, broj POEN-a i dno (preostalo i rok).
+ * Bez broja POEN-a („Moji”) dole su dve kolone: ikona i dno.
  * Logotip je iste veličine za svakog pokrovitelja i nikad nije link.
  */
 function Tiket({
@@ -522,6 +518,7 @@ function Tiket({
   opis,
   mesto,
   km,
+  poen,
   pecati,
   dno,
   tamno = false,
@@ -533,6 +530,8 @@ function Tiket({
   opis: string;
   mesto: string;
   km: number | null;
+  /** Broj POEN-a ispod ikone (lista dostupnih); u „Moji” se ne prikazuje. */
+  poen?: string;
   pecati?: ReactNode;
   dno: ReactNode;
   tamno?: boolean;
@@ -542,28 +541,40 @@ function Tiket({
   return (
     <Omot
       {...(onClick ? { type: "button" as const, onClick } : {})}
-      className={`${klaseKartice({ padding: "nema", link: Boolean(onClick) })} relative flex w-full overflow-hidden text-left`}
+      className={`${klaseKartice({ padding: "nema", link: Boolean(onClick) })} relative flex w-full flex-col overflow-hidden text-left`}
     >
-      <div className={`flex w-24 shrink-0 flex-col items-center justify-center gap-2 py-4 sm:w-28 ${tamno ? "bg-kolo-green-700 text-white" : "bg-kolo-gold-100 text-kolo-green-700"}`}>
-        <IkonaVaucera ikona={ikona} velicina={48} />
+      {/* Gore, krupno: logotip i naziv pokrovitelja, pa dobro, mesto i pečati (odluka vlasnika 28.11.2026). */}
+      <div className="flex min-w-0 flex-col gap-1.5 px-4 py-3">
+        <div className="flex min-w-0 items-center gap-3">
+          {logoUrl && <LogotipPokrovitelja url={logoUrl} velicina={48} />}
+          <span className="line-clamp-2 min-w-0 text-base font-semibold leading-snug text-kolo-green-700">{pokrovitelj}</span>
+        </div>
+        <h3 className="line-clamp-2 text-lg font-semibold leading-snug text-kolo-text">{opis}</h3>
+        {/* Mesto levo, pečati („još 1”, „NOVO”) desno u istom redu, da ne zauzimaju poseban red. */}
+        <div className="flex min-w-0 items-center justify-between gap-2">
+          <p className="min-w-0 truncate text-sm text-kolo-muted">
+            {mesto}
+            {km !== null && <span className="ml-1 font-medium text-kolo-green-700">· ~{km} km</span>}
+          </p>
+          {pecati && <div className="flex shrink-0 gap-2">{pecati}</div>}
+        </div>
       </div>
       {/* perforacija sa isečenim krajevima */}
-      <div className="relative w-0 border-l-2 border-dashed border-kolo-border" aria-hidden="true">
-        <span className="absolute -left-[13px] -top-3 size-6 rounded-full border border-kolo-border bg-kolo-bg" />
-        <span className="absolute -bottom-3 -left-[13px] size-6 rounded-full border border-kolo-border bg-kolo-bg" />
+      <div className="relative h-0 border-t-2 border-dashed border-kolo-border" aria-hidden="true">
+        <span className="absolute -left-3 -top-[13px] size-6 rounded-full border border-kolo-border bg-kolo-bg" />
+        <span className="absolute -right-3 -top-[13px] size-6 rounded-full border border-kolo-border bg-kolo-bg" />
       </div>
-      <div className="flex min-w-0 flex-1 flex-col gap-1.5 p-4">
-        <p className="flex min-w-0 items-center gap-2 text-sm font-semibold text-kolo-green-700">
-          {logoUrl && <LogotipPokrovitelja url={logoUrl} velicina={28} />}
-          <span className="truncate">{pokrovitelj}</span>
-        </p>
-        <h3 className="line-clamp-2 text-base font-semibold leading-snug text-kolo-text">{opis}</h3>
-        <p className="truncate text-sm text-kolo-muted">
-          {mesto}
-          {km !== null && <span className="ml-1 font-medium text-kolo-green-700">· ~{km} km</span>}
-        </p>
-        {pecati && <div className="flex flex-wrap gap-2 pt-0.5">{pecati}</div>}
-        <div className="mt-auto flex items-end justify-between gap-2 border-t border-kolo-border pt-2.5">{dno}</div>
+      <div className="flex min-w-0 flex-1">
+        {/* Sa brojem POEN-a tri kolone: ruka levo, POEN u sredini, ostalo desno (odluka vlasnika 28.11.2026). */}
+        <div className={`flex shrink-0 items-center justify-center py-4 ${poen ? "w-14 sm:w-16" : "w-24 sm:w-28"} ${tamno ? "bg-kolo-green-700 text-white" : "bg-kolo-gold-100 text-kolo-green-700"}`}>
+          <IkonaVaucera ikona={ikona} velicina={poen ? 36 : 48} />
+        </div>
+        {poen && (
+          <div className="flex w-20 shrink-0 items-center justify-center border-r border-kolo-border px-2 py-4 sm:w-24">
+            <span className="text-center text-base font-bold leading-tight text-kolo-green-700">{poen}</span>
+          </div>
+        )}
+        <div className="flex min-w-0 flex-1 items-center justify-between gap-2 p-4">{dno}</div>
       </div>
     </Omot>
   );

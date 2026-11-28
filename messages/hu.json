@@ -4214,7 +4214,7 @@
   },
   "vauceri": {
     "naslov": "Utalványok",
-    "uvod": "A környékbeli pártfogók ellenszolgáltatás nélkül adnak javakat és szolgáltatásokat. Vegyél el egy utalványt, és mutasd meg a pártfogónak.",
+    "uvod": "A pártfogók ellenszolgáltatás nélkül adnak javakat és szolgáltatásokat azoknak, akik utalványt vesznek fel. Vegyél fel egy utalványt, és mutasd meg a pártfogónak, amikor átveszed a terméket vagy igénybe veszed a szolgáltatást.",
     "zaglavlje_dostupno": "elérhető",
     "zaglavlje_moji": "nálad érvényes",
     "zakljucano": "Utalványt az vehet el, aki a Kolóban van.",
@@ -4278,7 +4278,6 @@
     "zaposleni_opoziv_potvrda": "Visszavonod {pseudonim} felhasználó jogosultságát?",
     "zaposleni_dodat": "A felhasználót kijelölték.",
     "zaposleni_opozvan": "A jogosultságot visszavontad.",
-    "dostupni_opis": "Az utalványt az kapja, aki elsőként kéri.",
     "dostupni_prazno": "Most nincs utalvány.",
     "preostalo": "hátralévő: {broj}",
     "pristanak_prikaz": "Kifejezetten hozzájárulok, hogy a POEN érvénytelenítéséről szóló bejegyzés a jószág, illetve szolgáltatás leírásával és a pártfogó nevével együtt az álnevem mellett jelenjen meg a más résztvevők számára elérhető hozzájárulási nyilvántartásban, és hogy a pártfogó, illetve az általa az utalványok megerősítésére kijelölt résztvevő az utalvány ellenőrzésekor lássa az álnevemet. Tudomásul veszem, hogy ez a megjelenítés adatokat fedhet fel rólam, beleértve az egészségügyi adatokat is, ha az utalvány ilyen szolgáltatásra vonatkozik. A hozzájárulásomat bármikor visszavonhatom a Saját utalványaim részben.",
@@ -4351,7 +4350,6 @@
     "dostupni_prazno_opis": "Itt jelennek meg, amint a pártfogók felkínálják őket.",
     "pogledaj_dostupne": "Elérhetők megtekintése",
     "detalj_mesta": "Hol adják át a terméket, illetve nyújtják a szolgáltatást",
-    "detalj_napomena": "Az utalvány meghatározott termékre vagy szolgáltatásra szól, az álneved alatt tartják nyilván, és nem ruházható át. A terméket, illetve szolgáltatást közvetlenül a pártfogótól kapod.",
     "tacka_ponistenje": "Az utalványhoz tartozó POEN a nyilvántartásodban azonnal törlődik, amint elveszed.",
     "tacka_najvise_dva": "Egyszerre legfeljebb két fel nem használt utalványod lehet, ugyanabból a szerződésből pedig legfeljebb egy. Ha felhasználtad, felveheted a következőt.",
     "uzmi_zakljucano": "Jelöld be mindkét négyzetet az utalvány elvételéhez."
