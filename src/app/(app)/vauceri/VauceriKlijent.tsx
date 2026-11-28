@@ -595,7 +595,7 @@ function SklopivaIzjava({
 }: {
   naslov: string;
   tekst: string;
-  /** Šta će tačno pisati uz pseudonim — uvek vidljivo, da korisnik zna na šta pristaje. */
+  /** Šta će tačno pisati uz pseudonim — otvara se strelicom, zajedno sa punim tekstom (odluka vlasnika 28.11.2026). */
   primer?: string;
   oznaceno: boolean;
   onOznaci: (v: boolean) => void;
@@ -624,7 +624,7 @@ function SklopivaIzjava({
           <span aria-hidden className={`inline-block transition-transform ${otvoreno ? "rotate-180" : ""}`}>▾</span>
         </button>
       </div>
-      {primer && <p className="ml-7 mt-1.5 rounded-kontrola bg-kolo-bg px-3 py-2 text-xs leading-relaxed text-kolo-text">{primer}</p>}
+      {otvoreno && primer && <p className="ml-7 mt-1.5 rounded-kontrola bg-kolo-bg px-3 py-2 text-xs leading-relaxed text-kolo-text">{primer}</p>}
       {otvoreno && <p className="ml-7 mt-1 text-xs leading-relaxed text-kolo-muted">{tekst}</p>}
     </div>
   );
