@@ -225,7 +225,7 @@ export default function VauceriKlijent({ mojaLokacija = null }: { mojaLokacija?:
         opis={t("uvod")}
         brojke={ucitava ? undefined : [
           { vrednost: broj(ukupnoDostupno), oznaka: t("zaglavlje_dostupno") },
-          { vrednost: broj(vazeci), oznaka: t("zaglavlje_moji") },
+          { vrednost: broj(vazeci), oznaka: t("zaglavlje_moji"), oznakaIspred: true },
         ]}
       />
 

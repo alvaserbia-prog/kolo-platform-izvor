@@ -199,7 +199,7 @@ export default async function VerifikacijaPage() {
         naslov={t("page_naslov")}
         opis={t("zaglavlje_opis")}
         brojke={[
-          { vrednost: <OznakaStatusa status={status} />, oznaka: t("zaglavlje_status") },
+          { vrednost: <OznakaStatusa status={status} />, oznaka: t("zaglavlje_status"), oznakaIspred: true },
           ...(mojVerifikator
             ? [{
                 vrednost: mojVerifikator.verifikator.pseudonim,
@@ -285,7 +285,6 @@ export default async function VerifikacijaPage() {
                   <SpisakCekanja ljudi={cekaDateLjudi} />
                 </div>
               )}
-              <p className="mt-2 text-sm text-kolo-muted">{t("ceka_opis")}</p>
               {/* 🔴 Klase `kolo-dugme-primarno`/`-sekundarno` NE POSTOJE — dugme ide
                   kroz `klaseDugmeta()` iz dizajn sistema. */}
               {/* Samo „Objavi ponudu" (odluka vlasnika, 24.10.2026): dugme „Doniraj"

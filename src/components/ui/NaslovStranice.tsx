@@ -18,7 +18,8 @@ import type { ReactNode } from "react";
  * zaglavlje, naslov iznad nje se ne prikazuje). `children` u istaknutoj varijanti
  * ide u ploču (npr. veliki broj i dugmad na POEN-u).
  */
-export type Brojka = { vrednost: ReactNode; oznaka: ReactNode };
+/** `oznakaIspred`: reč ide ispred broja („imaš 0”), inače posle („11 dostupno”). */
+export type Brojka = { vrednost: ReactNode; oznaka: ReactNode; oznakaIspred?: boolean };
 
 export default function NaslovStranice({
   naslov,
@@ -74,7 +75,15 @@ export default function NaslovStranice({
                 <div key={i} className="rounded-kontrola bg-white/10 px-3 py-1.5 text-sm">
                   <dt className="sr-only">{b.oznaka}</dt>
                   <dd>
-                    <b className="text-lg">{b.vrednost}</b> <span className="text-white/85">{b.oznaka}</span>
+                    {b.oznakaIspred ? (
+                      <>
+                        <span className="text-white/85">{b.oznaka}</span> <b className="text-lg">{b.vrednost}</b>
+                      </>
+                    ) : (
+                      <>
+                        <b className="text-lg">{b.vrednost}</b> <span className="text-white/85">{b.oznaka}</span>
+                      </>
+                    )}
                   </dd>
                 </div>
               ))}

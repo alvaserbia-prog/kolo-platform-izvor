@@ -708,7 +708,7 @@
   "verifikacija": {
     "page_naslov": "Potvrde",
     "zaglavlje_opis": "U Kolo te uvodi neko ko te lično zna.",
-    "zaglavlje_status": "tvoj status",
+    "zaglavlje_status": "status",
     "zaglavlje_potvrdio_te": "— tvoja potvrda",
     "zaglavlje_uveo_te": "— tvoje uvođenje u Kolo",
     "zaglavlje_potvrdio_si": "{broj, plural, one {osobu si potvrdio ili uveo u Kolo} few {osobe si potvrdio ili uveo u Kolo} other {osoba si potvrdio ili uveo u Kolo}}",
@@ -792,12 +792,11 @@
     "stablo_bez_verifikovanih": "Još nikog nisi potvrdio",
     "stablo_nadzirano": "Nadzirano",
     "oznake_naslov": "Koga si potvrdio",
-    "oznake_opis": "Uz svakoga možeš da upišeš privatnu oznaku (nadimak), da lakše znaš ko je preko tebe ušao u Kolo. Oznake vide samo ti i Fondacija; nisu javne.",
+    "oznake_opis": "Uz svakoga možeš da upišeš privatnu oznaku (nadimak), da lakše znaš ko je preko tebe ušao u Kolo.",
     "oznake_ph": "Dodaj oznaku (nadimak)…",
     "greska_opsta": "Greška",
     "greska_mreza": "Mreža nije dostupna",
     "ceka_naslov": "Zabeležene potvrde",
-    "ceka_opis": "Potvrda važi i upisana je. POEN se upisuje kad potvrđeni ostvari prvi doprinos: ponudu koju Fondacija odobri, donaciju, pokroviteljstvo ili izvršen zadatak zajednice.",
     "ceka_moja": "Tvojih {iznos} POENA čeka tvoj prvi doprinos.",
     "ceka_dao_zbir": "Za potvrde koje si dao čeka {iznos} POENA — upisuje se kad onaj koga si potvrdio ostvari svoj prvi doprinos:",
     "ceka_dugme_oglas": "Objavi ponudu",
@@ -5061,7 +5060,7 @@
     "brisanje_otkucaj": "Otkucaj „{pseudonim}“ da potvrdiš",
     "brisanje_potvrdi": "Obriši nalog",
     "zahtevi_naslov": "Potvrda da roditelj ima dete",
-    "zahtevi_opis": "Potvrdi samo ako roditelja lično znaš i znaš da ima to dete. Uz zahtev se prikazuju pseudonim i uzrast deteta, na šta je roditelj pristao; pol i škola deteta se ne prikazuju.",
+    "zahtevi_opis": "Potvrdi samo ako roditelja lično znaš i znaš da ima to dete.",
     "zahtevi_prazno": "Nema zahteva za potvrdu.",
     "zahtevi_stavka": "{pseudonim} traži potvrdu da ima dete.",
     "zahtevi_stavka_dete": "{pseudonim} traži potvrdu da ima dete: {dete}, {uzrast} god.",
@@ -5447,7 +5446,7 @@
     "naslov": "Vaučeri",
     "uvod": "Pokrovitelji daju dobra bez naknade onima koji uzmu vaučer. Uzmi vaučer i prikaži ga pokrovitelju pri preuzimanju dobra.",
     "zaglavlje_dostupno": "dostupno",
-    "zaglavlje_moji": "važi kod tebe",
+    "zaglavlje_moji": "imaš",
     "zakljucano": "Vaučere uzima ko je u Kolu.",
     "ucitavanje": "Učitavanje…",
     "greska": "Došlo je do greške. Pokušaj ponovo.",
@@ -5626,7 +5625,7 @@
   },
   "spisak": {
     "naslov": "Žele da ih neko nazove",
-    "opis_clan_kola": "Ljudi koji još nikoga ne znaju u Kolu; čuvari Kola vide i članove bez potvrde koji traže razgovor radi potvrde. Otvori ime i broj, nazovi i upoznajte se. Posle razgovora odlučuješ ti: uvodiš ga unosom koda koji ti izdiktira. Poziv je otvoren samo tebi {minuta} minuta, a otvoren možeš da imaš samo jedan. Fondacija beleži ko je otvorio ime i broj.",
+    "opis_clan_kola": "Ljudi koji još nikoga ne znaju u Kolu. Otvori ime i broj, nazovi i upoznajte se. Kada se uveriš da razume sistem, uvodiš ga unosom koda koji ti izdiktira.",
     "prazan": "Trenutno niko ne čeka da ga neko nazove.",
     "dostupan": "Dostupan",
     "osnov_zahtev": "Sam je zatražio razgovor",
@@ -5685,7 +5684,7 @@
     "oznaka_isto_ime": "Isto ime i prezime već stoji uz drugi nalog — mesto: {mesta}.",
     "oznaka_mesto_nepoznato": "nije upisano",
     "oznaka_objasnjenje": "Ovo nije zabrana: broj dele i ukućani, a ime i imenjaci. Pitaj u razgovoru. Ako posumnjaš da je reč o drugom nalogu istog lica, ne uvodi ga u Kolo i javi Fondaciji.",
-    "izjava_poverljivosti": "Ime i broj koristim samo za ovaj razgovor, ne čuvam ih ni u imeniku ni drugde i nikome ih ne prosleđujem. Razgovor obavljam po sopstvenoj volji; niko me na to ne obavezuje. (Izjava se daje jednom, pre prvog otvaranja.)"
+    "izjava_poverljivosti": "Ime i broj koristim samo za ovaj razgovor, ne čuvam ih ni u imeniku ni drugde i nikome ih ne prosleđujem."
   },
   "podrziPage": {
     "meta_title": "Podrži KOLO",

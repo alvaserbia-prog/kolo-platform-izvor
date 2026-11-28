@@ -708,7 +708,7 @@
   "verifikacija": {
     "page_naslov": "Megerősítés",
     "zaglavlje_opis": "A Kolóba valaki vezet be, aki személyesen ismer.",
-    "zaglavlje_status": "a státuszod",
+    "zaglavlje_status": "státusz",
     "zaglavlje_potvrdio_te": "— a megerősítésed",
     "zaglavlje_uveo_te": "— a Kolóba való bevezetésed",
     "zaglavlje_potvrdio_si": "{broj, plural, one {személyt erősítettél meg vagy vezettél be a Kolóba} other {személyt erősítettél meg vagy vezettél be a Kolóba}}",
@@ -792,12 +792,11 @@
     "stablo_bez_verifikovanih": "Még senkit sem megerősítettél",
     "stablo_nadzirano": "Felügyelt",
     "oznake_naslov": "Kiket erősítettél meg",
-    "oznake_opis": "Mindenkihez beírhatsz egy privát címkét (becenevet), hogy könnyebben tudd, ki lépett be általad a Kolóba. A címkéket csak te és az Alapítvány látjátok; nem nyilvánosak.",
+    "oznake_opis": "Mindenkihez beírhatsz egy privát címkét (becenevet), hogy könnyebben tudd, ki lépett be általad a Kolóba.",
     "oznake_ph": "Címke hozzáadása (becenév)…",
     "greska_opsta": "Hiba",
     "greska_mreza": "A hálózat nem érhető el",
     "ceka_naslov": "Feljegyzett megerősítések",
-    "ceka_opis": "A megerősítés érvényes és bejegyzett. A POEN-t akkor jegyezzük be, amikor a megerősített személy megteszi első hozzájárulását: az Alapítvány által jóváhagyott ajánlat, adomány, pártfogás vagy elvégzett közösségi feladat.",
     "ceka_moja": "A te {iznos} POEN-ed az első hozzájárulásodra vár.",
     "ceka_dao_zbir": "Az általad adott megerősítésekre {iznos} POEN vár — akkor kerül rögzítésre, amikor az általad megerősített személy megteszi az első hozzájárulását:",
     "ceka_dugme_oglas": "Ajánlat közzététele",
@@ -3830,7 +3829,7 @@
     "brisanje_otkucaj": "Írd be: „{pseudonim}” a megerősítéshez",
     "brisanje_potvrdi": "Fiók törlése",
     "zahtevi_naslov": "Megerősítés, hogy a szülőnek van gyermeke",
-    "zahtevi_opis": "Csak akkor erősítsd meg, ha személyesen ismered a szülőt, és tudod, hogy van ilyen gyermeke. A kérés mellett a gyermek álneve és életkora jelenik meg, amihez a szülő hozzájárult; a gyermek neme és iskolája nem jelenik meg.",
+    "zahtevi_opis": "Csak akkor erősítsd meg, ha személyesen ismered a szülőt, és tudod, hogy van ilyen gyermeke.",
     "zahtevi_prazno": "Nincs megerősítésre váró kérés.",
     "zahtevi_stavka": "{pseudonim} annak megerősítését kéri, hogy gyermeke van.",
     "zahtevi_stavka_dete": "{pseudonim} megerősítést kér arról, hogy van gyermeke: {dete}, {uzrast} éves.",
@@ -4216,7 +4215,7 @@
     "naslov": "Utalványok",
     "uvod": "A pártfogók ellenszolgáltatás nélkül adnak javakat és szolgáltatásokat azoknak, akik utalványt vesznek fel. Vegyél fel egy utalványt, és mutasd meg a pártfogónak, amikor átveszed a terméket vagy igénybe veszed a szolgáltatást.",
     "zaglavlje_dostupno": "elérhető",
-    "zaglavlje_moji": "nálad érvényes",
+    "zaglavlje_moji": "nálad",
     "zakljucano": "Utalványt az vehet el, aki a Kolóban van.",
     "ucitavanje": "Betöltés…",
     "greska": "Hiba történt. Próbáld újra.",
@@ -4395,7 +4394,7 @@
   },
   "spisak": {
     "naslov": "Szeretnék, ha valaki felhívná őket",
-    "opis_clan_kola": "Emberek, akik még senkit sem ismernek a Kolóban; a Kolo-őrzők a megerősítés céljából beszélgetést kérő megerősítés nélküli tagokat is látják. Nyisd meg a nevet és a számot, telefonálj, és ismerkedjetek meg. A beszélgetés után te döntesz: a lediktált kód beírásával bevezeted. A hívás {minuta} percig csak neked van nyitva, és egyszerre csak egy nyitott hívásod lehet. Az Alapítvány rögzíti, ki nyitotta meg a nevet és a számot.",
+    "opis_clan_kola": "Emberek, akik még senkit sem ismernek a Kolóban. Nyisd meg a nevet és a számot, telefonálj, és ismerkedjetek meg. Ha meggyőződtél róla, hogy érti a rendszert, a lediktált kód beírásával bevezeted.",
     "prazan": "Jelenleg senki sem vár arra, hogy felhívják.",
     "dostupan": "Elérhető",
     "osnov_zahtev": "Maga kért beszélgetést",
@@ -4454,7 +4453,7 @@
     "oznaka_isto_ime": "Ugyanez a vezeték- és utónév már egy másik fióknál szerepel — település: {mesta}.",
     "oznaka_mesto_nepoznato": "nincs megadva",
     "oznaka_objasnjenje": "Ez nem tiltás: a számon a háztartás tagjai is osztoznak, a néven pedig a névrokonok. Kérdezz rá a beszélgetésben. Ha azt gyanítod, hogy ugyanannak a személynek egy másik fiókjáról van szó, ne vezesd be a Kolóba, és jelezd az Alapítványnak.",
-    "izjava_poverljivosti": "A nevet és a számot csak erre a beszélgetésre használom, nem őrzöm meg sem a telefonkönyvemben, sem máshol, és senkinek nem adom tovább. A beszélgetést saját akaratomból folytatom; senki nem kötelez rá. (A nyilatkozatot egyszer kell megtenni, az első megnyitás előtt.)"
+    "izjava_poverljivosti": "A nevet és a számot csak erre a beszélgetésre használom, nem őrzöm meg sem a telefonkönyvemben, sem máshol, és senkinek nem adom tovább."
   },
   "podrziPage": {
     "meta_title": "A KOLO támogatása",

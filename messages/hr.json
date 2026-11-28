@@ -708,7 +708,7 @@
   "verifikacija": {
     "page_naslov": "Potvrda",
     "zaglavlje_opis": "U Kolo te uvodi netko tko te osobno poznaje.",
-    "zaglavlje_status": "tvoj status",
+    "zaglavlje_status": "status",
     "zaglavlje_potvrdio_te": "— tvoja potvrda",
     "zaglavlje_uveo_te": "— tvoje uvođenje u Kolo",
     "zaglavlje_potvrdio_si": "{broj, plural, one {osobu si potvrdio ili uveo u Kolo} few {osobe si potvrdio ili uveo u Kolo} other {osoba si potvrdio ili uveo u Kolo}}",
@@ -792,12 +792,11 @@
     "stablo_bez_verifikovanih": "Još nikoga nisi potvrdio",
     "stablo_nadzirano": "Nadzirano",
     "oznake_naslov": "Koga si potvrdio",
-    "oznake_opis": "Uz svakoga možeš upisati privatnu oznaku (nadimak), da lakše znaš tko je preko tebe ušao u Kolo. Oznake vidiš samo ti i Zaklada; nisu javne.",
+    "oznake_opis": "Uz svakoga možeš upisati privatnu oznaku (nadimak), da lakše znaš tko je preko tebe ušao u Kolo.",
     "oznake_ph": "Dodaj oznaku (nadimak)…",
     "greska_opsta": "Greška",
     "greska_mreza": "Mreža nije dostupna",
     "ceka_naslov": "Zabilježene potvrde",
-    "ceka_opis": "Potvrda vrijedi i upisana je. POEN se upisuje kad potvrđeni ostvari prvi doprinos: ponudu koju Zaklada odobri, donaciju, pokroviteljstvo ili izvršen zadatak zajednice.",
     "ceka_moja": "Tvojih {iznos} POENA čeka tvoj prvi doprinos.",
     "ceka_dao_zbir": "Za potvrde koje si dao čeka {iznos} POENA — upisuje se kad onaj koga si potvrdio ostvari svoj prvi doprinos:",
     "ceka_dugme_oglas": "Objavi ponudu",
@@ -3829,7 +3828,7 @@
     "brisanje_otkucaj": "Utipkaj „{pseudonim}“ da potvrdiš",
     "brisanje_potvrdi": "Obriši račun",
     "zahtevi_naslov": "Potvrda da roditelj ima dijete",
-    "zahtevi_opis": "Potvrdi samo ako roditelja osobno poznaješ i znaš da ima to dijete. Uz zahtjev se prikazuju pseudonim i dob djeteta, na što je roditelj pristao; spol i škola djeteta ne prikazuju se.",
+    "zahtevi_opis": "Potvrdi samo ako roditelja osobno poznaješ i znaš da ima to dijete.",
     "zahtevi_prazno": "Nema zahtjeva za potvrdu.",
     "zahtevi_stavka": "{pseudonim} traži potvrdu da ima dijete.",
     "zahtevi_stavka_dete": "{pseudonim} traži potvrdu da ima dijete: {dete}, {uzrast} god.",
@@ -4216,7 +4215,7 @@
     "naslov": "Vaučeri",
     "uvod": "Pokrovitelji daju dobra bez naknade onima koji uzmu vaučer. Uzmi vaučer i pokaži ga pokrovitelju pri preuzimanju dobra.",
     "zaglavlje_dostupno": "dostupno",
-    "zaglavlje_moji": "vrijedi kod tebe",
+    "zaglavlje_moji": "imaš",
     "zakljucano": "Vaučere uzima tko je u Kolu.",
     "ucitavanje": "Učitavanje…",
     "greska": "Došlo je do pogreške. Pokušaj ponovno.",
@@ -4395,7 +4394,7 @@
   },
   "spisak": {
     "naslov": "Žele da ih netko nazove",
-    "opis_clan_kola": "Ljudi koji još nikoga ne poznaju u Kolu; čuvari Kola vide i članove bez potvrde koji traže razgovor radi potvrde. Otvori ime i broj, nazovi i upoznajte se. Nakon razgovora odlučuješ ti: uvodiš ga unosom koda koji ti izdiktira. Poziv je otvoren samo tebi {minuta} minuta, a otvoren možeš imati samo jedan. Zaklada bilježi tko je otvorio ime i broj.",
+    "opis_clan_kola": "Ljudi koji još nikoga ne poznaju u Kolu. Otvori ime i broj, nazovi i upoznajte se. Kada se uvjeriš da razumije sustav, uvodiš ga unosom koda koji ti izdiktira.",
     "prazan": "Trenutačno nitko ne čeka da ga netko nazove.",
     "dostupan": "Dostupan",
     "osnov_zahtev": "Sam je zatražio razgovor",
@@ -4454,7 +4453,7 @@
     "oznaka_isto_ime": "Isto ime i prezime već stoji uz drugi račun — mjesto: {mesta}.",
     "oznaka_mesto_nepoznato": "nije upisano",
     "oznaka_objasnjenje": "Ovo nije zabrana: broj dijele i ukućani, a ime i imenjaci. Pitaj u razgovoru. Ako posumnjaš da je riječ o drugom računu iste osobe, ne uvodi je u Kolo i javi Zakladi.",
-    "izjava_poverljivosti": "Ime i broj koristim samo za ovaj razgovor, ne čuvam ih ni u imeniku ni drugdje i nikome ih ne prosljeđujem. Razgovor obavljam svojom voljom; nitko me na to ne obvezuje. (Izjava se daje jednom, prije prvog otvaranja.)"
+    "izjava_poverljivosti": "Ime i broj koristim samo za ovaj razgovor, ne čuvam ih ni u imeniku ni drugdje i nikome ih ne prosljeđujem."
   },
   "pomoc": {
     "naslov": "Pomoć",

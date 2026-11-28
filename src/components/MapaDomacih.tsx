@@ -9,6 +9,29 @@ import { grupisi, prikaziLabelu, pijacaHref, vauceriHref, type TackaMape } from 
 /** Centar Srbije — početni pogled kad nema tačaka. */
 const SRBIJA: [number, number] = [44.2, 20.9];
 
+/**
+ * Oznaka pokrovitelja na mapi: logotip u belom zaobljenom kvadratu sa zlatnim rubom,
+ * ista veličina za svakog. Gradi se kroz DOM (adresa slike kroz `src`, nikad u HTML);
+ * ako se slika ne učita, ostaje znak radnje kao kod pokrovitelja bez logotipa.
+ */
+function oznakaSaLogom(url: string): HTMLElement {
+  const omot = document.createElement("div");
+  omot.style.cssText =
+    "width:38px;height:38px;border-radius:9px;background:#fff;border:2px solid #b8862b;display:flex;align-items:center;justify-content:center;overflow:hidden;box-shadow:0 1px 4px rgba(0,0,0,.3);font-size:16px";
+  const img = document.createElement("img");
+  img.src = url;
+  img.alt = "";
+  img.width = 30;
+  img.height = 30;
+  img.referrerPolicy = "no-referrer";
+  img.style.width = "30px";
+  img.style.height = "30px";
+  img.style.objectFit = "contain";
+  img.onerror = () => img.replaceWith(document.createTextNode("🏪"));
+  omot.appendChild(img);
+  return omot;
+}
+
 export type TekstoviMape = {
   domace: string;
   pijaca: string;
@@ -185,21 +208,38 @@ export default function MapaDomacih({
         }
         const t = grupa[0].t;
         const gazd = t.vrsta === "GAZDINSTVO";
-        const ikona = L.divIcon({
-          className: "",
-          html: `<div style="width:30px;height:30px;border-radius:9999px;background:${gazd ? "#2f6b3a" : "#b8862b"};border:2px solid #fff;display:flex;align-items:center;justify-content:center;font-size:15px;box-shadow:0 1px 4px rgba(0,0,0,.3)">${gazd ? "🌾" : "🏪"}</div>`,
-          iconSize: [30, 30],
-          iconAnchor: [15, 15],
-          popupAnchor: [0, -14],
-        });
+        // Pokrovitelj sa logotipom: logotip JE oznaka na mapi (donacije čl. 26 st. 2;
+        // odluka vlasnika 28.11.2026) — beli zaobljen kvadrat sa zlatnim rubom, ISTE
+        // veličine za svakog pokrovitelja (veličina nikad ne zavisi od doprinosa).
+        // Element se gradi kroz DOM, a adresa slike ide kroz svojstvo `src`, nikad u HTML.
+        const saLogom = !gazd && t.logoUrl !== null;
+        const ikona = saLogom
+          ? L.divIcon({
+              className: "",
+              html: oznakaSaLogom(t.logoUrl as string),
+              iconSize: [38, 38],
+              iconAnchor: [19, 19],
+              popupAnchor: [0, -18],
+            })
+          : L.divIcon({
+              className: "",
+              html: `<div style="width:30px;height:30px;border-radius:9999px;background:${gazd ? "#2f6b3a" : "#b8862b"};border:2px solid #fff;display:flex;align-items:center;justify-content:center;font-size:15px;box-shadow:0 1px 4px rgba(0,0,0,.3)">${gazd ? "🌾" : "🏪"}</div>`,
+              iconSize: [30, 30],
+              iconAnchor: [15, 15],
+              popupAnchor: [0, -14],
+            });
         const marker = L.marker([t.lat, t.lng], { icon: ikona, keyboard: true }).bindPopup(kartica(t));
         if (prikaziLabelu(zum)) {
           const labela = document.createElement("span");
           labela.textContent = t.naziv;
-          marker.bindTooltip(labela, { permanent: true, direction: "top", offset: [0, -14], opacity: 0.9 });
+          marker.bindTooltip(labela, { permanent: true, direction: "top", offset: [0, saLogom ? -18 : -14], opacity: 0.9 });
         }
         // Prelaz mišem otvara karticu na računaru; na dodir radi klik.
         marker.on("mouseover", () => marker.openPopup());
+        // Leaflet klikom PREBACUJE karticu (otvori/zatvori), pa je klik posle prelaza
+        // mišem zatvarao karticu koju je prelaz otvorio. Ovaj rukovalac ide posle
+        // ugrađenog i karticu klikom uvek ostavlja otvorenu.
+        marker.on("click", () => marker.openPopup());
         marker.addTo(sloj.current);
       }
       if (prvoUklapanje && tacke.length > 0) {

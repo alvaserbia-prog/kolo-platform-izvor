@@ -708,7 +708,7 @@
   "verifikacija": {
     "page_naslov": "Confirmation",
     "zaglavlje_opis": "You are brought into the Kolo by someone who knows you personally.",
-    "zaglavlje_status": "your status",
+    "zaglavlje_status": "status",
     "zaglavlje_potvrdio_te": "— your confirmation",
     "zaglavlje_uveo_te": "— your introduction into the Kolo",
     "zaglavlje_potvrdio_si": "{broj, plural, one {person you confirmed or introduced into the Kolo} other {people you confirmed or introduced into the Kolo}}",
@@ -792,12 +792,11 @@
     "stablo_bez_verifikovanih": "You have not confirmed anyone yet",
     "stablo_nadzirano": "Supervised",
     "oznake_naslov": "Who you have confirmed",
-    "oznake_opis": "Next to each person you can enter a private label (a nickname), so you can easily tell who joined the Kolo through you. Only you and the Foundation see the labels; they are not public.",
+    "oznake_opis": "Next to each person you can enter a private label (a nickname), so you can easily tell who joined the Kolo through you.",
     "oznake_ph": "Add a label (nickname)…",
     "greska_opsta": "Error",
     "greska_mreza": "Network unavailable",
     "ceka_naslov": "Recorded confirmations",
-    "ceka_opis": "The confirmation is valid and recorded. POEN is entered when the confirmed person makes their first contribution: an offer approved by the Foundation, a donation, sponsorship or a completed community task.",
     "ceka_moja": "Your {iznos} POEN awaits your first contribution.",
     "ceka_dao_zbir": "{iznos} POEN is pending for the confirmations you gave — it is recorded once the person you confirmed makes their first contribution:",
     "ceka_dugme_oglas": "Post an offer",
@@ -3830,7 +3829,7 @@
     "brisanje_otkucaj": "Type “{pseudonim}” to confirm",
     "brisanje_potvrdi": "Delete the account",
     "zahtevi_naslov": "Confirmation that the parent has a child",
-    "zahtevi_opis": "Confirm only if you know the parent personally and know they have this child. The request shows the child's pseudonym and age, to which the parent has consented; the child's sex and school are not shown.",
+    "zahtevi_opis": "Confirm only if you know the parent personally and know they have this child.",
     "zahtevi_prazno": "No confirmation requests.",
     "zahtevi_stavka": "{pseudonim} is asking for confirmation that they have a child.",
     "zahtevi_stavka_dete": "{pseudonim} is asking for confirmation that they have a child: {dete}, aged {uzrast}.",
@@ -4216,7 +4215,7 @@
     "naslov": "Vouchers",
     "uvod": "Sponsors give goods and services without compensation to those who take a voucher. Take a voucher and show it to the sponsor when you receive the goods or service.",
     "zaglavlje_dostupno": "available",
-    "zaglavlje_moji": "valid with you",
+    "zaglavlje_moji": "you have",
     "zakljucano": "Vouchers are taken by those in the Kolo.",
     "ucitavanje": "Loading…",
     "greska": "Something went wrong. Try again.",
@@ -4395,7 +4394,7 @@
   },
   "spisak": {
     "naslov": "They'd like someone to call them",
-    "opis_clan_kola": "People who don't yet know anyone in the Kolo; Kolo keepers also see members without confirmation who are asking for a conversation for confirmation. Open the name and number, call and get to know each other. After the conversation the decision is yours: you bring them in by entering the code they read out to you. The call is open only to you for {minuta} minutes, and you can have only one open at a time. The Foundation records who opened the name and number.",
+    "opis_clan_kola": "People who don't yet know anyone in the Kolo. Open the name and number, call and get to know each other. Once you are sure they understand the system, you bring them in by entering the code they read out to you.",
     "prazan": "Nobody is currently waiting for someone to call them.",
     "dostupan": "Available",
     "osnov_zahtev": "Asked for a conversation themselves",
@@ -4454,7 +4453,7 @@
     "oznaka_isto_ime": "The same first and last name is already listed with another account — place: {mesta}.",
     "oznaka_mesto_nepoznato": "not entered",
     "oznaka_objasnjenje": "This is not a ban: household members share a number, and namesakes share a name. Ask during the conversation. If you suspect it is another account of the same person, do not bring them into the Kolo and let the Foundation know.",
-    "izjava_poverljivosti": "I use the name and number only for this conversation, I do not keep them in my contacts or anywhere else, and I do not pass them on to anyone. I hold the conversation of my own free will; no one obliges me to do so. (The statement is given once, before the first opening.)"
+    "izjava_poverljivosti": "I use the name and number only for this conversation, I do not keep them in my contacts or anywhere else, and I do not pass them on to anyone."
   },
   "podrziPage": {
     "meta_title": "Support KOLO",
