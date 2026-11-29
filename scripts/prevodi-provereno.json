@@ -884,6 +884,17 @@
     "en|verifikacija.sledece_cuvar_naslov": "f8cc049c028d",
     "ru|verifikacija.sledece_cuvar_naslov": "f8cc049c028d",
     "hr|verifikacija.sledece_cuvar_naslov": "f8cc049c028d",
-    "hu|verifikacija.sledece_cuvar_naslov": "f8cc049c028d"
+    "hu|verifikacija.sledece_cuvar_naslov": "f8cc049c028d",
+    "en|verifikacija.krug_korisnik_otvara": "28c0faa106f2",
+    "en|verifikacija.krug_bez_potvrde_opis": "5999fba88078",
+    "en|verifikacija.krug_clan_opis": "ca294926ff51",
+    "en|verifikacija.krug_cuvar_opis": "1dcdf7ba2c6d",
+    "ru|verifikacija.krug_korisnik_otvara": "28c0faa106f2",
+    "ru|verifikacija.krug_cuvar_opis": "1dcdf7ba2c6d",
+    "hr|verifikacija.krug_korisnik_otvara": "28c0faa106f2",
+    "hr|verifikacija.krug_cuvar_opis": "1dcdf7ba2c6d",
+    "hu|verifikacija.krug_korisnik_otvara": "28c0faa106f2",
+    "hu|verifikacija.krug_bez_potvrde_opis": "5999fba88078",
+    "hu|verifikacija.krug_cuvar_opis": "1dcdf7ba2c6d"
   }
 }

@@ -255,8 +255,6 @@ export default async function VerifikacijaPage() {
             savet: t("krugovi_savet"),
             staJos: t("krugovi_sta_jos"),
             nazad: t("krugovi_nazad"),
-            koJeTo: t("krugovi_ko_je_to"),
-            kakoSeUlazi: t("krugovi_kako_se_ulazi"),
           }}
         />
       </NaslovStranice>

@@ -17,7 +17,7 @@ import { pocetnoIzAdrese } from "@/hooks/useStanjeUAdresi";
 import Pseudonim from "@/components/Pseudonim";
 import AdminLogotip from "./AdminLogotip";
 import { RANG_TABELA } from "@/lib/donacija-pravila";
-import { dnevniLimit as dnevniLimitZa } from "@/lib/programi-iznosi-pravila";
+import { faktorRasta, sidro, type CiniociLimita } from "@/lib/dnevni-limit-pravila";
 import OznakaStatusa from "@/components/OznakaStatusa";
 import type { StatusUcesnika } from "@/lib/status-ucesnika-pravila";
 import { klaseDugmeta } from "@/components/ui/Dugme";
@@ -146,6 +146,8 @@ interface AdminProgramiData {
   programi: ProgramInfo[];
   pendingEnrollments: PendingEnrollment[];
   poslednjeEmisije: EmisionaSumarija[];
+  /** Današnji dnevni limit i brojevi iz kojih je izračunat (operativni čl. 20, set 5.2.0). */
+  dnevniLimit: { limit: number; cinioci: CiniociLimita | null };
 }
 
 interface AdminOglasItem {
@@ -1045,7 +1047,9 @@ function AdminProgramiTab({ data, opticaj, sme, onDone }: { data: AdminProgramiD
   const [nocnaRezultat, setNocnaRezultat] = useState<string | null>(null);
   const [loadingZrno, setLoadingZrno] = useState(false);
   const { dijalog, potvrdi, unesi, obavesti } = useDijalog();
-  const dnevniLimit = dnevniLimitZa(opticaj);
+  const dnevniLimit = data.dnevniLimit.limit;
+  const cinioci = data.dnevniLimit.cinioci;
+  const dec = (n: number) => n.toLocaleString(intlTag(locale), { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
   async function toggleZrnoKanal() {
     setLoadingZrno(true);
@@ -1128,6 +1132,21 @@ function AdminProgramiTab({ data, opticaj, sme, onDone }: { data: AdminProgramiD
           podnaslov={t("emisija_dnevni_limit_sub")}
         />
       </div>
+      {cinioci && (
+        <p className="text-xs text-kolo-muted">
+          {t("emisija_cinioci", {
+            razmena: cinioci.razmena.toLocaleString(intlTag(locale)),
+            lica: cinioci.lica.toLocaleString(intlTag(locale)),
+            licaPre: cinioci.licaPre.toLocaleString(intlTag(locale)),
+            ponudjaci: cinioci.ponudjaci.toLocaleString(intlTag(locale)),
+            ponudjaciPre: cinioci.ponudjaciPre.toLocaleString(intlTag(locale)),
+            faktor: (() => { const f = faktorRasta(cinioci); return f == null ? "—" : dec(f); })(),
+            sidro: dec(sidro(cinioci.opticaj, cinioci.ucesnici)),
+            ucesnici: cinioci.ucesnici.toLocaleString(intlTag(locale)),
+          })}
+          {!cinioci.ponudjaciPreZabelezeni && <> {t("emisija_cinioci_bez_pre")}</>}
+        </p>
+      )}
 
       {/* ZRNO tržište */}
       <div className={`${klaseKartice({ padding: "nema" })} px-5 py-4 flex justify-between items-center`}>

@@ -13,7 +13,7 @@ import { dnevniPregledPrograma, labelPrograma } from "@/lib/protokol/programi";
 import { uslovZapisaProtokola, opisZapisaProtokola, VEZA_PROGRAMA } from "@/lib/protokol/program-prikaz";
 import { USLOV_AKTIVNO_DETE } from "@/lib/protokol/skole";
 import { USLOV_RAZMENE } from "@/lib/razmena-brojac-pravila";
-import { dnevniLimit } from "@/lib/programi-iznosi-pravila";
+import { dnevniLimitDanas } from "@/lib/protokol/dnevni-limit";
 import { USLOV_CLANA_U_SPISKU } from "@/lib/clanovi-spisak";
 import { zadrugeZaPrikaz } from "@/lib/protokol/zadruga";
 import SistemKlijent from "./SistemKlijent";
@@ -360,7 +360,9 @@ export default async function SistemPage({
 
   const danasEmisija = emisije[0];
   const danasEmitovano = danasEmisija?.totalEmitted ?? 0;
-  const danasLimit = danasEmisija?.limit ?? dnevniLimit(opticaj);
+  // Limit iz današnjeg obračuna; pre prvog obračuna izračunat istom formulom
+  // (operativni čl. 20, set 5.2.0).
+  const danasLimit = danasEmisija?.limit ?? (await dnevniLimitDanas()).limit;
 
   const locale = await getLocale();
   // Union, jer isti mapper služi oba spiska: zapisi Protokola nose vezu do prijave

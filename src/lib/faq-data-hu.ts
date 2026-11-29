@@ -668,7 +668,7 @@ Az egyes csoportok jogállásának megerősítésére vonatkozó részletes felt
         pitanje: `Lehetek egyszerre több programban?`,
         odgovor: `Igen, ha több program feltételeinek is megfelelsz — az az anya, aki egyetemre jár, lehet az Anyák támogatásában és a Hallgatók támogatásában is. Minden programra külön kell jelentkezni.
 
-A szociális programok és a működési hozzájárulás közös napi keretet osztanak, amely a rendszerben lévő POEN teljes mennyiségének 10%-a, hogy ne rögzüljön túl sok POEN egyszerre — ha több a hozzájárulás, mint amennyit a keret befogad, a napi összegek arányosan csökkennek. A platform tartalmához való hozzájárulás és a gyerekhozzájárulás nem tartozik ebbe a keretbe.`,
+A szociális programok és a működési hozzájárulás közös napi keretet osztanak, amely a közösségen belüli cserétől függ. Az utolsó 30 nap átlagos napi cseréjéből számítják ki, nő vagy csökken aszerint, hogy hányan cseréltek és kínáltak az előző 30 naphoz képest, és csökken, ha résztvevőnként több mint 20.000 POEN van. Ha több a hozzájárulás, mint amennyit a keret befogad, a napi összegek arányosan csökkennek; ha nincs csere, keret sincs. A platform tartalmához való hozzájárulás és a gyerekhozzájárulás nem tartozik ebbe a keretbe.`,
       },
       {
         id: 97,
@@ -998,7 +998,7 @@ Ettől a pillanattól az Alapítvány szolgáltató szerepet tölt be: a Protoko
 
 Zéró összegű elv: minden POEN-bejegyzés növeli a Protokoll mínuszát, így senki sem teremthet POEN-t a semmiből.
 
-A programok napi kerete: a szociális programok és az működési hozzájárulás együtt naponta nem jegyezhet be többet, mint a rendszerben lévő POEN teljes mennyiségének 10%-a.
+A programok napi kerete: a szociális programok és a működési hozzájárulás együtt naponta nem jegyezhet be többet, mint amennyit a közösségen belüli, az utolsó 30 nap cseréjéből a működési hozzájárulásról szóló szabályzatban közzétett képlettel kiszámított keret megenged.
 
 Determinisztikus bejegyzések. A Protokollnak nincsenek mérlegelésen alapuló döntései: minden a kódban van, előre közzétett szabályok szerint, a kód pedig nyilvános, és bárki ellenőrizheti.
 

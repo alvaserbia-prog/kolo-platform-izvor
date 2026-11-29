@@ -206,11 +206,27 @@ A task contains at least:
 
 ### Article 20 — Daily limit
 
-(1) The maximum total of POEN that may be recorded on account of operational contribution and all active support programmes together within one accounting period equals 10% of the total number of POEN recorded in the system at the start of that accounting period.
+(1) The daily limit is the maximum total of POEN that may be recorded on account of operational contribution and all active support programmes together within one accounting period. It is calculated for each accounting period, at its end, by the formula:
 
-(2) The daily limit is hard and may not be exceeded.
+*daily limit = (R ÷ 30) × (A + N) ÷ (A′ + N′) × S*
 
-(3) The percentage under paragraph 1 is an operational parameter of the system and is changed by the Management Board by decision. A change takes effect from the first accounting period following the adoption of the decision and is published to users.
+(2) In the formula under paragraph 1:
+
+1) R is the total of POEN in exchanges carried out in the last 30 accounting periods, up to and including the period for which the daily limit is calculated; an exchange is a re-registration of POEN of at least 100 POEN between two adult users whose accounts are active, and a re-registration in which the Protocol takes part is not an exchange;
+
+2) A is the number of users who in those 30 accounting periods took part in at least one exchange, as the person re-registering or as the person to whom POEN was re-registered, and A′ is the same number for the preceding 30 accounting periods;
+
+3) N is the number of live offerors at the end of the accounting period for which the daily limit is calculated, and N′ is the number of live offerors recorded at the end of the preceding 30 accounting periods; a live offeror is an adult user whose account is active, who has an active listing in which they offer, and who in the last 90 accounting periods took part in at least one exchange;
+
+4) S is the anchor: S = 2 − O ÷ (20,000 × K), provided that S is neither greater than 1 nor less than zero; O is the total number of POEN recorded in the system at the start of the accounting period, and K is the number of participants at the end of the accounting period.
+
+(3) A user who is included both in A and in N is counted in both numbers. Where A′ + N′ equals zero, or where K equals zero, the daily limit is zero. The daily limit is rounded down to a whole number.
+
+(4) The daily limit has no minimum amount and its change from period to period is not limited: where there has been no exchange in the last 30 accounting periods, the daily limit is zero and nothing is recorded on account of operational contribution and support programmes. The daily limit is hard and may not be exceeded.
+
+(5) The number of 20,000 POEN per participant under paragraph 2 point 4 is an operational parameter of the system and is changed by the Management Board by decision. A change takes effect from the first accounting period following the adoption of the decision and is published to users.
+
+(6) For each accounting period the Protocol records the daily limit and the numbers under paragraph 2 from which it was calculated. Where the number of live offerors at the end of the preceding 30 accounting periods has not been recorded, N′ equals N.
 
 ### Article 21 — Distribution
 
@@ -290,7 +306,7 @@ The daily amount of each support programme is reduced by the same coefficient.
 
 5) objections and the decisions on them;
 
-6) the current usage of the daily limit and the distribution coefficient for the current accounting period, as well as distribution data for previous accounting periods.
+6) the daily limit with the numbers from which it was calculated (Article 20 paragraph 2), the current usage of the daily limit and the distribution coefficient for the current accounting period, as well as distribution data for previous accounting periods.
 
 (3) The contributor and the confirming person are displayed only under a pseudonym. Their personal data are not published through the operational contribution channel.
 

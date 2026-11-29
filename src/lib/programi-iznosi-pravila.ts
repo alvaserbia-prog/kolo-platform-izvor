@@ -20,21 +20,13 @@ export const SKOLOVANJE_DNEVNO = 2000;
 
 /**
  * Zajednički dnevni limit programa podrške i operativnog doprinosa (programi
- * čl. 10 st. 1; operativni čl. 20 st. 1): udeo ukupnog broja POEN-a evidentiranih
- * u sistemu NA POČETKU obračunskog perioda.
- *
- * 🔴 Operativni parametar koji menja UO odlukom (operativni čl. 20 st. 3) — zato
- * stoji ovde, imenovan, a ne kao `* 0.1` rasut po ekranima i obračunu.
+ * čl. 10 st. 1; operativni čl. 20) od seta 5.2.0 se računa po formuli iz razmene —
+ * pravila su u `dnevni-limit-pravila.ts`. 🔴 Raniji udeo od 10% ukupnog broja POEN-a
+ * (`DNEVNI_LIMIT_UDEO`) je ukinut i ne vraća se (brana `dnevni-limit-izvor.test.ts`).
  */
-export const DNEVNI_LIMIT_UDEO = 0.1;
-
-/** Dnevni limit u POEN-ima za dati opticaj; ceo broj, naniže (u korist Protokola). */
-export function dnevniLimit(opticaj: number): number {
-  return Math.floor(opticaj * DNEVNI_LIMIT_UDEO);
-}
 
 /**
- * Opticaj na početku obračunskog perioda (operativni čl. 20 st. 1), izveden iz
+ * Opticaj na početku obračunskog perioda (O u operativni čl. 20 st. 2 t. 4), izveden iz
  * današnjeg stanja Protokola tako što se poništi svako kretanje Protokola od
  * početka perioda: ulaz u Protokol je stanje podigao, izlaz ga je spustio.
  *

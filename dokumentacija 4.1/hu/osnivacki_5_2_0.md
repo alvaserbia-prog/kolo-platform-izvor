@@ -38,7 +38,7 @@
 
 (2) A határ a rendszert megelőző hozzájárulásra vonatkozik, amelyet olyan időszakban végeztek, amelyben a rendszer nem létezett és amelyben egyetlen nyilvántartási csatorna sem működött. A határt előre állapították meg, az alapítóknak a rendszer kialakításához nyújtott munkáról és eszközökről adott becslése alapján; e becslés dinárösszegét a hozzájárulás terjedelmének mértékéül vették (a KOLO rendszerről szóló szabályzat 16. cikk (4) bekezdésének 4. pontja). Ez az összeg nem a munka ára, nem jogosít pénzre, és az Alapítványt semmilyen kifizetésre nem kötelezi.
 
-(3) Ez a hozzájárulás a működési hozzájárulás csatornáján nem vehető nyilvántartásba. E csatorna napi korlátja, amely valamennyi aktív támogatási programmal közös, a rendszerben nyilvántartásba vett POEN-ek teljes számának 10%-a (a működési hozzájárulásról szóló szabályzat 20. cikke); amíg ez a szám nulla, a korlát is nulla, és a csatorna semmilyen hozzájárulást nem tud nyilvántartásba venni. Ugyanez a korlátozás érinti a kezdeti szakaszban végzett munkát is, amíg a nyilvántartásba vett POEN-ek teljes száma még elhanyagolható.
+(3) Ez a hozzájárulás a működési hozzájárulás csatornáján nem vehető nyilvántartásba. E csatorna napi korlátját, amely valamennyi aktív támogatási programmal közös, a felhasználók közötti, az utolsó 30 elszámolási időszakban végrehajtott cseréből kell kiszámítani (a működési hozzájárulásról szóló szabályzat 20. cikke); amíg nincs csere, a korlát nulla, és a csatorna semmilyen hozzájárulást nem tud nyilvántartásba venni. Ugyanez a korlátozás érinti a kezdeti szakaszban végzett munkát is, amíg a csere még elhanyagolható.
 
 (4) A felső határ előre megállapított és nem növelhető.
 

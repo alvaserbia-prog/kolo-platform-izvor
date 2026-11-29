@@ -4,15 +4,13 @@ import {
   MAJKE_OSNOVICA, MAJKE_UMANJENJE_PO_GODINI, MAJKE_TRAJANJE_GODINA,
   STARIJI_OSNOVICA, STARIJI_PO_GODINI, STARIJI_OD_GODINA,
   POSEBNA_PODRSKA_DNEVNO, SKOLOVANJE_DNEVNO,
-  dnevniLimit, opticajNaPocetkuPerioda,
 } from "@/lib/programi-iznosi-pravila";
+import { dnevniLimitZaDan } from "./dnevni-limit";
 import { probajEvidentiratiPotvrde } from "./potvrda-poen";
 import { izvrsiZrnoOperacije } from "./zrno";
 import { beogradskiDan, danObracuna, prethodniDan } from "./obracunski-dan";
 import { FUNKCIONALNI_PRAG_INDEKSA } from "./dokaz-stvarnosti";
 import { OsnovPodrske, ProgramType, TipKorisnika, TransactionType } from "@/generated/prisma/client";
-
-const PROTOKOL_WALLET_ID = "banka-singleton";
 
 // ── Reverifikacija / obustava socijalnih programa (Pravilnik o programima podrške) ──
 
@@ -203,11 +201,11 @@ export function izracunajDnevniIznos(
 //
 // evidentirani POEN = predloženi POEN × min(1, L/P)
 //   P = zbir predloženih POEN-a svih potvrđenih verifikacija u periodu
-//   L = dnevni limit (`DNEVNI_LIMIT_UDEO` opticaja na početku perioda, deljen sa
-//       programima podrške — operativni čl. 20, programi čl. 10)
+//   L = dnevni limit po formuli iz razmene (operativni čl. 20, set 5.2.0;
+//       `dnevni-limit-pravila.ts`), deljen sa programima podrške (programi čl. 10)
 //
 // Napomena o zajedničkom poolu: master Pravilnik (čl. 19 st. 2) stavlja operativni doprinos
-// i socijalne programe u JEDAN dnevni limit od 10%. Zato se predloženi POEN potvrđenih
+// i socijalne programe u JEDAN dnevni limit. Zato se predloženi POEN potvrđenih
 // verifikacija ubacuje u isti pool kao socijalni programi, a `raspodelaKoeficijent`
 // nad ukupnom potražnjom prirodno daje min(1, L/P) iz čl. 21.
 
@@ -262,40 +260,6 @@ export function pocetakObracunskogPerioda(danas: Date): Date {
   return new Date(dan.getTime() - sat);
 }
 
-/**
- * Opticaj na početku obračunskog perioda (operativni čl. 20 st. 1; programi čl. 10).
- *
- * 🔴 Ne čita se stanje Protokola u trenutku obračuna: tokom dana opticaj raste
- * (donacije, potvrde, prvi oglasi), pa bi limit zavisio od toga koliko je kasno
- * obračun pokrenut. Od današnjeg stanja se oduzima svako kretanje Protokola od
- * početka perioda.
- *
- * Izuzete su emisije programa i operativnog doprinosa (`EMISIJA_PROGRAM`,
- * `EMISIJA_OPERATIVNI`): nastaju samo u noćnom prolazu, a prolaz koji se izvršio
- * posle ponoći zatvarao je PRETHODNI period — njegov iznos je deo stanja na
- * početku ovog. Tekući prolaz u ovom trenutku još ništa nije upisao.
- */
-async function opticajZaLimit(danas: Date): Promise<number> {
-  const od = pocetakObracunskogPerioda(danas);
-  const izuzeti = [TransactionType.EMISIJA_PROGRAM, TransactionType.EMISIJA_OPERATIVNI];
-  const [protokol, ulaz, izlaz] = await Promise.all([
-    prisma.wallet.findUnique({ where: { id: PROTOKOL_WALLET_ID }, select: { balance: true } }),
-    prisma.transaction.aggregate({
-      _sum: { amount: true },
-      where: { toWalletId: PROTOKOL_WALLET_ID, createdAt: { gte: od }, type: { notIn: izuzeti } },
-    }),
-    prisma.transaction.aggregate({
-      _sum: { amount: true },
-      where: { fromWalletId: PROTOKOL_WALLET_ID, createdAt: { gte: od }, type: { notIn: izuzeti } },
-    }),
-  ]);
-  return opticajNaPocetkuPerioda({
-    stanjeProtokolaSada: protokol?.balance ?? 0,
-    ulazUProtokolOdPocetka: ulaz._sum.amount ?? 0,
-    izlazIzProtokolaOdPocetka: izlaz._sum.amount ?? 0,
-  });
-}
-
 export async function izvrsiNocnuEmisiju(datum: Date) {
   // Obračunski dan po srpskom vremenu (cron 22:00 UTC = ponoć po lokalnom leti)
   const danas = danObracuna(datum);
@@ -307,16 +271,18 @@ export async function izvrsiNocnuEmisiju(datum: Date) {
   // Pre brave programa: ako ZRNO obrada padne, emisija programa ostaje otvorena za ponovni pokušaj.
   await izvrsiZrnoOperacije(datum);
 
-  // 1. Opticaj na početku perioda i limit (operativni čl. 20)
-  const opticaj = await opticajZaLimit(danas);
-  const limit = dnevniLimit(opticaj);
+  // 1. Dnevni limit po formuli iz razmene (operativni čl. 20, set 5.2.0). Činioci se
+  // beleže uz red obračuna (st. 6): iz njih se za 30 perioda čita N′, a učesnici ih
+  // vide uz limit (čl. 25 st. 2 t. 6).
+  const { cinioci, limit } = await dnevniLimitZaDan(danas);
+  const opticaj = cinioci.opticaj;
 
   // K4: BRAVA DANA — `create` summary-ja za `danas` služi kao zaključavanje. Ako je
   // noćna emisija već pokrenuta (cron retry ili cron + ručni admin okidač), drugi poziv
   // dobije P2002 na jedinstvenom `date` i ceo posao se preskače — bez dvostruke emisije.
   try {
     await prisma.dailyEmissionSummary.create({
-      data: { date: danas, opticaj, limit, totalRequested: 0, totalEmitted: 0, koeficijent: 1, breakdown: {} },
+      data: { date: danas, opticaj, limit, cinioci, totalRequested: 0, totalEmitted: 0, koeficijent: 1, breakdown: {} },
     });
   } catch (e) {
     if (e && typeof e === "object" && "code" in e && (e as { code?: string }).code === "P2002") {

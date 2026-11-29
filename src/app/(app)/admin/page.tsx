@@ -12,6 +12,7 @@ import { brojeviClanova, brojeviStatusa, USLOVI_STATUSA } from "@/lib/admin-clan
 import { brojeviCekanjaAdmina } from "@/lib/admin-cekanje";
 import { brojZakasnelihPoziva } from "@/lib/protokol/zahtev-razgovor";
 import { IZBOR_STATUSA, statusUcesnika, ucitajStatus, type StatusUcesnika } from "@/lib/protokol/status";
+import { dnevniLimitDanas } from "@/lib/protokol/dnevni-limit";
 
 const SVI_PROGRAMI: ProgramType[] = ["PED", "PODRSKA_MAJKAMA", "PODRSKA_STARIJIMA", "POSEBNA_BRIGA", "SKOLOVANJE"];
 
@@ -166,6 +167,8 @@ export default async function AdminPage({
 
   // Učesnici po statusu za Pregled (deca u zasebnoj koloni).
   const statusiBrojevi = await brojeviStatusa();
+  // Dnevni limit po formuli iz razmene, sa činiocima (operativni čl. 20, set 5.2.0).
+  const limitDanas = await dnevniLimitDanas();
 
   return (
     <AdminKlijent
@@ -211,6 +214,7 @@ export default async function AdminPage({
           cekaFondaciju: e._count.potvrde === 0,
           createdAt: e.createdAt.toISOString(),
         })),
+        dnevniLimit: limitDanas,
         poslednjeEmisije: adminProgrami[3].map((s) => ({
           date: s.date.toISOString(), opticaj: s.opticaj, limit: s.limit,
           totalRequested: s.totalRequested, totalEmitted: s.totalEmitted, koeficijent: Number(s.koeficijent),

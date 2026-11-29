@@ -5,7 +5,7 @@ import { redirect } from "next/navigation";
 import { authOptions } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { izracunajDnevniIznos, labelPrograma } from "@/lib/protokol/programi";
-import { dnevniLimit as dnevniLimitZa } from "@/lib/programi-iznosi-pravila";
+import { dnevniLimitDanas } from "@/lib/protokol/dnevni-limit";
 import { dohvatiPotvrdioceUslova } from "@/lib/protokol/program-potvrda";
 import { ucitajStatus, sme } from "@/lib/protokol/status";
 import { ProgramType } from "@/generated/prisma/client";
@@ -72,9 +72,9 @@ export default async function ProgramiPage() {
   });
 
   const opticaj = protokol ? Math.abs(protokol.balance) : 0;
-  // Limit iz obračuna ovog dana kad postoji (računat nad opticajem na početku
-  // perioda, operativni čl. 20); inače procena nad tekućim stanjem.
-  const dnevniLimit = emisijaDanas?.limit ?? dnevniLimitZa(opticaj);
+  // Limit iz obračuna ovog dana kad postoji; inače izračunat istom formulom iz
+  // razmene (operativni čl. 20, set 5.2.0).
+  const dnevniLimit = emisijaDanas?.limit ?? (await dnevniLimitDanas()).limit;
 
   // Operativni doprinos (PED) nema enrollment — kartica vodi na zadatke (/doprinos-oglasi).
   const pedAktivan = aktivniTipovi.has("PED");

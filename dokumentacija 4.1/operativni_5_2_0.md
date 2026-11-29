@@ -204,11 +204,27 @@ Zadatak sadrži najmanje:
 
 ### Član 20 — Dnevni limit
 
-(1) Najveći zbir POEN-a koji se po osnovu operativnog doprinosa i svih aktivnih programa podrške zajedno može evidentirati u jednom obračunskom periodu iznosi 10% ukupnog broja POEN-a evidentiranih u sistemu na početku tog obračunskog perioda.
+(1) Dnevni limit je najveći zbir POEN-a koji se po osnovu operativnog doprinosa i svih aktivnih programa podrške zajedno može evidentirati u jednom obračunskom periodu. Izračunava se za svaki obračunski period, na njegovom kraju, po formuli:
 
-(2) Dnevni limit je tvrd i ne može se preći.
+*dnevni limit = (R ÷ 30) × (A + N) ÷ (A′ + N′) × S*
 
-(3) Procenat iz stava 1 je operativni parametar sistema i menja ga Upravni odbor odlukom. Izmena važi od prvog narednog obračunskog perioda posle donošenja odluke i objavljuje se korisnicima.
+(2) U formuli iz stava 1:
+
+1) R je zbir POEN-a u razmenama izvršenim u poslednjih 30 obračunskih perioda, zaključno sa periodom za koji se dnevni limit izračunava; razmena je prepis POEN-a od najmanje 100 POEN-a između dva punoletna korisnika čiji je nalog aktivan, a prepis u kome učestvuje Protokol nije razmena;
+
+2) A je broj korisnika koji su u tih 30 obračunskih perioda učestvovali u bar jednoj razmeni, kao lice koje prepisuje ili kao lice kome je prepisano, a A′ isti broj za prethodnih 30 obračunskih perioda;
+
+3) N je broj živih ponuđača na kraju obračunskog perioda za koji se dnevni limit izračunava, a N′ broj živih ponuđača zabeležen na kraju prethodnih 30 obračunskih perioda; živ ponuđač je punoletni korisnik čiji je nalog aktivan, koji ima aktivan oglas kojim nudi i koji je u poslednjih 90 obračunskih perioda učestvovao u bar jednoj razmeni;
+
+4) S je sidro: S = 2 − O ÷ (20.000 × K), s tim da S nije veće od 1 ni manje od nule; O je ukupan broj POEN-a evidentiranih u sistemu na početku obračunskog perioda, a K broj učesnika na kraju obračunskog perioda.
+
+(3) Korisnik koji je i u broju A i u broju N računa se u oba broja. Kada je A′ + N′ jednako nuli, odnosno kada je K jednako nuli, dnevni limit je nula. Dnevni limit zaokružuje se naniže na ceo broj.
+
+(4) Dnevni limit nema najmanji iznos i njegova promena iz perioda u period nije ograničena: kada u poslednjih 30 obračunskih perioda nije bilo razmene, dnevni limit je nula i po operativnom doprinosu i programima podrške ne evidentira se ništa. Dnevni limit je tvrd i ne može se preći.
+
+(5) Broj od 20.000 POEN-a po učesniku iz stava 2 tačka 4 je operativni parametar sistema i menja ga Upravni odbor odlukom. Izmena važi od prvog narednog obračunskog perioda posle donošenja odluke i objavljuje se korisnicima.
+
+(6) Protokol za svaki obračunski period beleži dnevni limit i brojeve iz stava 2 iz kojih je izračunat. Kada broj živih ponuđača na kraju prethodnih 30 obračunskih perioda nije zabeležen, N′ je jednako N.
 
 ### Član 21 — Raspodela
 
@@ -288,7 +304,7 @@ Istim koeficijentom umanjuje se dnevni iznos svakog programa podrške.
 
 5) primedbe i odluke o njima;
 
-6) tekuća iskorišćenost dnevnog limita i koeficijent raspodele za tekući obračunski period, kao i podaci o raspodeli za prethodne obračunske periode.
+6) dnevni limit sa brojevima iz kojih je izračunat (član 20 stav 2), tekuća iskorišćenost dnevnog limita i koeficijent raspodele za tekući obračunski period, kao i podaci o raspodeli za prethodne obračunske periode.
 
 (3) Izvršilac i lice koje potvrđuje prikazuju se samo pod pseudonimom. Njihovi lični podaci ne objavljuju se kroz kanal operativnog doprinosa.
 

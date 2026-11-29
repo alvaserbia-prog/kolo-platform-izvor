@@ -1748,6 +1748,10 @@ model DailyEmissionSummary {
   totalEmitted   Int
   koeficijent    Decimal  @db.Decimal(10, 6)
   breakdown      Json
+  /// Brojevi iz kojih je dnevni limit izračunat (Pravilnik o operativnom doprinosu
+  /// čl. 20 st. 2 i 6, set 5.2.0): `CiniociLimita` iz `dnevni-limit-pravila.ts`.
+  /// Zatečeni redovi (10% ukupnog broja POEN-a) ostaju `null` (pravilo 11).
+  cinioci        Json?
   createdAt      DateTime @default(now())
 }
 

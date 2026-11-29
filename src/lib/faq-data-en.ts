@@ -659,7 +659,7 @@ The closer conditions by which the status is confirmed for each group are set by
         pitanje: `Can I be in more than one programme at the same time?`,
         odgovor: `Yes, if you meet the conditions for more than one — a mother who is a student can be in both Support for Mothers and Support for Students. Each programme is applied for separately.
 
-The social programmes and the operational contribution share a common daily frame of 10% of the total amount of POEN in the system, so that too much POEN is not recorded at once — when there are more contributions than the frame takes, the daily amounts are reduced proportionally. The platform content contribution and the children's contribution do not enter that frame.`,
+The social programmes and the operational contribution share a common daily frame, and it depends on exchange in the community. It is calculated from the average daily exchange over the last 30 days, grows or shrinks according to how many people exchanged and offered compared with the previous 30 days, and shrinks when there is more than 20,000 POEN per participant. When there are more contributions than the frame takes, the daily amounts are reduced proportionally; when there is no exchange, there is no frame. The platform content contribution and the children's contribution do not enter that frame.`,
       },
       {
         id: 97,
@@ -990,7 +990,7 @@ From that moment the Foundation has a service role: it does not decide on the ru
 
 The zero-sum principle — every recording of POEN deepens the Protocol's minus, so no one can create POEN out of nothing.
 
-The daily frame of the programmes — the social programmes and the operational contribution together may not record more than 10% of the total amount of POEN in the system per day.
+The daily frame of the programmes — the social programmes and the operational contribution together may not record more per day than the frame calculated from exchange in the community over the last 30 days allows, by the formula published in the Rulebook on Operational Contribution.
 
 Deterministic recording — the Protocol has no discretionary decisions: everything is in the code, under rules published in advance, and the code is public for anyone to check.
 

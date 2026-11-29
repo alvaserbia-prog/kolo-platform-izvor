@@ -7,6 +7,7 @@ import { jeZadruzniAdmin } from "@/lib/dozvole";
 import { osnivacBezPrijave } from "./osnivacki";
 import { jeCuvar, jeVerifikovan, ucitajStatus } from "./status";
 import { beogradskiDan } from "./obracunski-dan";
+import { procenaTekucegLimita, sidro } from "./dnevni-limit";
 import { generisiIzjavuIzvrsioca } from "@/lib/operativni-izjava";
 import { poenPoCelini, proveriCelineZadatka } from "@/lib/operativni-celine-pravila";
 import {
@@ -928,13 +929,17 @@ export async function podaciZadatkaZaUcesnike(oglasId: string) {
 }
 
 /**
- * Čl. 25 st. 2 t. 6 — tekuća iskorišćenost dnevnog limita i podaci o raspodeli za
- * prethodne periode. Tekući period: limit iz opticaja i predloženi POEN potvrđenih
+ * Čl. 25 st. 2 t. 6 — dnevni limit sa brojevima iz kojih je izračunat, tekuća
+ * iskorišćenost i podaci o raspodeli za prethodne periode. Tekući period: procena
+ * limita po formuli iz razmene (čl. 20, set 5.2.0) i predloženi POEN potvrđenih
  * izvršenja koja čekaju obračun; dnevni iznosi programa ulaze tek pri obračunu.
+ *
+ * 🔴 Limit se ovde ne računa ručno (ranije `× 0.1` mimo pravila) — samo kroz
+ * `procenaTekucegLimita`, isto pravilo koje primenjuje noćni obračun.
  */
 export async function iskoriscenostLimita() {
-  const [protokol, potvrdjeno, prethodni] = await Promise.all([
-    prisma.wallet.findUnique({ where: { id: "banka-singleton" }, select: { balance: true } }),
+  const [procena, potvrdjeno, prethodni] = await Promise.all([
+    procenaTekucegLimita(),
     prisma.oglasEvidencija.aggregate({ where: { status: "APPROVED" }, _sum: { predlozeniPoen: true } }),
     prisma.dailyEmissionSummary.findMany({
       orderBy: { date: "desc" },
@@ -942,9 +947,17 @@ export async function iskoriscenostLimita() {
       select: { date: true, limit: true, totalRequested: true, totalEmitted: true, koeficijent: true },
     }),
   ]);
-  const limit = Math.floor(Math.abs(protokol?.balance ?? 0) * 0.1);
+  const c = procena.cinioci;
   return {
-    limit,
+    limit: procena.limit,
+    cinioci: {
+      razmena: c.razmena,
+      lica: c.lica,
+      licaPre: c.licaPre,
+      ponudjaci: c.ponudjaci,
+      ponudjaciPre: c.ponudjaciPre,
+      sidro: sidro(c.opticaj, c.ucesnici),
+    },
     potvrdjenoOperativno: potvrdjeno._sum.predlozeniPoen ?? 0,
     prethodni: prethodni.map((d) => ({
       datum: d.date.toISOString().slice(0, 10),

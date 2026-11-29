@@ -220,8 +220,6 @@ export default function KrugoviKola({
     savet: string;
     staJos: string;
     nazad: string;
-    koJeTo: string;
-    kakoSeUlazi: string;
   };
 }) {
   const [izabran, setIzabran] = useState<KodKruga | null>(null);
@@ -242,23 +240,17 @@ export default function KrugoviKola({
 
       <div className="rounded-kontrola bg-white/10 p-4" aria-live="polite">
         {krug ? (
-          <>
-            <div className="flex items-center justify-between gap-2">
-              <p className="text-sm font-semibold text-white">{krug.naziv}</p>
-              <button type="button" onClick={() => setIzabran(null)} className="min-h-10 text-xs text-white/75 underline">
-                {tekstovi.nazad}
-              </button>
-            </div>
-            <p className="mt-1 text-sm leading-relaxed text-white/90">
-              <span className="font-semibold text-white">{tekstovi.koJeTo}</span> {krug.ko}
-            </p>
-            <p className="mt-1 text-sm leading-relaxed text-white/90">
-              <span className="font-semibold text-white">{tekstovi.kakoSeUlazi}</span> {krug.ulaz}
-            </p>
-            <p className="mt-1 text-sm leading-relaxed text-white/90">
-              {krug.otvara}
-            </p>
-          </>
+          // Izabran krug (odluka vlasnika 29.11.2026): veći naslov, ispod tri stava bez
+          // oznaka („Ko je to", „Kako se ulazi"), sve centrirano; „nazad" na dnu.
+          <div className="text-center">
+            <p className="text-xl font-bold uppercase tracking-wide text-white">{krug.naziv}</p>
+            <p className="mt-3 text-sm leading-relaxed text-white/90">{krug.ko}</p>
+            <p className="mt-2 text-sm leading-relaxed text-white/90">{krug.ulaz}</p>
+            <p className="mt-2 text-sm leading-relaxed text-white/90">{krug.otvara}</p>
+            <button type="button" onClick={() => setIzabran(null)} className="mt-3 min-h-10 text-xs text-white/75 underline">
+              {tekstovi.nazad}
+            </button>
+          </div>
         ) : (
           <>
             <p className="text-xs font-semibold uppercase tracking-wide text-kolo-gold-400">{tekstovi.staJos}</p>

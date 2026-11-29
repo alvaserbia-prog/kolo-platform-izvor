@@ -206,11 +206,27 @@ A feladat legalább a következőket tartalmazza:
 
 ### 20. cikk — Napi korlát
 
-(1) A POEN legnagyobb összege, amely a működési hozzájárulás és valamennyi aktív támogatási program alapján együttesen egy elszámolási időszakban nyilvántartásba vehető, a rendszerben az adott elszámolási időszak kezdetén nyilvántartásba vett POEN-ek teljes számának 10%-a.
+(1) A napi korlát a POEN legnagyobb összege, amely a működési hozzájárulás és valamennyi aktív támogatási program alapján együttesen egy elszámolási időszakban nyilvántartásba vehető. Minden elszámolási időszakra, annak végén, a következő képlettel kell kiszámítani:
 
-(2) A napi korlát kemény, és nem léphető túl.
+*napi korlát = (R ÷ 30) × (A + N) ÷ (A′ + N′) × S*
 
-(3) Az (1) bekezdés szerinti százalék a rendszer működési paramétere, és azt az Igazgatótanács határozattal változtatja meg. A módosítás a határozat meghozatalát követő első elszámolási időszaktól hatályos, és a felhasználók számára közzéteszik.
+(2) Az (1) bekezdés szerinti képletben:
+
+1) R az utolsó 30 elszámolási időszakban – azt az időszakot is beleértve, amelyre a napi korlátot kiszámítják – végrehajtott cserékben szereplő POEN-ek összege; csere a POEN legalább 100 POEN-es átírása két olyan nagykorú felhasználó között, akiknek a fiókja aktív, az az átírás pedig, amelyben a Protokoll részt vesz, nem csere;
+
+2) A azoknak a felhasználóknak a száma, akik ebben a 30 elszámolási időszakban legalább egy cserében részt vettek, akár átíró, akár olyan személyként, akinek javára az átírás történt, A′ pedig ugyanez a szám az azt megelőző 30 elszámolási időszakra;
+
+3) N az élő kínálók száma annak az elszámolási időszaknak a végén, amelyre a napi korlátot kiszámítják, N′ pedig az élő kínálóknak az azt megelőző 30 elszámolási időszak végén rögzített száma; élő kínáló az a nagykorú felhasználó, akinek a fiókja aktív, akinek van aktív hirdetése, amellyel kínál, és aki az utolsó 90 elszámolási időszakban legalább egy cserében részt vett;
+
+4) S a horgony: S = 2 − O ÷ (20.000 × K), azzal, hogy S nem lehet 1-nél nagyobb és nullánál kisebb; O a rendszerben az elszámolási időszak kezdetén nyilvántartásba vett POEN-ek teljes száma, K pedig a résztvevők száma az elszámolási időszak végén.
+
+(3) Az a felhasználó, aki A-ban és N-ben is szerepel, mindkét számban számít. Ha A′ + N′ nulla, illetve ha K nulla, a napi korlát nulla. A napi korlátot lefelé kell kerekíteni egész számra.
+
+(4) A napi korlátnak nincs legkisebb összege, és időszakról időszakra történő változása nem korlátozott: ha az utolsó 30 elszámolási időszakban nem volt csere, a napi korlát nulla, és a működési hozzájárulás és a támogatási programok alapján semmi sem kerül nyilvántartásba. A napi korlát kemény, és nem léphető túl.
+
+(5) A (2) bekezdés 4. pontja szerinti, résztvevőnként 20.000 POEN-es szám a rendszer működési paramétere, és azt az Igazgatótanács határozattal változtatja meg. A módosítás a határozat meghozatalát követő első elszámolási időszaktól hatályos, és a felhasználók számára közzéteszik.
+
+(6) A Protokoll minden elszámolási időszakra rögzíti a napi korlátot és a (2) bekezdés szerinti számokat, amelyekből azt kiszámították. Ha az élő kínálók száma az azt megelőző 30 elszámolási időszak végén nincs rögzítve, N′ egyenlő N-nel.
 
 ### 21. cikk — Elosztás
 
@@ -290,7 +306,7 @@ Ugyanezzel az együtthatóval csökken minden támogatási program napi összege
 
 5) az észrevételek és a róluk hozott döntések;
 
-6) a napi korlát folyó kihasználtsága és a folyó elszámolási időszakra vonatkozó elosztási együttható, valamint a korábbi elszámolási időszakok elosztására vonatkozó adatok.
+6) a napi korlát a számokkal együtt, amelyekből kiszámították (20. cikk (2) bekezdés), a napi korlát folyó kihasználtsága és a folyó elszámolási időszakra vonatkozó elosztási együttható, valamint a korábbi elszámolási időszakok elosztására vonatkozó adatok.
 
 (3) A végrehajtó és a megerősítő személy csak álnéven jelenik meg. Személyes adataik a működési hozzájárulás csatornáján keresztül nem kerülnek közzétételre.
 

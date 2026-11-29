@@ -36,7 +36,7 @@
 
 (2) Granica se odnosi na doprinos koji je prethodio sistemu, obavljen u periodu u kome sistem nije postojao i u kome nijedan kanal evidentiranja nije radio. Utvrđena je unapred, prema proceni osnivača o radu i sredstvima koje su dali za izradu sistema; dinarski iznos te procene uzet je kao mera obima doprinosa (član 16 stav 4 tačka 4 Pravilnika o KOLO sistemu). On nije cena rada, ne daje pravo na novac i ne obavezuje Fondaciju ni na kakvu isplatu.
 
-(3) Taj doprinos se ne može evidentirati kroz kanal operativnog doprinosa. Dnevni limit tog kanala, zajednički sa svim aktivnim programima podrške, iznosi 10% ukupnog broja POEN-a evidentiranih u sistemu (član 20 Pravilnika o operativnom doprinosu); dok je taj broj nula, limit je takođe nula i kanal ne može evidentirati nijedan doprinos. Isto ograničenje pogađa i rad obavljen u početnoj fazi, dok je ukupan broj evidentiranih POEN-a još zanemarljiv.
+(3) Taj doprinos se ne može evidentirati kroz kanal operativnog doprinosa. Dnevni limit tog kanala, zajednički sa svim aktivnim programima podrške, izračunava se iz razmene između korisnika u poslednjih 30 obračunskih perioda (član 20 Pravilnika o operativnom doprinosu); dok razmene nema, limit je nula i kanal ne može evidentirati nijedan doprinos. Isto ograničenje pogađa i rad obavljen u početnoj fazi, dok je razmena još zanemarljiva.
 
 (4) Gornja granica je utvrđena unapred i ne može se povećati.
 

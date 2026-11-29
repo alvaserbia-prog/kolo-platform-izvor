@@ -674,7 +674,7 @@ Bliži uslovi kojima se potvrđuje status za svaku grupu uređeni su Pravilnikom
         pitanje: `Mogu li biti u više programa istovremeno?`,
         odgovor: `Da, ako ispunjavaš uslove za više programa, majka koja studira može biti i u Podršci majkama i u Podršci studentima. Svaki program se prijavljuje posebno.
 
-Socijalni programi i operativni doprinos dele zajednički dnevni okvir od 10% ukupnog broja POENA u sistemu, kako se ne bi previše POENA upisalo odjednom, kad doprinosa ima više nego što okvir prima, dnevni iznosi se srazmerno umanjuju. Doprinos sadržaju platforme i dečji doprinos ne ulaze u taj okvir.`,
+Socijalni programi i operativni doprinos dele zajednički dnevni okvir, i on zavisi od razmene u zajednici. Računa se iz prosečne dnevne razmene u poslednjih 30 dana, raste ili se smanjuje prema tome koliko je ljudi razmenjivalo i nudilo u odnosu na prethodnih 30 dana, a smanjuje se kad POENA ima više od 20.000 po učesniku. Kad doprinosa ima više nego što okvir prima, dnevni iznosi se srazmerno umanjuju; kad razmene nema, nema ni okvira. Doprinos sadržaju platforme i dečji doprinos ne ulaze u taj okvir.`,
       },
       {
         id: 97,
@@ -1005,7 +1005,7 @@ Od tog trenutka Fondacija ima servisnu ulogu: o pravilima Protokola ne odlučuje
 
 Zero-sum princip, svaki upis POENA uvećava minus Protokola, pa niko ne može stvoriti POEN ni iz čega.
 
-Dnevni okvir programa, socijalni programi i operativni doprinos zajedno ne smeju dnevno upisati više od 10% ukupnog broja POENA u sistemu.
+Dnevni okvir programa, socijalni programi i operativni doprinos zajedno ne smeju dnevno upisati više nego što dopušta okvir izračunat iz razmene u zajednici u poslednjih 30 dana, po formuli objavljenoj u Pravilniku o operativnom doprinosu.
 
 Deterministički upisi. Protokol nema diskrecione odluke: sve je u kodu, po unapred objavljenim pravilima, a kod je javno objavljen i svako ga može proveriti.
 

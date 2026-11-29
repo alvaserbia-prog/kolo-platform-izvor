@@ -38,7 +38,7 @@
 
 (2) The limit relates to the contribution that preceded the system, performed in a period in which the system did not exist and in which no recording channel was in operation. It was established in advance, according to the founders' estimate of the work and the funds they gave for the development of the system; the dinar amount of that estimate was taken as a measure of the scope of contribution (Article 16 paragraph 4 point 4 of the Rulebook on the KOLO System). It is not the price of work, gives no right to money and does not oblige the Foundation to any payment.
 
-(3) That contribution cannot be recorded through the operational contribution channel. The daily limit of that channel, common with all active support programmes, amounts to 10% of the total number of POEN recorded in the system (Article 20 of the Rulebook on Operational Contribution); while that number is zero, the limit is likewise zero and the channel cannot record any contribution. The same constraint affects work performed in the initial phase, while the total number of recorded POEN is still negligible.
+(3) That contribution cannot be recorded through the operational contribution channel. The daily limit of that channel, common with all active support programmes, is calculated from exchange between users in the last 30 accounting periods (Article 20 of the Rulebook on Operational Contribution); while there is no exchange, the limit is zero and the channel cannot record any contribution. The same constraint affects work performed in the initial phase, while exchange is still negligible.
 
 (4) The upper limit is established in advance and cannot be increased.
 

@@ -44,6 +44,8 @@ type Podaci = {
   primedbe: { id: string; predmet: string; tekst: string; odluka: string | null; odlucioPseudonim: string | null; createdAt: string }[];
   limit: {
     limit: number;
+    /** Brojevi iz kojih je limit izračunat (operativni čl. 20 st. 2, čl. 25 st. 2 t. 6). */
+    cinioci: { razmena: number; lica: number; licaPre: number; ponudjaci: number; ponudjaciPre: number; sidro: number };
     potvrdjenoOperativno: number;
     prethodni: { datum: string; limit: number; trazeno: number; evidentirano: number; koeficijent: number }[];
   };
@@ -150,6 +152,15 @@ export default function ZadatakZaUcesnike({ oglasId, aktivan, podaci }: { oglasI
       <Kartica as="section">
         <NaslovSekcije>{t("uc_limit")}</NaslovSekcije>
         <p className="mt-1 text-sm text-kolo-muted">{t("uc_limit_tekuci", { limit: broj(podaci.limit.limit), potvrdjeno: broj(podaci.limit.potvrdjenoOperativno) })}</p>
+        {/* Čl. 25 st. 2 t. 6: učesnici vide i brojeve iz kojih je limit izračunat (čl. 20 st. 2). */}
+        <p className="mt-1 text-xs text-kolo-muted">{t("uc_limit_cinioci", {
+          razmena: broj(podaci.limit.cinioci.razmena),
+          lica: broj(podaci.limit.cinioci.lica),
+          licaPre: broj(podaci.limit.cinioci.licaPre),
+          ponudjaci: broj(podaci.limit.cinioci.ponudjaci),
+          ponudjaciPre: broj(podaci.limit.cinioci.ponudjaciPre),
+          sidro: podaci.limit.cinioci.sidro.toLocaleString(intlTag(locale), { minimumFractionDigits: 2, maximumFractionDigits: 2 }),
+        })}</p>
         {podaci.limit.prethodni.length > 0 && (
           <ul className="mt-2 space-y-1 text-xs text-kolo-muted">
             {podaci.limit.prethodni.map((d) => (

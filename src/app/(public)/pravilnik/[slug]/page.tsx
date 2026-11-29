@@ -198,19 +198,21 @@ const PRAVILNICI: Record<string, { fajl: string; verzija: string }> = {
   "operativni": {
   // 4.5.9 — čl. 27 st. 6 (R-02): odbrana više ne pobija samo pojam „naknade" nego
   // nabraja elemente pojma prihoda koji nedostaju.
-    fajl: "operativni_5_1_2.md",
-    verzija: "5.1.2",
+  // 5.2.0 — čl. 20: dnevni limit po formuli iz razmene (odluka vlasnika 29.11.2026),
+  // umesto 10% ukupnog broja POEN-a; čl. 25: učesnici vide brojeve iz kojih je izračunat.
+    fajl: "operativni_5_2_0.md",
+    verzija: "5.2.0",
   },
   // 4.4.5 — osnov gornje granice (čl. 5): utrošena sopstvena sredstva i vreme, uz
   // aritmetički razlog zašto taj rad operativni kanal ne može da evidentira (limit
-  // je 10% opticaja, a opticaj je bio nula). Čl. 8 više ne tvrdi da udeo opada —
+  // se od seta 5.2.0 računa iz razmene, a razmene pre platforme nije bilo). Čl. 8 više ne tvrdi da udeo opada —
   // opada uticaj JEDNOG koraka, a zbirni udeo stoji na ~19–24%. Čl. 4: rezultat
   // ulazi u zajedničko dobro pod licencama iz Glave II.
   "osnivacki": {
   // 4.5.9 — čl. 4 (R-02): osnivački rad nije naručen posao ni ugovor o delu.
   // Jedini kanal koji sam sebe u aktu naziva radom, pa mu je odbrana bila nužna.
-    fajl: "osnivacki_5_1_2.md",
-    verzija: "5.1.2",
+    fajl: "osnivacki_5_2_0.md",
+    verzija: "5.2.0",
   },
   // 4.4.6 — statutarni osnov (čl. 2), dinamičan sastav bez imenovanja (čl. 4),
   // sprovođenje odluke aktom UO (čl. 17), izmenu pravilnika donosi UO (čl. 23).
