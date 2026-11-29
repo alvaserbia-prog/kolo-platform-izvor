@@ -6,6 +6,7 @@ import { intlTag } from "@/lib/format";
 import { useTranslations, useLocale } from "next-intl";
 import Pseudonim from "@/components/Pseudonim";
 import { profilHref } from "@/lib/profil-link";
+import { izAdmina } from "@/lib/povratak-admin";
 import { useStanjeUAdresi } from "@/hooks/useStanjeUAdresi";
 import { KLASE_TABELE, KLASE_ZAGLAVLJA, KLASE_REDA, klaseTh, klaseTd } from "./tabela";
 import { klaseKartice } from "@/components/ui/Kartica";
@@ -363,7 +364,7 @@ export default function AktivnostTab() {
                               {formatSat(r.createdAt, locale)}
                             </span>
                             <Link
-                              href={r.putanja}
+                              href={r.putanja.startsWith("/pijaca/") ? izAdmina(r.putanja) : r.putanja}
                               className="font-mono text-xs text-kolo-green-700 hover:underline break-all"
                             >
                               {r.putanja}

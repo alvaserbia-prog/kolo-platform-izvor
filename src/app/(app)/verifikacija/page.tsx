@@ -211,7 +211,6 @@ export default async function VerifikacijaPage() {
     ko: t(`krug_${k}_ko`),
     ulaz: t(`krug_${k}_ulaz`, brojevi),
     otvara: t(`krug_${k}_otvara`),
-    ...(k === "bez_potvrde" ? { napomena: t("krug_bez_potvrde_napomena") } : {}),
   }));
   const dugmad =
     tvojKrug === "korisnik"
@@ -231,7 +230,6 @@ export default async function VerifikacijaPage() {
       <NaslovStranice
         varijanta="istaknuto"
         naslov={t("page_naslov")}
-        opis={t("zaglavlje_opis")}
         brojke={[
           ...(mojVerifikator
             ? [{
@@ -259,7 +257,6 @@ export default async function VerifikacijaPage() {
             nazad: t("krugovi_nazad"),
             koJeTo: t("krugovi_ko_je_to"),
             kakoSeUlazi: t("krugovi_kako_se_ulazi"),
-            staSeOtvara: t("krugovi_sta_se_otvara"),
           }}
         />
       </NaslovStranice>

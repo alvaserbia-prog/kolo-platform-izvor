@@ -5,7 +5,8 @@ import { MAX_MESTA_OGLASA, mestaOglasa } from "@/lib/mesta-pravila";
 import { NOVIH_RAZGOVORA_DNEVNO } from "@/lib/nov-clan-pravila";
 import { useState, useRef, useEffect } from "react";
 import { intlTag } from "@/lib/format";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
+import { IZ_ADMINA } from "@/lib/povratak-admin";
 import { useTranslations, useLocale } from "next-intl";
 import Link from "next/link";
 import Image from "next/image";
@@ -124,6 +125,10 @@ export default function OglasDetalj({
   const t = useTranslations("pijaca");
   const tc = useTranslations("common");
   const router = useRouter();
+  const tAdmin = useTranslations("admin");
+  // Otvoren iz admin panela (`?iz=admin`): strelica vraća u panel, na isti tab i
+  // filter (odluka vlasnika 29.11.2026); bez istorije (nova kartica) vodi na /admin.
+  const izAdminPanela = useSearchParams().get("iz") === IZ_ADMINA;
   const [activeSlika, setActiveSlika] = useState(0);
   // Slika koja nije stigla se ne crta kao polomljena ikonica sa `alt` tekstom —
   // detalj tada izgleda kao oglas bez slike.
@@ -204,7 +209,11 @@ export default function OglasDetalj({
     <Stranica sirina="uska">
       {/* „← Pijaca" (`nazad_pijaca` = strelica + `naslov`); strelicu dodaje NaslovStranice. */}
       <NaslovStranice
-        nazad={{ href: "/pijaca", oznaka: t("naslov") }}
+        nazad={
+          izAdminPanela
+            ? { onClick: () => (window.history.length > 1 ? router.back() : router.push("/admin")), oznaka: tAdmin("panel_naslov") }
+            : { href: "/pijaca", oznaka: t("naslov") }
+        }
         naslov={oglas.title}
         radnja={<PodeliOglas naslov={oglas.title} />}
       />

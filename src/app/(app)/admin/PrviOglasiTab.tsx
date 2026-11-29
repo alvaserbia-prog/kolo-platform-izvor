@@ -17,6 +17,7 @@ import { useState, useEffect, useCallback } from "react";
 import { intlTag } from "@/lib/format";
 import { useLocale, useTranslations } from "next-intl";
 import Link from "next/link";
+import { izAdmina } from "@/lib/povratak-admin";
 import Image from "next/image";
 import Pseudonim from "@/components/Pseudonim";
 import { profilHref } from "@/lib/profil-link";
@@ -179,7 +180,7 @@ export default function PrviOglasiTab({ onDone }: { onDone?: () => void }) {
                 {/* Sličica vodi na sam oglas — odluka se ne donosi po naslovu. */}
                 {s.oglas && s.oglas.brojSlika > 0 ? (
                   <Link
-                    href={`/pijaca/${s.oglas.id}`}
+                    href={izAdmina(`/pijaca/${s.oglas.id}`)}
                     className="shrink-0 relative w-24 h-24 rounded-lg overflow-hidden bg-kolo-bg"
                   >
                     <Image
@@ -201,7 +202,7 @@ export default function PrviOglasiTab({ onDone }: { onDone?: () => void }) {
                     <div className="min-w-0">
                       {s.oglas ? (
                         <Link
-                          href={`/pijaca/${s.oglas.id}`}
+                          href={izAdmina(`/pijaca/${s.oglas.id}`)}
                           className="text-sm font-semibold text-kolo-green-700 hover:underline"
                         >
                           {s.oglas.title}
@@ -292,7 +293,7 @@ export default function PrviOglasiTab({ onDone }: { onDone?: () => void }) {
                       </button>
                       {s.oglas && (
                         <Link
-                          href={`/pijaca/${s.oglas.id}`}
+                          href={izAdmina(`/pijaca/${s.oglas.id}`)}
                           className={klaseDugmeta({ varijanta: "sekundarno", velicina: "sm" })}
                         >
                           Otvori oglas →

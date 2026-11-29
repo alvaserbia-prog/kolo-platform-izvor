@@ -15,6 +15,7 @@ import { useState, useEffect, useCallback } from "react";
 import { intlTag } from "@/lib/format";
 import { useLocale, useTranslations } from "next-intl";
 import Link from "next/link";
+import { izAdmina } from "@/lib/povratak-admin";
 import Pseudonim from "@/components/Pseudonim";
 import { useStanjeUAdresi } from "@/hooks/useStanjeUAdresi";
 import { OBRAZLOZENJE_TRGOVINA_POENOM } from "@/lib/moderacija";
@@ -210,7 +211,7 @@ export default function PijacaTab() {
             <div key={o.id} className={`${klaseKartice({ padding: "sm" })} space-y-3`}>
               <div className="flex items-start justify-between gap-4">
                 <div className="min-w-0">
-                  <Link href={`/pijaca/${o.id}`} className="text-sm font-semibold text-kolo-green-700 hover:underline">
+                  <Link href={izAdmina(`/pijaca/${o.id}`)} className="text-sm font-semibold text-kolo-green-700 hover:underline">
                     {o.title}
                   </Link>
                   <div className="text-xs text-kolo-muted mt-0.5">

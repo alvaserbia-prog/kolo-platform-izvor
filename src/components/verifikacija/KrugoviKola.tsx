@@ -29,7 +29,6 @@ export type Krug = {
   ko: string;
   ulaz: string;
   otvara: string;
-  napomena?: string;
 };
 
 export type Dugme = { tekst: string; href: string };
@@ -223,7 +222,6 @@ export default function KrugoviKola({
     nazad: string;
     koJeTo: string;
     kakoSeUlazi: string;
-    staSeOtvara: string;
   };
 }) {
   const [izabran, setIzabran] = useState<KodKruga | null>(null);
@@ -258,11 +256,8 @@ export default function KrugoviKola({
               <span className="font-semibold text-white">{tekstovi.kakoSeUlazi}</span> {krug.ulaz}
             </p>
             <p className="mt-1 text-sm leading-relaxed text-white/90">
-              <span className="font-semibold text-white">{tekstovi.staSeOtvara}</span> {krug.otvara}
+              {krug.otvara}
             </p>
-            {krug.napomena && (
-              <p className="mt-2 rounded-kontrola bg-white/10 px-3 py-2 text-xs leading-relaxed text-white/90">{krug.napomena}</p>
-            )}
           </>
         ) : (
           <>

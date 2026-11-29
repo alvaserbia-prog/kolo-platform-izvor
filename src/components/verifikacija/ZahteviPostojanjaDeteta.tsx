@@ -110,7 +110,6 @@ export default function ZahteviPostojanjaDeteta() {
         </ul>
       )}
 
-      <p className="mt-3 text-xs text-kolo-muted">{t("zahtevi_napomena")}</p>
       {poruka && (
         <Obavestenje vrsta={poruka.greska ? "greska" : "uspeh"} className="mt-2">{poruka.tekst}</Obavestenje>
       )}
