@@ -269,7 +269,7 @@ export default function VauceriKlijent({ mojaLokacija = null }: { mojaLokacija?:
               opis={t("dostupni_prazno_opis")}
             />
           ) : (
-            <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+            <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-2">
               {prikazani.map((d) => (
                 <Tiket
                   key={d.id}
@@ -313,7 +313,7 @@ export default function VauceriKlijent({ mojaLokacija = null }: { mojaLokacija?:
               }
             />
           ) : (
-            <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+            <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-2">
               {vauceri.map((v) => {
                 const vazi = v.status === "DODELJEN";
                 return (
@@ -496,6 +496,23 @@ function Pin() {
 }
 
 /**
+ * Mesto logotipa kad pokrovitelj logotip nije priložio (logotip nije obavezan): početno
+ * slovo naziva, iste veličine kao logotip, da svaki vaučer ima isti oblik. Nije logotip
+ * ni link — samo drži raspored.
+ */
+function ZnakPokrovitelja({ naziv }: { naziv: string }) {
+  const slovo = naziv.trim().charAt(0).toLocaleUpperCase("sr") || "·";
+  return (
+    <span
+      aria-hidden="true"
+      className="flex size-12 shrink-0 items-center justify-center rounded-lg border border-kolo-border bg-kolo-green-50 text-lg font-bold text-kolo-green-700"
+    >
+      {slovo}
+    </span>
+  );
+}
+
+/**
  * Vaučer kao tiket (flajer za firme i gazdinstva), u dva dela: gore, krupno, logotip
  * i naziv pokrovitelja, dobro, mesto i pečati preko cele širine; pa isprekidana linija
  * sa isečenim krajevima; dole tri kolone — ikona, broj POEN-a i dno (preostalo i rok).
@@ -534,15 +551,19 @@ function Tiket({
       {...(onClick ? { type: "button" as const, onClick } : {})}
       className={`${klaseKartice({ padding: "nema", link: Boolean(onClick) })} relative flex w-full flex-col overflow-hidden text-left`}
     >
-      {/* Gore, krupno: logotip i naziv pokrovitelja, pa dobro, mesto i pečati (odluka vlasnika 28.11.2026). */}
+      {/* Gore, krupno: logotip i naziv pokrovitelja, pa dobro, mesto i pečati (odluka vlasnika 28.11.2026).
+          🔴 Stalan oblik (odluka vlasnika 29.11.2026): svaki vaučer je iste visine i isprekidana
+          linija je na istom mestu — mesto za logotip postoji uvek (bez logotipa stoji početno
+          slovo naziva), naziv pokrovitelja i dobro imaju prostor za dva reda, a donji deo ima
+          stalnu visinu. Inače bi se kartica sa kraćim tekstom razvukla dole, uz susednu. */}
       <div className="flex min-w-0 flex-col gap-1.5 px-4 py-3">
-        <div className="flex min-w-0 items-center gap-3">
-          {logoUrl && <LogotipPokrovitelja url={logoUrl} velicina={48} />}
+        <div className="flex h-12 min-w-0 items-center gap-3">
+          {logoUrl ? <LogotipPokrovitelja url={logoUrl} velicina={48} /> : <ZnakPokrovitelja naziv={pokrovitelj} />}
           <span className="line-clamp-2 min-w-0 text-base font-semibold leading-snug text-kolo-green-700">{pokrovitelj}</span>
         </div>
-        <h3 className="line-clamp-2 text-lg font-semibold leading-snug text-kolo-text">{opis}</h3>
+        <h3 className="line-clamp-2 min-h-[3.1rem] text-lg font-semibold leading-snug text-kolo-text">{opis}</h3>
         {/* Mesto levo, pečati („još 1”, „NOVO”) desno u istom redu, da ne zauzimaju poseban red. */}
-        <div className="flex min-w-0 items-center justify-between gap-2">
+        <div className="flex h-6 min-w-0 items-center justify-between gap-2">
           <p className="min-w-0 truncate text-sm text-kolo-muted">
             {mesto}
             {km !== null && <span className="ml-1 font-medium text-kolo-green-700">· ~{km} km</span>}
@@ -555,17 +576,18 @@ function Tiket({
         <span className="absolute -left-3 -top-[13px] size-6 rounded-full border border-kolo-border bg-kolo-bg" />
         <span className="absolute -right-3 -top-[13px] size-6 rounded-full border border-kolo-border bg-kolo-bg" />
       </div>
-      <div className="flex min-w-0 flex-1">
+      {/* Donji deo stalne visine — polje sa ikonom se ne razvlači. */}
+      <div className="flex h-16 min-w-0">
         {/* Sa brojem POEN-a tri kolone: ruka levo, POEN u sredini, ostalo desno (odluka vlasnika 28.11.2026). */}
-        <div className={`flex shrink-0 items-center justify-center py-4 ${poen ? "w-14 sm:w-16" : "w-24 sm:w-28"} ${tamno ? "bg-kolo-green-700 text-white" : "bg-kolo-gold-100 text-kolo-green-700"}`}>
-          <IkonaVaucera ikona={ikona} velicina={poen ? 36 : 48} />
+        <div className={`flex shrink-0 items-center justify-center ${poen ? "w-14 sm:w-16" : "w-24 sm:w-28"} ${tamno ? "bg-kolo-green-700 text-white" : "bg-kolo-gold-100 text-kolo-green-700"}`}>
+          <IkonaVaucera ikona={ikona} velicina={poen ? 32 : 40} />
         </div>
         {poen && (
-          <div className="flex w-20 shrink-0 items-center justify-center border-r border-kolo-border px-2 py-4 sm:w-24">
+          <div className="flex w-20 shrink-0 items-center justify-center border-r border-kolo-border px-2 sm:w-24">
             <span className="text-center text-base font-bold leading-tight text-kolo-green-700">{poen}</span>
           </div>
         )}
-        <div className="flex min-w-0 flex-1 items-center justify-between gap-2 p-4">{dno}</div>
+        <div className="flex min-w-0 flex-1 items-center justify-between gap-2 px-4">{dno}</div>
       </div>
     </Omot>
   );
