@@ -47,7 +47,14 @@ function formatPreostalo(sekundi: number): string {
   if (m > 0) return `${m}m ${String(s).padStart(2, "0")}s`;
   return `${s}s`;
 }
-export default function MojQrKod({ zaClanaBezPotvrde = false }: { zaClanaBezPotvrde?: boolean } = {}) {
+export default function MojQrKod({
+  zaClanaBezPotvrde = false,
+  uProzoru = false,
+}: {
+  zaClanaBezPotvrde?: boolean;
+  /** U prozoru („Pokaži svoj kod" iz zaglavlja Potvrda): kod se pravi odmah, bez kartice i naslova (naslov nosi prozor). */
+  uProzoru?: boolean;
+} = {}) {
   const t = useTranslations("verifikacija");
   const router = useRouter();
   // `update()` forsira refetch JWT-a iz baze (auth.ts preskače 5-min interval na
@@ -89,6 +96,16 @@ export default function MojQrKod({ zaClanaBezPotvrde = false }: { zaClanaBezPotv
       setLoading(false);
     }
   }
+
+  // U prozoru se kod pravi čim se prozor otvori — dugme „Pokaži svoj kod" ne vodi
+  // na drugo dugme (odluka vlasnika 29.11.2026).
+  const pokrenutoRef = useRef(false);
+  useEffect(() => {
+    if (!uProzoru || pokrenutoRef.current) return;
+    pokrenutoRef.current = true;
+    void generisi();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [uProzoru]);
 
   useEffect(() => {
     if (!token) return;
@@ -167,13 +184,9 @@ export default function MojQrKod({ zaClanaBezPotvrde = false }: { zaClanaBezPotv
     );
   }
 
-  return (
-    <Kartica padding="lg">
-      <div className="mb-4">
-        <NaslovSekcije>{t("qr_naslov")}</NaslovSekcije>
-      </div>
-
-      {!token && (
+  const sadrzaj = (
+    <>
+      {!token && !uProzoru && (
         <>
           <p className="text-sm text-kolo-muted mb-3">
             {zaClanaBezPotvrde ? t("qr_uputstvo_bez_potvrde") : t("qr_uputstvo")}
@@ -184,13 +197,15 @@ export default function MojQrKod({ zaClanaBezPotvrde = false }: { zaClanaBezPotv
         </>
       )}
 
+      {!token && uProzoru && !error && <p className="text-sm text-kolo-muted">{t("qr_generisem")}</p>}
+
       {token && !istekao && (
         <div className="space-y-3">
           <div className="text-sm text-kolo-muted">
             {t("qr_vazi_jos")} <span className="font-mono font-semibold">{formatPreostalo(preostalo)}</span>
           </div>
           <div className="flex justify-center bg-white p-4 rounded-kontrola border border-kolo-border">
-            <QRCodeSVG value={token.token} size={200} />
+            <QRCodeSVG value={token.token} size={uProzoru ? 160 : 200} />
           </div>
           <div className="text-center">
             <div className="text-xs text-kolo-muted">{t("qr_ili_broj")}</div>
@@ -209,6 +224,17 @@ export default function MojQrKod({ zaClanaBezPotvrde = false }: { zaClanaBezPotv
       )}
 
       {error && <Obavestenje vrsta="greska" className="mt-3">{error}</Obavestenje>}
+    </>
+  );
+
+  if (uProzoru) return <div className="space-y-3">{sadrzaj}</div>;
+
+  return (
+    <Kartica padding="lg">
+      <div className="mb-4">
+        <NaslovSekcije>{t("qr_naslov")}</NaslovSekcije>
+      </div>
+      {sadrzaj}
     </Kartica>
   );
 }

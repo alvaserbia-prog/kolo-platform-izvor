@@ -1,7 +1,9 @@
 "use client";
 
 import { useState, type KeyboardEvent } from "react";
+import Link from "next/link";
 import { klaseDugmeta } from "@/components/ui/Dugme";
+import PokaziKodDugme from "./PokaziKodDugme";
 
 /**
  * Krugovi Kola u zelenom zaglavlju stranice Potvrde (odluka vlasnika 29.11.2026).
@@ -31,7 +33,8 @@ export type Krug = {
   otvara: string;
 };
 
-export type Dugme = { tekst: string; href: string };
+/** Dugme sledećeg koraka: veza na stranicu, ili „Pokaži svoj kod" koji otvara kod u prozoru. */
+export type Dugme = { tekst: string; href: string } | { tekst: string; pokaziKod: { zaClanaBezPotvrde: boolean } };
 
 const SLOJEVI = ["fill-white/5", "fill-white/10", "fill-white/15", "fill-white/25"];
 
@@ -219,11 +222,10 @@ export default function KrugoviKola({
     oznaka: string;
     tiSiOvde: string;
     savet: string;
-    nazad: string;
   };
 }) {
   // Tvoj krug je otvoren od početka, sa sledećim korakom na kraju opisa; klik na drugi
-  // krug pokazuje njega, a „nazad" vraća na tvoj (odluka vlasnika 29.11.2026).
+  // krug pokazuje njega, a klik na tvoj krug vraća na tvoj (odluka vlasnika 29.11.2026).
   const [izabran, setIzabran] = useState<KodKruga>(tvoj);
   const krug = krugovi.find((k) => k.kod === izabran) ?? krugovi.find((k) => k.kod === tvoj);
   const svoj = izabran === tvoj;
@@ -251,28 +253,28 @@ export default function KrugoviKola({
             <p className="mt-2 text-sm leading-relaxed text-white/90">{krug.ko}</p>
             {!svoj && <p className="mt-2 text-sm leading-relaxed text-white/90">{krug.ulaz}</p>}
             <p className="mt-2 text-sm leading-relaxed text-white/90">{krug.otvara}</p>
-            {svoj ? (
-              // Sledeći korak je poslednji stav opisa tvog kruga, sa dugmadima — bez
-              // zasebnog polja „Šta još možeš" (odluka vlasnika 29.11.2026).
+            {/* Sledeći korak je poslednji stav opisa tvog kruga, sa dugmadima — bez
+                zasebnog polja „Šta još možeš" (odluka vlasnika 29.11.2026). Veze „nazad
+                na svoj krug" nema: tvoj krug se vraća klikom na njega. */}
+            {svoj &&
               sledece && (
                 <>
                   <p className="mt-2 text-sm leading-relaxed text-white">{sledece.tekst}</p>
                   {sledece.dugmad.length > 0 && (
                     <div className="mt-3 flex flex-wrap justify-center gap-2">
-                      {sledece.dugmad.map((d) => (
-                        <a key={d.href} href={d.href} className={klaseDugmeta({ varijanta: "sekundarno" })}>
-                          {d.tekst}
-                        </a>
-                      ))}
+                      {sledece.dugmad.map((d) =>
+                        "pokaziKod" in d ? (
+                          <PokaziKodDugme key="kod" tekst={d.tekst} zaClanaBezPotvrde={d.pokaziKod.zaClanaBezPotvrde} />
+                        ) : (
+                          <Link key={d.href} href={d.href} className={klaseDugmeta({ varijanta: "sekundarno" })}>
+                            {d.tekst}
+                          </Link>
+                        ),
+                      )}
                     </div>
                   )}
                 </>
-              )
-            ) : (
-              <button type="button" onClick={() => setIzabran(tvoj)} className="mt-3 min-h-10 text-xs text-white/75 underline">
-                {tekstovi.nazad}
-              </button>
-            )}
+              )}
           </div>
         )}
       </div>

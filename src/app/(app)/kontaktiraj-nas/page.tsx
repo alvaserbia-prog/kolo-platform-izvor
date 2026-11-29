@@ -73,26 +73,19 @@ export default async function KontaktirajNasPage({
 
   return (
     <Stranica className="py-6">
-      <div className="space-y-2">
-        <NaslovStranice
-          naslov={radiPotvrde ? t("naslov_potvrda") : t("naslov")}
-          opis={
-            radiPotvrde ? (
-              t("uvod_potvrda")
-            ) : osnov === "ZAHTEV" ? (
-              t("uvod")
-            ) : (
-              <>
-                {t(`osnov_${osnov.toLowerCase()}`)} {t("uvod_osnov")}
-              </>
-            )
-          }
-        />
-      </div>
+      <NaslovStranice
+        naslov={radiPotvrde ? t("naslov_potvrda") : t("naslov")}
+        opis={
+          radiPotvrde
+            ? t("uvod_potvrda")
+            : osnov === "ZAHTEV"
+              ? t("uvod")
+              : `${t(`osnov_${osnov.toLowerCase()}`)} ${t("uvod_osnov")}`
+        }
+      />
       {/* Ko je već na spisku prvo vidi karticu stanja (od kada je na spisku i do kada
-          ga član Kola zove); obrazac se otvara tek na „Izmeni podatke". Obavezno
-          obaveštenje pre ulaska (dokaz stvarnosti čl. 9 st. 1) stoji iznad obrasca
-          kad god je obrazac otvoren — i pri izmeni, jer se pristanak daje ponovo. */}
+          ga zovu); obrazac se otvara tek na „Izmeni podatke". Obaveštenje pre ulaska
+          (dokaz stvarnosti čl. 9 st. 1) obrazac nosi sam, uz kućicu pristanka. */}
       <KontaktObrazac
         osnov={osnov}
         pocetno={{
@@ -107,12 +100,6 @@ export default async function KontaktirajNasPage({
         naSpiskuOd={moj?.createdAt ?? null}
         upisnikZrna={upisnikZrna}
         otvoriIzmenu={izmena}
-        obavestenje={
-          <div className="space-y-2">
-            <p className="text-sm text-kolo-text">{radiPotvrde ? t("obavestenje_potvrda") : t("obavestenje")}</p>
-            <p className="text-xs text-kolo-muted">{t("ne_potvrdjuje")}</p>
-          </div>
-        }
       />
     </Stranica>
   );

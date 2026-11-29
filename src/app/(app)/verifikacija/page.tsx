@@ -49,7 +49,7 @@ import { klaseDugmeta } from "@/components/ui/Dugme";
 import Kartica from "@/components/ui/Kartica";
 import NaslovSekcije from "@/components/ui/NaslovSekcije";
 import Stranica from "@/components/ui/Stranica";
-import KrugoviKola, { type KodKruga, type Krug } from "@/components/verifikacija/KrugoviKola";
+import KrugoviKola, { type Dugme, type KodKruga, type Krug } from "@/components/verifikacija/KrugoviKola";
 import { MINIMUM_POEN_ZA_UPIS_ZRNA } from "@/lib/protokol/zrno";
 import { PRAG_FAZE_2_POEN } from "@/lib/protokol/faza-sistema";
 import { DANA_U_KOLU_ZA_RAZGOVOR } from "@/lib/potvrda-clana-pravila";
@@ -217,11 +217,14 @@ export default async function VerifikacijaPage() {
     ulaz: t(`krug_${k}_ulaz`, brojevi),
     otvara: t(`krug_${k}_otvara`),
   }));
-  const dugmad =
+  // Dugmad rade na mestu (odluka vlasnika 29.11.2026): „Pokaži svoj kod" otvara kod u
+  // prozoru, a „Želim da me neko nazove" vodi pravo na obrazac — ne spuštaju niz stranicu.
+  // Članu bez potvrde koji još ne ispunjava uslov obrazac vraća na `#nazove`, gde piše koji.
+  const dugmad: Dugme[] =
     tvojKrug === "korisnik"
-      ? [{ tekst: t("zaglavlje_pokazi_kod"), href: "#moj-kod" }, { tekst: t("krugovi_dugme_nazove"), href: "#nazove" }]
+      ? [{ tekst: t("zaglavlje_pokazi_kod"), pokaziKod: { zaClanaBezPotvrde: false } }, { tekst: t("krugovi_dugme_nazove"), href: "/kontaktiraj-nas" }]
       : tvojKrug === "bez_potvrde"
-        ? [{ tekst: t("zaglavlje_pokazi_kod"), href: "#moj-kod" }, { tekst: t("krugovi_dugme_nazove_potvrda"), href: "#nazove" }]
+        ? [{ tekst: t("zaglavlje_pokazi_kod"), pokaziKod: { zaClanaBezPotvrde: true } }, { tekst: t("krugovi_dugme_nazove_potvrda"), href: "/kontaktiraj-nas" }]
         : tvojKrug === "clan"
           ? [{ tekst: t("krugovi_dugme_zrno"), href: "/zrno" }]
           : [];
@@ -261,7 +264,6 @@ export default async function VerifikacijaPage() {
             oznaka: t("krugovi_oznaka"),
             tiSiOvde: t("krugovi_ti_si_ovde"),
             savet: t("krugovi_savet"),
-            nazad: t("krugovi_nazad"),
           }}
         />
       </NaslovStranice>

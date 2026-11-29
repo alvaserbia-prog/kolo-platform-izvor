@@ -125,31 +125,10 @@ function NavIkona({ href, mali }: { href: string; mali?: boolean }) {
   }
 }
 
-function NavLink({ href, label, broj, hitno = 0, aktivan, zakljucano, opisZakljucano, uvuceno, onClick }: {
-  href: string; label: string; broj: number; hitno?: number; aktivan: boolean; zakljucano?: boolean; opisZakljucano?: string; uvuceno?: boolean; onClick?: () => void;
+function NavLink({ href, label, broj, hitno = 0, aktivan, uvuceno, onClick }: {
+  href: string; label: string; broj: number; hitno?: number; aktivan: boolean; uvuceno?: boolean; onClick?: () => void;
 }) {
   const uvlaka = uvuceno ? "pl-6" : "px-3";
-  // Zaključana stavka (korisniku, odluka vlasnika 22.10.2026): vidi se, zasivljena
-  // je i nosi katanac, a vodi na Potvrde — tamo piše kako se ulazi u Kolo. Pravo
-  // pristupa i dalje sprovodi server; ovo je samo putokaz.
-  if (zakljucano) {
-    return (
-      <Link
-        href="/verifikacija"
-        onClick={onClick}
-        title={opisZakljucano}
-        aria-label={`${label} — ${opisZakljucano}`}
-        className={`group relative flex items-center gap-2.5 ${uvlaka} pr-3 py-2 rounded-kontrola text-base font-medium text-white/40 hover:bg-white/5 hover:text-white/60 transition-all duration-150`}
-      >
-        <span className="shrink-0 opacity-60"><NavIkona href={href} mali={uvuceno} /></span>
-        <span className="flex-1 truncate">{label}</span>
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="shrink-0">
-          <rect x="4" y="11" width="16" height="10" rx="2" />
-          <path d="M8 11V7a4 4 0 0 1 8 0v4" />
-        </svg>
-      </Link>
-    );
-  }
   return (
     <Link
       href={href}
@@ -179,18 +158,16 @@ function IkonaGrupe({ vrsta }: { vrsta: "zajednica" | "zajednicko_dobro" }) {
     : <svg {...p}><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z" /><path d="m3.3 7 8.7 5 8.7-5" /><path d="M12 22V12" /></svg>;
 }
 
-type Stavka = { href: string; label: string; zakljucano?: boolean };
+type Stavka = { href: string; label: string };
 
 // Padajuća grupa — red sa strelicom otvara i zatvara stavke. Sama je otvorena
 // kad je tekuća ruta jedna od njenih stavki; zatvorena nosi zbirni badge.
-// Zaključane stavke ostaju u grupi (korisnik ih vidi čim je otvori).
-function PadajucaGrupa({ label, vrsta, links, badge, pathname, opisZakljucano, onLinkClick }: {
+function PadajucaGrupa({ label, vrsta, links, badge, pathname, onLinkClick }: {
   label: string;
   vrsta: "zajednica" | "zajednicko_dobro";
   links: Stavka[];
   badge: Record<string, number>;
   pathname: string;
-  opisZakljucano: string;
   onLinkClick?: () => void;
 }) {
   const nekiAktivan = links.some((l) => jeAktivan(pathname, l.href));
@@ -229,15 +206,13 @@ function PadajucaGrupa({ label, vrsta, links, badge, pathname, opisZakljucano, o
       >
         <div className="overflow-hidden">
           <div className="space-y-0.5">
-            {links.map(({ href, label: l, zakljucano: z }) => (
+            {links.map(({ href, label: l }) => (
               <NavLink
                 key={href}
                 href={href}
                 label={l}
                 broj={badge[href] ?? 0}
                 aktivan={jeAktivan(pathname, href)}
-                zakljucano={z}
-                opisZakljucano={opisZakljucano}
                 uvuceno
                 onClick={onLinkClick}
               />
@@ -286,18 +261,20 @@ function SidebarContent({
 
   type Grupa = { label?: string; padajuca?: "zajednica" | "zajednicko_dobro"; links: Stavka[] };
 
-  // Korisniku su ove stavke vidljive, ali zaključane (Uslovi čl. 14 st. 4, Pravilnik
-  // čl. 28 st. 2): vaučeri, ZRNO, programi, nabavka i zadruga otvaraju se tek kad
-  // uđe u Kolo. Operativni doprinos (Zadaci) NIJE zaključan: korisnik zadatke sme da
-  // pregleda, samo ne podnosi prijavu (Pravilnik o operativnom doprinosu čl. 9 st. 2;
-  // stranica mu sama ne nudi prijavu). Članu bez potvrde su sve otvorene (dokaz stvarnosti čl. 6 st. 1).
-  const zakljucano = !verified;
+  // Korisnik (nije u Kolu) dobija KRAĆI meni (odluka vlasnika 29.11.2026; ranije
+  // „isti kostur, zaključane stavke vidljive" iz 22.10.2026 time prestaje): bez
+  // ZRNA, zadruga i cele grupe „Zajedničko dobro" (Zadaci, Nabavke, Programi) —
+  // složene stvari se otvaraju tek kad uđe u Kolo. Vaučeri su mu OTVORENI za
+  // pregled: stranica sama kaže da vaučer uzima ko je u Kolu, a uzimanje odbija ruta.
+  // Pravo pristupa i dalje sprovodi server; meni je samo putokaz.
+  // Članu bez potvrde su sve stavke otvorene (dokaz stvarnosti čl. 6 st. 1).
+  const korisnik = !verified;
 
   // Zadružni admin (U2) dobija isti link; `/admin` ga vodi na ekran njegove zadruge.
   const adminGrupa: Grupa[] = isAdmin ? [{ links: [{ href: "/admin", label: t("admin") }] }] : [];
 
-  // Isti kostur za korisnika i za člana (odluka vlasnika, 22.10.2026): kad
-  // korisnik uđe u Kolo, meni se ne preslaže — samo se otključaju stavke.
+  // Redosled grupa je isti za korisnika i za člana; korisniku samo nedostaju
+  // stavke koje mu se otvaraju ulaskom u Kolo (gore).
   //  - Sistem: samostalna stavka odmah ispod Početne — pregled se gleda često.
   //  - Razmena: POEN, Pijaca, Vaučeri — ono što se radi svaki dan.
   //  - Zajednica (padajuća): oni koji su postali deo Kola i zajednice — gazdinstva,
@@ -313,8 +290,7 @@ function SidebarContent({
   //    ZRNO stoji uz čuvanje, ne uz dobra i sredstva (ZRNO nije ulaganje, čl. 27).
   //  - Zajedničko dobro (padajuća): ono što zajednica radi za sebe — Zadaci, Nabavke,
   //    Programi.
-  //  - „Nadzor" vidi samo čuvar Kola (`jeNadzornik`, dokaz čl. 23) — to nije
-  //    stavka koja se otključava ulaskom u Kolo, pa je ostali ne vide ni zaključanu.
+  //  - „Nadzor" vidi samo čuvar Kola (`jeNadzornik`, dokaz čl. 23).
   const grupe: Grupa[] = maloletan
     ? // Modul Deca — navigacija je KRAĆA VERZIJA, ne filtrirana. Filtrirana bi pri
       // svakoj budućoj izmeni tiho propuštala nove stavke detetu. Potvrde, ZRNO,
@@ -343,31 +319,33 @@ function SidebarContent({
         { label: t("grupa_razmena"), links: [
           { href: "/novcanik", label: t("novcanik") },
           { href: "/pijaca", label: t("pijaca") },
-          { href: "/vauceri", label: t("vauceri"), zakljucano },
+          { href: "/vauceri", label: t("vauceri") },
         ] },
         { label: t("grupa_zajednica"), padajuca: "zajednica", links: [
           { href: "/mapa", label: t("mapa") },
           { href: "/gazdinstva", label: t("gazdinstva") },
           { href: "/firme", label: t("firme") },
           // Zadruge su po lokalitetima (Pravilnik čl. 50, `docs/zadruge-model.md`).
-          { href: "/zadruge", label: t("zadruge"), zakljucano },
+          ...(korisnik ? [] : [{ href: "/zadruge", label: t("zadruge") }]),
         ] },
         { links: [{ href: "/podrzi-kolo", label: t("podrzi") }] },
         // Korisniku su u „Poverenju" dva puta: Potvrde („Moj kod") i „Želim da me
         // neko nazove" — ulaz na spisak za poziv (dokaz stvarnosti čl. 8, set 4.8.2).
         { label: t("grupa_poverenje"), links: [
           { href: "/verifikacija", label: t("verifikacija") },
-          ...(verified ? [] : [{ href: "/kontaktiraj-nas", label: t("kontaktiraj_nas") }]),
+          ...(korisnik ? [{ href: "/kontaktiraj-nas", label: t("kontaktiraj_nas") }] : []),
           ...(jeNadzornik ? [{ href: "/nadzor", label: t("nadzor") }] : []),
-          { href: "/zrno", label: t("zrno"), zakljucano },
+          ...(korisnik ? [] : [{ href: "/zrno", label: t("zrno") }]),
         ] },
-        { label: t("grupa_zajednicko_dobro"), padajuca: "zajednicko_dobro", links: [
-          { href: "/doprinos-oglasi", label: t("doprinos") },
-          // Registar predloga radi i pre ijedne nabavke — on je mapa rupa u
-          // zajednici (Pravilnik o projektima i kolektivnim nabavkama čl. 10).
-          { href: "/nabavke", label: t("nabavke"), zakljucano },
-          { href: "/programi", label: t("programi"), zakljucano },
-        ] },
+        ...(korisnik
+          ? []
+          : [{ label: t("grupa_zajednicko_dobro"), padajuca: "zajednicko_dobro" as const, links: [
+              { href: "/doprinos-oglasi", label: t("doprinos") },
+              // Registar predloga radi i pre ijedne nabavke — on je mapa rupa u
+              // zajednici (Pravilnik o projektima i kolektivnim nabavkama čl. 10).
+              { href: "/nabavke", label: t("nabavke") },
+              { href: "/programi", label: t("programi") },
+            ] }]),
         ...adminGrupa,
       ];
 
@@ -386,7 +364,6 @@ function SidebarContent({
                 links={grupa.links}
                 badge={badge}
                 pathname={pathname}
-                opisZakljucano={t("zakljucano")}
                 onLinkClick={onLinkClick}
               />
             ) : (<>
@@ -396,7 +373,7 @@ function SidebarContent({
               </p>
             )}
             <div className="space-y-0.5">
-              {grupa.links.map(({ href, label, zakljucano: z }) => (
+              {grupa.links.map(({ href, label }) => (
                 <NavLink
                   key={href}
                   href={href}
@@ -404,8 +381,6 @@ function SidebarContent({
                   broj={badge[href] ?? 0}
                   hitno={hitno[href] ?? 0}
                   aktivan={jeAktivan(pathname, href)}
-                  zakljucano={z}
-                  opisZakljucano={t("zakljucano")}
                   onClick={onLinkClick}
                 />
               ))}

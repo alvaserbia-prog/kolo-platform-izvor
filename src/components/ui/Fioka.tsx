@@ -51,7 +51,7 @@ export default function Fioka({
         aria-labelledby={`${id}-naslov`}
         tabIndex={-1}
         onClick={(e) => e.stopPropagation()}
-        className={`relative max-h-[92vh] w-full ${sirina === "sm" ? "max-w-sm" : "max-w-lg"} space-y-4 overflow-y-auto rounded-t-kartica bg-kolo-surface p-5 shadow-plutajuce outline-none sm:rounded-kartica`}
+        className={`relative max-h-[92vh] w-full ${sirina === "sm" ? "max-w-sm" : "max-w-lg"} space-y-4 overflow-y-auto rounded-t-kartica bg-kolo-surface p-5 text-kolo-text shadow-plutajuce outline-none sm:rounded-kartica`}
       >
         <div className="flex items-start justify-between gap-3">
           <h2 id={`${id}-naslov`} className="min-w-0 pt-1.5 text-lg font-semibold leading-snug text-kolo-text">
