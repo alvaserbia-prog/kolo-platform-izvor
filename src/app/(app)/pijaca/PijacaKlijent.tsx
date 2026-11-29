@@ -13,7 +13,7 @@ import { formatCenaGlavni, prikaziJedinicuCene } from "@/lib/cena-oglas";
 import { KATEGORIJE, kategorijaKljuc, kategorijaEmoji } from "@/lib/kategorije";
 import { koordinateZaMesto, udaljenostKm, type Koordinate } from "@/lib/udaljenost";
 import { mestaOglasa } from "@/lib/mesta-pravila";
-import { dogadjaj } from "@/lib/analitika";
+import { PISI_PARAM } from "@/lib/kontakt-oglas";
 import { klaseDugmeta } from "@/components/ui/Dugme";
 import { KLASE_UNOSA } from "@/components/ui/Polje";
 import Segmenti from "@/components/ui/Segmenti";
@@ -219,24 +219,15 @@ export default function PijacaKlijent({
   }, [listings, jePotraznja, selektovaneKat, pretraga, sort, minCena, maxCena, lokacijeIzabrane, samoDomace]);
 
   // Razmenu članovi dogovaraju međusobno (obligaciono pravo); Protokol ne posreduje.
-  // Pijaca samo povezuje kupca i prodavca — otvara 1-na-1 razgovor.
+  // Pijaca samo povezuje kupca i prodavca.
+  // 🔴 Dugme sa kartice NE otvara razgovor: vodi na stranicu oglasa sa otvorenim
+  // poljem za poruku (`?pisi=1`), gde razgovor nastaje tek sa prvom poslatom
+  // porukom (29.11.2026). Prazan razgovor oglašivaču ne šalje ni mejl ni obaveštenje.
   // useCallback: stabilna referenca → memo-izovane kartice se ne re-renderuju
   // samo zato što se roditelj iznova iscrtao.
-  const handleKontakt = useCallback(async (oglasId: string, sellerId: string) => {
+  const handleKontakt = useCallback((oglasId: string) => {
     setKontaktLoadingId(oglasId);
-    const res = await fetch("/api/poruke", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      // `oglasId` služi samo prikazu povoda u razgovoru (putanja doprinosa
-      // razmeni, koja je beležila upit, ukinuta je setom 4.8.0).
-      body: JSON.stringify({ userId: sellerId, oglasId }),
-    });
-    // Odbijen razgovor (npr. korisnik je danas već pokrenuo dozvoljen broj novih
-    // razgovora) vodi na detalj oglasa, gde stoji razlog — ne ćuti.
-    if (!res.ok) { setKontaktLoadingId(null); router.push(`/pijaca/${oglasId}`); return; }
-    dogadjaj("kontakt_oglasivaca", { izvor: "lista" });
-    const data = await res.json();
-    router.push(`/poruke?k=${data.konverzacijaId}`);
+    router.push(`/pijaca/${oglasId}?${PISI_PARAM}=1`);
   }, [router]);
 
   const brojAktivnihFiltera =
@@ -601,7 +592,7 @@ const OglasKartica = memo(function OglasKartica({
   deteSaRoditeljem: boolean;
   deteSmeSaOdraslima: boolean;
   kontaktLoading: boolean;
-  onKontakt: (oglasId: string, sellerId: string) => void;
+  onKontakt: (oglasId: string) => void;
   t: TFunction;
   prioritet: boolean;
   udaljenost: number | null;
@@ -727,7 +718,7 @@ const OglasKartica = memo(function OglasKartica({
             : prijavljen) ? (
             <button
               type="button"
-              onClick={() => onKontakt(oglas.id, oglas.sellerId)}
+              onClick={() => onKontakt(oglas.id)}
               disabled={kontaktLoading}
               className={`shrink-0 font-semibold text-white transition-colors disabled:opacity-60 ${
                 posmatracMaloletan

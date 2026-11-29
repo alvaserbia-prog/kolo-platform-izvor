@@ -42,6 +42,8 @@ import NaslovStranice from "@/components/ui/NaslovStranice";
 import Pecat from "@/components/ui/Pecat";
 import Stranica from "@/components/ui/Stranica";
 import PrepisPovodomOglasa from "./PrepisPovodomOglasa";
+import PushObavestenja from "@/components/PushObavestenja";
+import { PISI_PARAM } from "@/lib/kontakt-oglas";
 
 interface OglasProps {
   id: string;
@@ -138,6 +140,24 @@ export default function OglasDetalj({
   const [chatLoading, setChatLoading] = useState(false);
   const [kontaktGreska, setKontaktGreska] = useState("");
   const jePotraznja = oglas.tip === "POTRAZNJA";
+  // Kontakt sa oglasa (29.11.2026, odluka vlasnika): dugme otvara polje za poruku
+  // ovde, sa predloženim tekstom koji se menja; razgovor nastaje tek slanjem. Sa
+  // kartice Pijace se dolazi sa `?pisi=1`, pa je polje odmah otvoreno.
+  const pisiOdmah = useSearchParams().get(PISI_PARAM) === "1";
+  const [pisanje, setPisanje] = useState(pisiOdmah);
+  const [tekstPoruke, setTekstPoruke] = useState(() =>
+    posmatracMaloletan
+      ? t("kontakt_predlog_dete", { naslov: oglas.title })
+      : jePotraznja
+        ? t("kontakt_predlog_potraznja", { naslov: oglas.title })
+        : t("kontakt_predlog", { naslov: oglas.title }),
+  );
+  /** Id razgovora u koji je poruka otišla — posle slanja stoji potvrda. */
+  const [poslato, setPoslato] = useState<string | null>(null);
+  const poljePorukeRef = useRef<HTMLTextAreaElement>(null);
+  useEffect(() => {
+    if (pisanje && !poslato) poljePorukeRef.current?.focus();
+  }, [pisanje, poslato]);
 
   // Zabeleži pregled oglasa — jednom po pretraživaču dnevno, da povratak na
   // isti oglas ne naduvava brojač. Sopstvene preglede odbija server.
@@ -154,16 +174,23 @@ export default function OglasDetalj({
     void fetch(`/api/pijaca/${oglas.id}/pregled`, { method: "POST" }).catch(() => {});
   }, [oglas.id, oglas.isMine]);
 
-  async function handleKontakt() {
+  async function handlePosalji() {
+    const tekst = tekstPoruke.trim();
+    if (!tekst) {
+      setKontaktGreska(t("kontakt_poruka_prazna"));
+      return;
+    }
     setChatLoading(true);
     setKontaktGreska("");
     try {
+      // Razgovor i prva poruka nastaju ZAJEDNO: prazan razgovor oglašivaču ne
+      // šalje ni mejl ni obaveštenje (šest od trinaest razgovora od 25.10. do
+      // 29.11.2026 ostalo je bez ijedne poruke). `oglasId` daje karticu oglasa
+      // iznad prve poruke u razgovoru.
       const res = await fetch("/api/poruke", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        // `oglasId` služi samo prikazu povoda u razgovoru (putanja doprinosa
-        // razmeni, koja je beležila upit, ukinuta je setom 4.8.0). Razgovor se otvara i bez njega.
-        body: JSON.stringify({ userId: oglas.sellerId, oglasId: oglas.id }),
+        body: JSON.stringify({ userId: oglas.sellerId, oglasId: oglas.id, tekst }),
       });
       // Odbijen razgovor se kaže rečenicom servera (npr. dnevni broj novih
       // razgovora) — ranije je dugme samo ćutalo, pa je izgledalo kao da ne radi.
@@ -173,13 +200,20 @@ export default function OglasDetalj({
       }
       dogadjaj("kontakt_oglasivaca", { izvor: "oglas" });
       const data = await res.json();
-      router.push(`/poruke?k=${data.konverzacijaId}`);
+      setPoslato(data.konverzacijaId);
     } catch {
       setKontaktGreska(t("greska_generalna"));
     } finally {
       setChatLoading(false);
     }
   }
+
+  /** Glavno dugme kontakta i dugme „Pošalji poruku" — za dete u dečjoj paleti. */
+  const klasaKontaktDugmeta = `rounded-kontrola font-semibold text-white transition-colors disabled:opacity-50 ${
+    posmatracMaloletan
+      ? "min-h-[3.25rem] bg-deca-korala-600 py-3.5 text-base hover:opacity-90"
+      : "min-h-12 bg-kolo-green-700 px-5 text-base hover:bg-kolo-green-800"
+  }`;
 
   const imaSlika = oglas.images.length > 0 && !slikaPala;
   const dostupan = oglas.status === "ACTIVE";
@@ -293,33 +327,82 @@ export default function OglasDetalj({
           {dostupan && !oglas.isMine && (
             <div className="space-y-2">
               {smePisati ? (
-                <>
-                  <button
-                    type="button"
-                    onClick={handleKontakt}
-                    disabled={chatLoading}
-                    className={`w-full rounded-kontrola font-semibold text-white transition-colors disabled:opacity-50 ${
-                      posmatracMaloletan
-                        ? "min-h-[3.25rem] bg-deca-korala-600 py-3.5 text-base hover:opacity-90"
-                        : "min-h-12 bg-kolo-green-700 px-5 text-base hover:bg-kolo-green-800"
-                    }`}
-                  >
-                    {chatLoading
-                      ? "..."
-                      : posmatracMaloletan
+                poslato ? (
+                  <Obavestenje vrsta="uspeh">
+                    <p>{posmatracMaloletan ? t("kontakt_poslato_dete") : t("kontakt_poslato")}</p>
+                    <Link href={`/poruke?k=${poslato}`} className={klaseDugmeta({ varijanta: "sekundarno" })}>
+                      {t("kontakt_idi_na_poruke")}
+                    </Link>
+                    {/* Odgovor stiže u Poruke — ko uključi obaveštenja na telefonu, sazna
+                        čim stigne. Detetu se ne nudi. */}
+                    {!posmatracMaloletan && <PushObavestenja varijanta="profil" />}
+                  </Obavestenje>
+                ) : pisanje ? (
+                  <div className="space-y-3">
+                    <Polje
+                      oznaka={
+                        oglas.sellerPseudonim
+                          ? t("kontakt_poruka_oznaka", { pseudonim: oglas.sellerPseudonim })
+                          : t("kontakt_poruka_oznaka_opste")
+                      }
+                      pomoc={t("kontakt_poruka_pomoc")}
+                    >
+                      <textarea
+                        ref={poljePorukeRef}
+                        value={tekstPoruke}
+                        onChange={(e) => setTekstPoruke(e.target.value)}
+                        rows={4}
+                        maxLength={1000}
+                        className={`${KLASE_UNOSA} resize-y ${posmatracMaloletan ? "text-base" : ""}`}
+                      />
+                    </Polje>
+                    <div className="flex gap-2">
+                      <button
+                        type="button"
+                        onClick={handlePosalji}
+                        disabled={chatLoading}
+                        className={`flex-1 ${klasaKontaktDugmeta}`}
+                      >
+                        {chatLoading ? "..." : t("kontakt_posalji")}
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setPisanje(false);
+                          setKontaktGreska("");
+                        }}
+                        className={klaseDugmeta({ varijanta: "tiho", velicina: "lg" })}
+                      >
+                        {tc("odustani")}
+                      </button>
+                    </div>
+                    {/* Razgovor ne traži POEN — ko ga nema, ne treba da misli da ne sme da piše. */}
+                    <p className={`text-center text-kolo-muted ${posmatracMaloletan ? "text-base" : "text-sm"}`}>
+                      {t("kontakt_bez_poena")}
+                    </p>
+                    {kontaktGreska && <Obavestenje vrsta="greska">{kontaktGreska}</Obavestenje>}
+                  </div>
+                ) : (
+                  <>
+                    <button
+                      type="button"
+                      onClick={() => setPisanje(true)}
+                      className={`w-full ${klasaKontaktDugmeta}`}
+                    >
+                      {posmatracMaloletan
                         ? /* Detetu se dugme imenuje pseudonimom: sedmogodišnjak ne
                              zna reč „oglašivač", ali zna ime. */
                           t("pisi_detetu", { pseudonim: oglas.sellerPseudonim ?? "" })
                         : jePotraznja
                           ? t("javi_se_narucilac")
                           : t("kontaktiraj_prodavca")}
-                  </button>
-                  {/* Razgovor ne traži POEN — ko ga nema, ne treba da misli da ne sme da piše. */}
-                  <p className={`text-center text-kolo-muted ${posmatracMaloletan ? "text-base" : "text-sm"}`}>
-                    {t("kontakt_bez_poena")}
-                  </p>
-                  {kontaktGreska && <Obavestenje vrsta="greska">{kontaktGreska}</Obavestenje>}
-                </>
+                    </button>
+                    {/* Razgovor ne traži POEN — ko ga nema, ne treba da misli da ne sme da piše. */}
+                    <p className={`text-center text-kolo-muted ${posmatracMaloletan ? "text-base" : "text-sm"}`}>
+                      {t("kontakt_bez_poena")}
+                    </p>
+                  </>
+                )
               ) : null}
               {/* Prepis oglašivaču — samo uz ponudu (kod potražnje POEN ide u
                   drugom smeru) i samo kad je pseudonim posmatraču vidljiv. Server

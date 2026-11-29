@@ -7,6 +7,7 @@ import { prisma } from "@/lib/prisma";
 import { smePokrenutiRazgovor, ucitajUcesnika } from "@/lib/protokol/deca";
 import { pocetakDana } from "@/lib/potvrde-dnevno-pravila";
 import { PORUKA_RASKINUTO, raskinutoIzmedju, suPrijatelji } from "@/lib/protokol/prijateljstva";
+import { posleNovePoruke } from "@/lib/poruka-obavestenja";
 
 // GET — lista konverzacija za trenutnog korisnika
 export async function GET() {
@@ -80,9 +81,17 @@ export async function POST(req: NextRequest) {
 
   // `oglasId` je opcion i šalje se kad razgovor kreće sa stranice oglasa — služi
   // samo prikazu povoda u razgovoru. Razgovor se otvara i bez njega.
-  const { userId, oglasId } = await req.json();
+  // `tekst` šalje stranica oglasa (29.11.2026): razgovor i prva poruka nastaju
+  // ZAJEDNO, pa „Kontaktiraj oglašivača" više ne ostavlja prazan razgovor o kome
+  // oglašivač ništa ne zna (od 13 razgovora od 25.10. do 29.11.2026, šest je ostalo
+  // bez ijedne poruke). Bez `tekst` ruta radi kao ranije (pretraga člana, profil).
+  const { userId, oglasId, tekst } = await req.json();
   if (!userId || userId === meId)
     return await greska("Neispravan korisnik.", 400);
+  const saPorukom = tekst !== undefined && tekst !== null;
+  const tekstPoruke = typeof tekst === "string" ? tekst.trim() : "";
+  if (saPorukom && !tekstPoruke) return await greska("Poruka ne sme biti prazna.", 400);
+  if (tekstPoruke.length > 1000) return await greska("Poruka je predugačka (max 1000 znakova).", 400);
 
   const drugiUcesnik = await ucitajUcesnika(userId);
   if (!drugiUcesnik) return await greska("Korisnik ne postoji.", 404);
@@ -137,6 +146,35 @@ export async function POST(req: NextRequest) {
     (await raskinutoIzmedju(jaUcesnik.id, drugiUcesnik.id))
   ) {
     return await greska(PORUKA_RASKINUTO, 403);
+  }
+
+  if (saPorukom) {
+    // Prva poruka nosi oglas (`Poruka.oglasId`), pa kartica oglasa stoji iznad nje
+    // u razgovoru; povod koji je čekao na konverzaciji je time iskorišćen. Ovde je
+    // pošiljalac uvek druga strana od oglašivača (oglas se traži po `sellerId: userId`).
+    const sada = new Date();
+    const { konvId, poruka } = await prisma.$transaction(async (tx) => {
+      const k = await tx.konverzacija.upsert({
+        where: { user1Id_user2Id: { user1Id: u1, user2Id: u2 } },
+        create: { user1Id: u1, user2Id: u2, pokrenuoId: meId, lastMessageAt: sada },
+        update: { lastMessageAt: sada, povodOglasId: null },
+        select: { id: true },
+      });
+      const p = await tx.poruka.create({
+        data: { konverzacijaId: k.id, posiljacId: meId, tekst: tekstPoruke, oglasId: povodOglasId },
+        select: { id: true, tekst: true },
+      });
+      return { konvId: k.id, poruka: p };
+    });
+    posleNovePoruke({
+      konvId,
+      poruka,
+      posiljac: { id: meId, pseudonim: session.user.pseudonim },
+      primalacId: userId,
+      ja: jaUcesnik,
+      drugi: drugiUcesnik,
+    });
+    return NextResponse.json({ konverzacijaId: konvId, porukaId: poruka.id });
   }
 
   const konv = await prisma.konverzacija.upsert({

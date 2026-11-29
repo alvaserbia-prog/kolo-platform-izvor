@@ -1,22 +1,11 @@
-import { NextRequest, NextResponse, after } from "next/server";
+import { NextRequest, NextResponse } from "next/server";
 import { greska } from "@/lib/greska-api";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
-import { zakaziPush } from "@/lib/push";
-import { posaljiEmailKorisniku } from "@/lib/email";
 import { smeDaKomunicira, ucitajUcesnika } from "@/lib/protokol/deca";
 import { PORUKA_RASKINUTO, raskinutoIzmedju, suPrijatelji } from "@/lib/protokol/prijateljstva";
-import { obavesti } from "@/lib/notifikacije";
-
-/** Posao posle odgovora: `after()` drži funkciju živom dok se ne završi; van zahteva (test) odmah. */
-function zakaziPosle(posao: () => Promise<unknown>): void {
-  try {
-    after(posao);
-  } catch {
-    void posao();
-  }
-}
+import { posleNovePoruke } from "@/lib/poruka-obavestenja";
 
 async function getKonv(konvId: string, meId: string) {
   const k = await prisma.konverzacija.findUnique({ where: { id: konvId } });
@@ -190,51 +179,16 @@ export async function POST(
 
   // Nove poruke se NE evidentiraju kao notifikacije (zvonce) — nepročitane poruke
   // se broje crvenim badge-om na ikonici "Poruke" (GET /api/poruke/brojac).
-  // Push na telefon primaoca (ako je uključio obaveštenja). `zakaziPush` koristi
-  // `after()` da push preživi kraj serverless odgovora — inače se funkcija zamrzne
-  // pre nego što webpush stigne da pošalje („push nekad ne stigne"). Ne blokira
-  // odgovor.
-  const primalacId = k.user1Id === session.user.id ? k.user2Id : k.user1Id;
-  const isecak = poruka.tekst.length > 120 ? `${poruka.tekst.slice(0, 120)}…` : poruka.tekst;
-  zakaziPush(primalacId, {
-    naslov: `Nova poruka — ${session.user.pseudonim}`,
-    tekst: isecak,
-    link: `/poruke?k=${konvId}`,
-    tip: "poruka",
+  // Push, mejl primaocu i zvonce roditelju idu kroz `posleNovePoruke`, isto kao
+  // prva poruka sa stranice oglasa (`POST /api/poruke`).
+  posleNovePoruke({
+    konvId,
+    poruka: { id: poruka.id, tekst: poruka.tekst },
+    posiljac: { id: session.user.id, pseudonim: session.user.pseudonim },
+    primalacId: drugiUcesnikId,
+    ja: jaUcesnik,
+    drugi: drugiUcesnik,
   });
-
-  // Email primaocu — samo za PRVU nepročitanu poruku u nizu. Dok primalac ne
-  // otvori konverzaciju, dalje poruke ne šalju mejl (inače bi razgovor od deset
-  // poruka poslao deset mejlova). Kad pročita, sledeća poruka opet šalje.
-  // Ide kroz `after()`, kao push: goli `void (async …)` serverless funkcija zamrzne
-  // čim se vrati odgovor, pa mejl tiho ne ode (poruke od 02.11.2026 bez odgovora).
-  zakaziPosle(async () => {
-    try {
-      const neprocitane = await prisma.poruka.count({
-        where: {
-          konverzacijaId: konvId,
-          posiljacId: session.user.id,
-          procitana: false,
-          id: { not: poruka.id },
-        },
-      });
-      if (neprocitane > 0) return;
-      await posaljiEmailKorisniku(primalacId, {
-        naslov: `Nova poruka — ${session.user.pseudonim}`,
-        tekst: isecak,
-        link: `/poruke?k=${konvId}`,
-        linkTekst: "Otvori poruku",
-      });
-    } catch (err) {
-      console.error("[poruke] Email obaveštenje nije poslato:", err);
-    }
-  });
-
-  // Modul Deca, deca čl. 19 st. 3: roditelj se obaveštava SAMO pri prvom javljanju u
-  // novom razgovoru sa punoletnim licem. Svaka poruka bi značila da roditelj prati
-  // ritam prepiske, a on je ni ne čita — ono što mu treba je da zna da je razgovor
-  // uopšte počeo. Ne baca i ne blokira odgovor.
-  zakaziPosle(() => obavestiRoditeljeONovomRazgovoru(konvId, session.user.id, jaUcesnik, drugiUcesnik));
 
   return NextResponse.json({
     id: poruka.id,
@@ -242,39 +196,4 @@ export async function POST(
     moja: true,
     createdAt: poruka.createdAt.toISOString(),
   });
-}
-
-/** Prvo javljanje punoletnog lica u razgovoru sa detetom — roditeljima ide zvonce. */
-async function obavestiRoditeljeONovomRazgovoru(
-  konvId: string,
-  posiljacId: string,
-  ja: { maloletan: boolean; roditeljIds: string[] },
-  drugi: { id: string; maloletan: boolean; roditeljIds: string[] },
-) {
-  try {
-    if (ja.maloletan === drugi.maloletan) return;
-    const dete = ja.maloletan ? { id: posiljacId, roditeljIds: ja.roditeljIds } : drugi;
-    const brojPoruka = await prisma.poruka.count({ where: { konverzacijaId: konvId } });
-    if (brojPoruka !== 1) return;
-
-    const [deteUser, drugiUser] = await Promise.all([
-      prisma.user.findUnique({ where: { id: dete.id }, select: { pseudonim: true } }),
-      prisma.user.findUnique({
-        where: { id: dete.id === posiljacId ? drugi.id : posiljacId },
-        select: { pseudonim: true },
-      }),
-    ]);
-    for (const roditeljId of dete.roditeljIds) {
-      await obavesti(roditeljId, {
-        tip: "dete_razgovor_odrasli",
-        kljuc: "notifikacije.dete_razgovor_odrasli",
-        parametri: { dete: deteUser?.pseudonim ?? "", pseudonim: drugiUser?.pseudonim ?? "" },
-        naslov: "Nov razgovor tvog deteta sa punoletnim korisnikom",
-        tekst: `${deteUser?.pseudonim ?? "Tvoje dete"} vodi razgovor sa korisnikom ${drugiUser?.pseudonim ?? "?"}. Razgovor možeš da pročitaš na profilu deteta.`,
-        link: `/deca/${dete.id}`,
-      }).catch(() => {});
-    }
-  } catch (e) {
-    console.error("[poruke] Obaveštenje roditelju nije poslato:", e);
-  }
 }
