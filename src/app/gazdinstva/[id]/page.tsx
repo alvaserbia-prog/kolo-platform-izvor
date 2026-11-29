@@ -24,7 +24,7 @@ import Kartica from "@/components/ui/Kartica";
 import NaslovSekcije from "@/components/ui/NaslovSekcije";
 import Stranica from "@/components/ui/Stranica";
 
-type Props = { params: Promise<{ id: string }> };
+type Props = { params: Promise<{ id: string }>; searchParams?: Promise<{ otvoreno?: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { id } = await params;
@@ -46,8 +46,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
  * gazdinstvo prima članove (čl. 4, 9), a izjavu, izmenu podataka, izvod i
  * brisanje vodi lice koje odgovara za izjavu (čl. 12, 21).
  */
-export default async function GazdinstvoPage({ params }: Props) {
+export default async function GazdinstvoPage({ params, searchParams }: Props) {
   const { id } = await params;
+  const { otvoreno } = (await searchParams) ?? {};
   const session = await sesija();
   if (session?.user.maloletan) redirect("/pocetna");
   const t = await getTranslations("gazdinstva");
@@ -122,6 +123,37 @@ export default async function GazdinstvoPage({ params }: Props) {
       : null;
   const posledica = jeClan && session ? await posledicaIzlaska(session.user.id, g.id) : null;
 
+  // Radnje člana. Dok gazdinstvo nije odobreno, one su glavni sadržaj strane (koraci do
+  // odobrenja, B8), pa idu odmah ispod naslova; kod odobrenog stoje na dnu, kao ranije.
+  const upravljanje =
+    session && moje ? (
+      <UpravljanjeGazdinstvom
+        gazdinstvoId={g.id}
+        status={g.status}
+        mojStatus={moje.status}
+        mojaUloga={moje.uloga}
+        odgovaram={g.upravljaId === session.user.id}
+        upravlja={prava?.upravlja ?? false}
+        poziva={prava?.poziva ?? false}
+        smeClanove={prava?.smeClanove ?? false}
+        uKolu={mojStatusUcesnika ? pristupanjeSmeOdobriti(mojStatusUcesnika) : false}
+        trebaIzvod={!!prava?.jePodnosilac && !!mojStatusUcesnika && trebaIzvod(mojStatusUcesnika, !g.neregistrovano)}
+        imaIzvod={!!g.izvodRpg}
+        upit={upit ? { id: upit.id, rokDo: upit.rokDo.toISOString() } : null}
+        posledica={posledica}
+        opis={g.opis}
+        imaNosioca={g.clanovi.some((c) => c.uloga === "NOSILAC" && c.status !== "POZVAN")}
+        registrovano={!g.neregistrovano}
+        brojOglasa={brojValidnih}
+        minOglasa={MIN_OGLASA_UZ_PRIJAVU}
+        clanId={moje.id}
+        pozvani={g.clanovi.filter((c) => c.status === "POZVAN").map((c) => c.user.pseudonim)}
+        naCekanju={g.clanovi.filter((c) => odobreno && c.status === "PRISTUPIO").map((c) => c.user.pseudonim)}
+        imaIme={imaIme}
+        imaIzjavuAdrese={!!g.izjavaAdresaAt}
+      />
+    ) : null;
+
   return (
     <Stranica>
       <NaslovStranice
@@ -141,6 +173,12 @@ export default async function GazdinstvoPage({ params }: Props) {
           {t("vraceno_razlog", { razlog: g.razlogVracanja })}
         </Obavestenje>
       )}
+
+      {otvoreno === "1" && g.status === "NACRT" && jeClan && (
+        <Obavestenje vrsta="uspeh">{t("prijava_otvorena")}</Obavestenje>
+      )}
+
+      {!odobreno && upravljanje}
 
       {g.opis && <p className="whitespace-pre-line text-sm text-kolo-text">{g.opis}</p>}
 
@@ -185,33 +223,7 @@ export default async function GazdinstvoPage({ params }: Props) {
         <p className="mt-3 text-xs text-kolo-muted">{t("domace_napomena")}</p>
       </section>
 
-      {session && moje && (
-        <UpravljanjeGazdinstvom
-          gazdinstvoId={g.id}
-          status={g.status}
-          mojStatus={moje.status}
-          mojaUloga={moje.uloga}
-          odgovaram={g.upravljaId === session.user.id}
-          upravlja={prava?.upravlja ?? false}
-          poziva={prava?.poziva ?? false}
-          smeClanove={prava?.smeClanove ?? false}
-          uKolu={mojStatusUcesnika ? pristupanjeSmeOdobriti(mojStatusUcesnika) : false}
-          trebaIzvod={!!prava?.jePodnosilac && !!mojStatusUcesnika && trebaIzvod(mojStatusUcesnika, !g.neregistrovano)}
-          imaIzvod={!!g.izvodRpg}
-          upit={upit ? { id: upit.id, rokDo: upit.rokDo.toISOString() } : null}
-          posledica={posledica}
-          opis={g.opis}
-          imaNosioca={g.clanovi.some((c) => c.uloga === "NOSILAC" && c.status !== "POZVAN")}
-          registrovano={!g.neregistrovano}
-          brojOglasa={brojValidnih}
-          minOglasa={MIN_OGLASA_UZ_PRIJAVU}
-          clanId={moje.id}
-          pozvani={g.clanovi.filter((c) => c.status === "POZVAN").map((c) => c.user.pseudonim)}
-          naCekanju={g.clanovi.filter((c) => odobreno && c.status === "PRISTUPIO").map((c) => c.user.pseudonim)}
-          imaIme={imaIme}
-          imaIzjavuAdrese={!!g.izjavaAdresaAt}
-        />
-      )}
+      {odobreno && upravljanje}
     </Stranica>
   );
 }

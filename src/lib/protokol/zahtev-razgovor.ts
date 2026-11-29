@@ -529,14 +529,21 @@ export async function spisakZaPoziv(posmatracId: string) {
   const vidljivi = redovi.filter((z) => smeVidetiRed(z.osnov, posmatrac));
   const { gazdinstvoZaRazgovorSaSpiska } = await import("./gazdinstvo");
   const sPrioritetom = await Promise.all(
-    vidljivi.map(async (z) => ({
-      ...z,
-      prioritet: z.osnov === "POTVRDA" && (await upisaoZrno(z.user.id)),
-      otvorenPosleUlaska:
-        (await prisma.zapisOtvaranjaPoziva.count({ where: { pozvaniId: z.user.id, otvorenoAt: { gte: z.createdAt } } })) > 0,
-      // Jedan razgovor (gazd. čl. 8 st. 2): nosilac čije gazdinstvo čeka razgovor.
-      gazdinstvo: z.osnov === "GAZDINSTVO_RPG" ? await gazdinstvoZaRazgovorSaSpiska(z.user.id) : null,
-    })),
+    vidljivi.map(async (z) => {
+      const prioritet = z.osnov === "POTVRDA" && (await upisaoZrno(z.user.id));
+      const otvorenPosleUlaska =
+        (await prisma.zapisOtvaranjaPoziva.count({ where: { pozvaniId: z.user.id, otvorenoAt: { gte: z.createdAt } } })) > 0;
+      return {
+        ...z,
+        prioritet,
+        otvorenPosleUlaska,
+        // Isti uslov kao crveni krug u meniju (`jePozivZakasnio`); računa se pre
+        // redosleda, jer kome je rok prošao ide odmah posle upisnika ZRNA.
+        zakasnio: jePozivZakasnio(z.createdAt, prioritet, otvorenPosleUlaska, sada),
+        // Jedan razgovor (gazd. čl. 8 st. 2): nosilac čije gazdinstvo čeka razgovor.
+        gazdinstvo: z.osnov === "GAZDINSTVO_RPG" ? await gazdinstvoZaRazgovorSaSpiska(z.user.id) : null,
+      };
+    }),
   );
   return redosledSpiska(sPrioritetom).map((z) => {
     const zakljucan = brojZakljucan(z.otvorenDo, sada);
@@ -546,8 +553,7 @@ export async function spisakZaPoziv(posmatracId: string) {
       osnov: z.osnov,
       prioritet: z.prioritet,
       rokPozivaDo: rokPoziva(z.createdAt, z.prioritet).toISOString(),
-      // Isti uslov kao crveni krug u meniju (`jePozivZakasnio`).
-      zakasnio: jePozivZakasnio(z.createdAt, z.prioritet, z.otvorenPosleUlaska, sada),
+      zakasnio: z.zakasnio,
       gazdinstvo: z.gazdinstvo?.naziv ?? null,
       mesto: z.mesto,
       opis: z.opis,

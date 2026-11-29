@@ -9,6 +9,7 @@ import Pseudonim from "@/components/Pseudonim";
 import UspehKartica from "@/components/UspehKartica";
 import Link from "next/link";
 import { jeNadoknada, iznosNadoknade, raspolozivo } from "@/lib/protokol/nadoknada";
+import { IZNOS as IZNOS_PRVOG_OGLASA } from "@/lib/doprinos-pravila";
 import { dogadjaj } from "@/lib/analitika";
 import { klaseDugmeta } from "@/components/ui/Dugme";
 import Obavestenje from "@/components/ui/Obavestenje";
@@ -84,9 +85,14 @@ interface Props {
    * uslov je da roditelj preuzme nalog.
    */
   razlogZabrane?: "neverifikovan" | "ceka_roditelja";
+  /**
+   * Korisnik koji nije u Kolu, bez ijedne objavljene ponude i bez doprinosa za prvi
+   * oglas (odlučuje server). Uz nulu na zapisu dobija jednu karticu ka Pijaci.
+   */
+  korisnikBezPonude?: boolean;
 }
 
-export default function NovcanikKartice({ balance, pseudonim, memberHash, platiPseudonim, prefillIznos, prefillOpis, zabelezenDoprinos = 0, zabelezenGazdinstvo = 0, zabelezenePotvrdeMoje = 0, zabelezenePotvrdeTudje = 0, cekamPotvrdjene = [], rezervisanoNabavka = 0, zabelezenPokroviteljstvo = 0, ogranicenoIznos = 0, smeDaSalje = true, razlogZabrane = "neverifikovan", maloletan = false }: Props) {
+export default function NovcanikKartice({ balance, pseudonim, memberHash, platiPseudonim, prefillIznos, prefillOpis, zabelezenDoprinos = 0, zabelezenGazdinstvo = 0, zabelezenePotvrdeMoje = 0, zabelezenePotvrdeTudje = 0, cekamPotvrdjene = [], rezervisanoNabavka = 0, zabelezenPokroviteljstvo = 0, ogranicenoIznos = 0, smeDaSalje = true, razlogZabrane = "neverifikovan", maloletan = false, korisnikBezPonude = false }: Props) {
   const locale = useLocale();
   const router = useRouter();
   const t = useTranslations("novcanik");
@@ -105,8 +111,11 @@ export default function NovcanikKartice({ balance, pseudonim, memberHash, platiP
   // pa je nov član popunjavao ceo obrazac i tek pri slanju dobijao 403 sa
   // `/api/transfer`. Ista provera stoji i nad skenerom, koji vodi pravo u taj obrazac.
   const smeDaPrepisuje = smeDaSalje && !uNadoknadi;
+  // Uz nulu raspoloživog „Prepiši POEN" i skener vode u obrazac koji ne može da
+  // uspe, pa se ne prikazuju. „Moj QR" ostaje — njime se PRIMA.
+  const imaZaPrepis = smeDaPrepisuje && raspolozivo(balance) > 0;
 
-  const [showSend, setShowSend] = useState(smeDaPrepisuje && !!platiPseudonim);
+  const [showSend, setShowSend] = useState(imaZaPrepis && !!platiPseudonim);
   const [showQR, setShowQR] = useState(false);
   const [showSkener, setShowSkener] = useState(false);
   // Razlaganje zabeleženog doprinosa po stavkama — zatvoreno dok se ne zatraži.
@@ -149,13 +158,14 @@ export default function NovcanikKartice({ balance, pseudonim, memberHash, platiP
           <div className="flex items-center justify-between gap-4">
             {/* LEVO — dugmad jedno ispod drugog, sva puna bela */}
             <div className="flex shrink-0 flex-col gap-3">
-              {smeDaPrepisuje && (
+              {imaZaPrepis && (
                 <button type="button" onClick={() => setShowSend(true)} className={KLASE_BELOG_DUGMETA}>
                   {t("posalji_poen")}
                 </button>
               )}
-              {/* Skener otvara obrazac za prepis, pa ga ne vidi ko ne sme da prepisuje. */}
-              {smeDaPrepisuje && (
+              {/* Skener otvara obrazac za prepis, pa ga ne vidi ko ne sme da prepisuje
+                  ni ko nema šta da prepiše. */}
+              {imaZaPrepis && (
                 <button type="button" onClick={() => setShowSkener(true)} className={KLASE_BELOG_DUGMETA}>
                   {t("skeniraj_dugme")}
                 </button>
@@ -203,6 +213,27 @@ export default function NovcanikKartice({ balance, pseudonim, memberHash, platiP
               initialOpis={prefillOpis}
             />
           </div>
+        )}
+
+        {/* Došao je da prepiše (`?plati=` sa profila, oglasa ili QR-a), a nema šta:
+            ekran to kaže umesto da ćuti. */}
+        {smeDaPrepisuje && !imaZaPrepis && !!platiPseudonim && (
+          <Obavestenje vrsta="info">{t("prepis_nema_raspolozivog")}</Obavestenje>
+        )}
+
+        {/* Korisnik bez ijedne ponude i bez POEN-a na zapisu: jedna kartica ka Pijaci.
+            Iznos se čita iz pravila kanala (čl. 38), ne prepisuje; rečenica kaže samo
+            kada se doprinos beleži i kada evidentira — bez obećanja. */}
+        {korisnikBezPonude && raspolozivo(balance) === 0 && (
+          <Kartica className="space-y-3">
+            <NaslovSekcije>{t("prvi_oglas_naslov")}</NaslovSekcije>
+            <p className="text-sm text-kolo-text">
+              {t("prvi_oglas_opis", { iznos: tc("poen_n", { n: IZNOS_PRVOG_OGLASA }) })}
+            </p>
+            <Link href="/pijaca/novi-oglas" className={klaseDugmeta()}>
+              {t("prvi_oglas_dugme")}
+            </Link>
+          </Kartica>
         )}
 
         {/* Nadoknada (dokaz stvarnosti čl. 36) stoji ISPOD kartice, kao zaseban red. Nije prikazana

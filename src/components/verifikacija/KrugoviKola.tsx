@@ -25,6 +25,8 @@ export type Krug = {
   kod: KodKruga;
   naziv: string;
   opis: string;
+  /** „Ko je to": šta taj krug znači (odluka vlasnika 29.11.2026). */
+  ko: string;
   ulaz: string;
   otvara: string;
   napomena?: string;
@@ -80,6 +82,32 @@ function Kupola({
     const dno = i === 3 ? H : (lukY(i + 1, x) ?? H);
     return [vrh, dno];
   };
+  /**
+   * Obris celog prstena i unutar okvira: gornja ivica je luk prstena (kod spoljnog
+   * kruga vrh okvira), donja je luk sledećeg prstena (kod jezgra dno okvira), a
+   * bočne ivice su delovi okvira između njih. Uvučeno za `uvlaka`, da se obris vidi
+   * i uz zlatni okvir.
+   */
+  const putanjaPrstena = (i: number): string => {
+    const uvlaka = 4;
+    const x0 = Math.max(uvlaka, i === 0 ? 0 : cx - RX[i] + 0.01);
+    const x1 = Math.min(W - uvlaka, i === 0 ? W : cx + RX[i] - 0.01);
+    const kroz = (y: number) => Math.min(H - uvlaka, Math.max(uvlaka, y));
+    const gore = (x: number) => (i === 0 ? uvlaka : kroz(lukY(i, x) ?? H));
+    const dole = (x: number) => (i === 3 ? H - uvlaka : kroz(lukY(i + 1, x) ?? H));
+    const koraka = 96;
+    const tacke: string[] = [];
+    for (let k = 0; k <= koraka; k++) {
+      const x = x0 + ((x1 - x0) * k) / koraka;
+      tacke.push(`${x.toFixed(1)},${gore(x).toFixed(1)}`);
+    }
+    for (let k = koraka; k >= 0; k--) {
+      const x = x0 + ((x1 - x0) * k) / koraka;
+      tacke.push(`${x.toFixed(1)},${dole(x).toFixed(1)}`);
+    }
+    return `M ${tacke.join(" L ")} Z`;
+  };
+  const iIzabran = izabran ? krugovi.findIndex((k) => k.kod === izabran) : -1;
   const yImena = (i: number) => {
     const [vrh, dno] = pojas(i, cx);
     return (vrh + dno) / 2 - 0.4 * fn - fs / 4;
@@ -131,20 +159,12 @@ function Kupola({
           <ellipse key={i} cx={cx} cy={cy} rx={RX[i]} ry={RY[i]} {...klik(krugovi[i].kod)} className={`${SLOJEVI[i]} cursor-pointer outline-none`} />
         ))}
         {[1, 2, 3].map((i) => (
-          <ellipse
-            key={`o${i}`}
-            cx={cx}
-            cy={cy}
-            rx={RX[i]}
-            ry={RY[i]}
-            fill="none"
-            pointerEvents="none"
-            className={izabran === krugovi[i].kod ? "stroke-white" : "stroke-white/35"}
-            strokeWidth={izabran === krugovi[i].kod ? 2.5 : 1.2}
-          />
+          <ellipse key={`o${i}`} cx={cx} cy={cy} rx={RX[i]} ry={RY[i]} fill="none" pointerEvents="none" className="stroke-white/35" strokeWidth={1.2} />
         ))}
-        {izabran === krugovi[0].kod && (
-          <rect x="5" y="5" width={W - 10} height={H - 10} rx="10" fill="none" pointerEvents="none" className="stroke-white" strokeWidth={2} />
+        {/* Izabran krug: ističe se ceo prsten — spoljni luk, unutrašnji luk i bočne
+            ivice — uz blago posvetljenje (odluka vlasnika 29.11.2026). */}
+        {iIzabran >= 0 && (
+          <path d={putanjaPrstena(iIzabran)} pointerEvents="none" className="fill-white/10 stroke-white" strokeWidth={2.5} strokeLinejoin="round" />
         )}
       </g>
       {/* Zlatni okvir je uvek isti; tvoje mesto pokazuje samo strelica. */}
@@ -201,6 +221,7 @@ export default function KrugoviKola({
     savet: string;
     staJos: string;
     nazad: string;
+    koJeTo: string;
     kakoSeUlazi: string;
     staSeOtvara: string;
   };
@@ -230,6 +251,9 @@ export default function KrugoviKola({
                 {tekstovi.nazad}
               </button>
             </div>
+            <p className="mt-1 text-sm leading-relaxed text-white/90">
+              <span className="font-semibold text-white">{tekstovi.koJeTo}</span> {krug.ko}
+            </p>
             <p className="mt-1 text-sm leading-relaxed text-white/90">
               <span className="font-semibold text-white">{tekstovi.kakoSeUlazi}</span> {krug.ulaz}
             </p>

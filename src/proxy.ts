@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getToken } from "next-auth/jwt";
 import { jeAdmin, jeZadruzniAdmin } from "@/lib/dozvole";
+import { ocistiOdrediste, tokenJeSvez } from "@/lib/prijava-pravila";
 
 /**
  * Stranice koje nose JEDNOKRATNI TOKEN u putanji i moraju da rade BEZ prijave.
@@ -90,10 +91,39 @@ export const POZNATI_SEGMENTI = [
   "zajednicko-dobro", "zrno",
 ];
 
-const ZAKLJUCANE_ULAZNE_RUTE = [
-  "/login", "/registracija", "/oauth",
-  "/zaboravljena-lozinka", "/reset-lozinka",
+/**
+ * Ulazne stranice sa kojih se PRIJAVLJEN nalog šalje dalje (na odredište iz
+ * `callbackUrl`, inače na Početnu). Po zapisima aktivnosti (26–28.11.2026) četiri
+ * prijavljena čoveka su se dugmetom „Nazad" vratila na obrazac za registraciju.
+ *
+ * Namerno samo ove dve: `/oauth/dovrsi` sam odlučuje kuda posle Google prijave
+ * (vodič ili Početna), a zaboravljena lozinka i reset rade i prijavljenom (link
+ * iz pošte otvoren na uređaju na kome je nalog prijavljen).
+ */
+const ZAKLJUCANE_ULAZNE_RUTE = ["/login", "/registracija"];
+
+/** Ostale ulazne stranice: prolaze bez provere, kao i ranije. */
+const OSTALE_ULAZNE_RUTE = ["/oauth", "/zaboravljena-lozinka", "/reset-lozinka"];
+
+/**
+ * Šta vidi nedovršena Google registracija (`oauthPending`: pseudonim još nije
+ * izabran, nalog u bazi ne postoji). Sve ostalo — i javne stranice — vodi na
+ * `/oauth/dovrsi`: sesija bez naloga na Pijaci je pravila kvar na „Novi oglas".
+ *  - `/oauth`: sam korak dovršavanja (`/api/auth`, `/api/oauth` i statički
+ *    fajlovi su van proxy-ja, v. `matcher` i `PRESKOCI`);
+ *  - akti uz kvačice obrasca (`/uslovi`, `/rizici`, `/privatnost`);
+ *  - `/login` i `/registracija`: tamo NextAuth vraća grešku Google prijave
+ *    (`?error=`), i odatle se bira drugi Google nalog ili prijava mejlom — bez
+ *    njih bi nedovršena sesija bila zaključana na jednom ekranu;
+ *  - `/odrzavanje`.
+ * Nijedna od ovih ne vodi nazad na `/oauth/dovrsi`, pa kruga nema.
+ */
+const PROPUSTENO_NEDOVRSENOJ = [
+  "/oauth", "/login", "/registracija", "/uslovi", "/rizici", "/privatnost", "/odrzavanje",
 ];
+
+const naPutanji = (pathname: string, rute: string[]) =>
+  rute.some((r) => pathname === r || pathname.startsWith(r + "/"));
 
 /**
  * Prekidač za PLANIRANO održavanje. Uključuje se env varijablom `ODRZAVANJE=1`
@@ -107,9 +137,9 @@ const ZAKLJUCANE_ULAZNE_RUTE = [
  */
 const ODRZAVANJE_UKLJUCENO = process.env.ODRZAVANJE === "1";
 
+// Ulazne stranice (`/login`, `/registracija`, `/oauth`…) više nisu ovde: o njima
+// se odlučuje tek pošto se pročita token (v. ispod).
 const PRESKOCI = [
-  "/login", "/registracija", "/oauth",
-  "/zaboravljena-lozinka", "/reset-lozinka",
   "/api/", "/_next", "/favicon.ico", "/icon.png",
   "/kolo-logo.png", "/kolo-icon.png", "/kolo-hero-logo.png", "/nikola-saric.png", "/nikola-saric-mantil.png", "/flags/",
   // SEO/metadata rute — moraju biti javno dostupne pretraživačima (inače bi
@@ -177,12 +207,43 @@ export default async function proxy(req: NextRequest) {
     return NextResponse.next();
   }
 
+  // Token se čita PRE javnih ruta: nedovršena Google registracija ne sme da
+  // prođe kroz njih. Bez kolačića sesije `getToken` vraća `null` bez dešifrovanja.
+  // Neuspelo čitanje (npr. nedostaje `NEXTAUTH_SECRET`) ne obara javne stranice —
+  // tada je posetilac gost, kao i ranije.
+  let token: Awaited<ReturnType<typeof getToken>> = null;
+  try {
+    token = await getToken({ req, secret: process.env.NEXTAUTH_SECRET });
+  } catch (greska) {
+    console.error("[proxy] čitanje tokena neuspelo", greska);
+  }
+
+  // Nedovršena OAuth registracija (nalog još ne postoji u bazi, nema token.id):
+  // ide PRVA, pre javnih ruta — do 29.11.2026 je bila iza njih, pa je sesija bez
+  // naloga šetala Pijacom i pucala na „Novi oglas". Prolazi samo ono iz
+  // `PROPUSTENO_NEDOVRSENOJ`, sve ostalo vodi na izbor pseudonima.
+  if (token?.oauthPending) {
+    if (naPutanji(pathname, PROPUSTENO_NEDOVRSENOJ)) return NextResponse.next();
+    return NextResponse.redirect(new URL("/oauth/dovrsi", req.url));
+  }
+
+  // Prijavljen nalog na prijavi ili registraciji ide dalje. Samo dok je token
+  // svež (`tokenJeSvez`): tada ga i stranica na koju ide prihvata bez novog
+  // čitanja baze, pa nalog obrisan ili isključen u međuvremenu ne može da kruži
+  // između obrasca i Početne — on prolazi do obrasca.
+  if (naPutanji(pathname, ZAKLJUCANE_ULAZNE_RUTE)) {
+    if (token?.id && tokenJeSvez(token.osvezenoAt)) {
+      const dalje = ocistiOdrediste(req.nextUrl.searchParams.get("callbackUrl")) ?? "/pocetna";
+      return NextResponse.redirect(new URL(dalje, req.url));
+    }
+    return NextResponse.next();
+  }
+  if (naPutanji(pathname, OSTALE_ULAZNE_RUTE)) return NextResponse.next();
+
   const isJavna =
     JAVNE_RUTE.some((r) => pathname === r || pathname.startsWith(r + "/")) ||
     JAVNE_TACNE_RUTE.includes(pathname);
   if (isJavna) return NextResponse.next();
-
-  const token = await getToken({ req, secret: process.env.NEXTAUTH_SECRET });
 
   if (!token) {
     const prviSegment = pathname.split("/")[1] ?? "";
@@ -190,14 +251,6 @@ export default async function proxy(req: NextRequest) {
     const loginUrl = new URL("/login", req.url);
     loginUrl.searchParams.set("callbackUrl", pathname);
     return NextResponse.redirect(loginUrl);
-  }
-
-  // Nedovršena OAuth registracija (nalog još ne postoji u bazi, nema token.id):
-  // pusti samo na /oauth/dovrsi (već u PRESKOCI), sve ostalo preusmeri tamo dok
-  // korisnik ne izabere pseudonim. Sprečava da sesija bez id-a odluta na stranice
-  // koje očekuju validan nalog.
-  if (token.oauthPending) {
-    return NextResponse.redirect(new URL("/oauth/dovrsi", req.url));
   }
 
   // Fallback na POCETNI tip za stare JWT-ove (pre uvođenja `admin` polja);

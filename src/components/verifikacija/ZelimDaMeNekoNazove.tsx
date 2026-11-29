@@ -3,17 +3,49 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import Dugme, { klaseDugmeta } from "@/components/ui/Dugme";
 import Obavestenje from "@/components/ui/Obavestenje";
 import Kartica from "@/components/ui/Kartica";
 import NaslovSekcije from "@/components/ui/NaslovSekcije";
+import { intlTag } from "@/lib/format";
+import { rokPoziva } from "@/lib/potvrda-clana-pravila";
 
 export type MojZahtevNaSpisku = {
   osnov: string;
   telefon: string;
   createdAt?: string;
+  /** Upisnik ZRNA koji traži potvrdu — kraći rok (dokaz stvarnosti čl. 11 st. 2). */
+  upisnikZrna?: boolean;
 } | null;
+
+/**
+ * „Na spisku si od … Član Kola će te nazvati najkasnije do …" — ista rečenica na
+ * Potvrdama i na obrascu „Želim da me neko nazove". Rok se izvodi iz pravila
+ * (`rokPoziva`, čl. 11), ne prepisuje se. Kad rok prođe, rečenica to kaže, bez
+ * ikakvog traga o tome da li je neko otvorio ime i broj (to se podnosiocu ne javlja).
+ * Datum po srpskom vremenu, da server i pretraživač ispišu isti dan.
+ */
+export function StanjeNaSpisku({
+  od,
+  radiPotvrde = false,
+  upisnikZrna = false,
+}: {
+  od: string;
+  radiPotvrde?: boolean;
+  upisnikZrna?: boolean;
+}) {
+  const t = useTranslations("spisak");
+  const locale = useLocale();
+  const pocetak = new Date(od);
+  const rok = rokPoziva(pocetak, upisnikZrna);
+  const datum = (d: Date) => d.toLocaleDateString(intlTag(locale), { timeZone: "Europe/Belgrade" });
+  const prosao = rok.getTime() < Date.now();
+  const kljuc = prosao
+    ? radiPotvrde ? "na_spisku_rok_prosao_potvrda" : "na_spisku_rok_prosao"
+    : radiPotvrde ? "na_spisku_od_potvrda" : "na_spisku_od";
+  return <p className="text-sm text-kolo-text">{t(kljuc, { od: datum(pocetak), rok: datum(rok) })}</p>;
+}
 
 /**
  * „Želim da me neko nazove" — kartica za KORISNIKA (dokaz stvarnosti čl. 8
@@ -39,11 +71,14 @@ export default function ZelimDaMeNekoNazove({
   mojZahtev,
   radiPotvrde = false,
   uslov,
+  dokCekas = false,
 }: {
   osnovi: string[];
   mojZahtev: MojZahtevNaSpisku;
   radiPotvrde?: boolean;
   uslov?: UslovPrikaz;
+  /** Korisnik koga niko nije uveo: red „Dok čekaš" sa vezom ka novom oglasu. */
+  dokCekas?: boolean;
 }) {
   const t = useTranslations("spisak");
   const router = useRouter();
@@ -94,10 +129,15 @@ export default function ZelimDaMeNekoNazove({
 
       {moj ? (
         <div className="space-y-2 rounded-kontrola bg-kolo-green-50 px-4 py-3">
-          <p className="text-sm text-kolo-text">{t("nazove_na_spisku", { telefon: moj.telefon })}</p>
+          {moj.createdAt && (
+            <StanjeNaSpisku od={moj.createdAt} radiPotvrde={radiPotvrde} upisnikZrna={moj.upisnikZrna} />
+          )}
+          <p className="text-sm text-kolo-muted">{t("nazove_ostavljen_broj", { telefon: moj.telefon })}</p>
           <div className="flex flex-wrap gap-2">
+            {/* `izmena=1` otvara obrazac odmah — na `/kontaktiraj-nas` je inače sklopljen
+                ispod iste kartice stanja. */}
             <Link
-              href={moj.osnov === "ZAHTEV" ? "/kontaktiraj-nas" : `/kontaktiraj-nas?osnov=${moj.osnov}`}
+              href={moj.osnov === "ZAHTEV" ? "/kontaktiraj-nas?izmena=1" : `/kontaktiraj-nas?osnov=${moj.osnov}&izmena=1`}
               className={klaseDugmeta({ varijanta: "sekundarno", velicina: "sm" })}
             >
               {t("nazove_izmeni")}
@@ -133,6 +173,15 @@ export default function ZelimDaMeNekoNazove({
             {radiPotvrde ? t("nazove_potvrda_dugme") : t("nazove_dugme")}
           </Link>
         </div>
+      )}
+      {/* Dok čeka, korisnik već sme da objavi ponudu i potražnju (Uslovi čl. 14). */}
+      {dokCekas && (
+        <p className="text-sm text-kolo-text">
+          {t("nazove_dok_cekas")}{" "}
+          <Link href="/pijaca/novi-oglas" className="font-semibold text-kolo-green-700 hover:underline">
+            {t("nazove_dok_cekas_link")}
+          </Link>
+        </p>
       )}
       {/* Pun tekst o spisku stoji samo ovde, na Potvrdama (odluka vlasnika 02.11.2026). */}
       <details className="rounded-kontrola bg-kolo-bg px-4 py-2">

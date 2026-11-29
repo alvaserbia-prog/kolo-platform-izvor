@@ -8,7 +8,8 @@ import { SITE_NAME, SITE_DESCRIPTION, absoluteUrl } from "@/lib/seo";
 import OglasDetalj from "../../(app)/pijaca/[id]/OglasDetalj";
 import { pocetakDana } from "@/lib/potvrde-dnevno-pravila";
 import { smeDaSalje } from "@/lib/doprinos-pravila";
-import { jeNadoknada } from "@/lib/protokol/nadoknada";
+import { jeNadoknada, raspolozivo } from "@/lib/protokol/nadoknada";
+import { ograniceno } from "@/lib/protokol/ogranicenje-primljenog";
 import {
   IZBOR_UCESNIKA,
   smeDaPrepise,
@@ -142,6 +143,10 @@ export default async function OglasPage({ params }: { params: Promise<{ id: stri
    * Sme li posmatrač da prepiše POEN oglašivaču — ista pravila kojima odlučuje
    * `/api/transfer` (dečji par → `smeDaPrepise`, inače `smeDaSalje`; nadoknada
    * zatvara prepis). Dugme je samo prečica, odluku i dalje donosi ruta.
+   *
+   * Nudi se samo kad posmatrač ima šta da prepiše: raspoloživo stanje umanjeno za
+   * ograničeni iznos (donacije čl. 6 st. 7), isto kao u `izvrsiPrepis`. Pri stanju 0
+   * `jeNadoknada` je `false`, pa je dugme stajalo i onome ko nema nijedan POEN.
    */
   const smePrepisati = await (async () => {
     if (!posmatrac || posmatrac.id === prodavac.id) return false;
@@ -150,11 +155,12 @@ export default async function OglasPage({ params }: { params: Promise<{ id: stri
     }
     const ja = await prisma.user.findUnique({
       where: { id: posmatrac.id },
-      select: { tipKorisnika: true, wallet: { select: { balance: true } } },
+      select: { tipKorisnika: true, wallet: { select: { id: true, balance: true } } },
     });
     if (!ja?.wallet) return false;
     if (!posmatrac.maloletan && !prodavac.maloletan && !smeDaSalje(ja.tipKorisnika)) return false;
-    return !jeNadoknada(ja.wallet.balance);
+    if (jeNadoknada(ja.wallet.balance)) return false;
+    return raspolozivo(ja.wallet.balance) - (await ograniceno(ja.wallet.id)) > 0;
   })();
 
   return (

@@ -2,6 +2,8 @@ import { Link } from "@/i18n/navigation";
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
 import { getTranslations } from "next-intl/server";
+import { getServerSession } from "next-auth";
+import { authOptions } from "@/lib/auth";
 import Kartica from "@/components/ui/Kartica";
 import Obavestenje from "@/components/ui/Obavestenje";
 import { klaseDugmeta } from "@/components/ui/Dugme";
@@ -43,6 +45,10 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function KakoFunkcionisePage() {
   const t = await getTranslations("kakoFunkcionisePage");
   const tn = await getTranslations("oNama");
+  // Prijavljenom posetiocu se „Pridruži se" ne nudi — nalog već ima, a dugme ga
+  // je vodilo nazad na obrazac za registraciju.
+  const sesija = await getServerSession(authOptions);
+  const prijavljen = !!sesija?.user?.id && !sesija.user.oauthPending;
 
   const koraci = [
     { br: "1", naslov: t("k1_naslov"), opis: t("k1_opis"), detalj: t("k1_detalj") },
@@ -141,9 +147,11 @@ export default async function KakoFunkcionisePage() {
         </Obavestenje>
 
         <div className="mt-6 flex flex-wrap gap-3 justify-center">
-          <Link href="/registracija" className={klaseDugmeta({ varijanta: "zlatno", velicina: "lg" })}>
-            {t("cta_registracija")}
-          </Link>
+          {!prijavljen && (
+            <Link href="/registracija" className={klaseDugmeta({ varijanta: "zlatno", velicina: "lg" })}>
+              {t("cta_registracija")}
+            </Link>
+          )}
           <Link href="/pijaca" className={klaseDugmeta({ varijanta: "sekundarno", velicina: "lg" })}>
             {t("cta_pijaca")}
           </Link>
@@ -173,14 +181,16 @@ export default async function KakoFunkcionisePage() {
           {tn("cta_opis")}<br />
           {tn("cta_opis2")}
         </p>
-        <div className="flex justify-center mb-6">
-          <Link
-            href="/registracija"
-            className={`${klaseDugmeta({ varijanta: "zlatno", velicina: "lg" })} w-full sm:w-auto`}
-          >
-            {tn("cta_registracija")}
-          </Link>
-        </div>
+        {!prijavljen && (
+          <div className="flex justify-center mb-6">
+            <Link
+              href="/registracija"
+              className={`${klaseDugmeta({ varijanta: "zlatno", velicina: "lg" })} w-full sm:w-auto`}
+            >
+              {tn("cta_registracija")}
+            </Link>
+          </div>
+        )}
         <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-xs">
           <Link href="/cesto-postavljena-pitanja" className="text-white/60 hover:text-white transition-colors underline underline-offset-4">
             {t("faq_link")}

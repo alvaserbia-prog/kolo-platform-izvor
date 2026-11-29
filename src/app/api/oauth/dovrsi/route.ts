@@ -80,6 +80,11 @@ export async function POST(req: NextRequest) {
   }
 
   const memberHash = await uniqueMemberHash();
+  // Adresu Google-ovog naloga je Google već potvrdio, pa se ona upisuje kao
+  // potvrđena pri otvaranju naloga, a poruka „Potvrdi svoju adresu" se ne šalje
+  // (do 29.11.2026 je stizala svakom Google nalogu, a potvrda se nikad nije
+  // upisivala). Drugi dobavljač, ako ga bude, ide starim putem.
+  const adresaPotvrdjena = session.user.pendingProvider === "google";
   const created = await prisma.$transaction(async (tx) => {
     const u = await tx.user.create({
       data: {
@@ -92,6 +97,7 @@ export async function POST(req: NextRequest) {
         memberHash,
         avatar: session.user.pendingAvatar ?? undefined,
         jezik,
+        emailPotvrdjenAt: adresaPotvrdjena ? new Date() : undefined,
         wallet: { create: { type: WalletType.USER, balance: 0 } },
       },
     });
@@ -114,7 +120,7 @@ export async function POST(req: NextRequest) {
     "Nov korisnik se priključio",
     `Pseudonim: ${trimmed}\nNačin: ${session.user.pendingProvider ?? "OAuth"}\nVerifikovan: ne`,
   );
-  void posaljiPotvrduAdrese(created.id, req.nextUrl.origin);
+  if (!adresaPotvrdjena) void posaljiPotvrduAdrese(created.id, req.nextUrl.origin);
 
   return NextResponse.json({ ok: true, userId: created.id });
 }

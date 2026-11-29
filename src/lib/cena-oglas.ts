@@ -32,16 +32,57 @@ export function prikaziJedinicuCene(c: CenaPolja): boolean {
   return !(c.cenaTip === "DOGOVOR" || c.price == null);
 }
 
+/**
+ * Zašto odbijen iznos nije prošao. Ekran po njemu bira prevod i polje koje
+ * obeležava; server šalje `error` (srpski tekst, preveden kroz `greske`).
+ */
+export type CenaGreskaKod = "PRAZNO" | "DECIMALE" | "NEISPRAVNO" | "VELIKO" | "REDOSLED";
+
 export interface CenaParseRezultat {
   ok: boolean;
   error?: string;
+  /** Razlog odbijanja (samo kad `ok` nije tačno). */
+  kod?: CenaGreskaKod;
+  /** Polje koje treba ispraviti: donji/jedini iznos ili gornji iznos raspona. */
+  polje?: "price" | "cenaDo";
   cenaTip: CenaTip;
   price: number | null;
   cenaDo: number | null;
 }
 
-function greska(error: string): CenaParseRezultat {
-  return { ok: false, error, cenaTip: "FIKSNA", price: null, cenaDo: null };
+/** Poruka kad je u iznosu decimala ili zarez — POEN je ceo broj. */
+export const PORUKA_CENA_DECIMALE = "Iznos upiši kao ceo broj, bez decimala i zareza (npr. 1500).";
+
+function greska(error: string, kod: CenaGreskaKod, polje: "price" | "cenaDo"): CenaParseRezultat {
+  return { ok: false, error, kod, polje, cenaTip: "FIKSNA", price: null, cenaDo: null };
+}
+
+/**
+ * Jedan iznos iz polja forme → ceo broj.
+ *
+ * 🔴 Tačka i razmak su RAZDVAJAČI HILJADA, ne decimale: „1.500" i „1 500" su 1500.
+ * Ranije je `Math.floor(Number("1.500"))` davalo 1 — čovek je upisao hiljadu i po,
+ * a oglas je izašao sa iznosom od jednog POEN-a. Tačka se prihvata samo u pravilnim
+ * grupama od po tri cifre („1.500", „12.000.000"); „1.5" i „15.00" su decimale.
+ * Zarez je u srpskom decimalni znak, pa iznos sa zarezom nije ceo broj.
+ */
+function parsirajIznos(
+  raw: string | null | undefined,
+): { ok: true; n: number } | { ok: false; kod: Exclude<CenaGreskaKod, "REDOSLED"> } {
+  // Svaka vrsta razmaka, i tvrdi razmak koji telefon ubaci pri lepljenju.
+  const s = String(raw ?? "").replace(/[\s\u00a0\u202f\u2009]/g, "");
+  if (!s) return { ok: false, kod: "PRAZNO" };
+  if (s.includes(",")) return { ok: false, kod: "DECIMALE" };
+  let cifre = s;
+  if (s.includes(".")) {
+    if (!/^\d{1,3}(\.\d{3})+$/.test(s)) return { ok: false, kod: /^\d*\.\d+$/.test(s) ? "DECIMALE" : "NEISPRAVNO" };
+    cifre = s.replace(/\./g, "");
+  }
+  if (!/^\d+$/.test(cifre)) return { ok: false, kod: "NEISPRAVNO" };
+  const n = Number(cifre);
+  if (n <= 0) return { ok: false, kod: "NEISPRAVNO" };
+  if (n > MAX_CENA) return { ok: false, kod: "VELIKO" };
+  return { ok: true, n };
 }
 
 // Validira i normalizuje cenu iz forme (POST/PATCH). Vrednost se uvek svodi na
@@ -58,22 +99,38 @@ export function parsirajCenu(
   }
 
   if (tip === "RASPON") {
-    const od = Math.floor(Number(priceRaw));
-    const doCena = Math.floor(Number(cenaDoRaw));
-    if (!priceRaw || isNaN(od) || od <= 0 || od > MAX_CENA)
-      return greska("Donji iznos mora biti pozitivan ceo broj.");
-    if (!cenaDoRaw || isNaN(doCena) || doCena <= 0 || doCena > MAX_CENA)
-      return greska("Gornji iznos mora biti pozitivan ceo broj.");
-    if (doCena <= od)
-      return greska("Gornji iznos mora biti veći od donjeg.");
-    return { ok: true, cenaTip: "RASPON", price: od, cenaDo: doCena };
+    const od = parsirajIznos(priceRaw);
+    if (!od.ok)
+      return greska(
+        od.kod === "DECIMALE" ? PORUKA_CENA_DECIMALE
+          : od.kod === "VELIKO" ? "Iznos je neuobičajeno velik."
+          : "Donji iznos mora biti pozitivan ceo broj.",
+        od.kod,
+        "price",
+      );
+    const doCena = parsirajIznos(cenaDoRaw);
+    if (!doCena.ok)
+      return greska(
+        doCena.kod === "DECIMALE" ? PORUKA_CENA_DECIMALE
+          : doCena.kod === "VELIKO" ? "Iznos je neuobičajeno velik."
+          : "Gornji iznos mora biti pozitivan ceo broj.",
+        doCena.kod,
+        "cenaDo",
+      );
+    if (doCena.n <= od.n)
+      return greska("Gornji iznos mora biti veći od donjeg.", "REDOSLED", "cenaDo");
+    return { ok: true, cenaTip: "RASPON", price: od.n, cenaDo: doCena.n };
   }
 
   // FIKSNA (default)
-  const p = Math.floor(Number(priceRaw));
-  if (!priceRaw || isNaN(p) || p <= 0)
-    return greska("Iznos mora biti pozitivan ceo broj.");
-  if (p > MAX_CENA)
-    return greska("Iznos je neuobičajeno velik.");
-  return { ok: true, cenaTip: "FIKSNA", price: p, cenaDo: null };
+  const p = parsirajIznos(priceRaw);
+  if (!p.ok)
+    return greska(
+      p.kod === "DECIMALE" ? PORUKA_CENA_DECIMALE
+        : p.kod === "VELIKO" ? "Iznos je neuobičajeno velik."
+        : "Iznos mora biti pozitivan ceo broj.",
+      p.kod,
+      "price",
+    );
+  return { ok: true, cenaTip: "FIKSNA", price: p.n, cenaDo: null };
 }

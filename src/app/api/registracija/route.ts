@@ -12,6 +12,8 @@ import { posaljiAdminAlert } from "@/lib/adminAlert";
 import { getLocale } from "next-intl/server";
 import { oba, PORUKA_PRISTANAK_OBAVEZAN, PORUKA_PUNOLETSTVO_OBAVEZNO, punoletstvoIzjavljeno, upisiPristankeRegistracije } from "@/lib/protokol/pristanak";
 import { posaljiPotvrduAdrese } from "@/lib/protokol/potvrda-adrese";
+import { getServerSession } from "next-auth";
+import { authOptions } from "@/lib/auth";
 
 function generateMemberHash(): string {
   const chars = "abcdefghijkmnpqrstuvwxyz23456789";
@@ -24,6 +26,14 @@ function generateMemberHash(): string {
 
 export async function POST(req: NextRequest) {
   try {
+    // Prijavljen nalog ne otvara nov nalog (zapisi aktivnosti 26–28.11.2026:
+    // prijavljeni su se „Nazad" vraćali na obrazac). Nedovršena Google
+    // registracija (`oauthPending`, bez naloga u bazi) sme da pređe na mejl.
+    const sesija = await getServerSession(authOptions);
+    if (sesija?.user?.id && !sesija.user.oauthPending) {
+      return await greska("Već si prijavljen na svoj nalog.", 409);
+    }
+
     // Rate-limit: najviše 10 registracija po IP-u na sat (anti-spam).
     const rl = rateLimit(`registracija:${klijentIP(req)}`, 10, 60 * 60 * 1000);
     if (!rl.ok) {

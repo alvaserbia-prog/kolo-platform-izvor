@@ -19,6 +19,8 @@ import DecjaPocetna from "./DecjaPocetna";
 import { karticaSkoleZaDete } from "@/lib/protokol/skole";
 import { klaseDugmeta } from "@/components/ui/Dugme";
 import Kartica from "@/components/ui/Kartica";
+import NaslovSekcije from "@/components/ui/NaslovSekcije";
+import { IZNOS as IZNOS_PRVOG_OGLASA } from "@/lib/doprinos-pravila";
 
 // Naslov kartice pregledača (iza „ — KOLO" iz korenskog šablona); tekst iz prevoda.
 export async function generateMetadata(): Promise<Metadata> {
@@ -128,10 +130,17 @@ export default async function PocetnaPage() {
     );
   }
 
-  // Korisniku Početna kaže jedan red: da nije u Kolu i kuda dalje (odluka vlasnika
-  // 02.11.2026). Pun tekst o spisku za poziv („Želim da me neko nazove") stoji samo
-  // na Potvrdama, gde se na spisak i ulazi — tamo je vidljiv pre klika.
+  // Korisniku Početna nudi prvi potez (odluka vlasnika 29.11.2026): dok nema oglas
+  // kojim nešto nudi, jedna glavna kartica „Objavi šta nudiš ili umeš" sa
+  // „Želim da me neko nazove" ispod; kad oglas ima, samo red da nije u Kolu sa
+  // „Želim da me neko nazove". Pun tekst o spisku za poziv stoji na Potvrdama i
+  // na samom spisku, gde se na njega i ulazi.
   const jeKorisnik = prikaz?.status === "KORISNIK";
+  // Bilo koji oglas kojim nudi, u bilo kom stanju (i istekao, i uklonjen): kartica
+  // govori o PRVOM oglasu, pa je onome ko je već objavio ponudu ne nudi.
+  const imaPonudu = jeKorisnik
+    ? (await prisma.marketplaceListing.count({ where: { sellerId: session.user.id, tip: "PONUDA" } })) > 0
+    : true;
 
   // Članu Kola, čuvaru i osnivaču Početna kaže šta čeka baš njega (spisak za
   // poziv, potvrda postojanja deteta; nadzor dodaje klijent iz `useMe`).
@@ -204,19 +213,44 @@ export default async function PocetnaPage() {
       blog={blog}
       chatInicijalno={chat}
       jeAdminViewer={jeAdmin(session.user)}
-      // Po statusu (set 4.8.2; odluka vlasnika 02.11.2026): korisniku jedan red
-      // „Još nisi u Kolu." sa putem na Potvrde; članu bez potvrde kartica sa
+      // Po statusu (set 4.8.2; odluke vlasnika 02.11. i 29.11.2026): korisniku bez
+      // ponude kartica prvog oglasa, inače red „Još nisi u Kolu." sa „Želim da me
+      // neko nazove" i putem na Potvrde; članu bez potvrde kartica sa
       // obaveznim rečenicama (Pravilnik čl. 2, 28; dokaz stvarnosti čl. 6; Uslovi
       // čl. 2). Član Kola, čuvar i osnivač dobijaju samo „Čeka na tebe".
       karticaStatusa={
         jeKorisnik ? (
           <div className="space-y-4">
-            <Kartica padding="sm" className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
-              <p className="text-sm font-medium text-kolo-text">{tPocetna("nisi_u_kolu")}</p>
-              <Link href="/verifikacija" className="inline-flex min-h-10 items-center text-sm font-semibold text-kolo-green-700 hover:underline">
-                {tCommon("kako_u_kolo")} →
-              </Link>
-            </Kartica>
+            {!imaPonudu ? (
+              // Jedna glavna kartica: iznos se čita iz pravila (pravilo 10), a
+              // tekst kaže samo činjenicu — evidentira se kad Fondacija odobri oglas.
+              <Kartica padding="lg">
+                <NaslovSekcije>{tPocetna("prvi_oglas_naslov")}</NaslovSekcije>
+                <p className="mt-2 text-sm leading-relaxed text-kolo-text">
+                  {tPocetna("prvi_oglas_tekst", { iznos: IZNOS_PRVOG_OGLASA.toLocaleString("sr-RS") })}
+                </p>
+                <div className="mt-4 flex flex-col items-start gap-3">
+                  <Link href="/pijaca/novi-oglas" className={klaseDugmeta({ velicina: "lg" })}>
+                    {tPocetna("prvi_oglas_dugme")}
+                  </Link>
+                  <Link href="/kontaktiraj-nas" className={klaseDugmeta({ varijanta: "sekundarno" })}>
+                    {tPocetna("dugme_nazove")}
+                  </Link>
+                </div>
+              </Kartica>
+            ) : (
+              <Kartica padding="sm" className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+                <p className="text-sm font-medium text-kolo-text">{tPocetna("nisi_u_kolu")}</p>
+                <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+                  <Link href="/kontaktiraj-nas" className={klaseDugmeta({ varijanta: "sekundarno" })}>
+                    {tPocetna("dugme_nazove")}
+                  </Link>
+                  <Link href="/verifikacija" className="inline-flex min-h-10 items-center text-sm font-semibold text-kolo-green-700 hover:underline">
+                    {tCommon("kako_u_kolo")} →
+                  </Link>
+                </div>
+              </Kartica>
+            )}
             <CekaNaTebe roditelj={roditelj} />
           </div>
         ) : prikaz?.status === "CLAN_BEZ_POTVRDE" ? (

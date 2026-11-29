@@ -67,7 +67,7 @@ export default function IstorijaKlijent({ transakcije, pseudonim }: { transakcij
               naslov={t("prazno_naslov")}
               opis={t("prazno_opis")}
               radnja={
-                <a href="/verifikacija" className={klaseDugmeta({ varijanta: "sekundarno" })}>
+                <a href="/pijaca/novi-oglas" className={klaseDugmeta({ varijanta: "sekundarno" })}>
                   {t("prazno_verif_link")}
                 </a>
               }

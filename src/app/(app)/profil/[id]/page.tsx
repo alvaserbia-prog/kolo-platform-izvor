@@ -5,6 +5,7 @@ import PreporukaRed from "@/components/profil/PreporukaRed";
 import { intlTag } from "@/lib/format";
 import { useQuery } from "@tanstack/react-query";
 import { useParams, useRouter } from "next/navigation";
+import { useSession } from "next-auth/react";
 import Link from "next/link";
 import IndeksSekcija from "@/components/profil/IndeksSekcija";
 import OznakaStatusa from "@/components/OznakaStatusa";
@@ -442,16 +443,14 @@ export default function JavniProfilPage() {
             )}
           </dl>
 
-          {/* Akcijska dugmad — na dnu kartice kad je desna kolona viša */}
-          <div className="mt-auto pt-4 flex gap-2">
-            <Link
-              href={`/novcanik?prima=${profil.pseudonim}`}
-              className={klaseDugmeta() + " flex-1"}
-            >
-              {t("upisi_poen")}
-            </Link>
-            <PorukaButton userId={profil.id} />
-          </div>
+          {/* Akcijska dugmad — na dnu kartice kad je desna kolona viša.
+              POEN ekran čita `plati` (i `primalac`), ne `prima`; pseudonim ide
+              kodiran, jer sme da nosi tačku, razmak i slova sa kvačicom. */}
+          <KontaktRadnje
+            userId={profil.id}
+            prepisHref={`/novcanik?plati=${encodeURIComponent(profil.pseudonim)}`}
+            imaOglase={profil.oglasi.length > 0}
+          />
         </Kartica>
 
         {/* DESNO — gore stanje POEN-a, dole indeks stvarnosti.
@@ -633,7 +632,7 @@ export default function JavniProfilPage() {
 
       {/* Oglasi */}
       {profil.oglasi.length > 0 && (
-        <Kartica padding="nema">
+        <Kartica id="oglasi" padding="nema" className="scroll-mt-20">
           <div className="px-6 py-4 border-b border-kolo-border">
             <NaslovSekcije>{t("aktivni_oglasi")}</NaslovSekcije>
           </div>
@@ -661,32 +660,69 @@ export default function JavniProfilPage() {
   );
 }
 
-function PorukaButton({ userId }: { userId: string }) {
+/**
+ * „Prepiši POEN" i kontakt sa profila.
+ *
+ * Korisnik (punoletan, niko ga nije uveo u Kolo) prvi piše samo oglašivaču, sa
+ * stranice njegovog oglasa (Uslovi čl. 14 st. 2; `smeNovRazgovor`). Ruta bi mu bez
+ * oglasa vratila 403, pa mu se umesto dugmeta koje ne može da uspe nudi put do
+ * oglasa ovog čoveka: odeljak oglasa na profilu, a kad ih nema, Pijaca. Pravilo ne
+ * živi ovde — odlučuje `POST /api/poruke`; ekran samo ne nudi radnju koja pada.
+ * Svima ostalima dugme ostaje, a odbijanje rute se ispisuje, ne guta.
+ */
+function KontaktRadnje({ userId, prepisHref, imaOglase }: { userId: string; prepisHref: string; imaOglase: boolean }) {
   const t = useTranslations("profil");
   const router = useRouter();
+  const { data: sesija } = useSession();
   const [loading, setLoading] = useState(false);
+  const [greska, setGreska] = useState("");
+  const samoSaOglasa = Boolean(sesija?.user && !sesija.user.maloletan && !sesija.user.verified);
 
   async function otvoriPoruku() {
     setLoading(true);
-    const res = await fetch("/api/poruke", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ userId }),
-    });
-    const data = await res.json();
-    if (res.ok && data.konverzacijaId) {
-      router.push(`/poruke?k=${data.konverzacijaId}`);
+    setGreska("");
+    try {
+      const res = await fetch("/api/poruke", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ userId }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (res.ok && data.konverzacijaId) {
+        router.push(`/poruke?k=${data.konverzacijaId}`);
+        return;
+      }
+      setGreska(typeof data.error === "string" && data.error ? data.error : t("poruka_greska"));
+    } catch {
+      setGreska(t("poruka_greska"));
+    } finally {
+      setLoading(false);
     }
-    setLoading(false);
   }
 
   return (
-    <button
-      onClick={otvoriPoruku}
-      disabled={loading}
-      className={klaseDugmeta({ varijanta: "sekundarno" }) + " flex-1"}
-    >
-      {loading ? "..." : t("posalji_poruku")}
-    </button>
+    <div className="mt-auto space-y-2 pt-4">
+      <div className="flex gap-2">
+        <Link href={prepisHref} className={klaseDugmeta() + " flex-1"}>
+          {t("upisi_poen")}
+        </Link>
+        {samoSaOglasa ? (
+          <Link href={imaOglase ? "#oglasi" : "/pijaca"} className={klaseDugmeta({ varijanta: "sekundarno" }) + " flex-1"}>
+            {imaOglase ? t("poruka_vidi_oglase") : t("poruka_otvori_pijacu")}
+          </Link>
+        ) : (
+          <button
+            type="button"
+            onClick={otvoriPoruku}
+            disabled={loading}
+            className={klaseDugmeta({ varijanta: "sekundarno" }) + " flex-1"}
+          >
+            {loading ? "..." : t("posalji_poruku")}
+          </button>
+        )}
+      </div>
+      {samoSaOglasa && <p className="text-xs text-kolo-muted">{t("poruka_samo_sa_oglasa")}</p>}
+      {greska && <Obavestenje vrsta="greska">{greska}</Obavestenje>}
+    </div>
   );
 }

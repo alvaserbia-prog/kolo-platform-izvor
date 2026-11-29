@@ -8,16 +8,17 @@ import { useTranslations } from "next-intl";
 import Kartica from "@/components/ui/Kartica";
 import Dugme from "@/components/ui/Dugme";
 import Obavestenje from "@/components/ui/Obavestenje";
+import { ocistiOdrediste } from "@/lib/prijava-pravila";
+import { prvoOdrediste } from "@/lib/prijava-klijent";
 
 /**
  * Odredište sa kog je čovek krenuo na prijavu (npr. „Doniraj“ ili „Upiši
  * pokrovitelja“ sa `/podrzi-kolo`). Do revizije teksta (krug 2) Google prijava ga
- * je gubila. Prima se samo putanja unutar sajta.
+ * je gubila. Prima se samo putanja unutar sajta (`ocistiOdrediste`).
  */
 function odrediste(): string | null {
   if (typeof window === "undefined") return null;
-  const c = new URLSearchParams(window.location.search).get("callbackUrl");
-  return c && c.startsWith("/") && !c.startsWith("//") ? c : null;
+  return ocistiOdrediste(new URLSearchParams(window.location.search).get("callbackUrl"));
 }
 
 export default function OAuthDovrsiPage() {
@@ -25,7 +26,8 @@ export default function OAuthDovrsiPage() {
   // Oznake pristanka su iste kao na registraciji — isti tekst, isti linkovi,
   // pa se uzimaju odatle umesto da se duplira na pet jezika.
   const tReg = useTranslations("registracija");
-  const { data: session, update } = useSession();
+  const tCommon = useTranslations("common");
+  const { data: session, status, update } = useSession();
   const router = useRouter();
   const [pseudonim, setPseudonim] = useState("");
   const [pseudonimStatus, setPseudonimStatus] = useState<"idle" | "checking" | "slobodan" | "zauzet">("idle");
@@ -36,13 +38,28 @@ export default function OAuthDovrsiPage() {
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
   const debounceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  // 🔴 Odlazak sa stranice je JEDAN. Kad se nalog upravo napravi, `update()`
+  // osveži sesiju (oauthPending → false), pa bi efekat ispod okinuo i svoj
+  // odlazak i pretekao `/dobrodosli` — tako nijedan od osam ljudi koji su se
+  // 26–28.11.2026 registrovali Google-om nije video vodič. Ko prvi krene, drži znak.
+  const odlazi = useRef(false);
 
-  // Redirect ako nalog nije oauthPending
+  // Nalog je već dovršen — Google prijava postojećeg naloga stiže ovamo. Ide po
+  // istom pravilu kao prijava lozinkom: vodič ako ga još nije video, inače Početna.
   useEffect(() => {
-    if (session && !session.user.oauthPending) {
-      router.replace(odrediste() ?? "/sistem");
+    if (odlazi.current) return;
+    if (status === "unauthenticated") {
+      odlazi.current = true;
+      router.replace("/login");
+      return;
     }
-  }, [session, router]);
+    if (session && !session.user.oauthPending) {
+      odlazi.current = true;
+      void (async () => {
+        router.replace(odrediste() ?? (await prvoOdrediste()));
+      })();
+    }
+  }, [session, status, router]);
 
   // Live provera pseudonima
   useEffect(() => {
@@ -78,21 +95,36 @@ export default function OAuthDovrsiPage() {
     if (!punoletan) { setError(tReg("greska_punoletan")); return; }
 
     setLoading(true);
-    const res = await fetch("/api/oauth/dovrsi", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ pseudonim: pseudonim.trim(), prihvatamUslove: uslovi, prihvatamPolitiku: privatnost, punoletan }),
-    });
-    const data = await res.json();
+    // Znak pre slanja: posle uspeha `update()` menja sesiju, a odlazak je ovde.
+    odlazi.current = true;
+    let uspeh = false;
+    let data: { error?: string; userId?: string } = {};
+    try {
+      const res = await fetch("/api/oauth/dovrsi", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ pseudonim: pseudonim.trim(), prihvatamUslove: uslovi, prihvatamPolitiku: privatnost, punoletan }),
+      });
+      data = await res.json();
+      uspeh = res.ok;
+    } catch {
+      /* mreža — poruka ispod */
+    }
     setLoading(false);
 
-    if (!res.ok) { setError(data.error ?? t("greska_opsta")); return; }
+    if (!uspeh) {
+      odlazi.current = false;
+      setError(data.error ?? t("greska_opsta"));
+      return;
+    }
 
     // Osveži sesiju: prosledi novi userId da JWT preuzme tek kreiran nalog
     // (do ovog koraka korisnik nije imao red u bazi) i oauthPending → false.
-    await update({ userId: data.userId });
+    // Znak za vodič ide PRE osvežavanja, da ga vodič zatekne ma kad se otvori.
     try { sessionStorage.setItem("kolo-welcome", "1"); } catch { /* nedostupan */ }
-    router.push(odrediste() ?? "/dobrodosli");
+    await update({ userId: data.userId });
+    // `replace`: „Nazad" sa vodiča ne vraća na ovaj korak (odakle bi se odbio dalje).
+    router.replace(odrediste() ?? "/dobrodosli");
   }
 
   // Čekanje na sesiju ILI redirect (ako je nalog već dovršen, prikaži loading dok se redirektuje)
@@ -100,7 +132,7 @@ export default function OAuthDovrsiPage() {
     return (
       <div className="w-full max-w-sm">
         <Kartica padding="lg" className="text-center text-kolo-muted text-sm">
-          Učitavanje...
+          {tCommon("ucitavanje")}
         </Kartica>
       </div>
     );
@@ -117,7 +149,7 @@ export default function OAuthDovrsiPage() {
         <form onSubmit={handleSubmit} noValidate className="space-y-4" suppressHydrationWarning>
           {/* Pseudonim */}
           <div>
-            <label htmlFor="polje-dovrsi-1" className="block text-sm font-medium text-kolo-text mb-1.5">Pseudonim *</label>
+            <label htmlFor="polje-dovrsi-1" className="block text-sm font-medium text-kolo-text mb-1.5">{tReg("pseudonim")} *</label>
             <div className="relative">
               <input id="polje-dovrsi-1"
                 type="text"
@@ -133,12 +165,12 @@ export default function OAuthDovrsiPage() {
                 placeholder={t("ph_pseudonim")}
                 suppressHydrationWarning
               />
-              {pseudonimStatus === "checking" && <span className="absolute right-3 top-3.5 text-xs text-kolo-muted">...</span>}
+              {pseudonimStatus === "checking" && <span className="absolute right-3 top-3.5 text-xs text-kolo-muted">{tReg("pseudonim_provera")}</span>}
               {pseudonimStatus === "slobodan" && <span className="absolute right-3 top-3 text-kolo-green-700">✓</span>}
               {pseudonimStatus === "zauzet" && <span className="absolute right-3 top-3 text-kolo-danger">✕</span>}
             </div>
-            {pseudonimStatus === "zauzet" && <p className="mt-1 text-xs text-kolo-danger">Ovaj pseudonim je zauzet</p>}
-            {pseudonimStatus !== "zauzet" && <p className="mt-1 text-xs text-kolo-muted">Javno vidljiv, ne prikazuje pravo ime</p>}
+            {pseudonimStatus === "zauzet" && <p className="mt-1 text-xs text-kolo-danger">{tReg("pseudonim_zauzet")}</p>}
+            {pseudonimStatus !== "zauzet" && <p className="mt-1 text-xs text-kolo-muted">{tReg("pseudonim_opis")}</p>}
           </div>
 
           {/* Checkbox-ovi */}

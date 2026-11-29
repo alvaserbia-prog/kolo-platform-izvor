@@ -162,7 +162,8 @@ export default function PrijavaForma({
         setGreska(d.error ?? t("greska"));
         return;
       }
-      router.push(`/gazdinstva/${izmenaId ?? d.id}`);
+      // Posle otvaranja prijave strana nacrta kaže šta je sledeći korak (B8, 29.11.2026).
+      router.push(izmenaId ? `/gazdinstva/${izmenaId}` : `/gazdinstva/${d.id}?otvoreno=1`);
       router.refresh();
     } finally {
       setRadi(false);

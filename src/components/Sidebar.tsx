@@ -301,7 +301,9 @@ function SidebarContent({
   //  - Sistem: samostalna stavka odmah ispod Početne — pregled se gleda često.
   //  - Razmena: POEN, Pijaca, Vaučeri — ono što se radi svaki dan.
   //  - Zajednica (padajuća): oni koji su postali deo Kola i zajednice — gazdinstva,
-  //    firme, zadruge, škole — i mapa koja ih pokazuje. Nije geografska
+  //    firme, zadruge — i mapa koja ih pokazuje. Škole su ovde bile do 29.11.2026:
+  //    odraslom su bile slepa ulica (broje se samo deca Kola), pa stoje u dečjem
+  //    meniju i roditelju u „Mojoj deci" na profilu. Nije geografska
   //    celina: tu se prikazuje i ono što je van mesta korisnika (odluka vlasnika
   //    24.10.2026).
   //  - Podrži KOLO: odmah ispod Zajednice; JEDNA stavka; na stranici se bira lično (donacija) ili kao
@@ -349,8 +351,6 @@ function SidebarContent({
           { href: "/firme", label: t("firme") },
           // Zadruge su po lokalitetima (Pravilnik čl. 50, `docs/zadruge-model.md`).
           { href: "/zadruge", label: t("zadruge"), zakljucano },
-          // Škole su ovde informativne: broj dece Kola po školi.
-          { href: "/skole", label: t("skole") },
         ] },
         { links: [{ href: "/podrzi-kolo", label: t("podrzi") }] },
         // Korisniku su u „Poverenju" dva puta: Potvrde („Moj kod") i „Želim da me

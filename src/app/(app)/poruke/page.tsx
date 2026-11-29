@@ -72,6 +72,8 @@ function PorukeContent() {
    * svojih prijatelja kao dugmad — što je i najbolji mogući sadržaj tog mesta.
    */
   const [maloletan, setMaloletan] = useState(false);
+  /** Punoletan, niko ga nije uveo u Kolo: pretrage nema, razgovor kreće sa oglasa. */
+  const korisnik = !verified && !maloletan;
   const [prijatelji, setPrijatelji] = useState<{ korisnikId: string; pseudonim: string }[]>([]);
   const [poruke, setPoruke] = useState<Poruka[]>([]);
   const [drugiPseudonim, setDrugiPseudonim] = useState("");
@@ -90,6 +92,7 @@ function PorukeContent() {
   const [mobilniPrikaz, setMobilniPrikaz] = useState<"lista" | "chat">("lista");
   const [tekst, setTekst] = useState("");
   const [slanje, setSlanje] = useState(false);
+  const [greskaSlanja, setGreskaSlanja] = useState("");
   const [noviKorisnik, setNoviKorisnik] = useState("");
   const [novaKonvGreska, setNovaKonvGreska] = useState("");
   const [sugestije, setSugestije] = useState<{ id: string; pseudonim: string }[]>([]);
@@ -156,6 +159,7 @@ function PorukeContent() {
 
   // Učitaj poruke kad se promeni aktivna konverzacija
   useEffect(() => {
+    setGreskaSlanja("");
     if (aktivnaKonvId) {
       ucitajPoruke(aktivnaKonvId);
       // Deep-link (npr. „Kontaktiraj prodavca") otvara konverzaciju direktno —
@@ -271,13 +275,27 @@ function PorukeContent() {
     e.preventDefault();
     if (!tekst.trim() || !aktivnaKonvId || slanje) return;
     setSlanje(true);
-    const res = await fetch(`/api/poruke/${aktivnaKonvId}`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ tekst }),
-    });
+    setGreskaSlanja("");
+    let res: Response;
+    try {
+      res = await fetch(`/api/poruke/${aktivnaKonvId}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ tekst }),
+      });
+    } catch {
+      setSlanje(false);
+      setGreskaSlanja(t("greska_slanja"));
+      return;
+    }
     setSlanje(false);
-    if (!res.ok) return;
+    // Odbijanje rute se ispisuje (tekst ostaje u polju) — ranije je slanje tiho
+    // propadalo, pa je poruka izgledala kao da je otišla.
+    if (!res.ok) {
+      const d = await res.json().catch(() => ({}));
+      setGreskaSlanja(typeof d.error === "string" && d.error ? d.error : t("greska_slanja"));
+      return;
+    }
     const novaPoruka: Poruka = await res.json();
     setPoruke((prev) => [...prev, novaPoruka]);
     setTekst("");
@@ -381,7 +399,20 @@ function PorukeContent() {
         <div className="flex-1 overflow-y-auto">
           {konverzacije.length === 0 ? (
             <div className="px-4">
-              <PraznoStanje naslov={<span className="whitespace-pre-line">{t("nema_konverzacija")}</span>} />
+              {/* Korisniku pretrage nema (prvi piše samo oglašivaču, sa stranice
+                  oglasa), pa mu „pretraži korisnika" ne sme da stoji kao uputstvo. */}
+              {korisnik ? (
+                <PraznoStanje
+                  naslov={t("korisnik_prazno")}
+                  radnja={
+                    <Link href="/pijaca" className={klaseDugmeta({ varijanta: "sekundarno" })}>
+                      {t("otvori_pijacu")}
+                    </Link>
+                  }
+                />
+              ) : (
+                <PraznoStanje naslov={<span className="whitespace-pre-line">{t("nema_konverzacija")}</span>} />
+              )}
             </div>
           ) : (
             konverzacije.map((k) => (
@@ -401,7 +432,7 @@ function PorukeContent() {
       <div className={`flex-1 flex-col min-w-0 ${mobilniPrikaz === "lista" ? "hidden md:flex" : "flex"}`}>
         {!aktivnaKonvId ? (
           <div className="flex-1 flex items-center justify-center px-4">
-            <PraznoStanje naslov={t("izaberite_konverzaciju")} />
+            <PraznoStanje naslov={korisnik ? t("korisnik_izaberi") : t("izaberite_konverzaciju")} />
           </div>
         ) : (
           <>
@@ -479,6 +510,8 @@ function PorukeContent() {
                   {t("razgovor_zatvoren")}
                 </p>
               ) : (
+              <>
+              {greskaSlanja && <Obavestenje vrsta="greska" className="mb-2">{greskaSlanja}</Obavestenje>}
               <form onSubmit={posalji} className="flex items-end gap-2">
                 <textarea
                   ref={inputRef}
@@ -500,6 +533,7 @@ function PorukeContent() {
                   {slanje ? t("saljem") : t("posalji")}
                 </button>
               </form>
+              </>
               )}
             </div>
           </>

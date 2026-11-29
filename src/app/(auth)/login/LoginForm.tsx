@@ -1,7 +1,7 @@
 "use client";
 
-import { useState } from "react";
-import { signIn } from "next-auth/react";
+import { useEffect, useRef, useState } from "react";
+import { signIn, useSession } from "next-auth/react";
 import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
@@ -10,18 +10,27 @@ import Kartica from "@/components/ui/Kartica";
 import Dugme from "@/components/ui/Dugme";
 import Obavestenje from "@/components/ui/Obavestenje";
 import Polje, { KLASE_UNOSA } from "@/components/ui/Polje";
+import { jeGreskaOAuthToka, ocistiOdrediste } from "@/lib/prijava-pravila";
+import { prvoOdrediste } from "@/lib/prijava-klijent";
+import { useUgradjeniPregledac } from "@/hooks/useUgradjeniPregledac";
 
 export default function LoginForm() {
   const router = useRouter();
   const t = useTranslations("login");
   const searchParams = useSearchParams();
   const registered = searchParams.get("registered");
-  const callbackUrl = searchParams.get("callbackUrl");
+  // Odredište se čisti (`ocistiOdrediste`): posle neuspele Google prijave NextAuth
+  // ovamo šalje `callbackUrl=https://…/oauth/dovrsi` (ili samo adresu sajta), pa
+  // bi prijava mejlom inače završila na koraku Google registracije.
+  const callbackUrl = ocistiOdrediste(searchParams.get("callbackUrl"));
   // NextAuth posle neuspelog OAuth callback-a (npr. „state mismatch" / istekao
   // state cookie) vraća na /login?error=... — bez ovoga korisnik ne vidi
-  // nikakvu poruku i deluje kao da je sajt pukao. Poruka je generička jer
-  // error kod ovde stiže samo iz OAuth (Google) toka.
+  // nikakvu poruku i deluje kao da je sajt pukao. Greška samog toka (najčešće
+  // ugrađeni pregledač Instagrama ili Facebook-a, 28.11.2026) dobija uputstvo.
   const oauthError = searchParams.get("error");
+  const oauthTok = jeGreskaOAuthToka(oauthError);
+  const ugradjeni = useUgradjeniPregledac();
+  const { data: session, status } = useSession();
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -32,36 +41,20 @@ export default function LoginForm() {
   // „nema naloga" od „pogrešna lozinka" (sprečava user enumeration).
   const [prikaziRegistraciju, setPrikaziRegistraciju] = useState(false);
   const [loading, setLoading] = useState(false);
+  // Prijava koja je u toku sama bira odredište (`prvoOdrediste`) — efekat ispod
+  // je ne sme preteći kad sesija postane prijavljena.
+  const prijavljuje = useRef(false);
 
-  /**
-   * Gde ide čovek posle uspešne prijave.
-   *
-   * Nalog koji vodič još nije video (`vodicVidjenAt` prazan — tek registrovan
-   * nalog, ili nalog vraćen na dan registracije) vodi se na `/dobrodosli`, isto
-   * kao odmah po registraciji. Do sada je taj „prvi prolaz" postojao samo kao
-   * zapis u `sessionStorage`, koji postavlja jedino obrazac za registraciju —
-   * pa se pri prijavi vodič nije otvarao nikome.
-   *
-   * Pad zahteva ne sme da zadrži prijavu: tada se ide na uobičajeno odredište.
-   */
-  async function prvoOdrediste(): Promise<string> {
-    try {
-      const res = await fetch("/api/me", { cache: "no-store" });
-      if (!res.ok) return "/dashboard";
-      const me = await res.json();
-      if (!me?.vodicPotreban) return "/dashboard";
-      // Isti jednokratni znak koji postavlja registracija — vodič po njemu zna
-      // da je ovo prvi prolaz (gornje dugme „Preskoči", a ne „Zatvori").
-      try {
-        sessionStorage.setItem("kolo-welcome", "1");
-      } catch {
-        /* nedostupan — vodič se i dalje otvara, samo sa dugmetom „Zatvori" */
-      }
-      return "/dobrodosli";
-    } catch {
-      return "/dashboard";
+  // Već prijavljen nalog (vraćen keširanom stranicom ili „Nazad") ne ostaje na
+  // obrascu. Proxy to radi za svež token; ovo pokriva ostalo, sa sesijom koju
+  // je server upravo proverio.
+  useEffect(() => {
+    if (prijavljuje.current) return;
+    if (status === "authenticated" && session?.user?.id && !session.user.oauthPending) {
+      prijavljuje.current = true;
+      router.replace(callbackUrl ?? "/pocetna");
     }
-  }
+  }, [status, session, router, callbackUrl]);
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -75,6 +68,7 @@ export default function LoginForm() {
     if (!password) { setError(t("greska_lozinka_obavezna")); return; }
 
     setLoading(true);
+    prijavljuje.current = true;
     try {
       const res = await signIn("credentials", {
         email: email.trim(),
@@ -83,13 +77,16 @@ export default function LoginForm() {
       });
 
       if (!res || !res.ok || res.error) {
+        prijavljuje.current = false;
         setError(t("greska_pogresni_podaci"));
         setPrikaziRegistraciju(true);
       } else {
-        router.push(callbackUrl ?? (await prvoOdrediste()));
+        // `replace`: „Nazad" ne vraća na obrazac za prijavu.
+        router.replace(callbackUrl ?? (await prvoOdrediste()));
         router.refresh();
       }
     } catch {
+      prijavljuje.current = false;
       setError(t("greska_prijava"));
     } finally {
       setLoading(false);
@@ -121,8 +118,18 @@ export default function LoginForm() {
         )}
 
         {oauthError && !error && (
-          <Obavestenje vrsta="greska" className="mb-5">
-            {t("greska_oauth")}
+          <Obavestenje
+            vrsta="greska"
+            className="mb-5"
+            radnja={
+              oauthTok ? (
+                <Link href="/registracija" className="inline-flex items-center gap-1 font-semibold text-kolo-green-700 hover:underline">
+                  {t("greska_registruj_cta")} →
+                </Link>
+              ) : undefined
+            }
+          >
+            {oauthTok ? t("greska_oauth_tok") : t("greska_oauth")}
           </Obavestenje>
         )}
 
@@ -189,6 +196,10 @@ export default function LoginForm() {
           >
             {loading ? t("dugme_loading") : t("dugme")}
           </Dugme>
+
+          {/* Ugrađeni pregledač Instagrama/Facebook-a: uputstvo stoji iznad Google
+              dugmeta, a obrazac mejlom je ionako prvi. */}
+          {ugradjeni && <Obavestenje vrsta="info">{t("ugradjeni_pregledac")}</Obavestenje>}
 
           <Dugme
             varijanta="sekundarno"

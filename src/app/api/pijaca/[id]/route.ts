@@ -187,6 +187,9 @@ export async function PATCH(
       if (!mesto && d.length > 0) return await greska("Prvo izaberi glavno mesto oglasa.", 400);
       dodatnaMesta = d;
     }
+    // Iznos se čita za oba smera: i potražnja nosi iznos koji naručilac predlaže
+    // (Fiksan / Raspon / Po dogovoru, odluka vlasnika 29.11.2026). Zatečena potražnja
+    // dolazi sa `DOGOVOR`, pa izmena ostalih polja ne traži da se iznos upiše.
     const cena = parsirajCenu(cenaTipRaw, priceRaw, cenaDoRaw);
     if (!cena.ok)
       return await greska(cena.error, 400);

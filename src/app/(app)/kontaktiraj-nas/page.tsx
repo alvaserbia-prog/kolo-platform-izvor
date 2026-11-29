@@ -9,6 +9,7 @@ import {
   mojZahtev,
   osnoviZaSpisak,
   podaciZaSpisak,
+  upisaoZrno,
   uslovRazgovoraRadiPotvrde,
   type OsnovSpiska,
 } from "@/lib/protokol/zahtev-razgovor";
@@ -36,7 +37,7 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function KontaktirajNasPage({
   searchParams,
 }: {
-  searchParams: Promise<{ osnov?: string | string[] }>;
+  searchParams: Promise<{ osnov?: string | string[]; izmena?: string | string[] }>;
 }) {
   const session = await getServerSession(authOptions);
   if (!session) redirect("/login");
@@ -51,12 +52,16 @@ export default async function KontaktirajNasPage({
     if (!uslov.ok) redirect("/verifikacija#nazove");
   } else if (jeVerifikovan(status)) redirect("/verifikacija#zahtevi");
 
-  const [moj, osnovi, profil, sp] = await Promise.all([
+  const [moj, osnovi, profil, sp, upisnikZrna] = await Promise.all([
     mojZahtev(session.user.id),
     osnoviZaSpisak(session.user.id),
     podaciZaSpisak(session.user.id),
     searchParams,
+    // Upisniku ZRNA koji traži potvrdu rok je kraći (čl. 11 st. 2) — kartica stanja
+    // ga izvodi iz pravila (`rokPoziva`).
+    radiPotvrde ? upisaoZrno(session.user.id) : Promise.resolve(false),
   ]);
+  const izmena = (Array.isArray(sp.izmena) ? sp.izmena[0] : sp.izmena) === "1";
   const trazeni = Array.isArray(sp.osnov) ? sp.osnov[0] : sp.osnov;
   const osnov: OsnovSpiska = radiPotvrde
     ? "POTVRDA"
@@ -83,9 +88,11 @@ export default async function KontaktirajNasPage({
             )
           }
         />
-        <p className="text-sm text-kolo-text">{radiPotvrde ? t("obavestenje_potvrda") : t("obavestenje")}</p>
-        <p className="text-xs text-kolo-muted">{t("ne_potvrdjuje")}</p>
       </div>
+      {/* Ko je već na spisku prvo vidi karticu stanja (od kada je na spisku i do kada
+          ga član Kola zove); obrazac se otvara tek na „Izmeni podatke". Obavezno
+          obaveštenje pre ulaska (dokaz stvarnosti čl. 9 st. 1) stoji iznad obrasca
+          kad god je obrazac otvoren — i pri izmeni, jer se pristanak daje ponovo. */}
       <KontaktObrazac
         osnov={osnov}
         pocetno={{
@@ -97,6 +104,15 @@ export default async function KontaktirajNasPage({
         }}
         imeUpisano={profil.imeUpisano}
         poslat={!!moj}
+        naSpiskuOd={moj?.createdAt ?? null}
+        upisnikZrna={upisnikZrna}
+        otvoriIzmenu={izmena}
+        obavestenje={
+          <div className="space-y-2">
+            <p className="text-sm text-kolo-text">{radiPotvrde ? t("obavestenje_potvrda") : t("obavestenje")}</p>
+            <p className="text-xs text-kolo-muted">{t("ne_potvrdjuje")}</p>
+          </div>
+        }
       />
     </Stranica>
   );

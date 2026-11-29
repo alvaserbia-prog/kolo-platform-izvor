@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
@@ -236,6 +236,7 @@ export default function UpravljanjeGazdinstvom({
 
   const uPripremi = status === "NACRT" || status === "VRACENO";
   const zivo = uPripremi || status === "NA_PREGLEDU" || status === "ODOBRENO";
+  const oglasiGotovi = brojOglasa >= minOglasa;
 
   return (
     <section className={kartica}>
@@ -317,31 +318,49 @@ export default function UpravljanjeGazdinstvom({
       {/* Izvod iz Registra se od seta 4.8.3 ne prilaže (gazdinstva čl. 3 st. 3, `trebaIzvod()`
           vraća false); ekran za otpremanje je uklonjen, a uslov za slanje na pregled
           i dalje čita `trebaIzvod`, pa vraćanje izvoda ne bi prošlo tiho. */}
+      {/* Koraci do odobrenja (B8, odluka vlasnika 29.11.2026): prijava je ostajala u
+          nacrtu jer se slanje Fondaciji nigde nije najavljivalo, a brojač i dugme su
+          stajali na dnu. Uslov za slanje se ne menja — isti je kao ranije. */}
       {uPripremi && (upravlja || odgovaram) && (
-        <div className="space-y-2">
-          <p className="text-sm text-kolo-text">{t("oglasi_uz_prijavu", { n: brojOglasa, min: minOglasa })}</p>
-          <div className="flex flex-wrap gap-2">
-            {upravlja && (
-              <Link href={`/pijaca/novi-oglas?gazdinstvo=${gazdinstvoId}`} className={dugmeSek}>
-                {t("postavi_oglas")}
-              </Link>
-            )}
-            {odgovaram && (
-              <>
+        <div className="space-y-3">
+          <p className="text-sm font-semibold text-kolo-text">{t("koraci_naslov")}</p>
+          <ol className="space-y-4">
+            <KorakPrijave broj={1} gotov naslov={t("korak_podaci")} oznakaGotov={t("korak_gotov")}>
+              {odgovaram && (
                 <Link href={`/gazdinstva/prijava?izmena=${gazdinstvoId}`} className={dugmeSek}>
                   {t("izmeni_podatke")}
                 </Link>
-                <button
-                  type="button"
-                  className={dugme}
-                  disabled={radi || brojOglasa < minOglasa || (trebaIzvod && !imaIzvod)}
-                  onClick={() => posalji(`/api/gazdinstva/${gazdinstvoId}/pregled`, undefined, t("poslato_na_pregled"))}
-                >
-                  {t("posalji_na_pregled")}
-                </button>
-              </>
-            )}
-          </div>
+              )}
+            </KorakPrijave>
+            <KorakPrijave broj={2} gotov={oglasiGotovi} naslov={t("korak_oglasi")} oznakaGotov={t("korak_gotov")}>
+              <p className="text-sm text-kolo-text">{t("oglasi_uz_prijavu", { n: brojOglasa, min: minOglasa })}</p>
+              {upravlja && (
+                <Link href={`/pijaca/novi-oglas?gazdinstvo=${gazdinstvoId}`} className={oglasiGotovi ? dugmeSek : dugme}>
+                  {t("postavi_oglas")}
+                </Link>
+              )}
+            </KorakPrijave>
+            <KorakPrijave broj={3} gotov={false} naslov={t("korak_posalji")} oznakaGotov={t("korak_gotov")}>
+              {odgovaram ? (
+                <>
+                  {!oglasiGotovi && <p className="text-sm text-kolo-muted">{t("korak_posalji_ceka")}</p>}
+                  <button
+                    type="button"
+                    className={dugme}
+                    disabled={radi || !oglasiGotovi || (trebaIzvod && !imaIzvod)}
+                    onClick={() => posalji(`/api/gazdinstva/${gazdinstvoId}/pregled`, undefined, t("poslato_na_pregled"))}
+                  >
+                    {t("posalji_na_pregled")}
+                  </button>
+                </>
+              ) : (
+                <p className="text-sm text-kolo-muted">{t("korak_posalji_drugi")}</p>
+              )}
+            </KorakPrijave>
+            <KorakPrijave broj={4} gotov={false} naslov={t("korak_razgovor")} oznakaGotov={t("korak_gotov")}>
+              <p className="text-sm text-kolo-muted">{t("korak_razgovor_opis")}</p>
+            </KorakPrijave>
+          </ol>
         </div>
       )}
 
@@ -445,5 +464,40 @@ export default function UpravljanjeGazdinstvom({
         )}
       </div>
     </section>
+  );
+}
+
+/** Jedan korak prijave gazdinstva: broj (ili kvačica kad je gotov), naslov i radnja. */
+function KorakPrijave({
+  broj,
+  gotov,
+  naslov,
+  oznakaGotov,
+  children,
+}: {
+  broj: number;
+  gotov: boolean;
+  naslov: string;
+  oznakaGotov: string;
+  children?: ReactNode;
+}) {
+  return (
+    <li className="flex gap-3">
+      <span
+        aria-hidden="true"
+        className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-sm font-bold ${
+          gotov ? "bg-kolo-green-700 text-white" : "border border-kolo-border bg-kolo-surface text-kolo-muted"
+        }`}
+      >
+        {gotov ? "✓" : broj}
+      </span>
+      <div className="min-w-0 flex-1 space-y-2">
+        <p className="text-sm font-semibold text-kolo-text">
+          {naslov}
+          {gotov && <span className="sr-only"> ({oznakaGotov})</span>}
+        </p>
+        {children}
+      </div>
+    </li>
   );
 }

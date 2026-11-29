@@ -200,9 +200,11 @@ export default function PijacaKlijent({
         // Multi-select kategorije, OR logika: prazan izbor = sve kategorije.
         if (selektovaneKat.length > 0 && !selektovaneKat.includes(l.category)) return false;
         if (pretraga && !l.title.toLowerCase().includes(pretraga.toLowerCase())) return false;
-        // „Po dogovoru" (price = null) ne ulazi u numerički filter cene.
-        if (minCena && (l.price == null || l.price < Number(minCena))) return false;
-        if (maxCena && (l.price == null || l.price > Number(maxCena))) return false;
+        // „Po dogovoru" (price = null) ne ulazi u numerički filter cene. Filter cene i
+        // sortiranje po ceni važe samo za ponudu: kod potražnje su sakriveni, pa ne
+        // smeju ni da deluju (potražnja od 29.11.2026 nosi iznos).
+        if (!jePotraznja && minCena && (l.price == null || l.price < Number(minCena))) return false;
+        if (!jePotraznja && maxCena && (l.price == null || l.price > Number(maxCena))) return false;
         // Multi-select lokacije, OR logika: prazan izbor = sve lokacije.
         if (lokacijeIzabrane.length > 0 && !mestaOglasa(l).some((m) => lokacijeIzabrane.includes(m))) return false;
         if (samoDomace && !l.domace) return false;
@@ -210,8 +212,8 @@ export default function PijacaKlijent({
       })
       .sort((a, b) => {
         // „Po dogovoru" oglasi idu na kraj pri sortiranju po ceni.
-        if (sort === "jeftino") return (a.price ?? Infinity) - (b.price ?? Infinity);
-        if (sort === "skupo") return (b.price ?? -Infinity) - (a.price ?? -Infinity);
+        if (!jePotraznja && sort === "jeftino") return (a.price ?? Infinity) - (b.price ?? Infinity);
+        if (!jePotraznja && sort === "skupo") return (b.price ?? -Infinity) - (a.price ?? -Infinity);
         return new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime();
       });
   }, [listings, jePotraznja, selektovaneKat, pretraga, sort, minCena, maxCena, lokacijeIzabrane, samoDomace]);
@@ -403,7 +405,7 @@ export default function PijacaKlijent({
               )}
             </div>
 
-            {/* Cena — dropdown sa min/max. Kod potražnje nema iznosa, pa se sakriva. */}
+            {/* Cena — dropdown sa min/max. Filter cene ostaje samo za ponudu, pa se kod potražnje sakriva. */}
             {!jePotraznja && (
             <div className="relative">
               <button
@@ -672,9 +674,19 @@ const OglasKartica = memo(function OglasKartica({
             <p className="text-xs text-kolo-muted mt-0.5 line-clamp-1">{oglas.description}</p>
           </div>
           {oglas.tip === "POTRAZNJA" ? (
-            <span className="shrink-0 bg-kolo-gold-100 text-kolo-gold-700 rounded-kontrola px-2.5 py-1 text-xs font-bold uppercase tracking-wide self-start">
-              {t("trazi_se")}
-            </span>
+            // Potražnja: oznaka „Traži se" i ispod nje iznos koji naručilac predlaže
+            // (odluka vlasnika 29.11.2026); zatečena potražnja je „Po dogovoru".
+            <div className="shrink-0 self-start flex flex-col items-end gap-1 text-right">
+              <span className="bg-kolo-gold-100 text-kolo-gold-700 rounded-kontrola px-2.5 py-1 text-xs font-bold uppercase tracking-wide">
+                {t("trazi_se")}
+              </span>
+              <p className="text-sm font-bold text-kolo-green-700 leading-none">
+                {formatCenaGlavni(oglas, t("cena_po_dogovoru"))}
+                {prikaziJedinicuCene(oglas) && (
+                  <span className="ml-1 text-xs font-semibold">{tc("poen")}</span>
+                )}
+              </p>
+            </div>
           ) : (
             <div className="shrink-0 bg-kolo-green-100 rounded-kontrola px-2.5 py-1.5 text-center">
               <p className="text-base font-bold text-kolo-green-700 leading-none">

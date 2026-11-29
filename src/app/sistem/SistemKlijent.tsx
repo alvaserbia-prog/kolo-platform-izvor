@@ -147,7 +147,6 @@ export default function SistemKlijent({
   protokolBalance,
   ukupnoKorisnika,
   verifikovanih,
-  aktivneDece,
   korisnika,
   status = null,
   ukupnoTransakcija,
@@ -189,7 +188,7 @@ export default function SistemKlijent({
   // Kartica „Učesnici" (24.10.2026): veliki broj su verifikovani punoletni (član
   // bez potvrde, član Kola, čuvar, osnivač); ispod je ukupno korisnika — učesnici
   // i korisnici van Kola, prebrojani zasebno. 🔴 Deca nisu ni u jednom od ta dva
-  // broja (dete nikad nije „korisnik"); deca Kola su na kartici „Škole".
+  // broja (dete nikad nije „korisnik"); deca Kola se broje zasebno (`aktivneDece`).
   const ukupnoKorisnikaBezDece = verifikovanih + korisnika;
 
   const zeroSum = opticaj + protokolBalance === 0;
@@ -301,14 +300,8 @@ export default function SistemKlijent({
             tekst={t("nula_zadruge", { n: najviseUMestu, prag: PRAG_PRVE_ZADRUGE })}
           />
         )}
-        {pk.skola > 0 ? (
-          <Pokazatelj
-            href="/skole" label={t("kartica_skole")} broj={pk.skola}
-            podnaslov={t("skole_deca", { n: aktivneDece })}
-          />
-        ) : (
-          <Pokazatelj href="/skole" label={t("kartica_skole")} tekst={t("nula_skole")} />
-        )}
+        {/* Kartica „Škole" uklonjena 29.11.2026 (odluka vlasnika): odraslom je bila
+            slepa ulica; škole su u dečjem meniju i u „Mojoj deci" roditelja. */}
       </RedPokazatelja>
 
       <RedPokazatelja naslov={t("red_evidencija")}>

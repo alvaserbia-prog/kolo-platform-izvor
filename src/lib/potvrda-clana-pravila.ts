@@ -78,12 +78,21 @@ export function jePozivZakasnio(
 }
 
 /**
- * Redosled spiska za poziv: upisnici ZRNA koji traže potvrdu prvi (čl. 8 st. 4), pa svi
- * ostali po vremenu dospeća.
+ * Redosled spiska za poziv: upisnici ZRNA koji traže potvrdu prvi (dokaz stvarnosti čl. 8
+ * st. 4 — „dolazi na prvo mesto spiska"), pa oni kojima je rok prošao (`zakasnio`, odluka
+ * vlasnika 29.11.2026: kome je rok prošao, njemu se javlja u najkraćem roku), pa svi ostali
+ * po vremenu dospeća. Redosled ne menja ni rok ni pravo na poziv.
  */
-export function redosledSpiska<T extends { prioritet: boolean; createdAt: Date | string }>(redovi: T[]): T[] {
+export function redosledSpiska<T extends { prioritet: boolean; zakasnio?: boolean; createdAt: Date | string }>(
+  redovi: T[],
+): T[] {
   const t = (x: Date | string) => (typeof x === "string" ? Date.parse(x) : x.getTime());
-  return [...redovi].sort((a, b) => Number(b.prioritet) - Number(a.prioritet) || t(a.createdAt) - t(b.createdAt));
+  return [...redovi].sort(
+    (a, b) =>
+      Number(b.prioritet) - Number(a.prioritet) ||
+      Number(!!b.zakasnio) - Number(!!a.zakasnio) ||
+      t(a.createdAt) - t(b.createdAt),
+  );
 }
 
 export type Povezan = { userId: string; smer: "NANIZE" | "NAVISE" };

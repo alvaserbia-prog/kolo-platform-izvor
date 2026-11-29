@@ -13,9 +13,14 @@ interface Props {
   /** Prosleđuje se polju, da ga `<label htmlFor>` (komponenta `Polje`) veže. */
   id?: string;
   "aria-describedby"?: string;
+  /**
+   * Grešku polja ispisuje roditelj (npr. `Polje` u obrascu oglasa). Tada se
+   * sopstvena rečenica ne ispisuje, da ista greška ne stoji dvaput.
+   */
+  "aria-invalid"?: boolean;
 }
 
-export default function LokacijaSearch({ value, onChange, placeholder = "npr. Sombor", className = "", id, "aria-describedby": opisano }: Props) {
+export default function LokacijaSearch({ value, onChange, placeholder = "npr. Sombor", className = "", id, "aria-describedby": opisano, "aria-invalid": spoljnaGreska }: Props) {
   const tc = useTranslations("common");
   const [query, setQuery] = useState(value);
   const [sugestije, setSugestije] = useState<string[]>([]);
@@ -138,10 +143,12 @@ export default function LokacijaSearch({ value, onChange, placeholder = "npr. So
         autoComplete="off"
         aria-autocomplete="list"
         aria-expanded={showSugestije && sugestije.length > 0}
-        aria-invalid={greska}
+        aria-invalid={greska || !!spoljnaGreska}
         // 16px (text-base): manji font tera iOS Safari da zumira ekran pri fokusu.
         className={`w-full px-4 py-3 rounded-xl border text-base outline-none transition-colors ${
-          greska ? "border-kolo-danger/30 focus:border-kolo-danger" : "border-kolo-border focus:border-kolo-green-600"
+          spoljnaGreska ? "border-kolo-danger focus:border-kolo-danger"
+            : greska ? "border-kolo-danger/30 focus:border-kolo-danger"
+            : "border-kolo-border focus:border-kolo-green-600"
         }`}
       />
       {showSugestije && sugestije.length > 0 && (
@@ -164,7 +171,7 @@ export default function LokacijaSearch({ value, onChange, placeholder = "npr. So
           ))}
         </ul>
       )}
-      {greska && (
+      {greska && !spoljnaGreska && (
         <p role="alert" className="mt-1 text-xs text-kolo-danger">
           {tc("mesto_iz_spiska")}
         </p>

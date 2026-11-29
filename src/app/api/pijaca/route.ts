@@ -102,7 +102,7 @@ export async function GET(req: NextRequest) {
 // POST /api/pijaca — kreiraj oglas
 //
 // Otvoreno i neverifikovanom korisniku (Pravilnik 4.1.1 čl. 16 st. 5, čl. 28 st. 2),
-// ali samo za PONUDU, uz sadržinski minimum i najviše tri aktivna oglasa. Prvi takav
+// i za ponudu i za potražnju (od seta 4.8.1), uz sadržinski minimum. Prvi takav
 // oglas mu beleži doprinos sadržaju platforme (Pravilnik čl. 38) — doprinos se BELEŽI ovde, a
 // evidentira tek kad ga neko verifikuje ili mu upiše POEN.
 export async function POST(req: NextRequest) {
@@ -143,10 +143,10 @@ export async function POST(req: NextRequest) {
   if (!mesto && dodatnaMesta.length > 0) return await greska("Prvo izaberi glavno mesto oglasa.", 400);
   if (phone.length > 40)
     return await greska("Telefon može imati najviše 40 znakova.", 400);
-  // Kod potražnje budžet se uvek dogovara — cena se ne unosi (uvek DOGOVOR).
-  const cena = tip === "POTRAZNJA"
-    ? { ok: true as const, cenaTip: "DOGOVOR" as const, price: null, cenaDo: null }
-    : parsirajCenu(cenaTipRaw, priceRaw, cenaDoRaw);
+  // Iznos određuje onaj ko postavlja oglas, i kod ponude i kod potražnje (Uslovi
+  // čl. 21): kod potražnje je to iznos koji predlaže — fiksan, raspon ili „po
+  // dogovoru". Ranije je potražnja uvek upisivana kao DOGOVOR.
+  const cena = parsirajCenu(cenaTipRaw, priceRaw, cenaDoRaw);
   if (!cena.ok)
     return await greska(cena.error, 400);
   // Serverska validacija: kategorija mora biti jedan od 13 slugova.
@@ -316,8 +316,9 @@ export async function POST(req: NextRequest) {
 
   return NextResponse.json({ id: listing.id });
   } catch (err) {
-    const msg = err instanceof Error ? err.message : String(err);
+    // Detalji idu samo u dnevnik servera; korisniku ide opšta rečenica — poruka
+    // izuzetka (Prisma, skladište) nije za ekran i ume da nosi unutrašnje podatke.
     console.error("[POST /api/pijaca]", err);
-    return await greska(`Interna greška: ${msg}`, 500);
+    return await greska("Interna greška servera.", 500);
   }
 }

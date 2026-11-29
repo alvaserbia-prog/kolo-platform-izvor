@@ -16,12 +16,24 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function NoviOglasPage({
   searchParams,
 }: {
-  searchParams: Promise<{ tip?: string; gazdinstvo?: string }>;
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
+  const parametri = await searchParams;
   const session = await getServerSession(authOptions);
-  if (!session) redirect("/login");
+  if (!session) {
+    // Posle prijave nazad na obrazac, sa istim upitom (?tip=, ?gazdinstvo=).
+    const upit = new URLSearchParams();
+    for (const [k, v] of Object.entries(parametri)) {
+      for (const jedna of Array.isArray(v) ? v : v === undefined ? [] : [v]) upit.append(k, jedna);
+    }
+    const qs = upit.toString();
+    const nazad = `/pijaca/novi-oglas${qs ? `?${qs}` : ""}`;
+    redirect(`/login?callbackUrl=${encodeURIComponent(nazad)}`);
+  }
 
-  const { tip, gazdinstvo: gazdinstvoParam } = await searchParams;
+  const prvi = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v);
+  const tip = prvi(parametri.tip);
+  const gazdinstvoParam = prvi(parametri.gazdinstvo);
 
   // Forma je otvorena i neverifikovanom korisniku (Pravilnik 4.1.1 čl. 16 st. 5).
   // Verifikovanost se čita IZ BAZE, ne iz sesije: token se osvežava sa zakašnjenjem,
@@ -36,6 +48,13 @@ export default async function NoviOglasPage({
   // roditelj i svi koji su roditelja potvrdili.
   const verifikovan = (korisnik?.verified ?? false) || (korisnik?.maloletan ?? false);
 
+  // Doprinos za prvi oglas (Pravilnik čl. 38) je jednokratan: kad zapis postoji
+  // (zabeležen, evidentiran ili poništen), kanal je iskorišćen i obrazac ga više
+  // ne obećava. Odbijen doprinos se briše, pa se tada ponovo nudi.
+  const doprinos = verifikovan
+    ? null
+    : await prisma.doprinosSadrzaju.findUnique({ where: { userId: session.user.id }, select: { id: true } });
+
   // Član gazdinstva bira da li oglas postavlja u ime gazdinstva ili kao lični (gazdinstva čl. 18 st. 1).
   // Samo član koji upravlja gazdinstvom (gazdinstva čl. 11, 14).
   const clanstvo = await upravljackoClanstvo(session.user.id);
@@ -44,11 +63,14 @@ export default async function NoviOglasPage({
   return (
     <NoviOglasForma
       gazdinstvo={gazdinstvo}
-      uImeGazdinstva={!!gazdinstvo && gazdinstvoParam === gazdinstvo.id}
+      // Ko ima gazdinstvo (i u pripremi) ponudu podrazumevano postavlja u njegovo
+      // ime; lični oglas bira jednim dodirom. Link sa drugim `?gazdinstvo=` to gasi.
+      uImeGazdinstva={!!gazdinstvo && (!gazdinstvoParam || gazdinstvoParam === gazdinstvo.id)}
       defaultLocation={korisnik?.location ?? ""}
       defaultPhone={korisnik?.telefon ?? ""}
       initialTip={tip?.toUpperCase() === "POTRAZNJA" ? "POTRAZNJA" : "PONUDA"}
       verifikovan={verifikovan}
+      ponudiDoprinos={!doprinos}
       // R-07 M-5″: napomena o dobrima koja dete ne sme da nudi (Uslovi čl. 23 st. 3).
       maloletan={korisnik?.maloletan ?? false}
     />

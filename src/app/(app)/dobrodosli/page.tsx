@@ -41,7 +41,9 @@ const EKRANI_ODRASLI: { key: string; pasusi: string[]; akcije?: Akcija[] }[] = [
   // šta je KOLO i šta je POEN — jedini ekran bez radnje
   { key: "ekran1", pasusi: ["ekran1_p1", "ekran1_p2"] },
   // prvi potez: objava ponude. Ide PRE potvrde, jer je to danas glavni put
-  // (Uslovi čl. 14 st. 2, Pravilnik čl. 38) i jer isti redosled obećava Početna.
+  // (Uslovi čl. 14 st. 2, Pravilnik čl. 38). Isti prvi potez korisniku nudi i
+  // Početna (kartica „Objavi šta nudiš ili umeš"), a poslednji ekran vodiča
+  // završava dugmetom „Objavi prvi oglas".
   {
     key: "ekran2",
     pasusi: ["ekran2_p1", "ekran2_p2", "ekran2_p3"],
@@ -118,9 +120,9 @@ export default function DobrodosliPage() {
   const [korak, setKorak] = useState(0);
   const [prviPut, setPrviPut] = useState(false);
 
-  // Jednokratni flag iz registracije/OAuth-a: ako postoji, ovo je prvi prolaz
-  // (gornje dugme = "Preskoči" → /sistem). Inače je vodič otvoren iz "?"
-  // (gornje dugme = "Zatvori" → nazad). Flag čistimo čim ga pročitamo.
+  // Jednokratni flag iz registracije/OAuth-a/prijave: ako postoji, ovo je prvi
+  // prolaz (gornje dugme = "Preskoči" → /pijaca). Inače je vodič otvoren iz "?"
+  // (gornje dugme = "Zatvori" → /pocetna). Flag čistimo čim ga pročitamo.
   //
   // Uz to vraćamo korak na koji se čovek vratio: CTA dugmad vode van vodiča
   // (npr. na tablu jemstva), a povratak je do sada uvek počinjao od ekrana 1 —
@@ -177,13 +179,15 @@ export default function DobrodosliPage() {
    * Izlaz iz vodiča.
    *
    * Na prvom prolazu vodi na **Pijacu**, ne na Sistem: prvi potez novog čoveka
-   * je objava oglasa (Početna, „put do učešća"), a Sistem je pregled brojeva
-   * koji tek registrovanom nalogu ništa ne govori — svi su na nuli.
-   * Vodič otvoren iz „?" u zaglavlju se samo zatvara, nazad odakle je otvoren.
+   * je objava oglasa, a Sistem je pregled brojeva koji tek registrovanom nalogu
+   * ništa ne govori — svi su na nuli.
+   * „Zatvori" vodi na Početnu, a ne „nazad": iza vodiča u istoriji ume da stoji
+   * obrazac za registraciju ili prijavu (zapisi aktivnosti 26–28.11.2026).
+   * Vodič je već zabeležen kao viđen pri otvaranju (efekat iznad), pa nijedan
+   * izlaz ne mora da ga beleži posebno.
    */
   function zatvori() {
-    if (prviPut) router.push("/pijaca");
-    else router.back();
+    router.push(prviPut ? "/pijaca" : "/pocetna");
   }
 
   return (
@@ -242,10 +246,23 @@ export default function DobrodosliPage() {
         >
           {t("nazad")}
         </Dugme>
-        {!poslednji && (
+        {!poslednji ? (
           <Dugme onClick={() => setKorak((k) => Math.min(EKRANI.length - 1, k + 1))}>
             {t("dalje")}
           </Dugme>
+        ) : (
+          // Kraj vodiča: odraslom glavni potez je prvi oglas, a tiho dugme vodi
+          // na Početnu. Dete oglas objavljuje tek kao dete Kola, pa njemu samo Početna.
+          <div className="flex flex-wrap items-center justify-end gap-2">
+            <Dugme varijanta={me?.maloletan ? "primarno" : "tiho"} onClick={() => router.push("/pocetna")}>
+              {t("kraj_pocetna")}
+            </Dugme>
+            {!me?.maloletan && (
+              <Dugme onClick={() => router.push("/pijaca/novi-oglas")}>
+                {t("kraj_prvi_oglas")}
+              </Dugme>
+            )}
+          </div>
         )}
       </div>
     </div>

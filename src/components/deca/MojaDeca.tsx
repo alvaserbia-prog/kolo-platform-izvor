@@ -141,6 +141,17 @@ export default function MojaDeca() {
             </ul>
           )}
 
+          {/* Škole su od 29.11.2026 van menija odraslih; roditelju stoje ovde,
+              uz decu (broje se samo deca Kola, deca čl. 26). */}
+          {deca && deca.length > 0 && (
+            <Link
+              href="/skole"
+              className="mt-3 inline-flex min-h-10 items-center text-sm font-semibold text-kolo-green-700 hover:underline"
+            >
+              {t("skole_veza")} →
+            </Link>
+          )}
+
           <div className="mt-4 flex flex-wrap gap-2">
             <button
               type="button"

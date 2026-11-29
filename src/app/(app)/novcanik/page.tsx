@@ -16,6 +16,7 @@ import { rezervisanoZaNabavku } from "@/lib/protokol/nabavka";
 import { dohvatiZabelezenGazdinstva } from "@/lib/protokol/gazdinstvo";
 import Stranica from "@/components/ui/Stranica";
 import { ograniceno } from "@/lib/protokol/ogranicenje-primljenog";
+import { ucitajStatus } from "@/lib/protokol/status";
 
 // Naslov kartice pregledača (iza „ — KOLO" iz korenskog šablona); tekst iz prevoda.
 export async function generateMetadata(): Promise<Metadata> {
@@ -92,6 +93,16 @@ export default async function NovcanikPage({
     ? smePrepisDeteta(stanjeDeteta ?? "NA_CEKANJU")
     : smePrepisPravilo(dbUser?.tipKorisnika ?? "NEVERIFIKOVAN");
 
+  // Korisnik koji još nije objavio nijednu ponudu i nema doprinos za prvi oglas
+  // (Pravilnik čl. 38) dobija karticu „Objavi šta nudiš ili umeš" — kad mu je i
+  // raspoloživo nula, odlučuje kartica. Bez zapisa o doprinosu rečenica o prvom
+  // oglasu je tačna; status se čita iz jezgra, ne iz keš kolone.
+  const korisnikBezPonude =
+    !maloletan &&
+    (await ucitajStatus(session.user.id)) === "KORISNIK" &&
+    (await prisma.marketplaceListing.count({ where: { sellerId: session.user.id, tip: "PONUDA" } })) === 0 &&
+    (await prisma.doprinosSadrzaju.count({ where: { userId: session.user.id } })) === 0;
+
   return (
     <Stranica sirina="siroka">
       {/* Bez vidljivog naslova „POEN" (odluka vlasnika 02.11.2026): zeleno zaglavlje
@@ -132,6 +143,7 @@ export default async function NovcanikPage({
         // rute: dugmeta nije bilo ni detetu u stanju „aktivno".
         smeDaSalje={smePrepis}
         razlogZabrane={dbUser?.maloletan ? "ceka_roditelja" : "neverifikovan"}
+        korisnikBezPonude={korisnikBezPonude}
       />
 
       {/* Istorija transakcija je najteži upit (100 redova + ugnežđeni JOIN-ovi):

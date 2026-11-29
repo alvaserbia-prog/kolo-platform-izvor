@@ -3,7 +3,7 @@
 import { useState, useEffect, useRef } from "react";
 import { AKT_POLITIKA, AKT_RIZICI, AKT_USLOVI } from "@/lib/verzije-akata";
 import { useRouter, useSearchParams } from "next/navigation";
-import { signIn } from "next-auth/react";
+import { signIn, useSession } from "next-auth/react";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 import Polje, { KLASE_UNOSA } from "@/components/ui/Polje";
@@ -13,6 +13,8 @@ import Obavestenje from "@/components/ui/Obavestenje";
 import LokacijaSearch from "@/components/LokacijaSearch";
 import PrikaziLozinkuDugme from "@/components/PrikaziLozinkuDugme";
 import { dogadjaj } from "@/lib/analitika";
+import { ocistiOdrediste } from "@/lib/prijava-pravila";
+import { useUgradjeniPregledac } from "@/hooks/useUgradjeniPregledac";
 
 function jacina(p: string, t: (k: string) => string): { nivo: number; tekst: string; boja: string } {
   if (p.length === 0) return { nivo: 0, tekst: "", boja: "" };
@@ -32,8 +34,19 @@ export default function RegistracijaPage() {
   const router = useRouter();
   // Odakle je čovek došao (npr. poziv za nalog deteta). Bez ovoga bi ga
   // registracija odvela na vodič i poziv bi ostao samo u mejlu.
-  const callbackUrl = useSearchParams().get("callbackUrl");
+  // Očišćeno (`ocistiOdrediste`): korak Google registracije, prijava i adresa
+  // sajta nisu odredište.
+  const searchParams = useSearchParams();
+  const callbackUrl = ocistiOdrediste(searchParams.get("callbackUrl"));
+  // Greška Google prijave (`?error=`) i ugrađeni pregledač Instagrama/Facebook-a:
+  // u oba slučaja obrazac mejlom ide prvi, a uz Google dugme stoji uputstvo.
+  const oauthGreska = searchParams.get("error");
+  const ugradjeni = useUgradjeniPregledac();
+  const mejlPrvi = ugradjeni || !!oauthGreska;
   const t = useTranslations("registracija");
+  const { data: session, status } = useSession();
+  // Registracija koja je u toku sama bira odredište — efekat ispod je ne sme preteći.
+  const zavrsava = useRef(false);
   const [form, setForm] = useState({ email: "", pseudonim: "", password: "" });
   const [prikaziLozinku, setPrikaziLozinku] = useState(false);
   const [mesto, setMesto] = useState("");
@@ -48,6 +61,18 @@ export default function RegistracijaPage() {
   // D2-M1: izričita izjava o punoletstvu (snima se uz pristanak na Uslove).
   const [punoletan, setPunoletan] = useState(false);
   const debounceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  // Već prijavljen nalog ne ostaje na obrascu za registraciju (zapisi aktivnosti
+  // 26–28.11.2026: četvoro se „Nazad" vratilo ovamo). Proxy to radi za svež
+  // token; ovo pokriva keširanu stranicu i stariji token, sa sesijom koju je
+  // server upravo proverio.
+  useEffect(() => {
+    if (zavrsava.current) return;
+    if (status === "authenticated" && session?.user?.id && !session.user.oauthPending) {
+      zavrsava.current = true;
+      router.replace(callbackUrl ?? "/pocetna");
+    }
+  }, [status, session, router, callbackUrl]);
 
   function set(field: string, value: string) {
     setForm((f) => ({ ...f, [field]: value }));
@@ -105,6 +130,7 @@ export default function RegistracijaPage() {
     if (!res.ok) { setError(data.error ?? t("greska_registracija")); return; }
     dogadjaj("sign_up", { method: "lozinka" });
 
+    zavrsava.current = true;
     const result = await signIn("credentials", { email: form.email, password: form.password, redirect: false });
     // Odredište (npr. „Upiši pokrovitelja“) ne sme da se izgubi ni kad automatska
     // prijava ne uspe (revizija teksta, uloga 10).
@@ -113,8 +139,43 @@ export default function RegistracijaPage() {
       return;
     }
     try { sessionStorage.setItem("kolo-welcome", "1"); } catch { /* nedostupan */ }
-    router.push(callbackUrl ?? "/dobrodosli");
+    // `replace`: „Nazad" sa vodiča ne vraća na obrazac za registraciju.
+    router.replace(callbackUrl ?? "/dobrodosli");
   }
+
+  // Google dugme sa razdelnikom. Stoji PRE obrasca (Google preskače ceo obrazac,
+  // pa dugme između polja preseca unos i redosled tabulatora), osim kad Google
+  // prijava ovde verovatno ne radi — tada ide ispod obrasca, uz uputstvo.
+  const googleDugme = (
+    <Dugme
+      varijanta="sekundarno"
+      velicina="lg"
+      punaSirina
+      onClick={() =>
+        signIn("google", {
+          callbackUrl: callbackUrl ? `/oauth/dovrsi?callbackUrl=${encodeURIComponent(callbackUrl)}` : "/oauth/dovrsi",
+        })
+      }
+    >
+      <svg width="18" height="18" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.08 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.18 1.48-4.97 2.34-8.16 2.34-6.26 0-11.57-3.59-13.46-8.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/><path fill="none" d="M0 0h48v48H0z"/></svg>
+      {t("dugme_google")}
+    </Dugme>
+  );
+  const razdelnik = (
+    <div className="relative flex items-center justify-center my-5">
+      <div className="absolute inset-0 flex items-center">
+        <div className="w-full border-t border-kolo-border" />
+      </div>
+      <span className="relative bg-kolo-surface px-3 text-xs text-kolo-muted">{t("ili")}</span>
+    </div>
+  );
+  // Uputstvo stoji na vrhu, iznad obrasca i Google dugmeta: kod greške Google
+  // prijave poruka greške (pominje i Instagram i Facebook), inače obaveštenje.
+  const uputstvo = oauthGreska ? (
+    <Obavestenje vrsta="greska" className="mb-4">{t("greska_oauth_tok")}</Obavestenje>
+  ) : ugradjeni ? (
+    <Obavestenje vrsta="info" className="mb-4">{t("ugradjeni_pregledac")}</Obavestenje>
+  ) : null;
 
   return (
     <div className="w-full max-w-sm">
@@ -137,29 +198,17 @@ export default function RegistracijaPage() {
             <span className="shrink-0 text-sm font-semibold text-kolo-green-700">{t("dete_link")} →</span>
           </Link>
 
-        {/* Izbor načina pristupanja stoji PRE obrasca: Google preskače ceo
-            obrazac (vodi na /oauth/dovrsi), pa dugme između polja preseca
-            unos i redosled tabulatora. */}
-        <Dugme
-          varijanta="sekundarno"
-          velicina="lg"
-          punaSirina
-          onClick={() =>
-            signIn("google", {
-              callbackUrl: callbackUrl ? `/oauth/dovrsi?callbackUrl=${encodeURIComponent(callbackUrl)}` : "/oauth/dovrsi",
-            })
-          }
-        >
-          <svg width="18" height="18" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.08 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.18 1.48-4.97 2.34-8.16 2.34-6.26 0-11.57-3.59-13.46-8.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/><path fill="none" d="M0 0h48v48H0z"/></svg>
-          {t("dugme_google")}
-        </Dugme>
-
-        <div className="relative flex items-center justify-center my-5">
-          <div className="absolute inset-0 flex items-center">
-            <div className="w-full border-t border-kolo-border" />
-          </div>
-          <span className="relative bg-kolo-surface px-3 text-xs text-kolo-muted">{t("ili")}</span>
-        </div>
+        {/* Izbor načina pristupanja: Google pre obrasca, osim kad ovde verovatno
+            ne radi (ugrađeni pregledač, greška Google prijave) — tada obrazac
+            mejlom ide prvi, a Google dugme ispod njega, uz uputstvo. */}
+        {mejlPrvi ? (
+          uputstvo
+        ) : (
+          <>
+            {googleDugme}
+            {razdelnik}
+          </>
+        )}
 
         <form onSubmit={handleSubmit} noValidate className="space-y-4" suppressHydrationWarning>
           {/* Email */}
@@ -259,6 +308,13 @@ export default function RegistracijaPage() {
             {loading ? t("dugme_loading") : t("dugme")}
           </Dugme>
         </form>
+
+        {mejlPrvi && (
+          <>
+            {razdelnik}
+            {googleDugme}
+          </>
+        )}
 
         <p className="mt-5 text-center text-sm text-kolo-muted">
           {t("vec_imate_nalog")}{" "}

@@ -13,10 +13,27 @@
 
 import { NASELJA_SRBIJE } from "./naselja-srbije";
 
-/** Mala slova, bez srpskih dijakritika, sažeti razmaci — za poređenje unosa. */
+/**
+ * Srpska ćirilica → latinica (mala slova). Šifarnik je na latinici, a tastatura
+ * na telefonu je često ćirilična: „Апатин" do sada nije pogađao nijedno naselje.
+ */
+const CIRILICA: Record<string, string> = {
+  а: "a", б: "b", в: "v", г: "g", д: "d", ђ: "đ", е: "e", ж: "ž", з: "z", и: "i",
+  ј: "j", к: "k", л: "l", љ: "lj", м: "m", н: "n", њ: "nj", о: "o", п: "p", р: "r",
+  с: "s", т: "t", ћ: "ć", у: "u", ф: "f", х: "h", ц: "c", ч: "č", џ: "dž", ш: "š",
+};
+
+/** Ćirilični unos prevodi u latinicu; latinica ostaje kakva jeste. */
+export function presloviCirilicu(s: string): string {
+  return s.toLowerCase().replace(/[\u0400-\u04ff]/g, (z) => CIRILICA[z] ?? z);
+}
+
+/**
+ * Mala slova, ćirilica preslovljena u latinicu, bez srpskih dijakritika, sažeti
+ * razmaci — za poređenje unosa.
+ */
 export function normalizujNaselje(s: string): string {
-  return s
-    .toLowerCase()
+  return presloviCirilicu(s)
     .replace(/[čć]/g, "c")
     .replace(/š/g, "s")
     .replace(/ž/g, "z")
@@ -73,6 +90,11 @@ export function jeNaseljeIzSifarnika(unos: unknown): boolean {
   return razresiNaselje(unos) !== null;
 }
 
-/** Jedinstvena poruka greške — ista na klijentu i u API rutama. */
+/**
+ * Jedinstvena poruka greške — ista na klijentu i u API rutama.
+ * 🔴 Tekst je doslovno isti kao `common.mesto_iz_spiska`, koji ispisuju
+ * `LokacijaSearch` i obrazac oglasa: čovek je ranije uz isto polje dobijao dve
+ * različite rečenice, jednu od polja i drugu od servera.
+ */
 export const PORUKA_MESTO_IZ_SPISKA =
-  "Mesto mora biti izabrano iz ponuđenog spiska naselja — upiši samo jedno mesto.";
+  "Izaberi mesto iz ponuđenog spiska naselja, upiši samo jedno mesto.";

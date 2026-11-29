@@ -9,7 +9,8 @@ import DodatnaMestaPolje from "@/components/DodatnaMestaPolje";
 import { MAX_MESTA_OGLASA } from "@/lib/mesta-pravila";
 import CenaUnos from "@/components/CenaUnos";
 import { KATEGORIJE, kategorijaEmoji, kategorijaKljuc } from "@/lib/kategorije";
-import { parsirajCenu, type CenaTip } from "@/lib/cena-oglas";
+import { parsirajCenu, type CenaParseRezultat, type CenaTip } from "@/lib/cena-oglas";
+import { razresiNaselje } from "@/lib/naselje";
 import { IZNOS, oglasIspunjavaMinimum } from "@/lib/doprinos-pravila";
 import {
   MAX_SLIKA,
@@ -22,7 +23,7 @@ import {
 } from "@/lib/slika-upload";
 import { dogadjaj } from "@/lib/analitika";
 import { klaseDugmeta } from "@/components/ui/Dugme";
-import { KLASE_UNOSA } from "@/components/ui/Polje";
+import Polje, { KLASE_UNOSA } from "@/components/ui/Polje";
 import Obavestenje from "@/components/ui/Obavestenje";
 import NaslovStranice from "@/components/ui/NaslovStranice";
 import Stranica from "@/components/ui/Stranica";
@@ -37,11 +38,78 @@ const KRUG_UKLONI_SLIKU = "flex size-5 items-center justify-center rounded-full 
 /** Veza <label> → <input type="file">; birač otvara pretraživač, ne JavaScript. */
 const ID_UNOSA = "pijaca-slike-unos";
 
+/**
+ * Polja koja se proveravaju, REDOM KOJIM STOJE NA STRANICI — prva greška po tom
+ * redu dobija fokus. Telefon nije na spisku: nije uslov ni za koga.
+ */
+const POLJA = ["naslov", "opis", "cena", "kategorija", "mesto", "dodatnaMesta", "slike"] as const;
+type PoljeOglasa = (typeof POLJA)[number];
+type Greske = Partial<Record<PoljeOglasa, string>>;
+
+/** Id elementa koji dobija fokus za svako polje. */
+const ID_POLJA: Record<PoljeOglasa, string> = {
+  naslov: "polje-novioglas-1",
+  opis: "polje-novioglas-2",
+  cena: "polje-novioglas-cena",
+  kategorija: "kategorija",
+  mesto: "polje-novioglas-3",
+  dodatnaMesta: "polje-novioglas-dodatna",
+  slike: ID_UNOSA,
+};
+const ID_BLOKA_SLIKA = "polje-novioglas-slike";
+
+/**
+ * Nacrt obrasca u `sessionStorage` (samo tekstualna polja, ne fotografije): ko
+ * slučajno ode sa stranice ili mu telefon osveži karticu ne kuca oglas ispočetka.
+ * Briše se uspešnom objavom. Svaki pristup je u try/catch — skladište ume da baci
+ * (privatan prozor, blokirani podaci), a obrazac mora da radi i bez njega.
+ */
+const KLJUC_NACRTA = "kolo.pijaca.novi-oglas.nacrt";
+type Nacrt = {
+  tip?: "PONUDA" | "POTRAZNJA";
+  title?: string;
+  description?: string;
+  cenaTip?: CenaTip;
+  price?: string;
+  cenaDo?: string;
+  category?: string;
+  location?: string;
+  dodatnaMesta?: string[];
+  phone?: string;
+};
+
+function procitajNacrt(): Nacrt | null {
+  try {
+    const s = window.sessionStorage.getItem(KLJUC_NACRTA);
+    if (!s) return null;
+    const n = JSON.parse(s) as unknown;
+    return n && typeof n === "object" ? (n as Nacrt) : null;
+  } catch {
+    return null;
+  }
+}
+function upisiNacrt(n: Nacrt) {
+  try {
+    window.sessionStorage.setItem(KLJUC_NACRTA, JSON.stringify(n));
+  } catch {
+    // skladište nije dostupno — nacrt se ne čuva, obrazac radi i dalje
+  }
+}
+function obrisiNacrt() {
+  try {
+    window.sessionStorage.removeItem(KLJUC_NACRTA);
+  } catch {
+    // isto kao gore
+  }
+}
+const tekst = (v: unknown) => (typeof v === "string" ? v : undefined);
+
 export default function NoviOglasForma({
   defaultLocation = "",
   defaultPhone = "",
   initialTip = "PONUDA",
   verifikovan = true,
+  ponudiDoprinos = true,
   maloletan = false,
   gazdinstvo = null,
   uImeGazdinstva = false,
@@ -52,6 +120,12 @@ export default function NoviOglasForma({
   /** Nepotvrđenom važi sadržinski minimum kao uslov za objavu. */
   verifikovan?: boolean;
   /**
+   * Da li se nepotvrđenom pominje doprinos za prvi oglas (Pravilnik čl. 38). Ne
+   * pominje se kad je kanal već iskorišćen — doprinos je zabeležen, evidentiran ili
+   * poništen (`DoprinosSadrzaju` postoji).
+   */
+  ponudiDoprinos?: boolean;
+  /**
    * 🔴 Maloletnom nalogu se iznad izbora kategorije prikazuje šta ne sme da nudi
    * (Uslovi čl. 23 st. 3, R-07 mera M-5″). Njegov oglas vide pretežno ili isključivo
    * druga deca, pa je to jedino mesto na kome ta zabrana stiže do publike koju
@@ -60,10 +134,11 @@ export default function NoviOglasForma({
   maloletan?: boolean;
   /** Gazdinstvo čiji je korisnik član — nudi se izbor „u ime gazdinstva" (gazdinstva čl. 18 st. 1). */
   gazdinstvo?: { id: string; naziv: string } | null;
-  /** Početni izbor (dolazak sa profila gazdinstva, `?gazdinstvo=`). */
+  /** Početni izbor: „u ime gazdinstva" kad korisnik ima gazdinstvo (i u pripremi), osim kad link kaže drugo. */
   uImeGazdinstva?: boolean;
 }) {
   const t = useTranslations("pijaca");
+  const tc = useTranslations("common");
   const router = useRouter();
   const [tip, setTip] = useState<"PONUDA" | "POTRAZNJA">(initialTip);
   const jePotraznja = tip === "POTRAZNJA";
@@ -80,8 +155,22 @@ export default function NoviOglasForma({
   const [slike, setSlike] = useState<IzabranaSlika[]>([]);
   const [loading, setLoading] = useState(false);
   const [obrada, setObrada] = useState(false);
+  /** Greška koja nije vezana za jedno polje (odgovor servera, prekid veze). */
   const [error, setError] = useState("");
-  const [uspeh, setUspeh] = useState(false);
+  /** Greške po polju — sve odjednom, svaka uz svoje polje. */
+  const [greske, setGreske] = useState<Greske>({});
+  const [cenaGreskaPolje, setCenaGreskaPolje] = useState<"price" | "cenaDo" | undefined>();
+  /**
+   * Zašto neka izabrana fotografija nije dodata (format, veličina). Stoji uz polje,
+   * ali NE zaustavlja objavu: ostale fotografije su dodate i oglas sme da ide.
+   */
+  const [slikeNapomena, setSlikeNapomena] = useState("");
+  /** Sažetak iznad dugmeta stoji tek posle pokušaja objave. */
+  const [pokusano, setPokusano] = useState(false);
+  /** Kuda vodi uspeh: gazdinstvo ili Pijaca; `null` dok oglas nije objavljen. */
+  const [uspeh, setUspeh] = useState<string | null>(null);
+  /** Nacrt je pročitan; tek posle toga se upisuje, da podrazumevane vrednosti ne pregaze sačuvane. */
+  const [nacrtSpreman, setNacrtSpreman] = useState(false);
   const fileRef = useRef<HTMLInputElement>(null);
   const slikeRef = useRef<IzabranaSlika[]>([]);
 
@@ -96,6 +185,39 @@ export default function NoviOglasForma({
     };
   }, []);
 
+  // Nacrt se čita posle prvog iscrtavanja (server ne vidi `sessionStorage`).
+  useEffect(() => {
+    const n = procitajNacrt();
+    if (n) {
+      if (n.tip === "PONUDA" || n.tip === "POTRAZNJA") setTip(n.tip);
+      if (tekst(n.title) !== undefined) setTitle(n.title!);
+      if (tekst(n.description) !== undefined) setDescription(n.description!);
+      if (n.cenaTip === "FIKSNA" || n.cenaTip === "RASPON" || n.cenaTip === "DOGOVOR") setCenaTip(n.cenaTip);
+      if (tekst(n.price) !== undefined) setPrice(n.price!);
+      if (tekst(n.cenaDo) !== undefined) setCenaDo(n.cenaDo!);
+      if (tekst(n.category) !== undefined) setCategory(n.category!);
+      if (tekst(n.location) !== undefined) setLocation(n.location!);
+      if (Array.isArray(n.dodatnaMesta)) setDodatnaMesta(n.dodatnaMesta.filter((m): m is string => typeof m === "string"));
+      if (tekst(n.phone) !== undefined) setPhone(n.phone!);
+    }
+    setNacrtSpreman(true);
+  }, []);
+
+  useEffect(() => {
+    if (!nacrtSpreman || uspeh) return;
+    upisiNacrt({ tip, title, description, cenaTip, price, cenaDo, category, location, dodatnaMesta, phone });
+  }, [nacrtSpreman, uspeh, tip, title, description, cenaTip, price, cenaDo, category, location, dodatnaMesta, phone]);
+
+  /** Greška polja nestaje čim se polje promeni. */
+  function ocisti(...polja: PoljeOglasa[]) {
+    setGreske((g) => {
+      if (!polja.some((p) => g[p])) return g;
+      const n = { ...g };
+      for (const p of polja) delete n[p];
+      return n;
+    });
+  }
+
   async function handleFiles(e: React.ChangeEvent<HTMLInputElement>) {
     const izabrane = Array.from(e.target.files ?? []);
     // Reset vrednosti inputa: na mobilnom ponovni izbor iste slike inače ne okine onChange.
@@ -106,7 +228,8 @@ export default function NoviOglasForma({
     if (slobodno <= 0) return;
 
     setObrada(true);
-    setError("");
+    ocisti("slike");
+    setSlikeNapomena("");
     try {
       // Zbir se vodi lokalno kroz petlju: `slike` iz stanja je snimak sa početka
       // obrade, a slike stižu jedna po jedna. Samo ovaj rukovalac menja spisak
@@ -137,9 +260,14 @@ export default function NoviOglasForma({
       // 🔴 Razlog odbijanja mora da se vidi. Ranije je svaka neuspela slika
       // dobijala poruku „prevelika", pa je čovek uzalud tražio manju fotografiju
       // iako je problem bio format (HEIC sa telefona).
-      if (prekoracenje) setError(t("slike_ukupno_prevelike"));
-      else if (formatOdbijen) setError(t("slika_format"));
-      else if (velicinaOdbijena) setError(t("slika_prevelika"));
+      const razlog = prekoracenje
+        ? t("slike_ukupno_prevelike")
+        : formatOdbijen
+          ? t("slika_format")
+          : velicinaOdbijena
+            ? t("slika_prevelika")
+            : "";
+      setSlikeNapomena(razlog);
     } finally {
       setObrada(false);
     }
@@ -148,57 +276,116 @@ export default function NoviOglasForma({
   function ukloniSliku(i: number) {
     oslobodiPregled(slike[i]);
     setSlike((prev) => prev.filter((_, idx) => idx !== i));
+    ocisti("slike");
+    setSlikeNapomena("");
   }
 
-  // Kod potražnje nema iznosa — budžet se dogovara u porukama (cenaTip = DOGOVOR).
-  const cena = jePotraznja ? { ok: true } : parsirajCenu(cenaTip, price, cenaDo);
+  /** Prevod razloga iz `parsirajCenu` — ista provera radi i na serveru. */
+  function porukaCene(c: CenaParseRezultat): string {
+    switch (c.kod) {
+      case "PRAZNO":
+        return cenaTip === "RASPON" ? t("cena_greska_prazno_raspon") : t("cena_greska_prazno");
+      case "DECIMALE":
+        return t("cena_greska_decimale");
+      case "VELIKO":
+        return t("cena_greska_velik");
+      case "REDOSLED":
+        return t("cena_greska_redosled");
+      case "NEISPRAVNO":
+        return t("cena_greska_neispravno");
+      default:
+        return t("cena_greska_unos");
+    }
+  }
 
-  // Sadržinski minimum (Uslovi 4.1.1) — uslov za objavu SAMO neverifikovanom.
-  // Ista funkcija radi i na serveru; ovde je da čovek ne šalje oglas u prazno.
-  const minimum = oglasIspunjavaMinimum({
-    tip,
-    title,
-    description,
-    category,
-    location: location.trim() || null,
-    images: slike.map((s) => s.file.name),
-  });
-  const canSubmit =
-    title.trim().length >= 3 && cena.ok && !!category && (verifikovan || minimum.ok);
+  const mestoTekst = location.trim();
+  // Mesto se šalje u kanonskom obliku iz šifarnika — isto ga razrešava i server.
+  const mesto = mestoTekst ? razresiNaselje(mestoTekst) : null;
+
+  /**
+   * Sve greške odjednom, redom polja na stranici. Sadržinski minimum (naslov,
+   * opis, bar jedna fotografija, kategorija, mesto; Uslovi čl. 18) je uslov objave
+   * samo nepotvrđenom — ista pravila kao `oglasIspunjavaMinimum` na serveru.
+   */
+  function proveri(): { g: Greske; cena: CenaParseRezultat } {
+    const g: Greske = {};
+    if (title.trim().length < 3) g.naslov = t("fali_naslov");
+    if (!verifikovan && !description.trim()) g.opis = t("fali_opis");
+    const cena = parsirajCenu(cenaTip, price, cenaDo);
+    if (!cena.ok) g.cena = porukaCene(cena);
+    if (!category) g.kategorija = t("fali_kategorija");
+    // Ista rečenica kao uz polje (`LokacijaSearch`) i sa servera (PORUKA_MESTO_IZ_SPISKA).
+    if (mestoTekst && !mesto) g.mesto = tc("mesto_iz_spiska");
+    else if (!verifikovan && !mesto) g.mesto = t("fali_mesto");
+    if (mesto && dodatnaMesta.some((m) => m.trim() && !razresiNaselje(m))) g.dodatnaMesta = tc("mesto_iz_spiska");
+    if (!verifikovan && slike.length === 0) g.slike = t("fali_slika");
+    return { g, cena };
+  }
+
+  function fokusiraj(polje: PoljeOglasa, cenaPolje?: "price" | "cenaDo") {
+    // Posle iscrtavanja poruka, da skrol stane na mesto gde polje stvarno jeste.
+    requestAnimationFrame(() => {
+      let el: HTMLElement | null = document.getElementById(
+        polje === "cena" && cenaPolje === "cenaDo" ? `${ID_POLJA.cena}-do` : ID_POLJA[polje],
+      );
+      if (polje === "dodatnaMesta" && el)
+        el = el.querySelector<HTMLElement>('input[aria-invalid="true"]') ?? el.querySelector<HTMLElement>("input");
+      const zaSkrol = polje === "slike" ? document.getElementById(ID_BLOKA_SLIKA) : el;
+      zaSkrol?.scrollIntoView({ behavior: "smooth", block: "center" });
+      el?.focus({ preventScroll: true });
+    });
+  }
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
-    // Dugme se ne gasi zbog nepotpunog oglasa — klik kaže šta fali (pregled
-    // izgleda 22.10.2026: ugašeno dugme bez reči je mesto gde ljudi odustaju).
-    if (!canSubmit) {
-      if (title.trim().length < 3) setError(t("fali_naslov"));
-      else if (!category) setError(t("fali_kategorija"));
-      else if (!cena.ok) setError(("error" in cena && cena.error) || t("cena_greska_unos"));
-      else if (!minimum.ok) setError(minimum.razlog ?? t("greska_objavljivanje"));
+    // Dugme se ne gasi zbog nepotpunog oglasa — klik kaže SVE što fali, uz svako
+    // polje, i vodi na prvo (merenje 26–28.11.2026: jedna greška po dodiru i
+    // poruka samo iznad dugmeta su mesto gde su ljudi odustajali).
+    setPokusano(true);
+    const { g, cena } = proveri();
+    setGreske(g);
+    setCenaGreskaPolje(cena.ok ? undefined : cena.polje);
+    const prva = POLJA.find((p) => g[p]);
+    if (prva) {
+      setError("");
+      fokusiraj(prva, cena.ok ? undefined : cena.polje);
       return;
     }
-    if (!jePotraznja) {
-      const provera = parsirajCenu(cenaTip, price, cenaDo);
-      if (!provera.ok) { setError(provera.error ?? t("cena_greska_unos")); return; }
+    // Ista funkcija radi i na serveru; ovde je samo zaštitna mreža iza provere polja.
+    if (!verifikovan) {
+      const minimum = oglasIspunjavaMinimum({
+        tip,
+        title,
+        description,
+        category,
+        location: mesto,
+        images: slike.map((s) => s.file.name),
+      });
+      if (!minimum.ok) {
+        setError(t("greska_objavljivanje"));
+        return;
+      }
     }
 
     setLoading(true);
     setError("");
+    const uImeGazdinstva = !!gazdinstvo && zaGazdinstvo && !jePotraznja;
 
     try {
       const fd = new FormData();
       fd.append("tip", tip);
       fd.append("title", title.trim());
       fd.append("description", description.trim());
-      // Kod potražnje server ignoriše cenu i forsira DOGOVOR; svejedno šaljemo bezbedne vrednosti.
-      fd.append("cenaTip", jePotraznja ? "DOGOVOR" : cenaTip);
-      fd.append("price", jePotraznja ? "" : price);
-      fd.append("cenaDo", jePotraznja ? "" : cenaDo);
+      // Iznos određuje onaj ko postavlja oglas — i ponudu i potražnju (Uslovi čl. 21).
+      fd.append("cenaTip", cenaTip);
+      fd.append("price", cenaTip === "DOGOVOR" ? "" : price);
+      fd.append("cenaDo", cenaTip === "RASPON" ? cenaDo : "");
       fd.append("category", category);
-      fd.append("location", location.trim());
-      for (const m of dodatnaMesta) if (m.trim()) fd.append("dodatnoMesto", m.trim());
+      fd.append("location", mesto ?? "");
+      // Dodatna mesta stoje samo uz glavno; bez njega se ne šalju.
+      if (mesto) for (const m of dodatnaMesta) if (m.trim()) fd.append("dodatnoMesto", m.trim());
       fd.append("phone", phone.trim());
-      if (gazdinstvo && zaGazdinstvo && !jePotraznja) fd.append("gazdinstvoId", gazdinstvo.id);
+      if (uImeGazdinstva) fd.append("gazdinstvoId", gazdinstvo.id);
       slike.forEach((s, i) => fd.append(`slika_${i}`, s.file));
 
       const res = await fetch("/api/pijaca", { method: "POST", body: fd });
@@ -218,9 +405,12 @@ export default function NoviOglasForma({
       }
       await res.json().catch(() => ({}));
       dogadjaj("oglas_objavljen", { tip: tip.toLowerCase(), kategorija: category });
-      // Potvrda + redirect na Pijacu (ne direktno na detalj oglasa).
-      setUspeh(true);
-      setTimeout(() => router.push("/pijaca"), 1800);
+      obrisiNacrt();
+      // Potvrda + redirect: oglas u ime gazdinstva vodi na gazdinstvo (tamo se
+      // broje oglasi uz prijavu), ostali na Pijacu (ne direktno na detalj oglasa).
+      const cilj = uImeGazdinstva ? `/gazdinstva/${gazdinstvo.id}` : "/pijaca";
+      setUspeh(cilj);
+      setTimeout(() => router.push(cilj), 1800);
     } catch {
       setError(t("greska_slanje"));
     } finally {
@@ -229,17 +419,20 @@ export default function NoviOglasForma({
   }
 
   if (uspeh) {
+    const naGazdinstvo = uspeh !== "/pijaca";
     return (
       <Stranica sirina="uska">
         <UspehKartica
           naslov={t("uspeh_naslov")}
-          opis={t("uspeh_opis")}
-          dugmeTekst={t("uspeh_dugme")}
-          onDugme={() => router.push("/pijaca")}
+          opis={naGazdinstvo ? t("uspeh_opis_gazdinstvo") : t("uspeh_opis")}
+          dugmeTekst={naGazdinstvo ? t("uspeh_dugme_gazdinstvo") : t("uspeh_dugme")}
+          onDugme={() => router.push(uspeh)}
         />
       </Stranica>
     );
   }
+
+  const brojGresaka = POLJA.filter((p) => greske[p]).length;
 
   return (
     <Stranica sirina="uska">
@@ -250,24 +443,28 @@ export default function NoviOglasForma({
         naslov={jePotraznja ? t("nova_potraznja_naslov") : t("novi_oglas_naslov")}
       />
 
-      {/* Nepotvrđenom se kaže jedino šta dobija i kada — objava mu je otvorena
-          (Uslovi čl. 14 st. 2), pa nema šta da se pravda. Šta oglasu fali po
-          sadržinskom minimumu javlja se uz samo dugme (`minimum.razlog` ispod),
-          tamo gde čovek i zapne, a ne unapred. */}
+      {/* Nepotvrđenom se unapred kaže šta je uslov objave (sadržinski minimum,
+          Uslovi čl. 18) — pre nego što ga obrazac zaustavi. Doprinos za prvi
+          oglas (Pravilnik čl. 38) pominje se samo uz ponudu i samo dok kanal nije
+          iskorišćen. */}
       {!verifikovan && (
         <Obavestenje vrsta="upozorenje" naslov={t("neverif_naslov")}>
-          <p>
-            {t("neverif_opis", { iznos: IZNOS.toLocaleString("sr-RS") })}
-          </p>
-          {/* Zvezdica: iznos je bezuslovan tek po odobrenju, pa uslov stoji uz
-              obećanje, a ne u istoj rečenici sa njim. */}
-          <p className="text-xs text-kolo-muted">{t("neverif_napomena")}</p>
+          <p>{t("neverif_uslovi")}</p>
+          {ponudiDoprinos && !jePotraznja && (
+            <>
+              <p>
+                {t("neverif_opis", { iznos: IZNOS.toLocaleString("sr-RS") })}
+              </p>
+              {/* Zvezdica: iznos je bezuslovan tek po odobrenju, pa uslov stoji uz
+                  obećanje, a ne u istoj rečenici sa njim. */}
+              <p className="text-xs text-kolo-muted">{t("neverif_napomena")}</p>
+            </>
+          )}
         </Obavestenje>
       )}
 
       <form onSubmit={handleSubmit} noValidate className="space-y-5">
         {/* Nudim / Tražim — od seta 4.8.1 i za novog člana (Uslovi čl. 14 st. 2) */}
-        {(
         <div>
           <p className="block text-sm font-semibold text-kolo-muted mb-2">{t("tip_oglasa_label")}</p>
           <Segmenti
@@ -279,9 +476,8 @@ export default function NoviOglasForma({
               { vrednost: "POTRAZNJA", oznaka: t("tip_trazim") },
             ]}
           />
-          <p className="mt-1.5 text-xs text-kolo-muted">{jePotraznja ? t("tip_trazim_hint") : t("tip_nudim_hint")}</p>
+          {jePotraznja && <p className="mt-1.5 text-xs text-kolo-muted">{t("tip_trazim_hint")}</p>}
         </div>
-        )}
 
         {/* U ime gazdinstva ili lični oglas (Pravilnik o gazdinstvima čl. 18 st. 1) */}
         {gazdinstvo && !jePotraznja && (
@@ -301,43 +497,44 @@ export default function NoviOglasForma({
         )}
 
         {/* Naslov */}
-        <div>
-          <label htmlFor="polje-novioglas-1" className="block text-sm font-semibold text-kolo-muted mb-2">{t("naslov_required")}</label>
-          <input id="polje-novioglas-1"
+        <Polje oznaka={t("naslov_required")} greska={greske.naslov}>
+          <input id={ID_POLJA.naslov}
             type="text"
             maxLength={80}
             value={title}
-            onChange={(e) => setTitle(e.target.value)}
+            onChange={(e) => { setTitle(e.target.value); ocisti("naslov"); }}
             placeholder={jePotraznja ? t("naslov_placeholder_potraznja") : t("naslov_placeholder")}
             className={KLASE_UNOSA}
           />
-        </div>
+        </Polje>
 
-        {/* Opis */}
-        <div>
-          <label htmlFor="polje-novioglas-2" className="block text-sm font-semibold text-kolo-muted mb-2">{t("opis_label")}</label>
-          <textarea id="polje-novioglas-2"
+        {/* Opis — obavezan samo nepotvrđenom (sadržinski minimum) */}
+        <Polje oznaka={verifikovan ? t("opis_label") : t("opis_label_obavezno")} greska={greske.opis}>
+          <textarea id={ID_POLJA.opis}
             rows={3}
             maxLength={500}
             value={description}
-            onChange={(e) => setDescription(e.target.value)}
+            onChange={(e) => { setDescription(e.target.value); ocisti("opis"); }}
             placeholder={jePotraznja ? t("opis_placeholder_potraznja") : t("opis_placeholder")}
             className={KLASE_UNOSA + " resize-none"}
           />
-        </div>
+        </Polje>
 
-        {/* Cena — samo kod ponude; kod potražnje se budžet dogovara u porukama */}
-        {!jePotraznja && (
-          <CenaUnos
-            cenaTip={cenaTip}
-            setCenaTip={setCenaTip}
-            price={price}
-            setPrice={setPrice}
-            cenaDo={cenaDo}
-            setCenaDo={setCenaDo}
-            t={t}
-          />
-        )}
+        {/* Iznos — i kod ponude i kod potražnje; određuje ga onaj ko postavlja oglas
+            (Uslovi čl. 21). Kod potražnje je to iznos koji predlaže. */}
+        <CenaUnos
+          cenaTip={cenaTip}
+          setCenaTip={(v) => { setCenaTip(v); ocisti("cena"); }}
+          price={price}
+          setPrice={(v) => { setPrice(v); ocisti("cena"); }}
+          cenaDo={cenaDo}
+          setCenaDo={(v) => { setCenaDo(v); ocisti("cena"); }}
+          t={t}
+          oznaka={jePotraznja ? t("iznos_predlazes_label") : undefined}
+          greska={greske.cena}
+          greskaPolje={cenaGreskaPolje}
+          idPolja={ID_POLJA.cena}
+        />
 
         {/* Kategorija — padajući meni, obavezno polje. Trinaest čipova je u
             obrascu pravilo prelom u tri-četiri reda i guralo ostala polja
@@ -351,49 +548,62 @@ export default function NoviOglasForma({
               {t("dete_zabranjeno")}
             </Obavestenje>
           )}
-          <label htmlFor="kategorija" className="block text-sm font-semibold text-kolo-muted mb-2">
-            {t("kategorija_label")}
-          </label>
-          <select
-            id="kategorija"
-            value={category}
-            onChange={(e) => setCategory(e.target.value)}
-            className={`${KLASE_UNOSA.replace(" text-kolo-text", "")} ${
-              category ? "text-kolo-text" : "text-kolo-muted"
-            }`}
+          <Polje
+            oznaka={t("kategorija_label")}
+            greska={greske.kategorija}
+            // Registar rizika 2026-10, P1-M3: odgovornost za propise o hrani i piću je na
+            // onome ko nudi; Fondacija ih ne proverava (Uslovi čl. 22 st. 3, 20 st. 2).
+            pomoc={category === "hrana-i-pice" && !jePotraznja ? t("hrana_propisi_napomena") : undefined}
           >
-            <option value="">{t("kategorija_izaberi")}</option>
-            {KATEGORIJE.map((slug) => (
-              <option key={slug} value={slug} className="text-kolo-text">
-                {kategorijaEmoji(slug)} {t(`kategorija_${kategorijaKljuc(slug)}`)}
-              </option>
-            ))}
-          </select>
-          {/* Registar rizika 2026-10, P1-M3: odgovornost za propise o hrani i piću je na
-              onome ko nudi; Fondacija ih ne proverava (Uslovi čl. 22 st. 3, 20 st. 2). */}
-          {category === "hrana-i-pice" && !jePotraznja && (
-            <p className="mt-2 text-xs text-kolo-muted">{t("hrana_propisi_napomena")}</p>
-          )}
+            <select
+              id={ID_POLJA.kategorija}
+              value={category}
+              onChange={(e) => { setCategory(e.target.value); ocisti("kategorija"); }}
+              className={`${KLASE_UNOSA.replace(" text-kolo-text", "")} ${
+                category ? "text-kolo-text" : "text-kolo-muted"
+              }`}
+            >
+              <option value="">{t("kategorija_izaberi")}</option>
+              {KATEGORIJE.map((slug) => (
+                <option key={slug} value={slug} className="text-kolo-text">
+                  {kategorijaEmoji(slug)} {t(`kategorija_${kategorijaKljuc(slug)}`)}
+                </option>
+              ))}
+            </select>
+          </Polje>
         </div>
 
-        {/* Lokacija */}
+        {/* Lokacija — obavezna samo nepotvrđenom; kad je upisana, mora biti
+            naselje iz šifarnika (proverava se ovde, PRE slanja fotografija). */}
         <div>
-          <label htmlFor="polje-novioglas-3" className="block text-sm font-semibold text-kolo-muted mb-2">
-            {t("lokacija_label")} <span className="text-kolo-muted font-normal">{t("lokacija_opciono")}</span>
-          </label>
-          <LokacijaSearch id="polje-novioglas-3" value={location} onChange={setLocation} placeholder={t("lokacija_placeholder")} />
-          {location.trim() && (
-            <div className="mt-2">
-              <DodatnaMestaPolje mesta={dodatnaMesta} onChange={setDodatnaMesta} max={MAX_MESTA_OGLASA} />
+          <Polje
+            oznaka={verifikovan ? t("lokacija_label") : t("lokacija_label_obavezno")}
+            opciono={verifikovan ? t("lokacija_opciono") : undefined}
+            greska={greske.mesto}
+          >
+            <LokacijaSearch
+              id={ID_POLJA.mesto}
+              value={location}
+              onChange={(v) => { setLocation(v); ocisti("mesto", "dodatnaMesta"); }}
+              placeholder={t("lokacija_placeholder")}
+            />
+          </Polje>
+          {mestoTekst && (
+            <div id={ID_POLJA.dodatnaMesta} className="mt-2">
+              <DodatnaMestaPolje
+                mesta={dodatnaMesta}
+                onChange={(m) => { setDodatnaMesta(m); ocisti("dodatnaMesta"); }}
+                max={MAX_MESTA_OGLASA}
+              />
+              {greske.dodatnaMesta && (
+                <p role="alert" className="mt-1 text-sm text-kolo-danger">{greske.dodatnaMesta}</p>
+              )}
             </div>
           )}
         </div>
 
         {/* Kontakt telefon */}
-        <div>
-          <label htmlFor="polje-novioglas-4" className="block text-sm font-semibold text-kolo-muted mb-2">
-            {t("kontakt_telefon")} <span className="text-kolo-muted font-normal">{t("lokacija_opciono")}</span>
-          </label>
+        <Polje oznaka={t("kontakt_telefon")} opciono={t("lokacija_opciono")}>
           <input id="polje-novioglas-4"
             type="tel"
             maxLength={20}
@@ -402,12 +612,17 @@ export default function NoviOglasForma({
             placeholder={t("kontakt_placeholder")}
             className={KLASE_UNOSA}
           />
-        </div>
+        </Polje>
 
-        {/* Slike */}
-        <div>
+        {/* Slike — bar jedna je uslov samo nepotvrđenom */}
+        <div id={ID_BLOKA_SLIKA}>
           <p className="block text-sm font-semibold text-kolo-muted mb-2">
-            {jePotraznja ? t("slike_label_potraznja") : t("slike_label")} <span className="text-kolo-muted font-normal">{t("slike_do", { max: MAX_IMAGES })}</span>
+            {verifikovan
+              ? (jePotraznja ? t("slike_label_potraznja") : t("slike_label"))
+              : (jePotraznja ? t("slike_label_potraznja_obavezno") : t("slike_label_obavezno"))}{" "}
+            <span className="text-kolo-muted font-normal">
+              {verifikovan ? t("slike_do", { max: MAX_IMAGES }) : t("slike_do_obavezno", { max: MAX_IMAGES })}
+            </span>
           </p>
           <div className="flex flex-wrap gap-2">
             {slike.map((s, i) => (
@@ -438,7 +653,7 @@ export default function NoviOglasForma({
               <label
                 htmlFor={ID_UNOSA}
                 aria-disabled={obrada}
-                className={`w-20 h-20 rounded-kontrola border-2 border-dashed border-kolo-border flex flex-col items-center justify-center text-kolo-muted hover:border-kolo-muted transition-colors text-xl cursor-pointer ${obrada ? "opacity-50 pointer-events-none" : ""}`}
+                className={`w-20 h-20 rounded-kontrola border-2 border-dashed flex flex-col items-center justify-center text-kolo-muted hover:border-kolo-muted transition-colors text-xl cursor-pointer ${greske.slike ? "border-kolo-danger" : "border-kolo-border"} ${obrada ? "opacity-50 pointer-events-none" : ""}`}
               >
                 {obrada ? (
                   <svg className="w-5 h-5 animate-spin" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.75}>
@@ -461,21 +676,24 @@ export default function NoviOglasForma({
             multiple
             className="sr-only"
             onChange={handleFiles}
+            aria-invalid={greske.slike ? true : undefined}
+            aria-describedby={greske.slike || slikeNapomena ? `${ID_UNOSA}-greska` : undefined}
           />
+          {(greske.slike || slikeNapomena) && (
+            <p id={`${ID_UNOSA}-greska`} role="alert" className="mt-1 text-sm text-kolo-danger">{greske.slike || slikeNapomena}</p>
+          )}
           {slike.length >= MAX_IMAGES && (
             <p className="mt-1.5 text-xs text-kolo-muted">{t("slike_popunjeno", { max: MAX_IMAGES })}</p>
           )}
         </div>
 
-        {error && (
+        {/* Kratak sažetak uz dugme (svaka greška stoji i uz svoje polje), odnosno
+            greška servera kad su sva polja u redu. */}
+        {pokusano && brojGresaka > 0 ? (
+          <Obavestenje vrsta="greska">{t("greske_sazetak", { broj: brojGresaka })}</Obavestenje>
+        ) : error ? (
           <Obavestenje vrsta="greska">{error}</Obavestenje>
-        )}
-
-        {/* Kad je dugme ugašeno zbog sadržinskog minimuma, mora se videti ŠTA fali —
-            inače neverifikovani gleda mrtvo dugme bez objašnjenja. */}
-        {!verifikovan && !minimum.ok && title.trim().length >= 3 && (
-          <p className="text-sm text-kolo-muted">{minimum.razlog}</p>
-        )}
+        ) : null}
 
         <button
           type="submit"

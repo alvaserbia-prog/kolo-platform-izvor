@@ -26,12 +26,12 @@ import { jePotvrdjen, jeVerifikovan, potvrdjenIzPolja } from "@/lib/status-ucesn
 import { prikazStatusa } from "@/lib/status-prikaz";
 import { jeAdmin } from "@/lib/dozvole";
 import { brojVerifikacijaDanas } from "@/lib/protokol/verifikacija-service";
-import { mojZahtev, osnoviZaSpisak, uslovRazgovoraRadiPotvrde } from "@/lib/protokol/zahtev-razgovor";
+import { mojZahtev, osnoviZaSpisak, upisaoZrno, uslovRazgovoraRadiPotvrde } from "@/lib/protokol/zahtev-razgovor";
 import IndeksPrikaz from "@/components/verifikacija/IndeksPrikaz";
 import { dohvatiZabelezenePotvrde } from "@/lib/protokol/potvrda-poen";
 import SpisakCekanja from "@/components/SpisakCekanja";
 import SpisakZaPoziv from "@/components/verifikacija/SpisakZaPoziv";
-import ZelimDaMeNekoNazove, { type UslovPrikaz } from "@/components/verifikacija/ZelimDaMeNekoNazove";
+import ZelimDaMeNekoNazove, { type MojZahtevNaSpisku, type UslovPrikaz } from "@/components/verifikacija/ZelimDaMeNekoNazove";
 import SpisakPovezanih from "@/components/verifikacija/SpisakPovezanih";
 import ZahteviPostojanjaDeteta from "@/components/verifikacija/ZahteviPostojanjaDeteta";
 import { POEN_VERIFIKATOR } from "@/lib/protokol/dokaz-stvarnosti";
@@ -180,7 +180,7 @@ export default async function VerifikacijaPage() {
 
   // „Želim da me neko nazove" — korisnik (dokaz čl. 8; tabela dozvola br. 12) i,
   // radi potvrde, član bez potvrde (čl. 16; br. 12a).
-  const [osnovi, moj] = korisnik
+  const [osnovi, mojUpis] = korisnik
     ? await Promise.all([osnoviZaSpisak(userId), mojZahtev(userId)])
     : bezPotvrde
       ? [[], await mojZahtev(userId)]
@@ -190,6 +190,14 @@ export default async function VerifikacijaPage() {
     const u = await uslovRazgovoraRadiPotvrde(userId);
     uslovRazgovora = u.ok ? { ok: true } : { ok: false, uslov: u.uslov, odDana: u.odDana?.toISOString() ?? null };
   }
+  // Rok poziva upisniku ZRNA je kraći (dokaz stvarnosti čl. 11 st. 2); kartica ga
+  // izvodi iz pravila, pa joj treba samo da li je upisnik.
+  const moj: MojZahtevNaSpisku = mojUpis
+    ? { ...mojUpis, upisnikZrna: mojUpis.osnov === "POTVRDA" && (await upisaoZrno(userId)) }
+    : null;
+  // Korisnik koga niko nije uveo u Kolo: „Želim da me neko nazove" ide pre „Moj kod"
+  // (ko ne poznaje nikoga, kod nema kome da pokaže), uz red „Dok čekaš".
+  const nazoviPrvo = korisnik && !mojVerifikator;
 
   // Krugovi Kola u zelenom zaglavlju (odluka vlasnika 29.11.2026): položaj iz gotovog
   // statusa; osnivač je početni čuvar, pa je u sredini. Brojevi idu iz pravila.
@@ -200,6 +208,7 @@ export default async function VerifikacijaPage() {
     kod: k,
     naziv: t(`krug_${k}_naziv`),
     opis: t(`krug_${k}_opis`),
+    ko: t(`krug_${k}_ko`),
     ulaz: t(`krug_${k}_ulaz`, brojevi),
     otvara: t(`krug_${k}_otvara`),
     ...(k === "bez_potvrde" ? { napomena: t("krug_bez_potvrde_napomena") } : {}),
@@ -248,6 +257,7 @@ export default async function VerifikacijaPage() {
             savet: t("krugovi_savet"),
             staJos: t("krugovi_sta_jos"),
             nazad: t("krugovi_nazad"),
+            koJeTo: t("krugovi_ko_je_to"),
             kakoSeUlazi: t("krugovi_kako_se_ulazi"),
             staSeOtvara: t("krugovi_sta_se_otvara"),
           }}
@@ -269,13 +279,15 @@ export default async function VerifikacijaPage() {
           />
           )}
 
+          {nazoviPrvo && <ZelimDaMeNekoNazove osnovi={osnovi} mojZahtev={moj} dokCekas />}
+
           {mozePrimiti && (
             <div id="moj-kod">
               <MojQrKod zaClanaBezPotvrde={bezPotvrde} />
             </div>
           )}
 
-          {korisnik && <ZelimDaMeNekoNazove osnovi={osnovi} mojZahtev={moj} />}
+          {korisnik && !nazoviPrvo && <ZelimDaMeNekoNazove osnovi={osnovi} mojZahtev={moj} />}
           {bezPotvrde && (
             <ZelimDaMeNekoNazove osnovi={[]} mojZahtev={moj} radiPotvrde uslov={uslovRazgovora} />
           )}

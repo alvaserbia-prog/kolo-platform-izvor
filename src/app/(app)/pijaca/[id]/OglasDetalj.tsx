@@ -131,6 +131,7 @@ export default function OglasDetalj({
   const [deaktiviranjeLoading, setDeaktiviranjeLoading] = useState(false);
   const [editMode, setEditMode] = useState(false);
   const [chatLoading, setChatLoading] = useState(false);
+  const [kontaktGreska, setKontaktGreska] = useState("");
   const jePotraznja = oglas.tip === "POTRAZNJA";
 
   // Zabeleži pregled oglasa — jednom po pretraživaču dnevno, da povratak na
@@ -150,18 +151,29 @@ export default function OglasDetalj({
 
   async function handleKontakt() {
     setChatLoading(true);
-    const res = await fetch("/api/poruke", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      // `oglasId` služi samo prikazu povoda u razgovoru (putanja doprinosa
-      // razmeni, koja je beležila upit, ukinuta je setom 4.8.0). Razgovor se otvara i bez njega.
-      body: JSON.stringify({ userId: oglas.sellerId, oglasId: oglas.id }),
-    });
-    setChatLoading(false);
-    if (!res.ok) return;
-    dogadjaj("kontakt_oglasivaca", { izvor: "oglas" });
-    const data = await res.json();
-    router.push(`/poruke?k=${data.konverzacijaId}`);
+    setKontaktGreska("");
+    try {
+      const res = await fetch("/api/poruke", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        // `oglasId` služi samo prikazu povoda u razgovoru (putanja doprinosa
+        // razmeni, koja je beležila upit, ukinuta je setom 4.8.0). Razgovor se otvara i bez njega.
+        body: JSON.stringify({ userId: oglas.sellerId, oglasId: oglas.id }),
+      });
+      // Odbijen razgovor se kaže rečenicom servera (npr. dnevni broj novih
+      // razgovora) — ranije je dugme samo ćutalo, pa je izgledalo kao da ne radi.
+      if (!res.ok) {
+        setKontaktGreska((await porukaIzOdgovora(res)) ?? `${t("greska_generalna")} (${res.status})`);
+        return;
+      }
+      dogadjaj("kontakt_oglasivaca", { izvor: "oglas" });
+      const data = await res.json();
+      router.push(`/poruke?k=${data.konverzacijaId}`);
+    } catch {
+      setKontaktGreska(t("greska_generalna"));
+    } finally {
+      setChatLoading(false);
+    }
   }
 
   const imaSlika = oglas.images.length > 0 && !slikaPala;
@@ -204,12 +216,13 @@ export default function OglasDetalj({
             <div className="w-full bg-kolo-bg flex justify-center">
               {/* Običan <img> (ne next/image): browser uzima prave dimenzije slike,
                   pa okvir ima tačan oblik slike — bez kvadratnih/letterbox traka.
-                  Uspravna ide po visini, položena po širini; identično mobilni i desktop. */}
+                  Uspravna ide po visini, položena po širini. Na telefonu je slika niža
+                  (45vh), da dugme za kontakt ostane na prvom ekranu. */}
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={`/api/pijaca/slika/${oglas.id}/${activeSlika}`}
                 alt={oglas.title}
-                className="w-auto h-auto max-h-[70vh] max-w-full object-contain"
+                className="w-auto h-auto max-h-[45vh] sm:max-h-[70vh] max-w-full object-contain"
                 onError={() => setSlikaPala(true)}
               />
             </div>
@@ -250,27 +263,121 @@ export default function OglasDetalj({
                 {t(`kategorija_${kategorijaKljuc(oglas.category)}`)}
               </span>
             </div>
+            {/* Potražnja nosi oznaku „Traži se" i, ispod nje, iznos koji naručilac
+                predlaže (odluka vlasnika 29.11.2026). Zatečena potražnja je
+                „Po dogovoru" (cenaTip DOGOVOR), pa `formatCenaGlavni` daje tu reč. */}
             <div className="shrink-0 text-right">
-              {jePotraznja ? (
-                <span className="inline-block bg-kolo-gold-100 text-kolo-gold-700 rounded-kontrola px-3 py-1.5 text-sm font-bold uppercase tracking-wide">
+              {jePotraznja && (
+                <span className="mb-2 inline-block bg-kolo-gold-100 text-kolo-gold-700 rounded-kontrola px-3 py-1.5 text-sm font-bold uppercase tracking-wide">
                   {t("trazi_se")}
                 </span>
-              ) : (
-                <>
-                  <p className="text-2xl font-bold text-kolo-green-700">{formatCenaGlavni(oglas, t("cena_po_dogovoru"))}</p>
-                  {prikaziJedinicuCene(oglas) && <p className="text-sm text-kolo-green-700">{tc("poen")}</p>}
-                </>
               )}
+              <p className="text-2xl font-bold text-kolo-green-700">{formatCenaGlavni(oglas, t("cena_po_dogovoru"))}</p>
+              {prikaziJedinicuCene(oglas) && <p className="text-sm text-kolo-green-700">{tc("poen")}</p>}
             </div>
           </div>
 
-          {oglas.description && (
-            <p className="text-sm text-kolo-muted leading-relaxed whitespace-pre-line">{oglas.description}</p>
+          {/* Kupac → kontakt prodavca (razmenu članovi dogovaraju međusobno; Protokol ne posreduje).
+              Stoji odmah ispod naslova i iznosa, iznad opisa: na telefonu je dugme bilo
+              ispod slike, opisa i reda oglašivača, a odmah iznad njega upozorenje
+              „Nije u Kolu", pa se čitalo kao „ne javljaj se" (od 02.11.2026 nijedna poruka). */}
+          {dostupan && !oglas.isMine && (
+            <div className="space-y-2">
+              {smePisati ? (
+                <>
+                  <button
+                    type="button"
+                    onClick={handleKontakt}
+                    disabled={chatLoading}
+                    className={`w-full rounded-kontrola font-semibold text-white transition-colors disabled:opacity-50 ${
+                      posmatracMaloletan
+                        ? "min-h-[3.25rem] bg-deca-korala-600 py-3.5 text-base hover:opacity-90"
+                        : "min-h-12 bg-kolo-green-700 px-5 text-base hover:bg-kolo-green-800"
+                    }`}
+                  >
+                    {chatLoading
+                      ? "..."
+                      : posmatracMaloletan
+                        ? /* Detetu se dugme imenuje pseudonimom: sedmogodišnjak ne
+                             zna reč „oglašivač", ali zna ime. */
+                          t("pisi_detetu", { pseudonim: oglas.sellerPseudonim ?? "" })
+                        : jePotraznja
+                          ? t("javi_se_narucilac")
+                          : t("kontaktiraj_prodavca")}
+                  </button>
+                  {/* Razgovor ne traži POEN — ko ga nema, ne treba da misli da ne sme da piše. */}
+                  <p className={`text-center text-kolo-muted ${posmatracMaloletan ? "text-base" : "text-sm"}`}>
+                    {t("kontakt_bez_poena")}
+                  </p>
+                  {kontaktGreska && <Obavestenje vrsta="greska">{kontaktGreska}</Obavestenje>}
+                </>
+              ) : null}
+              {/* Prepis oglašivaču — samo uz ponudu (kod potražnje POEN ide u
+                  drugom smeru) i samo kad je pseudonim posmatraču vidljiv. Server
+                  ga nudi samo kad posmatrač ima šta da prepiše (`smePrepisati`). */}
+              {smePrepisati && !jePotraznja && oglas.sellerPseudonim && (
+                <PrepisPovodomOglasa
+                  pseudonim={oglas.sellerPseudonim}
+                  naslov={oglas.title}
+                  iznos={oglas.cenaTip === "FIKSNA" && oglas.price != null ? oglas.price : null}
+                />
+              )}
+              {smePisati ? null : posmatracMaloletan ? (
+                /* Dete koje ne može da piše dobija ISTINIT razlog i kraj koji se
+                   vidi — nikad poziv da postane redovan član, jer to za maloletni
+                   nalog nije put (deca čl. 29 st. 2). */
+                <div className="rounded-kontrola border border-deca-sunce-400 bg-deca-sunce-100 px-4 py-3">
+                  <p className="text-base text-deca-sunce-ink">
+                    {razlogZabrane === "ceka_odobrenje"
+                      ? t("dete_ceka_odobrenje")
+                      : razlogZabrane === "samo_prijatelji"
+                        ? t("dete_samo_prijatelji")
+                        : t("dete_odrasli_zabranjeni")}
+                  </p>
+                </div>
+              ) : !jePrijavljen ? (
+                /* Gost: potvrdu ne može ni da zatraži dok nema nalog, pa mu se
+                   nudi korak koji je na njemu — otvaranje naloga. */
+                <Obavestenje vrsta="upozorenje">
+                  <p>
+                    <span className="font-semibold">{t("kontakt_samo_redovni")}</span>{" "}
+                    {t("kontakt_gost_opis")}
+                  </p>
+                  <div className="flex gap-2">
+                    <Link
+                      href="/registracija"
+                      className={klaseDugmeta() + " flex-1"}
+                    >
+                      {t("registruj_se")}
+                    </Link>
+                    <Link
+                      href="/login"
+                      className={klaseDugmeta({ varijanta: "sekundarno" }) + " flex-1"}
+                    >
+                      {t("prijavi_se")}
+                    </Link>
+                  </div>
+                </Obavestenje>
+              ) : (
+                /* Nov član koji je danas već pokrenuo dozvoljen broj novih
+                   razgovora (Uslovi čl. 14 st. 2, set 4.8.1). Kaže mu se istina
+                   i kada može ponovo; u otvorenim razgovorima piše i dalje. */
+                <Obavestenje vrsta="upozorenje">
+                  <p>{t("kontakt_nov_limit", { broj: NOVIH_RAZGOVORA_DNEVNO })}</p>
+                  <Link href="/poruke" className="font-semibold text-kolo-green-700 hover:underline">
+                    {t("kontakt_nov_link")}
+                  </Link>
+                </Obavestenje>
+              )}
+            </div>
           )}
 
           {/* Javna oznaka da oglašivač nije verifikovan (Uslovi 4.1.1). Vide je i
-              neprijavljeni posetioci — pregled oglasa je javan, pa i upozorenje
+              neprijavljeni posetioci — pregled oglasa je javan, pa i oznaka
               mora biti. Za razmenu odgovaraju sami korisnici (Pravilnik čl. 20 st. 2).
+              Stoji ISPOD dugmeta za kontakt i kao informacija, ne upozorenje
+              („informacija nije upozorenje", dizajn-sistem.md): kao zlatno upozorenje
+              iznad dugmeta čitala se kao zabrana da se oglašivaču piše.
 
               🔴 Oglas deteta nosi SVOJU oznaku umesto „bez potvrde": maloletni
               nalog u lanac potvrda ne ulazi (deca čl. 29 st. 2), pa mu manjak potvrde nije
@@ -291,13 +398,17 @@ export default function OglasDetalj({
               </Obavestenje>
             )
           ) : !oglas.sellerVerified ? (
-            <Obavestenje vrsta="upozorenje">
+            <Obavestenje vrsta="info">
               <div className="flex items-start gap-2">
-                <Pecat ton="zlatni" className="shrink-0">{t("oznaka_neverifikovan")}</Pecat>
+                <Pecat ton="sivi" className="shrink-0">{t("oznaka_neverifikovan")}</Pecat>
                 <span>{t("oznaka_neverifikovan_opis")}</span>
               </div>
             </Obavestenje>
           ) : null}
+
+          {oglas.description && (
+            <p className="text-sm text-kolo-muted leading-relaxed whitespace-pre-line">{oglas.description}</p>
+          )}
 
           {oglas.domace && (
             <Obavestenje vrsta="info">
@@ -388,90 +499,6 @@ export default function OglasDetalj({
                 </>
               )}
             </Obavestenje>
-          )}
-
-          {/* Kupac → kontakt prodavca (razmenu članovi dogovaraju međusobno; Protokol ne posreduje) */}
-          {dostupan && !oglas.isMine && (
-            <div className="space-y-2">
-              {smePisati ? (
-                <button
-                  type="button"
-                  onClick={handleKontakt}
-                  disabled={chatLoading}
-                  className={`w-full rounded-kontrola font-semibold text-white transition-colors disabled:opacity-50 ${
-                    posmatracMaloletan
-                      ? "min-h-[3.25rem] bg-deca-korala-600 py-3.5 text-base hover:opacity-90"
-                      : "min-h-12 bg-kolo-green-700 px-5 text-base hover:bg-kolo-green-800"
-                  }`}
-                >
-                  {chatLoading
-                    ? "..."
-                    : posmatracMaloletan
-                      ? /* Detetu se dugme imenuje pseudonimom: sedmogodišnjak ne
-                           zna reč „oglašivač", ali zna ime. */
-                        t("pisi_detetu", { pseudonim: oglas.sellerPseudonim ?? "" })
-                      : jePotraznja
-                        ? t("javi_se_narucilac")
-                        : t("kontaktiraj_prodavca")}
-                </button>
-              ) : null}
-              {/* Prepis oglašivaču — samo uz ponudu (kod potražnje POEN ide u
-                  drugom smeru) i samo kad je pseudonim posmatraču vidljiv. */}
-              {smePrepisati && !jePotraznja && oglas.sellerPseudonim && (
-                <PrepisPovodomOglasa
-                  pseudonim={oglas.sellerPseudonim}
-                  naslov={oglas.title}
-                  iznos={oglas.cenaTip === "FIKSNA" && oglas.price != null ? oglas.price : null}
-                />
-              )}
-              {smePisati ? null : posmatracMaloletan ? (
-                /* Dete koje ne može da piše dobija ISTINIT razlog i kraj koji se
-                   vidi — nikad poziv da postane redovan član, jer to za maloletni
-                   nalog nije put (deca čl. 29 st. 2). */
-                <div className="rounded-kontrola border border-deca-sunce-400 bg-deca-sunce-100 px-4 py-3">
-                  <p className="text-base text-deca-sunce-ink">
-                    {razlogZabrane === "ceka_odobrenje"
-                      ? t("dete_ceka_odobrenje")
-                      : razlogZabrane === "samo_prijatelji"
-                        ? t("dete_samo_prijatelji")
-                        : t("dete_odrasli_zabranjeni")}
-                  </p>
-                </div>
-              ) : !jePrijavljen ? (
-                /* Gost: potvrdu ne može ni da zatraži dok nema nalog, pa mu se
-                   nudi korak koji je na njemu — otvaranje naloga. */
-                <Obavestenje vrsta="upozorenje">
-                  <p>
-                    <span className="font-semibold">{t("kontakt_samo_redovni")}</span>{" "}
-                    {t("kontakt_gost_opis")}
-                  </p>
-                  <div className="flex gap-2">
-                    <Link
-                      href="/registracija"
-                      className={klaseDugmeta() + " flex-1"}
-                    >
-                      {t("registruj_se")}
-                    </Link>
-                    <Link
-                      href="/login"
-                      className={klaseDugmeta({ varijanta: "sekundarno" }) + " flex-1"}
-                    >
-                      {t("prijavi_se")}
-                    </Link>
-                  </div>
-                </Obavestenje>
-              ) : (
-                /* Nov član koji je danas već pokrenuo dozvoljen broj novih
-                   razgovora (Uslovi čl. 14 st. 2, set 4.8.1). Kaže mu se istina
-                   i kada može ponovo; u otvorenim razgovorima piše i dalje. */
-                <Obavestenje vrsta="upozorenje">
-                  <p>{t("kontakt_nov_limit", { broj: NOVIH_RAZGOVORA_DNEVNO })}</p>
-                  <Link href="/poruke" className="font-semibold text-kolo-green-700 hover:underline">
-                    {t("kontakt_nov_link")}
-                  </Link>
-                </Obavestenje>
-              )}
-            </div>
           )}
 
           {/* Prodavac — upravljanje */}
@@ -773,17 +800,19 @@ function IzmeniOglas({
             className={KLASE_UNOSA + " resize-none"} />
         </Polje>
 
-        {!jePotraznja && (
-          <CenaUnos
-            cenaTip={cenaTip}
-            setCenaTip={setCenaTip}
-            price={price}
-            setPrice={setPrice}
-            cenaDo={cenaDo}
-            setCenaDo={setCenaDo}
-            t={t}
-          />
-        )}
+        {/* Iznos nosi i potražnja (odluka vlasnika 29.11.2026: Fiksan / Raspon / Po
+            dogovoru, samo broj POEN-a); tada je to iznos koji naručilac predlaže.
+            Zatečena potražnja ostaje „Po dogovoru" dok je naručilac ne izmeni. */}
+        <CenaUnos
+          cenaTip={cenaTip}
+          setCenaTip={setCenaTip}
+          price={price}
+          setPrice={setPrice}
+          cenaDo={cenaDo}
+          setCenaDo={setCenaDo}
+          t={t}
+          oznaka={jePotraznja ? t("iznos_predlazes_label") : undefined}
+        />
 
         <Polje oznaka={<>{t("lokacija_label")} <span className="text-kolo-muted font-normal">{t("lokacija_opciono")}</span></>}>
           <input type="text" maxLength={60} value={location} onChange={(e) => setLocation(e.target.value)}
