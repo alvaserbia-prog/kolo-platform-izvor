@@ -109,16 +109,11 @@ export default function ZelimDaMeNekoNazove({
       <NaslovSekcije opis={radiPotvrde ? t("nazove_potvrda_opis") : t("nazove_opis")}>
         {radiPotvrde ? t("nazove_potvrda_naslov") : t("nazove_naslov")}
       </NaslovSekcije>
-      {/* 🔴 Obavezni elementi pre ulaska (dokaz stvarnosti čl. 9 st. 1, čl. 11, 12):
-          ko zove, šta vidi, da se beleži ko je otvorio, rok, da spisak sam po sebi ne
-          uvodi u Kolo i rečenica protiv prevare — uvek vidljivi, IZNAD dugmeta, nikad
-          samo u sklopivom delu. Ostatak je u „Šta treba da znaš" ispod. */}
-      <p className="text-sm text-kolo-text">
-        {radiPotvrde ? t("nazove_potvrda_obavestenje") : t("nazove_obavestenje")}
-      </p>
-      <p className="text-xs text-kolo-muted">
-        {radiPotvrde ? t("nazove_potvrda_ne_potvrdjuje") : t("nazove_ne_potvrdjuje")}
-      </p>
+      {/* 🔴 Obaveštenje pre ulaska (dokaz stvarnosti čl. 9 st. 1: ko zove, šta vidi, da
+          se beleži ko je otvorio, rečenica protiv prevare) daje obrazac na
+          `/kontaktiraj-nas` (`kontakt.obavestenje`, uz pristanak), jedini ulaz na spisak;
+          ova kartica nosi samo uvod, „Dok čekaš" i „Šta treba da znaš" (odluka vlasnika
+          29.11.2026). Brana `p8-tekstovi-sajta-izvor.test.ts`. */}
       {zakljucano && (
         <Obavestenje vrsta="info">
           {zakljucano.uslov === "TRIDESET_DANA" && zakljucano.odDana
@@ -190,11 +185,7 @@ export default function ZelimDaMeNekoNazove({
         </summary>
         <ul className="mt-1 list-disc space-y-1.5 pb-2 pl-5 text-sm text-kolo-text">
           <li>{t("nazove_vise_podaci")}</li>
-          <li>{t("nazove_vise_otvaranje")}</li>
-          <li>{t("nazove_vise_zapis")}</li>
-          <li>{t("nazove_vise_poredjenje")}</li>
           <li>{radiPotvrde ? t("nazove_vise_posle_potvrda") : t("nazove_vise_posle")}</li>
-          <li>{t("nazove_vise_brisanje")}</li>
         </ul>
       </details>
       {poruka && <Obavestenje vrsta="uspeh">{poruka}</Obavestenje>}

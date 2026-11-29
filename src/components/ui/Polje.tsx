@@ -12,7 +12,7 @@ import { cloneElement, isValidElement, useId, type ReactElement, type ReactNode 
  * koja prosleđuje `id`); id se daje ovde ako ga dete nema.
  */
 export const KLASE_UNOSA =
-  "w-full min-h-11 rounded-kontrola border border-kolo-border bg-kolo-surface px-4 py-2.5 text-sm text-kolo-text outline-none transition-colors placeholder:text-kolo-muted focus:border-kolo-green-700";
+  "w-full min-h-11 rounded-kontrola border border-kolo-border bg-kolo-surface px-4 py-2.5 text-sm text-kolo-text outline-none transition-colors placeholder:text-kolo-muted focus:border-kolo-green-700 aria-[invalid=true]:border-kolo-danger aria-[invalid=true]:focus:border-kolo-danger";
 
 export default function Polje({
   oznaka,

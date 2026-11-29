@@ -108,7 +108,7 @@ export async function GET(req: NextRequest) {
 export async function POST(req: NextRequest) {
   try {
   const session = await getServerSession(authOptions);
-  if (!session) return await greska("Nije prijavljen.", 401);
+  if (!session) return await greska("Prijava je istekla. Prijavi se ponovo.", 401);
 
   const formData = await req.formData();
   const title = (formData.get("title") as string)?.trim();
@@ -124,14 +124,14 @@ export async function POST(req: NextRequest) {
   const gazdinstvoIdRaw = ((formData.get("gazdinstvoId") as string) ?? "").trim();
 
   if (!title || title.length < 3)
-    return await greska("Naslov mora imati najmanje 3 znaka.", 400);
+    return await greska("Upiši naslov oglasa (najmanje 3 slova).", 400);
   // Gornje granice dužine — sprečavaju bujanje baze i predimenzioniran javni odgovor.
   if (title.length > 120)
     return await greska("Naslov može imati najviše 120 znakova.", 400);
   if (description.length > 4000)
     return await greska("Opis može imati najviše 4000 znakova.", 400);
   if (location.length > 80)
-    return await greska("Lokacija može imati najviše 80 znakova.", 400);
+    return await greska("Mesto može imati najviše 80 znakova.", 400);
   // Lokacija oglasa je opciona, ali kad se navede mora biti JEDNO naselje iz
   // šifarnika — po njoj se filtrira Pijaca i računa udaljenost do posmatrača.
   const mesto = location ? razresiNaselje(location) : null;
@@ -151,7 +151,7 @@ export async function POST(req: NextRequest) {
     return await greska(cena.error, 400);
   // Serverska validacija: kategorija mora biti jedan od 13 slugova.
   if (!category || !jeKategorija(category))
-    return await greska("Neispravna kategorija.", 400);
+    return await greska("Izaberi kategoriju sa spiska.", 400);
 
   // Slike
   const imageFiles: File[] = [];
@@ -248,7 +248,7 @@ export async function POST(req: NextRequest) {
     // pukao sa EROFS i stigao do korisnika kao „Interna greška". Kad skladište
     // nije podešeno, to se kaže odmah i imenom.
     if (!useR2 && process.env.VERCEL)
-      return await greska("Skladište slika nije konfigurisano (Cloudflare R2).", 503);
+      return await greska("Fotografije trenutno ne možemo da primimo. Pokušaj ponovo kasnije.", 503);
     let dir: string | null = null;
     if (!useR2) {
       dir = path.join(/*turbopackIgnore: true*/ process.cwd(), "storage", "oglasi", listingId);
@@ -319,6 +319,6 @@ export async function POST(req: NextRequest) {
     // Detalji idu samo u dnevnik servera; korisniku ide opšta rečenica — poruka
     // izuzetka (Prisma, skladište) nije za ekran i ume da nosi unutrašnje podatke.
     console.error("[POST /api/pijaca]", err);
-    return await greska("Interna greška servera.", 500);
+    return await greska("Oglas nije objavljen zbog greške na našoj strani. Pokušaj ponovo za koji minut.", 500);
   }
 }

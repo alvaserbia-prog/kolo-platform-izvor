@@ -8,6 +8,14 @@ export type CenaTip = "FIKSNA" | "RASPON" | "DOGOVOR";
 
 export const MAX_CENA = 1_000_000_000;
 
+/**
+ * Granica je tehnička granica zapisa, ne ocena iznosa: platforma iznose ne utvrđuje
+ * i ne kontroliše (Uslovi čl. 21 st. 6), pa poruka kaže samo granicu (pravni čitač,
+ * 29.11.2026; ranija poruka je ocenjivala iznos).
+ */
+export const MAX_CENA_TEKST = String(MAX_CENA).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+export const PORUKA_CENA_VELIKA = `Iznos može biti najviše ${MAX_CENA_TEKST}.`;
+
 export interface CenaPolja {
   cenaTip: CenaTip | string;
   price: number | null;
@@ -103,7 +111,7 @@ export function parsirajCenu(
     if (!od.ok)
       return greska(
         od.kod === "DECIMALE" ? PORUKA_CENA_DECIMALE
-          : od.kod === "VELIKO" ? "Iznos je neuobičajeno velik."
+          : od.kod === "VELIKO" ? PORUKA_CENA_VELIKA
           : "Donji iznos mora biti pozitivan ceo broj.",
         od.kod,
         "price",
@@ -112,7 +120,7 @@ export function parsirajCenu(
     if (!doCena.ok)
       return greska(
         doCena.kod === "DECIMALE" ? PORUKA_CENA_DECIMALE
-          : doCena.kod === "VELIKO" ? "Iznos je neuobičajeno velik."
+          : doCena.kod === "VELIKO" ? PORUKA_CENA_VELIKA
           : "Gornji iznos mora biti pozitivan ceo broj.",
         doCena.kod,
         "cenaDo",
@@ -127,7 +135,7 @@ export function parsirajCenu(
   if (!p.ok)
     return greska(
       p.kod === "DECIMALE" ? PORUKA_CENA_DECIMALE
-        : p.kod === "VELIKO" ? "Iznos je neuobičajeno velik."
+        : p.kod === "VELIKO" ? PORUKA_CENA_VELIKA
         : "Iznos mora biti pozitivan ceo broj.",
       p.kod,
       "price",

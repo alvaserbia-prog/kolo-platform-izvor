@@ -9,7 +9,7 @@ import DodatnaMestaPolje from "@/components/DodatnaMestaPolje";
 import { MAX_MESTA_OGLASA } from "@/lib/mesta-pravila";
 import CenaUnos from "@/components/CenaUnos";
 import { KATEGORIJE, kategorijaEmoji, kategorijaKljuc } from "@/lib/kategorije";
-import { parsirajCenu, type CenaParseRezultat, type CenaTip } from "@/lib/cena-oglas";
+import { MAX_CENA_TEKST, parsirajCenu, type CenaParseRezultat, type CenaTip } from "@/lib/cena-oglas";
 import { razresiNaselje } from "@/lib/naselje";
 import { IZNOS, oglasIspunjavaMinimum } from "@/lib/doprinos-pravila";
 import {
@@ -30,6 +30,7 @@ import Stranica from "@/components/ui/Stranica";
 import UspehKartica from "@/components/UspehKartica";
 
 const MAX_IMAGES = MAX_SLIKA;
+const MAX_OPIS = 500;
 
 /** „×" na sličici: vidljiv krug od 20 px, dodirna meta 40 px (gornji desni ugao sličice). */
 const DUGME_UKLONI_SLIKU = "absolute top-0 right-0 flex size-10 items-start justify-end p-0.5";
@@ -42,7 +43,7 @@ const ID_UNOSA = "pijaca-slike-unos";
  * Polja koja se proveravaju, REDOM KOJIM STOJE NA STRANICI — prva greška po tom
  * redu dobija fokus. Telefon nije na spisku: nije uslov ni za koga.
  */
-const POLJA = ["naslov", "opis", "cena", "kategorija", "mesto", "dodatnaMesta", "slike"] as const;
+const POLJA = ["naslov", "slike", "opis", "cena", "kategorija", "mesto", "dodatnaMesta"] as const;
 type PoljeOglasa = (typeof POLJA)[number];
 type Greske = Partial<Record<PoljeOglasa, string>>;
 
@@ -57,6 +58,9 @@ const ID_POLJA: Record<PoljeOglasa, string> = {
   slike: ID_UNOSA,
 };
 const ID_BLOKA_SLIKA = "polje-novioglas-slike";
+
+/** Naslov ponude koji počinje kao potražnja („Tražim…", „Treba mi…") — savet da se izabere „Tražim". */
+const IZGLEDA_KAO_POTRAZNJA = /^(tražim|trazim|treba mi|potreban|potrebna|potrebno)\b/i;
 
 /**
  * Nacrt obrasca u `sessionStorage` (samo tekstualna polja, ne fotografije): ko
@@ -167,8 +171,8 @@ export default function NoviOglasForma({
   const [slikeNapomena, setSlikeNapomena] = useState("");
   /** Sažetak iznad dugmeta stoji tek posle pokušaja objave. */
   const [pokusano, setPokusano] = useState(false);
-  /** Kuda vodi uspeh: gazdinstvo ili Pijaca; `null` dok oglas nije objavljen. */
-  const [uspeh, setUspeh] = useState<string | null>(null);
+  /** Posle objave: kuda vodi uspeh (gazdinstvo ili Pijaca) i id oglasa; `null` dok oglas nije objavljen. */
+  const [uspeh, setUspeh] = useState<{ cilj: string; id: string | null; prvi: boolean } | null>(null);
   /** Nacrt je pročitan; tek posle toga se upisuje, da podrazumevane vrednosti ne pregaze sačuvane. */
   const [nacrtSpreman, setNacrtSpreman] = useState(false);
   const fileRef = useRef<HTMLInputElement>(null);
@@ -267,7 +271,8 @@ export default function NoviOglasForma({
           : velicinaOdbijena
             ? t("slika_prevelika")
             : "";
-      setSlikeNapomena(razlog);
+      // Izabrano više nego što staje: dodaje se prvih koliko staje, i to se kaže.
+      setSlikeNapomena(razlog || (izabrane.length > slobodno ? t("slike_prvih", { max: MAX_IMAGES }) : ""));
     } finally {
       setObrada(false);
     }
@@ -288,7 +293,7 @@ export default function NoviOglasForma({
       case "DECIMALE":
         return t("cena_greska_decimale");
       case "VELIKO":
-        return t("cena_greska_velik");
+        return t("cena_greska_velik", { max: MAX_CENA_TEKST });
       case "REDOSLED":
         return t("cena_greska_redosled");
       case "NEISPRAVNO":
@@ -403,14 +408,20 @@ export default function NoviOglasForma({
         );
         return;
       }
-      await res.json().catch(() => ({}));
+      const odgovor = (await res.json().catch(() => ({}))) as { id?: unknown };
       dogadjaj("oglas_objavljen", { tip: tip.toLowerCase(), kategorija: category });
       obrisiNacrt();
-      // Potvrda + redirect: oglas u ime gazdinstva vodi na gazdinstvo (tamo se
-      // broje oglasi uz prijavu), ostali na Pijacu (ne direktno na detalj oglasa).
+      // Oglas u ime gazdinstva vodi na gazdinstvo (tamo se broje oglasi uz prijavu),
+      // pa tu ostaje samopreusmeravanje. Ostali ostaju na potvrdi dok sami ne izaberu
+      // kuda dalje (odluka vlasnika 29.11.2026): potvrda kaže da je oglas već na
+      // Pijaci i, za prvi oglas kojim se nudi, šta znači odobrenje Fondacije.
       const cilj = uImeGazdinstva ? `/gazdinstva/${gazdinstvo.id}` : "/pijaca";
-      setUspeh(cilj);
-      setTimeout(() => router.push(cilj), 1800);
+      setUspeh({
+        cilj,
+        id: typeof odgovor.id === "string" ? odgovor.id : null,
+        prvi: !verifikovan && ponudiDoprinos && !jePotraznja,
+      });
+      if (uImeGazdinstva) setTimeout(() => router.push(cilj), 1800);
     } catch {
       setError(t("greska_slanje"));
     } finally {
@@ -419,14 +430,27 @@ export default function NoviOglasForma({
   }
 
   if (uspeh) {
-    const naGazdinstvo = uspeh !== "/pijaca";
+    const naGazdinstvo = uspeh.cilj !== "/pijaca";
+    if (naGazdinstvo)
+      return (
+        <Stranica sirina="uska">
+          <UspehKartica
+            naslov={t("uspeh_naslov")}
+            opis={t("uspeh_opis_gazdinstvo")}
+            dugmeTekst={t("uspeh_dugme_gazdinstvo")}
+            onDugme={() => router.push(uspeh.cilj)}
+          />
+        </Stranica>
+      );
+    const oglas = uspeh.id ? `/pijaca/${uspeh.id}` : null;
     return (
       <Stranica sirina="uska">
         <UspehKartica
           naslov={t("uspeh_naslov")}
-          opis={naGazdinstvo ? t("uspeh_opis_gazdinstvo") : t("uspeh_opis")}
-          dugmeTekst={naGazdinstvo ? t("uspeh_dugme_gazdinstvo") : t("uspeh_dugme")}
-          onDugme={() => router.push(uspeh)}
+          opis={uspeh.prvi ? t("uspeh_opis_prvi", { iznos: IZNOS.toLocaleString("sr-RS") }) : t("uspeh_opis")}
+          dugmeTekst={oglas ? t("uspeh_pogledaj") : t("uspeh_dugme")}
+          onDugme={() => router.push(oglas ?? "/pijaca")}
+          drugoDugme={oglas ? { tekst: t("uspeh_dugme"), onKlik: () => router.push("/pijaca") } : undefined}
         />
       </Stranica>
     );
@@ -443,30 +467,21 @@ export default function NoviOglasForma({
         naslov={jePotraznja ? t("nova_potraznja_naslov") : t("novi_oglas_naslov")}
       />
 
-      {/* Nepotvrđenom se unapred kaže šta je uslov objave (sadržinski minimum,
-          Uslovi čl. 18) — pre nego što ga obrazac zaustavi. Doprinos za prvi
-          oglas (Pravilnik čl. 38) pominje se samo uz ponudu i samo dok kanal nije
-          iskorišćen. */}
-      {!verifikovan && (
-        <Obavestenje vrsta="upozorenje" naslov={t("neverif_naslov")}>
-          <p>{t("neverif_uslovi")}</p>
-          {ponudiDoprinos && !jePotraznja && (
-            <>
-              <p>
-                {t("neverif_opis", { iznos: IZNOS.toLocaleString("sr-RS") })}
-              </p>
-              {/* Zvezdica: iznos je bezuslovan tek po odobrenju, pa uslov stoji uz
-                  obećanje, a ne u istoj rečenici sa njim. */}
-              <p className="text-xs text-kolo-muted">{t("neverif_napomena")}</p>
-            </>
-          )}
+      {/* Prvi oglas (odluke vlasnika 29.11.2026): samo uz ponudu i samo dok kanal
+          doprinosa za prvi oglas (Pravilnik čl. 38) nije iskorišćen, jedna-dve rečenice.
+          🔴 Uslov stoji u ISTOJ rečenici i istoj veličini slova kao POEN — oglas je na
+          Pijaci odmah, a POEN se evidentira tek kad ga Fondacija odobri (čl. 38 st. 2–3).
+          Šta je obavezno kažu zvezdice; objašnjenja uz polja su svedena na ono što
+          sprečava grešku ili što pravila traže na ekranu. */}
+      {!verifikovan && ponudiDoprinos && !jePotraznja && (
+        <Obavestenje vrsta="info">
+          <p>{t("neverif_opis", { iznos: IZNOS.toLocaleString("sr-RS") })}</p>
         </Obavestenje>
       )}
 
       <form onSubmit={handleSubmit} noValidate className="space-y-5">
         {/* Nudim / Tražim — od seta 4.8.1 i za novog člana (Uslovi čl. 14 st. 2) */}
         <div>
-          <p className="block text-sm font-semibold text-kolo-muted mb-2">{t("tip_oglasa_label")}</p>
           <Segmenti
             oznaka={t("tip_oglasa_label")}
             vrednost={tip}
@@ -475,8 +490,8 @@ export default function NoviOglasForma({
               { vrednost: "PONUDA", oznaka: t("tip_nudim") },
               { vrednost: "POTRAZNJA", oznaka: t("tip_trazim") },
             ]}
+            punaSirina
           />
-          {jePotraznja && <p className="mt-1.5 text-xs text-kolo-muted">{t("tip_trazim_hint")}</p>}
         </div>
 
         {/* U ime gazdinstva ili lični oglas (Pravilnik o gazdinstvima čl. 18 st. 1) */}
@@ -497,7 +512,11 @@ export default function NoviOglasForma({
         )}
 
         {/* Naslov */}
-        <Polje oznaka={t("naslov_required")} greska={greske.naslov}>
+        <Polje
+          oznaka={t("naslov_required")}
+          greska={greske.naslov}
+          pomoc={!jePotraznja && IZGLEDA_KAO_POTRAZNJA.test(title.trim()) ? t("naslov_mozda_trazis") : undefined}
+        >
           <input id={ID_POLJA.naslov}
             type="text"
             maxLength={80}
@@ -508,11 +527,105 @@ export default function NoviOglasForma({
           />
         </Polje>
 
+        {/* Fotografije — odmah posle naslova (odluka vlasnika 29.11.2026): to je
+            najteži obavezni korak (kamera, galerija, obrada), pa ne sme da čeka na
+            dnu; obrada teče dok čovek piše opis. Bar jedna je uslov samo nepotvrđenom. */}
+        <div id={ID_BLOKA_SLIKA}>
+          <p className="block text-sm font-semibold text-kolo-text mb-2">
+            {verifikovan ? t("slike_label") : t("slike_label_obavezno")}{" "}
+            <span className="text-kolo-muted font-normal">
+              {verifikovan ? t("slike_do", { max: MAX_IMAGES }) : t("slike_do_obavezno", { max: MAX_IMAGES })}
+            </span>
+          </p>
+          <div className="flex flex-wrap gap-2">
+            {slike.map((s, i) => (
+              <div key={s.pregled} className="relative w-24 h-24 rounded-kontrola border border-kolo-border overflow-hidden bg-kolo-bg">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={s.pregled}
+                  alt=""
+                  className="w-full h-full object-cover"
+                />
+                <button
+                  type="button"
+                  onClick={() => ukloniSliku(i)}
+                  aria-label={t("slika_ukloni")}
+                  className={DUGME_UKLONI_SLIKU}
+                >
+                  <span className={KRUG_UKLONI_SLIKU}>×</span>
+                </button>
+              </div>
+            ))}
+            {/* 🔴 Dodavanje slike ide preko <label>, ne preko dugmeta koje programski
+                klikne skriveni <input>. Na iOS Safariju se birač tako otvori, čovek
+                izabere fotografiju — i `change` nikad ne stigne do stranice: nema
+                sličica, nema poruke, ostane na obrascu. Isto sa jednom kao sa pet
+                slika, pa se ne vidi kao problem sa slikom nego kao „ne radi".
+                Uz `<label htmlFor>` birač otvara sam pretraživač, bez ijedne linije
+                JavaScripta u tom putu. NE VRAĆATI `onClick={() => fileRef.click()}`.
+                Prazna: velika pločica sa rečima; posle prve slike mala „+ Dodaj". */}
+            {slike.length < MAX_IMAGES && (
+              <label
+                htmlFor={ID_UNOSA}
+                aria-disabled={obrada}
+                className={`${slike.length === 0 ? "w-full h-28 gap-1" : "w-24 h-24"} rounded-kontrola border-2 border-dashed flex flex-col items-center justify-center text-kolo-green-700 hover:border-kolo-muted transition-colors cursor-pointer ${greske.slike ? "border-kolo-danger" : "border-kolo-border"} ${obrada ? "opacity-60 pointer-events-none" : ""}`}
+              >
+                {obrada ? (
+                  <>
+                    <svg className="w-5 h-5 animate-spin" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.75}>
+                      <path d="M21 12a9 9 0 1 1-6.219-8.56" strokeLinecap="round" />
+                    </svg>
+                    {slike.length === 0 && <span className="text-xs text-kolo-muted">{t("slike_priprema")}</span>}
+                  </>
+                ) : slike.length === 0 ? (
+                  <>
+                    <svg className="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.75} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                      <path d="M3 8.5A2.5 2.5 0 0 1 5.5 6h1.6l1.4-2h7l1.4 2h1.6A2.5 2.5 0 0 1 21 8.5v9A2.5 2.5 0 0 1 18.5 20h-13A2.5 2.5 0 0 1 3 17.5z" />
+                      <circle cx="12" cy="13" r="3.5" />
+                    </svg>
+                    <span className="text-sm font-semibold">{t("slike_dodaj")}</span>
+                  </>
+                ) : (
+                  <span className="text-sm font-semibold">{t("slike_dodaj_jos")}</span>
+                )}
+              </label>
+            )}
+          </div>
+          {/* 🔴 `sr-only`, a NE `hidden`: polje sa `display: none` iOS ume da odseče
+              od stranice pa izbor fotografije nigde ne stigne. Ovako je nevidljivo,
+              a i dalje je živo polje obrasca. */}
+          <input
+            id={ID_UNOSA}
+            ref={fileRef}
+            type="file"
+            accept="image/*"
+            multiple
+            className="sr-only"
+            onChange={handleFiles}
+            aria-invalid={greske.slike ? true : undefined}
+            aria-describedby={greske.slike || slikeNapomena ? `${ID_UNOSA}-greska` : undefined}
+          />
+          {(greske.slike || slikeNapomena) && (
+            <p id={`${ID_UNOSA}-greska`} role="alert" className="mt-1 text-sm text-kolo-danger">{greske.slike || slikeNapomena}</p>
+          )}
+          {/* Kod potražnje jedna rečenica: kakva slika i šta se ne stavlja (fotografije dece). */}
+          {(slike.length >= MAX_IMAGES || jePotraznja) && (
+            <p className="mt-1.5 text-xs text-kolo-muted">
+              {slike.length >= MAX_IMAGES ? t("slike_popunjeno", { max: MAX_IMAGES }) : t("slike_pomoc_potraznja")}
+            </p>
+          )}
+        </div>
+
         {/* Opis — obavezan samo nepotvrđenom (sadržinski minimum) */}
-        <Polje oznaka={verifikovan ? t("opis_label") : t("opis_label_obavezno")} greska={greske.opis}>
+        <Polje
+          oznaka={verifikovan ? t("opis_label") : t("opis_label_obavezno")}
+          greska={greske.opis}
+          // Opis se seče na 500 znakova; pri kraju se to vidi, da nalepljen tekst ne nestane bez reči.
+          pomoc={description.length >= MAX_OPIS - 100 ? `${description.length}/${MAX_OPIS}` : undefined}
+        >
           <textarea id={ID_POLJA.opis}
-            rows={3}
-            maxLength={500}
+            rows={4}
+            maxLength={MAX_OPIS}
             value={description}
             onChange={(e) => { setDescription(e.target.value); ocisti("opis"); }}
             placeholder={jePotraznja ? t("opis_placeholder_potraznja") : t("opis_placeholder")}
@@ -534,6 +647,7 @@ export default function NoviOglasForma({
           greska={greske.cena}
           greskaPolje={cenaGreskaPolje}
           idPolja={ID_POLJA.cena}
+          jedinica={t("cena_jedinica")}
         />
 
         {/* Kategorija — padajući meni, obavezno polje. Trinaest čipova je u
@@ -602,7 +716,8 @@ export default function NoviOglasForma({
           )}
         </div>
 
-        {/* Kontakt telefon */}
+        {/* Kontakt telefon — popunjava se iz profila, bez dodatnog objašnjenja (odluke
+            vlasnika 29.11.2026; pravni čitač je prijavio rizik iz Uslova čl. 16 st. 6). */}
         <Polje oznaka={t("kontakt_telefon")} opciono={t("lokacija_opciono")}>
           <input id="polje-novioglas-4"
             type="tel"
@@ -613,79 +728,6 @@ export default function NoviOglasForma({
             className={KLASE_UNOSA}
           />
         </Polje>
-
-        {/* Slike — bar jedna je uslov samo nepotvrđenom */}
-        <div id={ID_BLOKA_SLIKA}>
-          <p className="block text-sm font-semibold text-kolo-muted mb-2">
-            {verifikovan
-              ? (jePotraznja ? t("slike_label_potraznja") : t("slike_label"))
-              : (jePotraznja ? t("slike_label_potraznja_obavezno") : t("slike_label_obavezno"))}{" "}
-            <span className="text-kolo-muted font-normal">
-              {verifikovan ? t("slike_do", { max: MAX_IMAGES }) : t("slike_do_obavezno", { max: MAX_IMAGES })}
-            </span>
-          </p>
-          <div className="flex flex-wrap gap-2">
-            {slike.map((s, i) => (
-              <div key={s.pregled} className="relative w-20 h-20 rounded-kontrola border border-kolo-border overflow-hidden bg-kolo-bg">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={s.pregled}
-                  alt=""
-                  className="w-full h-full object-cover"
-                />
-                <button
-                  type="button"
-                  onClick={() => ukloniSliku(i)}
-                  className={DUGME_UKLONI_SLIKU}
-                >
-                  <span className={KRUG_UKLONI_SLIKU}>×</span>
-                </button>
-              </div>
-            ))}
-            {/* 🔴 Dodavanje slike ide preko <label>, ne preko dugmeta koje programski
-                klikne skriveni <input>. Na iOS Safariju se birač tako otvori, čovek
-                izabere fotografiju — i `change` nikad ne stigne do stranice: nema
-                sličica, nema poruke, ostane na obrascu. Isto sa jednom kao sa pet
-                slika, pa se ne vidi kao problem sa slikom nego kao „ne radi".
-                Uz `<label htmlFor>` birač otvara sam pretraživač, bez ijedne linije
-                JavaScripta u tom putu. NE VRAĆATI `onClick={() => fileRef.click()}`. */}
-            {slike.length < MAX_IMAGES && (
-              <label
-                htmlFor={ID_UNOSA}
-                aria-disabled={obrada}
-                className={`w-20 h-20 rounded-kontrola border-2 border-dashed flex flex-col items-center justify-center text-kolo-muted hover:border-kolo-muted transition-colors text-xl cursor-pointer ${greske.slike ? "border-kolo-danger" : "border-kolo-border"} ${obrada ? "opacity-50 pointer-events-none" : ""}`}
-              >
-                {obrada ? (
-                  <svg className="w-5 h-5 animate-spin" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.75}>
-                    <path d="M21 12a9 9 0 1 1-6.219-8.56" strokeLinecap="round" />
-                  </svg>
-                ) : (
-                  "+"
-                )}
-              </label>
-            )}
-          </div>
-          {/* 🔴 `sr-only`, a NE `hidden`: polje sa `display: none` iOS ume da odseče
-              od stranice pa izbor fotografije nigde ne stigne. Ovako je nevidljivo,
-              a i dalje je živo polje obrasca. */}
-          <input
-            id={ID_UNOSA}
-            ref={fileRef}
-            type="file"
-            accept="image/*"
-            multiple
-            className="sr-only"
-            onChange={handleFiles}
-            aria-invalid={greske.slike ? true : undefined}
-            aria-describedby={greske.slike || slikeNapomena ? `${ID_UNOSA}-greska` : undefined}
-          />
-          {(greske.slike || slikeNapomena) && (
-            <p id={`${ID_UNOSA}-greska`} role="alert" className="mt-1 text-sm text-kolo-danger">{greske.slike || slikeNapomena}</p>
-          )}
-          {slike.length >= MAX_IMAGES && (
-            <p className="mt-1.5 text-xs text-kolo-muted">{t("slike_popunjeno", { max: MAX_IMAGES })}</p>
-          )}
-        </div>
 
         {/* Kratak sažetak uz dugme (svaka greška stoji i uz svoje polje), odnosno
             greška servera kad su sva polja u redu. */}
@@ -700,7 +742,7 @@ export default function NoviOglasForma({
           disabled={loading || obrada}
           className={klaseDugmeta({ velicina: "lg", punaSirina: true })}
         >
-          {loading ? t("objavljivanje") : jePotraznja ? t("objavi_potraznja") : t("objavi_oglas")}
+          {loading ? t("objavljivanje") : obrada ? t("slike_priprema") : jePotraznja ? t("objavi_potraznja") : t("objavi_oglas")}
         </button>
       </form>
     </Stranica>

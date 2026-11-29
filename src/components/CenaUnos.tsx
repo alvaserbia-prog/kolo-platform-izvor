@@ -24,6 +24,7 @@ export default function CenaUnos({
   greska,
   greskaPolje,
   idPolja,
+  jedinica,
 }: {
   cenaTip: CenaTip;
   setCenaTip: (v: CenaTip) => void;
@@ -40,6 +41,8 @@ export default function CenaUnos({
   greskaPolje?: "price" | "cenaDo";
   /** Id prvog polja iznosa (gornji iznos raspona dobija `${idPolja}-do`), da forma može da ga fokusira. */
   idPolja?: string;
+  /** Jedinica u desnom kraju polja za tačan iznos (npr. „POENA"); natpis, ne primer broja. */
+  jedinica?: string;
 }) {
   const tipovi: { val: CenaTip; label: string }[] = [
     { val: "FIKSNA", label: t("cena_tip_fiksna") },
@@ -79,16 +82,23 @@ export default function CenaUnos({
 
       {/* Polja zavise od izabrane varijante */}
       {cenaTip === "FIKSNA" && (
-        <input
-          {...brojcano}
-          id={idPolja}
-          value={price}
-          onChange={(e) => setPrice(e.target.value)}
-          aria-label={t("cena_tip_fiksna")}
-          aria-invalid={losOd || undefined}
-          aria-describedby={greskaId}
-          className={inputCls}
-        />
+        <div className="relative">
+          <input
+            {...brojcano}
+            id={idPolja}
+            value={price}
+            onChange={(e) => setPrice(e.target.value)}
+            aria-label={jedinica ? `${t("cena_tip_fiksna")} (${jedinica})` : t("cena_tip_fiksna")}
+            aria-invalid={losOd || undefined}
+            aria-describedby={greskaId}
+            className={jedinica ? `${inputCls} pr-20` : inputCls}
+          />
+          {jedinica && (
+            <span aria-hidden="true" className="pointer-events-none absolute inset-y-0 right-4 flex items-center text-sm text-kolo-muted">
+              {jedinica}
+            </span>
+          )}
+        </div>
       )}
 
       {cenaTip === "RASPON" && (
@@ -128,8 +138,8 @@ export default function CenaUnos({
       )}
 
       {/* Orijentir za iznos — bez broja: odnos izvodi učesnik, Fondacija ga ne
-          objavljuje (Uslovi čl. 21). Isti tekst stoji u FAQ-u „Kako da odredim
-          cenu u POENIMA?". */}
+          objavljuje (Uslovi čl. 21). Skraćen na dve rečenice odlukom vlasnika
+          29.11.2026; duži tekst ostaje u FAQ-u „Kako da odredim cenu u POENIMA?". */}
       {cenaTip !== "DOGOVOR" && (
         <p className="mt-2 text-xs text-kolo-muted leading-relaxed">{t("cena_iznos_hint")}</p>
       )}

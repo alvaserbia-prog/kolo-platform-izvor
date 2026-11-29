@@ -270,6 +270,12 @@ body {
 :is(input, textarea, select).border-kolo-border {
   border-color: var(--color-kolo-border-polje);
 }
+/* Polje sa greškom (`aria-invalid`, postavlja ga `Polje`) dobija crvenu ivicu. Mora
+   ovde, van slojeva: pravilo iznad nadjačava i varijantu `aria-[invalid=true]:` iz
+   `KLASE_UNOSA`, pa je ranije crvenu ivicu imalo samo mesto (29.11.2026). */
+:is(input, textarea, select).border-kolo-border[aria-invalid="true"] {
+  border-color: var(--color-kolo-danger);
+}
 
 /* ── Poštovanje „manje pokreta" ──────────────────────────────────── */
 /* Podešavanje operativnog sistema kojim korisnik traži da se animacije

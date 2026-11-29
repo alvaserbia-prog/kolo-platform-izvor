@@ -242,7 +242,7 @@ export async function PATCH(
       fd.get(`nova_slika_${i}`) as File | null,
     ).some((f) => f && f.size > 0);
     if (!useR2 && imaNovih && process.env.VERCEL)
-      return await greska("Skladište slika nije konfigurisano (Cloudflare R2).", 503);
+      return await greska("Fotografije trenutno ne možemo da primimo. Pokušaj ponovo kasnije.", 503);
     const noveSlike: string[] = [];
     for (let i = 0; i < MAX_IMAGES - ukupno; i++) {
       const file = fd.get(`nova_slika_${i}`) as File | null;

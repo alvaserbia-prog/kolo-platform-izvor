@@ -54,6 +54,8 @@ const DOZVOLJENO_ISTO_KAO_EN = new Set([
   // Oznaka jedinice uz cenu na javnoj početnoj: „1.500 POEN" na srpskom, „1.500 P"
   // na ostalim jezicima. Skraćeno namerno, nije propušten prevod.
   "landing.pijaca_poen",
+  // Jedinica u polju za iznos na obrascu oglasa: „POEN" je ime, mađarski je isti kao engleski.
+  "pijaca.cena_jedinica",
   // Naslovi stranica čiji se naziv ne prevodi („DPIA", „Whitepaper"); razlika
   // prema srpskom je samo separator (· naspram —), pa hu slučajno ispadne
   // identičan engleskom.

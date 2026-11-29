@@ -245,8 +245,8 @@ export default function PijacaKlijent({
   return (
     <div className="space-y-5 pb-24 md:pb-0">
       {/* Zaglavlje. Objava je otvorena i neverifikovanom (Pravilnik 4.1.1 čl. 16
-          st. 5), pa dugme vodi na formu i njemu — samo bez potražnje, koju ne sme
-          da objavi. Objašnjenje šta važi za njega stoji ispod.
+          st. 5), pa dugme vodi na formu i njemu, i na potražnju (Uslovi čl. 14
+          st. 2). Objašnjenje šta važi za njega stoji ispod.
 
           🔴 Dugme se prikazuje samo PRIJAVLJENOM. Gostu je stajalo kao i svima,
           a vodilo je na `/pijaca/novi-oglas`, gde ga proxy odbija na `/login` —
@@ -258,10 +258,10 @@ export default function PijacaKlijent({
           radnja={
             prijavljen ? (
               <Link
-                href={isVerified && jePotraznja ? "/pijaca/novi-oglas?tip=potraznja" : "/pijaca/novi-oglas"}
+                href={jePotraznja ? "/pijaca/novi-oglas?tip=potraznja" : "/pijaca/novi-oglas"}
                 className={klaseDugmeta() + " hidden md:inline-flex shrink-0"}
               >
-                {isVerified && jePotraznja ? t("nova_potraznja") : t("novi_oglas")}
+                {jePotraznja ? t("nova_potraznja") : t("novi_oglas")}
               </Link>
             ) : undefined
           }
@@ -540,12 +540,13 @@ export default function PijacaKlijent({
           Uslov je PRIJAVLJEN, ne potvrđen: objava je otvorena i novom članu
           (Uslovi čl. 14 st. 2), a dok je stajalo `isVerified`, onaj kome je
           objava prvi potez sistema nije imao dugme — do forme je stizao samo
-          preko zaglavlja ili zelene trake. Potražnju i dalje sme samo potvrđen
-          član, pa se za ostale putanja i natpis vraćaju na običan oglas. */}
+          preko zaglavlja ili zelene trake. Potražnju od seta 4.8.1 objavljuje i
+          korisnik (Uslovi čl. 14 st. 2), pa sa kartice „Tražim" dugme vodi na
+          potražnju svakome (ispravka 29.11.2026). */}
       {prijavljen && (
         <Link
-          href={isVerified && jePotraznja ? "/pijaca/novi-oglas?tip=potraznja" : "/pijaca/novi-oglas"}
-          aria-label={isVerified && jePotraznja ? t("nova_potraznja") : t("novi_oglas")}
+          href={jePotraznja ? "/pijaca/novi-oglas?tip=potraznja" : "/pijaca/novi-oglas"}
+          aria-label={jePotraznja ? t("nova_potraznja") : t("novi_oglas")}
           className="md:hidden fixed right-5 z-40 flex items-center justify-center w-14 h-14 bg-kolo-green-700 text-white rounded-kartica shadow-lg hover:bg-kolo-green-800 active:scale-95 transition-all"
           style={{ bottom: "calc(1.5rem + env(safe-area-inset-bottom, 0px))" }}
         >
