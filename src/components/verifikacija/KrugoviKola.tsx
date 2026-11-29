@@ -213,7 +213,8 @@ export default function KrugoviKola({
   /** Od spoljnog ka centru: korisnik, bez_potvrde, clan, cuvar. */
   krugovi: Krug[];
   tvoj: KodKruga;
-  sledece: { naslov: string; tekst: string; dugmad: Dugme[] };
+  /** Šta je sledeći korak za tvoj krug; `null` kad nema ničeg novog (čuvar). */
+  sledece: { naslov: string; tekst: string; dugmad: Dugme[] } | null;
   tekstovi: {
     oznaka: string;
     tiSiOvde: string;
@@ -222,50 +223,56 @@ export default function KrugoviKola({
     nazad: string;
   };
 }) {
-  const [izabran, setIzabran] = useState<KodKruga | null>(null);
-  const izaberi = (k: KodKruga) => setIzabran((p) => (p === k ? null : k));
-  const krug = izabran ? krugovi.find((k) => k.kod === izabran) : null;
+  // Tvoj krug je otvoren od početka, sa „Šta još možeš" ispod opisa; klik na drugi
+  // krug pokazuje njega, a „nazad" vraća na tvoj (odluka vlasnika 29.11.2026).
+  const [izabran, setIzabran] = useState<KodKruga>(tvoj);
+  const krug = krugovi.find((k) => k.kod === izabran) ?? krugovi.find((k) => k.kod === tvoj);
+  const svoj = izabran === tvoj;
 
   return (
     <div className="space-y-4">
       <div>
         <div className="md:hidden">
-          <Kupola krugovi={krugovi} tvoj={tvoj} izabran={izabran} onIzaberi={izaberi} mere={TELEFON} tiSiOvde={tekstovi.tiSiOvde} oznaka={tekstovi.oznaka} />
+          <Kupola krugovi={krugovi} tvoj={tvoj} izabran={izabran} onIzaberi={setIzabran} mere={TELEFON} tiSiOvde={tekstovi.tiSiOvde} oznaka={tekstovi.oznaka} />
         </div>
         <div className="hidden md:block">
-          <Kupola krugovi={krugovi} tvoj={tvoj} izabran={izabran} onIzaberi={izaberi} mere={LAPTOP} tiSiOvde={tekstovi.tiSiOvde} oznaka={tekstovi.oznaka} />
+          <Kupola krugovi={krugovi} tvoj={tvoj} izabran={izabran} onIzaberi={setIzabran} mere={LAPTOP} tiSiOvde={tekstovi.tiSiOvde} oznaka={tekstovi.oznaka} />
         </div>
         <p className="mt-2 text-center text-xs text-white/65">{tekstovi.savet}</p>
       </div>
 
       <div className="rounded-kontrola bg-white/10 p-4" aria-live="polite">
-        {krug ? (
-          // Izabran krug (odluka vlasnika 29.11.2026): veći naslov, ispod tri stava bez
-          // oznaka („Ko je to", „Kako se ulazi"), sve centrirano; „nazad" na dnu.
-          <div className="text-center">
-            <p className="text-xl font-bold uppercase tracking-wide text-white">{krug.naziv}</p>
-            <p className="mt-3 text-sm leading-relaxed text-white/90">{krug.ko}</p>
-            <p className="mt-2 text-sm leading-relaxed text-white/90">{krug.ulaz}</p>
+        {krug && (
+          // Krug u boksu (odluka vlasnika 29.11.2026): veći naslov, ispod stavovi bez
+          // oznaka, sve centrirano, u širini koja se čita (`max-w-prose`). Za tvoj krug se
+          // „kako se ulazi" ne ponavlja — u njemu si. Naslov ide kako je napisan, ne velikim
+          // slovima: „ČLAN KOLA" bi glasilo „član KOLA".
+          <div className="mx-auto max-w-prose text-center">
+            <p className="text-xl font-bold text-white">{krug.naziv}</p>
+            <p className="mt-2 text-sm leading-relaxed text-white/90">{krug.ko}</p>
+            {!svoj && <p className="mt-2 text-sm leading-relaxed text-white/90">{krug.ulaz}</p>}
             <p className="mt-2 text-sm leading-relaxed text-white/90">{krug.otvara}</p>
-            <button type="button" onClick={() => setIzabran(null)} className="mt-3 min-h-10 text-xs text-white/75 underline">
-              {tekstovi.nazad}
-            </button>
-          </div>
-        ) : (
-          <>
-            <p className="text-xs font-semibold uppercase tracking-wide text-kolo-gold-400">{tekstovi.staJos}</p>
-            <p className="mt-0.5 text-sm font-semibold text-white">{sledece.naslov}</p>
-            <p className="mt-1 text-sm leading-relaxed text-white/90">{sledece.tekst}</p>
-            {sledece.dugmad.length > 0 && (
-              <div className="mt-3 flex flex-wrap gap-2">
-                {sledece.dugmad.map((d) => (
-                  <a key={d.href} href={d.href} className={klaseDugmeta({ varijanta: "sekundarno" })}>
-                    {d.tekst}
-                  </a>
-                ))}
+            {svoj ? (
+              sledece && <div className="mt-3 border-t border-white/15 pt-3">
+                <p className="text-xs font-semibold uppercase tracking-wide text-kolo-gold-400">{tekstovi.staJos}</p>
+                <p className="mt-0.5 text-sm font-semibold text-white">{sledece.naslov}</p>
+                <p className="mt-1 text-sm leading-relaxed text-white/90">{sledece.tekst}</p>
+                {sledece.dugmad.length > 0 && (
+                  <div className="mt-3 flex flex-wrap justify-center gap-2">
+                    {sledece.dugmad.map((d) => (
+                      <a key={d.href} href={d.href} className={klaseDugmeta({ varijanta: "sekundarno" })}>
+                        {d.tekst}
+                      </a>
+                    ))}
+                  </div>
+                )}
               </div>
+            ) : (
+              <button type="button" onClick={() => setIzabran(tvoj)} className="mt-3 min-h-10 text-xs text-white/75 underline">
+                {tekstovi.nazad}
+              </button>
             )}
-          </>
+          </div>
         )}
       </div>
     </div>

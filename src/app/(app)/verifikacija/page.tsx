@@ -51,6 +51,7 @@ import NaslovSekcije from "@/components/ui/NaslovSekcije";
 import Stranica from "@/components/ui/Stranica";
 import KrugoviKola, { type KodKruga, type Krug } from "@/components/verifikacija/KrugoviKola";
 import { MINIMUM_POEN_ZA_UPIS_ZRNA } from "@/lib/protokol/zrno";
+import { PRAG_FAZE_2_POEN } from "@/lib/protokol/faza-sistema";
 import { DANA_U_KOLU_ZA_RAZGOVOR } from "@/lib/potvrda-clana-pravila";
 
 // Naslov kartice pregledača (iza „ — KOLO" iz korenskog šablona); tekst iz prevoda.
@@ -203,7 +204,11 @@ export default async function VerifikacijaPage() {
   // statusa; osnivač je početni čuvar, pa je u sredini. Brojevi idu iz pravila.
   const tvojKrug: KodKruga =
     status === "KORISNIK" ? "korisnik" : status === "CLAN_BEZ_POTVRDE" ? "bez_potvrde" : status === "CLAN_KOLA" ? "clan" : "cuvar";
-  const brojevi = { dana: DANA_U_KOLU_ZA_RAZGOVOR, min: MINIMUM_POEN_ZA_UPIS_ZRNA.toLocaleString("sr-RS") };
+  const brojevi = {
+    dana: DANA_U_KOLU_ZA_RAZGOVOR,
+    min: MINIMUM_POEN_ZA_UPIS_ZRNA.toLocaleString("sr-RS"),
+    prag: PRAG_FAZE_2_POEN.toLocaleString("sr-RS"),
+  };
   const krugovi: Krug[] = (["korisnik", "bez_potvrde", "clan", "cuvar"] as const).map((k) => ({
     kod: k,
     naziv: t(`krug_${k}_naziv`),
@@ -220,7 +225,9 @@ export default async function VerifikacijaPage() {
         : tvojKrug === "clan"
           ? [{ tekst: t("krugovi_dugme_zrno"), href: "/zrno" }]
           : [];
-  const sledece = { naslov: t(`sledece_${tvojKrug}_naslov`), tekst: t(`sledece_${tvojKrug}_tekst`, brojevi), dugmad };
+  // Čuvaru „Šta još možeš" ne bi rekao ništa što opis njegovog kruga već ne kaže, pa ga nema.
+  const sledece =
+    tvojKrug === "cuvar" ? null : { naslov: t(`sledece_${tvojKrug}_naslov`), tekst: t(`sledece_${tvojKrug}_tekst`, brojevi), dugmad };
 
   return (
     <Stranica>
