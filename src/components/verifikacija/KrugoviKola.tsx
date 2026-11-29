@@ -1,0 +1,262 @@
+"use client";
+
+import { useState, type KeyboardEvent } from "react";
+import { klaseDugmeta } from "@/components/ui/Dugme";
+
+/**
+ * Krugovi Kola u zelenom zaglavlju stranice Potvrde (odluka vlasnika 29.11.2026).
+ *
+ * Gornji deo koncentričnih elipsi (kupola): spolja korisnici (ceo okvir), pa članovi
+ * bez potvrde, članovi Kola, a u sredini, uz donju ivicu, čuvari Kola. Zlatni okvir
+ * je uvek isti; tvoje mesto pokazuje samo zlatna strelica „Ti si ovde", levo od
+ * teksta tvog kruga. Svi natpisi su tačno na sredini — strelica se prilagođava
+ * prostoru, tekst se ne pomera. Klik na krug u polju ispod pokazuje kako se u njega
+ * ulazi i šta se u njemu otvara.
+ *
+ * 🔴 Krugovi su krugovi poverenja, ne rang (Pravilnik čl. 30 st. 2: pripadnost Kolu
+ * nema stepene): bez POEN-a uz korake, bez reči „nivo", „vrh", „napredovanje".
+ * Naziv sopstvenog statusa i dalje imenuje samo `OznakaStatusa`; ovde stoje nazivi
+ * krugova (grupa), a položaj se dobija iz gotovog statusa (`statusUcesnika`).
+ */
+
+export type KodKruga = "korisnik" | "bez_potvrde" | "clan" | "cuvar";
+
+export type Krug = {
+  kod: KodKruga;
+  naziv: string;
+  opis: string;
+  ulaz: string;
+  otvara: string;
+  napomena?: string;
+};
+
+export type Dugme = { tekst: string; href: string };
+
+const SLOJEVI = ["fill-white/5", "fill-white/10", "fill-white/15", "fill-white/25"];
+
+type Mere = {
+  W: number;
+  H: number;
+  spust: number;
+  RX: [number, number, number, number];
+  RY: [number, number, number, number];
+  fn: number;
+  fs: number;
+};
+
+/** Telefon: kupola preko cele širine. Laptop: šira, niža, krupnija slova. */
+const TELEFON: Mere = { W: 340, H: 226, spust: 30, RX: [0, 300, 230, 160], RY: [0, 200, 139, 81], fn: 15.5, fs: 12.5 };
+const LAPTOP: Mere = { W: 960, H: 264, spust: 30, RX: [0, 620, 460, 300], RY: [0, 224, 158, 96], fn: 18, fs: 14 };
+
+function Kupola({
+  krugovi,
+  tvoj,
+  izabran,
+  onIzaberi,
+  mere,
+  tiSiOvde,
+  oznaka,
+}: {
+  krugovi: Krug[];
+  tvoj: KodKruga;
+  izabran: KodKruga | null;
+  onIzaberi: (k: KodKruga) => void;
+  mere: Mere;
+  tiSiOvde: string;
+  oznaka: string;
+}) {
+  const { W, H, spust, RX, RY, fn, fs } = mere;
+  const cx = W / 2;
+  const cy = H + spust;
+  const idOkvira = `kupola-okvir-${W}`;
+
+  const lukY = (i: number, x: number): number | null => {
+    const dx = (x - cx) / RX[i];
+    if (Math.abs(dx) >= 1) return null;
+    return cy - RY[i] * Math.sqrt(1 - dx * dx);
+  };
+  const pojas = (i: number, x: number): [number, number] => {
+    const vrh = i === 0 ? 0 : (lukY(i, x) ?? H);
+    const dno = i === 3 ? H : (lukY(i + 1, x) ?? H);
+    return [vrh, dno];
+  };
+  const yImena = (i: number) => {
+    const [vrh, dno] = pojas(i, cx);
+    return (vrh + dno) / 2 - 0.4 * fn - fs / 4;
+  };
+
+  // Strelica: levo od teksta tvog kruga, centrirana između imena i opisa.
+  const iTvoj = krugovi.findIndex((k) => k.kod === tvoj);
+  const sirinaTeksta = (i: number) =>
+    Math.max(krugovi[i].naziv.length * fn * 0.52, krugovi[i].opis.length * fs * 0.5);
+  let sir = fs * 6.4;
+  let vis = fs * 1.75;
+  let strel = vis * 0.45;
+  const razmak = 8;
+  const ivica = 6;
+  const slobodno = cx - sirinaTeksta(iTvoj) / 2 - ivica - razmak;
+  if (strel + sir > slobodno) {
+    const k = slobodno / (strel + sir);
+    sir *= k;
+    vis *= k;
+    strel *= k;
+  }
+  const yStr = yImena(iTvoj) + (fn * 1.3) / 2;
+  const vrhStrelice = cx - sirinaTeksta(iTvoj) / 2 - razmak;
+  const xd = vrhStrelice - strel - sir;
+
+  const klik = (k: KodKruga) => ({
+    role: "button" as const,
+    tabIndex: 0,
+    "aria-label": krugovi.find((x) => x.kod === k)?.naziv,
+    onClick: () => onIzaberi(k),
+    onKeyDown: (e: KeyboardEvent) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        onIzaberi(k);
+      }
+    },
+  });
+
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} className="w-full" overflow="hidden" role="group" aria-label={oznaka}>
+      <defs>
+        <clipPath id={idOkvira}>
+          <rect x="0" y="0" width={W} height={H} rx="14" />
+        </clipPath>
+      </defs>
+      <g clipPath={`url(#${idOkvira})`}>
+        <rect x="0" y="0" width={W} height={H} {...klik(krugovi[0].kod)} className={`${SLOJEVI[0]} cursor-pointer outline-none`} />
+        {[1, 2, 3].map((i) => (
+          <ellipse key={i} cx={cx} cy={cy} rx={RX[i]} ry={RY[i]} {...klik(krugovi[i].kod)} className={`${SLOJEVI[i]} cursor-pointer outline-none`} />
+        ))}
+        {[1, 2, 3].map((i) => (
+          <ellipse
+            key={`o${i}`}
+            cx={cx}
+            cy={cy}
+            rx={RX[i]}
+            ry={RY[i]}
+            fill="none"
+            pointerEvents="none"
+            className={izabran === krugovi[i].kod ? "stroke-white" : "stroke-white/35"}
+            strokeWidth={izabran === krugovi[i].kod ? 2.5 : 1.2}
+          />
+        ))}
+        {izabran === krugovi[0].kod && (
+          <rect x="5" y="5" width={W - 10} height={H - 10} rx="10" fill="none" pointerEvents="none" className="stroke-white" strokeWidth={2} />
+        )}
+      </g>
+      {/* Zlatni okvir je uvek isti; tvoje mesto pokazuje samo strelica. */}
+      <rect x="2" y="2" width={W - 4} height={H - 4} rx="12" fill="none" pointerEvents="none" className="stroke-kolo-gold-400" strokeWidth={3.5} />
+      <g pointerEvents="none">
+        {krugovi.map((k, i) => {
+          const y = yImena(i);
+          return (
+            <g key={k.kod}>
+              <text x={cx} y={y} textAnchor="middle" dominantBaseline="middle" className="fill-white" fontSize={fn} fontWeight={700}>
+                {k.naziv}
+              </text>
+              <text x={cx} y={y + fn * 1.3} textAnchor="middle" dominantBaseline="middle" className="fill-white/75" fontSize={fs}>
+                {k.opis}
+              </text>
+            </g>
+          );
+        })}
+        <rect x={xd} y={yStr - vis / 2} width={sir} height={vis} rx={vis / 2} className="fill-kolo-gold-400" />
+        <polygon
+          points={`${xd + sir - 1},${yStr - vis / 2} ${vrhStrelice},${yStr} ${xd + sir - 1},${yStr + vis / 2}`}
+          className="fill-kolo-gold-400"
+        />
+        <text
+          x={xd + sir / 2}
+          y={yStr + 0.5}
+          textAnchor="middle"
+          dominantBaseline="middle"
+          className="fill-kolo-green-900"
+          fontSize={Math.min(fs * 0.78, sir / 8.2)}
+          fontWeight={800}
+          letterSpacing="0.3"
+        >
+          {tiSiOvde}
+        </text>
+      </g>
+    </svg>
+  );
+}
+
+export default function KrugoviKola({
+  krugovi,
+  tvoj,
+  sledece,
+  tekstovi,
+}: {
+  /** Od spoljnog ka centru: korisnik, bez_potvrde, clan, cuvar. */
+  krugovi: Krug[];
+  tvoj: KodKruga;
+  sledece: { naslov: string; tekst: string; dugmad: Dugme[] };
+  tekstovi: {
+    oznaka: string;
+    tiSiOvde: string;
+    savet: string;
+    staJos: string;
+    nazad: string;
+    kakoSeUlazi: string;
+    staSeOtvara: string;
+  };
+}) {
+  const [izabran, setIzabran] = useState<KodKruga | null>(null);
+  const izaberi = (k: KodKruga) => setIzabran((p) => (p === k ? null : k));
+  const krug = izabran ? krugovi.find((k) => k.kod === izabran) : null;
+
+  return (
+    <div className="space-y-4">
+      <div>
+        <div className="md:hidden">
+          <Kupola krugovi={krugovi} tvoj={tvoj} izabran={izabran} onIzaberi={izaberi} mere={TELEFON} tiSiOvde={tekstovi.tiSiOvde} oznaka={tekstovi.oznaka} />
+        </div>
+        <div className="hidden md:block">
+          <Kupola krugovi={krugovi} tvoj={tvoj} izabran={izabran} onIzaberi={izaberi} mere={LAPTOP} tiSiOvde={tekstovi.tiSiOvde} oznaka={tekstovi.oznaka} />
+        </div>
+        <p className="mt-2 text-center text-xs text-white/65">{tekstovi.savet}</p>
+      </div>
+
+      <div className="rounded-kontrola bg-white/10 p-4" aria-live="polite">
+        {krug ? (
+          <>
+            <div className="flex items-center justify-between gap-2">
+              <p className="text-sm font-semibold text-white">{krug.naziv}</p>
+              <button type="button" onClick={() => setIzabran(null)} className="min-h-10 text-xs text-white/75 underline">
+                {tekstovi.nazad}
+              </button>
+            </div>
+            <p className="mt-1 text-sm leading-relaxed text-white/90">
+              <span className="font-semibold text-white">{tekstovi.kakoSeUlazi}</span> {krug.ulaz}
+            </p>
+            <p className="mt-1 text-sm leading-relaxed text-white/90">
+              <span className="font-semibold text-white">{tekstovi.staSeOtvara}</span> {krug.otvara}
+            </p>
+            {krug.napomena && (
+              <p className="mt-2 rounded-kontrola bg-white/10 px-3 py-2 text-xs leading-relaxed text-white/90">{krug.napomena}</p>
+            )}
+          </>
+        ) : (
+          <>
+            <p className="text-xs font-semibold uppercase tracking-wide text-kolo-gold-400">{tekstovi.staJos}</p>
+            <p className="mt-0.5 text-sm font-semibold text-white">{sledece.naslov}</p>
+            <p className="mt-1 text-sm leading-relaxed text-white/90">{sledece.tekst}</p>
+            {sledece.dugmad.length > 0 && (
+              <div className="mt-3 flex flex-wrap gap-2">
+                {sledece.dugmad.map((d) => (
+                  <a key={d.href} href={d.href} className={klaseDugmeta({ varijanta: "sekundarno" })}>
+                    {d.tekst}
+                  </a>
+                ))}
+              </div>
+            )}
+          </>
+        )}
+      </div>
+    </div>
+  );
+}

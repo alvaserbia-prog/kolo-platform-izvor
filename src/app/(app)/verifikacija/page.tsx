@@ -49,7 +49,9 @@ import { klaseDugmeta } from "@/components/ui/Dugme";
 import Kartica from "@/components/ui/Kartica";
 import NaslovSekcije from "@/components/ui/NaslovSekcije";
 import Stranica from "@/components/ui/Stranica";
-import OznakaStatusa from "@/components/OznakaStatusa";
+import KrugoviKola, { type KodKruga, type Krug } from "@/components/verifikacija/KrugoviKola";
+import { MINIMUM_POEN_ZA_UPIS_ZRNA } from "@/lib/protokol/zrno";
+import { DANA_U_KOLU_ZA_RAZGOVOR } from "@/lib/potvrda-clana-pravila";
 
 // Naslov kartice pregledača (iza „ — KOLO" iz korenskog šablona); tekst iz prevoda.
 export async function generateMetadata(): Promise<Metadata> {
@@ -189,17 +191,39 @@ export default async function VerifikacijaPage() {
     uslovRazgovora = u.ok ? { ok: true } : { ok: false, uslov: u.uslov, odDana: u.odDana?.toISOString() ?? null };
   }
 
+  // Krugovi Kola u zelenom zaglavlju (odluka vlasnika 29.11.2026): položaj iz gotovog
+  // statusa; osnivač je početni čuvar, pa je u sredini. Brojevi idu iz pravila.
+  const tvojKrug: KodKruga =
+    status === "KORISNIK" ? "korisnik" : status === "CLAN_BEZ_POTVRDE" ? "bez_potvrde" : status === "CLAN_KOLA" ? "clan" : "cuvar";
+  const brojevi = { dana: DANA_U_KOLU_ZA_RAZGOVOR, min: MINIMUM_POEN_ZA_UPIS_ZRNA.toLocaleString("sr-RS") };
+  const krugovi: Krug[] = (["korisnik", "bez_potvrde", "clan", "cuvar"] as const).map((k) => ({
+    kod: k,
+    naziv: t(`krug_${k}_naziv`),
+    opis: t(`krug_${k}_opis`),
+    ulaz: t(`krug_${k}_ulaz`, brojevi),
+    otvara: t(`krug_${k}_otvara`),
+    ...(k === "bez_potvrde" ? { napomena: t("krug_bez_potvrde_napomena") } : {}),
+  }));
+  const dugmad =
+    tvojKrug === "korisnik"
+      ? [{ tekst: t("zaglavlje_pokazi_kod"), href: "#moj-kod" }, { tekst: t("krugovi_dugme_nazove"), href: "#nazove" }]
+      : tvojKrug === "bez_potvrde"
+        ? [{ tekst: t("zaglavlje_pokazi_kod"), href: "#moj-kod" }, { tekst: t("krugovi_dugme_nazove_potvrda"), href: "#nazove" }]
+        : tvojKrug === "clan"
+          ? [{ tekst: t("krugovi_dugme_zrno"), href: "/zrno" }]
+          : [];
+  const sledece = { naslov: t(`sledece_${tvojKrug}_naslov`), tekst: t(`sledece_${tvojKrug}_tekst`, brojevi), dugmad };
+
   return (
     <Stranica>
       {/* Zeleno zaglavlje (odluka vlasnika 02.11.2026): rečenica, brojke koliko ih
-          podaci daju i „Pokaži svoj kod" onome ko verifikaciju još može da primi.
-          Status imenuje samo `OznakaStatusa`. */}
+          podaci daju; od 29.11.2026 krugovi Kola sa strelicom „Ti si ovde" i poljem
+          „Šta još možeš" (sa „Pokaži svoj kod" onome ko verifikaciju još može da primi). */}
       <NaslovStranice
         varijanta="istaknuto"
         naslov={t("page_naslov")}
         opis={t("zaglavlje_opis")}
         brojke={[
-          { vrednost: <OznakaStatusa status={status} />, oznaka: t("zaglavlje_status"), oznakaIspred: true },
           ...(mojVerifikator
             ? [{
                 vrednost: mojVerifikator.verifikator.pseudonim,
@@ -213,14 +237,22 @@ export default async function VerifikacijaPage() {
               }]
             : []),
         ]}
-        radnja={
-          mozePrimiti ? (
-            <a href="#moj-kod" className={klaseDugmeta({ varijanta: "sekundarno" })}>
-              {t("zaglavlje_pokazi_kod")}
-            </a>
-          ) : undefined
-        }
-      />
+      >
+        <KrugoviKola
+          krugovi={krugovi}
+          tvoj={tvojKrug}
+          sledece={sledece}
+          tekstovi={{
+            oznaka: t("krugovi_oznaka"),
+            tiSiOvde: t("krugovi_ti_si_ovde"),
+            savet: t("krugovi_savet"),
+            staJos: t("krugovi_sta_jos"),
+            nazad: t("krugovi_nazad"),
+            kakoSeUlazi: t("krugovi_kako_se_ulazi"),
+            staSeOtvara: t("krugovi_sta_se_otvara"),
+          }}
+        />
+      </NaslovStranice>
 
       <div className="grid lg:grid-cols-2 gap-6">
         <div className="flex flex-col gap-6">
