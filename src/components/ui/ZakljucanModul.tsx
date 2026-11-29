@@ -11,7 +11,7 @@ import { klaseKartice } from "./Kartica";
  * ekrana (pregled 02.11.2026): jedna rečenica ko modul koristi i jedno dugme.
  *
  * 🔴 Rečenica mora tačno da odražava prava (čuvar akata): „… koristi ko je u Kolu"
- * samo gde pravo ima i član bez potvrde (vaučeri, nabavke, programi, zadruge,
+ * samo gde pravo ima i član bez potvrde (nabavke, programi, zadruge,
  * pokroviteljstvo dobrima, upis ZRNA); gde treba član Kola ili čuvar, rečenica to
  * kaže i dugme vodi na „Kako da me potvrde". Novčano pokroviteljstvo i donacije
  * nikad nisu zaključani; dečji nalog ima sopstvenu poruku.

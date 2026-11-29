@@ -269,8 +269,8 @@ export const DOZVOLE: Record<Radnja, readonly StatusUcesnika[]> = {
   GLAS: [...CUVARI],
   // 31. Uslovi 25 st. 1; nabavke 4
   NABAVKA: [...VERIFIKOVANI],
-  // 32. Uslovi 25 st. 1; nabavke 29–34
-  VAUCER: [...VERIFIKOVANI],
+  // 32. Uslovi 14 st. 3, 25 st. 1; nabavke 30–34 — set 5.2.1: i korisnik koji nije u Kolu
+  VAUCER: [...ODRASLI],
   // 33. donacije 28
   POKROVITELJSTVO_DOBRIMA: [...VERIFIKOVANI],
   // 34. donacije 3, 16 st. 1, 19 — donacija i novčano pokroviteljstvo

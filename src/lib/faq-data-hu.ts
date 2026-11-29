@@ -118,7 +118,7 @@ A legjobb, ha személyesen találkoztok, és a cserét szemtől szemben bonyolí
 
 Minden hirdetésnek címet, leírást, fényképet, kategóriát és helységet kell tartalmaznia. Előírt legkisebb hossz nincs — annyit írj, amennyi kell ahhoz, hogy az ember megértse, mit kínálsz.
 
-A Kolóba való belépés előtt is írsz a Beszélgetőben, válaszolsz azoknak, akik megkeresnek, kapsz és átírsz POEN-t, és magad is írsz egy hirdetőnek a hirdetése kapcsán, naponta legfeljebb három új beszélgetésben.
+A Kolóba való belépés előtt is írsz a Beszélgetőben, válaszolsz azoknak, akik megkeresnek, kapsz és átírsz POEN-t, utalványokat veszel fel, és magad is írsz egy hirdetőnek a hirdetése kapcsán, naponta legfeljebb három új beszélgetésben.
 
 Amikor belépsz a Kolóba, akár megerősítés nélküli tagként is, megnyílik előtted:
 
@@ -126,7 +126,7 @@ Amikor belépsz a Kolóba, akár megerősítés nélküli tagként is, megnyíli
 
 • a hirdetésen szereplő telefonos elérhetőség és a nyilvántartás teljes áttekintése, álnevekkel
 
-• programok, beszerzések, utalványok, szövetkezet és ZRNO jegyzése
+• programok, beszerzések, szövetkezet és ZRNO jegyzése
 
 A Kolo-tagként kapott megerősítés ehhez hozzáadja mások megerősítését, azoknak a listáját, akik szeretnék, ha valaki felhívná őket, a gyermek létezésének és a program feltételei teljesülésének megerősítését, az ajánlást, a ZRNO aktiválását és a szavazatot a Felső Koloban.`,
       },
@@ -139,13 +139,13 @@ A Kolo-tagként kapott megerősítés ehhez hozzáadja mások megerősítését,
       {
         id: 7,
         pitanje: `Hogyan lépek be a Kolóba, és mit nyerek vele?`,
-        odgovor: `A Kolóba lépés nem kötelező: nélküle is feladsz hirdetéseket, írsz a Beszélgetőben és POEN-t vezetsz át. A Kolo azt nyitja meg, amihez az kell, hogy a fiók mögött ismert ember álljon.
+        odgovor: `A Kolóba lépés nem kötelező: nélküle is feladsz hirdetéseket, írsz a Beszélgetőben, POEN-t vezetsz át és utalványokat veszel fel. A Kolo azt nyitja meg, amihez az kell, hogy a fiók mögött ismert ember álljon.
 
 Kétféleképpen lehet belépni. Egy Kolo-tag, aki személyesen ismer, megerősíti, hogy valós személy vagy, és Kolo-taggá válsz. Vagy bevezet egy ismerős, akit szintén bevezettek, illetve egy Kolo-tag telefonos beszélgetés után, és ekkor megerősítés nélküli tag vagy. Mindkét esetben megmutatod vagy lediktálod a kódodat. Dokumentumokat nem kérünk.
 
 A megerősítés nélküli tagot később egy Kolo-tag erősíti meg, aki személyesen ismeri. Ha nincs ilyen, 30 nap Kolóban töltött idő után, ha megfelel a feltételeknek, választhatja a „Szeretném, ha felhívna valaki a megerősítés miatt” lehetőséget, és a beszélgetés után egy Kolo-őrző erősíti meg. Amikor Kolo-tag leszel, megkapod azok listáját, akiket bevezettél, és azét, aki téged bevezetett, és onnan megerősíted azokat, akiket személyesen ismersz.
 
-A belépés megnyitja a hirdetések elérhetőségeit, a napi korlát nélküli beszélgetést, a programokat, a szövetkezetet, a beszerzéseket, az utalványokat és a ZRNO bejegyzését. Neked és annak, aki megerősített vagy bevezetett, 1000-1000 POEN-t jegyzünk fel, amelyet akkor tartunk nyilván, amikor megteszed az első hozzájárulásodat.`,
+A belépés megnyitja a hirdetések elérhetőségeit, a napi korlát nélküli beszélgetést, a programokat, a szövetkezetet, a beszerzéseket és a ZRNO bejegyzését. Neked és annak, aki megerősített vagy bevezetett, 1000-1000 POEN-t jegyzünk fel, amelyet akkor tartunk nyilván, amikor megteszed az első hozzájárulásodat.`,
       },
       {
         id: 118,

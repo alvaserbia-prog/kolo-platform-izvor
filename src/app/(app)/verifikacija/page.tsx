@@ -125,7 +125,6 @@ export default async function VerifikacijaPage() {
   const potvrdaDanas = mozeDaVerifikuje ? await brojVerifikacijaDanas(userId) : 0;
   // „Moj kod" služi onome ko verifikaciju još može da primi: korisnik (od bilo kog
   // verifikovanog) i član bez potvrde (samo potvrdu člana Kola). Osnivač nikad.
-  const mozePrimiti = korisnik || bezPotvrde;
 
   // Ko je ovog učesnika verifikovao — jedna verifikacija (dokaz stvarnosti čl. 15).
   const mojVerifikator = user.verifikacijeKojeSuMeVerifikovale[0] ?? null;
@@ -196,9 +195,16 @@ export default async function VerifikacijaPage() {
   const moj: MojZahtevNaSpisku = mojUpis
     ? { ...mojUpis, upisnikZrna: mojUpis.osnov === "POTVRDA" && (await upisaoZrno(userId)) }
     : null;
-  // Korisnik koga niko nije uveo u Kolo: „Želim da me neko nazove" ide pre „Moj kod"
-  // (ko ne poznaje nikoga, kod nema kome da pokaže), uz red „Dok čekaš".
-  const nazoviPrvo = korisnik && !mojVerifikator;
+  // Korisniku dugmad u zaglavlju rade na mestu, pa se kartice ispod ne ponavljaju
+  // (odluka vlasnika 29.11.2026): kartica „Želim da me neko nazove" stoji tek kad je na
+  // spisku (stanje, „Izmeni", „Povuci", „Dok čekaš"), a obrazac se otvara iz zaglavlja,
+  // uz osnov koji je Fondacija utvrdila (donacija, pokroviteljstvo, gazdinstvo), ako ga ima.
+  const osnovVan = osnovi.find((o) => o !== "ZAHTEV");
+  const nazoveHref = osnovVan ? `/kontaktiraj-nas?osnov=${osnovVan}` : "/kontaktiraj-nas";
+  const naSpisku =
+    moj?.createdAt && (korisnik || bezPotvrde)
+      ? { od: moj.createdAt, radiPotvrde: bezPotvrde, upisnikZrna: moj.upisnikZrna ?? false }
+      : null;
 
   // Krugovi Kola u zelenom zaglavlju (odluka vlasnika 29.11.2026): položaj iz gotovog
   // statusa; osnivač je početni čuvar, pa je u sredini. Brojevi idu iz pravila.
@@ -222,16 +228,22 @@ export default async function VerifikacijaPage() {
   // Članu bez potvrde koji još ne ispunjava uslov obrazac vraća na `#nazove`, gde piše koji.
   const dugmad: Dugme[] =
     tvojKrug === "korisnik"
-      ? [{ tekst: t("zaglavlje_pokazi_kod"), pokaziKod: { zaClanaBezPotvrde: false } }, { tekst: t("krugovi_dugme_nazove"), href: "/kontaktiraj-nas" }]
+      ? [
+          { tekst: t("zaglavlje_pokazi_kod"), pokaziKod: { zaClanaBezPotvrde: false } },
+          ...(naSpisku ? [] : [{ tekst: t("krugovi_dugme_nazove"), href: nazoveHref }]),
+        ]
       : tvojKrug === "bez_potvrde"
-        ? [{ tekst: t("zaglavlje_pokazi_kod"), pokaziKod: { zaClanaBezPotvrde: true } }, { tekst: t("krugovi_dugme_nazove_potvrda"), href: "/kontaktiraj-nas" }]
+        ? [
+            { tekst: t("zaglavlje_pokazi_kod"), pokaziKod: { zaClanaBezPotvrde: true } },
+            ...(naSpisku ? [] : [{ tekst: t("krugovi_dugme_nazove_potvrda"), href: "/kontaktiraj-nas" }]),
+          ]
         : tvojKrug === "clan"
           ? [{ tekst: t("krugovi_dugme_zrno"), href: "/zrno" }]
           : [];
   // Sledeći korak ide kao poslednji stav opisa tvog kruga; čuvar ga nema, jer bi
   // ponovio ono što opis njegovog kruga već kaže.
   const sledece =
-    tvojKrug === "cuvar" ? null : { tekst: t(`sledece_${tvojKrug}_tekst`, brojevi), dugmad };
+    tvojKrug === "cuvar" ? null : { tekst: t(`sledece_${tvojKrug}_tekst`, brojevi), dugmad, naSpisku };
 
   return (
     <Stranica>
@@ -283,15 +295,14 @@ export default async function VerifikacijaPage() {
           />
           )}
 
-          {nazoviPrvo && <ZelimDaMeNekoNazove osnovi={osnovi} mojZahtev={moj} dokCekas />}
+          {korisnik && moj && <ZelimDaMeNekoNazove osnovi={osnovi} mojZahtev={moj} dokCekas />}
 
-          {mozePrimiti && (
+          {/* Korisniku kod otvara dugme u zaglavlju (prozor), pa kartice nema. */}
+          {bezPotvrde && (
             <div id="moj-kod">
-              <MojQrKod zaClanaBezPotvrde={bezPotvrde} />
+              <MojQrKod zaClanaBezPotvrde />
             </div>
           )}
-
-          {korisnik && !nazoviPrvo && <ZelimDaMeNekoNazove osnovi={osnovi} mojZahtev={moj} />}
           {bezPotvrde && (
             <ZelimDaMeNekoNazove osnovi={[]} mojZahtev={moj} radiPotvrde uslov={uslovRazgovora} />
           )}
@@ -352,6 +363,8 @@ export default async function VerifikacijaPage() {
           )}
         </div>
 
+        {/* Korisniku je lanac prazan i ne može da potvrđuje — kartica se ne prikazuje. */}
+        {!korisnik && (
         <div className="flex flex-col gap-6">
           <MiniStablo
             className="flex-1"
@@ -364,6 +377,7 @@ export default async function VerifikacijaPage() {
             prikaziNadzor={admin}
           />
         </div>
+        )}
       </div>
 
       {/* Član bez potvrde: „Koga si uveo" (kad njega neko potvrdi, oni mu dolaze na

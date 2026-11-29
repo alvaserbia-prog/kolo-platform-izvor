@@ -14,20 +14,22 @@ import MojQrKod from "./MojQrKod";
 export default function PokaziKodDugme({
   tekst,
   zaClanaBezPotvrde = false,
+  className = "",
 }: {
   tekst: string;
   zaClanaBezPotvrde?: boolean;
+  className?: string;
 }) {
   const t = useTranslations("verifikacija");
   const [otvoreno, setOtvoreno] = useState(false);
   return (
     <>
-      <button type="button" onClick={() => setOtvoreno(true)} className={klaseDugmeta({ varijanta: "sekundarno" })}>
+      <button type="button" onClick={() => setOtvoreno(true)} className={`${klaseDugmeta({ varijanta: "sekundarno" })} ${className}`.trim()}>
         {tekst}
       </button>
       {otvoreno && (
         <Fioka naslov={t("qr_naslov")} onZatvori={() => setOtvoreno(false)} sirina="sm">
-          <MojQrKod uProzoru zaClanaBezPotvrde={zaClanaBezPotvrde} />
+          <MojQrKod uProzoru zaClanaBezPotvrde={zaClanaBezPotvrde} onZatvori={() => setOtvoreno(false)} />
         </Fioka>
       )}
     </>

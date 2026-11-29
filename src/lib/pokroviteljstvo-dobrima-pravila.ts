@@ -38,7 +38,7 @@ import {
   poenaPoVauceruHrane, procitajOdgovoreHrane, koeficijentIzOdgovora,
   type OdgovoriHrane, type Kategorija, type VrstaHrane,
 } from "@/lib/hrana-pravila";
-import { smeUcestvovati, type UcesnikProvera } from "@/lib/nabavka-pravila";
+import type { UcesnikProvera } from "@/lib/nabavka-pravila";
 import { FONDACIJA } from "@/lib/donacija-ugovor";
 import { MAX_MESTA_PREDAJE, mestaPredaje, prikazMestaPredaje, procitajTackePredaje, type TackaMesta } from "@/lib/mesta-pravila";
 import { lokacijaUSrbiji } from "@/lib/gazdinstvo-pravila";
@@ -399,7 +399,9 @@ export function vaziDoOd(izdato: Date, meseci: number = ROK_VAZENJA_MESECI): Dat
 
 /**
  * Nabavke čl. 30 i 33 — sme li korisnik da uzme vaučer:
- *  - korisnik iz čl. 4 nabavki (punoletan, aktivan, indeks ≥ 10%);
+ *  - punoletan korisnik sa aktivnim nalogom, i kad nije u Kolu (set 5.2.1, odluka
+ *    vlasnika 29.11.2026: vaučer uzima ko ima dovoljno POEN-a; uslov potvrđene
+ *    stvarnosti iz čl. 4 nabavki za vaučere više ne važi);
  *  - nije podnosilac prijave tog davaoca (donacije čl. 36; povezanost se ne može
  *    proveriti iz evidencije, pa se uz to traži izričita izjava);
  *  - dao je izjavu o nepovezanosti I pristanak na prikaz zapisa o poništenju uz
@@ -422,11 +424,8 @@ export function smeUzetiVaucer(u: UcesnikProvera & {
 }): IshodProvere {
   if (u.userId === u.podnosilacId)
     return { ok: false, razlog: "Podnosilac prijave ne uzima vaučere svog davaoca." };
-  if (!smeUcestvovati(u))
-    return {
-      ok: false,
-      razlog: "Vaučer uzimaju punoletni korisnici sa aktivnim nalogom i potvrđenom stvarnošću.",
-    };
+  if (u.maloletan || u.deaktiviranAt || u.status !== "ACTIVE")
+    return { ok: false, razlog: "Vaučer uzimaju punoletni korisnici sa aktivnim nalogom." };
   if (!u.izjavaNepovezan)
     return { ok: false, razlog: "Potrebna je izjava da nisi povezano lice sa davaocem." };
   if (!u.pristanakPrikaz)

@@ -115,6 +115,7 @@ export default function AppShell({ verified, isAdmin, jeNadzornik, children }: A
           mobileOpen={mobileOpen}
           onMobileClose={() => setMobileOpen(false)}
           maloletan={me?.maloletan ?? false}
+          imaZrno={me?.imaZrno ?? false}
           dnevniBrojevi={dnevniBrojevi}
         />
         <main id="sadrzaj" tabIndex={-1} className="flex-1 min-w-0 outline-none">

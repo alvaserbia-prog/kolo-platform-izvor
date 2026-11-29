@@ -29,6 +29,8 @@ interface SidebarProps {
   brojZaNadzor?: number; // badge na sidebar-u
   /** Maloletni korisnik (Modul Deca) — dobija sopstvenu, kraću navigaciju. */
   maloletan?: boolean;
+  /** Ima upisano ZRNO (i zamrznuto): korisniku se ZRNO tada ne sklanja iz menija. */
+  imaZrno?: boolean;
   mobileOpen?: boolean;
   onMobileClose?: () => void;
   dnevniBrojevi?: DnevniBrojevi | null;
@@ -143,7 +145,8 @@ function NavLink({ href, label, broj, hitno = 0, aktivan, uvuceno, onClick }: {
       <span className={`shrink-0 transition-opacity ${aktivan ? "opacity-100" : "opacity-70 group-hover:opacity-100"}`}>
         <NavIkona href={href} mali={uvuceno} />
       </span>
-      <span className="flex-1 truncate">{label}</span>
+      {/* Duga stavka se prelama u dva reda umesto „…" (npr. „Želim da me neko nazove"). */}
+      <span className="min-w-0 flex-1 leading-snug">{label}</span>
       {hitno > 0 && <BadgePill broj={hitno} hitno />}
       {broj > 0 && <BadgePill broj={broj} />}
     </Link>
@@ -230,6 +233,7 @@ function SidebarContent({
   jeNadzornik,
   brojZaNadzor,
   maloletan,
+  imaZrno,
   onLinkClick,
   dnevniBrojevi,
 }: {
@@ -238,6 +242,7 @@ function SidebarContent({
   jeNadzornik?: boolean;
   brojZaNadzor?: number;
   maloletan?: boolean;
+  imaZrno?: boolean;
   onLinkClick?: () => void;
   dnevniBrojevi?: DnevniBrojevi | null;
 }) {
@@ -335,7 +340,9 @@ function SidebarContent({
           { href: "/verifikacija", label: t("verifikacija") },
           ...(korisnik ? [{ href: "/kontaktiraj-nas", label: t("kontaktiraj_nas") }] : []),
           ...(jeNadzornik ? [{ href: "/nadzor", label: t("nadzor") }] : []),
-          ...(korisnik ? [] : [{ href: "/zrno", label: t("zrno") }]),
+          // Bivši čuvar kome je ZRNO zamrznuto (Pravilnik čl. 29 st. 1) postaje korisnik,
+          // ali svoje ZRNO i dalje vidi u meniju (odluka vlasnika 29.11.2026).
+          ...(korisnik && !imaZrno ? [] : [{ href: "/zrno", label: t("zrno") }]),
         ] },
         ...(korisnik
           ? []
@@ -422,7 +429,7 @@ function SidebarContent({
   );
 }
 
-export default function Sidebar({ verified, isAdmin, jeNadzornik, brojZaNadzor, maloletan, mobileOpen, onMobileClose, dnevniBrojevi }: SidebarProps) {
+export default function Sidebar({ verified, isAdmin, jeNadzornik, brojZaNadzor, maloletan, imaZrno, mobileOpen, onMobileClose, dnevniBrojevi }: SidebarProps) {
   // Zatvori drawer pri promeni rute
   const pathname = usePathname();
   useEffect(() => {
@@ -443,7 +450,7 @@ export default function Sidebar({ verified, isAdmin, jeNadzornik, brojZaNadzor, 
     <>
       {/* Desktop sidebar */}
       <aside className="hidden md:flex w-64 shrink-0 bg-kolo-green-900 flex-col relative self-start sticky top-0 h-[calc(100dvh-4rem)] before:absolute before:top-0 before:bottom-0 before:right-full before:w-screen before:bg-kolo-green-900 before:content-['']">
-        <SidebarContent verified={verified} isAdmin={isAdmin} jeNadzornik={jeNadzornik} brojZaNadzor={brojZaNadzor} maloletan={maloletan} dnevniBrojevi={dnevniBrojevi} />
+        <SidebarContent verified={verified} isAdmin={isAdmin} jeNadzornik={jeNadzornik} brojZaNadzor={brojZaNadzor} maloletan={maloletan} imaZrno={imaZrno} dnevniBrojevi={dnevniBrojevi} />
       </aside>
 
       {/* Mobile drawer overlay */}
@@ -471,7 +478,7 @@ export default function Sidebar({ verified, isAdmin, jeNadzornik, brojZaNadzor, 
           <Logo tema="tamna" velicina="md" />
           <JezikSvitcer poravnaj="levo" />
         </div>
-        <SidebarContent verified={verified} isAdmin={isAdmin} jeNadzornik={jeNadzornik} brojZaNadzor={brojZaNadzor} maloletan={maloletan} onLinkClick={onMobileClose} dnevniBrojevi={dnevniBrojevi} />
+        <SidebarContent verified={verified} isAdmin={isAdmin} jeNadzornik={jeNadzornik} brojZaNadzor={brojZaNadzor} maloletan={maloletan} imaZrno={imaZrno} onLinkClick={onMobileClose} dnevniBrojevi={dnevniBrojevi} />
       </aside>
     </>
   );

@@ -1,9 +1,10 @@
 "use client";
 
-import { useState, type KeyboardEvent } from "react";
+import { useEffect, useState, type KeyboardEvent } from "react";
 import Link from "next/link";
 import { klaseDugmeta } from "@/components/ui/Dugme";
 import PokaziKodDugme from "./PokaziKodDugme";
+import { StanjeNaSpisku } from "./ZelimDaMeNekoNazove";
 
 /**
  * Krugovi Kola u zelenom zaglavlju stranice Potvrde (odluka vlasnika 29.11.2026).
@@ -217,7 +218,12 @@ export default function KrugoviKola({
   krugovi: Krug[];
   tvoj: KodKruga;
   /** Šta je sledeći korak za tvoj krug; `null` kad nema ničeg novog (čuvar). */
-  sledece: { tekst: string; dugmad: Dugme[] } | null;
+  sledece: {
+    tekst: string;
+    dugmad: Dugme[];
+    /** Već na spisku za poziv: umesto rečenice o sledećem koraku stoji do kada će ga zvati. */
+    naSpisku?: { od: string; radiPotvrde: boolean; upisnikZrna: boolean } | null;
+  } | null;
   tekstovi: {
     oznaka: string;
     tiSiOvde: string;
@@ -227,6 +233,9 @@ export default function KrugoviKola({
   // Tvoj krug je otvoren od početka, sa sledećim korakom na kraju opisa; klik na drugi
   // krug pokazuje njega, a klik na tvoj krug vraća na tvoj (odluka vlasnika 29.11.2026).
   const [izabran, setIzabran] = useState<KodKruga>(tvoj);
+  // Kad se status promeni (npr. korisnika uvedu dok mu je kod otvoren), polje se vraća
+  // na novi tvoj krug — inače bi ostalo na starom.
+  useEffect(() => setIzabran(tvoj), [tvoj]);
   const krug = krugovi.find((k) => k.kod === izabran) ?? krugovi.find((k) => k.kod === tvoj);
   const svoj = izabran === tvoj;
 
@@ -250,7 +259,8 @@ export default function KrugoviKola({
           // slovima: „ČLAN KOLA" bi glasilo „član KOLA".
           <div className="mx-auto max-w-prose text-center">
             <p className="text-xl font-bold text-white">{krug.naziv}</p>
-            <p className="mt-2 text-sm leading-relaxed text-white/90">{krug.ko}</p>
+            {/* Za tvoj krug se ne ponavlja „ko je to" (piše već u crtežu) ni „kako se ulazi". */}
+            {!svoj && <p className="mt-2 text-sm leading-relaxed text-white/90">{krug.ko}</p>}
             {!svoj && <p className="mt-2 text-sm leading-relaxed text-white/90">{krug.ulaz}</p>}
             <p className="mt-2 text-sm leading-relaxed text-white/90">{krug.otvara}</p>
             {/* Sledeći korak je poslednji stav opisa tvog kruga, sa dugmadima — bez
@@ -259,14 +269,24 @@ export default function KrugoviKola({
             {svoj &&
               sledece && (
                 <>
-                  <p className="mt-2 text-sm leading-relaxed text-white">{sledece.tekst}</p>
+                  {sledece.naSpisku ? (
+                    <StanjeNaSpisku
+                      od={sledece.naSpisku.od}
+                      radiPotvrde={sledece.naSpisku.radiPotvrde}
+                      upisnikZrna={sledece.naSpisku.upisnikZrna}
+                      className="mt-2 text-sm leading-relaxed text-white"
+                    />
+                  ) : (
+                    <p className="mt-2 text-sm leading-relaxed text-white">{sledece.tekst}</p>
+                  )}
                   {sledece.dugmad.length > 0 && (
-                    <div className="mt-3 flex flex-wrap justify-center gap-2">
+                    // Na telefonu dugmad su pune širine, jedno ispod drugog.
+                    <div className="mt-3 flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:justify-center">
                       {sledece.dugmad.map((d) =>
                         "pokaziKod" in d ? (
-                          <PokaziKodDugme key="kod" tekst={d.tekst} zaClanaBezPotvrde={d.pokaziKod.zaClanaBezPotvrde} />
+                          <PokaziKodDugme key="kod" tekst={d.tekst} zaClanaBezPotvrde={d.pokaziKod.zaClanaBezPotvrde} className="w-full sm:w-auto" />
                         ) : (
-                          <Link key={d.href} href={d.href} className={klaseDugmeta({ varijanta: "sekundarno" })}>
+                          <Link key={d.href} href={d.href} className={`${klaseDugmeta({ varijanta: "sekundarno" })} w-full sm:w-auto`}>
                             {d.tekst}
                           </Link>
                         ),

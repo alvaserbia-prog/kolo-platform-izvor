@@ -34,6 +34,8 @@ export interface MeData {
   politikaPotrebno: boolean;
   /** Maloletni korisnik (Modul Deca) — navigacija je kraća. */
   maloletan?: boolean;
+  /** Ima upisano ZRNO (i zamrznuto) — meni korisniku tada nudi ZRNO. */
+  imaZrno?: boolean;
   /**
    * Stanje naloga maloletnog korisnika (Modul Deca, čl. 4c). `null` kod punoletnog.
    * Zamenilo je raniji `mirovanje` — nije više dva stanja nego tri, i „na čekanju"

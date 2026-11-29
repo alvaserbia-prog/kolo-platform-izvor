@@ -21,11 +21,12 @@ type Greske = Partial<Record<keyof Podaci | "pristanak", string>>;
  * najosnovnije (odluka vlasnika 29.11.2026): polja, kućica pristanka, jedna
  * rečenica obaveštenja i dugme; ostalo je u sklopljenom „Šta treba da znaš".
  *
- * 🔴 Obaveštenje pre ulaska (čl. 9 st. 1) je VIDLJIVO, ne sklopljeno: ko zove i da
- * vidi ime i broj kaže naslov kućice, a oznaku iz čl. 13 st. 2 i rečenicu protiv
- * prevare `kontakt.obavestenje` (brana `p8-tekstovi-sajta-izvor.test.ts`). Pun tekst
- * pristanka se otvara strelicom; server snima sopstveni tekst (pravilo 11).
- * Pristanak se traži uz svako slanje, i uz izmenu.
+ * 🔴 Obaveštenje pre ulaska (čl. 9 st. 1): ko zove i da vidi ime i broj kaže naslov
+ * kućice; oznaka iz čl. 13 st. 2 i rečenica protiv prevare stoje u punom tekstu
+ * pristanka, koji se otvara uz kućicu (odluka vlasnika 29.11.2026: vidljiva poruka je
+ * sklonjena). Server snima BAŠ taj tekst (`PRISTANAK_ZAHTEVA` = `kontakt.pristanak`;
+ * pravilo 11; brana `p8-tekstovi-sajta-izvor.test.ts`). Pristanak se traži uz svako
+ * slanje, i uz izmenu.
  *
  * Ime i prezime, mesto i broj telefona su obavezni za svaki osnov (set 4.8.4,
  * N4-M2); opis samo za osnov ZAHTEV, a dostupnost za ZAHTEV i POTVRDA — ista
@@ -220,14 +221,14 @@ export default function KontaktObrazac({
               value={p.opis}
               onChange={(e) => postavi("opis", e.target.value)}
               maxLength={MAX_OPIS_ZAHTEVA}
-              rows={2}
+              rows={4}
               placeholder={t("opis_placeholder")}
               aria-required={opisObavezan}
               className={KLASE_UNOSA}
             />
           </Polje>
 
-          <div className="space-y-3 border-t border-kolo-border pt-4">
+          <div className="border-t border-kolo-border pt-4">
             <div className="space-y-1">
               <SklopivaIzjava
                 naslov={radiPotvrde ? t("pristanak_potvrda_naslov") : t("pristanak_naslov")}
@@ -240,13 +241,6 @@ export default function KontaktObrazac({
                 <p role="alert" className="ml-7 text-sm text-kolo-danger">{greske.pristanak}</p>
               )}
             </div>
-            {/* Obaveštenje pre ulaska (čl. 9 st. 1): oznaka iz čl. 13 st. 2 i rečenica protiv prevare. */}
-            <p className="flex items-start gap-2 text-xs leading-relaxed text-kolo-muted">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="mt-px shrink-0 text-kolo-green-700">
-                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z" />
-              </svg>
-              <span>{radiPotvrde ? t("obavestenje_potvrda") : t("obavestenje")}</span>
-            </p>
           </div>
 
           {greska && <Obavestenje vrsta="greska">{greska}</Obavestenje>}

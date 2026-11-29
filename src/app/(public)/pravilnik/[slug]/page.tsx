@@ -112,9 +112,11 @@ const PRAVILNICI: Record<string, { fajl: string; verzija: string }> = {
   // (čl. 23 st. 3), a umanjuje i pri upisu ZRNA (čl. 22 st. 5); usklađeno sa čl. 23 i 25.
   // 5.1.8 — čl. 45 st. 2 i 3: ukupan broj ZRNA, način izračunavanja obračunskog koeficijenta
   // i glasanje po kvadratnom korenu ne menja ni Gornje Kolo ni Upravni odbor.
+  // 5.2.1 — čl. 31 st. 5: ime i prezime drugim korisnicima prikazuje se samo kada ga korisnik
+  // sam izabere za prikaz na profilu, dok izbor ne povuče.
   "kolo-sistem": {
-    fajl: "Pravilnik_5_1_8.md",
-    verzija: "5.1.8",
+    fajl: "Pravilnik_5_2_1.md",
+    verzija: "5.2.1",
   },
   // 4.4.6 — čl. 12 st. 4 više ne prenosi nadležnost za opšte akte na Gornje Kolo
   // (akt nižeg ranga to ne može po sopstvenom čl. 8 st. 2); nov st. 6.
@@ -286,8 +288,9 @@ const PRAVILNICI: Record<string, { fajl: string; verzija: string }> = {
     // 5.1.3 — čl. 40 st. 3: vrednost predatog po ceni za Republiku Srbiju iz donacija čl. 29 st. 1.
     // 5.1.4 — nepreuzeti delovi: čl. 26 (dopunski rok od 3 dana, dodatni delovi po redu),
     // čl. 18, 23, 24; čl. 46 st. 1 (objekat preuzima); čl. 52 st. 3–6 (poslednji partner u lancu).
-    fajl: "projekti_nabavke_5_1_7.md",
-    verzija: "5.1.7",
+    // 5.2.1 — čl. 4 st. 2, 29 st. 1, 30, 32 st. 2 i 33: vaučer uzima i korisnik koji nije u Kolu.
+    fajl: "projekti_nabavke_5_2_1.md",
+    verzija: "5.2.1",
   },
   // Nov akt uz set 4.7.0 — osnov u čl. 56 Pravilnika o KOLO sistemu. Krug i
   // zadruga su isti kolektivni oblik; zapis, pragovi rasta (svaki jednom), osnovi

@@ -824,11 +824,11 @@
     "krug_korisnik_naziv": "Felhasználó",
     "krug_korisnik_opis": "még a Kolón kívül",
     "krug_korisnik_ulaz": "Ebbe a körbe fióknyitással lehet belépni.",
-    "krug_korisnik_otvara": "Hirdetéseket ad fel, felveszi a kapcsolatot a hirdetőkkel, POEN-t ír át, adományoz, és pártfogóvá válhat.",
+    "krug_korisnik_otvara": "Hirdetéseket ad fel, felveszi a kapcsolatot a hirdetőkkel, POEN-t ír át, utalványokat vesz fel, adományoz, és pártfogóvá válhat.",
     "krug_bez_potvrde_naziv": "Megerősítés nélküli tag",
     "krug_bez_potvrde_opis": "bevezetve a Kolóba",
     "krug_bez_potvrde_ulaz": "Ebbe a körbe a felhasználót egy őt személyesen ismerő megerősítés nélküli tag vezeti be, vagy egy Kolo-tag telefonbeszélgetés után.",
-    "krug_bez_potvrde_otvara": "Látja a teljes nyilvántartást, részt vesz a támogatási programokban, a beszerzésekben és a közösségi feladatokban, utalványokat vesz fel, és ismerősöket vezet be a Kolóba. A 2. fázistól ZRNO-t is bejegyezhet, de őrző csak a megerősítés után lesz.",
+    "krug_bez_potvrde_otvara": "Látja a teljes nyilvántartást, részt vesz a támogatási programokban, a beszerzésekben és a közösségi feladatokban, és ismerősöket vezet be a Kolóba. A 2. fázistól ZRNO-t is bejegyezhet, de őrző csak a megerősítés után lesz.",
     "krug_clan_naziv": "Kolo-tag",
     "krug_clan_opis": "megerősített",
     "krug_clan_ulaz": "Ebbe a körbe az lép be, akit egy őt személyesen ismerő Kolo-tag megerősít; ha ilyen nincs, {dana} nap után a Kolóban egy Kolo-őrző is megerősítheti, telefonbeszélgetés után.",
@@ -843,7 +843,9 @@
     "krug_korisnik_ko": "Mindenki, akinek van fiókja, de még nincs a Kolóban.",
     "krug_bez_potvrde_ko": "Mindenki, akit bevezettek a Kolóba, de még nem erősítették meg.",
     "krug_clan_ko": "Mindenki, akit megerősítettek, nem csak bevezettek a Kolóba.",
-    "krug_cuvar_ko": "Kolo-tag, aki ZRNO-t jegyzett be. Az első őrzők az alapítók, a többiek a 2. fázistól lehetnek azok."
+    "krug_cuvar_ko": "Kolo-tag, aki ZRNO-t jegyzett be. Az első őrzők az alapítók, a többiek a 2. fázistól lehetnek azok.",
+    "qr_uputstvo_prozor": "Kérd meg valakit, aki személyesen ismer, hogy olvassa be a QR-kódot vagy írja be a hatjegyű számot.",
+    "qr_uputstvo_prozor_bez_potvrde": "Mutasd meg a kódot egy Kolo-tagnak, aki személyesen ismer, hogy megerősítsen."
   },
   "profil": {
     "podesavanja_deteta": "Gyermek beállításai",
@@ -1399,11 +1401,11 @@
     "otvoriDokument": "Dokumentum megnyitása →",
     "uslovi": {
       "naslov": "A KOLO platform felhasználási feltételei",
-      "ver": "5.1.7"
+      "ver": "5.2.1"
     },
     "privatnost": {
       "naslov": "A KOLO platform adatvédelmi szabályzata",
-      "ver": "5.1.7"
+      "ver": "5.2.1"
     },
     "statut": {
       "naslov": "A KOLO Alapítvány alapszabálya",
@@ -1411,11 +1413,11 @@
     },
     "dpia": {
       "naslov": "DPIA — Adatvédelmi hatásvizsgálat",
-      "ver": "5.1.7"
+      "ver": "5.2.1"
     },
     "radnjeObrade": {
       "naslov": "Adatkezelési tevékenységek nyilvántartása",
-      "ver": "5.1.7"
+      "ver": "5.2.1"
     },
     "rizici": {
       "naslov": "Kockázatvállalási nyilatkozat",
@@ -1423,11 +1425,11 @@
     },
     "whitepaper": {
       "naslov": "KOLO Whitepaper",
-      "ver": "5.2.0"
+      "ver": "5.2.1"
     },
     "pravilnik": {
       "naslov": "KOLO rendszer szabályzatai",
-      "ver": "5.1.8",
+      "ver": "5.2.1",
       "sviPravilnici": "← Összes szabályzat",
       "pravilnici": "Szabályzatok"
     },
@@ -1448,21 +1450,21 @@
       "odluke": "Az Alapítvány határozatai"
     },
     "meta_uslovi_title": "Felhasználási feltételek · KOLO",
-    "meta_uslovi_desc": "A KOLO platform felhasználási feltételei, 5.1.7-ös verzió",
+    "meta_uslovi_desc": "A KOLO platform felhasználási feltételei, 5.2.1-ös verzió",
     "meta_privatnost_title": "Adatvédelmi szabályzat · KOLO",
-    "meta_privatnost_desc": "A KOLO platform adatvédelmi szabályzata, 5.1.7-es verzió",
+    "meta_privatnost_desc": "A KOLO platform adatvédelmi szabályzata, 5.2.1-es verzió",
     "meta_statut_title": "A KOLO Alapítvány alapszabálya · KOLO",
     "meta_statut_desc": "A KOLO Alapítvány alapszabálya, 4.1-es verzió",
     "meta_dpia_title": "DPIA · KOLO",
-    "meta_dpia_desc": "Adatvédelmi hatásvizsgálat, 5.1.7-es verzió",
+    "meta_dpia_desc": "Adatvédelmi hatásvizsgálat, 5.2.1-es verzió",
     "meta_radnje_title": "Adatkezelési tevékenységek nyilvántartása · KOLO",
-    "meta_radnje_desc": "Személyes adatok kezelési tevékenységeinek nyilvántartása, 5.1.7-es verzió",
+    "meta_radnje_desc": "Személyes adatok kezelési tevékenységeinek nyilvántartása, 5.2.1-es verzió",
     "meta_rizici_title": "Kockázatvállalási nyilatkozat · KOLO",
     "meta_rizici_desc": "A KOLO rendszerben való részvétel kockázatainak elfogadásáról szóló nyilatkozat, 5.1.7-ös verzió",
     "meta_whitepaper_title": "Whitepaper · KOLO",
-    "meta_whitepaper_desc": "KOLO Whitepaper, 5.2.0-ös verzió",
+    "meta_whitepaper_desc": "KOLO Whitepaper, 5.2.1-ös verzió",
     "meta_pravilnik_title": "KOLO rendszer szabályzatai · KOLO",
-    "meta_pravilnik_desc": "A KOLO rendszer szabályzatainak indexe, 5.1.8-ös verzió",
+    "meta_pravilnik_desc": "A KOLO rendszer szabályzatainak indexe, 5.2.1-ös verzió",
     "rb": {
       "kolo-sistem": {
         "naziv": "Szabályzat a KOLO rendszerről",
@@ -1903,13 +1905,13 @@
     "k1_opis": "Email, becenév és jelszó. Dokumentumokra nincs szükség. A Piacon és a cserében mások a beceneveden látnak, a nevedet, telefonszámodat és településedet csak akkor adod meg, ha szeretnéd.",
     "k1_detalj": "körülbelül egy perc",
     "k2_naslov": "Mit tehetsz azonnal",
-    "k2_opis": "Azonnal látod a Piac összes hirdetését, és feladod a sajátjaidat, amelyekkel kínálsz vagy keresel. Írsz a Beszélgetőben és a hirdetőknek a hirdetéseikkel kapcsolatban, POEN-t kapsz és vezetsz át. A hirdetések elérhetőségei, a programok, a beszerzések és az utalványok akkor nyílnak meg, amikor belépsz a Kolóba.",
+    "k2_opis": "Azonnal látod a Piac összes hirdetését, és feladod a sajátjaidat, amelyekkel kínálsz vagy keresel. Írsz a Beszélgetőben és a hirdetőknek a hirdetéseikkel kapcsolatban, POEN-t kapsz és vezetsz át, és utalványokat veszel fel. A hirdetések elérhetőségei, a programok és a beszerzések akkor nyílnak meg, amikor belépsz a Kolóba.",
     "k2_detalj": "a Kolóba lépés előtt",
     "k3_naslov": "Belépés a Kolóba",
     "k3_opis": "Egy Kolo-tag, aki személyesen ismer, megerősíti, hogy valós személy vagy, és Kolo-taggá válsz. Bevezethet egy ismerős is, akit szintén bevezettek, ekkor megerősítés nélküli tag vagy, amíg egy Kolo-tag, aki személyesen ismer, meg nem erősít. Ha nem ismersz senkit, válaszd a „Szeretném, ha felhívna valaki” lehetőséget, és felhív egy Kolo-tag, aki a beszélgetés után bevezethet.\nNeked és annak, aki megerősített vagy bevezetett, 1000-1000 POEN-t jegyzünk fel, amelyet akkor tartunk nyilván, amikor megteszed az első hozzájárulásodat.",
     "k3_detalj": "azonnal a Kolóban · 1000 POEN az első hozzájárulással",
     "k4_naslov": "Csere és hozzájárulás",
-    "k4_opis": "A Kolóban látod a hirdetések elérhetőségeit, napi korlát nélkül írsz, és jelentkezel programokra, beszerzésekre, utalványokra és a településed szövetkezetébe. A személyesen ismert embereket bevezeted a Kolóba, Kolo-tagként pedig meg is erősíted őket, és felhívod azokat, akik szeretnék, ha valaki felhívná őket.",
+    "k4_opis": "A Kolóban látod a hirdetések elérhetőségeit, napi korlát nélkül írsz, és jelentkezel programokra, beszerzésekre és a településed szövetkezetébe. A személyesen ismert embereket bevezeted a Kolóba, Kolo-tagként pedig meg is erősíted őket, és felhívod azokat, akik szeretnék, ha valaki felhívná őket.",
     "k4_detalj": "a Kolóban",
     "k5_naslov": "Szavazat a rendszerben",
     "k5_opis": "Az a Kolo-tag, aki ZRNO-t jegyez be, Kolo-őrzővé válik, és szavazatot kap a Felső Kolóban, amely javaslatokat fogalmaz meg a rendszer szabályairól. A ZRNO és a Felső Kolo akkor kapcsol be, amikor a közösség 1 000 000 POEN hozzájárulást tart nyilván.",
@@ -4316,7 +4318,6 @@
     "uvod": "A pártfogók ellenszolgáltatás nélkül adnak javakat és szolgáltatásokat azoknak, akik utalványt vesznek fel. Vegyél fel egy utalványt, és mutasd meg a pártfogónak, amikor átveszed a terméket vagy igénybe veszed a szolgáltatást.",
     "zaglavlje_dostupno": "elérhető",
     "zaglavlje_moji": "nálad",
-    "zakljucano": "Utalványt az vehet el, aki a Kolóban van.",
     "ucitavanje": "Betöltés…",
     "greska": "Hiba történt. Próbáld újra.",
     "davalac_mesto": "{davalac} · {mesto}",
@@ -4461,16 +4462,15 @@
     "osnov_donacija": "Az Alapítvány megállapította az adományod beérkezését.",
     "osnov_pokroviteljstvo": "Az Alapítvány megállapította a bejelentésed szerinti pártfogás beérkezését.",
     "osnov_gazdinstvo_rpg": "Gazdaságvezetőként bejelentettél egy gazdaságot.",
-    "obavestenje": "A hívó Kolo-tag azt is látni fogja, hogy ugyanez a szám vagy név szerepel-e egy másik fióknál. Soha nem kér pénzt, jelszót vagy a telefonodra érkezett kódot; aki ilyet kér, nem a rendszer nevében hív.",
     "mesto": "Település",
     "mesto_placeholder": "pl. Zombor",
-    "opis": "Mivel foglalkozol",
-    "opis_placeholder": "Röviden: mit kínálsz vagy mit keresel",
+    "opis": "Mit kínálsz vagy keresel",
+    "opis_placeholder": "pl. lekvárt főzök, segítséget keresek a kertben",
     "dostupnost": "Mikor érsz rá beszélgetni",
     "dostupnost_placeholder": "pl. hétköznap 17 óra után",
     "neobavezno": "nem kötelező",
     "telefon": "Telefonszám",
-    "pristanak": "Hozzájárulok, hogy felkerüljek a hívási listára. Felhív egy Kolo-tag, aki látni fogja a vezeték- és utónevemet és a telefonszámomat, de csak addig, amíg a hívás nála nyitva van, valamint azt, hogy ugyanez a szám vagy ugyanez a név szerepel-e egy másik fióknál, az adott fiók településével együtt. A listát csak a Kolo-tagok látják. Az Alapítvány rögzíti, melyik Kolo-tag nyitotta meg az adataimat. A vezeték- és utónevem, a településem és a számom a fiókomnál marad, amíg az létezik, és összevetik más fiókokkal. A listán szereplő adatok törlődnek, amikor bevezetnek a Kolóba vagy megerősítenek, amikor visszavonom a hozzájárulásomat, vagy amikor megszűnik a felhasználói státuszom.",
+    "pristanak": "Hozzájárulok, hogy felkerüljek a hívási listára. Felhív egy Kolo-tag, aki látni fogja a vezeték- és utónevemet és a telefonszámomat, de csak addig, amíg a hívás nála nyitva van, valamint azt, hogy ugyanez a szám vagy ugyanez a név szerepel-e egy másik fióknál, az adott fiók településével együtt. A hívó Kolo-tag soha nem kér pénzt, jelszót vagy a telefonra érkezett kódot; aki ilyet kér, nem a rendszer nevében hív. A listát csak a Kolo-tagok látják. Az Alapítvány rögzíti, melyik Kolo-tag nyitotta meg az adataimat; ezt a feljegyzést csak az adminisztrátori csapat látja, a fiókom fennállásáig őrzik, és a privatnost@ekolo.rs címre küldött kérésre megkapom. A vezeték- és utónevem, a településem és a telefonszámom a fiókomnál marad, amíg az létezik, és összevetik más fiókokkal a többszörös fiókok megelőzése érdekében; a települést és a számot módosíthatom, de nem törölhetem. A listán szereplő adatok (mit kínálok vagy keresek, mikor vagyok elérhető) törlődnek, amikor bevezetnek a Kolóba vagy megerősítenek, amikor visszavonom a hozzájárulásomat, vagy amikor megszűnik a felhasználói státuszom. A listára kerülés nem igazolja a valóságot.",
     "dugme_posalji": "Szeretném, ha felhívna valaki",
     "dugme_izmeni": "Módosítások mentése",
     "dugme_povuci": "Hozzájárulás visszavonása",
@@ -4480,15 +4480,14 @@
     "greska": "Nem sikerült menteni. Próbáld újra.",
     "naslov_potvrda": "Szeretném, ha felhívna valaki a megerősítés miatt",
     "uvod_potvrda": "Egy Kolo-őrző felhív, és a beszélgetés után megerősíthet.",
-    "obavestenje_potvrda": "A hívó Kolo-őrző azt is látni fogja, hogy ugyanez a szám vagy név szerepel-e egy másik fióknál. Soha nem kér pénzt, jelszót vagy a telefonodra érkezett kódot; aki ilyet kér, nem a rendszer nevében hív.",
-    "pristanak_potvrda": "Hozzájárulok, hogy a megerősítés céljából felkerüljek a hívási listára. Felhív egy Kolo-őrző, aki látni fogja a vezeték- és utónevemet és a telefonszámomat, de csak addig, amíg a hívás nála nyitva van, valamint azt, hogy ugyanez a szám vagy ugyanez a név szerepel-e egy másik fióknál, az adott fiók településével együtt. A kérésemet csak a Kolo-őrzők látják. Az Alapítvány rögzíti, melyik Kolo-őrző nyitotta meg az adataimat. A vezeték- és utónevem, a településem és a számom a fiókomnál marad, amíg az létezik, és összevetik más fiókokkal. A listán szereplő adatok törlődnek, amikor megerősítenek, vagy amikor visszavonom a hozzájárulásomat.",
+    "pristanak_potvrda": "Hozzájárulok, hogy felkerüljek a hívási listára megerősítés céljából. Felhív egy Kolo-őrző, aki látni fogja a vezeték- és utónevemet és a telefonszámomat, de csak addig, amíg a hívás nála nyitva van, valamint azt, hogy ugyanez a szám vagy ugyanez a név szerepel-e egy másik fióknál, az adott fiók településével együtt. A hívó Kolo-őrző soha nem kér pénzt, jelszót vagy a telefonra érkezett kódot; aki ilyet kér, nem a rendszer nevében hív. A kérésemet csak a Kolo-őrzők látják. Az Alapítvány rögzíti, melyik Kolo-őrző nyitotta meg az adataimat; ezt a feljegyzést csak az adminisztrátori csapat látja, a fiókom fennállásáig őrzik, és a privatnost@ekolo.rs címre küldött kérésre megkapom. A vezeték- és utónevem, a településem és a telefonszámom a fiókomnál marad, amíg az létezik, és összevetik más fiókokkal a többszörös fiókok megelőzése érdekében; a települést és a számot módosíthatom, de nem törölhetem. A listán szereplő adatok törlődnek, amikor megerősítenek, amikor visszavonom a hozzájárulásomat, vagy amikor megszűnik a felhasználói státuszom. A beszélgetés önmagában nem megerősítés.",
     "poslat_potvrda": "A Kolo-őrzőket értesítettük.",
     "ime_prezime": "Vezeték- és utónév",
     "ime_prezime_opis": "Egyszer kell megadni.",
     "ime_prezime_upisano": "Már szerepel a fiókodnál.",
     "greska_ime": "Írd be a vezeték- és utónevedet.",
     "greska_mesto": "Válassz települést a listáról.",
-    "greska_opis": "Írd le röviden, mivel foglalkozol.",
+    "greska_opis": "Írd le röviden, mit kínálsz vagy keresel.",
     "greska_dostupnost": "Írd le, mikor érsz rá beszélgetni.",
     "greska_telefon": "Adj meg érvényes telefonszámot.",
     "pristanak_naslov": "Hozzájárulok, hogy felhívjon egy Kolo-tag, és ekkor lássa a vezeték- és utónevemet, valamint a telefonszámomat.",
@@ -4497,8 +4496,8 @@
     "izmeni_podatke": "Adatok szerkesztése",
     "vise_naslov": "Amit tudnod kell",
     "vise_stvarnost": "A lista nem igazolja a valóságot, és nem feltétele semminek, amit már megtettél.",
-    "vise_vidi": "A nevet és a számot csak az látja, aki megnyitja, amíg a hívás nyitva van, és az Alapítvány rögzíti, ki nyitotta meg.",
-    "vise_profil": "A neved, a településed és a számod a fiókodnál marad, és a nyilvános profilodon nem látszik, hacsak magad be nem kapcsolod. A számot módosíthatod, de nem törölheted.",
+    "vise_vidi": "A listán szereplő nevet és számot csak az a Kolo-tag látja, aki megnyitja, és csak rövid ideig, az Alapítvány pedig rögzíti, ki nyitotta meg.",
+    "vise_profil": "A profilodon a településed látszik, a neved és a számod pedig csak akkor, ha magad bekapcsolod. A számot módosíthatod, de nem törölheted.",
     "vise_ime": "A név később csak „Adatjavítás” kifogással javítható."
   },
   "spisak": {
@@ -4520,7 +4519,7 @@
     "nazove_naslov": "Szeretném, ha felhívna valaki",
     "nazove_opis": "Nem ismersz senkit a Kolóban? Hagyd meg a számodat, és felhív egy Kolo-tag.",
     "nazove_vise_naslov": "Amit tudnod kell",
-    "nazove_vise_podaci": "A számot csak erre a beszélgetésre használjuk.",
+    "nazove_vise_podaci": "A számot csak erre a beszélgetésre és a más fiókokkal való összevetésre használjuk.",
     "nazove_vise_posle": "A beszélgetés nem megerősítés. Utána egy Kolo-tag bevezethet a Kolóba.",
     "nazove_vise_posle_potvrda": "A beszélgetés nem megerősítés. Utána egy Kolo-őrző megerősíthet.",
     "nazove_na_spisku": "Rajta vagy a hívási listán. Megadott szám: {telefon}",
@@ -4535,7 +4534,7 @@
     "nazove_dugme": "Szeretném, ha felhívna valaki",
     "nazove_izmeni": "Adatok szerkesztése",
     "nazove_povuci": "Hozzájárulás visszavonása",
-    "nazove_povucen": "A hozzájárulás visszavonva, a szám törölve.",
+    "nazove_povucen": "A hozzájárulást visszavontad, már nem vagy a listán.",
     "nazove_greska": "Nem sikerült. Próbáld újra.",
     "nazove_potvrda_naslov": "Szeretném, ha felhívna valaki a megerősítés miatt",
     "nazove_potvrda_opis": "Ha senki sem ismer személyesen a Kolóban, 30 nap Kolóban töltött idő után felhívhat egy Kolo-őrző, és megerősíthet.",

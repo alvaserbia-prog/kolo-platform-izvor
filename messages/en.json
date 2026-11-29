@@ -824,11 +824,11 @@
     "krug_korisnik_naziv": "User",
     "krug_korisnik_opis": "still outside the Kolo",
     "krug_korisnik_ulaz": "You enter this circle by opening an account.",
-    "krug_korisnik_otvara": "Posts listings, contacts advertisers, transfers POEN, donates and can become a sponsor.",
+    "krug_korisnik_otvara": "Posts listings, contacts advertisers, transfers POEN, takes vouchers, donates and can become a sponsor.",
     "krug_bez_potvrde_naziv": "Member without confirmation",
     "krug_bez_potvrde_opis": "brought into the Kolo",
     "krug_bez_potvrde_ulaz": "A user is brought into this circle by a member without confirmation who knows them personally, or by a Kolo member after a phone conversation.",
-    "krug_bez_potvrde_otvara": "Sees the whole record, takes part in support programmes, procurement and community tasks, takes vouchers and brings acquaintances into the Kolo. From Phase 2 they can also register ZRNO, but become a keeper only once confirmed.",
+    "krug_bez_potvrde_otvara": "Sees the whole record, takes part in support programmes, procurement and community tasks and brings acquaintances into the Kolo. From Phase 2 they can also register ZRNO, but become a keeper only once confirmed.",
     "krug_clan_naziv": "Kolo member",
     "krug_clan_opis": "confirmed",
     "krug_clan_ulaz": "Someone enters this circle when a Kolo member who knows them personally confirms them; if there is none, after {dana} days in the Kolo a Kolo keeper can also confirm them, after a phone conversation.",
@@ -843,7 +843,9 @@
     "krug_korisnik_ko": "Anyone who has an account but is not yet in the Kolo.",
     "krug_bez_potvrde_ko": "Anyone who has been brought into the Kolo but not yet confirmed.",
     "krug_clan_ko": "Anyone who has been confirmed, not just brought into the Kolo.",
-    "krug_cuvar_ko": "A Kolo member who has registered ZRNO. The first keepers are the founders; others can become keepers from Phase 2."
+    "krug_cuvar_ko": "A Kolo member who has registered ZRNO. The first keepers are the founders; others can become keepers from Phase 2.",
+    "qr_uputstvo_prozor": "Let someone who knows you personally scan the QR or enter the six-digit number.",
+    "qr_uputstvo_prozor_bez_potvrde": "Show the code to a Kolo member who knows you personally, so they can confirm you."
   },
   "profil": {
     "podesavanja_deteta": "Child settings",
@@ -1399,11 +1401,11 @@
     "otvoriDokument": "Open document →",
     "uslovi": {
       "naslov": "Terms of Use of the KOLO Platform",
-      "ver": "5.1.7"
+      "ver": "5.2.1"
     },
     "privatnost": {
       "naslov": "Privacy Policy of the KOLO Platform",
-      "ver": "5.1.7"
+      "ver": "5.2.1"
     },
     "statut": {
       "naslov": "Statute of the KOLO Foundation",
@@ -1411,11 +1413,11 @@
     },
     "dpia": {
       "naslov": "Data Protection Impact Assessment (DPIA)",
-      "ver": "5.1.7"
+      "ver": "5.2.1"
     },
     "radnjeObrade": {
       "naslov": "Records of Processing Activities of Personal Data",
-      "ver": "5.1.7"
+      "ver": "5.2.1"
     },
     "rizici": {
       "naslov": "Risk Acceptance Statement",
@@ -1423,11 +1425,11 @@
     },
     "whitepaper": {
       "naslov": "KOLO Whitepaper",
-      "ver": "5.2.0"
+      "ver": "5.2.1"
     },
     "pravilnik": {
       "naslov": "KOLO System Rulebooks",
-      "ver": "5.1.8",
+      "ver": "5.2.1",
       "sviPravilnici": "← All rulebooks",
       "pravilnici": "Rulebooks"
     },
@@ -1448,21 +1450,21 @@
       "odluke": "Foundation decisions"
     },
     "meta_uslovi_title": "Terms of Use · KOLO",
-    "meta_uslovi_desc": "Terms of Use of the KOLO Platform, version 5.1.7",
+    "meta_uslovi_desc": "Terms of Use of the KOLO Platform, version 5.2.1",
     "meta_privatnost_title": "Privacy Policy · KOLO",
-    "meta_privatnost_desc": "Privacy Policy of the KOLO Platform, version 5.1.7",
+    "meta_privatnost_desc": "Privacy Policy of the KOLO Platform, version 5.2.1",
     "meta_statut_title": "Statute of the KOLO Foundation · KOLO",
     "meta_statut_desc": "Statute of the KOLO Foundation, version 4.1",
     "meta_dpia_title": "DPIA · KOLO",
-    "meta_dpia_desc": "Data Protection Impact Assessment, version 5.1.7",
+    "meta_dpia_desc": "Data Protection Impact Assessment, version 5.2.1",
     "meta_radnje_title": "Records of Processing Activities · KOLO",
-    "meta_radnje_desc": "Records of Processing Activities of Personal Data, version 5.1.7",
+    "meta_radnje_desc": "Records of Processing Activities of Personal Data, version 5.2.1",
     "meta_rizici_title": "Risk Acceptance Statement · KOLO",
     "meta_rizici_desc": "Risk acceptance statement for participation in the KOLO system, version 5.1.7",
     "meta_whitepaper_title": "Whitepaper · KOLO",
-    "meta_whitepaper_desc": "KOLO Whitepaper, version 5.2.0",
+    "meta_whitepaper_desc": "KOLO Whitepaper, version 5.2.1",
     "meta_pravilnik_title": "KOLO System Rulebooks · KOLO",
-    "meta_pravilnik_desc": "Index of KOLO system rulebooks, version 5.1.8",
+    "meta_pravilnik_desc": "Index of KOLO system rulebooks, version 5.2.1",
     "rb": {
       "kolo-sistem": {
         "naziv": "Rulebook on the KOLO System",
@@ -1903,13 +1905,13 @@
     "k1_opis": "Email, nickname and password. No documents are needed. On the Marketplace and in exchange others see you by your nickname, and you enter your name, phone and place only if you want to.",
     "k1_detalj": "about a minute",
     "k2_naslov": "What you can do straight away",
-    "k2_opis": "You immediately see all listings on the Marketplace and post your own, offering or looking for something. You write in the Chat room and to advertisers about their listings, and you receive and transfer POEN. Listing contacts, programmes, procurements and vouchers open up once you join the Kolo.",
+    "k2_opis": "You immediately see all listings on the Marketplace and post your own, offering or looking for something. You write in the Chat room and to advertisers about their listings, receive and transfer POEN and take vouchers. Listing contacts, programmes and procurements open up once you join the Kolo.",
     "k2_detalj": "before entering the Kolo",
     "k3_naslov": "Entering the Kolo",
     "k3_opis": "A Kolo member who knows you personally confirms that you are a real person, and you become a Kolo member. You can also be brought in by an acquaintance who was brought in themselves, and then you are a member without confirmation until a Kolo member who knows you personally confirms you. If you don't know anyone, choose “I'd like someone to call me” and a Kolo member will call you and, after the conversation, can bring you in.\n1,000 POEN is noted for you and for the person who confirmed you or brought you in, and it is recorded when you make your first contribution.",
     "k3_detalj": "in the Kolo right away · 1,000 POEN with your first contribution",
     "k4_naslov": "Exchange and contribution",
-    "k4_opis": "In the Kolo you see listing contacts, write without a daily limit and apply for programmes, procurements, vouchers and the cooperative in your place. You bring people you know personally into the Kolo, and as a Kolo member you also confirm them and call those who want someone to call them.",
+    "k4_opis": "In the Kolo you see listing contacts, write without a daily limit and apply for programmes, procurements and the cooperative in your place. You bring people you know personally into the Kolo, and as a Kolo member you also confirm them and call those who want someone to call them.",
     "k4_detalj": "in the Kolo",
     "k5_naslov": "A vote in the system",
     "k5_opis": "A Kolo member who enters ZRNO becomes a Kolo keeper and gets a vote in the Upper Kolo, which adopts proposals on the rules of the system. ZRNO and the Upper Kolo switch on when the community records 1,000,000 POEN of contribution.",
@@ -4316,7 +4318,6 @@
     "uvod": "Sponsors give goods and services without compensation to those who take a voucher. Take a voucher and show it to the sponsor when you receive the goods or service.",
     "zaglavlje_dostupno": "available",
     "zaglavlje_moji": "you have",
-    "zakljucano": "Vouchers are taken by those in the Kolo.",
     "ucitavanje": "Loading…",
     "greska": "Something went wrong. Try again.",
     "davalac_mesto": "{davalac} · {mesto}",
@@ -4461,16 +4462,15 @@
     "osnov_donacija": "The Foundation has established receipt of your donation.",
     "osnov_pokroviteljstvo": "The Foundation has established receipt of the sponsorship under your application.",
     "osnov_gazdinstvo_rpg": "You have registered a farm as its holder.",
-    "obavestenje": "The Kolo member who calls will also see whether the same number or name is listed with another account. They never ask for money, a password or a code from your phone; anyone who asks for that is not calling on behalf of the system.",
     "mesto": "Place",
     "mesto_placeholder": "e.g. Sombor",
-    "opis": "What you do",
-    "opis_placeholder": "Briefly, what you offer or are looking for",
+    "opis": "What you offer or are looking for",
+    "opis_placeholder": "e.g. I make jam, I need help in the garden",
     "dostupnost": "When you are available for a conversation",
     "dostupnost_placeholder": "e.g. weekdays after 5 pm",
     "neobavezno": "optional",
     "telefon": "Phone number",
-    "pristanak": "I agree to be on the call list. A Kolo member will call me and will see my first and last name and phone number, only while the call is open with them, and whether the same number or the same name is listed with another account, together with that account's place. Only Kolo members see the list. The Foundation records which Kolo member opened my details. My first and last name, place and number stay with my account for as long as it exists and are compared with other accounts. The details on the list are deleted when I am brought into the Kolo or confirmed, when I withdraw consent, or when my user status ends.",
+    "pristanak": "I agree to be on the call list. A Kolo member will call me and will see my first and last name and phone number, only while the call is open with them, and whether the same number or the same name is listed with another account, together with that account's place. The Kolo member who calls never asks for money, a password or a code from the phone; anyone who asks for that is not calling on behalf of the system. Only Kolo members see the list. The Foundation records which Kolo member opened my details; only the administrator team sees that record, it is kept for as long as my account exists, and I receive it on request sent to privatnost@ekolo.rs. My first and last name, place and phone number stay with my account for as long as it exists and are compared with other accounts to prevent multiple accounts; I can change the place and number, but not delete them. The details on the list (what I offer or am looking for, when I am available) are deleted when I am brought into the Kolo or confirmed, when I withdraw consent, or when my user status ends. Getting on the list does not confirm reality.",
     "dugme_posalji": "I'd like someone to call me",
     "dugme_izmeni": "Save changes",
     "dugme_povuci": "Withdraw consent",
@@ -4480,15 +4480,14 @@
     "greska": "Not saved. Try again.",
     "naslov_potvrda": "I'd like someone to call me for confirmation",
     "uvod_potvrda": "A Kolo keeper will call you and, after the conversation, can confirm you.",
-    "obavestenje_potvrda": "The Kolo keeper who calls will also see whether the same number or name is listed with another account. They never ask for money, a password or a code from your phone; anyone who asks for that is not calling on behalf of the system.",
-    "pristanak_potvrda": "I agree to be on the call list for confirmation. A Kolo keeper will call me and will see my first and last name and phone number, only while the call is open with them, and whether the same number or the same name is listed with another account, together with that account's place. Only Kolo keepers see my request. The Foundation records which Kolo keeper opened my details. My first and last name, place and number stay with my account for as long as it exists and are compared with other accounts. The details on the list are deleted when I am confirmed or when I withdraw consent.",
+    "pristanak_potvrda": "I agree to be on the call list for confirmation. A Kolo keeper will call me and will see my first and last name and phone number, only while the call is open with them, and whether the same number or the same name is listed with another account, together with that account's place. The Kolo keeper who calls never asks for money, a password or a code from the phone; anyone who asks for that is not calling on behalf of the system. Only Kolo keepers see my request. The Foundation records which Kolo keeper opened my details; only the administrator team sees that record, it is kept for as long as my account exists, and I receive it on request sent to privatnost@ekolo.rs. My first and last name, place and phone number stay with my account for as long as it exists and are compared with other accounts to prevent multiple accounts; I can change the place and number, but not delete them. The details on the list are deleted when I am confirmed, when I withdraw consent, or when my user status ends. The conversation is not in itself a confirmation.",
     "poslat_potvrda": "Kolo keepers have been notified.",
     "ime_prezime": "First and last name",
     "ime_prezime_opis": "Entered once.",
     "ime_prezime_upisano": "Already entered with your account.",
     "greska_ime": "Enter your first and last name.",
     "greska_mesto": "Choose a place from the list.",
-    "greska_opis": "Write briefly what you do.",
+    "greska_opis": "Write briefly what you offer or are looking for.",
     "greska_dostupnost": "Write when you are available for a conversation.",
     "greska_telefon": "Enter a valid phone number.",
     "pristanak_naslov": "I agree that a Kolo member may call me and, in doing so, see my first and last name and phone number.",
@@ -4497,8 +4496,8 @@
     "izmeni_podatke": "Edit details",
     "vise_naslov": "What you should know",
     "vise_stvarnost": "The list does not confirm reality and is not a condition for anything you have already done.",
-    "vise_vidi": "Your name and number are seen only by whoever opens them, while the call is open, and the Foundation records who opened them.",
-    "vise_profil": "Your name, place and number stay with your account and are not shown on your public profile unless you turn that on yourself. You can change the number, but not delete it.",
+    "vise_vidi": "The name and number from the list are seen only by the Kolo member who opens them, and only briefly, and the Foundation records who opened them.",
+    "vise_profil": "On your profile your place is shown, and your name and number only if you turn them on yourself. You can change the number, but not delete it.",
     "vise_ime": "The name can later be corrected only through a “Data correction” complaint."
   },
   "spisak": {
@@ -4520,7 +4519,7 @@
     "nazove_naslov": "I'd like someone to call me",
     "nazove_opis": "Don't know anyone in the Kolo? Leave your number and a Kolo member will call you.",
     "nazove_vise_naslov": "What you should know",
-    "nazove_vise_podaci": "The number is used only for this conversation.",
+    "nazove_vise_podaci": "The number is used only for this conversation and for comparison with other accounts.",
     "nazove_vise_posle": "The conversation is not a confirmation. After it, a Kolo member can bring you into the Kolo.",
     "nazove_vise_posle_potvrda": "The conversation is not a confirmation. After it, a Kolo keeper can confirm you.",
     "nazove_na_spisku": "You are on the call list. Number left: {telefon}",
@@ -4535,7 +4534,7 @@
     "nazove_dugme": "I'd like someone to call me",
     "nazove_izmeni": "Edit details",
     "nazove_povuci": "Withdraw consent",
-    "nazove_povucen": "Consent has been withdrawn and the number deleted.",
+    "nazove_povucen": "Consent withdrawn; you are no longer on the list.",
     "nazove_greska": "That didn't work. Try again.",
     "nazove_potvrda_naslov": "I'd like someone to call me for confirmation",
     "nazove_potvrda_opis": "If no one in the Kolo knows you personally, after 30 days in the Kolo a Kolo keeper can call you and confirm you.",

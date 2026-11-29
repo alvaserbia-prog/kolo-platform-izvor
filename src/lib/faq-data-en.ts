@@ -107,7 +107,7 @@ It is best to meet in person and carry out the exchange face to face. That lower
 
 Every listing must have a title, a description, a photograph, a category and a place. There is no prescribed minimum length — write as much as it takes for a person to understand what you are offering.
 
-Even before entering the Kolo you write in the Chat Room, reply to those who get in touch with you, receive and re-register POEN, and write to an advertiser yourself about their listing, up to three new conversations a day.
+Even before entering the Kolo you write in the Chat Room, reply to those who get in touch with you, receive and re-register POEN, take vouchers, and write to an advertiser yourself about their listing, up to three new conversations a day.
 
 Once you enter the Kolo, even as a member without confirmation, the following opens up:
 
@@ -115,7 +115,7 @@ Once you enter the Kolo, even as a member without confirmation, the following op
 
 • the contact phone number on a listing and the full view of the record, with pseudonyms
 
-• programmes, procurement, vouchers, cooperatives and recording ZRNO
+• programmes, procurement, cooperatives and recording ZRNO
 
 Confirmation as a Kolo member adds confirming others, the list of those who want someone to call them, confirming the existence of a child and that the conditions for a programme are met, recommendations, activating ZRNO and the vote in the Upper Kolo.`,
       },
@@ -128,13 +128,13 @@ Confirmation as a Kolo member adds confirming others, the list of those who want
       {
         id: 7,
         pitanje: `How do I join the Kolo and what do I get from it?`,
-        odgovor: `Joining the Kolo is not mandatory: even without it you post listings, write in the Chat room and transfer POEN. The Kolo opens what requires a known person to stand behind the account.
+        odgovor: `Joining the Kolo is not mandatory: even without it you post listings, write in the Chat room, transfer POEN and take vouchers. The Kolo opens what requires a known person to stand behind the account.
 
 There are two ways in. A Kolo member who knows you personally confirms that you are a real person, and you become a Kolo member. Or you are brought in by an acquaintance who was brought in themselves, or by a Kolo member after a phone conversation, and then you are a member without confirmation. In both cases you show or read out your code. No documents are required.
 
 A member without confirmation is later confirmed by a Kolo member who knows them personally. If there is no such person, after 30 days in the Kolo, and if they meet the conditions, they can choose “I'd like someone to call me for confirmation”, and after the conversation a Kolo keeper confirms them. Once you become a Kolo member, you get a list of those you brought in and the person who brought you in, and from it you confirm those you know personally.
 
-Joining opens listing contacts, conversation without a daily limit, programmes, the cooperative, procurements, vouchers and entering ZRNO. 1,000 POEN is noted for you and for the person who confirmed you or brought you in, and it is recorded when you make your first contribution.`,
+Joining opens listing contacts, conversation without a daily limit, programmes, the cooperative, procurements and entering ZRNO. 1,000 POEN is noted for you and for the person who confirmed you or brought you in, and it is recorded when you make your first contribution.`,
       },
       {
         id: 118,

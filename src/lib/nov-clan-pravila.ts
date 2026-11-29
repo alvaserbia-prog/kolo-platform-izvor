@@ -98,7 +98,7 @@ export function proveriZahtev(u: UnosZahteva): Provera {
     };
   if (!procitajImePrezime(u.imePrezime).ok) return { ok: false, razlog: "Upiši ime i prezime.", status: 400 };
   if (!u.mesto) return { ok: false, razlog: "Izaberi mesto iz spiska.", status: 400 };
-  if (zahtev && !u.opis.trim()) return { ok: false, razlog: "Napiši ukratko čime se baviš.", status: 400 };
+  if (zahtev && !u.opis.trim()) return { ok: false, razlog: "Napiši ukratko šta nudiš ili tražiš.", status: 400 };
   if (u.opis.length > MAX_OPIS_ZAHTEVA)
     return { ok: false, razlog: `Opis može imati najviše ${MAX_OPIS_ZAHTEVA} znakova.`, status: 400 };
   if ((zahtev || radiPotvrde) && !u.dostupnost.trim())

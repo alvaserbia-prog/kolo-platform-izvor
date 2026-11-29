@@ -50,8 +50,11 @@ function formatPreostalo(sekundi: number): string {
 export default function MojQrKod({
   zaClanaBezPotvrde = false,
   uProzoru = false,
+  onZatvori,
 }: {
   zaClanaBezPotvrde?: boolean;
+  /** U prozoru: „Zatvori" na kartici uspeha zatvara i prozor (inače bi ostao otvoren posle osvežavanja). */
+  onZatvori?: () => void;
   /** U prozoru („Pokaži svoj kod" iz zaglavlja Potvrda): kod se pravi odmah, bez kartice i naslova (naslov nosi prozor). */
   uProzoru?: boolean;
 } = {}) {
@@ -177,6 +180,7 @@ export default function MojQrKod({
           tekst: t("qr_uspeh_zatvori"),
           onKlik: async () => {
             if (osveziRef.current) await osveziRef.current;
+            onZatvori?.();
             router.refresh();
           },
         }}
@@ -197,6 +201,11 @@ export default function MojQrKod({
         </>
       )}
 
+      {uProzoru && (
+        <p className="text-sm text-kolo-muted">
+          {zaClanaBezPotvrde ? t("qr_uputstvo_prozor_bez_potvrde") : t("qr_uputstvo_prozor")}
+        </p>
+      )}
       {!token && uProzoru && !error && <p className="text-sm text-kolo-muted">{t("qr_generisem")}</p>}
 
       {token && !istekao && (

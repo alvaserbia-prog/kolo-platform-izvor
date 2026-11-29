@@ -4,7 +4,6 @@ import { useCallback, useEffect, useMemo, useState, type ReactNode } from "react
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { useSession } from "next-auth/react";
 import { useTranslations, useLocale } from "next-intl";
 import { intlTag } from "@/lib/format";
 import { koordinateZaMesto, udaljenostKm, type Koordinate } from "@/lib/udaljenost";
@@ -23,7 +22,6 @@ import Segmenti from "@/components/ui/Segmenti";
 import PraznoStanje from "@/components/ui/PraznoStanje";
 import { useDijalog } from "@/components/ui/Dijalog";
 import Ucitavanje from "@/components/ui/Ucitavanje";
-import ZakljucanModul from "@/components/ui/ZakljucanModul";
 import SklopivaIzjava from "@/components/SklopivaIzjava";
 import VauceriPrograma from "@/components/lanac/VauceriPrograma";
 
@@ -117,11 +115,8 @@ export default function VauceriKlijent({ mojaLokacija = null }: { mojaLokacija?:
   const [blizu, setBlizu] = useState(false);
   const [prethodnaPoseta, setPrethodnaPoseta] = useState<number | null>(null);
   const upisFilter = useSearchParams().get("upis");
-  // Vaučere uzima ko je u Kolu (član bez potvrde ima isto pravo kao član Kola).
-  // Ekran samo kaže unapred; odlučuje ruta `/api/vauceri/ugovor/[id]/uzmi`.
-  // Dečji nalog ima sopstvena pravila, pa mu se obrazac zaključanog modula ne prikazuje.
-  const { data: sesija } = useSession();
-  const zakljucano = Boolean(sesija?.user && !sesija.user.maloletan && !sesija.user.verified);
+  // Vaučer uzima svaki punoletni korisnik koji ima dovoljno POEN-a, i kad nije u Kolu
+  // (set 5.2.1, odluka vlasnika 29.11.2026); odlučuje ruta `/api/vauceri/ugovor/[id]/uzmi`.
 
   const ucitaj = useCallback(async () => {
     try {
@@ -230,7 +225,6 @@ export default function VauceriKlijent({ mojaLokacija = null }: { mojaLokacija?:
         ]}
       />
 
-      {zakljucano && <ZakljucanModul poruka={t("zakljucano")} />}
 
       {poruka && (
         <Obavestenje vrsta={poruka.ok ? "uspeh" : "greska"}>
@@ -425,9 +419,6 @@ export default function VauceriKlijent({ mojaLokacija = null }: { mojaLokacija?:
 
           <p className="text-sm text-kolo-text">{t("tacka_najvise_dva")}</p>
 
-          {zakljucano ? (
-            <ZakljucanModul poruka={t("zakljucano")} />
-          ) : (
           <div className="space-y-3 border-t border-kolo-border pt-4">
             <SklopivaIzjava
               naslov={t("izjava_nepovezan_naslov")}
@@ -456,7 +447,6 @@ export default function VauceriKlijent({ mojaLokacija = null }: { mojaLokacija?:
               <p className="text-center text-xs text-kolo-muted">{t("uzmi_zakljucano")}</p>
             )}
           </div>
-          )}
         </Fioka>
       )}
 

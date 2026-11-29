@@ -37,6 +37,7 @@
  * spisku, a Fondacija obezbeđuje poziv u roku od tri dana (`rokPozivaUpisnika`).
  */
 import { after } from "next/server";
+import sr from "../../../messages/sr.json";
 import { prisma } from "@/lib/prisma";
 import {
   DonationStatus,
@@ -90,35 +91,19 @@ export class ZahtevGreska extends Error {
 
 /**
  * Tekst obaveštenja i pristanka koji se snima uz upis na spisak (ne generiše se
- * ponovo pri čitanju — CLAUDE.md pravilo 11). Imenuje ko zove, šta vidi, da se
- * beleži ko je podatke otvorio i kada se šta briše (čl. 9, 10 st. 4 i 12 st. 3).
+ * ponovo pri čitanju — CLAUDE.md pravilo 11). 🔴 Snima se BAŠ tekst koji čovek vidi u
+ * obrascu (`kontakt.pristanak` iz srpskog originala; odluka vlasnika 29.11.2026), pa se
+ * prikazani i snimljeni tekst ne mogu razići. Tekst imenuje ko zove, šta vidi uz oznaku
+ * iz čl. 13 st. 2, rečenicu protiv prevare, da se beleži ko je podatke otvorio i kada se
+ * šta briše (dokaz stvarnosti čl. 9, 10 st. 4 i 12 st. 3). Brana
+ * `p8-tekstovi-sajta-izvor.test.ts`.
  */
-export const PRISTANAK_ZAHTEVA =
-  "Saglasan sam da budem na spisku za poziv. Pozvaće me član Kola koji će videti moje " +
-  "ime i prezime i broj telefona, samo dok je poziv otvoren kod njega, i da li isti broj " +
-  "ili isto ime i prezime stoje uz drugi nalog, uz mesto tog naloga. Spisak vide samo " +
-  "članovi Kola. Fondacija beleži koji je član Kola moje podatke otvorio; taj zapis vidi " +
-  "samo administratorski tim, čuva se dok postoji moj nalog i dajem ga na zahtev upućen " +
-  "na privatnost@ekolo.rs. Ime i prezime, mesto i broj telefona ostaju uz moj nalog dok " +
-  "on postoji i porede se sa drugim nalozima radi sprečavanja višestrukih naloga; mesto " +
-  "i broj mogu da izmenim, ali ne i da obrišem. Podaci sa spiska (čime se bavim, kada sam " +
-  "dostupan) brišu se kad budem uveden u Kolo ili potvrđen, kad povučem pristanak ili kad " +
-  "mi prestane status učesnika. Dospeće na spisak ne potvrđuje stvarnost.";
+export const PRISTANAK_ZAHTEVA: string = sr.kontakt.pristanak;
 
 /**
  * Tekst pristanka za zahtev radi potvrde (čl. 8 st. 4, 16 st. 2): zove čuvar Kola.
  */
-export const PRISTANAK_ZAHTEVA_POTVRDA =
-  "Saglasan sam da budem na spisku za poziv radi potvrde. Pozvaće me čuvar Kola koji će " +
-  "videti moje ime i prezime i broj telefona, samo dok je poziv otvoren kod njega, i da li " +
-  "isti broj ili isto ime i prezime stoje uz drugi nalog, uz mesto tog naloga. Moj zahtev " +
-  "vide samo čuvari Kola. Fondacija beleži koji je čuvar Kola moje podatke otvorio; taj " +
-  "zapis vidi samo administratorski tim, čuva se dok postoji moj nalog i dajem ga na " +
-  "zahtev upućen na privatnost@ekolo.rs. Ime i prezime, mesto i broj telefona ostaju uz " +
-  "moj nalog dok on postoji i porede se sa drugim nalozima radi sprečavanja višestrukih " +
-  "naloga; mesto i broj mogu da izmenim, ali ne i da obrišem. Podaci sa spiska brišu se " +
-  "kad budem potvrđen, kad povučem pristanak ili kad mi prestane status učesnika. " +
-  "Razgovor sam po sebi nije potvrda.";
+export const PRISTANAK_ZAHTEVA_POTVRDA: string = sr.kontakt.pristanak_potvrda;
 
 /**
  * Uslov „član Kola koji sme da vidi spisak i otvori poziv" (tabela dozvola

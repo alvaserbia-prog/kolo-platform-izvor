@@ -107,7 +107,7 @@ Najbolje je da se nađete uživo i razmjenu obavite licem u lice. Tako rizik pad
 
 Svaki oglas mora imati naslov, opis, fotografiju, kategoriju i mjesto. Nema propisane najmanje duljine, piši onoliko koliko treba da čovjek razumije što nudiš.
 
-I prije ulaska u Kolo pišeš u Pričaonici, odgovaraš onima koji ti se jave, primaš i prepisuješ POEN i sam pišeš oglašivaču povodom njegovog oglasa, do tri nova razgovora dnevno.
+I prije ulaska u Kolo pišeš u Pričaonici, odgovaraš onima koji ti se jave, primaš i prepisuješ POEN, uzimaš vaučere i sam pišeš oglašivaču povodom njegovog oglasa, do tri nova razgovora dnevno.
 
 Kad uđeš u Kolo, makar i kao član bez potvrde, otvara ti se:
 
@@ -115,7 +115,7 @@ Kad uđeš u Kolo, makar i kao član bez potvrde, otvara ti se:
 
 • kontakt telefon s oglasa i pun pregled evidencije, s pseudonimima
 
-• programi, nabave, vaučeri, zadruga i upis ZRNA
+• programi, nabave, zadruga i upis ZRNA
 
 Potvrda člana Kola dodaje još potvrđivanje drugih, popis onih koji žele da ih netko nazove, potvrdu postojanja djeteta i ispunjenosti uvjeta za program, preporuku, aktiviranje ZRNA i glas u Gornjem Kolu.`,
       },
@@ -128,13 +128,13 @@ Potvrda člana Kola dodaje još potvrđivanje drugih, popis onih koji žele da i
       {
         id: 7,
         pitanje: `Kako ulazim u Kolo i što time dobivam?`,
-        odgovor: `Ulazak u Kolo nije obvezan: i bez njega objavljuješ oglase, pišeš u Pričaonici i prepisuješ POEN. Kolo otvara ono što traži da iza računa stoji poznat čovjek.
+        odgovor: `Ulazak u Kolo nije obvezan: i bez njega objavljuješ oglase, pišeš u Pričaonici, prepisuješ POEN i uzimaš vaučere. Kolo otvara ono što traži da iza računa stoji poznat čovjek.
 
 Ulazi se na dva načina. Član Kola koji te osobno poznaje potvrdi da si stvarna osoba i postaješ član Kola. Ili te uvede poznanik koji je i sam uveden, odnosno član Kola nakon razgovora telefonom, i tada si član bez potvrde. U oba slučaja pokažeš ili izdiktiraš svoj kod. Dokumenti se ne traže.
 
 Člana bez potvrde kasnije potvrđuje član Kola koji ga osobno poznaje. Ako takvog nema, nakon 30 dana u Kolu, ako ispunjava uvjete, može odabrati „Želim da me netko nazove radi potvrde“, pa ga nakon razgovora potvrđuje čuvar Kola. Kad postaneš član Kola, dobivaš popis onih koje si uveo i onoga tko je tebe uveo, i s njega potvrđuješ one koje osobno poznaješ.
 
-Ulazak otvara kontakt s oglasa, razgovor bez dnevnog ograničenja, programe, zadrugu, nabave, vaučere i upis ZRNA. Tebi i onome tko te potvrdio ili uveo bilježi se po 1.000 POENA, a evidentira se kad ostvariš prvi doprinos.`,
+Ulazak otvara kontakt s oglasa, razgovor bez dnevnog ograničenja, programe, zadrugu, nabave i upis ZRNA. Tebi i onome tko te potvrdio ili uveo bilježi se po 1.000 POENA, a evidentira se kad ostvariš prvi doprinos.`,
       },
       {
         id: 118,

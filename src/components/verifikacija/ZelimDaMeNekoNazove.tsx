@@ -30,21 +30,26 @@ export function StanjeNaSpisku({
   od,
   radiPotvrde = false,
   upisnikZrna = false,
+  className = "text-sm text-kolo-text",
 }: {
   od: string;
   radiPotvrde?: boolean;
   upisnikZrna?: boolean;
+  /** Boja i veličina teksta; u zelenom zaglavlju Potvrda tekst je beo. */
+  className?: string;
 }) {
   const t = useTranslations("spisak");
   const locale = useLocale();
   const pocetak = new Date(od);
   const rok = rokPoziva(pocetak, upisnikZrna);
-  const datum = (d: Date) => d.toLocaleDateString(intlTag(locale), { timeZone: "Europe/Belgrade" });
+  // Srpski zapis datuma već završava tačkom („29. 11. 2026."), a rečenica posle datuma
+  // stavlja svoju — bez skidanja bile bi dve.
+  const datum = (d: Date) => d.toLocaleDateString(intlTag(locale), { timeZone: "Europe/Belgrade" }).replace(/\.$/, "");
   const prosao = rok.getTime() < Date.now();
   const kljuc = prosao
     ? radiPotvrde ? "na_spisku_rok_prosao_potvrda" : "na_spisku_rok_prosao"
     : radiPotvrde ? "na_spisku_od_potvrda" : "na_spisku_od";
-  return <p className="text-sm text-kolo-text">{t(kljuc, { od: datum(pocetak), rok: datum(rok) })}</p>;
+  return <p className={className}>{t(kljuc, { od: datum(pocetak), rok: datum(rok) })}</p>;
 }
 
 /**
@@ -106,12 +111,14 @@ export default function ZelimDaMeNekoNazove({
 
   return (
     <Kartica id="nazove" className="space-y-3 scroll-mt-20">
-      <NaslovSekcije opis={radiPotvrde ? t("nazove_potvrda_opis") : t("nazove_opis")}>
+      {/* Kad je već na spisku, uvod se ne ponavlja, a „Na spisku si od … do …" stoji u
+          zelenom zaglavlju Potvrda (odluka vlasnika 29.11.2026), pa ga kartica ne ponavlja. */}
+      <NaslovSekcije opis={moj ? undefined : radiPotvrde ? t("nazove_potvrda_opis") : t("nazove_opis")}>
         {radiPotvrde ? t("nazove_potvrda_naslov") : t("nazove_naslov")}
       </NaslovSekcije>
       {/* 🔴 Obaveštenje pre ulaska (dokaz stvarnosti čl. 9 st. 1: ko zove, šta vidi, da
           se beleži ko je otvorio, rečenica protiv prevare) daje obrazac na
-          `/kontaktiraj-nas` (`kontakt.obavestenje`, uz pristanak), jedini ulaz na spisak;
+          `/kontaktiraj-nas` (pun tekst pristanka `kontakt.pristanak`), jedini ulaz na spisak;
           ova kartica nosi samo uvod, „Dok čekaš" i „Šta treba da znaš" (odluka vlasnika
           29.11.2026). Brana `p8-tekstovi-sajta-izvor.test.ts`. */}
       {zakljucano && (
@@ -124,10 +131,7 @@ export default function ZelimDaMeNekoNazove({
 
       {moj ? (
         <div className="space-y-2 rounded-kontrola bg-kolo-green-50 px-4 py-3">
-          {moj.createdAt && (
-            <StanjeNaSpisku od={moj.createdAt} radiPotvrde={radiPotvrde} upisnikZrna={moj.upisnikZrna} />
-          )}
-          <p className="text-sm text-kolo-muted">{t("nazove_ostavljen_broj", { telefon: moj.telefon })}</p>
+          <p className="text-sm text-kolo-text">{t("nazove_ostavljen_broj", { telefon: moj.telefon })}</p>
           <div className="flex flex-wrap gap-2">
             {/* `izmena=1` otvara obrazac odmah — na `/kontaktiraj-nas` je inače sklopljen
                 ispod iste kartice stanja. */}

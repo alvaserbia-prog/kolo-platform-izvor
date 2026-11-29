@@ -824,11 +824,11 @@
     "krug_korisnik_naziv": "Korisnik",
     "krug_korisnik_opis": "još izvan Kola",
     "krug_korisnik_ulaz": "U ovaj krug ulazi se otvaranjem računa.",
-    "krug_korisnik_otvara": "Objavljuje oglase, javlja se oglašivačima, prenosi POEN, donira i može postati pokrovitelj.",
+    "krug_korisnik_otvara": "Objavljuje oglase, javlja se oglašivačima, prenosi POEN, uzima vaučere, donira i može postati pokrovitelj.",
     "krug_bez_potvrde_naziv": "Član bez potvrde",
     "krug_bez_potvrde_opis": "uveden u Kolo",
     "krug_bez_potvrde_ulaz": "U ovaj krug korisnika uvodi član bez potvrde koji ga osobno poznaje ili član Kola nakon razgovora telefonom.",
-    "krug_bez_potvrde_otvara": "Vidi cijelu evidenciju, sudjeluje u programima podrške, nabavama i zadacima zajednice, uzima vaučere i uvodi poznanike u Kolo. Od Faze 2 može i upisati ZRNO, ali čuvar postaje tek nakon potvrde.",
+    "krug_bez_potvrde_otvara": "Vidi cijelu evidenciju, sudjeluje u programima podrške, nabavama i zadacima zajednice i uvodi poznanike u Kolo. Od Faze 2 može i upisati ZRNO, ali čuvar postaje tek nakon potvrde.",
     "krug_clan_naziv": "Član Kola",
     "krug_clan_opis": "potvrđen",
     "krug_clan_ulaz": "U ovaj krug ulazi onaj koga potvrdi član Kola koji ga osobno poznaje, a ako takvog nema, nakon {dana} dana u Kolu i čuvar Kola, nakon razgovora telefonom.",
@@ -843,7 +843,9 @@
     "krug_korisnik_ko": "Svatko tko ima račun, a još nije u Kolu.",
     "krug_bez_potvrde_ko": "Svatko tko je uveden u Kolo, a još nije potvrđen.",
     "krug_clan_ko": "Svatko tko je potvrđen, a ne samo uveden u Kolo.",
-    "krug_cuvar_ko": "Član Kola koji je upisao ZRNO. Prvi čuvari su osnivači, a ostali to mogu postati od Faze 2."
+    "krug_cuvar_ko": "Član Kola koji je upisao ZRNO. Prvi čuvari su osnivači, a ostali to mogu postati od Faze 2.",
+    "qr_uputstvo_prozor": "Neka netko tko te osobno poznaje skenira QR ili unese šesteroznamenkasti broj.",
+    "qr_uputstvo_prozor_bez_potvrde": "Pokaži kod članu Kola koji te osobno poznaje, da te potvrdi."
   },
   "profil": {
     "podesavanja_deteta": "Postavke djeteta",
@@ -1399,11 +1401,11 @@
     "otvoriDokument": "Otvori dokument →",
     "uslovi": {
       "naslov": "Uvjeti korištenja KOLO platforme",
-      "ver": "5.1.7"
+      "ver": "5.2.1"
     },
     "privatnost": {
       "naslov": "Politika privatnosti KOLO platforme",
-      "ver": "5.1.7"
+      "ver": "5.2.1"
     },
     "statut": {
       "naslov": "Statut KOLO Zaklade",
@@ -1411,11 +1413,11 @@
     },
     "dpia": {
       "naslov": "DPIA. Procjena učinka na zaštitu osobnih podataka",
-      "ver": "5.1.7"
+      "ver": "5.2.1"
     },
     "radnjeObrade": {
       "naslov": "Registar radnji obrade osobnih podataka",
-      "ver": "5.1.7"
+      "ver": "5.2.1"
     },
     "rizici": {
       "naslov": "Izjava o prihvaćanju rizika",
@@ -1423,11 +1425,11 @@
     },
     "whitepaper": {
       "naslov": "KOLO Whitepaper",
-      "ver": "5.2.0"
+      "ver": "5.2.1"
     },
     "pravilnik": {
       "naslov": "Pravilnici KOLO sustava",
-      "ver": "5.1.8",
+      "ver": "5.2.1",
       "sviPravilnici": "← Svi pravilnici",
       "pravilnici": "Pravilnici"
     },
@@ -1448,21 +1450,21 @@
       "odluke": "Odluke Zaklade"
     },
     "meta_uslovi_title": "Uvjeti korištenja · KOLO",
-    "meta_uslovi_desc": "Uvjeti korištenja KOLO platforme, verzija 5.1.7",
+    "meta_uslovi_desc": "Uvjeti korištenja KOLO platforme, verzija 5.2.1",
     "meta_privatnost_title": "Politika privatnosti · KOLO",
-    "meta_privatnost_desc": "Politika privatnosti KOLO platforme, verzija 5.1.7",
+    "meta_privatnost_desc": "Politika privatnosti KOLO platforme, verzija 5.2.1",
     "meta_statut_title": "Statut KOLO Zaklade · KOLO",
     "meta_statut_desc": "Statut KOLO Zaklade, verzija 4.1",
     "meta_dpia_title": "DPIA · KOLO",
-    "meta_dpia_desc": "Procjena učinka na zaštitu osobnih podataka, verzija 5.1.7",
+    "meta_dpia_desc": "Procjena učinka na zaštitu osobnih podataka, verzija 5.2.1",
     "meta_radnje_title": "Registar radnji obrade · KOLO",
-    "meta_radnje_desc": "Registar radnji obrade osobnih podataka, verzija 5.1.7",
+    "meta_radnje_desc": "Registar radnji obrade osobnih podataka, verzija 5.2.1",
     "meta_rizici_title": "Izjava o prihvaćanju rizika · KOLO",
     "meta_rizici_desc": "Izjava o prihvaćanju rizika sudjelovanja u KOLO sustavu, verzija 5.1.7",
     "meta_whitepaper_title": "Whitepaper · KOLO",
-    "meta_whitepaper_desc": "KOLO Whitepaper, verzija 5.2.0",
+    "meta_whitepaper_desc": "KOLO Whitepaper, verzija 5.2.1",
     "meta_pravilnik_title": "Pravilnici KOLO sustava · KOLO",
-    "meta_pravilnik_desc": "Indeks pravilnika KOLO sustava, verzija 5.1.8",
+    "meta_pravilnik_desc": "Indeks pravilnika KOLO sustava, verzija 5.2.1",
     "rb": {
       "kolo-sistem": {
         "naziv": "Pravilnik o KOLO sustavu",
@@ -1903,13 +1905,13 @@
     "k1_opis": "E-mail, nadimak i lozinka. Dokumenti nisu potrebni. Na Pijaci i u razmjeni drugi te vide pod nadimkom, a ime, telefon i mjesto upisuješ samo ako želiš.",
     "k1_detalj": "oko minutu",
     "k2_naslov": "Što možeš odmah",
-    "k2_opis": "Odmah vidiš sve oglase na Pijaci i objavljuješ svoje, kojima nudiš ili tražiš. Pišeš u Pričaonici i oglašivačima povodom njihovih oglasa, primaš i prepisuješ POEN. Kontakt s oglasa, programi, nabave i vaučeri otvaraju ti se kad uđeš u Kolo.",
+    "k2_opis": "Odmah vidiš sve oglase na Pijaci i objavljuješ svoje, kojima nudiš ili tražiš. Pišeš u Pričaonici i oglašivačima povodom njihovih oglasa, primaš i prepisuješ POEN i uzimaš vaučere. Kontakt s oglasa, programi i nabave otvaraju ti se kad uđeš u Kolo.",
     "k2_detalj": "prije ulaska u Kolo",
     "k3_naslov": "Ulazak u Kolo",
     "k3_opis": "Član Kola koji te osobno poznaje potvrdi da si stvarna osoba i postaješ član Kola. Može te uvesti i poznanik koji je i sam uveden, i tada si član bez potvrde, dok te ne potvrdi član Kola koji te osobno poznaje. Ako ne poznaješ nikoga, odaberi „Želim da me netko nazove“, pa će te nazvati član Kola, koji nakon razgovora može te uvesti.\nTebi i onome tko te potvrdio ili uveo bilježi se po 1.000 POENA, a evidentira se kad ostvariš prvi doprinos.",
     "k3_detalj": "u Kolu odmah · 1.000 POENA uz prvi doprinos",
     "k4_naslov": "Razmjena i doprinos",
-    "k4_opis": "U Kolu vidiš kontakt s oglasa, pišeš bez dnevnog ograničenja i prijavljuješ se za programe, nabave, vaučere i zadrugu u svom mjestu. Ljude koje osobno poznaješ uvodiš u Kolo, a kao član Kola ih i potvrđuješ i javljaš se onima koji žele da ih netko nazove.",
+    "k4_opis": "U Kolu vidiš kontakt s oglasa, pišeš bez dnevnog ograničenja i prijavljuješ se za programe, nabave i zadrugu u svom mjestu. Ljude koje osobno poznaješ uvodiš u Kolo, a kao član Kola ih i potvrđuješ i javljaš se onima koji žele da ih netko nazove.",
     "k4_detalj": "u Kolu",
     "k5_naslov": "Glas u sustavu",
     "k5_opis": "Član Kola koji upiše ZRNO postaje čuvar Kola i dobiva glas u Gornjem Kolu, koje utvrđuje prijedloge o pravilima sustava. ZRNO i Gornje Kolo uključuju se kad zajednica evidentira 1.000.000 POENA doprinosa.",
@@ -4316,7 +4318,6 @@
     "uvod": "Pokrovitelji daju dobra bez naknade onima koji uzmu vaučer. Uzmi vaučer i pokaži ga pokrovitelju pri preuzimanju dobra.",
     "zaglavlje_dostupno": "dostupno",
     "zaglavlje_moji": "imaš",
-    "zakljucano": "Vaučere uzima tko je u Kolu.",
     "ucitavanje": "Učitavanje…",
     "greska": "Došlo je do pogreške. Pokušaj ponovno.",
     "davalac_mesto": "{davalac} · {mesto}",
@@ -4461,16 +4462,15 @@
     "osnov_donacija": "Zaklada je utvrdila primitak tvoje donacije.",
     "osnov_pokroviteljstvo": "Zaklada je utvrdila primitak pokroviteljstva po tvojoj prijavi.",
     "osnov_gazdinstvo_rpg": "Podnio si prijavu gospodarstva kao nositelj.",
-    "obavestenje": "Član Kola koji zove vidjet će i stoje li isti broj ili ime uz drugi račun. On nikada ne traži novac, lozinku ni kod s telefona; tko to traži, ne zove u ime sustava.",
     "mesto": "Mjesto",
     "mesto_placeholder": "npr. Sombor",
-    "opis": "Čime se baviš",
-    "opis_placeholder": "Ukratko, što nudiš ili tražiš",
+    "opis": "Što nudiš ili tražiš",
+    "opis_placeholder": "npr. radim pekmez, tražim pomoć u vrtu",
     "dostupnost": "Kada si dostupan za razgovor",
     "dostupnost_placeholder": "npr. radnim danima nakon 17 h",
     "neobavezno": "nije obvezno",
     "telefon": "Broj telefona",
-    "pristanak": "Suglasan sam da budem na popisu za poziv. Nazvat će me član Kola koji će vidjeti moje ime i prezime i broj telefona, samo dok je poziv otvoren kod njega, te stoje li isti broj ili isto ime uz drugi račun, uz mjesto tog računa. Popis vide samo članovi Kola. Zaklada bilježi koji je član Kola otvorio moje podatke. Ime i prezime, mjesto i broj ostaju uz moj račun dok on postoji i uspoređuju se s drugim računima. Podaci s popisa brišu se kad budem uveden u Kolo ili potvrđen, kad povučem privolu ili kad mi prestane status korisnika.",
+    "pristanak": "Suglasan sam da budem na popisu za poziv. Nazvat će me član Kola koji će vidjeti moje ime i prezime i broj telefona, samo dok je poziv otvoren kod njega, te stoje li isti broj ili isto ime uz drugi račun, uz mjesto tog računa. Član Kola koji zove nikada ne traži novac, lozinku ni kod s telefona; tko to traži, ne zove u ime sustava. Popis vide samo članovi Kola. Zaklada bilježi koji je član Kola otvorio moje podatke; taj zapis vidi samo administratorski tim, čuva se dok postoji moj račun, a dobivam ga na zahtjev upućen na privatnost@ekolo.rs. Ime i prezime, mjesto i broj telefona ostaju uz moj račun dok on postoji i uspoređuju se s drugim računima radi sprječavanja višestrukih računa; mjesto i broj mogu izmijeniti, ali ne i obrisati. Podaci s popisa (što nudim ili tražim, kada sam dostupan) brišu se kad budem uveden u Kolo ili potvrđen, kad povučem privolu ili kad mi prestane status korisnika. Dolazak na popis ne potvrđuje stvarnost.",
     "dugme_posalji": "Želim da me netko nazove",
     "dugme_izmeni": "Spremi izmjene",
     "dugme_povuci": "Povuci privolu",
@@ -4480,15 +4480,14 @@
     "greska": "Nije spremljeno. Pokušaj ponovno.",
     "naslov_potvrda": "Želim da me netko nazove radi potvrde",
     "uvod_potvrda": "Nazvat će te čuvar Kola i nakon razgovora može te potvrditi.",
-    "obavestenje_potvrda": "Čuvar Kola koji zove vidjet će i stoje li isti broj ili ime uz drugi račun. On nikada ne traži novac, lozinku ni kod s telefona; tko to traži, ne zove u ime sustava.",
-    "pristanak_potvrda": "Suglasan sam da budem na popisu za poziv radi potvrde. Nazvat će me čuvar Kola koji će vidjeti moje ime i prezime i broj telefona, samo dok je poziv otvoren kod njega, te stoje li isti broj ili isto ime uz drugi račun, uz mjesto tog računa. Moj zahtjev vide samo čuvari Kola. Zaklada bilježi koji je čuvar Kola otvorio moje podatke. Ime i prezime, mjesto i broj ostaju uz moj račun dok on postoji i uspoređuju se s drugim računima. Podaci s popisa brišu se kad budem potvrđen ili kad povučem privolu.",
+    "pristanak_potvrda": "Suglasan sam da budem na popisu za poziv radi potvrde. Nazvat će me čuvar Kola koji će vidjeti moje ime i prezime i broj telefona, samo dok je poziv otvoren kod njega, te stoje li isti broj ili isto ime uz drugi račun, uz mjesto tog računa. Čuvar Kola koji zove nikada ne traži novac, lozinku ni kod s telefona; tko to traži, ne zove u ime sustava. Moj zahtjev vide samo čuvari Kola. Zaklada bilježi koji je čuvar Kola otvorio moje podatke; taj zapis vidi samo administratorski tim, čuva se dok postoji moj račun, a dobivam ga na zahtjev upućen na privatnost@ekolo.rs. Ime i prezime, mjesto i broj telefona ostaju uz moj račun dok on postoji i uspoređuju se s drugim računima radi sprječavanja višestrukih računa; mjesto i broj mogu izmijeniti, ali ne i obrisati. Podaci s popisa brišu se kad budem potvrđen, kad povučem privolu ili kad mi prestane status korisnika. Razgovor sam po sebi nije potvrda.",
     "poslat_potvrda": "Čuvari Kola su obaviješteni.",
     "ime_prezime": "Ime i prezime",
     "ime_prezime_opis": "Upisuje se jednom.",
     "ime_prezime_upisano": "Već upisano uz tvoj račun.",
     "greska_ime": "Upiši ime i prezime.",
     "greska_mesto": "Odaberi mjesto s popisa.",
-    "greska_opis": "Napiši ukratko čime se baviš.",
+    "greska_opis": "Napiši ukratko što nudiš ili tražiš.",
     "greska_dostupnost": "Napiši kada si dostupan za razgovor.",
     "greska_telefon": "Upiši ispravan broj telefona.",
     "pristanak_naslov": "Suglasan sam da me nazove član Kola i da tada vidi moje ime i prezime i broj telefona.",
@@ -4497,8 +4496,8 @@
     "izmeni_podatke": "Izmijeni podatke",
     "vise_naslov": "Što trebaš znati",
     "vise_stvarnost": "Popis ne potvrđuje stvarnost i nije uvjet ni za što što si već učinio.",
-    "vise_vidi": "Ime i broj vidi samo onaj tko ih otvori, dok je poziv otvoren, a Zaklada bilježi tko ih je otvorio.",
-    "vise_profil": "Ime, mjesto i broj ostaju uz tvoj račun i ne vide se na javnom profilu, osim ako to sam uključiš. Broj možeš izmijeniti, ali ne i obrisati.",
+    "vise_vidi": "Ime i broj s popisa vidi samo član Kola koji ih otvori, i to kratko, a Zaklada bilježi tko ih je otvorio.",
+    "vise_profil": "Na profilu se mjesto prikazuje, a ime i broj samo ako ih sam uključiš. Broj možeš izmijeniti, ali ne i obrisati.",
     "vise_ime": "Ime se kasnije ispravlja samo prigovorom „Ispravak podatka”."
   },
   "spisak": {
@@ -4520,7 +4519,7 @@
     "nazove_naslov": "Želim da me netko nazove",
     "nazove_opis": "Ne poznaješ nikoga u Kolu? Ostavi broj i nazvat će te član Kola.",
     "nazove_vise_naslov": "Što trebaš znati",
-    "nazove_vise_podaci": "Broj se koristi samo za ovaj razgovor.",
+    "nazove_vise_podaci": "Broj služi samo za ovaj razgovor i usporedbu s drugim računima.",
     "nazove_vise_posle": "Razgovor nije potvrda. Nakon njega član Kola može te uvesti u Kolo.",
     "nazove_vise_posle_potvrda": "Razgovor nije potvrda. Nakon njega čuvar Kola može te potvrditi.",
     "nazove_na_spisku": "Na popisu si za poziv. Ostavljeni broj: {telefon}",
@@ -4535,7 +4534,7 @@
     "nazove_dugme": "Želim da me netko nazove",
     "nazove_izmeni": "Izmijeni podatke",
     "nazove_povuci": "Povuci privolu",
-    "nazove_povucen": "Privola je povučena, a broj obrisan.",
+    "nazove_povucen": "Privola je povučena i više nisi na popisu.",
     "nazove_greska": "Nije uspjelo. Pokušaj ponovno.",
     "nazove_potvrda_naslov": "Želim da me netko nazove radi potvrde",
     "nazove_potvrda_opis": "Ako te nitko u Kolu ne poznaje osobno, nakon 30 dana u Kolu može te nazvati čuvar Kola i potvrditi te.",

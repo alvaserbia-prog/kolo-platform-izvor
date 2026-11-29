@@ -38,7 +38,7 @@ export async function GET() {
     prisma.wallet.findUnique({ where: { userId: meId }, select: { balance: true } }),
     prisma.user.findUnique({
       where: { id: meId },
-      select: { avatar: true, vodicVidjenAt: true, maloletan: true },
+      select: { avatar: true, vodicVidjenAt: true, maloletan: true, zrnoStanje: { select: { slobodno: true, aktivno: true } } },
     }),
     prisma.poruka.count({
       where: {
@@ -99,5 +99,8 @@ export async function GET() {
     // roditelja (stanje `NA_CEKANJU`, deca čl. 5 st. 1 t. 1) nema Pričaonicu, oglase ni poruke.
     maloletan: user?.maloletan ?? false,
     stanjeDeteta: user?.maloletan ? await stanjeNaloga(meId) : null,
+    // Upisano ZRNO (i zamrznuto, Pravilnik čl. 29 st. 1): korisniku čija je verifikacija
+    // pala meni i dalje nudi ZRNO (odluka vlasnika 29.11.2026).
+    imaZrno: ((user?.zrnoStanje?.slobodno ?? 0) + (user?.zrnoStanje?.aktivno ?? 0)) > 0,
   });
 }
