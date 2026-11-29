@@ -214,16 +214,15 @@ export default function KrugoviKola({
   krugovi: Krug[];
   tvoj: KodKruga;
   /** Šta je sledeći korak za tvoj krug; `null` kad nema ničeg novog (čuvar). */
-  sledece: { naslov: string; tekst: string; dugmad: Dugme[] } | null;
+  sledece: { tekst: string; dugmad: Dugme[] } | null;
   tekstovi: {
     oznaka: string;
     tiSiOvde: string;
     savet: string;
-    staJos: string;
     nazad: string;
   };
 }) {
-  // Tvoj krug je otvoren od početka, sa „Šta još možeš" ispod opisa; klik na drugi
+  // Tvoj krug je otvoren od početka, sa sledećim korakom na kraju opisa; klik na drugi
   // krug pokazuje njega, a „nazad" vraća na tvoj (odluka vlasnika 29.11.2026).
   const [izabran, setIzabran] = useState<KodKruga>(tvoj);
   const krug = krugovi.find((k) => k.kod === izabran) ?? krugovi.find((k) => k.kod === tvoj);
@@ -253,20 +252,22 @@ export default function KrugoviKola({
             {!svoj && <p className="mt-2 text-sm leading-relaxed text-white/90">{krug.ulaz}</p>}
             <p className="mt-2 text-sm leading-relaxed text-white/90">{krug.otvara}</p>
             {svoj ? (
-              sledece && <div className="mt-3 border-t border-white/15 pt-3">
-                <p className="text-xs font-semibold uppercase tracking-wide text-kolo-gold-400">{tekstovi.staJos}</p>
-                <p className="mt-0.5 text-sm font-semibold text-white">{sledece.naslov}</p>
-                <p className="mt-1 text-sm leading-relaxed text-white/90">{sledece.tekst}</p>
-                {sledece.dugmad.length > 0 && (
-                  <div className="mt-3 flex flex-wrap justify-center gap-2">
-                    {sledece.dugmad.map((d) => (
-                      <a key={d.href} href={d.href} className={klaseDugmeta({ varijanta: "sekundarno" })}>
-                        {d.tekst}
-                      </a>
-                    ))}
-                  </div>
-                )}
-              </div>
+              // Sledeći korak je poslednji stav opisa tvog kruga, sa dugmadima — bez
+              // zasebnog polja „Šta još možeš" (odluka vlasnika 29.11.2026).
+              sledece && (
+                <>
+                  <p className="mt-2 text-sm leading-relaxed text-white">{sledece.tekst}</p>
+                  {sledece.dugmad.length > 0 && (
+                    <div className="mt-3 flex flex-wrap justify-center gap-2">
+                      {sledece.dugmad.map((d) => (
+                        <a key={d.href} href={d.href} className={klaseDugmeta({ varijanta: "sekundarno" })}>
+                          {d.tekst}
+                        </a>
+                      ))}
+                    </div>
+                  )}
+                </>
+              )
             ) : (
               <button type="button" onClick={() => setIzabran(tvoj)} className="mt-3 min-h-10 text-xs text-white/75 underline">
                 {tekstovi.nazad}

@@ -225,15 +225,16 @@ export default async function VerifikacijaPage() {
         : tvojKrug === "clan"
           ? [{ tekst: t("krugovi_dugme_zrno"), href: "/zrno" }]
           : [];
-  // Čuvaru „Šta još možeš" ne bi rekao ništa što opis njegovog kruga već ne kaže, pa ga nema.
+  // Sledeći korak ide kao poslednji stav opisa tvog kruga; čuvar ga nema, jer bi
+  // ponovio ono što opis njegovog kruga već kaže.
   const sledece =
-    tvojKrug === "cuvar" ? null : { naslov: t(`sledece_${tvojKrug}_naslov`), tekst: t(`sledece_${tvojKrug}_tekst`, brojevi), dugmad };
+    tvojKrug === "cuvar" ? null : { tekst: t(`sledece_${tvojKrug}_tekst`, brojevi), dugmad };
 
   return (
     <Stranica>
       {/* Zeleno zaglavlje (odluka vlasnika 02.11.2026): rečenica, brojke koliko ih
           podaci daju; od 29.11.2026 krugovi Kola sa strelicom „Ti si ovde" i poljem
-          „Šta još možeš" (sa „Pokaži svoj kod" onome ko verifikaciju još može da primi). */}
+          sa opisom tvog kruga i sledećim korakom (sa „Pokaži svoj kod" onome ko verifikaciju još može da primi). */}
       <NaslovStranice
         varijanta="istaknuto"
         naslov={t("page_naslov")}
@@ -260,7 +261,6 @@ export default async function VerifikacijaPage() {
             oznaka: t("krugovi_oznaka"),
             tiSiOvde: t("krugovi_ti_si_ovde"),
             savet: t("krugovi_savet"),
-            staJos: t("krugovi_sta_jos"),
             nazad: t("krugovi_nazad"),
           }}
         />
