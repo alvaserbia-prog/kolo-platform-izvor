@@ -9,6 +9,7 @@ import { StanjeNaSpisku } from "@/components/verifikacija/ZelimDaMeNekoNazove";
 import { MAX_DOSTUPNOST, MAX_OPIS_ZAHTEVA, ispravanTelefon } from "@/lib/nov-clan-pravila";
 import { procitajImePrezime } from "@/lib/identitet-pravila";
 import Dugme from "@/components/ui/Dugme";
+import PokaziKodDugme from "@/components/verifikacija/PokaziKodDugme";
 import Obavestenje from "@/components/ui/Obavestenje";
 import Kartica, { klaseKartice } from "@/components/ui/Kartica";
 import Polje, { KLASE_UNOSA } from "@/components/ui/Polje";
@@ -18,8 +19,10 @@ type Greske = Partial<Record<keyof Podaci | "pristanak", string>>;
 
 /**
  * Obrazac „Želim da me neko nazove" (dokaz stvarnosti čl. 8 i 9), sveden na
- * najosnovnije (odluka vlasnika 29.11.2026): polja, kućica pristanka, jedna
- * rečenica obaveštenja i dugme; ostalo je u sklopljenom „Šta treba da znaš".
+ * najosnovnije (odluke vlasnika 29.11.2026): polja sa kratkom pomoći (zašto ime, ko
+ * vidi broj i mesto), kućica pristanka i dugme. Sklopljeno „Šta treba da znaš" je
+ * ukinuto — ponavljalo je pristanak i plašilo; njegove tri stavke stoje uz polja i
+ * kućicu, gde se pitanje javlja. Obavezna polja nose zvezdicu.
  *
  * 🔴 Obaveštenje pre ulaska (čl. 9 st. 1): ko zove i da vidi ime i broj kaže naslov
  * kućice; oznaka iz čl. 13 st. 2 i rečenica protiv prevare stoje u punom tekstu
@@ -136,6 +139,8 @@ export default function KontaktObrazac({
     if (greske[kljuc]) setGreske((pre) => ({ ...pre, [kljuc]: undefined }));
   }
   const neobavezno = (obavezno: boolean) => (obavezno ? undefined : `(${t("neobavezno")})`);
+  /** Oznaka obaveznog polja: zvezdica (ranije je greška stizala tek posle slanja). */
+  const obavezno = (oznaka: string, jeste: boolean) => (jeste ? `${oznaka} *` : oznaka);
 
   return (
     <div className="space-y-4">
@@ -150,6 +155,10 @@ export default function KontaktObrazac({
             <div className="min-w-0 space-y-1">
               {od && <StanjeNaSpisku od={od} radiPotvrde={radiPotvrde} upisnikZrna={upisnikZrna} />}
               {poruka && <p className="text-sm text-kolo-muted">{poruka}</p>}
+              {/* Član Kola uvodi (čuvar potvrđuje) unosom koda koji mu korisnik izdiktira
+                  (`izvrsiVerifikaciju`) — novi korisnik to nigde nije saznavao. */}
+              <p className="text-sm text-kolo-text">{radiPotvrde ? t("kod_potvrda") : t("kod")}</p>
+              <PokaziKodDugme tekst={t("kod_dugme")} zaClanaBezPotvrde={radiPotvrde} className="mt-1" />
             </div>
           </div>
           {!prikaziFormu && (
@@ -170,8 +179,9 @@ export default function KontaktObrazac({
 
       {prikaziFormu && (
         <form onSubmit={posalji} noValidate className={`space-y-4 ${klaseKartice()}`}>
+          <p className="text-xs text-kolo-muted">{t("obavezno")}</p>
           <Polje
-            oznaka={t("ime_prezime")}
+            oznaka={obavezno(t("ime_prezime"), !imeUpisano)}
             pomoc={imeUpisano ? t("ime_prezime_upisano") : t("ime_prezime_opis")}
             greska={greske.imePrezime}
           >
@@ -187,10 +197,10 @@ export default function KontaktObrazac({
             />
           </Polje>
           <div className="grid gap-4 sm:grid-cols-2">
-            <Polje oznaka={t("mesto")} greska={greske.mesto}>
+            <Polje oznaka={obavezno(t("mesto"), true)} pomoc={t("mesto_opis")} greska={greske.mesto}>
               <LokacijaSearch id="polje-kontaktirajn-1" value={p.mesto} onChange={(mesto) => postavi("mesto", mesto)} placeholder={t("mesto_placeholder")} />
             </Polje>
-            <Polje oznaka={t("telefon")} greska={greske.telefon}>
+            <Polje oznaka={obavezno(t("telefon"), true)} pomoc={t("telefon_opis")} greska={greske.telefon}>
               <input
                 id="kontakt-telefon"
                 type="tel"
@@ -204,7 +214,7 @@ export default function KontaktObrazac({
               />
             </Polje>
           </div>
-          <Polje oznaka={t("dostupnost")} opciono={neobavezno(dostupnostObavezna)} greska={greske.dostupnost}>
+          <Polje oznaka={obavezno(t("dostupnost"), dostupnostObavezna)} opciono={neobavezno(dostupnostObavezna)} greska={greske.dostupnost}>
             <input
               id="kontakt-dostupnost"
               value={p.dostupnost}
@@ -215,7 +225,7 @@ export default function KontaktObrazac({
               className={KLASE_UNOSA}
             />
           </Polje>
-          <Polje oznaka={t("opis")} opciono={neobavezno(opisObavezan)} greska={greske.opis}>
+          <Polje oznaka={obavezno(t("opis"), opisObavezan)} opciono={neobavezno(opisObavezan)} greska={greske.opis}>
             <textarea
               id="kontakt-opis"
               value={p.opis}
@@ -262,19 +272,6 @@ export default function KontaktObrazac({
         </form>
       )}
 
-      {/* Sve što nije obaveštenje pre ulaska stoji sklopljeno (odluka vlasnika 29.11.2026). */}
-      <details className="group rounded-kartica border border-kolo-border bg-kolo-surface">
-        <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between px-4 py-3 text-sm font-semibold text-kolo-text">
-          {t("vise_naslov")}
-          <span aria-hidden="true" className="text-kolo-muted transition-transform group-open:rotate-90">›</span>
-        </summary>
-        <ul className="list-disc space-y-1.5 px-4 pb-4 pl-9 text-sm text-kolo-muted">
-          <li>{t("vise_stvarnost")}</li>
-          <li>{t("vise_vidi")}</li>
-          <li>{t("vise_profil")}</li>
-          {!imeUpisano && <li>{t("vise_ime")}</li>}
-        </ul>
-      </details>
     </div>
   );
 }

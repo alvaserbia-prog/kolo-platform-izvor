@@ -3,7 +3,6 @@
 import Link from "next/link";
 import Image from "next/image";
 import Logo from "@/components/ui/Logo";
-import { klaseDugmeta } from "@/components/ui/Dugme";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
@@ -337,7 +336,9 @@ function SidebarContent({
         // Korisniku su u „Poverenju" dva puta: Potvrde („Moj kod") i „Želim da me
         // neko nazove" — ulaz na spisak za poziv (dokaz stvarnosti čl. 8, set 4.8.2).
         { label: t("grupa_poverenje"), links: [
-          { href: "/verifikacija", label: t("verifikacija") },
+          // Korisniku ista stranica nosi ime „Ulazak u Kolo" (29.11.2026, model „Nalog →
+          // Upoznavanje → U Kolu"); ostalima ostaje „Potvrde". Ruta se ne menja (pravilo 12).
+          { href: "/verifikacija", label: korisnik ? t("verifikacija_korisnik") : t("verifikacija") },
           ...(korisnik ? [{ href: "/kontaktiraj-nas", label: t("kontaktiraj_nas") }] : []),
           ...(jeNadzornik ? [{ href: "/nadzor", label: t("nadzor") }] : []),
           // Bivši čuvar kome je ZRNO zamrznuto (Pravilnik čl. 29 st. 1) postaje korisnik,
@@ -397,20 +398,9 @@ function SidebarContent({
         ))}
       </nav>
       <div className="px-3 pb-3 pt-2 border-t border-white/10 space-y-2">
-        {/* Poziv „Pridruži se Kolu" samo korisniku.
-            🔴 Dete NIKAD nije `verified` (Pravilnik o učešću dece čl. 29 st. 2), pa mu se ovaj poziv
-            prikazivao uvek i gurao ga na potvrde odraslih — a on nikoga ne potvrđuje
-            niti se potvrđuje. Njegovo mesto u mreži su prijatelji. */}
-        {!verified && !maloletan && (
-          <Link
-            href="/verifikacija"
-            onClick={onLinkClick}
-            // Zlatno dugme je samo „Pridruži se" (dizajn sistem); ovo je ulaz na Potvrde.
-            className={klaseDugmeta({ varijanta: "sekundarno", punaSirina: true })}
-          >
-            {t("verifikuj_nalog")}
-          </Link>
-        )}
+        {/* Dugme „Pridruži se Kolu →" na dnu menija je uklonjeno (29.11.2026): posle
+            „Pridruži se" na registraciji zvučalo je kao drugi upis, a ista stranica već
+            stoji pod „Poverenje" („Ulazak u Kolo" i „Želim da me neko nazove"). */}
         {/* Pomoć — jedan ulaz: vodič, česta pitanja, prijava greške (/pomoc). */}
         <Link
           href="/pomoc"

@@ -490,10 +490,25 @@ export default function OglasDetalj({
               </Obavestenje>
             )
           ) : !oglas.sellerVerified ? (
+            // Oznaka mora da ostane i da je vidi i sam oglašivač (Uslovi čl. 18 st. 2).
+            // Na SOPSTVENOM oglasu kaže kako nestaje i vodi na „Želim da me neko nazove"
+            // (29.11.2026: niko od simuliranih korisnika nije shvatio da je to put).
             <Obavestenje vrsta="info">
-              <div className="flex items-start gap-2">
-                <Pecat ton="sivi" className="shrink-0">{t("oznaka_neverifikovan")}</Pecat>
-                <span>{t("oznaka_neverifikovan_opis")}</span>
+              <div className="space-y-2">
+                <div className="flex items-start gap-2">
+                  <span className="shrink-0 rounded-md border border-kolo-border bg-kolo-surface px-2 py-0.5 text-[11px] font-medium text-kolo-muted">
+                    {t("oznaka_neverifikovan")}
+                  </span>
+                  <span>{oglas.isMine ? t("oznaka_neverifikovan_moj") : t("oznaka_neverifikovan_opis")}</span>
+                </div>
+                {oglas.isMine && (
+                  <Link
+                    href={`/kontaktiraj-nas?oglas=${encodeURIComponent(oglas.id)}`}
+                    className="inline-flex min-h-10 items-center text-sm font-semibold text-kolo-green-700 hover:underline"
+                  >
+                    {t("oznaka_neverifikovan_moj_dugme")} →
+                  </Link>
+                )}
               </div>
             </Obavestenje>
           ) : null}

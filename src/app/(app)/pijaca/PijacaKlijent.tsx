@@ -59,6 +59,8 @@ interface Props {
   // Da li je posetilac prijavljen. Bez ovoga je dugme na kartici nudilo
   // verifikaciju i onome ko još nema nalog — korak koji ne može ni da počne.
   prijavljen?: boolean;
+  /** Korisnik već ima bar jedan oglas — traka „Postavi svoj prvi oglas" se ne prikazuje. */
+  imaOglas?: boolean;
   /** Posmatrač je maloletan — dugme na kartici bira se po dečjim pravilima. */
   posmatracMaloletan?: boolean;
   /** Posmatrač je dete sa roditeljem — piše samo prijateljima (deca čl. 5 st. 1 t. 2). */
@@ -86,6 +88,7 @@ export default function PijacaKlijent({
   listings,
   isVerified,
   prijavljen = true,
+  imaOglas = false,
   posmatracMaloletan = false,
   detePise = false,
   deteSaRoditeljem = false,
@@ -250,14 +253,16 @@ export default function PijacaKlijent({
             prijavljen ? (
               <Link
                 href={jePotraznja ? "/pijaca/novi-oglas?tip=potraznja" : "/pijaca/novi-oglas"}
-                className={klaseDugmeta() + " hidden md:inline-flex shrink-0"}
+                // Vidljivo i na telefonu: plutajuće „+" je uklonjeno (odluka vlasnika
+                // 29.11.2026 — prekrivalo je dugme „Kontaktiraj" na karticama).
+                className={klaseDugmeta() + " inline-flex shrink-0"}
               >
                 {jePotraznja ? t("nova_potraznja") : t("novi_oglas")}
               </Link>
             ) : undefined
           }
         />
-        {!isVerified && prijavljen && (
+        {!isVerified && prijavljen && !imaOglas && (
           <Link
             href="/pijaca/novi-oglas"
             className="block rounded-kontrola bg-kolo-green-100 text-kolo-green-900 text-sm font-semibold px-4 py-2.5 hover:bg-kolo-green-200 transition-colors"
@@ -524,30 +529,6 @@ export default function PijacaKlijent({
           ))}
         </div>
       )}
-
-      {/* Plutajuće dugme za novi oglas — uvek dostupno bez skrolovanja na vrh.
-          Na mobilnom samo krug sa plusom, na širim ekranima plus + tekst.
-
-          Uslov je PRIJAVLJEN, ne potvrđen: objava je otvorena i novom članu
-          (Uslovi čl. 14 st. 2), a dok je stajalo `isVerified`, onaj kome je
-          objava prvi potez sistema nije imao dugme — do forme je stizao samo
-          preko zaglavlja ili zelene trake. Potražnju od seta 4.8.1 objavljuje i
-          korisnik (Uslovi čl. 14 st. 2), pa sa kartice „Tražim" dugme vodi na
-          potražnju svakome (ispravka 29.11.2026). */}
-      {prijavljen && (
-        <Link
-          href={jePotraznja ? "/pijaca/novi-oglas?tip=potraznja" : "/pijaca/novi-oglas"}
-          aria-label={jePotraznja ? t("nova_potraznja") : t("novi_oglas")}
-          className="md:hidden fixed right-5 z-40 flex items-center justify-center w-14 h-14 bg-kolo-green-700 text-white rounded-kartica shadow-lg hover:bg-kolo-green-800 active:scale-95 transition-all"
-          style={{ bottom: "calc(1.5rem + env(safe-area-inset-bottom, 0px))" }}
-        >
-          {/* Samo ikonica: natpis nosi aria-label. Na računaru je dugme gore
-              desno, pa se plutajuće ne prikazuje (jedno dugme za istu radnju). */}
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" aria-hidden="true">
-            <line x1="12" y1="5" x2="12" y2="19" /><line x1="5" y1="12" x2="19" y2="12" />
-          </svg>
-        </Link>
-      )}
     </div>
   );
 }
@@ -643,7 +624,11 @@ const OglasKartica = memo(function OglasKartica({
           {oglas.sellerMaloletan ? (
             <Pecat ton="zeleni">{t("oznaka_dete")}</Pecat>
           ) : !oglas.sellerVerified ? (
-            <Pecat ton="zlatni">{t("oznaka_neverifikovan")}</Pecat>
+            // Oznaka mora da ostane (Uslovi čl. 18 st. 2), ali kao miran natpis, ne zlatni
+            // pečat: simulirani korisnici su je čitali kao „žig nepoverenja" (29.11.2026).
+            <span className="rounded-md border border-kolo-border bg-kolo-surface/95 px-2 py-0.5 text-[11px] font-medium text-kolo-muted">
+              {t("oznaka_neverifikovan")}
+            </span>
           ) : null}
           {oglas.domace && (
             <span title={t("oznaka_domace_opis")}>

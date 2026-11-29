@@ -23,9 +23,13 @@ export default async function PijacaLayout({ children }: { children: React.React
   return (
     <div className="min-h-screen bg-kolo-bg flex flex-col">
       <PublicHeader />
-      {/* Isti razmaci kao u `AppShell`-u; širinu daje `Stranica` u samoj stranici
-          (`siroka` za Pijacu, `uska` za oglas), pa gost i član vide isti raspored. */}
-      <main className="w-full flex-1 px-4 py-5 md:px-8 md:py-6">{children}</main>
+      {/* Isti razmaci i isti okvir kao u `AppShell`-u (centriran okvir široke mere);
+          širinu sadržaja daje `Stranica` u samoj stranici (`siroka` za Pijacu, `uska` za
+          oglas). Bez okvira je sadržaj gostu stajao uz levu ivicu, dok je zaglavlje
+          centrirano (vlasnik 29.11.2026: „Pijaca kad sam izlogovan beži levo"). */}
+      <main className="w-full flex-1 px-4 py-5 md:px-8 md:py-6">
+        <div className="mx-auto w-full max-w-siroka">{children}</div>
+      </main>
       <PublicFooter />
     </div>
   );

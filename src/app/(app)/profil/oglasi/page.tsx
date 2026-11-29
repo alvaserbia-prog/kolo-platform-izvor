@@ -12,8 +12,15 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: t("naslov") };
 }
 
-export default async function MojiOglasiPage() {
+export default async function MojiOglasiPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ provera?: string | string[] }>;
+}) {
   const session = await getServerSession(authOptions);
+  const sp = await searchParams;
+  // `?provera=1` iz pitanja „Da li tvoji oglasi još važe?" (podsetnici, 29.11.2026).
+  const provera = (Array.isArray(sp.provera) ? sp.provera[0] : sp.provera) === "1";
   if (!session) redirect("/login");
 
   const listings = await prisma.marketplaceListing.findMany({
@@ -29,6 +36,7 @@ export default async function MojiOglasiPage() {
 
   return (
     <MojiOglasiKlijent
+      provera={provera}
       listings={listings.map((l) => ({
         id: l.id,
         title: l.title,

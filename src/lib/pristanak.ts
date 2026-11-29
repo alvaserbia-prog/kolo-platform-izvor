@@ -63,8 +63,10 @@ export function tekstPristankaNaAkt(vrsta: Exclude<VrstaPristankaKod, "KOLACICI_
   // čl. 2 st. 1; odluka vlasnika 12): bez nove kvačice i bez nove vrste zapisa,
   // pa njena verzija ide u snimljen tekst reda Uslova. Brana `pristanak-izvor.test.ts`.
   if (vrsta === "USLOVI_KORISCENJA") {
+    // U snimak ide PUN naziv akta (`pristanak.naziv_rizici`); link na ekranu je kraći
+    // („Izjavu o rizicima", odluka vlasnika 29.11.2026), a zapis mora da imenuje akt.
     tekst = `${tekst} ${prevedi(jezik, "pristanak.zapis_rizici", {
-      naziv: prevedi(jezik, "registracija.rizici_link"),
+      naziv: prevedi(jezik, "pristanak.naziv_rizici"),
       verzija: AKT_RIZICI.verzija,
     })}`;
   }

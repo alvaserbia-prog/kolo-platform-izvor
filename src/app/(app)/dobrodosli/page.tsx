@@ -18,6 +18,9 @@ import Dugme from "@/components/ui/Dugme";
 import { IZNOS as IZNOS_PRVOG_OGLASA } from "@/lib/doprinos-pravila";
 import { POEN_VERIFIKOVANI } from "@/lib/protokol/dokaz-stvarnosti";
 import { PRIJATELJSTVO_POEN } from "@/lib/deca-pravila";
+import { ROK_POZIVA_DANA } from "@/lib/potvrda-clana-pravila";
+import Link from "next/link";
+import PokaziKodDugme from "@/components/verifikacija/PokaziKodDugme";
 
 /** Akciona veza ekrana: dugme + (opciono) crtež koji pokazuje gde ta stranica
  *  stoji u navigaciji (vidi GdeSeNalazi). Ekran može imati više akcija.
@@ -25,7 +28,17 @@ import { PRIJATELJSTVO_POEN } from "@/lib/deca-pravila";
  *  🔴 Dečji ekrani NEMAJU crtež: `GdeSeNalazi` crta meni punoletnog naloga, a
  *  navigacija maloletnog je kraća verzija (Sidebar) — crtež bi pokazivao stavke
  *  kojih dete nema. Zato je `gde` opciono, a ne izmišljen dečji crtež. */
-type Akcija = { href: string; ctaKey: string; gde?: Gde };
+type Akcija = { href: string; ctaKey: string; gde?: Gde; glavna?: boolean; pokaziKod?: boolean };
+
+/** Ekran vodiča. `koraci` je kratak numerisan spisak ispod pasusa; `posle` je
+ *  sporedna veza ispod akcija (rečenica + link), da ne bude ravnopravna glavnoj radnji. */
+type Ekran = {
+  key: string;
+  pasusi: string[];
+  koraci?: string[];
+  akcije?: Akcija[];
+  posle?: { pasus: string; href: string; ctaKey: string };
+};
 
 /** Konfiguracija ekrana: ključevi pasusa u messages + akcione veze.
  *
@@ -37,43 +50,34 @@ type Akcija = { href: string; ctaKey: string; gde?: Gde };
  *  bez ijedne potvrde) pa tek onda potvrda. Raniji vodič je imao sedam ekrana
  *  i dva „puta" kroz koja je svako prolazio linearno, pa je isto pitanje
  *  postavljao dvaput — na prvom i na poslednjem ekranu. */
-const EKRANI_ODRASLI: { key: string; pasusi: string[]; akcije?: Akcija[] }[] = [
-  // šta je KOLO i šta je POEN — jedini ekran bez radnje
-  { key: "ekran1", pasusi: ["ekran1_p1", "ekran1_p2"] },
-  // prvi potez: objava ponude. Ide PRE potvrde, jer je to danas glavni put
-  // (Uslovi čl. 14 st. 2, Pravilnik čl. 38). Isti prvi potez korisniku nudi i
-  // Početna (kartica „Objavi šta nudiš ili umeš"), a poslednji ekran vodiča
-  // završava dugmetom „Objavi prvi oglas".
+const EKRANI_ODRASLI: Ekran[] = [
+  // Šta je KOLO i tri koraka (prvi utisak, bez radnje). Posle simuliranih korisnika
+  // (29.11.2026, docs/provera-teksta/simulirani-korisnici-2026-11-29.md) vodič ima
+  // tri ekrana, isti put kao kartica „Tvoja tri koraka" na Početnoj: nalog → oglas →
+  // upoznavanje. Četvrti ekran („Dok čekaš…") je ukinut — niko nije znao šta čeka.
+  { key: "ekran1", pasusi: ["ekran1_p1", "ekran1_p2"], koraci: ["ekran1_k1", "ekran1_k2", "ekran1_k3"] },
+  // Prvi potez: objava ponude (Uslovi čl. 14 st. 2, Pravilnik čl. 38). Objava je
+  // glavno dugme ekrana, a gazdinstvo sporedna veza — ranije su bila dva ravnopravna
+  // dugmeta sa crtežom, a „Dalje" je bilo najjače dugme na svakom ekranu.
   {
     key: "ekran2",
-    pasusi: ["ekran2_p1", "ekran2_p2", "ekran2_p3"],
+    pasusi: ["ekran2_p1", "ekran2_p2"],
     akcije: [
-      { href: "/pijaca/novi-oglas", ctaKey: "ekran2_cta", gde: { vrsta: "meni", stavka: "pijaca", grupa: "grupa_razmena" } },
-      // Gazdinstvo sme da prijavi i nov član (član gazdinstva je punoletan nalog,
-      // potvrda nije uslov), a tri oglasa uz prijavu staju u njegov limit od tri.
-      { href: "/gazdinstva/prijava", ctaKey: "ekran2_cta_gazdinstvo", gde: { vrsta: "meni", stavka: "gazdinstva", grupa: "grupa_razmena" } },
+      { href: "/pijaca/novi-oglas", ctaKey: "ekran2_cta", gde: { vrsta: "meni", stavka: "pijaca", grupa: "grupa_razmena" }, glavna: true },
     ],
+    posle: { pasus: "ekran2_p3", href: "/gazdinstva/prijava", ctaKey: "ekran2_cta_gazdinstvo" },
   },
-  // drugi potez: potvrda. Oba puta (poznaje / ne poznaje nikoga) stoje na
-  // JEDNOM ekranu — ranije su bila dva ekrana kroz koja je svako prolazio.
+  // Drugi potez: upoznavanje i ulazak u Kolo. 🔴 Glavno dugme je „Želim da me neko
+  // nazove" — tekst ga je pominjao, a jedino dugme je vodilo na Potvrde, pa je
+  // svaki simulirani korisnik do poziva morao sam kroz meni. Prva rečenica kaže da
+  // nalog već radi, da „Uđi u Kolo" ne zvuči kao drugi upis.
   {
     key: "ekran3",
     pasusi: ["ekran3_p1", "ekran3_p2", "ekran3_p3", "ekran3_p4"],
     akcije: [
-      {
-        href: "/verifikacija",
-        ctaKey: "ekran3_cta",
-        gde: { vrsta: "meni", stavka: "verifikacija", grupa: "grupa_poverenje" },
-      },
-    ],
-  },
-  // profil, gde je šta, i (dok modul radi) nalog za dete
-  {
-    key: "ekran4",
-    pasusi: ["ekran4_p1", "ekran4_p2"],
-    akcije: [
-      { href: "/pijaca", ctaKey: "ekran4_cta_pijaca", gde: { vrsta: "meni", stavka: "pijaca", grupa: "grupa_razmena" } },
-      { href: "/profil", ctaKey: "ekran4_cta_profil", gde: { vrsta: "profil" } },
+      { href: "/kontaktiraj-nas", ctaKey: "ekran3_cta_nazove", gde: { vrsta: "meni", stavka: "kontaktiraj_nas", grupa: "grupa_poverenje" }, glavna: true },
+      // Kod se otvara na mestu, u prozoru (isto dugme kao u zaglavlju Potvrda).
+      { href: "/verifikacija", ctaKey: "ekran3_cta", pokaziKod: true },
     ],
   },
 ];
@@ -84,7 +88,7 @@ const EKRANI_ODRASLI: { key: string; pasusi: string[]; akcije?: Akcija[] }[] = [
  *  da uradi, pa oglas, pa prijateljstva (odakle POENI i dolaze), pa profil i
  *  trošenje POENA. Ključevi su u `dobrodosli`, sa prefiksom `dete`.
  */
-const EKRANI_DETE: { key: string; pasusi: string[]; akcije?: Akcija[] }[] = [
+const EKRANI_DETE: Ekran[] = [
   { key: "dete1", pasusi: ["dete1_p1", "dete1_p2", "dete1_p3", "dete1_p4"] },
   {
     key: "dete2",
@@ -163,81 +167,142 @@ export default function DobrodosliPage() {
     router.push(href);
   }
 
-  const ekran = EKRANI[korak];
   const prvi = korak === 0;
   const poslednji = korak === EKRANI.length - 1;
-  const oznaka = t(`${ekran.key}_oznaka`);
   // Iznosi se čitaju iz pravila (pravilo 10), ne upisuju u tekst.
   const iznosi = {
     oglas: IZNOS_PRVOG_OGLASA.toLocaleString("sr-RS"),
     potvrda: POEN_VERIFIKOVANI.toLocaleString("sr-RS"),
     prijateljstvo: PRIJATELJSTVO_POEN.toLocaleString("sr-RS"),
+    rok: ROK_POZIVA_DANA,
   };
-  const pasusi = ekran.pasusi.map((k) => t(k, iznosi));
+
+  // Na kom ekranu vodiča ljudi izlaze (procena 29.11.2026: to se nije znalo).
+  // Ide u isti dnevnik aktivnosti kao posete stranica; ruta sama odbacuje ponovljen
+  // upis iste putanje u kratkom roku.
+  useEffect(() => {
+    void fetch("/api/aktivnost", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ putanja: `/dobrodosli/korak-${korak + 1}` }),
+    }).catch(() => {});
+  }, [korak]);
 
   /**
    * Izlaz iz vodiča.
    *
-   * Na prvom prolazu vodi na **Pijacu**, ne na Sistem: prvi potez novog čoveka
-   * je objava oglasa, a Sistem je pregled brojeva koji tek registrovanom nalogu
-   * ništa ne govori — svi su na nuli.
+   * Uvek vodi na **Početnu**, gde kartica „Tvoja tri koraka" nosi stanje (oglas,
+   * upoznavanje). Na prvom prolazu je ranije vodio na Pijacu, gde je pola oglasa od
+   * ljudi koji ne dolaze (procena 29.11.2026).
    * „Zatvori" vodi na Početnu, a ne „nazad": iza vodiča u istoriji ume da stoji
    * obrazac za registraciju ili prijavu (zapisi aktivnosti 26–28.11.2026).
    * Vodič je već zabeležen kao viđen pri otvaranju (efekat iznad), pa nijedan
    * izlaz ne mora da ga beleži posebno.
    */
   function zatvori() {
-    router.push(prviPut ? "/pijaca" : "/pocetna");
+    router.push("/pocetna");
   }
 
   return (
-    <div className="max-w-xl mx-auto py-8 space-y-6">
-      {/* Preskoči (prvi prolaz) / Zatvori (otvoreno iz "?") */}
-      <div className="flex justify-end">
+    <div className="max-w-xl mx-auto py-4 md:py-6 space-y-4">
+      {/* Preskoči (prvi prolaz) / Zatvori (otvoreno iz "?") i indikator koraka u istom redu */}
+      <div className="flex items-center justify-between gap-4">
+        <div className="flex items-center gap-2" aria-hidden>
+          {EKRANI.map((_, i) => (
+            <span
+              key={i}
+              className={`h-1.5 rounded-full transition-all ${
+                i === korak ? "w-8 bg-kolo-green-500" : "w-2 bg-kolo-border"
+              }`}
+            />
+          ))}
+        </div>
         <Dugme varijanta="tiho" velicina="sm" onClick={zatvori}>
           {prviPut ? t("preskoči") : t("zatvori")}
         </Dugme>
       </div>
 
-      {/* Indikator koraka */}
-      <div className="flex items-center justify-center gap-2">
-        {EKRANI.map((_, i) => (
-          <span
-            key={i}
-            className={`h-1.5 rounded-full transition-all ${
-              i === korak ? "w-8 bg-kolo-green-500" : "w-2 bg-kolo-border"
-            }`}
-          />
-        ))}
+      {/* Ekrani. 🔴 Na računaru su SVI u istoj ćeliji mreže, a vidljiv je samo tekući:
+          kartica je visoka koliko najviši ekran, pa red sa „Dalje" ne skače (bio je
+          na 511, 984, 574 px — na drugom ekranu ispod ivice). Na telefonu se crta samo
+          tekući ekran, a red sa dugmadima je zalepljen za dno. */}
+      <div className="md:grid">
+        {EKRANI.map((ekran, i) => {
+          const aktivan = i === korak;
+          const pasusi = ekran.pasusi.map((k) => t(k, iznosi));
+          return (
+            <section
+              key={ekran.key}
+              aria-hidden={!aktivan}
+              className={`md:[grid-area:1/1] bg-kolo-surface rounded-kartica shadow-kartica border border-kolo-border p-7 md:p-9 ${
+                aktivan ? "block" : "hidden md:block md:invisible"
+              }`}
+            >
+              <p className="text-xs font-semibold uppercase tracking-wider text-kolo-green-700">
+                {t("korak_indikator", { broj: i + 1, ukupno: EKRANI.length, oznaka: t(`${ekran.key}_oznaka`) })}
+              </p>
+              <h1 className="kolo-naslov mt-2">{t(`${ekran.key}_naslov`)}</h1>
+              <div className="mt-4 space-y-3">
+                {pasusi.map((p, j) => (
+                  <p key={j} className="text-sm leading-relaxed text-kolo-text text-body">
+                    {p}
+                  </p>
+                ))}
+              </div>
+              {ekran.koraci && (
+                <div className="mt-4">
+                  <p className="text-sm font-semibold text-kolo-text">{t(`${ekran.key}_koraci`)}</p>
+                  <ol className="mt-2 list-decimal space-y-1 pl-5 text-sm leading-relaxed text-kolo-text">
+                    {ekran.koraci.map((k) => (
+                      <li key={k}>{t(k)}</li>
+                    ))}
+                  </ol>
+                </div>
+              )}
+
+              {/* Akcije: glavna (zeleno dugme, uz crtež gde stoji u meniju) i sporedne */}
+              {ekran.akcije && (
+                <div className="mt-5 flex flex-col items-start gap-3">
+                  {ekran.akcije.map((akcija) => (
+                    <div key={akcija.href} className="flex flex-col items-start">
+                      {akcija.pokaziKod ? (
+                        <PokaziKodDugme tekst={t(akcija.ctaKey)} />
+                      ) : (
+                        <Dugme varijanta={akcija.glavna ? "primarno" : "sekundarno"} onClick={() => idiNa(akcija.href)}>
+                          {t(akcija.ctaKey)} →
+                        </Dugme>
+                      )}
+                      {akcija.gde && <GdeSeNalazi gde={akcija.gde} />}
+                    </div>
+                  ))}
+                </div>
+              )}
+              {ekran.posle && (
+                <p className="mt-4 text-sm text-kolo-text">
+                  {t(ekran.posle.pasus)}{" "}
+                  <Link
+                    href={ekran.posle.href}
+                    onClick={() => {
+                      try {
+                        sessionStorage.setItem(KLJUC_KORAK, String(korak));
+                      } catch {
+                        /* nedostupan */
+                      }
+                    }}
+                    className="font-semibold text-kolo-green-700 hover:underline"
+                  >
+                    {t(ekran.posle.ctaKey)} →
+                  </Link>
+                </p>
+              )}
+            </section>
+          );
+        })}
       </div>
 
-      {/* Kartica u stilu vesti Fondacije */}
-      <div className="bg-kolo-surface rounded-kartica shadow-kartica border border-kolo-border p-7 md:p-9">
-        <p className="text-xs font-semibold uppercase tracking-wider text-kolo-green-700">
-          {t("korak_indikator", { broj: korak + 1, ukupno: EKRANI.length, oznaka })}
-        </p>
-        <h1 className="kolo-naslov mt-2">{t(`${ekran.key}_naslov`)}</h1>
-        <div className="mt-4 space-y-3">
-          {pasusi.map((p, i) => (
-            <p key={i} className="text-sm leading-relaxed text-kolo-text text-body">
-              {p}
-            </p>
-          ))}
-        </div>
-
-        {/* Akcione veze ekrana: dugme + crtež gde se stranica nalazi u navigaciji */}
-        {ekran.akcije?.map((akcija) => (
-          <div key={akcija.href} className="mt-5 flex flex-col items-start">
-            <Dugme varijanta="sekundarno" onClick={() => idiNa(akcija.href)}>
-              {t(akcija.ctaKey)} →
-            </Dugme>
-            {akcija.gde && <GdeSeNalazi gde={akcija.gde} />}
-          </div>
-        ))}
-      </div>
-
-      {/* Navigacija */}
-      <div className="flex items-center justify-between">
+      {/* Navigacija — zalepljena za dno i na telefonu i na računaru, da „Dalje" uvek
+          stoji na istom mestu i ne ode ispod ivice (na ekranu od 800 px bila je tik ispod). */}
+      <div className="sticky bottom-0 z-10 -mx-4 flex items-center justify-between bg-kolo-bg px-4 py-3 md:mx-0 md:px-0">
         <Dugme
           varijanta="tiho"
           onClick={() => setKorak((k) => Math.max(0, k - 1))}
@@ -251,18 +316,12 @@ export default function DobrodosliPage() {
             {t("dalje")}
           </Dugme>
         ) : (
-          // Kraj vodiča: odraslom glavni potez je prvi oglas, a tiho dugme vodi
-          // na Početnu. Dete oglas objavljuje tek kao dete Kola, pa njemu samo Početna.
-          <div className="flex flex-wrap items-center justify-end gap-2">
-            <Dugme varijanta={me?.maloletan ? "primarno" : "tiho"} onClick={() => router.push("/pocetna")}>
-              {t("kraj_pocetna")}
-            </Dugme>
-            {!me?.maloletan && (
-              <Dugme onClick={() => router.push("/pijaca/novi-oglas")}>
-                {t("kraj_prvi_oglas")}
-              </Dugme>
-            )}
-          </div>
+          // Kraj vodiča: odraslom su glavne radnje u samoj kartici („Želim da me neko
+          // nazove", „Pokaži svoj kod"), pa je ovde samo tiho dugme na Početnu, gde
+          // kartica „Tvoja tri koraka" nastavlja. Detetu je Početna glavno dugme.
+          <Dugme varijanta={me?.maloletan ? "primarno" : "tiho"} onClick={() => router.push("/pocetna")}>
+            {t("kraj_pocetna")}
+          </Dugme>
         )}
       </div>
     </div>

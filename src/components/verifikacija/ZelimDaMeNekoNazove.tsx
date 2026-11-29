@@ -119,7 +119,7 @@ export default function ZelimDaMeNekoNazove({
       {/* 🔴 Obaveštenje pre ulaska (dokaz stvarnosti čl. 9 st. 1: ko zove, šta vidi, da
           se beleži ko je otvorio, rečenica protiv prevare) daje obrazac na
           `/kontaktiraj-nas` (pun tekst pristanka `kontakt.pristanak`), jedini ulaz na spisak;
-          ova kartica nosi samo uvod, „Dok čekaš" i „Šta treba da znaš" (odluka vlasnika
+          ova kartica nosi samo uvod, „Dok čekaš" i rečenicu o kodu (odluke vlasnika
           29.11.2026). Brana `p8-tekstovi-sajta-izvor.test.ts`. */}
       {zakljucano && (
         <Obavestenje vrsta="info">
@@ -182,16 +182,9 @@ export default function ZelimDaMeNekoNazove({
           </Link>
         </p>
       )}
-      {/* Pun tekst o spisku stoji samo ovde, na Potvrdama (odluka vlasnika 02.11.2026). */}
-      <details className="rounded-kontrola bg-kolo-bg px-4 py-2">
-        <summary className="flex min-h-10 cursor-pointer items-center text-sm font-semibold text-kolo-green-700">
-          {t("nazove_vise_naslov")}
-        </summary>
-        <ul className="mt-1 list-disc space-y-1.5 pb-2 pl-5 text-sm text-kolo-text">
-          <li>{t("nazove_vise_podaci")}</li>
-          <li>{radiPotvrde ? t("nazove_vise_posle_potvrda") : t("nazove_vise_posle")}</li>
-        </ul>
-      </details>
+      {/* Sklopljeno „Šta treba da znaš" je ukinuto (odluka vlasnika 29.11.2026): ponavljalo
+          je obrazac i pristanak. Ostaje samo ono što treba kad telefon zazvoni: kod. */}
+      {moj && <p className="text-sm text-kolo-text">{radiPotvrde ? t("nazove_kod_potvrda") : t("nazove_kod")}</p>}
       {poruka && <Obavestenje vrsta="uspeh">{poruka}</Obavestenje>}
       {greska && <Obavestenje vrsta="greska">{greska}</Obavestenje>}
     </Kartica>

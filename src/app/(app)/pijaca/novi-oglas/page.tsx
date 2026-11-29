@@ -54,6 +54,11 @@ export default async function NoviOglasPage({
   const doprinos = verifikovan
     ? null
     : await prisma.doprinosSadrzaju.findUnique({ where: { userId: session.user.id }, select: { id: true } });
+  // Posle objave korisniku se nudi sledeći korak — „Želim da me neko nazove" — osim
+  // kad je već na spisku za poziv (29.11.2026).
+  const naSpisku = verifikovan
+    ? false
+    : !!(await prisma.zahtevZaRazgovor.findUnique({ where: { userId: session.user.id }, select: { id: true } }));
 
   // Član gazdinstva bira da li oglas postavlja u ime gazdinstva ili kao lični (gazdinstva čl. 18 st. 1).
   // Samo član koji upravlja gazdinstvom (gazdinstva čl. 11, 14).
@@ -71,6 +76,7 @@ export default async function NoviOglasPage({
       initialTip={tip?.toUpperCase() === "POTRAZNJA" ? "POTRAZNJA" : "PONUDA"}
       verifikovan={verifikovan}
       ponudiDoprinos={!doprinos}
+      naSpisku={naSpisku}
       // R-07 M-5″: napomena o dobrima koja dete ne sme da nudi (Uslovi čl. 23 st. 3).
       maloletan={korisnik?.maloletan ?? false}
     />

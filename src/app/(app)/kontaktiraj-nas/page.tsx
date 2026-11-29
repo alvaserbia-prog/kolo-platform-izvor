@@ -14,6 +14,8 @@ import {
   type OsnovSpiska,
 } from "@/lib/protokol/zahtev-razgovor";
 import KontaktObrazac from "./KontaktObrazac";
+import { prisma } from "@/lib/prisma";
+import { ROK_POZIVA_DANA } from "@/lib/potvrda-clana-pravila";
 import NaslovStranice from "@/components/ui/NaslovStranice";
 import Stranica from "@/components/ui/Stranica";
 
@@ -37,7 +39,7 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function KontaktirajNasPage({
   searchParams,
 }: {
-  searchParams: Promise<{ osnov?: string | string[]; izmena?: string | string[] }>;
+  searchParams: Promise<{ osnov?: string | string[]; izmena?: string | string[]; oglas?: string | string[] }>;
 }) {
   const session = await getServerSession(authOptions);
   if (!session) redirect("/login");
@@ -62,6 +64,17 @@ export default async function KontaktirajNasPage({
     radiPotvrde ? upisaoZrno(session.user.id) : Promise.resolve(false),
   ]);
   const izmena = (Array.isArray(sp.izmena) ? sp.izmena[0] : sp.izmena) === "1";
+  // `?oglas=` sa ekrana posle objave prvog oglasa (29.11.2026): obrazac se popunjava
+  // iz SOPSTVENOG oglasa (šta nudi, mesto, telefon), da čovek ne kuca isto dvaput.
+  // Samo kad još nije na spisku i samo prazna polja; oglas mora biti njegov.
+  const oglasId = Array.isArray(sp.oglas) ? sp.oglas[0] : sp.oglas;
+  const izOglasa =
+    !moj && typeof oglasId === "string" && oglasId
+      ? await prisma.marketplaceListing.findFirst({
+          where: { id: oglasId, sellerId: session.user.id },
+          select: { title: true, location: true, phone: true },
+        })
+      : null;
   const trazeni = Array.isArray(sp.osnov) ? sp.osnov[0] : sp.osnov;
   const osnov: OsnovSpiska = radiPotvrde
     ? "POTVRDA"
@@ -79,10 +92,22 @@ export default async function KontaktirajNasPage({
           radiPotvrde
             ? t("uvod_potvrda")
             : osnov === "ZAHTEV"
-              ? t("uvod")
-              : `${t(`osnov_${osnov.toLowerCase()}`)} ${t("uvod_osnov")}`
+              ? t("uvod", { rok: ROK_POZIVA_DANA })
+              : `${t(`osnov_${osnov.toLowerCase()}`)} ${t("uvod_osnov", { rok: ROK_POZIVA_DANA })}`
         }
       />
+      {/* Zašto razgovor (odluka vlasnika 29.11.2026): poverenje i pravila, i šta se u
+          Kolu dobija. Ranije je stranica tražila ime i broj pre nego što kaže zašto
+          (simulirani korisnici: „šta dobijam, ne piše" → odustajanje). */}
+      {!moj && (
+        <div className="mb-4 space-y-2 text-sm leading-relaxed text-kolo-text">
+          <p>
+            <span className="font-semibold">{t("zasto_naslov")}: </span>
+            {radiPotvrde ? t("zasto_potvrda") : t("zasto")}
+          </p>
+          {!radiPotvrde && <p className="text-kolo-muted">{t("u_kolu")}</p>}
+        </div>
+      )}
       {/* Ko je već na spisku prvo vidi karticu stanja (od kada je na spisku i do kada
           ga zovu); obrazac se otvara tek na „Izmeni podatke". Obaveštenje pre ulaska
           (dokaz stvarnosti čl. 9 st. 1) obrazac nosi sam, uz kućicu pristanka. */}
@@ -90,10 +115,10 @@ export default async function KontaktirajNasPage({
         osnov={osnov}
         pocetno={{
           imePrezime: profil.imePrezime,
-          mesto: profil.mesto || moj?.mesto || "",
-          opis: moj?.opis ?? "",
+          mesto: profil.mesto || moj?.mesto || izOglasa?.location || "",
+          opis: moj?.opis ?? izOglasa?.title ?? "",
           dostupnost: moj?.dostupnost ?? "",
-          telefon: profil.telefon || moj?.telefon || "",
+          telefon: profil.telefon || moj?.telefon || izOglasa?.phone || "",
         }}
         imeUpisano={profil.imeUpisano}
         poslat={!!moj}

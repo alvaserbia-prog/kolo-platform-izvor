@@ -246,7 +246,8 @@ export default async function VerifikacijaPage() {
           sa opisom tvog kruga i sledećim korakom (sa „Pokaži svoj kod" onome ko verifikaciju još može da primi). */}
       <NaslovStranice
         varijanta="istaknuto"
-        naslov={t("page_naslov")}
+        // Korisniku ista stranica nosi ime „Ulazak u Kolo" (29.11.2026), kao i u meniju.
+        naslov={korisnik ? t("page_naslov_korisnik") : t("page_naslov")}
         // Status i današnji broj stoje u redu brojki, pored ukupnog — zasebne kartice
         // statusa ispod zaglavlja više nema (odluka vlasnika 29.11.2026).
         brojke={[

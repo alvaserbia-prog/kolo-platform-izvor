@@ -896,6 +896,10 @@
     "hu|verifikacija.krug_korisnik_otvara": "28c0faa106f2",
     "hu|verifikacija.krug_bez_potvrde_opis": "5999fba88078",
     "hu|verifikacija.krug_cuvar_opis": "1dcdf7ba2c6d",
-    "hu|pijaca.objavljivanje": "a9c2805be09f"
+    "hu|pijaca.objavljivanje": "a9c2805be09f",
+    "en|kontakt.pristanak_naslov": "a32d1d7da199",
+    "en|kontakt.pristanak_potvrda_naslov": "f6b37dc444bd",
+    "hu|kontakt.pristanak_naslov": "a32d1d7da199",
+    "hu|kontakt.pristanak_potvrda_naslov": "f6b37dc444bd"
   }
 }

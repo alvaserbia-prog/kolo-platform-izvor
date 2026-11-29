@@ -251,6 +251,9 @@ export default function RegistracijaPage() {
               <PrikaziLozinkuDugme prikazan={prikaziLozinku} onToggle={() => setPrikaziLozinku((v) => !v)}
                 prikaziLabel={t("prikazi_lozinku")} sakrijLabel={t("sakrij_lozinku")} />
             </div>
+            {/* Pravilo stoji ispod polja dok se ne počne kucanje (ranije je stajalo
+                „••••••••" kao placeholder, pa je polje izgledalo već popunjeno). */}
+            {form.password.length === 0 && <p className="mt-1 text-sm text-kolo-muted">{t("lozinka_opis")}</p>}
             {form.password.length > 0 && (
               <div className="mt-2">
                 <div className="flex gap-1 mb-1">

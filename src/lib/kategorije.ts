@@ -54,8 +54,8 @@ export function kategorijaEmoji(slug: string): string {
 // prevedeni — obaveštenja (zvonce, push, mejl). Isti tekst kao i18n ključ
 // `pijaca.kategorija_<slug>` u messages/sr.json; UI i dalje čita iz i18n.
 const NAZIV: Record<Kategorija, string> = {
-  "hrana-i-pice": "Hrana i piće",
-  "njiva-basta-zivotinje": "Njiva, bašta i životinje",
+  "hrana-i-pice": "Hrana i poljoprivredni proizvodi",
+  "njiva-basta-zivotinje": "Radovi na njivi, u bašti i oko životinja",
   "odeca-i-obuca": "Odeća i obuća",
   "pokucstvo-i-tehnika": "Pokućstvo i tehnika",
   "rucni-rad-i-pokloni": "Ručni rad i pokloni",

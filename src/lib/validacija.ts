@@ -37,8 +37,8 @@ export const REZERVISANI_PSEUDONIMI = new Set([
 
 /** Poruka o pravilu — ista svuda gde se pseudonim proverava. */
 export const PSEUDONIM_PRAVILO =
-  "Pseudonim: 3–30 znakova, samo latinična slova (a–z, A–Z), brojevi i _ . - " +
-  "(bez razmaka i bez č, ć, š, ž, đ i ćirilice). Ne sme počinjati ni završavati se sa _ . -";
+  "Piši bez razmaka i bez č, ć, š, ž, đ, na primer MirjanaBezdan. Od 3 do 30 znakova; " +
+  "brojevi i znaci _ . - mogu samo u sredini.";
 
 /**
  * Ključ po kome se pseudonim traži i po kome se čuva jedinstvenost.

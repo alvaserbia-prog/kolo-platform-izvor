@@ -92,6 +92,12 @@ export default async function PijacaPage({
   });
 
   const isVerified = session?.user?.verified ?? false;
+  // Traka „Postavi svoj prvi oglas" stoji samo dok korisnik nema nijedan oglas
+  // (29.11.2026: ostajala je i posle objave).
+  const imaOglas =
+    session && !isVerified
+      ? (await prisma.marketplaceListing.count({ where: { sellerId: session.user.id } })) > 0
+      : true;
 
   // Dete sa roditeljem oglase vidi BEZ pseudonima oglašivača, osim oglasa svojih
   // prijatelja, i piše samo prijateljima (Pravilnik o učešću dece čl. 5 st. 1 t. 2).
@@ -146,6 +152,7 @@ export default async function PijacaPage({
         }))}
         isVerified={isVerified}
         prijavljen={!!session?.user}
+        imaOglas={imaOglas}
         posmatracMaloletan={posmatrac?.maloletan ?? false}
         // Dete Kola piše po deca čl. 22; dete sa roditeljem samo prijateljima.
         detePise={!!posmatrac?.maloletan && posmatrac.stanje === "AKTIVNO"}

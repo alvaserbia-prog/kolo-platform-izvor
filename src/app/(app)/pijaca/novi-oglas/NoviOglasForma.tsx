@@ -117,6 +117,7 @@ export default function NoviOglasForma({
   maloletan = false,
   gazdinstvo = null,
   uImeGazdinstva = false,
+  naSpisku = false,
 }: {
   defaultLocation?: string;
   defaultPhone?: string;
@@ -140,6 +141,8 @@ export default function NoviOglasForma({
   gazdinstvo?: { id: string; naziv: string } | null;
   /** Početni izbor: „u ime gazdinstva" kad korisnik ima gazdinstvo (i u pripremi), osim kad link kaže drugo. */
   uImeGazdinstva?: boolean;
+  /** Korisnik je već na spisku za poziv — posle objave mu se ne nudi „Želim da me neko nazove". */
+  naSpisku?: boolean;
 }) {
   const t = useTranslations("pijaca");
   const tc = useTranslations("common");
@@ -443,11 +446,34 @@ export default function NoviOglasForma({
         </Stranica>
       );
     const oglas = uspeh.id ? `/pijaca/${uspeh.id}` : null;
+    const opis = uspeh.prvi ? t("uspeh_opis_prvi", { iznos: IZNOS.toLocaleString("sr-RS") }) : t("uspeh_opis");
+    // Korisniku koji nije u Kolu (i nije na spisku) potvrda kaže i SLEDEĆI korak —
+    // upoznavanje — sa glavnim dugmetom „Želim da me neko nazove" (29.11.2026; ranije
+    // posle objave nije pisalo šta dalje). Obrazac za poziv popunjava se iz oglasa.
+    if (!verifikovan && !naSpisku) {
+      const nazove = `/kontaktiraj-nas${uspeh.id ? `?oglas=${encodeURIComponent(uspeh.id)}` : ""}`;
+      return (
+        <Stranica sirina="uska">
+          <UspehKartica
+            naslov={t("uspeh_naslov")}
+            opis={
+              <>
+                <span className="block">{opis}</span>
+                <span className="mt-3 block text-kolo-text">{t("uspeh_sledeci")}</span>
+              </>
+            }
+            dugmeTekst={t("uspeh_nazove")}
+            onDugme={() => router.push(nazove)}
+            drugoDugme={oglas ? { tekst: t("uspeh_pogledaj"), onKlik: () => router.push(oglas) } : undefined}
+          />
+        </Stranica>
+      );
+    }
     return (
       <Stranica sirina="uska">
         <UspehKartica
           naslov={t("uspeh_naslov")}
-          opis={uspeh.prvi ? t("uspeh_opis_prvi", { iznos: IZNOS.toLocaleString("sr-RS") }) : t("uspeh_opis")}
+          opis={opis}
           dugmeTekst={oglas ? t("uspeh_pogledaj") : t("uspeh_dugme")}
           onDugme={() => router.push(oglas ?? "/pijaca")}
           drugoDugme={oglas ? { tekst: t("uspeh_dugme"), onKlik: () => router.push("/pijaca") } : undefined}
@@ -665,9 +691,16 @@ export default function NoviOglasForma({
           <Polje
             oznaka={t("kategorija_label")}
             greska={greske.kategorija}
-            // Registar rizika 2026-10, P1-M3: odgovornost za propise o hrani i piću je na
-            // onome ko nudi; Fondacija ih ne proverava (Uslovi čl. 22 st. 3, 20 st. 2).
-            pomoc={category === "hrana-i-pice" && !jePotraznja ? t("hrana_propisi_napomena") : undefined}
+            // Pomoć uz dve kategorije koje su se mešale (29.11.2026): proizvod ide u hranu i
+            // poljoprivredne proizvode, a posao na njivi u radove. Napomena o propisima za
+            // hranu (P1-M3) je uklonjena odlukom vlasnika; odgovornost nosi Uslovi čl. 22 st. 3.
+            pomoc={
+              category === "hrana-i-pice"
+                ? t("kategorija_hrana_primeri")
+                : category === "njiva-basta-zivotinje"
+                  ? t("kategorija_njiva_primeri")
+                  : undefined
+            }
           >
             <select
               id={ID_POLJA.kategorija}

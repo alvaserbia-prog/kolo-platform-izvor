@@ -280,6 +280,9 @@ export async function ponistiZabelezen(oglasId: string, adminId?: string): Promi
  */
 async function javiEvidentiran(userId: string, doprinosId: string, iznos: number): Promise<boolean> {
   try {
+    // Korisnika koji nije u Kolu obaveštenje vodi na Početnu, gde kartica „Tvoja tri
+    // koraka" pokazuje sledeći korak (upoznavanje); učesnika na POEN (29.11.2026).
+    const u = await prisma.user.findUnique({ where: { id: userId }, select: { verified: true } });
     await obavesti(userId, {
       tip: "doprinos_sadrzaju",
       kljuc: "notifikacije.doprinos_sadrzaju",
@@ -288,7 +291,7 @@ async function javiEvidentiran(userId: string, doprinosId: string, iznos: number
       tekst:
         `Za oglas kojim nudiš dobro evidentiran ti je doprinos sadržaju ` +
         `platforme — ${iznos.toLocaleString("sr-RS")} POEN (Pravilnik čl. 38).`,
-      link: "/novcanik",
+      link: u?.verified ? "/novcanik" : "/pocetna",
     });
     await prisma.doprinosSadrzaju.update({
       where: { id: doprinosId },
