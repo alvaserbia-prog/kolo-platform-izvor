@@ -725,9 +725,6 @@
     "zaglavlje_potvrdio_si": "{broj, plural, one {személyt erősítettél meg vagy vezettél be a Kolóba} other {személyt erősítettél meg vagy vezettél be a Kolóba}}",
     "zaglavlje_uveo_si": "{broj, plural, one {személyt vezettél be a Kolóba} other {személyt vezettél be a Kolóba}}",
     "zaglavlje_pokazi_kod": "Mutasd a kódodat",
-    "podnaslov_korisnik": "Mutasd meg a kódodat valakinek, aki személyesen ismer.",
-    "podnaslov_bez_potvrde": "Mutasd meg a kódodat egy Kolo-tagnak, aki személyesen ismer, hogy megerősítsen.",
-    "potvrde_danas": "Ma ennyi tagot erősítettél meg: {broj}",
     "dugme_otkazi": "Mégse",
     "prijava_link": "Valami nem stimmel a megerősítéseddel? Jelentsd.",
     "prijava_placeholder": "Írd le röviden, mi a gond (pl. nem ismered azt, aki megerősített).",
@@ -845,7 +842,9 @@
     "krug_clan_ko": "Mindenki, akit megerősítettek, nem csak bevezettek a Kolóba.",
     "krug_cuvar_ko": "Kolo-tag, aki ZRNO-t jegyzett be. Az első őrzők az alapítók, a többiek a 2. fázistól lehetnek azok.",
     "qr_uputstvo_prozor": "Kérd meg valakit, aki személyesen ismer, hogy olvassa be a QR-kódot vagy írja be a hatjegyű számot.",
-    "qr_uputstvo_prozor_bez_potvrde": "Mutasd meg a kódot egy Kolo-tagnak, aki személyesen ismer, hogy megerősítsen."
+    "qr_uputstvo_prozor_bez_potvrde": "Mutasd meg a kódot egy Kolo-tagnak, aki személyesen ismer, hogy megerősítsen.",
+    "zaglavlje_status": "Státuszod",
+    "zaglavlje_danas": "ma"
   },
   "profil": {
     "podesavanja_deteta": "Gyermek beállításai",

@@ -2,20 +2,20 @@ import type { Metadata } from "next";
 /**
  * /verifikacija — stranica Potvrde (dokaz stvarnosti, set 4.8.2; spec §4.4).
  *
- * Tri pogleda, po statusu iz jezgra (`prikazStatusa` → `ucitajStatus`):
- *  - KORISNIK — kartica statusa, „Moj kod" (pokaži ga nekome ko te lično zna) i
- *    „Želim da me neko nazove" sa osnovima (dokaz čl. 8);
- *  - ČLAN BEZ POTVRDE — kartica sa obaveznim rečenicama (crta ih `OznakaStatusa`),
- *    „Moj kod" (da ga potvrdi član Kola), „Želim da me neko nazove radi potvrde"
- *    (čl. 16; set 4.8.3), „Uvedi u Kolo" (čl. 4 st. 2), „Koga si uveo" i lanac;
+ * Status stoji u zelenom zaglavlju, kao oznaka u redu brojki, uz ukupan i današnji broj
+ * verifikacija (odluka vlasnika 29.11.2026); zasebne kartice statusa nema. Tri pogleda:
+ *  - KORISNIK — „Pokaži svoj kod" i „Želim da me neko nazove" u zaglavlju; kartica
+ *    poziva tek kad je na spisku (dokaz čl. 8);
+ *  - ČLAN BEZ POTVRDE — obavezne rečenice u polju njegovog kruga u zaglavlju (crta ih
+ *    `OznakaStatusa`, varijanta `obaveze`), „Moj kod", „Želim da me neko nazove radi
+ *    potvrde" (čl. 16), „Uvedi u Kolo" (čl. 4 st. 2), „Koga si uveo" i lanac;
  *  - ČLAN KOLA, ČUVAR KOLA, OSNIVAČ — spisak povezanih (`#povezani`, čl. 17),
  *    „Potvrdi", spisak „Žele da ih neko nazove" (`#zahtevi`; zahteve radi potvrde
  *    vide samo čuvari), zahtevi za potvrdu postojanja deteta (`#postojanje-deteta`),
  *    lanac sa oznakom vrste po čvoru, oznake i prijava pogrešne verifikacije.
  *
- * Raspored (odluke vlasnika 21.09. i 20.10.2026): LEVO status, „Moj kod",
- * potvrđivanje i ispod njih zabeležene potvrde; DESNO lanac potvrda. Na telefonu se
- * kolone slažu jedna ispod druge tim redom.
+ * Raspored: LEVO „Moj kod", potvrđivanje i zabeležene potvrde; DESNO lanac potvrda
+ * (korisniku se ne prikazuje). Na telefonu se kolone slažu jedna ispod druge.
  */
 import { getServerSession } from "next-auth";
 import { redirect } from "next/navigation";
@@ -27,7 +27,7 @@ import { prikazStatusa } from "@/lib/status-prikaz";
 import { jeAdmin } from "@/lib/dozvole";
 import { brojVerifikacijaDanas } from "@/lib/protokol/verifikacija-service";
 import { mojZahtev, osnoviZaSpisak, upisaoZrno, uslovRazgovoraRadiPotvrde } from "@/lib/protokol/zahtev-razgovor";
-import IndeksPrikaz from "@/components/verifikacija/IndeksPrikaz";
+import OznakaStatusa from "@/components/OznakaStatusa";
 import { dohvatiZabelezenePotvrde } from "@/lib/protokol/potvrda-poen";
 import SpisakCekanja from "@/components/SpisakCekanja";
 import SpisakZaPoziv from "@/components/verifikacija/SpisakZaPoziv";
@@ -158,12 +158,6 @@ export default async function VerifikacijaPage() {
     }))
     .sort((a, b) => Number(b.cekaDoprinos) - Number(a.cekaDoprinos));
 
-  const podnaslov = korisnik
-    ? t("podnaslov_korisnik")
-    : bezPotvrde
-      ? t("podnaslov_bez_potvrde")
-      : t("potvrde_danas", { broj: potvrdaDanas });
-
   // POEN po potvrdi čeka trag stvarnog učešća (dokaz stvarnosti čl. 19). Red stoji i
   // onome ko je potvrdu dobio i onome ko ju je dao — on čeka TUĐI potez.
   const zabelezenePotvrde = await dohvatiZabelezenePotvrde(userId);
@@ -253,7 +247,10 @@ export default async function VerifikacijaPage() {
       <NaslovStranice
         varijanta="istaknuto"
         naslov={t("page_naslov")}
+        // Status i današnji broj stoje u redu brojki, pored ukupnog — zasebne kartice
+        // statusa ispod zaglavlja više nema (odluka vlasnika 29.11.2026).
         brojke={[
+          { vrednost: <OznakaStatusa status={status} />, oznaka: t("zaglavlje_status"), oznakaIspred: true },
           ...(mojVerifikator
             ? [{
                 vrednost: mojVerifikator.verifikator.pseudonim,
@@ -264,7 +261,8 @@ export default async function VerifikacijaPage() {
             ? [{
                 vrednost: user.verifikacijeKojeSamObavio.length.toLocaleString("sr-RS"),
                 oznaka: t(bezPotvrde ? "zaglavlje_uveo_si" : "zaglavlje_potvrdio_si", { broj: user.verifikacijeKojeSamObavio.length }),
-              }]
+              },
+              { vrednost: potvrdaDanas.toLocaleString("sr-RS"), oznaka: t("zaglavlje_danas"), oznakaIspred: true }]
             : []),
         ]}
       >
@@ -277,24 +275,15 @@ export default async function VerifikacijaPage() {
             tiSiOvde: t("krugovi_ti_si_ovde"),
             savet: t("krugovi_savet"),
           }}
+          obaveze={<OznakaStatusa status={status} varijanta="obaveze" zrno={prikaz.zrno} />}
         />
       </NaslovStranice>
 
       <div className="grid lg:grid-cols-2 gap-6">
         <div className="flex flex-col gap-6">
-          {/* Korisniku status već stoji u zelenom zaglavlju — kartica se ne ponavlja
-              (odluka vlasnika 02.11.2026). Članu bez potvrde kartica nosi obavezne
-              rečenice (dokaz stvarnosti čl. 6), pa ostaje. */}
-          {status !== "KORISNIK" && (
-          <IndeksPrikaz
-            status={status}
-            podnaslov={podnaslov}
-            svoj
-            naStaSeCeka={prikaz.naStaSeCeka}
-            zrno={prikaz.zrno}
-          />
-          )}
-
+          {/* Status je u zelenom zaglavlju (oznaka u redu brojki), a obavezne rečenice
+              člana bez potvrde (dokaz stvarnosti čl. 6) u polju njegovog kruga — zasebne
+              kartice statusa nema (odluka vlasnika 29.11.2026). */}
           {korisnik && moj && <ZelimDaMeNekoNazove osnovi={osnovi} mojZahtev={moj} dokCekas />}
 
           {/* Korisniku kod otvara dugme u zaglavlju (prozor), pa kartice nema. */}

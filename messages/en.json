@@ -725,9 +725,6 @@
     "zaglavlje_potvrdio_si": "{broj, plural, one {person you confirmed or introduced into the Kolo} other {people you confirmed or introduced into the Kolo}}",
     "zaglavlje_uveo_si": "{broj, plural, one {person you introduced into the Kolo} other {people you introduced into the Kolo}}",
     "zaglavlje_pokazi_kod": "Show your code",
-    "podnaslov_korisnik": "Show your code to someone who knows you personally.",
-    "podnaslov_bez_potvrde": "Show your code to a Kolo member who knows you personally, so they can confirm you.",
-    "potvrde_danas": "Confirmed by you today: {broj}",
     "dugme_otkazi": "Cancel",
     "prijava_link": "Something wrong with your confirmation? Report it.",
     "prijava_placeholder": "Briefly describe what's wrong (e.g. you don't know the person who confirmed you).",
@@ -845,7 +842,9 @@
     "krug_clan_ko": "Anyone who has been confirmed, not just brought into the Kolo.",
     "krug_cuvar_ko": "A Kolo member who has registered ZRNO. The first keepers are the founders; others can become keepers from Phase 2.",
     "qr_uputstvo_prozor": "Let someone who knows you personally scan the QR or enter the six-digit number.",
-    "qr_uputstvo_prozor_bez_potvrde": "Show the code to a Kolo member who knows you personally, so they can confirm you."
+    "qr_uputstvo_prozor_bez_potvrde": "Show the code to a Kolo member who knows you personally, so they can confirm you.",
+    "zaglavlje_status": "Your status",
+    "zaglavlje_danas": "today"
   },
   "profil": {
     "podesavanja_deteta": "Child settings",

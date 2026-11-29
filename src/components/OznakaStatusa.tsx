@@ -37,10 +37,13 @@ type Props = {
    * `oznaka` — samo naziv u pilulici; `kartica` — naziv, opis i ono što status
    * nosi; `kratko` — naziv, jedna rečenica i veza na Potvrde, gde stoji puna
    * kartica (za stranice na kojima je puna kartica samo ponavljanje, npr. Sistem).
-   * 🔴 Obavezne rečenice člana bez potvrde nosi SAMO `kartica`; `kratko` se ne
-   * koristi tamo gde ih pravilo traži (Profil, Početna, Potvrde).
+   * 🔴 Obavezne rečenice člana bez potvrde nose SAMO `kartica` i `obaveze`; `kratko`
+   * se ne koristi tamo gde ih pravilo traži (Profil, Početna, Potvrde).
+   * `obaveze` — samo obavezne rečenice člana bez potvrde (i napomena o ZRNU), za tamnu
+   * podlogu: na Potvrdama stoje u zelenom zaglavlju, uz status u redu brojki
+   * (odluka vlasnika 29.11.2026). Za drugi status ne crta ništa.
    */
-  varijanta?: "oznaka" | "kartica" | "kratko";
+  varijanta?: "oznaka" | "kartica" | "kratko" | "obaveze";
   /** Kartica: naslov „Tvoj status" (samo kad učesnik gleda sebe). */
   svoj?: boolean;
   /** Kartica: opis statusa iz `status.<kljuc>_opis`. Podrazumevano da. */
@@ -96,6 +99,30 @@ export default function OznakaStatusa({
   );
 
   if (varijanta === "oznaka") return oznaka;
+
+  if (varijanta === "obaveze") {
+    if (status !== "CLAN_BEZ_POTVRDE") return null;
+    // Iste obavezne rečenice kao u kartici (dokaz stvarnosti čl. 6 i 19), bez skraćivanja.
+    return (
+      <div className={`space-y-2 text-sm leading-relaxed text-white/90 ${className}`}>
+        <p className="font-semibold text-white">{t("bez_potvrde_ne_mozes")}</p>
+        <p className="text-white/80">
+          {t("bez_potvrde_takodje")}{" "}
+          {[
+            t("bez_potvrde_ne_spisak"),
+            t("bez_potvrde_ne_dete"),
+            t("bez_potvrde_ne_preporuka"),
+            t("bez_potvrde_ne_zrno"),
+          ].join(", ")}
+          .
+        </p>
+        <p>{t("nista_se_ne_placa")}</p>
+        <p>{t("uvodilac_ne_dobija")}</p>
+        <p>{t("kolo_nije_clanstvo")}</p>
+        {zrno === "BEZ_POTVRDE" && <p className="rounded-kontrola bg-white/10 px-3 py-2">{t("zrno_bez_potvrde")}</p>}
+      </div>
+    );
+  }
 
   if (varijanta === "kratko") {
     return (

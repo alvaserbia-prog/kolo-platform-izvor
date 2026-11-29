@@ -124,7 +124,7 @@ export default function ZelimDaMeNekoNazove({
       {zakljucano && (
         <Obavestenje vrsta="info">
           {zakljucano.uslov === "TRIDESET_DANA" && zakljucano.odDana
-            ? t("nazove_potvrda_uslov_dani", { datum: new Date(zakljucano.odDana).toLocaleDateString("sr-RS") })
+            ? t("nazove_potvrda_uslov_dani", { datum: new Date(zakljucano.odDana).toLocaleDateString("sr-RS").replace(/\.$/, "") })
             : t(`nazove_potvrda_uslov_${zakljucano.uslov.toLowerCase()}`)}
         </Obavestenje>
       )}

@@ -725,9 +725,6 @@
     "zaglavlje_potvrdio_si": "{broj, plural, one {osobu si potvrdio ili uveo u Kolo} few {osobe si potvrdio ili uveo u Kolo} other {osoba si potvrdio ili uveo u Kolo}}",
     "zaglavlje_uveo_si": "{broj, plural, one {osobu si uveo u Kolo} few {osobe si uveo u Kolo} other {osoba si uveo u Kolo}}",
     "zaglavlje_pokazi_kod": "Pokaži svoj kod",
-    "podnaslov_korisnik": "Pokaži svoj kod nekome tko te osobno poznaje.",
-    "podnaslov_bez_potvrde": "Pokaži svoj kod članu Kola koji te osobno poznaje, da te potvrdi.",
-    "potvrde_danas": "Danas si potvrdio: {broj}",
     "dugme_otkazi": "Otkaži",
     "prijava_link": "Nešto nije u redu s tvojom potvrdom? Prijavi.",
     "prijava_placeholder": "Ukratko opiši što nije u redu (npr. ne poznaješ osobu koja te potvrdila).",
@@ -845,7 +842,9 @@
     "krug_clan_ko": "Svatko tko je potvrđen, a ne samo uveden u Kolo.",
     "krug_cuvar_ko": "Član Kola koji je upisao ZRNO. Prvi čuvari su osnivači, a ostali to mogu postati od Faze 2.",
     "qr_uputstvo_prozor": "Neka netko tko te osobno poznaje skenira QR ili unese šesteroznamenkasti broj.",
-    "qr_uputstvo_prozor_bez_potvrde": "Pokaži kod članu Kola koji te osobno poznaje, da te potvrdi."
+    "qr_uputstvo_prozor_bez_potvrde": "Pokaži kod članu Kola koji te osobno poznaje, da te potvrdi.",
+    "zaglavlje_status": "Tvoj status",
+    "zaglavlje_danas": "danas"
   },
   "profil": {
     "podesavanja_deteta": "Postavke djeteta",

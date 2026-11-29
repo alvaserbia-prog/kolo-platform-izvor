@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, type KeyboardEvent } from "react";
+import { useEffect, useState, type KeyboardEvent, type ReactNode } from "react";
 import Link from "next/link";
 import { klaseDugmeta } from "@/components/ui/Dugme";
 import PokaziKodDugme from "./PokaziKodDugme";
@@ -213,6 +213,7 @@ export default function KrugoviKola({
   tvoj,
   sledece,
   tekstovi,
+  obaveze,
 }: {
   /** Od spoljnog ka centru: korisnik, bez_potvrde, clan, cuvar. */
   krugovi: Krug[];
@@ -229,6 +230,8 @@ export default function KrugoviKola({
     tiSiOvde: string;
     savet: string;
   };
+  /** Obavezne rečenice uz tvoj status (član bez potvrde) — stoje u polju tvog kruga. */
+  obaveze?: ReactNode;
 }) {
   // Tvoj krug je otvoren od početka, sa sledećim korakom na kraju opisa; klik na drugi
   // krug pokazuje njega, a klik na tvoj krug vraća na tvoj (odluka vlasnika 29.11.2026).
@@ -263,6 +266,7 @@ export default function KrugoviKola({
             {!svoj && <p className="mt-2 text-sm leading-relaxed text-white/90">{krug.ko}</p>}
             {!svoj && <p className="mt-2 text-sm leading-relaxed text-white/90">{krug.ulaz}</p>}
             <p className="mt-2 text-sm leading-relaxed text-white/90">{krug.otvara}</p>
+            {svoj && obaveze && <div className="mt-3 border-t border-white/15 pt-3">{obaveze}</div>}
             {/* Sledeći korak je poslednji stav opisa tvog kruga, sa dugmadima — bez
                 zasebnog polja „Šta još možeš" (odluka vlasnika 29.11.2026). Veze „nazad
                 na svoj krug" nema: tvoj krug se vraća klikom na njega. */}
