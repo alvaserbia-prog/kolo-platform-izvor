@@ -1,228 +1,221 @@
 "use client";
 
 /**
- * Levak — gde ljudi otpadaju na putu od registracije do objavljenog oglasa.
+ * Levak — put novog čoveka jednog TALASA (nalozi otvoreni od–do), od naloga do
+ * toga da sam uvodi druge, i „druga strana“ (da li odgovaraju oni kojima se piše).
  *
- * Period se bira u dva reda: gore zbirno i pomerajući prozori (poslednjih 7 i
- * 30 dana), ispod pojedinačne nedelje odnosno meseci registracije. Koraci se
- * broje kao „da li je taj čovek to ikad uradio", pa se red starijeg perioda
- * dopunjava i kasnije — prati se sudbina ljudi, ne nedeljni promet.
- *
- * Prebacivanje perioda NE pravi nov zahtev: ruta vraća sve periode odjednom,
- * pa se red bira iz onoga što je već u pretraživaču.
+ * Svaki korak se iskazuje kao udeo SVIH iz talasa: koraci nisu strogo ulančani,
+ * pa donji broj ume da bude veći od gornjeg (ulazak u Kolo preko poznanika bez
+ * zahteva za poziv, razmena bez sopstvene ponude). Uslovni prelazi idu posebno.
  *
  * Računanje je u `src/lib/levak.ts` (čiste funkcije, testovi), ovde je samo prikaz.
  */
 
-import { useEffect, useState } from "react";
-import { useTranslations, useLocale } from "next-intl";
+import { useCallback, useEffect, useState } from "react";
+import { useTranslations } from "next-intl";
 import { KLASE_TABELE, KLASE_ZAGLAVLJA, KLASE_REDA, klaseTh, klaseTd } from "./tabela";
 import { klaseKartice } from "@/components/ui/Kartica";
 import Obavestenje from "@/components/ui/Obavestenje";
-import Segmenti from "@/components/ui/Segmenti";
 import StatKartica from "@/components/ui/StatKartica";
+import { KLASE_UNOSA } from "@/components/ui/Polje";
 
 interface Korak {
   korak: string;
   broj: number;
-  prolaz: number | null;
   udeo: number | null;
 }
 
-interface Grupa {
-  oznaka: string;
-  koraci: Korak[];
-  danaDoVerifikacije: number | null;
-  danaDoPrvogOglasa: number | null;
+interface Odgovor {
+  od: string;
+  do: string;
+  talas: {
+    koraci: Korak[];
+    grana: Korak[];
+    prelazi: { od: string; do: string; osnova: number; broj: number; udeo: number | null }[];
+    vremena: { od: string; do: string; medijanaDana: number | null; broj: number }[];
+    google: number;
+    ugaseni: number;
+    bezPoena: number;
+    saMestom: number;
+    bezPonudeUMestu: number;
+  };
+  drugaStrana: {
+    poruke: { zapoceti: number; procitani: number; odgovor72h: number; bezOdgovora: number };
+    oglasivaci: number;
+    oglasivaciAktivni7: number;
+    potraznja: number;
+    potraznjaBezPonude: number;
+  };
+  aktivnostOd: string | null;
 }
 
-/** `n:2026-08-31` → „31.8.–6.9." */
-function formatNedelja(oznaka: string): string {
-  const d = new Date(`${oznaka.slice(2)}T00:00:00Z`);
-  const kraj = new Date(d.getTime() + 6 * 24 * 60 * 60 * 1000);
-  const dan = (x: Date) =>
-    `${x.getUTCDate()}.${x.getUTCMonth() + 1}.`;
-  return `${dan(d)}–${dan(kraj)}`;
-}
-
-/** `m:2026-08` → „avgust 2026" (po jeziku interfejsa) */
-function formatMesec(oznaka: string, locale: string): string {
-  const d = new Date(`${oznaka.slice(2)}-01T00:00:00Z`);
-  return d.toLocaleDateString(locale, { month: "long", year: "numeric", timeZone: "UTC" });
-}
+const DAN_MS = 24 * 60 * 60 * 1000;
+const dan = (d: Date) => d.toISOString().slice(0, 10);
+const procenat = (u: number | null) => (u === null ? "—" : `${u}%`);
 
 export default function LevakTab() {
   const t = useTranslations("admin");
-  const locale = useLocale();
-  const [grupe, setGrupe] = useState<Grupa[] | null>(null);
-  const [aktivnostOd, setAktivnostOd] = useState<string | null>(null);
-  const [izabrana, setIzabrana] = useState("ukupno");
-  // Koja se lista pojedinačnih perioda prikazuje ispod brzog izbora.
-  const [vrsta, setVrsta] = useState<"n" | "m">("n");
+  const danas = dan(new Date());
+  const [od, setOd] = useState(dan(new Date(Date.now() - 29 * DAN_MS)));
+  const [doD, setDoD] = useState(danas);
+  const [podaci, setPodaci] = useState<Odgovor | null>(null);
   const [greska, setGreska] = useState(false);
 
-  useEffect(() => {
-    let otkazano = false;
-    (async () => {
-      try {
-        const res = await fetch("/api/admin/levak");
-        if (!res.ok) throw new Error();
-        const d = await res.json();
-        if (otkazano) return;
-        setGrupe(d.grupe);
-        setAktivnostOd(d.aktivnostOd);
-      } catch {
-        if (!otkazano) setGreska(true);
-      }
-    })();
-    return () => {
-      otkazano = true;
-    };
+  const ucitaj = useCallback(async (a: string, b: string) => {
+    setGreska(false);
+    try {
+      const res = await fetch(`/api/admin/levak?od=${a}&do=${b}`);
+      if (!res.ok) throw new Error();
+      setPodaci(await res.json());
+    } catch {
+      setGreska(true);
+    }
   }, []);
 
-  if (greska) return <Obavestenje vrsta="greska">{t("levak_greska")}</Obavestenje>;
-  if (!grupe) return <p className="text-sm text-kolo-muted">{t("levak_ucitavanje")}</p>;
+  useEffect(() => {
+    ucitaj(od, doD);
+  }, [od, doD, ucitaj]);
 
-  const grupa = grupe.find((g) => g.oznaka === izabrana) ?? grupe[0];
-  const polazna = grupa.koraci[0]?.broj ?? 0;
+  const brzo = (dana: number | null) => {
+    setDoD(danas);
+    setOd(dana === null ? "2025-01-01" : dan(new Date(Date.now() - (dana - 1) * DAN_MS)));
+  };
 
-  const brzi = ["ukupno", "nedelja", "mesec"] as const;
-  const pojedinacni = grupe.filter((g) => g.oznaka.startsWith(`${vrsta}:`));
-  const oznakaPerioda = (o: string) =>
-    o.startsWith("n:") ? formatNedelja(o) : formatMesec(o, locale);
+  const ime = (k: string) => t(`levak_k_${k}`);
 
-  // Najveći pad u lancu — na njemu je čep, pa ga bojimo.
-  let najgoriIndeks = -1;
-  let najgoriPad = 0;
-  grupa.koraci.forEach((k, i) => {
-    // Prolaz preko 100% nije pad (koraci nisu strogo ulančani) — ne učestvuje.
-    if (i === 0 || k.prolaz === null || k.prolaz > 100) return;
-    const pad = 100 - k.prolaz;
-    if (pad > najgoriPad) {
-      najgoriPad = pad;
-      najgoriIndeks = i;
-    }
-  });
+  const tabela = (koraci: Korak[], ukupno: number) => (
+    <div className={`${klaseKartice({ padding: "nema" })} overflow-hidden`}>
+      <table className={KLASE_TABELE}>
+        <thead>
+          <tr className={KLASE_ZAGLAVLJA}>
+            <th className={klaseTh()}>{t("levak_kolona_korak")}</th>
+            <th className={`${klaseTh("desno")} w-20`}>{t("levak_kolona_ljudi")}</th>
+            <th className={`${klaseTh("desno")} w-24`}>{t("levak_kolona_prolaz")}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {koraci.map((k) => (
+            <tr key={k.korak} className={KLASE_REDA}>
+              <td className={klaseTd()}>
+                <span className="text-kolo-text">{ime(k.korak)}</span>
+                <span
+                  className="block mt-1 h-1.5 rounded-full bg-kolo-green-500/70"
+                  style={{ width: ukupno > 0 ? `${Math.max(2, Math.round((k.broj / ukupno) * 100))}%` : "2%" }}
+                />
+              </td>
+              <td className={`${klaseTd("desno")} font-semibold text-kolo-text`}>{k.broj}</td>
+              <td className={`${klaseTd("desno")} text-kolo-muted`}>{procenat(k.udeo)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
 
   return (
     <div className="space-y-5">
       <p className="text-sm text-kolo-muted">{t("levak_opis")}</p>
 
-      {/* Brzi izbor: zbirno + pomerajući prozori. Prozor od 7 dana nije ista
-          stvar kao red poslednje nedelje ispod — jedan meri „ovih dana", drugi
-          kalendarsku nedelju od ponedeljka. */}
-      <div className="flex flex-wrap gap-2">
-        {brzi.map((o) => {
-          const g = grupe.find((x) => x.oznaka === o);
-          if (!g) return null;
-          return (
+      <div className="flex flex-wrap items-end gap-3">
+        <label className="text-xs text-kolo-muted">
+          {t("levak_od")}
+          <input type="date" value={od} max={doD} onChange={(e) => e.target.value && setOd(e.target.value)} className={`${KLASE_UNOSA} mt-1 w-auto`} />
+        </label>
+        <label className="text-xs text-kolo-muted">
+          {t("levak_do")}
+          <input type="date" value={doD} min={od} max={danas} onChange={(e) => e.target.value && setDoD(e.target.value)} className={`${KLASE_UNOSA} mt-1 w-auto`} />
+        </label>
+        <div className="flex flex-wrap gap-2">
+          {([7, 30, null] as const).map((d) => (
             <button
-              key={o}
-              onClick={() => setIzabrana(o)}
-              className={`min-h-9 px-3 rounded-kontrola text-xs font-semibold transition-colors ${
-                o === grupa.oznaka
-                  ? "bg-kolo-green-700 text-white"
-                  : "bg-kolo-bg border border-kolo-border text-kolo-muted hover:bg-kolo-border"
-              }`}
+              key={String(d)}
+              onClick={() => brzo(d)}
+              className="min-h-9 px-3 rounded-kontrola text-xs font-semibold bg-kolo-bg border border-kolo-border text-kolo-muted hover:bg-kolo-border"
             >
-              {t(`levak_period_${o}`)}
+              {d === null ? t("levak_brzo_sve") : t("levak_brzo_dana", { dana: d })}
             </button>
-          );
-        })}
+          ))}
+        </div>
       </div>
 
-      {/* Pojedinačni periodi: nedelje ili meseci registracije */}
-      <div className="space-y-2">
-        <Segmenti
-          oznaka={`${t("levak_vrsta_nedelje")} / ${t("levak_vrsta_meseci")}`}
-          vrednost={vrsta}
-          onPromena={setVrsta}
-          opcije={(["n", "m"] as const).map((v) => ({
-            vrednost: v,
-            oznaka: t(v === "n" ? "levak_vrsta_nedelje" : "levak_vrsta_meseci"),
-          }))}
-        />
+      {greska && <Obavestenje vrsta="greska">{t("levak_greska")}</Obavestenje>}
+      {!podaci && !greska && <p className="text-sm text-kolo-muted">{t("levak_ucitavanje")}</p>}
 
-        {pojedinacni.length === 0 ? (
-          <p className="text-xs text-kolo-muted">{t("levak_bez_perioda")}</p>
-        ) : (
-          <div className="flex flex-wrap gap-2">
-            {pojedinacni.map((g) => (
-              <button
-                key={g.oznaka}
-                onClick={() => setIzabrana(g.oznaka)}
-                className={`min-h-9 px-3 rounded-kontrola text-xs font-semibold transition-colors ${
-                  g.oznaka === grupa.oznaka
-                    ? "bg-kolo-green-700 text-white"
-                    : "bg-kolo-bg border border-kolo-border text-kolo-muted hover:bg-kolo-border"
-                }`}
-              >
-                {oznakaPerioda(g.oznaka)}
-                <span className="ml-1.5 font-normal opacity-70">
-                  {g.koraci[0]?.broj ?? 0}
-                </span>
-              </button>
-            ))}
-          </div>
-        )}
-      </div>
+      {podaci && (() => {
+        const ukupno = podaci.talas.koraci[0]?.broj ?? 0;
+        const s = podaci.drugaStrana;
+        return (
+          <>
+            <p className="text-xs font-semibold text-kolo-text">
+              {t("levak_talas", { broj: ukupno, google: podaci.talas.google, ugaseni: podaci.talas.ugaseni })}
+            </p>
 
-      {/* Koji je period na tabeli — bez ovoga se posle prebacivanja vrste ne
-          vidi da izabrani red pripada drugoj listi. */}
-      <p className="text-xs font-semibold text-kolo-text">
-        {brzi.includes(grupa.oznaka as (typeof brzi)[number])
-          ? t(`levak_period_${grupa.oznaka}`)
-          : oznakaPerioda(grupa.oznaka)}
-      </p>
+            {ukupno === 0 ? (
+              <p className="text-sm text-kolo-muted">{t("levak_bez_perioda")}</p>
+            ) : (
+              <>
+                <h3 className="text-sm font-semibold text-kolo-text">{t("levak_naslov_put")}</h3>
+                {tabela(podaci.talas.koraci, ukupno)}
 
-      <div className={`${klaseKartice({ padding: "nema" })} overflow-hidden`}>
-        <table className={KLASE_TABELE}>
-          <thead>
-            <tr className={KLASE_ZAGLAVLJA}>
-              <th className={klaseTh()}>{t("levak_kolona_korak")}</th>
-              <th className={`${klaseTh("desno")} w-20`}>{t("levak_kolona_ljudi")}</th>
-              <th className={`${klaseTh("desno")} w-24`}>{t("levak_kolona_prolaz")}</th>
-            </tr>
-          </thead>
-          <tbody>
-            {grupa.koraci.map((k, i) => (
-              <tr key={k.korak} className={KLASE_REDA}>
-                <td className={klaseTd()}>
-                  <span className="text-kolo-text">{t(`levak_k_${k.korak}`)}</span>
-                  {/* Traka širine srazmerne polaznom broju — levak se vidi na prvi pogled */}
-                  <span className="block mt-1 h-1.5 rounded-full bg-kolo-green-500/70" style={{
-                    width: polazna > 0 ? `${Math.max(2, Math.round((k.broj / polazna) * 100))}%` : "2%",
-                  }} />
-                </td>
-                <td className={`${klaseTd("desno")} font-semibold text-kolo-text`}>{k.broj}</td>
-                <td
-                  className={`${klaseTd("desno")} ${
-                    i === najgoriIndeks ? "text-kolo-danger font-semibold" : "text-kolo-muted"
-                  }`}
-                >
-                  {k.udeo === null ? "—" : `${k.udeo}%`}
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+                <h3 className="text-sm font-semibold text-kolo-text">{t("levak_naslov_grana")}</h3>
+                <p className="text-xs text-kolo-muted">{t("levak_grana_opis")}</p>
+                {tabela(podaci.talas.grana, ukupno)}
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-        <StatKartica oznaka={t("levak_dana_verifikacija")} vrednost={String(grupa.danaDoVerifikacije ?? "—")} />
-        <StatKartica oznaka={t("levak_dana_oglas")} vrednost={String(grupa.danaDoPrvogOglasa ?? "—")} />
-      </div>
+                <h3 className="text-sm font-semibold text-kolo-text">{t("levak_naslov_prelazi")}</h3>
+                <ul className="space-y-1 text-sm text-kolo-text">
+                  {podaci.talas.prelazi.map((p) => (
+                    <li key={`${p.od}-${p.do}`}>
+                      {t("levak_prelaz", { od: ime(p.od), do: ime(p.do), broj: p.broj, osnova: p.osnova })}{" "}
+                      <span className="font-semibold">{procenat(p.udeo)}</span>
+                    </li>
+                  ))}
+                </ul>
 
-      {/* Dva koraka se čitaju iz dnevnika aktivnosti, koji ne seže pre ovog
-          datuma — bez ove napomene bi se stare kohorte čitale kao „niko nije
-          ni otvorio stranicu". */}
-      {aktivnostOd && (
-        <p className="text-xs text-kolo-muted">
-          {t("levak_napomena_dnevnik", {
-            datum: new Date(aktivnostOd).toLocaleDateString("sr-RS"),
-          })}
-        </p>
-      )}
+                <h3 className="text-sm font-semibold text-kolo-text">{t("levak_naslov_vremena")}</h3>
+                <ul className="space-y-1 text-sm text-kolo-text">
+                  {podaci.talas.vremena.map((v) => (
+                    <li key={`${v.od}-${v.do}`}>
+                      {t("levak_vreme", { od: ime(v.od), do: ime(v.do), broj: v.broj })}{" "}
+                      <span className="font-semibold">{v.medijanaDana === null ? "—" : t("levak_dana", { dana: v.medijanaDana })}</span>
+                    </li>
+                  ))}
+                </ul>
+              </>
+            )}
+
+            <h3 className="text-sm font-semibold text-kolo-text">{t("levak_naslov_kocnice")}</h3>
+            <p className="text-xs text-kolo-muted">{t("levak_kocnice_opis")}</p>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <StatKartica
+                oznaka={t("levak_kocnica_poruke", { zapoceti: s.poruke.zapoceti })}
+                vrednost={`${s.poruke.procitani} / ${s.poruke.odgovor72h} / ${s.poruke.bezOdgovora}`}
+              />
+              <StatKartica
+                oznaka={t("levak_kocnica_oglasivaci", { ukupno: s.oglasivaci })}
+                vrednost={`${s.oglasivaciAktivni7} / ${s.oglasivaci}`}
+              />
+              <StatKartica
+                oznaka={t("levak_kocnica_poen", { ukupno })}
+                vrednost={`${podaci.talas.bezPoena} / ${ukupno}`}
+              />
+              <StatKartica
+                oznaka={t("levak_kocnica_mesto", { saMestom: podaci.talas.saMestom })}
+                vrednost={`${podaci.talas.bezPonudeUMestu} / ${podaci.talas.saMestom}`}
+              />
+              <StatKartica
+                oznaka={t("levak_kocnica_potraznja", { ukupno: s.potraznja })}
+                vrednost={`${s.potraznjaBezPonude} / ${s.potraznja}`}
+              />
+            </div>
+
+            {podaci.aktivnostOd && (
+              <p className="text-xs text-kolo-muted">
+                {t("levak_napomena_dnevnik", { datum: new Date(podaci.aktivnostOd).toLocaleDateString("sr-RS") })}
+              </p>
+            )}
+          </>
+        );
+      })()}
     </div>
   );
 }
