@@ -22,6 +22,11 @@ import { KATEGORIJE } from "@/lib/kategorije";
 import { PRAG_PRVE_ZADRUGE } from "@/lib/zadruga-pravila";
 import Obavestenje from "@/components/ui/Obavestenje";
 import { klaseDugmeta } from "@/components/ui/Dugme";
+import NaslovnaMape from "@/components/NaslovnaMape";
+import { mestaZaMapu } from "@/lib/mapa-korisnika-pravila";
+import { gazdinstvaZaMapu } from "@/lib/protokol/gazdinstvo";
+import { pokroviteljiZaMapu, mestaPredajeZaMapu } from "@/lib/protokol/upis-pokrovitelja";
+import { sastaviTacke } from "@/lib/mapa-pravila";
 
 /** Sekundarno dugme na tamnozelenoj podlozi (hero) — `Dugme` nema tamnu varijantu. */
 const DUGME_NA_TAMNOM =
@@ -154,11 +159,19 @@ export default async function Home() {
   const locale = await getLocale();
   const t = await getTranslations("landing");
 
-  const [pijacaOglasi, agregati, brojGazdinstava] = await Promise.all([
+  const [pijacaOglasi, agregati, brojGazdinstava, mestaKorisnika, gazdinstvaMapa, pokroviteljiMapa, mestaPredaje] = await Promise.all([
     getPijacaPreview(),
     getAgregati(),
     getBrojGazdinstava(),
+    // Mapa „Gde smo": samo mesto živih punoletnih naloga, sabrano po mestu na serveru —
+    // pregledaču ne ide nijedan red po licu.
+    prisma.user.findMany({ where: { ...USLOV_CLANA_U_SPISKU, maloletan: false }, select: { location: true } }),
+    gazdinstvaZaMapu(),
+    pokroviteljiZaMapu(),
+    mestaPredajeZaMapu(),
   ]);
+  const naMapi = mestaZaMapu(mestaKorisnika).mesta;
+  const tackeMape = sastaviTacke(gazdinstvaMapa, [...pokroviteljiMapa, ...mestaPredaje]);
 
   // Ikone su oznake iz seta u `KomeKartice` (ranije emodži — vidi komentar tamo);
   // jezički su neutralne i ostaju u kodu, tekst dolazi iz i18n.
@@ -460,6 +473,22 @@ export default async function Home() {
               </Link>
             </p>
 
+          </section>
+        )}
+
+        {/* ── MAPE — gde smo, gazdinstva i firme (odluka vlasnika 30.11.2026) ── */}
+        {(naMapi.length > 0 || tackeMape.length > 0) && (
+          <section className="border border-kolo-border bg-kolo-surface rounded-kartica shadow-kartica p-6 md:p-8 space-y-4">
+            <h2 className="text-xl font-bold text-kolo-green-900 tracking-tight">{t("mape_naslov")}</h2>
+            <NaslovnaMape mesta={naMapi} tacke={tackeMape} />
+            <p className="flex flex-wrap gap-x-6 gap-y-1">
+              <Link href="/sistem" className="inline-flex min-h-9 items-center text-sm font-semibold text-kolo-green-700 hover:text-kolo-green-900 transition-colors">
+                {t("mape_link_mesta")}
+              </Link>
+              <Link href="/mapa" className="inline-flex min-h-9 items-center text-sm font-semibold text-kolo-green-700 hover:text-kolo-green-900 transition-colors">
+                {t("mape_link_mapa")}
+              </Link>
+            </p>
           </section>
         )}
 

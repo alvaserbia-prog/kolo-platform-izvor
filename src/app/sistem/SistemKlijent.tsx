@@ -366,7 +366,7 @@ export default function SistemKlijent({
         <ClanoviSekcija clanovi={clanovi} verified={verified} />
       )}
       {sekcija === "lokacije" && (
-        <LokacijeSekcija clanovi={clanovi} verified={verified} zadruge={zadruge} bezRangListe={gost} />
+        <LokacijeSekcija clanovi={clanovi} verified={verified} zadruge={zadruge} bezRangListe={gost} saMapom />
       )}
       {!gost && sekcija === "transakcije" && (
         <TransakcijeSekcija razmene={razmene} verified={verified} />

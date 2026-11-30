@@ -19,6 +19,11 @@ import { klaseDugmeta } from "@/components/ui/Dugme";
 import { KLASE_UNOSA } from "@/components/ui/Polje";
 import Kartica from "@/components/ui/Kartica";
 import PraznoStanje from "@/components/ui/PraznoStanje";
+import dynamic from "next/dynamic";
+import { mestaZaMapu } from "@/lib/mapa-korisnika-pravila";
+
+// Leaflet pristupa `window`, pa se mapa učitava samo u pretraživaču.
+const MapaKorisnika = dynamic(() => import("@/components/MapaKorisnika"), { ssr: false });
 
 /** Zadruga upisana u sistem — prikazuje se na kartici svog lokaliteta. */
 export type ZadrugaNaLokaciji = { id: string; naziv: string; lokalitet: string | null; zadrugara: number };
@@ -47,6 +52,7 @@ export default function LokacijeSekcija({
   zadruge = [],
   bezRangListe = false,
   bezUvoda = false,
+  saMapom = false,
 }: {
   clanovi: Clan[];
   verified: boolean;
@@ -55,6 +61,8 @@ export default function LokacijeSekcija({
   bezRangListe?: boolean;
   /** Na `/zadruge` isto kaže opis stranice iznad, pa se uvod ne ponavlja. */
   bezUvoda?: boolean;
+  /** Ispod spiska mapa sa brojem korisnika po mestu (`/sistem`, odluka vlasnika 30.11.2026). */
+  saMapom?: boolean;
 }) {
   const locale = useLocale();
   const t = useTranslations("sistem");
@@ -67,6 +75,9 @@ export default function LokacijeSekcija({
     >();
     let bez = 0;
     for (const c of clanovi) {
+      // 🔴 Dete se ne broji uz punoletne (odluka vlasnika 25.10. i 30.11.2026): spisak
+      // mesta i mapa korisnika ispod njega daju isti broj.
+      if (c.maloletan) continue;
       const kljuc = normalizujLokaciju(c.location);
       if (!kljuc) {
         bez++;
@@ -108,6 +119,13 @@ export default function LokacijeSekcija({
     );
     return { lokacije: rezultat, bezLokacije: bez };
   }, [clanovi]);
+
+  // Mapa nosi samo zbir po mestu, bez dece (`mapa-korisnika-pravila.ts`).
+  const naMapi = useMemo(() => (saMapom ? mestaZaMapu(clanovi) : null), [saMapom, clanovi]);
+  const tekstoviMape = useMemo(
+    () => ({ korisnika: (n: number) => t("lok_mapa_korisnika", { n }), uvecaj: t("lok_mapa_uvecaj") }),
+    [t],
+  );
 
   const filtrirane = useMemo(() => {
     const q = pretraga.trim().toLocaleLowerCase(intlTag(locale));
@@ -178,6 +196,17 @@ export default function LokacijeSekcija({
             </div>
           )}
         </>
+      )}
+
+      {naMapi && naMapi.mesta.length > 0 && (
+        <Kartica>
+          <p className="text-sm text-kolo-text font-semibold">{t("lok_mapa_naslov")}</p>
+          <p className="text-sm text-kolo-muted mt-1 mb-3">{t("lok_mapa_opis")}</p>
+          <MapaKorisnika mesta={naMapi.mesta} tekstovi={tekstoviMape} />
+          {naMapi.bezTacke > 0 && (
+            <p className="text-xs text-kolo-muted mt-2">{t("lok_mapa_bez_tacke", { n: naMapi.bezTacke })}</p>
+          )}
+        </Kartica>
       )}
     </div>
   );
