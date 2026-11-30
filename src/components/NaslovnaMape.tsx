@@ -13,8 +13,8 @@ const MapaKorisnika = dynamic(() => import("@/components/MapaKorisnika"), { ssr:
 type Prikaz = "KORISNICI" | "GAZDINSTVA";
 
 /**
- * Dve mape na naslovnoj (odluka vlasnika 30.11.2026): „Gde smo" — broj korisnika po
- * mestu (isti zbir kao na `/sistem` → Lokacije, bez dece), i „Gazdinstva i firme" —
+ * Mape Kola na naslovnoj (odluka vlasnika 30.11.2026): „Korisnici" — broj korisnika po
+ * mestu (isti zbir kao na `/sistem` → Lokacije, bez dece), i „Firme i gazdinstva" —
  * ista mapa kao `/mapa`. Na mapi korisnika je samo zbir po mestu, bez podatka po licu.
  */
 export default function NaslovnaMape({ mesta, tacke }: { mesta: MestoNaMapi[]; tacke: TackaMape[] }) {
