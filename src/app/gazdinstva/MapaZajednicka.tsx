@@ -36,12 +36,15 @@ export default function MapaZajednicka({ tacke, prijavljen }: { tacke: TackaMape
   ];
   return (
     <div className="space-y-2">
+      <div className="sm:max-w-md">
       <Segmenti
+        punaSirina
         oznaka={t("mapa_filter_oznaka")}
         opcije={CIPOVI.map((c) => ({ vrednost: c.k, oznaka: c.tekst }))}
         vrednost={filter}
         onPromena={setFilter}
       />
+      </div>
       <MapaDomacih tacke={vidljive} prijavljen={prijavljen} tekstovi={tekstovi} />
     </div>
   );

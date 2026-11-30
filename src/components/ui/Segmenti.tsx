@@ -34,7 +34,7 @@ export default function Segmenti<T extends string>({
             role="radio"
             aria-checked={aktivna}
             onClick={() => onPromena(o.vrednost)}
-            className={`${punaSirina ? "flex-1" : ""} min-h-9 rounded-lg px-4 text-sm font-semibold transition-colors ${
+            className={`${punaSirina ? "flex-1 min-w-0 px-2 sm:px-4 leading-tight" : "px-4"} min-h-9 rounded-lg text-sm font-semibold transition-colors ${
               aktivna ? "bg-kolo-green-700 text-white" : "text-kolo-muted hover:text-kolo-text hover:bg-kolo-bg"
             }`}
           >

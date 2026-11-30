@@ -478,9 +478,19 @@ export default async function Home() {
 
         {/* ── MAPE — gde smo, gazdinstva i firme (odluka vlasnika 30.11.2026) ── */}
         {(naMapi.length > 0 || tackeMape.length > 0) && (
-          <section className="border border-kolo-border bg-kolo-surface rounded-kartica shadow-kartica p-6 md:p-8 space-y-4">
+          <section className="border border-kolo-border bg-kolo-surface rounded-kartica shadow-kartica p-4 sm:p-6 md:p-8 space-y-4">
             <h2 className="text-xl font-bold text-kolo-green-900 tracking-tight">{t("mape_naslov")}</h2>
-            <NaslovnaMape mesta={naMapi} tacke={tackeMape} />
+            <NaslovnaMape
+              mesta={naMapi}
+              tacke={tackeMape}
+              tekst={{
+                oznaka: t("mape_oznaka"),
+                korisnici: t("mape_gde_smo"),
+                firme: t("mape_gazdinstva_firme"),
+                korisniciOpis: t("mape_gde_smo_opis"),
+                firmeOpis: t("mape_gazdinstva_opis"),
+              }}
+            />
             <p className="flex flex-wrap gap-x-6 gap-y-1">
               <Link href="/sistem" className="inline-flex min-h-9 items-center text-sm font-semibold text-kolo-green-700 hover:text-kolo-green-900 transition-colors">
                 {t("mape_link_mesta")}
