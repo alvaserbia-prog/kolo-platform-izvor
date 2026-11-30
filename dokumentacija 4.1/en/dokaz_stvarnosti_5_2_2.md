@@ -32,7 +32,7 @@
 
 ### Article 4 — Confirmation and introduction into the Kolo
 
-(1) The confirmed person becomes a Kolo member, and the person introduced into the Kolo a member without confirmation. A Kolo member introduces into the Kolo a user from the call list (Article 8) after a telephone conversation (Article 12). The type of verification is entered in the verification record.
+(1) The confirmed person becomes a Kolo member, and the person introduced into the Kolo a member without confirmation. A Kolo member introduces into the Kolo a user from the call list (Article 8) on the basis of a telephone conversation (Article 12). The type of verification is entered in the verification record.
 
 (2) A verification carried out by a member without confirmation is always an introduction into the Kolo, so the person they introduce is also a member without confirmation. A founder has the position of a Kolo member in the chain of confirmations.
 
@@ -44,7 +44,7 @@
 
 1) a Kolo member, or a founder, who knows them personally; an exchange of goods and services may be the way in which they met, but is not a condition for confirmation;
 
-2) a Kolo keeper after a telephone conversation, under the conditions of Article 16;
+2) a Kolo keeper on the basis of a telephone conversation, under the conditions of Article 16;
 
 3) a Kolo member from the list of linked users (Article 17);
 
@@ -104,13 +104,13 @@
 
 (3) An anonymous donation, the sum of several smaller payments, a payment for which it has been established that the payer is attached to another account, and sponsorship in goods and services do not place a user on the call list.
 
-(4) A member without confirmation who seeks confirmation after a telephone conversation also comes onto the call list, once they meet the conditions under Article 16 paragraph 1. A member without confirmation who has entered ZRNO comes onto the list in first place.
+(4) A member without confirmation who seeks confirmation on the basis of a telephone conversation also comes onto the call list, once they meet the conditions under Article 16 paragraph 1. A member without confirmation who has entered ZRNO comes onto the list in first place.
 
 (5) A minor user does not come onto the call list. An account for which the Foundation has established under Article 14 that it is another account of the same person does not come onto the list.
 
 ### Article 9 — Entry onto the list and consent
 
-(1) Before coming onto the list, the user, or the member without confirmation, enters their first and last name, place and telephone number and is informed that a Kolo member, or a Kolo keeper, will call them and that they will see their first and last name and telephone number, as well as the indication under Article 13 paragraph 2. They are also informed that a Kolo member who calls never asks for money, a password or a code from the telephone, and that whoever asks for it is not calling on behalf of the system. They leave the data themselves, with explicit consent that the data be accessible to Kolo members in the manner under this Rulebook.
+(1) Before coming onto the list, the user, or the member without confirmation, enters their first and last name, place and telephone number and is informed that a Kolo member, or a Kolo keeper, will call them and that they will see their first and last name and telephone number, as well as the indication under Article 13 paragraph 2. They leave the data themselves, with explicit consent that the data be accessible to Kolo members in the manner under this Rulebook.
 
 (2) The first and last name is entered in the identity register (Article 31 of the Rulebook on the KOLO System), and the place and telephone number alongside the account. Those data remain alongside the account as long as it exists and are deleted upon its closure; the user may change the place and telephone number, but may not delete them.
 
@@ -118,7 +118,7 @@
 
 ### Article 10 — Who sees the list and opening the data
 
-(1) The call list is seen only by Kolo members. The call list is not seen by members without confirmation. The request of a member without confirmation for confirmation is seen and opened only by Kolo keepers, because only they confirm after a telephone conversation (Article 16).
+(1) The call list is seen only by Kolo members. The call list is not seen by members without confirmation. The request of a member without confirmation for confirmation is seen and opened only by Kolo keepers, because only they confirm on the basis of a telephone conversation (Article 16).
 
 (2) The first and last name and the telephone number are not visible until a Kolo member opens them by a click. By opening the data, the Kolo member opens the call: the data are accessible only to them and only while the call is open. A call is open to only one Kolo member at a time, for at most 10 minutes, and one Kolo member may have only one call open at a time.
 
@@ -136,11 +136,11 @@
 
 (3) The Foundation ensures the call by displaying the request to Kolo members, or to Kolo keepers respectively, together with the time limit, and by separately marking a request whose time limit has passed. The platform shows the user by which day they will be called. To a member without confirmation who does not meet the conditions under Article 16 paragraph 1, it shows which condition is not met and from which day it will be met.
 
-### Article 12 — After the conversation and removal from the list
+### Article 12 — Introduction on the basis of the conversation and removal from the list
 
 (1) Coming onto the call list does not confirm reality. Neither the donation or sponsorship, nor the contribution recorded on account of them, depends on it; that contribution is recorded under the general rules of the Rulebook on Sponsorship and Donations.
 
-(2) A Kolo member who calls a user introduces them into the Kolo when, after the conversation, they are satisfied that the user is a real person and understands the rules of the system; a verification after such a conversation is an introduction into the Kolo (Article 15 paragraph 3). The conversation is not in itself a verification. A member without confirmation from the list may be confirmed by a Kolo keeper after a conversation under the conditions of Article 16.
+(2) A Kolo member who calls a user introduces them into the Kolo when, in the conversation, they become satisfied that the user is a real person and understands the rules of the system; a verification on the basis of such a conversation is an introduction into the Kolo (Article 15 paragraph 3). The conversation is not in itself a verification. A member without confirmation from the list may be confirmed by a Kolo keeper on the basis of a conversation under the conditions of Article 16.
 
 (3) The request and the data on the list are deleted when the user enters the Kolo, or when the member without confirmation is confirmed, when they withdraw the request or when their status as a user terminates. The record of which Kolo member opened the data is kept under Article 10 paragraph 4, and the first and last name, place and telephone number under Article 9 paragraph 2.
 
@@ -156,7 +156,7 @@
 
 (1) Each natural person may have one account (Article 8 of the Terms of Use). The verifier does not guarantee that the verified person has no other account, because they know the person, not their accounts; that two accounts are accounts of the same person is established by the Foundation under this Article.
 
-(2) Only the Foundation establishes this, never the platform by itself. The procedure is initiated on the basis of the indication under Article 13 paragraph 2, on a note by a Kolo member after a conversation, on a report, or on knowledge obtained in another way.
+(2) Only the Foundation establishes this, never the platform by itself. The procedure is initiated on the basis of the indication under Article 13 paragraph 2, on a note by a Kolo member about a conversation, on a report, or on knowledge obtained in another way.
 
 (3) Before establishing this, the Foundation compares the data kept alongside both accounts (telephone number, first and last name, the payer from the bank statement, place and the chain of confirmations) and contacts the person on both accounts. The decision is taken with a statement of reasons communicated to the person. A complaint against the decision is permitted within 15 days (Article 40 of the Terms of Use).
 
@@ -170,11 +170,11 @@
 
 ### Article 15 — Verification mechanism
 
-(1) The verifier (a Kolo member, a founder or a member without confirmation) establishes the reality of a user by a confirmation or by an introduction into the Kolo, on the basis of direct personal acquaintance or, in an introduction after a conversation with a user from the call list (Article 12 paragraph 2), on the basis of that conversation. The verifier confirms two things: reality (the verified person exists as a natural person) and continuity (the same person accesses the system), and declares that they are not aware that the verified person has another account in the system. The verifier does not guarantee uniqueness (Article 14).
+(1) The verifier (a Kolo member, a founder or a member without confirmation) establishes the reality of a user by a confirmation or by an introduction into the Kolo, on the basis of direct personal acquaintance or, in an introduction on the basis of a conversation with a user from the call list (Article 12 paragraph 2), on the basis of that conversation. The verifier confirms two things: reality (the verified person exists as a natural person) and continuity (the same person accesses the system), and declares that they are not aware that the verified person has another account in the system. The verifier does not guarantee uniqueness (Article 14).
 
 (2) Verification is based on personal acquaintance or on the conversation under Article 12 paragraph 2, not on document verification. The verifier does not collect or submit the personal documents of the verified person.
 
-(3) Verification, except an introduction after a conversation under Article 12 paragraph 2, is based on direct personal acquaintance sufficient for the verifier to confirm, on their own responsibility, the reality and continuity of the verified person. This Rulebook does not prescribe the manner of acquiring such acquaintance nor require physical presence at the moment of verification; the verifier alone assesses whether they know the verified person well enough. An introduction into the Kolo after a conversation under Article 12 paragraph 2 is based not on personal acquaintance but on the conversation by which the verifier has satisfied themselves that the user is a real person and understands the rules of the system; the verifier is liable for that verification too under Chapter IX.
+(3) Verification, except an introduction on the basis of a conversation under Article 12 paragraph 2, is based on direct personal acquaintance sufficient for the verifier to confirm, on their own responsibility, the reality and continuity of the verified person. This Rulebook does not prescribe the manner of acquiring such acquaintance nor require physical presence at the moment of verification; the verifier alone assesses whether they know the verified person well enough. An introduction into the Kolo on the basis of a conversation under Article 12 paragraph 2 is based not on personal acquaintance but on the conversation by which the verifier has satisfied themselves that the user is a real person and understands the rules of the system; the verifier is liable for that verification too under Chapter IX.
 
 (4) The user seeking verification generates a one-time code by which they consent to the verification and bind their account to that act, and the verifier carries out the verification using that code. The code does not request any new data about the verified person, and the verification is entered in the verification record (Article 18); the code does not constitute proof of presence, but rather confirmation of the verified person's consent and of the identity of the account.
 
@@ -184,9 +184,9 @@
 
 (7) A user may also establish the contact needed for verification by publishing a listing in which they present themselves to Kolo members, as well as by a request for a conversation (Article 8).
 
-### Article 16 — Confirmation after a telephone conversation
+### Article 16 — Confirmation on the basis of a telephone conversation
 
-(1) A member without confirmation whom no Kolo member knows personally may be confirmed by a Kolo keeper after a telephone conversation, if all of the following conditions are met:
+(1) A member without confirmation whom no Kolo member knows personally may be confirmed by a Kolo keeper on the basis of a telephone conversation, if all of the following conditions are met:
 
 1) the member without confirmation has been in the Kolo for at least 30 days from the introduction;
 
@@ -196,7 +196,7 @@
 
 (2) A member without confirmation who meets the conditions under paragraph 1 may request a conversation for confirmation and then comes onto the call list (Article 8 paragraph 4). The platform notifies them of this as soon as the conditions are met.
 
-(3) A Kolo keeper confirms only if, after the conversation, they assess that they can answer for the reality and continuity of the member without confirmation (Article 15 paragraph 1); the conversation in itself is not a confirmation. They are responsible for the confirmation under Chapter IX. A confirmation after a telephone conversation is always subject to supervision (Article 22) and is counted in the daily pace of confirming (Article 21). No POEN is entered on account of it.
+(3) A Kolo keeper confirms only if, on the basis of the conversation, they assess that they can answer for the reality and continuity of the member without confirmation (Article 15 paragraph 1); the conversation in itself is not a confirmation. They are responsible for the confirmation under Chapter IX. A confirmation on the basis of a telephone conversation is always subject to supervision (Article 22) and is counted in the daily pace of confirming (Article 21). No POEN is entered on account of it.
 
 ### Article 17 — List of linked users
 
@@ -220,7 +220,7 @@
 
 4) the timestamp of the verification;
 
-5) the type of verification (confirmation or introduction into the Kolo), and, alongside an introduction into the Kolo, the information on who confirmed the introduced person and when, and in what manner (personally, from the list of linked users or after a telephone conversation), where this occurs, and the identifier of the supervisor of that confirmation or an empty field if it is not subject to supervision;
+5) the type of verification (confirmation or introduction into the Kolo), and, alongside an introduction into the Kolo, the information on who confirmed the introduced person and when, and in what manner (personally, from the list of linked users or on the basis of a telephone conversation), where this occurs, and the identifier of the supervisor of that confirmation or an empty field if it is not subject to supervision;
 
 6) the identifier of the supervisor (pseudonym) or an empty field if the verification is not subject to supervision.
 
@@ -272,7 +272,7 @@
 
 ### Article 21 — Daily pace of confirming
 
-(1) The number of verifications a verifier may perform is not limited. What is limited is the pace: the verifications the verifier has performed in the course of one calendar day according to Serbian time are counted, including confirmations of members without confirmation, confirmations from the list of linked users and confirmations after a telephone conversation.
+(1) The number of verifications a verifier may perform is not limited. What is limited is the pace: the verifications the verifier has performed in the course of one calendar day according to Serbian time are counted, including confirmations of members without confirmation, confirmations from the list of linked users and confirmations on the basis of a telephone conversation.
 
 (2) Before the third and before the fourth verification on the same day, the verifier is warned that rapidly confirming a larger number of persons is regarded as a sign of possible abuse of the chain of confirmations and that, if they continue, their confirming will be stopped.
 
@@ -292,9 +292,9 @@
 
 3) the confirmation of the existence of a child under the Rulebook on the Participation of Children given by a Kolo member who is neither a founder nor a Kolo keeper;
 
-4) always, regardless of who gives them: a confirmation after a telephone conversation (Article 16) and the confirmation of the introducer from the list of linked users (Article 17 paragraph 3);
+4) always, regardless of who gives them: a confirmation on the basis of a telephone conversation (Article 16) and the confirmation of the introducer from the list of linked users (Article 17 paragraph 3);
 
-5) always, an introduction into the Kolo after a telephone conversation with a user from the call list, even when carried out by a Kolo keeper; only a founder is exempt.
+5) always, an introduction into the Kolo on the basis of a telephone conversation with a user from the call list, even when carried out by a Kolo keeper; only a founder is exempt.
 
 (2) Other verifications and confirmations performed by founders and Kolo keepers, as well as the confirmation of a member without confirmation by decision of the Foundation, are not subject to supervision.
 
@@ -348,7 +348,7 @@
 
 2) the verifier was a member without confirmation at the time of the verification;
 
-3) it is an introduction into the Kolo from the call list, a confirmation after a telephone conversation or the confirmation of the introducer from the list of linked users;
+3) it is an introduction into the Kolo from the call list, a confirmation on the basis of a telephone conversation or the confirmation of the introducer from the list of linked users;
 
 4) the verified person has not carried out any exchange 7, 14 or 30 days after the verification;
 
@@ -392,7 +392,7 @@ From data already kept in the system (the record of the chain of confirmations a
 
 (4) Founders cannot be verified in the chain of confirmations.
 
-(5) With regard to verification, founders have the rights of Kolo keepers; their verifications are not subject to supervision, not even in the case of an introduction into the Kolo after a telephone conversation with a user from the call list, and the daily pace of confirming applies to them as well. A confirmation after a telephone conversation and the confirmation of the introducer are subject to supervision even when given by a founder (Article 22 paragraph 1 point 4).
+(5) With regard to verification, founders have the rights of Kolo keepers; their verifications are not subject to supervision, not even in the case of an introduction into the Kolo on the basis of a telephone conversation with a user from the call list, and the daily pace of confirming applies to them as well. A confirmation on the basis of a telephone conversation and the confirmation of the introducer are subject to supervision even when given by a founder (Article 22 paragraph 1 point 4).
 
 ## VIII — Consequences of Termination of Status on Verifications
 

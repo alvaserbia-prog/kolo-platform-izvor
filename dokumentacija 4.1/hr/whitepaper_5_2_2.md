@@ -14,7 +14,7 @@ Sustav ima tri dijela. Zajedničko dobro (softver, pravila, evidencija doprinosa
 
 Protokol vodi dvije jedinice. POEN bilježi doprinos i razmjenu: novi zapisi nastaju samo kroz kanale doprinosa koje utvrđuju akti, a pri razmjeni se postojeći zapis samo prepisuje s jednog korisnika na drugog, pa se ukupan broj ne mijenja. ZRNO je zapis koji sudionik upisuje evidentiranim POEN-ima; iz aktiviranog ZRNA proizlazi glas u odlučivanju o pravilima, a glasačka moć raste s kvadratnim korijenom iz broja aktivnih ZRNA, ne razmjerno njemu. Razmjena i upravljanje time su razdvojeni.
 
-Tko je tko u sustavu utvrđuju ljudi koji se poznaju. Stvarnost novog korisnika potvrđuje član Kola koji ga osobno poznaje ili ga nakon telefonskog razgovora uvodi u Kolo; isprave se ne prikupljaju. Kolo je krug sudionika, onih koji su u lancu potvrda potvrđeni ili uvedeni u Kolo. Kolo nije pravna osoba, a pripadnost Kolu nije članstvo u Zakladi.
+Tko je tko u sustavu utvrđuju ljudi koji se poznaju. Stvarnost novog korisnika potvrđuje član Kola koji ga osobno poznaje ili ga na temelju telefonskog razgovora uvodi u Kolo; isprave se ne prikupljaju. Kolo je krug sudionika, onih koji su u lancu potvrda potvrđeni ili uvedeni u Kolo. Kolo nije pravna osoba, a pripadnost Kolu nije članstvo u Zakladi.
 
 Upravljanje se postupno prenosi na zajednicu. U prvoj fazi pravila sustava utvrđuje Upravni odbor Zaklade. Kada ukupan broj evidentiranih POEN-a dosegne prag utvrđen Pravilnikom o KOLO sustavu, uspostavlja se Gornje Kolo, tijelo koje čine čuvari Kola s aktiviranim ZRNOM. Gornje Kolo utvrđuje prijedloge o pravilima, a Upravni odbor ih usvaja svojim aktom.
 
@@ -264,21 +264,21 @@ Sudionici (članovi bez potvrde, članovi Kola i čuvari Kola) čine Kolo. Malol
 
 ## Lanac potvrda
 
-Stvarnost korisnika potvrđuje se samo u lancu potvrda. Verifikacija, kako je akti nazivaju, temelji se na osobnom poznavanju ili na razgovoru telefonom, a ne na provjeri dokumenata, i ima dva oblika: potvrdu i uvođenje u Kolo. Potvrdu daje član Kola, odnosno osnivač, čovjeku kojega osobno poznaje; potvrđeni postaje član Kola. Uvođenje u Kolo obavlja član Kola nakon telefonskog razgovora s korisnikom s popisa za poziv, odnosno član bez potvrde kada uvodi poznanika; uvedeni postaje član bez potvrde. Razlika nije stupanj pripadnosti: korisnik je u Kolu ili nije. Razlika određuje samo radnje koje akti vežu za člana Kola.
+Stvarnost korisnika potvrđuje se samo u lancu potvrda. Verifikacija, kako je akti nazivaju, temelji se na osobnom poznavanju ili na razgovoru telefonom, a ne na provjeri dokumenata, i ima dva oblika: potvrdu i uvođenje u Kolo. Potvrdu daje član Kola, odnosno osnivač, čovjeku kojega osobno poznaje; potvrđeni postaje član Kola. Uvođenje u Kolo obavlja član Kola na temelju telefonskog razgovora s korisnikom s popisa za poziv, odnosno član bez potvrde kada uvodi poznanika; uvedeni postaje član bez potvrde. Razlika nije stupanj pripadnosti: korisnik je u Kolu ili nije. Razlika određuje samo radnje koje akti vežu za člana Kola.
 
 Stvarnost utvrđuje jedna osoba, jednom. Tko potvrđuje ili uvodi u Kolo, potvrđuje stvarnost (čovjek postoji kao fizička osoba) i kontinuitet (računom se služi ista osoba) i izjavljuje da mu nije poznato da taj čovjek ima drugi račun. Jedinstvenost (jedna osoba, jedan račun) on ne jamči, jer poznaje čovjeka, a ne njegove račune. Da su dva računa računi iste osobe utvrđuje Zaklada, usporedbom podataka i obraćanjem osobi, uz obrazloženje i pravo na prigovor. Usporedba sama po sebi ništa ne blokira: isti broj telefona mogu dijeliti ukućani, a isto ime imenjaci.
 
 ## Popis za poziv
 
-Tko ne poznaje nijednog člana Kola, može dospjeti na popis za poziv: kad sam zatraži razgovor ili kad mu ga Zaklada ponudi nakon javne donacije, pokroviteljstva ili prijave gospodarstva. Ime i broj koje upiše vidi samo član Kola koji ga nazove, nakon izjave o povjerljivosti, a Zaklada bilježi tko ih je otvorio; zlouporaba je povreda pravila. Član Kola koji zove nikad ne traži novac, lozinku ni kod s telefona; tko to traži, ne zove u ime sustava. Zaklada osigurava da svatko s popisa bude pozvan.
+Tko ne poznaje nijednog člana Kola, može dospjeti na popis za poziv: kad sam zatraži razgovor ili kad mu ga Zaklada ponudi nakon javne donacije, pokroviteljstva ili prijave gospodarstva. Ime i broj koje upiše vidi samo član Kola koji ga nazove, nakon izjave o povjerljivosti, a Zaklada bilježi tko ih je otvorio; zlouporaba je povreda pravila. Zaklada osigurava da svatko s popisa bude pozvan.
 
-Ni uplata, ni pokroviteljstvo, ni prijava gospodarstva, ni dospijeće na popis ne potvrđuju stvarnost. Razgovor sam po sebi nije uvođenje u Kolo; član Kola koji nazove korisnika uvodi ga u Kolo kada se nakon razgovora uvjeri da je korisnik stvarna osoba i da razumije pravila sustava. Donacija, pokroviteljstvo i doprinos evidentiran po njima ne ovise o pozivu.
+Ni uplata, ni pokroviteljstvo, ni prijava gospodarstva, ni dospijeće na popis ne potvrđuju stvarnost. Razgovor sam po sebi nije uvođenje u Kolo; član Kola koji nazove korisnika uvodi ga u Kolo kada se u razgovoru uvjeri da je korisnik stvarna osoba i da razumije pravila sustava. Donacija, pokroviteljstvo i doprinos evidentiran po njima ne ovise o pozivu.
 
 ## Član bez potvrde i potvrda
 
 Član bez potvrde razmjenjuje, stječe evidenciju POEN-a, sudjeluje u programima potpore, nabavama, operativnom doprinosu i zadrugama i upisuje ZRNO. Ne vidi popis za poziv, nikoga ne potvrđuje, ne daje preporuke, ne nadzire i ne aktivira ZRNO. Uvodi u Kolo samo one koje osobno poznaje.
 
-Člana bez potvrde potvrđuje član Kola koji ga osobno poznaje, čuvar Kola nakon telefonskog razgovora ili Zaklada obrazloženom odlukom. Ta potvrda ne dodaje novi korak u lancu i ne donosi POEN. Tko postane član Kola, može potvrditi one s kojima je povezan u lancu, ako ih osobno poznaje; potvrda se tako širi korak po korak, uvijek odlukom ljudi koji se poznaju, nikad automatski.
+Člana bez potvrde potvrđuje član Kola koji ga osobno poznaje, čuvar Kola na temelju telefonskog razgovora ili Zaklada obrazloženom odlukom. Ta potvrda ne dodaje novi korak u lancu i ne donosi POEN. Tko postane član Kola, može potvrditi one s kojima je povezan u lancu, ako ih osobno poznaje; potvrda se tako širi korak po korak, uvijek odlukom ljudi koji se poznaju, nikad automatski.
 
 ## Nadzor, tempo i lanac bez kruga
 
@@ -627,7 +627,7 @@ Sustav navodi pitanja na koja još nema konačan odgovor, jer je poštenje prema
 
 Nasljeđe. POEN i ZRNO nisu imovinska prava i ne nasljeđuju se kao imovina. Smrću korisnika status mu prestaje, ZRNO se vraća u Protokol bez evidentiranja POEN-a, a numerička povijest ostaje pod pseudonimom. Ta bi pozicija mogla biti osporena, jer se zapis unutar sustava koristi; konačan odgovor može ovisiti o razvoju sudske prakse o digitalnim zapisima.
 
-Skaliranje dokaza stvarnosti. Jedna potvrda po čovjeku olakšava širenje mreže, ali onaj tko potvrđuje time postaje jedini oslonac za one koje je doveo u Kolo. Popis za poziv otvara put onima koji ne poznaju nikoga, ali je razgovor slabiji oslonac od osobnog poznavanja; zato onaj tko je uveden nakon razgovora ostaje član bez potvrde dok ga ne potvrdi netko tko ga poznaje. Kako sačuvati cjelovitost grafa sa stotinama tisuća ljudi, osobito izvan sredine s gustom mrežom poznanstava, ostaje otvoreno (usp. Douceur, 2002).
+Skaliranje dokaza stvarnosti. Jedna potvrda po čovjeku olakšava širenje mreže, ali onaj tko potvrđuje time postaje jedini oslonac za one koje je doveo u Kolo. Popis za poziv otvara put onima koji ne poznaju nikoga, ali je razgovor slabiji oslonac od osobnog poznavanja; zato onaj tko je uveden na temelju razgovora ostaje član bez potvrde dok ga ne potvrdi netko tko ga poznaje. Kako sačuvati cjelovitost grafa sa stotinama tisuća ljudi, osobito izvan sredine s gustom mrežom poznanstava, ostaje otvoreno (usp. Douceur, 2002).
 
 Porezni sustav. Razmjena dobara između korisnika može imati porezne posljedice po propisima koji vrijede za razmjenu općenito, osobito kada je obavlja osoba u okviru svoje djelatnosti; to što je razmjena evidentirana u POEN-ima tu kvalifikaciju ne mijenja. Sam upis POEN-a nije prihod, jer mu nedostaju elementi prihoda (poglavlje 11). Nadležna tijela mogu o pojedinim pojavama zauzeti i drukčiji stav; rizike opisuje Izjava o prihvaćanju rizika.
 

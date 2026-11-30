@@ -103,8 +103,12 @@ export default async function KontaktirajNasPage({
         <div className="mb-4 space-y-2 text-sm leading-relaxed text-kolo-text">
           <p>
             <span className="font-semibold">{t("zasto_naslov")}: </span>
-            {radiPotvrde ? t("zasto_potvrda") : t("zasto")}
+            {t("zasto")}
           </p>
+          <p>{radiPotvrde ? t("zasto_potvrda") : t("zasto_razgovor")}</p>
+          {/* Uvođenje, odnosno potvrda, može i tokom razgovora (dokaz stvarnosti čl. 12
+              st. 2, set 5.2.2: „u razgovoru", trenutak se ne određuje). */}
+          <p>{radiPotvrde ? t("zasto_potvrda_kod") : t("zasto_kod")}</p>
           {!radiPotvrde && <p className="text-kolo-muted">{t("u_kolu")}</p>}
         </div>
       )}

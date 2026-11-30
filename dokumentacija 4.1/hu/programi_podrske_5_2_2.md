@@ -52,7 +52,7 @@
 
 (1) Az Alapítvány döntése előtt a feltételek teljesülését az a Kolo-tag, illetve alapító erősíti meg, aki a jelentkezőt személyesen ismeri. Ez az a Kolo-tag, illetve alapító, aki a jelentkezőt megerősítette, valamint az a Kolo-tag, aki a jelentkezőt, amikor maga még megerősítés nélküli tag volt, általa személyesen ismert felhasználóként bevezette a Kolóba.
 
-(2) A feltételek teljesülését nem erősíti meg az a Kolo-tag, aki a jelentkezőt telefonos beszélgetést követően vezette be a Kolóba, illetve erősítette meg (a valóságbizonyítékról szóló szabályzat 4. és 16. cikke), sem a megerősítés nélküli tag (a valóságbizonyítékról szóló szabályzat 6. cikke).
+(2) A feltételek teljesülését nem erősíti meg az a Kolo-tag, aki a jelentkezőt telefonos beszélgetés alapján vezette be a Kolóba, illetve erősítette meg (a valóságbizonyítékról szóló szabályzat 4. és 16. cikke), sem a megerősítés nélküli tag (a valóságbizonyítékról szóló szabályzat 6. cikke).
 
 (3) Ha a jelentkezőnek több, az (1) bekezdés szerinti Kolo-tagja van, a megerősítést mindegyiküktől kérik, de elegendő egyikük megerősítése. Ha mindegyikük megtagadja a megerősítést, a jelentkezést elutasítják.
 

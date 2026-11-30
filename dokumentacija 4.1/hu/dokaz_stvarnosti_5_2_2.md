@@ -32,7 +32,7 @@
 
 ### 4. cikk — Megerősítés és bevezetés a Kolóba
 
-(1) A megerősített Kolo-taggá, a Kolóba bevezetett pedig megerősítés nélküli taggá válik. A Kolo-tag a hívási listán szereplő felhasználót (8. cikk) telefonos beszélgetést követően (12. cikk) vezeti be a Kolóba. A hitelesítés fajtáját a hitelesítési bejegyzésbe kell beírni.
+(1) A megerősített Kolo-taggá, a Kolóba bevezetett pedig megerősítés nélküli taggá válik. A Kolo-tag a hívási listán szereplő felhasználót (8. cikk) telefonos beszélgetés alapján (12. cikk) vezeti be a Kolóba. A hitelesítés fajtáját a hitelesítési bejegyzésbe kell beírni.
 
 (2) A megerősítés nélküli tag által végzett hitelesítés mindig bevezetés a Kolóba, így az is megerősítés nélküli tag, akit ő vezet be. Az alapító a megerősítési láncban a Kolo-tag helyzetében van.
 
@@ -44,7 +44,7 @@
 
 1) az őt személyesen ismerő Kolo-tag, illetve alapító; az áruk és szolgáltatások cseréje lehet az a mód, ahogyan megismerkedtek, de nem feltétele a megerősítésnek;
 
-2) Kolo-őrző telefonos beszélgetést követően, a 16. cikkben foglalt feltételek mellett;
+2) Kolo-őrző telefonos beszélgetés alapján, a 16. cikkben foglalt feltételek mellett;
 
 3) Kolo-tag a kapcsolódók listájáról (17. cikk);
 
@@ -104,13 +104,13 @@
 
 (3) A névtelen adomány, több kisebb befizetés összege, az olyan befizetés, amelyről megállapították, hogy a befizető más fiókhoz kapcsolódik, valamint az áruval és szolgáltatással nyújtott pártfogás nem juttat a hívási listára.
 
-(4) A hívási listára felkerül az a megerősítés nélküli tag is, aki telefonos beszélgetést követő megerősítést kér, amikor teljesíti a 16. cikk (1) bekezdésében foglalt feltételeket. Az a megerősítés nélküli tag, aki ZRNO-t írt be, a lista első helyére kerül.
+(4) A hívási listára felkerül az a megerősítés nélküli tag is, aki telefonos beszélgetés alapján történő megerősítést kér, amikor teljesíti a 16. cikk (1) bekezdésében foglalt feltételeket. Az a megerősítés nélküli tag, aki ZRNO-t írt be, a lista első helyére kerül.
 
 (5) A kiskorú felhasználó nem kerül fel a hívási listára. Nem kerül fel a listára az a fiók, amelyről az Alapítvány a 14. cikk szerint megállapította, hogy ugyanannak a személynek egy másik fiókja.
 
 ### 9. cikk — Felkerülés a listára és hozzájárulás
 
-(1) Mielőtt a listára felkerül, a felhasználó, illetve a megerősítés nélküli tag beírja családi és utónevét, helységét és telefonszámát, és tájékoztatást kap arról, hogy egy Kolo-tag, illetve egy Kolo-őrző fel fogja hívni, és hogy az látni fogja a családi és utónevét és a telefonszámát, valamint a 13. cikk (2) bekezdése szerinti jelölést. Tájékoztatást kap arról is, hogy a hívó Kolo-tag soha nem kér pénzt, jelszót vagy a telefonra érkezett kódot, és hogy aki ilyet kér, nem a rendszer nevében telefonál. Az adatokat maga adja meg, kifejezett hozzájárulásával ahhoz, hogy azok az e szabályzatban meghatározott módon a Kolo-tagok számára hozzáférhetők legyenek.
+(1) Mielőtt a listára felkerül, a felhasználó, illetve a megerősítés nélküli tag beírja családi és utónevét, helységét és telefonszámát, és tájékoztatást kap arról, hogy egy Kolo-tag, illetve egy Kolo-őrző fel fogja hívni, és hogy az látni fogja a családi és utónevét és a telefonszámát, valamint a 13. cikk (2) bekezdése szerinti jelölést. Az adatokat maga adja meg, kifejezett hozzájárulásával ahhoz, hogy azok az e szabályzatban meghatározott módon a Kolo-tagok számára hozzáférhetők legyenek.
 
 (2) A családi és utónév a személyazonossági nyilvántartásba kerül (a KOLO rendszerről szóló szabályzat 31. cikke), a helység és a telefonszám pedig a fiókhoz. Ezek az adatok a fiók fennállásáig a fiókhoz kapcsolódnak, és a fiók megszüntetésével törlődnek; a helységet és a telefonszámot a felhasználó módosíthatja, de nem törölheti.
 
@@ -118,7 +118,7 @@
 
 ### 10. cikk — Ki látja a listát és az adatok megnyitása
 
-(1) A hívási listát kizárólag a Kolo-tagok látják. A hívási listát a megerősítés nélküli tagok nem látják. A megerősítés nélküli tag megerősítés iránti kérelmét kizárólag a Kolo-őrzők látják és nyitják meg, mert csak ők erősítenek meg telefonos beszélgetést követően (16. cikk).
+(1) A hívási listát kizárólag a Kolo-tagok látják. A hívási listát a megerősítés nélküli tagok nem látják. A megerősítés nélküli tag megerősítés iránti kérelmét kizárólag a Kolo-őrzők látják és nyitják meg, mert csak ők erősítenek meg telefonos beszélgetés alapján (16. cikk).
 
 (2) A családi és utónév, valamint a telefonszám nem látható, amíg a Kolo-tag kattintással meg nem nyitja. Az adatok megnyitásával a Kolo-tag megnyitja a hívást: az adatok kizárólag számára és kizárólag addig hozzáférhetők, amíg a hívás nyitva van. A hívás egyidejűleg csak egy Kolo-tag számára van nyitva, legfeljebb 10 percig, és egy Kolo-tagnál egyidejűleg csak egy hívás lehet nyitva.
 
@@ -136,11 +136,11 @@
 
 (3) Az Alapítvány a hívást úgy biztosítja, hogy a kérelmet a határidővel együtt megjeleníti a Kolo-tagoknak, illetve a Kolo-őrzőknek, a lejárt határidejű kérelmet pedig külön megjelöli. A platform megmutatja a felhasználónak, melyik napig hívják fel. Annak a megerősítés nélküli tagnak, aki nem teljesíti a 16. cikk (1) bekezdésében foglalt feltételeket, megjeleníti, melyik feltétel nem teljesül, és melyik naptól fog teljesülni.
 
-### 12. cikk — A beszélgetés után és törlés a listáról
+### 12. cikk — Bevezetés a beszélgetés alapján és törlés a listáról
 
 (1) A hívási listára való felkerülés nem erősíti meg a valóságot. Nem függ tőle sem az adomány, illetve a pártfogás, sem az ezek alapján nyilvántartott hozzájárulás, amely a pártfogásról és adományokról szóló szabályzat általános szabályai szerint kerül nyilvántartásba.
 
-(2) Az a Kolo-tag, aki a felhasználót felhívja, bevezeti a Kolóba, ha a beszélgetést követően meggyőződik arról, hogy a felhasználó valós személy, és érti a rendszer szabályait; az ilyen beszélgetést követő hitelesítés bevezetés a Kolóba (15. cikk (3) bekezdés). A beszélgetés önmagában nem hitelesítés. A listán szereplő megerősítés nélküli tagot egy Kolo-őrző a beszélgetést követően a 16. cikkben foglalt feltételek mellett megerősítheti.
+(2) Az a Kolo-tag, aki a felhasználót felhívja, bevezeti a Kolóba, ha a beszélgetés során meggyőződik arról, hogy a felhasználó valós személy, és érti a rendszer szabályait; az ilyen beszélgetés alapján történő hitelesítés bevezetés a Kolóba (15. cikk (3) bekezdés). A beszélgetés önmagában nem hitelesítés. A listán szereplő megerősítés nélküli tagot egy Kolo-őrző a beszélgetés alapján a 16. cikkben foglalt feltételek mellett megerősítheti.
 
 (3) A kérelem és a listán szereplő adatok törlésre kerülnek, amikor a felhasználó belép a Kolóba, illetve amikor a megerősítés nélküli tagot megerősítik, amikor a kérelmet visszavonja, vagy amikor felhasználói jogállása megszűnik. Az arról szóló bejegyzést, hogy melyik Kolo-tag nyitotta meg az adatokat, a 10. cikk (4) bekezdése szerint, a családi és utónevet, a helységet és a telefonszámot pedig a 9. cikk (2) bekezdése szerint őrzik.
 
@@ -156,7 +156,7 @@
 
 (1) Minden természetes személynek egy fiókja lehet (a Felhasználási feltételek 8. cikke). A hitelesítő nem szavatolja, hogy a hitelesítettnek nincs másik fiókja, mert az embert ismeri, nem pedig a fiókjait; azt, hogy két fiók ugyanannak a személynek a fiókja, az Alapítvány állapítja meg e cikk szerint.
 
-(2) Megállapítást kizárólag az Alapítvány tesz, soha nem maga a platform. Az eljárás a 13. cikk (2) bekezdése szerinti jelölés, a Kolo-tagnak a beszélgetést követő észrevétele, bejelentés vagy más módon szerzett tudomás alapján indul.
+(2) Megállapítást kizárólag az Alapítvány tesz, soha nem maga a platform. Az eljárás a 13. cikk (2) bekezdése szerinti jelölés, a Kolo-tagnak a beszélgetésről tett észrevétele, bejelentés vagy más módon szerzett tudomás alapján indul.
 
 (3) A megállapítás előtt az Alapítvány összeveti a két fiókhoz tartozó adatokat (a telefonszámot, a családi és utónevet, a bankszámlakivonat szerinti befizetőt, a helységet és a megerősítési láncot), és mindkét fiókon megkeresi a személyt. A döntést indokolással hozza meg, amelyet a személlyel közöl. A döntés ellen 15 napon belül kifogásnak van helye (a Felhasználási feltételek 40. cikke).
 
@@ -170,11 +170,11 @@
 
 ### 15. cikk — A hitelesítés mechanizmusa
 
-(1) A hitelesítő (Kolo-tag, alapító vagy megerősítés nélküli tag) megerősítéssel vagy a Kolóba való bevezetéssel állapítja meg a felhasználó valóságát, közvetlen személyes ismeretség alapján, illetve a hívási listán szereplő felhasználóval folytatott beszélgetést követő bevezetésnél (12. cikk (2) bekezdés) e beszélgetés alapján. A hitelesítő két dolgot erősít meg: a valóságot (a hitelesített természetes személyként létezik) és a folytonosságot (ugyanaz a személy fér hozzá a rendszerhez), és kijelenti, hogy nem tud arról, hogy a hitelesítettnek másik fiókja van a rendszerben. Az egyediséget a hitelesítő nem szavatolja (14. cikk).
+(1) A hitelesítő (Kolo-tag, alapító vagy megerősítés nélküli tag) megerősítéssel vagy a Kolóba való bevezetéssel állapítja meg a felhasználó valóságát, közvetlen személyes ismeretség alapján, illetve a hívási listán szereplő felhasználóval folytatott beszélgetés alapján történő bevezetésnél (12. cikk (2) bekezdés) e beszélgetés alapján. A hitelesítő két dolgot erősít meg: a valóságot (a hitelesített természetes személyként létezik) és a folytonosságot (ugyanaz a személy fér hozzá a rendszerhez), és kijelenti, hogy nem tud arról, hogy a hitelesítettnek másik fiókja van a rendszerben. Az egyediséget a hitelesítő nem szavatolja (14. cikk).
 
 (2) A hitelesítés személyes ismeretségen, illetve a 12. cikk (2) bekezdése szerinti beszélgetésen alapul, nem pedig okmányellenőrzésen. A hitelesítő nem gyűjti és nem továbbítja a hitelesített személyes okmányait.
 
-(3) A hitelesítés – a 12. cikk (2) bekezdése szerinti beszélgetést követő bevezetés kivételével – olyan közvetlen személyes ismeretségen alapul, amely elegendő ahhoz, hogy a hitelesítő saját felelősségére megerősítse a hitelesített valóságát és folytonosságát. E szabályzat nem írja elő ezen ismeretség megszerzésének módját, és nem követeli meg a fizikai jelenlétet a hitelesítés pillanatában; a hitelesítő maga ítéli meg, hogy eléggé ismeri-e a hitelesítettet. A 12. cikk (2) bekezdése szerinti beszélgetést követő bevezetés nem személyes ismeretségen alapul, hanem azon a beszélgetésen, amelynek során a hitelesítő meggyőződött arról, hogy a felhasználó valós személy, és érti a rendszer szabályait; ezért a hitelesítésért is a IX. fejezet szerint felel.
+(3) A hitelesítés – a 12. cikk (2) bekezdése szerinti beszélgetés alapján történő bevezetés kivételével – olyan közvetlen személyes ismeretségen alapul, amely elegendő ahhoz, hogy a hitelesítő saját felelősségére megerősítse a hitelesített valóságát és folytonosságát. E szabályzat nem írja elő ezen ismeretség megszerzésének módját, és nem követeli meg a fizikai jelenlétet a hitelesítés pillanatában; a hitelesítő maga ítéli meg, hogy eléggé ismeri-e a hitelesítettet. A 12. cikk (2) bekezdése szerinti beszélgetés alapján történő bevezetés nem személyes ismeretségen alapul, hanem azon a beszélgetésen, amelynek során a hitelesítő meggyőződött arról, hogy a felhasználó valós személy, és érti a rendszer szabályait; ezért a hitelesítésért is a IX. fejezet szerint felel.
 
 (4) A hitelesítést kérő felhasználó egyszeri kódot generál, amellyel hozzájárul a hitelesítéshez és fiókját ehhez az aktushoz köti, a hitelesítő pedig e kóddal folytatja le a hitelesítést. A kóddal nem kérnek új adatokat a hitelesítettről, a hitelesítés pedig a hitelesítési bejegyzésben kerül rögzítésre (18. cikk); a kód nem a jelenlét bizonyítéka, hanem a hitelesített hozzájárulásának és a fiók azonosságának megerősítése.
 
@@ -184,9 +184,9 @@
 
 (7) A hitelesítéshez szükséges kapcsolatot a felhasználó olyan hirdetés közzétételével is létesítheti, amellyel bemutatkozik a Kolo-tagoknak, valamint beszélgetés iránti kérelemmel (8. cikk).
 
-### 16. cikk — Telefonos beszélgetést követő megerősítés
+### 16. cikk — Telefonos beszélgetés alapján történő megerősítés
 
-(1) Azt a megerősítés nélküli tagot, akit egyetlen Kolo-tag sem ismer személyesen, egy Kolo-őrző telefonos beszélgetést követően megerősítheti, ha valamennyi feltétel teljesül:
+(1) Azt a megerősítés nélküli tagot, akit egyetlen Kolo-tag sem ismer személyesen, egy Kolo-őrző telefonos beszélgetés alapján megerősítheti, ha valamennyi feltétel teljesül:
 
 1) a megerősítés nélküli tag a bevezetésétől számítva legalább 30 napja a Kolóban van;
 
@@ -196,7 +196,7 @@
 
 (2) Az a megerősítés nélküli tag, aki teljesíti az (1) bekezdésben foglalt feltételeket, beszélgetést kérhet a megerősítés céljából, és ekkor felkerül a hívási listára (8. cikk (4) bekezdés). A platform erről értesíti, amint a feltételek teljesülnek.
 
-(3) A Kolo-őrző csak akkor erősít meg, ha a beszélgetést követően úgy ítéli meg, hogy felelni tud a megerősítés nélküli tag valóságáért és folytonosságáért (15. cikk (1) bekezdés); a beszélgetés önmagában nem megerősítés. A megerősítésért a IX. fejezet szerint felel. A telefonos beszélgetést követő megerősítés mindig felügyelet alá esik (22. cikk), és beleszámít a megerősítés napi ütemébe (21. cikk). Ennek alapján POEN nem kerül beírásra.
+(3) A Kolo-őrző csak akkor erősít meg, ha a beszélgetés alapján úgy ítéli meg, hogy felelni tud a megerősítés nélküli tag valóságáért és folytonosságáért (15. cikk (1) bekezdés); a beszélgetés önmagában nem megerősítés. A megerősítésért a IX. fejezet szerint felel. A telefonos beszélgetés alapján történő megerősítés mindig felügyelet alá esik (22. cikk), és beleszámít a megerősítés napi ütemébe (21. cikk). Ennek alapján POEN nem kerül beírásra.
 
 ### 17. cikk — A kapcsolódók listája
 
@@ -220,7 +220,7 @@
 
 4) a hitelesítés időbélyegét;
 
-5) a hitelesítés fajtáját (megerősítés vagy bevezetés a Kolóba), a Kolóba való bevezetésnél pedig annak adatát is, hogy ki és mikor erősítette meg a bevezetettet, és milyen módon (személyesen, a kapcsolódók listájáról vagy telefonos beszélgetést követően), ha erre sor kerül, valamint e megerősítés felügyelőjének azonosítóját, vagy üres mezőt, ha az nem esik felügyelet alá;
+5) a hitelesítés fajtáját (megerősítés vagy bevezetés a Kolóba), a Kolóba való bevezetésnél pedig annak adatát is, hogy ki és mikor erősítette meg a bevezetettet, és milyen módon (személyesen, a kapcsolódók listájáról vagy telefonos beszélgetés alapján), ha erre sor kerül, valamint e megerősítés felügyelőjének azonosítóját, vagy üres mezőt, ha az nem esik felügyelet alá;
 
 6) a felügyelő azonosítóját (álnév), vagy üres mezőt, ha a hitelesítés nem esik felügyelet alá.
 
@@ -272,7 +272,7 @@
 
 ### 21. cikk — A megerősítés napi üteme
 
-(1) A hitelesítő által elvégezhető hitelesítések száma nem korlátozott. Az ütem korlátozott: a hitelesítő által egy naptári napon, szerbiai idő szerint elvégzett hitelesítéseket kell számolni, ideértve a megerősítés nélküli tagok megerősítését, a kapcsolódók listájáról adott megerősítéseket és a telefonos beszélgetést követő megerősítéseket is.
+(1) A hitelesítő által elvégezhető hitelesítések száma nem korlátozott. Az ütem korlátozott: a hitelesítő által egy naptári napon, szerbiai idő szerint elvégzett hitelesítéseket kell számolni, ideértve a megerősítés nélküli tagok megerősítését, a kapcsolódók listájáról adott megerősítéseket és a telefonos beszélgetés alapján történő megerősítéseket is.
 
 (2) Az ugyanazon a napon végzett harmadik és negyedik hitelesítés előtt a hitelesítőt figyelmeztetni kell arra, hogy nagyobb számú személy gyors megerősítése a megerősítési lánccal való esetleges visszaélés jelének minősül, és hogy ha folytatja, a megerősítés lehetőségét leállítják számára.
 
@@ -292,9 +292,9 @@
 
 3) a gyermek létezésének a gyermekek részvételéről szóló szabályzat szerinti megerősítése, ha azt olyan Kolo-tag adja, aki sem alapító, sem Kolo-őrző;
 
-4) mindig, függetlenül attól, ki adja: a telefonos beszélgetést követő megerősítés (16. cikk) és a bevezető megerősítése a kapcsolódók listájáról (17. cikk (3) bekezdés);
+4) mindig, függetlenül attól, ki adja: a telefonos beszélgetés alapján történő megerősítés (16. cikk) és a bevezető megerősítése a kapcsolódók listájáról (17. cikk (3) bekezdés);
 
-5) mindig a hívási listán szereplő felhasználóval folytatott telefonos beszélgetést követő bevezetés a Kolóba, akkor is, ha Kolo-őrző végzi; kizárólag az alapító mentesül.
+5) mindig a hívási listán szereplő felhasználóval folytatott telefonos beszélgetés alapján történő bevezetés a Kolóba, akkor is, ha Kolo-őrző végzi; kizárólag az alapító mentesül.
 
 (2) Az alapítók és a Kolo-őrzők által végzett egyéb hitelesítések és megerősítések, valamint a megerősítés nélküli tag Alapítvány döntésével történő megerősítése nem esnek felügyelet alá.
 
@@ -348,7 +348,7 @@
 
 2) a hitelesítő a hitelesítés időpontjában megerősítés nélküli tag volt;
 
-3) a hívási listáról történő, Kolóba való bevezetésről, telefonos beszélgetést követő megerősítésről vagy a bevezető kapcsolódók listájáról adott megerősítéséről van szó;
+3) a hívási listáról történő, Kolóba való bevezetésről, telefonos beszélgetés alapján történő megerősítésről vagy a bevezető kapcsolódók listájáról adott megerősítéséről van szó;
 
 4) a hitelesített a hitelesítést követő 7, 14, illetve 30 napon belül egyetlen cserét sem bonyolított;
 
@@ -392,7 +392,7 @@ Az Alapítvány a rendszerben már vezetett adatokból (a megerősítési lánc 
 
 (4) Az alapítók a megerősítési láncban nem hitelesíthetők.
 
-(5) Az alapítókat a hitelesítés tekintetében a Kolo-őrzők jogai illetik meg; hitelesítéseik nem esnek felügyelet alá, akkor sem, ha a hívási listán szereplő felhasználóval folytatott telefonos beszélgetést követő bevezetésről van szó a Kolóba, a megerősítés napi üteme pedig rájuk is alkalmazandó. A telefonos beszélgetést követő megerősítés és a bevezető megerősítése akkor is felügyelet alá esik, ha azt alapító adja (22. cikk (1) bekezdés 4. pont).
+(5) Az alapítókat a hitelesítés tekintetében a Kolo-őrzők jogai illetik meg; hitelesítéseik nem esnek felügyelet alá, akkor sem, ha a hívási listán szereplő felhasználóval folytatott telefonos beszélgetés alapján történő bevezetésről van szó a Kolóba, a megerősítés napi üteme pedig rájuk is alkalmazandó. A telefonos beszélgetés alapján történő megerősítés és a bevezető megerősítése akkor is felügyelet alá esik, ha azt alapító adja (22. cikk (1) bekezdés 4. pont).
 
 ## VIII — A jogállás megszűnésének következményei a hitelesítésekre
 

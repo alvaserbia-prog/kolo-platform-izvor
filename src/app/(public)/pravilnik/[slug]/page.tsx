@@ -146,9 +146,11 @@ const PRAVILNICI: Record<string, { fajl: string; verzija: string }> = {
   // signal za prve tri potvrde člana potvrđenog po zahtevu.
   // 4.8.4 — čl. 4a (ime, mesto i broj uslov za spisak, poređenje i oznaka), nov čl. 4b
   // (utvrđivanje višestrukog naloga), čl. 5 i 18 (verifikator ne jemči jedinstvenost).
+  // 5.2.2 — uvođenje i potvrda „na osnovu razgovora telefonom" (trenutak se ne određuje,
+  // čl. 12 st. 2: „u razgovoru"); iz čl. 9 st. 1 izbačeno obaveštenje o tome šta član Kola ne traži.
   "dokaz-stvarnosti": {
-    fajl: "dokaz_stvarnosti_5_1_7.md",
-    verzija: "5.1.7",
+    fajl: "dokaz_stvarnosti_5_2_2.md",
+    verzija: "5.2.2",
   },
   // 4.4.3 — obrazloženje koeficijenta evidencije (čl. 4) i definicija koeficijenta
   // bez jedinične formulacije „po jednom dinaru" (čl. 2).
@@ -232,8 +234,9 @@ const PRAVILNICI: Record<string, { fajl: string; verzija: string }> = {
   // objavljuje nego dnevni zbir; izostavlja se i iznos, jer se izvodi iz godine
   // rođenja odnosno broja i uzrasta dece i sam bi ih odao.
     // 5.0.3 — čl. 6 st. 2 t. 6 i čl. 9 st. 3: u periodu upisa ZRNA dnevni iznos se ne evidentira.
-    fajl: "programi_podrske_5_1_7.md",
-    verzija: "5.1.7",
+    // 5.2.2 — čl. 3 st. 2: „na osnovu razgovora telefonom" umesto „posle".
+    fajl: "programi_podrske_5_2_2.md",
+    verzija: "5.2.2",
   },
   // Usvojen 4.3.0 — do tada je stajao kao nacrt u `docs/pravilnik-modul-deca.md`.
   // 4.5.2 — postupak potvrde postojanja deteta (R-15, čl. 6 prepisan): izjašnjavaju

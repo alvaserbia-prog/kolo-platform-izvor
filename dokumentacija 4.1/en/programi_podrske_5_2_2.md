@@ -52,7 +52,7 @@
 
 (1) Before the Foundation decides, the fact that the conditions are met is confirmed by a Kolo member, or a founder, who knows the applicant personally. That is the Kolo member, or founder, who confirmed the applicant, as well as the Kolo member who, while they were themselves a member without confirmation, introduced the applicant into the Kolo as a user whom they know personally.
 
-(2) The fact that the conditions are met is not confirmed by a Kolo member who introduced the applicant into the Kolo, or confirmed them, after a telephone conversation (Articles 4 and 16 of the Rulebook on Proof of Reality), nor by a member without confirmation (Article 6 of the Rulebook on Proof of Reality).
+(2) The fact that the conditions are met is not confirmed by a Kolo member who introduced the applicant into the Kolo, or confirmed them, on the basis of a telephone conversation (Articles 4 and 16 of the Rulebook on Proof of Reality), nor by a member without confirmation (Article 6 of the Rulebook on Proof of Reality).
 
 (3) Where the applicant has more than one Kolo member under paragraph 1, confirmation is requested from all of them, and confirmation by one is sufficient. Where all of them refuse confirmation, the application is refused.
 

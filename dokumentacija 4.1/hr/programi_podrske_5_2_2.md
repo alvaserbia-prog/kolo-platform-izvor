@@ -52,7 +52,7 @@
 
 (1) Prije odluke Zaklade ispunjenost uvjeta potvrđuje član Kola, odnosno osnivač, koji podnositelja osobno poznaje. To je član Kola, odnosno osnivač, koji je podnositelja potvrdio, kao i član Kola koji je podnositelja, dok je sam bio član bez potvrde, uveo u Kolo kao korisnika kojeg osobno poznaje.
 
-(2) Ispunjenost uvjeta ne potvrđuje član Kola koji je podnositelja uveo u Kolo, odnosno potvrdio, nakon telefonskog razgovora (članci 4. i 16. Pravilnika o dokazu stvarnosti), ni član bez potvrde (članak 6. Pravilnika o dokazu stvarnosti).
+(2) Ispunjenost uvjeta ne potvrđuje član Kola koji je podnositelja uveo u Kolo, odnosno potvrdio, na temelju telefonskog razgovora (članci 4. i 16. Pravilnika o dokazu stvarnosti), ni član bez potvrde (članak 6. Pravilnika o dokazu stvarnosti).
 
 (3) Kada podnositelj ima više članova Kola iz stavka 1., potvrda se traži od svih, a dovoljna je potvrda jednoga. Kada svi odbiju potvrdu, prijava se odbija.
 

@@ -50,7 +50,7 @@
 
 (1) Pre odluke Fondacije ispunjenost uslova potvrđuje član Kola, odnosno osnivač, koji podnosioca lično zna. To je član Kola, odnosno osnivač, koji je podnosioca potvrdio, kao i član Kola koji je podnosioca, dok je sam bio član bez potvrde, uveo u Kolo kao korisnika koga lično zna.
 
-(2) Ispunjenost uslova ne potvrđuje član Kola koji je podnosioca uveo u Kolo, odnosno potvrdio, posle razgovora telefonom (članovi 4 i 16 Pravilnika o dokazu stvarnosti), ni član bez potvrde (član 6 Pravilnika o dokazu stvarnosti).
+(2) Ispunjenost uslova ne potvrđuje član Kola koji je podnosioca uveo u Kolo, odnosno potvrdio, na osnovu razgovora telefonom (članovi 4 i 16 Pravilnika o dokazu stvarnosti), ni član bez potvrde (član 6 Pravilnika o dokazu stvarnosti).
 
 (3) Kada podnosilac ima više članova Kola iz stava 1, potvrda se traži od svih, a dovoljna je potvrda jednog. Kada svi odbiju potvrdu, prijava se odbija.
 

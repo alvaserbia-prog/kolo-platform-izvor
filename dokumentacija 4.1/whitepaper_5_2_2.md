@@ -12,7 +12,7 @@ Sistem ima tri dela. Zajedničko dobro (softver, pravila, evidencija doprinosa i
 
 Protokol vodi dve jedinice. POEN beleži doprinos i razmenu: novi zapisi nastaju samo kroz kanale doprinosa koje utvrđuju akti, a pri razmeni se postojeći zapis samo prepisuje sa jednog korisnika na drugog, pa se ukupan broj ne menja. ZRNO je zapis koji učesnik upisuje evidentiranim POEN-ima; iz aktiviranog ZRNA proizlazi glas u odlučivanju o pravilima, a glasačka moć raste sa kvadratnim korenom iz broja aktivnih ZRNA, ne srazmerno njemu. Razmena i upravljanje su time razdvojeni.
 
-Ko je ko u sistemu utvrđuju ljudi koji se znaju. Stvarnost novog korisnika potvrđuje član Kola koji ga lično zna, ili ga posle razgovora telefonom uvodi u Kolo; isprave se ne prikupljaju. Kolo je krug učesnika, onih koji su u lancu potvrda potvrđeni ili uvedeni u Kolo. Kolo nije pravno lice, a pripadnost Kolu nije članstvo u Fondaciji.
+Ko je ko u sistemu utvrđuju ljudi koji se znaju. Stvarnost novog korisnika potvrđuje član Kola koji ga lično zna, ili ga na osnovu razgovora telefonom uvodi u Kolo; isprave se ne prikupljaju. Kolo je krug učesnika, onih koji su u lancu potvrda potvrđeni ili uvedeni u Kolo. Kolo nije pravno lice, a pripadnost Kolu nije članstvo u Fondaciji.
 
 Upravljanje se postepeno prenosi na zajednicu. U prvoj fazi pravila sistema utvrđuje Upravni odbor Fondacije. Kada ukupan broj evidentiranih POEN-a dostigne prag utvrđen Pravilnikom o KOLO sistemu, uspostavlja se Gornje Kolo, telo koje čine čuvari Kola sa aktiviranim ZRNOM. Gornje Kolo utvrđuje predloge o pravilima, a Upravni odbor ih usvaja svojim aktom.
 
@@ -262,21 +262,21 @@ Učesnici (članovi bez potvrde, članovi Kola i čuvari Kola) čine Kolo. Malol
 
 ## Lanac potvrda
 
-Stvarnost korisnika potvrđuje se samo u lancu potvrda. Verifikacija, kako je akti nazivaju, zasniva se na ličnom poznavanju ili na razgovoru telefonom, a ne na proveri dokumenata, i ima dva oblika: potvrdu i uvođenje u Kolo. Potvrdu daje član Kola, odnosno osnivač, čoveku koga lično zna; potvrđeni postaje član Kola. Uvođenje u Kolo vrši član Kola posle razgovora telefonom sa korisnikom sa spiska za poziv, odnosno član bez potvrde kada uvodi poznanika; uvedeni postaje član bez potvrde. Razlika nije stepen pripadnosti: korisnik je u Kolu ili nije. Razlika određuje samo radnje koje akti vezuju za člana Kola.
+Stvarnost korisnika potvrđuje se samo u lancu potvrda. Verifikacija, kako je akti nazivaju, zasniva se na ličnom poznavanju ili na razgovoru telefonom, a ne na proveri dokumenata, i ima dva oblika: potvrdu i uvođenje u Kolo. Potvrdu daje član Kola, odnosno osnivač, čoveku koga lično zna; potvrđeni postaje član Kola. Uvođenje u Kolo vrši član Kola na osnovu razgovora telefonom sa korisnikom sa spiska za poziv, odnosno član bez potvrde kada uvodi poznanika; uvedeni postaje član bez potvrde. Razlika nije stepen pripadnosti: korisnik je u Kolu ili nije. Razlika određuje samo radnje koje akti vezuju za člana Kola.
 
 Stvarnost utvrđuje jedno lice, jednom. Ko potvrđuje ili uvodi u Kolo, potvrđuje stvarnost (čovek postoji kao fizičko lice) i kontinuitet (nalogom se služi ista osoba) i izjavljuje da mu nije poznato da taj čovek ima drugi nalog. Jedinstvenost (jedna osoba, jedan nalog) on ne jemči, jer poznaje čoveka, a ne njegove naloge. Da su dva naloga nalozi istog lica utvrđuje Fondacija, poređenjem podataka i obraćanjem licu, uz obrazloženje i pravo na prigovor. Poređenje samo po sebi ništa ne blokira: isti broj telefona mogu deliti ukućani, a isto ime imenjaci.
 
 ## Spisak za poziv
 
-Ko ne poznaje nijednog člana Kola, može dospeti na spisak za poziv: kad sam zatraži razgovor, ili kad mu ga Fondacija ponudi posle javne donacije, pokroviteljstva ili prijave gazdinstva. Ime i broj koje upiše vidi samo član Kola koji ga pozove, posle izjave o poverljivosti, a Fondacija beleži ko ih je otvorio; zloupotreba je povreda pravila. Član Kola koji zove nikad ne traži novac, lozinku ni kod sa telefona; ko to traži, ne zove u ime sistema. Fondacija obezbeđuje da svako sa spiska bude pozvan.
+Ko ne poznaje nijednog člana Kola, može dospeti na spisak za poziv: kad sam zatraži razgovor, ili kad mu ga Fondacija ponudi posle javne donacije, pokroviteljstva ili prijave gazdinstva. Ime i broj koje upiše vidi samo član Kola koji ga pozove, posle izjave o poverljivosti, a Fondacija beleži ko ih je otvorio; zloupotreba je povreda pravila. Fondacija obezbeđuje da svako sa spiska bude pozvan.
 
-Ni uplata, ni pokroviteljstvo, ni prijava gazdinstva, ni dospeće na spisak ne potvrđuju stvarnost. Razgovor sam po sebi nije uvođenje u Kolo; član Kola koji pozove korisnika uvodi ga u Kolo kada se posle razgovora uveri da je korisnik stvarna osoba i da razume pravila sistema. Donacija, pokroviteljstvo i doprinos evidentiran po njima ne zavise od poziva.
+Ni uplata, ni pokroviteljstvo, ni prijava gazdinstva, ni dospeće na spisak ne potvrđuju stvarnost. Razgovor sam po sebi nije uvođenje u Kolo; član Kola koji pozove korisnika uvodi ga u Kolo kada se u razgovoru uveri da je korisnik stvarna osoba i da razume pravila sistema. Donacija, pokroviteljstvo i doprinos evidentiran po njima ne zavise od poziva.
 
 ## Član bez potvrde i potvrda
 
 Član bez potvrde razmenjuje, stiče evidenciju POEN-a, učestvuje u programima podrške, nabavkama, operativnom doprinosu i zadrugama i upisuje ZRNO. Ne vidi spisak za poziv, nikoga ne potvrđuje, ne daje preporuke, ne nadzire i ne aktivira ZRNO. Uvodi u Kolo samo one koje lično zna.
 
-Člana bez potvrde potvrđuje član Kola koji ga lično zna, čuvar Kola posle razgovora telefonom ili Fondacija obrazloženom odlukom. Ta potvrda ne dodaje nov korak u lancu i ne donosi POEN. Ko postane član Kola, može da potvrdi one sa kojima je povezan u lancu, ako ih lično zna; potvrda se tako širi korak po korak, uvek odlukom ljudi koji se znaju, nikad automatski.
+Člana bez potvrde potvrđuje član Kola koji ga lično zna, čuvar Kola na osnovu razgovora telefonom ili Fondacija obrazloženom odlukom. Ta potvrda ne dodaje nov korak u lancu i ne donosi POEN. Ko postane član Kola, može da potvrdi one sa kojima je povezan u lancu, ako ih lično zna; potvrda se tako širi korak po korak, uvek odlukom ljudi koji se znaju, nikad automatski.
 
 ## Nadzor, tempo i lanac bez kruga
 
@@ -625,7 +625,7 @@ Sistem navodi pitanja na koja još nema konačan odgovor, jer je poštenje prema
 
 Nasleđe. POEN i ZRNO nisu imovinska prava i ne nasleđuju se kao imovina. Po smrti korisnika status mu prestaje, ZRNO se vraća u Protokol bez evidentiranja POEN-a, a numerička istorija ostaje pod pseudonimom. Ta pozicija mogla bi biti osporena, jer se zapis unutar sistema koristi; konačan odgovor može zavisiti od razvoja sudske prakse o digitalnim zapisima.
 
-Skaliranje dokaza stvarnosti. Jedna potvrda po čoveku olakšava širenje mreže, ali onaj ko potvrđuje time postaje jedini oslonac za one koje je doveo u Kolo. Spisak za poziv otvara put onima koji ne poznaju nikoga, ali je razgovor slabiji oslonac od ličnog poznavanja; zato onaj ko je uveden posle razgovora ostaje član bez potvrde dok ga ne potvrdi neko ko ga zna. Kako sačuvati integritet grafa sa stotinama hiljada ljudi, naročito van sredine sa gustom mrežom poznanstava, ostaje otvoreno (up. Douceur, 2002).
+Skaliranje dokaza stvarnosti. Jedna potvrda po čoveku olakšava širenje mreže, ali onaj ko potvrđuje time postaje jedini oslonac za one koje je doveo u Kolo. Spisak za poziv otvara put onima koji ne poznaju nikoga, ali je razgovor slabiji oslonac od ličnog poznavanja; zato onaj ko je uveden na osnovu razgovora ostaje član bez potvrde dok ga ne potvrdi neko ko ga zna. Kako sačuvati integritet grafa sa stotinama hiljada ljudi, naročito van sredine sa gustom mrežom poznanstava, ostaje otvoreno (up. Douceur, 2002).
 
 Poreski sistem. Razmena dobara između korisnika može imati poreske posledice po propisima koji važe za razmenu uopšte, naročito kada je obavlja lice u okviru svoje delatnosti; to što je razmena evidentirana u POEN-ima tu kvalifikaciju ne menja. Sam upis POEN-a nije prihod, jer mu nedostaju elementi prihoda (poglavlje 11). Nadležni organi mogu o pojedinim pojavama zauzeti i drugačiji stav; rizike opisuje Izjava o prihvatanju rizika.
 

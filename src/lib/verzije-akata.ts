@@ -111,8 +111,9 @@ export const AKT_POLITIKA: Akt = {
   // podrška u Gornjem Kolu, spor u zadruzi, prijava smrti, revizijski dnevnik 12 meseci.
   // 5.0.9 — čl. 20 st. 1 (poziv na broj, potvrda o uplati) i čl. 39 (kartično plaćanje uklonjeno).
   // 5.2.1 — čl. 24 st. 8: ime iz evidencije identiteta drugima samo uz izbor prikaza na profilu.
-  verzija: "5.2.1",
-  fajl: "politika_5_2_1.md",
+  // 5.2.2 — „na osnovu razgovora telefonom" umesto „posle razgovora telefonom".
+  verzija: "5.2.2",
+  fajl: "politika_5_2_2.md",
 };
 
 /**

@@ -30,7 +30,7 @@
 
 ### Član 4 — Potvrda i uvođenje u Kolo
 
-(1) Potvrđeni postaje član Kola, a uvedeni u Kolo član bez potvrde. Član Kola uvodi u Kolo korisnika sa spiska za poziv (član 8) posle razgovora telefonom (član 12). Vrsta verifikacije upisuje se u verifikacioni zapis.
+(1) Potvrđeni postaje član Kola, a uvedeni u Kolo član bez potvrde. Član Kola uvodi u Kolo korisnika sa spiska za poziv (član 8) na osnovu razgovora telefonom (član 12). Vrsta verifikacije upisuje se u verifikacioni zapis.
 
 (2) Verifikacija koju obavlja član bez potvrde uvek je uvođenje u Kolo, pa je i onaj koga on uvede član bez potvrde. Osnivač u lancu potvrda ima položaj člana Kola.
 
@@ -42,7 +42,7 @@
 
 1) član Kola, odnosno osnivač, koji ga lično zna; razmena dobara može biti način na koji su se upoznali, ali nije uslov potvrde;
 
-2) čuvar Kola posle razgovora telefonom, pod uslovima iz člana 16;
+2) čuvar Kola na osnovu razgovora telefonom, pod uslovima iz člana 16;
 
 3) član Kola sa spiska povezanih (član 17);
 
@@ -102,13 +102,13 @@
 
 (3) Anonimna donacija, zbir više manjih uplata, uplata za koju je utvrđeno da uplatilac stoji uz drugi nalog i pokroviteljstvo dobrima ne dovode na spisak za poziv.
 
-(4) Na spisak za poziv dolazi i član bez potvrde koji traži potvrdu posle razgovora telefonom, kada ispuni uslove iz člana 16 stav 1. Član bez potvrde koji je upisao ZRNO dolazi na prvo mesto spiska.
+(4) Na spisak za poziv dolazi i član bez potvrde koji traži potvrdu na osnovu razgovora telefonom, kada ispuni uslove iz člana 16 stav 1. Član bez potvrde koji je upisao ZRNO dolazi na prvo mesto spiska.
 
 (5) Maloletni korisnik ne dolazi na spisak za poziv. Na spisak ne dolazi nalog za koji je Fondacija po članu 14 utvrdila da je drugi nalog istog lica.
 
 ### Član 9 — Ulazak na spisak i pristanak
 
-(1) Pre nego što dospe na spisak, korisnik, odnosno član bez potvrde, upisuje svoje ime i prezime, mesto i broj telefona i obaveštava se da će ga pozvati član Kola, odnosno čuvar Kola, i da će on videti njegovo ime i prezime i broj telefona, kao i oznaku iz člana 13 stav 2. Obaveštava se i da član Kola koji zove nikad ne traži novac, lozinku ni kod sa telefona, i da onaj ko to traži ne zove u ime sistema. Podatke ostavlja sam, uz izričit pristanak da oni budu dostupni članovima Kola na način iz ovog pravilnika.
+(1) Pre nego što dospe na spisak, korisnik, odnosno član bez potvrde, upisuje svoje ime i prezime, mesto i broj telefona i obaveštava se da će ga pozvati član Kola, odnosno čuvar Kola, i da će on videti njegovo ime i prezime i broj telefona, kao i oznaku iz člana 13 stav 2. Podatke ostavlja sam, uz izričit pristanak da oni budu dostupni članovima Kola na način iz ovog pravilnika.
 
 (2) Ime i prezime upisuje se u evidenciju identiteta (član 31 Pravilnika o KOLO sistemu), a mesto i broj telefona uz nalog. Ti podaci ostaju uz nalog dok on postoji i brišu se njegovim gašenjem; mesto i broj telefona korisnik može da izmeni, ali ne i da ih obriše.
 
@@ -116,7 +116,7 @@
 
 ### Član 10 — Ko vidi spisak i otvaranje podataka
 
-(1) Spisak za poziv vide samo članovi Kola. Spisak za poziv ne vide članovi bez potvrde. Zahtev člana bez potvrde za potvrdu vide i otvaraju samo čuvari Kola, jer samo oni potvrđuju posle razgovora telefonom (član 16).
+(1) Spisak za poziv vide samo članovi Kola. Spisak za poziv ne vide članovi bez potvrde. Zahtev člana bez potvrde za potvrdu vide i otvaraju samo čuvari Kola, jer samo oni potvrđuju na osnovu razgovora telefonom (član 16).
 
 (2) Ime i prezime i broj telefona nisu vidljivi dok ih član Kola klikom ne otvori. Otvaranjem podataka član Kola otvara poziv: podaci su dostupni samo njemu i samo dok je poziv otvoren. Poziv je u isto vreme otvoren samo jednom članu Kola, najduže 10 minuta, i jedan član Kola u isto vreme može imati otvoren samo jedan poziv.
 
@@ -134,11 +134,11 @@
 
 (3) Fondacija poziv obezbeđuje tako što zahtev prikazuje članovima Kola, odnosno čuvarima Kola, uz rok, a zahtev kome je rok prošao posebno označava. Platforma korisniku prikazuje do kog dana će biti pozvan. Članu bez potvrde koji ne ispunjava uslove iz člana 16 stav 1 prikazuje koji uslov nije ispunjen i od kog dana će biti ispunjen.
 
-### Član 12 — Posle razgovora i brisanje sa spiska
+### Član 12 — Uvođenje na osnovu razgovora i brisanje sa spiska
 
 (1) Dospeće na spisak za poziv ne potvrđuje stvarnost. Od njega ne zavisi ni donacija, odnosno pokroviteljstvo, ni doprinos evidentiran po njima, koji se evidentira po opštim pravilima Pravilnika o pokroviteljstvu i donacijama.
 
-(2) Član Kola koji pozove korisnika uvodi ga u Kolo kada se posle razgovora uveri da je korisnik stvarna osoba i da razume pravila sistema; verifikacija posle takvog razgovora je uvođenje u Kolo (član 15 stav 3). Razgovor sam po sebi nije verifikacija. Člana bez potvrde sa spiska čuvar Kola posle razgovora može potvrditi pod uslovima iz člana 16.
+(2) Član Kola koji pozove korisnika uvodi ga u Kolo kada se u razgovoru uveri da je korisnik stvarna osoba i da razume pravila sistema; verifikacija na osnovu takvog razgovora je uvođenje u Kolo (član 15 stav 3). Razgovor sam po sebi nije verifikacija. Člana bez potvrde sa spiska čuvar Kola na osnovu razgovora može potvrditi pod uslovima iz člana 16.
 
 (3) Zahtev i podaci sa spiska brišu se kada korisnik uđe u Kolo, odnosno kada član bez potvrde bude potvrđen, kada zahtev povuče ili kada mu prestane status korisnika. Zapis o tome koji je član Kola podatke otvorio čuva se po članu 10 stav 4, a ime i prezime, mesto i broj telefona po članu 9 stav 2.
 
@@ -154,7 +154,7 @@
 
 (1) Svako fizičko lice može imati jedan nalog (član 8 Uslova korišćenja). Verifikator ne jemči da verifikovani nema drugi nalog, jer poznaje čoveka, a ne njegove naloge; da su dva naloga nalozi istog lica utvrđuje Fondacija po ovom članu.
 
-(2) Utvrđuje samo Fondacija, nikad platforma sama. Postupak se pokreće po oznaci iz člana 13 stav 2, po napomeni člana Kola posle razgovora, po prijavi ili po saznanju do kojeg se došlo na drugi način.
+(2) Utvrđuje samo Fondacija, nikad platforma sama. Postupak se pokreće po oznaci iz člana 13 stav 2, po napomeni člana Kola o razgovoru, po prijavi ili po saznanju do kojeg se došlo na drugi način.
 
 (3) Pre utvrđenja Fondacija poredi podatke uz oba naloga (broj telefona, ime i prezime, uplatioca iz izvoda, mesto i lanac potvrda) i obraća se licu na oba naloga. Odluka se donosi uz obrazloženje koje se saopštava licu. Na odluku je dozvoljen prigovor u roku od 15 dana (član 40 Uslova korišćenja).
 
@@ -168,11 +168,11 @@
 
 ### Član 15 — Mehanizam verifikacije
 
-(1) Verifikator (član Kola, osnivač ili član bez potvrde) utvrđuje stvarnost korisnika potvrdom ili uvođenjem u Kolo, na osnovu neposrednog ličnog poznavanja ili, kod uvođenja posle razgovora sa korisnikom sa spiska za poziv (član 12 stav 2), na osnovu tog razgovora. Verifikator potvrđuje dve stvari: stvarnost (verifikovani postoji kao fizičko lice) i kontinuitet (ista osoba pristupa sistemu), i izjavljuje da mu nije poznato da verifikovani ima drugi nalog u sistemu. Jedinstvenost verifikator ne jemči (član 14).
+(1) Verifikator (član Kola, osnivač ili član bez potvrde) utvrđuje stvarnost korisnika potvrdom ili uvođenjem u Kolo, na osnovu neposrednog ličnog poznavanja ili, kod uvođenja na osnovu razgovora sa korisnikom sa spiska za poziv (član 12 stav 2), na osnovu tog razgovora. Verifikator potvrđuje dve stvari: stvarnost (verifikovani postoji kao fizičko lice) i kontinuitet (ista osoba pristupa sistemu), i izjavljuje da mu nije poznato da verifikovani ima drugi nalog u sistemu. Jedinstvenost verifikator ne jemči (član 14).
 
 (2) Verifikacija se zasniva na ličnom poznavanju, odnosno na razgovoru iz člana 12 stav 2, a ne na proveri dokumenata. Verifikator ne prikuplja niti dostavlja lične dokumente verifikovanog.
 
-(3) Verifikacija, osim uvođenja posle razgovora iz člana 12 stav 2, zasniva se na neposrednom ličnom poznavanju dovoljnom da verifikator svojom odgovornošću potvrdi stvarnost i kontinuitet verifikovanog. Ovaj pravilnik ne propisuje način sticanja tog poznavanja niti zahteva fizičko prisustvo u trenutku verifikacije; verifikator sam procenjuje da li verifikovanog poznaje dovoljno. Uvođenje u Kolo posle razgovora iz člana 12 stav 2 ne zasniva se na ličnom poznavanju, nego na razgovoru kojim se verifikator uverio da je korisnik stvarna osoba i da razume pravila sistema; i za tu verifikaciju verifikator odgovara po Glavi IX.
+(3) Verifikacija, osim uvođenja na osnovu razgovora iz člana 12 stav 2, zasniva se na neposrednom ličnom poznavanju dovoljnom da verifikator svojom odgovornošću potvrdi stvarnost i kontinuitet verifikovanog. Ovaj pravilnik ne propisuje način sticanja tog poznavanja niti zahteva fizičko prisustvo u trenutku verifikacije; verifikator sam procenjuje da li verifikovanog poznaje dovoljno. Uvođenje u Kolo na osnovu razgovora iz člana 12 stav 2 ne zasniva se na ličnom poznavanju, nego na razgovoru kojim se verifikator uverio da je korisnik stvarna osoba i da razume pravila sistema; i za tu verifikaciju verifikator odgovara po Glavi IX.
 
 (4) Korisnik koji traži verifikaciju generiše jednokratan kod kojim pristaje na verifikaciju i vezuje svoj nalog za taj čin, a verifikator tim kodom sprovodi verifikaciju. Kodom se ne traže novi podaci o verifikovanom, a verifikacija se beleži u verifikacionom zapisu (član 18); kod ne predstavlja dokaz prisustva, već potvrdu saglasnosti verifikovanog i identiteta naloga.
 
@@ -182,9 +182,9 @@
 
 (7) Kontakt neophodan za verifikaciju korisnik može uspostaviti i objavom oglasa kojim se predstavlja članovima Kola, kao i zahtevom za razgovor (član 8).
 
-### Član 16 — Potvrda posle razgovora telefonom
+### Član 16 — Potvrda na osnovu razgovora telefonom
 
-(1) Člana bez potvrde koga nijedan član Kola ne poznaje lično može potvrditi čuvar Kola posle razgovora telefonom, ako su ispunjeni svi uslovi:
+(1) Člana bez potvrde koga nijedan član Kola ne poznaje lično može potvrditi čuvar Kola na osnovu razgovora telefonom, ako su ispunjeni svi uslovi:
 
 1) član bez potvrde je u Kolu najmanje 30 dana od uvođenja;
 
@@ -194,7 +194,7 @@
 
 (2) Član bez potvrde koji ispunjava uslove iz stava 1 može zatražiti razgovor radi potvrde i tada dolazi na spisak za poziv (član 8 stav 4). Platforma ga o tome obaveštava čim uslovi budu ispunjeni.
 
-(3) Čuvar Kola potvrđuje samo ako posle razgovora proceni da može da odgovara za stvarnost i kontinuitet člana bez potvrde (član 15 stav 1); razgovor sam po sebi nije potvrda. Za potvrdu odgovara po Glavi IX. Potvrda posle razgovora telefonom uvek podleže nadzoru (član 22) i ulazi u dnevni tempo potvrđivanja (član 21). Po njoj se POEN-i ne upisuju.
+(3) Čuvar Kola potvrđuje samo ako na osnovu razgovora proceni da može da odgovara za stvarnost i kontinuitet člana bez potvrde (član 15 stav 1); razgovor sam po sebi nije potvrda. Za potvrdu odgovara po Glavi IX. Potvrda na osnovu razgovora telefonom uvek podleže nadzoru (član 22) i ulazi u dnevni tempo potvrđivanja (član 21). Po njoj se POEN-i ne upisuju.
 
 ### Član 17 — Spisak povezanih
 
@@ -218,7 +218,7 @@
 
 4) vremenski žig verifikacije;
 
-5) vrstu verifikacije (potvrda ili uvođenje u Kolo), a uz uvođenje u Kolo i podatak ko je i kada uvedenog potvrdio i na koji način (lično, sa spiska povezanih ili posle razgovora telefonom), kada do toga dođe, i identifikator nadzornika te potvrde ili prazno polje ako ona ne podleže nadzoru;
+5) vrstu verifikacije (potvrda ili uvođenje u Kolo), a uz uvođenje u Kolo i podatak ko je i kada uvedenog potvrdio i na koji način (lično, sa spiska povezanih ili na osnovu razgovora telefonom), kada do toga dođe, i identifikator nadzornika te potvrde ili prazno polje ako ona ne podleže nadzoru;
 
 6) identifikator nadzornika (pseudonim) ili prazno polje ako verifikacija ne podleže nadzoru.
 
@@ -270,7 +270,7 @@
 
 ### Član 21 — Dnevni tempo potvrđivanja
 
-(1) Broj verifikacija koje verifikator može da obavi nije ograničen. Ograničava se tempo: broje se verifikacije koje je verifikator obavio u toku jednog kalendarskog dana po vremenu u Srbiji, uključujući potvrde člana bez potvrde, potvrde sa spiska povezanih i potvrde posle razgovora telefonom.
+(1) Broj verifikacija koje verifikator može da obavi nije ograničen. Ograničava se tempo: broje se verifikacije koje je verifikator obavio u toku jednog kalendarskog dana po vremenu u Srbiji, uključujući potvrde člana bez potvrde, potvrde sa spiska povezanih i potvrde na osnovu razgovora telefonom.
 
 (2) Pre treće i pre četvrte verifikacije u istom danu verifikator se upozorava da se brzo potvrđivanje većeg broja lica smatra znakom moguće zloupotrebe lanca potvrda i da će mu, ako nastavi, potvrđivanje biti zaustavljeno.
 
@@ -290,9 +290,9 @@
 
 3) potvrda postojanja deteta po Pravilniku o učešću dece koju daje član Kola koji nije osnivač ni čuvar Kola;
 
-4) uvek, bez obzira na to ko ih daje: potvrda posle razgovora telefonom (član 16) i potvrda uvodioca sa spiska povezanih (član 17 stav 3);
+4) uvek, bez obzira na to ko ih daje: potvrda na osnovu razgovora telefonom (član 16) i potvrda uvodioca sa spiska povezanih (član 17 stav 3);
 
-5) uvek uvođenje u Kolo posle razgovora telefonom sa korisnikom sa spiska za poziv, i kada ga obavi čuvar Kola; izuzet je samo osnivač.
+5) uvek uvođenje u Kolo na osnovu razgovora telefonom sa korisnikom sa spiska za poziv, i kada ga obavi čuvar Kola; izuzet je samo osnivač.
 
 (2) Ostale verifikacije i potvrde koje obavljaju osnivači i čuvari Kola, kao i potvrda člana bez potvrde odlukom Fondacije, ne podležu nadzoru.
 
@@ -346,7 +346,7 @@
 
 2) verifikator je u trenutku verifikacije bio član bez potvrde;
 
-3) reč je o uvođenju u Kolo sa spiska za poziv, o potvrdi posle razgovora telefonom ili o potvrdi uvodioca sa spiska povezanih;
+3) reč je o uvođenju u Kolo sa spiska za poziv, o potvrdi na osnovu razgovora telefonom ili o potvrdi uvodioca sa spiska povezanih;
 
 4) verifikovani 7, 14, odnosno 30 dana posle verifikacije nije obavio nijednu razmenu;
 
@@ -390,7 +390,7 @@ Fondacija iz podataka koji se u sistemu već vode (evidencije lanca potvrda i ev
 
 (4) Osnivači ne mogu biti verifikovani u lancu potvrda.
 
-(5) Osnivači u pogledu verifikacije imaju prava čuvara Kola; njihove verifikacije ne podležu nadzoru, ni kada je reč o uvođenju u Kolo posle razgovora telefonom sa korisnikom sa spiska za poziv, a dnevni tempo potvrđivanja primenjuje se i na njih. Potvrda posle razgovora telefonom i potvrda uvodioca podležu nadzoru i kada ih daje osnivač (član 22 stav 1 tačka 4).
+(5) Osnivači u pogledu verifikacije imaju prava čuvara Kola; njihove verifikacije ne podležu nadzoru, ni kada je reč o uvođenju u Kolo na osnovu razgovora telefonom sa korisnikom sa spiska za poziv, a dnevni tempo potvrđivanja primenjuje se i na njih. Potvrda na osnovu razgovora telefonom i potvrda uvodioca podležu nadzoru i kada ih daje osnivač (član 22 stav 1 tačka 4).
 
 ## VIII — Posledice prestanka statusa na verifikacije
 
