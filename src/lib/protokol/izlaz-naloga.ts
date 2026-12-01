@@ -17,7 +17,7 @@
  * `__tests__/izlaz-naloga-izvor.test.ts`.
  *
  * 🔴 Šta se NE dira (CLAUDE.md pravila 1, 6): transakcije i zapisi POEN-a, veze u
- * grafu koje je nalog DAO (dokaz stvarnosti čl. 30), potvrde člana bez potvrde i
+ * grafu koje je nalog DAO (dokaz stvarnosti čl. 30), potvrde gosta Kola i
  * potvrde postojanja deteta koje je DAO, nadzorni zapisi i predmeti, zapis otvaranja
  * poziva (čuva se dok postoji nalog pozvanog, dokaz stvarnosti čl. 10 st. 4). Negativan zapis
  * ovde ne nastaje — otpis pri istupanju iz gazdinstva ide kroz `prestanakGazdinstva`

@@ -283,7 +283,7 @@ export type OtvaranjeUlaz = {
  * Otvara nalog maloletnog učesnika (čl. 7 i 12).
  *
  * 🔴 Otvara ga SVAKI punoletni učesnik koji izjavi da je roditelj — i korisnik i
- * član bez potvrde; potvrđenost roditelja nije uslov (čl. 7 st. 1). Nalog
+ * gost Kola; potvrđenost roditelja nije uslov (čl. 7 st. 1). Nalog
  * je odmah „dete sa roditeljem". Roditelju koji je član Kola ili osnivač ekran nudi
  * „Zatraži potvrdu da imaš dete" (`zatraziPotvrduPostojanja`).
  *
@@ -875,7 +875,7 @@ export async function javiDaZatraziPotvrdu(roditeljId: string): Promise<number> 
  *
  * Obaveštenje (otvoreno pitanje 10 specifikacije prelaza): verifikatorima koji su
  * roditelja POTVRDILI (veza vrste POTVRDA) i članovima Kola koji su ga potvrdili kao
- * člana bez potvrde — ako su danas član Kola ili osnivač i nisu drugi roditelj istog
+ * gosta Kola — ako su danas član Kola ili osnivač i nisu drugi roditelj istog
  * deteta. Svi članovi Kola zahtev vide na stranici Potvrde; masovno obaveštavanje
  * se ne radi.
  *
@@ -1005,7 +1005,7 @@ async function javiMogucimPotvrdiocima(
 
 /**
  * Zahtevi za potvrdu postojanja deteta koje posmatrač vidi na stranici Potvrde
- * (čl. 13 st. 2). Vidi ih SAMO član Kola ili osnivač (član bez potvrde, korisnik i
+ * (čl. 13 st. 2). Vidi ih SAMO član Kola ili osnivač (gost Kola, korisnik i
  * dete dobijaju prazan spisak — ruta vraća 403).
  *
  * 🔴 Ne prikazuju se sopstveni zahtevi ni zahtevi za decu kojoj je posmatrač

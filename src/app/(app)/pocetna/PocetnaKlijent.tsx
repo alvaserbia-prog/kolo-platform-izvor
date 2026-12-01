@@ -44,7 +44,7 @@ interface Props {
   chatInicijalno: ChatPoruka[];
   /** UO Fondacije — može ukloniti spornu poruku iz sobe (Uslovi čl. 29 st. 2). */
   jeAdminViewer: boolean;
-  /** Kartica statusa (`OznakaStatusa`) za korisnika i člana bez potvrde — renderuje je server (set 4.8.2). */
+  /** Kartica statusa (`OznakaStatusa`) za korisnika i gosta Kola — renderuje je server (set 4.8.2). */
   karticaStatusa?: React.ReactNode;
 }
 

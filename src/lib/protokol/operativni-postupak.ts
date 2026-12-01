@@ -823,7 +823,7 @@ export async function pregledZaPotvrdu(liceId: string) {
  * Podaci zadatka koji su dostupni ISKLJUČIVO učesnicima (čl. 25 st. 2): prijave i
  * planovi, pseudonimi izvršilaca i lica koje potvrđuje, odluke sa obrazloženjima,
  * evidentirani POEN po izvršiocu, primedbe i odluke o njima. 🔴 Pozivalac proverava
- * da je posmatrač učesnik; korisnik koji nije u Kolu vidi samo zadatak (st. 1).
+ * da je posmatrač učesnik; kandidat Kola vidi samo zadatak (st. 1).
  * Lični podaci se ne vraćaju (st. 3) — samo pseudonimi.
  */
 export async function podaciZadatkaZaUcesnike(oglasId: string) {

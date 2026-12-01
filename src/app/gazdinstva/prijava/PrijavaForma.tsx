@@ -46,7 +46,7 @@ type Pocetno = {
  * Broj telefona (čl. 5 st. 1 t. 9) je broj NOSIOCA, odnosno podnosioca kad nosilac nema
  * nalog — samo za razgovor iz čl. 8; vidi ga samo Fondacija i briše se odlukom.
  *
- * `samoNosilac` (čl. 4 st. 1 t. 2–3; set 4.8.3): korisnik i član bez potvrde prijavljuju
+ * `samoNosilac` (čl. 4 st. 1 t. 2–3; set 4.8.3): korisnik i gost Kola prijavljuju
  * gazdinstvo, upisano ili neupisano u Registar, samo kao nosilac; izvod se ne
  * prilaže (čl. 3 st. 3).
  */

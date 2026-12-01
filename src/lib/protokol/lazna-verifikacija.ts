@@ -216,7 +216,7 @@ async function ponistiVezu(
     );
   }
 
-  // 5. Veza pada (sa njom kaskadno i potvrda člana bez potvrde uz nju), pa se status
+  // 5. Veza pada (sa njom kaskadno i potvrda gosta Kola uz nju), pa se status
   //    verifikovanog preračunava iz grafa (status.ts). 🔴 Ukinuto je „status ostaje,
   //    potvrđenost pada": učesnik čija je verifikacija prestala postaje KORISNIK
   //    (dokaz stvarnosti čl. 31 st. 2). Osnivača se to ne tiče (čl. 29, 31 st. 4).
@@ -333,7 +333,7 @@ export async function ponistiNepostojeciNalog(
         ponisteno++;
       }
 
-      // Potvrde člana bez potvrde koje je ovaj nalog DAO padaju iz istog razloga (čl.
+      // Potvrde gosta Kola koje je ovaj nalog DAO padaju iz istog razloga (čl.
       // 34 st. 2; čl. 5 st. 4): nalog koji ne postoji nikoga ne poznaje. Ne brišu se,
       // nego se poništavaju — trag ostaje. Automatske potvrde lanca koje su iz njih
       // proizašle ostaju (raniji čl. 5a st. 5: za njih odgovara onaj ko je uveo; automatska potvrda lanca ukinuta u setu 4.8.3).
@@ -393,8 +393,8 @@ export async function ponistiNepostojeciNalog(
 }
 
 /**
- * Poništenje potvrde člana bez potvrde (dokaz stvarnosti čl. 5 st. 4, 31 st. 3,
- * 33 st. 1): potvrđenost prestaje, a učesnik ostaje član bez potvrde dok mu važi
+ * Poništenje potvrde gosta Kola (dokaz stvarnosti čl. 5 st. 4, 31 st. 3,
+ * 33 st. 1): potvrđenost prestaje, a učesnik ostaje gost Kola dok mu važi
  * uvođenje u Kolo. Aktivno ZRNO ide u otključavanje (posledice, status.ts). POEN-a za
  * vraćanje nema — potvrda ga ne nosi.
  *
@@ -419,7 +419,7 @@ export async function ponistiPotvrduClana(
         ponistenaAt: new Date(),
         ponistioId: adminId,
         aktivnaKljuc: null,
-        razlogPonistenja: razlog?.trim() || "Utvrđena lažna potvrda člana bez potvrde (dokaz stvarnosti čl. 32, 33)",
+        razlogPonistenja: razlog?.trim() || "Utvrđena lažna potvrda gosta Kola (dokaz stvarnosti čl. 32, 33)",
       },
     });
     const promena = await preracunajStatusNaloga(tx, p.potvrdjeniId);

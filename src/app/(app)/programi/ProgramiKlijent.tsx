@@ -129,7 +129,7 @@ export default function ProgramiKlijent({ programi, pedAktivan, brojAktivnih, is
       />
 
       {/* Ko ne može da se prijavi, to vidi PRE spiska programa. Na program se
-          prijavljuje učesnik, i član bez potvrde (programi čl. 4) — zato „ko je u
+          prijavljuje učesnik, i gost Kola (programi čl. 4) — zato „ko je u
           Kolu". Maloletni nema pravo na programe (deca čl. 29 st. 4), pa dečji nalog
           ne dobija poziv da uđe u Kolo (odluka vlasnika 02.11.2026). */}
       {jeDete ? (

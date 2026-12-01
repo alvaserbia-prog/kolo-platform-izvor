@@ -3,7 +3,7 @@
  *
  * Predmet nadzora je jedno od tri (čl. 22, 23 st. 4):
  *  - VERIFIKACIJA — potvrda ili uvođenje u Kolo (`VerifikacionaVeza`);
- *  - POTVRDA_CLANA — potvrda člana bez potvrde, uključujući automatsku potvrdu lanca
+ *  - POTVRDA_CLANA — potvrda gosta Kola, uključujući automatsku potvrdu lanca
  *    (`PotvrdaClana`);
  *  - POTVRDA_POSTOJANJA — potvrda postojanja deteta (`PotvrdaPostojanjaDeteta`).
  *
@@ -17,7 +17,7 @@
  *  4. Ne nadzire onaj ko je u predmetu učestvovao (čl. 23 st. 3): verifikator i
  *     verifikovani; davalac potvrde, potvrđeni i onaj ko ga je uveo; potvrdilac,
  *     roditelj i dete.
- *  5. Verifikacije koje je obavio član bez potvrde idu PRVE u redu (čl. 25 st. 1).
+ *  5. Verifikacije koje je obavio gost Kola idu PRVE u redu (čl. 25 st. 1).
  *
  * Pattern: DB promene u prisma.$transaction.
  */
@@ -82,7 +82,7 @@ export type StavkaNadzora = {
   vrstaVerifikacije: "POTVRDA" | "UVODJENJE" | null;
   /** VERIFIKACIJA: uvođenje sa spiska za poziv. */
   poPozivu: boolean;
-  /** VERIFIKACIJA: verifikator je u trenutku verifikacije bio član bez potvrde. */
+  /** VERIFIKACIJA: verifikator je u trenutku verifikacije bio gost Kola. */
   verifikatorBezPotvrde: boolean;
   /** POTVRDA_CLANA: izvor i korak lanca. */
   izvor: "CLAN_KOLA" | "FONDACIJA" | "LANAC" | null;
@@ -124,7 +124,7 @@ function nijeOn(nadzornikId: string) {
 const LANAC_PSEUDONIM = "lanac";
 
 /**
- * Nadzornik evidentira ishod nadzora nad verifikacijom, potvrdom člana bez potvrde
+ * Nadzornik evidentira ishod nadzora nad verifikacijom, potvrdom gosta Kola
  * ili potvrdom postojanja deteta.
  */
 export async function obaviNadzor(input: {
@@ -308,7 +308,7 @@ export async function obaviNadzor(input: {
  * ostaje vidljiv OSTALIM nadzornicima (čl. 24 st. 2). Ne prikazuju se predmeti u kojima je
  * nadzornik učestvovao (čl. 23 st. 3), ni oni nad kojima je već upisao ishod.
  *
- * Redosled (čl. 25): prvo verifikacije koje je obavio član bez potvrde, zatim stavke
+ * Redosled (čl. 25): prvo verifikacije koje je obavio gost Kola, zatim stavke
  * sa više signala, a među jednakima najstarija (`sortirajPoSignalima`). Signali samo
  * određuju redosled; ko traži i signale za prikaz, zove `listajZaNadzorSaSignalima`
  * da se ne računaju dvaput.

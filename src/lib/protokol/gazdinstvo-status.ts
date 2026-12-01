@@ -2,7 +2,7 @@
  * Prava gazdinstva po statusu podnosioca (Pravilnik o gazdinstvima čl. 4, 14;
  * set 4.8.2).
  *
- * Gazdinstvo koje je prijavio korisnik ili član bez potvrde (čl. 4 st. 1 t. 2–3) radi
+ * Gazdinstvo koje je prijavio korisnik ili gost Kola (čl. 4 st. 1 t. 2–3) radi
  * bez članova. Kad podnosilac — prvi član po redu pristupanja — postane član
  * Kola, čuvar ili osnivač, gazdinstvo od tada sme imati članove: postavlja se
  * `Gazdinstvo.smeClanoveOd` ako je null.

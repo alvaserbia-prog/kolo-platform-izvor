@@ -7,7 +7,7 @@
  *
  * Statusi i članovi akata:
  *  - korisnik — punoletan, nije verifikovan (Pravilnik čl. 2, 28; dokaz čl. 3 st. 2);
- *  - član bez potvrde — verifikovan uvođenjem, nije potvrđen (Pravilnik čl. 28 st. 3;
+ *  - gost Kola — verifikovan uvođenjem, nije potvrđen (Pravilnik čl. 28 st. 3;
  *    dokaz čl. 2, 4, 6);
  *  - član Kola — potvrđen (Pravilnik čl. 28);
  *  - čuvar Kola — potvrđen i drži ZRNO (Pravilnik čl. 22 st. 2);
@@ -18,7 +18,7 @@
  * `tipKorisnika`) su KEŠ izveden iz grafa i piše ih samo `preracunajStatusNaloga()`.
  * Interni identifikatori (`TipKorisnika`: NEVERIFIKOVAN/REGULARNI/NOSILAC_ZRNA) se
  * ne menjaju (CLAUDE.md pravilo 12). `tipKorisnika === "NOSILAC_ZRNA"` je i dalje
- * tačan znak za čuvara: član bez potvrde koji drži ZRNO ostaje REGULARNI.
+ * tačan znak za čuvara: gost Kola koji drži ZRNO ostaje REGULARNI.
  */
 
 /** Verifikovan je onaj čiji je interni indeks ≥ 10. = `FUNKCIONALNI_PRAG_INDEKSA` (test drži jednakost). */
@@ -97,7 +97,7 @@ export function statusUcesnika(u: UlazStatusa): StatusUcesnika {
 
 export const jeDete = (s: StatusUcesnika): boolean => s.startsWith("DETE_");
 
-/** Verifikovan: član bez potvrde, član Kola, čuvar Kola, osnivač. */
+/** Verifikovan: gost Kola, član Kola, čuvar Kola, osnivač. */
 export const jeVerifikovan = (s: StatusUcesnika): boolean =>
   s === "CLAN_BEZ_POTVRDE" || s === "CLAN_KOLA" || s === "CUVAR_KOLA" || s === "OSNIVAC";
 
@@ -225,12 +225,12 @@ export const DOZVOLE: Record<Radnja, readonly StatusUcesnika[]> = {
   SVI_KANALI_DOPRINOSA: [...VERIFIKOVANI],
   // 12. dokaz 8; Uslovi 14 st. 5
   ULAZ_NA_SPISAK: ["KORISNIK"],
-  // 12a. dokaz 8 st. 4, 16 st. 2 (set 4.8.3) — član bez potvrde traži razgovor radi potvrde
+  // 12a. dokaz 8 st. 4, 16 st. 2 (set 4.8.3) — gost Kola traži razgovor radi potvrde
   ZAHTEV_RADI_POTVRDE: ["CLAN_BEZ_POTVRDE"],
-  // 13. dokaz 2 st. 2, 5 st. 1, 29 st. 4; deca 29 st. 2 — član bez potvrde prima samo
+  // 13. dokaz 2 st. 2, 5 st. 1, 29 st. 4; deca 29 st. 2 — gost Kola prima samo
   //     potvrdu od člana Kola; osnivač nikad
   PRIMA_VERIFIKACIJU: ["KORISNIK", "CLAN_BEZ_POTVRDE"],
-  // 14. dokaz 4 st. 2 — član bez potvrde uvek uvodi
+  // 14. dokaz 4 st. 2 — gost Kola uvek uvodi
   UVODI_POZNANIKA: ["CLAN_BEZ_POTVRDE"],
   // 15. dokaz 4 st. 1; Uslovi 15 st. 1
   POTVRDJUJE_KORISNIKA: [...POTVRDJENI],
@@ -257,7 +257,7 @@ export const DOZVOLE: Record<Radnja, readonly StatusUcesnika[]> = {
   PREPORUKA: [...POTVRDJENI],
   // 25. dokaz 23 st. 1, 6 st. 2 t. 5
   NADZOR: [...CUVARI],
-  // 26. Pravilnik 22 st. 3; deca 29 st. 1 — član bez potvrde ostaje to što jeste
+  // 26. Pravilnik 22 st. 3; deca 29 st. 1 — gost Kola ostaje to što jeste
   ZRNO_UPIS: [...VERIFIKOVANI],
   // 27. Pravilnik 23 st. 2, 28 st. 3; dokaz 6 st. 2 t. 4, st. 3
   ZRNO_AKTIVIRANJE: [...CUVARI],
@@ -269,7 +269,7 @@ export const DOZVOLE: Record<Radnja, readonly StatusUcesnika[]> = {
   GLAS: [...CUVARI],
   // 31. Uslovi 25 st. 1; nabavke 4
   NABAVKA: [...VERIFIKOVANI],
-  // 32. Uslovi 14 st. 3, 25 st. 1; nabavke 30–34 — set 5.2.1: i korisnik koji nije u Kolu
+  // 32. Uslovi 14 st. 3, 25 st. 1; nabavke 30–34 — set 5.2.1: i kandidat Kola
   VAUCER: [...ODRASLI],
   // 33. donacije 28
   POKROVITELJSTVO_DOBRIMA: [...VERIFIKOVANI],
@@ -281,7 +281,7 @@ export const DOZVOLE: Record<Radnja, readonly StatusUcesnika[]> = {
   OPERATIVNI_IZVRSILAC: [...VERIFIKOVANI],
   // 37. operativni 13 (Faza 2)
   OPERATIVNI_VERIFIKACIJA: [...CUVARI],
-  // 38. gazd. 4 st. 1, 3 st. 3; dokaz 8 st. 1 t. 4 — korisnik i član bez potvrde kao
+  // 38. gazd. 4 st. 1, 3 st. 3; dokaz 8 st. 1 t. 4 — korisnik i gost Kola kao
   //     nosilac, bez članova; izvod se ne prilaže (set 4.8.3; domensko)
   GAZDINSTVO_RPG: [...ODRASLI],
   // 39. gazd. 3 st. 2, 4 (set 4.8.3) — isto kao upisano gazdinstvo
@@ -290,7 +290,7 @@ export const DOZVOLE: Record<Radnja, readonly StatusUcesnika[]> = {
   POZIV_U_GAZDINSTVO: [...POTVRDJENI],
   // 41. gazd. 10 — status POZVANOG u trenutku odobrenja
   PRISTUPANJE_GAZDINSTVU: [...POTVRDJENI],
-  // 42. gazd. 11, 14 — korisnik i član bez potvrde samo kao podnosilac (domensko)
+  // 42. gazd. 11, 14 — korisnik i gost Kola samo kao podnosilac (domensko)
   UPRAVLJANJE_GAZDINSTVOM: [...ODRASLI],
   // 43. deca 17 st. 1
   PRIJAVA_LAZNOG_RODITELJSTVA: [...ODRASLI, ...DECA],

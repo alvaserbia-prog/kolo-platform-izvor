@@ -35,7 +35,7 @@ export default async function ZrnoPage() {
   const now = new Date();
 
   const [status, stanje, wallet, upisZahtev, otpisZahtev, statusZahtevi, delegacija, kanal, koeficijent, predlozi] = await Promise.all([
-    // Status iz baze (set 4.8.2), ne iz sesije: ZRNO upisuje član bez potvrde i
+    // Status iz baze (set 4.8.2), ne iz sesije: ZRNO upisuje gost Kola i
     // član Kola, aktivira i delegira samo čuvar Kola, korisniku je zamrznuto.
     ucitajStatus(session.user.id),
     prisma.zrnoStanje.findUnique({ where: { userId: session.user.id } }),

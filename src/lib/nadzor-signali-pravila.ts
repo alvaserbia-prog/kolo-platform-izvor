@@ -11,7 +11,7 @@
  * Set 4.8.2: ukinut je signal „potvrđen van lanca" (potvrde uplatom i registrom više
  * nema). „Po pozivu" sada znači da je ova verifikacija uvođenje u Kolo sa spiska za
  * poziv; dodat je signal da je verifikator u trenutku verifikacije bio član bez
- * potvrde, a uz potvrdu člana bez potvrde i korak automatske potvrde lanca.
+ * potvrde, a uz potvrdu gosta Kola i korak automatske potvrde lanca.
  *
  * Bez Prisme: uvozi ga i pretraživač.
  */
@@ -34,7 +34,7 @@ export type SignalNadzora =
 export type UlazSignala = {
   /** Koja je ovo po redu verifikacija (ili potvrda) verifikatora tog dana (1 = prva). */
   redniUDanu: number;
-  /** Verifikator je u trenutku verifikacije bio član bez potvrde (čl. 4 st. 2). */
+  /** Verifikator je u trenutku verifikacije bio gost Kola (čl. 4 st. 2). */
   verifikatorBezPotvrde: boolean;
   /** Ovo je uvođenje u Kolo sa spiska za poziv (čl. 8, čl. 12 st. 2). */
   uvodjenjeSaSpiska: boolean;
@@ -71,7 +71,7 @@ export function signaliPotvrde(u: UlazSignala): SignalNadzora[] {
 }
 
 /**
- * Signali uz potvrdu člana bez potvrde i uz potvrdu postojanja deteta (čl. 23 st. 4,
+ * Signali uz potvrdu gosta Kola i uz potvrdu postojanja deteta (čl. 23 st. 4,
  * čl. 25; otvoreno pitanje 20): koja je po redu u danu (za potvrdu koju je dao
  * čovek), potvrda posle razgovora telefonom (čl. 16), potvrda uvodioca sa spiska
  * povezanih (čl. 17 st. 3) i korak automatske potvrde lanca (stari zapisi).
@@ -95,7 +95,7 @@ export function signaliPotvrdeClana(u: {
 /**
  * Redosled u redu nadzora (čl. 25). Signali SAMO određuju redosled — nijedna
  * stavka zbog njih ne izlazi iz nadzora niti u njega ulazi (st. 3):
- *   1. verifikacije koje je obavio član bez potvrde, prve (st. 1);
+ *   1. verifikacije koje je obavio gost Kola, prve (st. 1);
  *   2. zatim stavke sa više signala;
  *   3. među jednakima najstarija.
  * Jedan izvor za stranicu `/nadzor` i rutu `/api/nadzor` (brana

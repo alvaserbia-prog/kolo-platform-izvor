@@ -46,7 +46,7 @@ export async function stanjePreporuka(posmatracId: string, zaId: string, posmatr
     ucesnik(zaId),
   ]);
   // Preporuku daje samo član Kola, odnosno osnivač (dokaz stvarnosti čl. 20 st. 1, set 4.8.2):
-  // profil vidi i član bez potvrde, ali preporuku ne daje. Pravilo sprovodi i
+  // profil vidi i gost Kola, ali preporuku ne daje. Pravilo sprovodi i
   // `smePreporuciti` (polje `potvrdjen`), a ne samo ova zastavica posmatrača.
   const smem = posmatracPotvrdjen && Boolean(od && za && smePreporuciti(od, za).ok);
   return { broj, moja: Boolean(moja), smem };

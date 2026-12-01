@@ -86,7 +86,7 @@ export default async function ProgramiPage() {
       pedAktivan={pedAktivan}
       brojAktivnih={brojAktivnih}
       isVerified={session.user.verified}
-      // Pravo ostvaruje verifikovan učesnik, i član bez potvrde (programi čl. 4).
+      // Pravo ostvaruje verifikovan učesnik, i gost Kola (programi čl. 4).
       // Maloletni korisnik nema pravo na programe podrške (deca čl. 29 st. 4).
       imaPristupProgramima={status != null && sme("PRIJAVA_NA_PROGRAM", status)}
       jeDete={status != null && status.startsWith("DETE_")}

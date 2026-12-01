@@ -8,7 +8,7 @@ declare module "next-auth" {
       tipKorisnika: string;
       admin: string;
       /**
-       * VERIFIKOVAN (set 4.8.2): član bez potvrde, član Kola, čuvar Kola, osnivač
+       * VERIFIKOVAN (set 4.8.2): gost Kola, član Kola, čuvar Kola, osnivač
        * — `verified && indeks ≥ 10`.
        */
       verified: boolean;

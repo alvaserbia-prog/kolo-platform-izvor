@@ -50,7 +50,7 @@ export const POKAZATELJI: readonly { sifra: SifraPokazatelja; cilj: number }[] =
 export type SirovoStanje = {
   /** Punoletni, aktivni nalozi. */
   korisnici: number;
-  /** Od toga u Kolu: član bez potvrde, član Kola, čuvar Kola, osnivač. */
+  /** Od toga u Kolu: gost Kola, član Kola, čuvar Kola, osnivač. */
   ucesnici: number;
   /** Korisnici sa bar jednim aktivnim oglasom kojim nude. */
   korisniciSaPonudom: number;

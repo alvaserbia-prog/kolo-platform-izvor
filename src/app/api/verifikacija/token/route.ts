@@ -4,7 +4,7 @@
  * Generiše jednokratan QR token za logovanog korisnika.
  * Token važi 24 sata. Vraća { token, brojCifara, expiresAt }.
  *
- * Korisnik (ili član bez potvrde, da ga potvrdi član Kola — set 4.8.2) poziva
+ * Korisnik (ili gost Kola, da ga potvrdi član Kola — set 4.8.2) poziva
  * ovaj endpoint pre nego što
  * verifikator skenira njegov QR ili unese 6-cifren broj.
  */

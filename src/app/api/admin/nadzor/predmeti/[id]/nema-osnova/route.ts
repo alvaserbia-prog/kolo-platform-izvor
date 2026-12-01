@@ -4,7 +4,7 @@
  * Upravni odbor zatvara nadzorni predmet nalazom da za sumnju nema osnova
  * (Pravilnik o dokazu stvarnosti 4.2.0, čl. 11a st. 4).
  *
- * Verifikacija, odnosno potvrda (člana bez potvrde ili postojanja deteta), ostaje na snazi. Predmet se briše po isteku 90 dana od zatvaranja
+ * Verifikacija, odnosno potvrda (gosta Kola ili postojanja deteta), ostaje na snazi. Predmet se briše po isteku 90 dana od zatvaranja
  * (cron `/api/cron/nadzor-predmeti-cistenje`) — sumnja koja se nije potvrdila ne
  * sme da ostane kao trajna beleška o čoveku.
  *

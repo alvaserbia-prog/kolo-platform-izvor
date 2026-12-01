@@ -41,7 +41,7 @@ export async function POST(req: NextRequest) {
   // Status se čita iz baze.
   const status = await ucitajStatus(session.user.id);
   if (!status || !smePodnetiPredlog(status))
-    return await greska("Predlog podnosi učesnik: član bez potvrde, član Kola ili čuvar Kola.", 403);
+    return await greska("Predlog podnosi učesnik: gost Kola, član Kola ili čuvar Kola.", 403);
 
   const body = await req.json();
   const title = (body.title ?? "").trim();

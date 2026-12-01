@@ -72,7 +72,7 @@ export function smeBitiClan(k: KandidatClan): Provera {
 
 export type UslovEvidentiranja = {
   /**
-   * Verifikovan u lancu potvrda (član bez potvrde, član Kola, čuvar, osnivač) —
+   * Verifikovan u lancu potvrda (gost Kola, član Kola, čuvar, osnivač) —
    * gazd. čl. 16 st. 1 t. 2. Potvrđenost NIJE uslov.
    */
   verifikovan: boolean;
@@ -173,7 +173,7 @@ export function tekstIzjave(naziv: string): string {
 
 const AKTIVNO_CLANSTVO_STATUSI = ["PRISTUPIO", "ODOBREN"];
 
-/** Korisnik ili član bez potvrde — prijavljuje samo kao nosilac, bez članova (čl. 4 st. 1 t. 2–3). */
+/** Korisnik ili gost Kola — prijavljuje samo kao nosilac, bez članova (čl. 4 st. 1 t. 2–3). */
 const jeNepotvrdjenOdrasli = (s: StatusUcesnika) => s === "KORISNIK" || s === "CLAN_BEZ_POTVRDE";
 
 export const PORUKA_PRIJAVA_DETE = "Maloletni učesnik ne može prijaviti gazdinstvo.";
@@ -184,7 +184,7 @@ export const PORUKA_PRIJAVA_SAMO_NOSILAC =
  * Ko može prijaviti gazdinstvo (gazd. čl. 4; set 4.8.3) — upisano ili neupisano u
  * Registar, svejedno:
  *  1) član Kola, čuvar i osnivač — kao nosilac ili kao član;
- *  2) član bez potvrde i korisnik — samo kao NOSILAC (članove gazdinstvo dobija kad
+ *  2) gost Kola i korisnik — samo kao NOSILAC (članove gazdinstvo dobija kad
  *     podnosilac bude potvrđen, `smeClanoveOd`);
  *  3) maloletni učesnik — ne može.
  */
@@ -247,7 +247,7 @@ export function smeImatiClanove(g: { smeClanoveOd: Date | string | null }): bool
  * Upravljanje gazdinstvom na platformi (oglasi u ime gazdinstva, profil) — gazd.
  * čl. 11 i 14:
  *  - svaki član gazdinstva koji je član Kola, čuvar ili osnivač;
- *  - podnosilac koji je korisnik ili član bez potvrde, dok gazdinstvo radi po
+ *  - podnosilac koji je korisnik ili gost Kola, dok gazdinstvo radi po
  *    čl. 4 st. 1 t. 2–3 (bez članova). 🔴 Kad je gazdinstvo jednom smelo da ima
  *    članove, podnosilac kome je prestala potvrđenost gubi pravo (čl. 14 st. 1), isto
  *    kao svaki drugi član.
@@ -273,7 +273,7 @@ export function smePozvati(u: { clanStatus: string; statusUcesnika: StatusUcesni
 
 /**
  * Uslov pristupanja (gazd. čl. 10): pozvani je u trenutku odobrenja član Kola,
- * čuvar ili osnivač. Korisnika, odnosno člana bez potvrde, pre toga potvrdi član
+ * čuvar ili osnivač. Korisnika, odnosno gosta Kola, pre toga potvrdi član
  * koji ga lično zna — potvrda ide kroz lanac potvrda, ne kroz gazdinstvo.
  */
 export function pristupanjeSmeOdobriti(pozvaniStatus: StatusUcesnika): boolean {

@@ -55,7 +55,7 @@ type Podaci = {
  * Podaci zadatka dostupni ISKLJUČIVO učesnicima (operativni 5.0 čl. 25 st. 2):
  * prijave i planovi, pseudonimi izvršilaca i lica koje potvrđuje, odluke sa
  * obrazloženjima, evidentirani POEN, primedbe i odluke o njima, iskorišćenost
- * dnevnog limita. Stranica ovu komponentu korisniku koji nije u Kolu ne šalje.
+ * dnevnog limita. Stranica ovu komponentu kandidatu Kola ne šalje.
  * Primedbu podnosi svaki učesnik dok zadatak traje (čl. 18).
  */
 export default function ZadatakZaUcesnike({ oglasId, aktivan, podaci }: { oglasId: string; aktivan: boolean; podaci: Podaci }) {

@@ -107,7 +107,7 @@ export async function dnevniLimitZaDan(danas: Date): Promise<{ cinioci: CiniociL
       where: { ...ZIV_PUNOLETAN, listings: { some: PONUDA } },
       select: { wallet: { select: { id: true } } },
     }),
-    // K — učesnici: član bez potvrde, član Kola, čuvar Kola, osnivač (punoletni, živi).
+    // K — učesnici: gost Kola, član Kola, čuvar Kola, osnivač (punoletni, živi).
     prisma.user.count({ where: { AND: [USLOV_CLANA_U_SPISKU, USLOVI_STATUSA.verifikovan] } }),
     // N′ — zabeležen u redu prolaza koji je zatvorio period 30 perioda ranije.
     prisma.dailyEmissionSummary.findUnique({

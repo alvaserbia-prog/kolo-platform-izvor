@@ -8,8 +8,8 @@
  *   - nacin: kad je osoba na spisku za poziv — „Znam ga lično" ili „Upoznali smo
  *     se telefonom" (uvođenje u Kolo)
  *
- * Ishod (`vrsta`): POTVRDA (član Kola) · UVODJENJE (član bez potvrde) ·
- * POTVRDA_CLANA (član bez potvrde je potvrđen; bez POEN-a; potvrđeni dobija spisak
+ * Ishod (`vrsta`): POTVRDA (član Kola) · UVODJENJE (gost Kola) ·
+ * POTVRDA_CLANA (gost Kola je potvrđen; bez POEN-a; potvrđeni dobija spisak
  * povezanih, čl. 17 — automatske potvrde lanca nema od seta 4.8.3). Kod verifikacije se POEN beleži za oba (upis čeka prvi doprinos).
  * Dnevni tempo (dokaz stvarnosti čl. 21): uz 3. i 4. potvrdu u danu vraća
  * `upozorenjeDnevno`; peta se odbija sa 429.
@@ -78,8 +78,8 @@ export async function POST(req: NextRequest) {
               kljuc: "notifikacije.uvodjenje_u_kolo",
               naslov: "Uveden si u Kolo",
               tekst:
-                `„${rez.verifikatorPseudonim}" te je uveo u Kolo, pa si sada član bez potvrde. ` +
-                `Kao član bez potvrde ne možeš da potvrđuješ druge ni da glasaš. Ništa se ne plaća. ` +
+                `„${rez.verifikatorPseudonim}" te je uveo u Kolo, pa si sada gost Kola. ` +
+                `Kao gost Kola ne možeš da potvrđuješ druge ni da glasaš. Ništa se ne plaća. ` +
                 `Onaj ko te uvede u Kolo ne dobija ništa dok ti sam ne doprineseš. ` +
                 `Pripadnost Kolu nije članstvo u Fondaciji. ` +
                 `Član Kola koji te lično zna može da te potvrdi — pokaži mu svoj kod. ` +
@@ -89,7 +89,7 @@ export async function POST(req: NextRequest) {
               kljuc: "notifikacije.potvrda_clana_bez_potvrde",
               naslov: "Postao si član Kola",
               tekst:
-                `„${rez.verifikatorPseudonim}" te je potvrdio, pa si od člana bez potvrde postao član Kola. ` +
+                `„${rez.verifikatorPseudonim}" te je potvrdio, pa si od gosta Kola postao član Kola. ` +
                 `Na stranici Potvrde imaš spisak povezanih: potvrdi sa njega samo one koje lično znaš. ` +
                 `Pripadnost Kolu nije članstvo u Fondaciji. Ako ne poznaješ ovu osobu, prijavi to na stranici Potvrde.`,
             };

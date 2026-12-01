@@ -35,7 +35,7 @@ const PONUDA = { status: "ACTIVE" as const, tip: "PONUDA" as const };
 export async function izmeriStanje(): Promise<SirovoStanje> {
   const [korisnici, ucesnici, ponude, ponudeHrane, saPonudom, razmene, protokol, glasovi] = await Promise.all([
     prisma.user.count({ where: ZIV_PUNOLETAN }),
-    // U Kolu: član bez potvrde, član Kola, čuvar Kola, osnivač (`USLOVI_STATUSA` nosi `maloletan: false`).
+    // U Kolu: gost Kola, član Kola, čuvar Kola, osnivač (`USLOVI_STATUSA` nosi `maloletan: false`).
     prisma.user.count({ where: { AND: [USLOV_CLANA_U_SPISKU, USLOVI_STATUSA.verifikovan] } }),
     prisma.marketplaceListing.count({ where: { ...PONUDA, seller: ZIV_PUNOLETAN } }),
     prisma.marketplaceListing.count({

@@ -27,7 +27,7 @@ export const MIN_ZADRUGARA = PRAGOVI_RASTA[0].clanovi;
 
 /**
  * Čl. 5 st. 2 — PRVA zadruga u mestu traži najmanje pedeset UČESNIKA tog mesta
- * (članova bez potvrde, članova Kola, čuvara), i u njenom osnivanju učestvuje
+ * (gostiju Kola, članova Kola, čuvara), i u njenom osnivanju učestvuje
  * Fondacija. Za svaku sledeću u istom mestu ovaj uslov ne važi (st. 3) — dovoljno
  * je pet zadrugara iz čl. 4 st. 3.
  *
@@ -143,9 +143,9 @@ export type KandidatZadrugar = {
 };
 
 /**
- * Čl. 6 st. 1 — sa zadrugom se povezuje samo nalog UČESNIKA (član bez potvrde,
+ * Čl. 6 st. 1 — sa zadrugom se povezuje samo nalog UČESNIKA (gost Kola,
  * član Kola, čuvar Kola, osnivač). Keš `tipKorisnika` je `NEVERIFIKOVAN` tačno za
- * korisnika koji nije u Kolu (piše ga samo `preracunajStatusNaloga`).
+ * kandidata Kola (piše ga samo `preracunajStatusNaloga`).
  */
 export function smeBitiZadrugar(k: KandidatZadrugar): Provera {
   if (k.maloletan) {
@@ -155,7 +155,7 @@ export function smeBitiZadrugar(k: KandidatZadrugar): Provera {
     return { ok: false, razlog: "Nalog nije aktivan.", status: 400 };
   }
   if (k.tipKorisnika === "NEVERIFIKOVAN") {
-    return { ok: false, razlog: "Sa zadrugom se povezuje samo nalog učesnika (člana bez potvrde ili člana Kola).", status: 403 };
+    return { ok: false, razlog: "Sa zadrugom se povezuje samo nalog učesnika (gosta Kola ili člana Kola).", status: 403 };
   }
   return { ok: true };
 }

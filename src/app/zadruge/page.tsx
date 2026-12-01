@@ -115,7 +115,7 @@ function Sadrzaj({
 }: {
   t: Awaited<ReturnType<typeof getTranslations<"zadruge">>>;
   zadruge: Awaited<ReturnType<typeof zadrugeZaPrikaz>>;
-  /** Prijavljen korisnik koji nije u Kolu: zadrugu koristi ko je u Kolu. */
+  /** Prijavljen kandidat Kola: zadrugu koristi ko je u Kolu. */
   zakljucano?: boolean;
   children: React.ReactNode;
 }) {

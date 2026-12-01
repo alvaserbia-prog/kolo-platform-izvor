@@ -2,14 +2,14 @@
  * Potvrda ispunjenosti uslova socijalnih programa (anti-malverzacija).
  *
  * Prijava na socijalni program (Pravilnik o programima podrške čl. 4–6, set 4.8.2):
- *  - pravo ostvaruje VERIFIKOVAN učesnik (član bez potvrde, član Kola, čuvar Kola,
+ *  - pravo ostvaruje VERIFIKOVAN učesnik (gost Kola, član Kola, čuvar Kola,
  *    osnivač) — st. 1;
  *  - izričit pristanak podnosioca pre nego što se od bilo koga zatraži potvrda;
  *  - ispunjenost uslova potvrđuje ČLAN KOLA, odnosno osnivač, koji podnosioca
  *    LIČNO zna — verifikator koji ga je potvrdio, ili drugi član Kola koji ga lično
  *    zna — odnosno Fondacija (čl. 5). 🔴 Ne potvrđuje je član Kola koji je
  *    podnosioca samo uveo u Kolo posle razgovora telefonom (dokaz stvarnosti čl.
- *    4 i 16), ni član bez potvrde (dokaz stvarnosti čl. 6). Potvrđivači ne vide
+ *    4 i 16), ni gost Kola (dokaz stvarnosti čl. 6). Potvrđivači ne vide
  *    unete podatke; odbijanje traži obrazloženje.
  *  - Ako ih je više (zatečene višestruke verifikacije, programi čl. 5 st. 3),
  *    potvrda se traži od svih, a dovoljna je potvrda jednog.
@@ -39,9 +39,9 @@ type TxLike = Omit<
  * st. 1; tabela dozvola br. 22). Unija:
  *
  *  - verifikatori veza vrste POTVRDA (potvrdili su ga kao ljudi koji ga lično znaju);
- *  - verifikatori uvođenja koje je obavio član bez potvrde (uvodi samo onoga koga
+ *  - verifikatori uvođenja koje je obavio gost Kola (uvodi samo onoga koga
  *    lično zna, dokaz stvarnosti čl. 15), a koji su DANAS član Kola;
- *  - članovi Kola koji su ga potvrdili kao člana bez potvrde (`PotvrdaClana`,
+ *  - članovi Kola koji su ga potvrdili kao gosta Kola (`PotvrdaClana`,
  *    izvor CLAN_KOLA, živa) — lično ili sa spiska povezanih.
  *
  * Svi moraju DANAS biti član Kola, čuvar Kola ili osnivač. 🔴 Ne ulaze (programi

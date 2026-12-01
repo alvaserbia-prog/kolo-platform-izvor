@@ -19,7 +19,7 @@ interface DnevniBrojevi {
 
 interface SidebarProps {
   /**
-   * Verifikovan (set 4.8.2): član bez potvrde, član Kola, čuvar Kola, osnivač —
+   * Verifikovan (set 4.8.2): gost Kola, član Kola, čuvar Kola, osnivač —
    * `session.user.verified`. Punoletan nalog koji nije verifikovan je KORISNIK.
    */
   verified: boolean;
@@ -271,7 +271,7 @@ function SidebarContent({
   // složene stvari se otvaraju tek kad uđe u Kolo. Vaučeri su mu OTVORENI za
   // pregled: stranica sama kaže da vaučer uzima ko je u Kolu, a uzimanje odbija ruta.
   // Pravo pristupa i dalje sprovodi server; meni je samo putokaz.
-  // Članu bez potvrde su sve stavke otvorene (dokaz stvarnosti čl. 6 st. 1).
+  // Gostu Kola su sve stavke otvorene (dokaz stvarnosti čl. 6 st. 1).
   const korisnik = !verified;
 
   // Zadružni admin (U2) dobija isti link; `/admin` ga vodi na ekran njegove zadruge.

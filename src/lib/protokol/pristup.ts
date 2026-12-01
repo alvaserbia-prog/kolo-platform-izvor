@@ -2,7 +2,7 @@ import { ucitajStatus, jeVerifikovan } from "./status";
 
 /**
  * Funkcionalni pristup (set 4.8.2): operativni doprinos i programi podrške traže
- * VERIFIKOVANOG učesnika — člana bez potvrde, člana Kola, čuvara Kola ili osnivača
+ * VERIFIKOVANOG učesnika — gosta Kola, člana Kola, čuvara Kola ili osnivača
  * (Pravilnik o programima podrške čl. 4 st. 1; Pravilnik o operativnom doprinosu
  * čl. 9).
  *

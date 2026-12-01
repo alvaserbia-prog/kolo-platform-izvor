@@ -17,7 +17,7 @@ export type UcesnikPreporuke = {
   aktivan: boolean;
   /**
    * Član Kola, čuvar Kola ili osnivač (set 4.8.2). Preporuku daje samo takav
-   * učesnik; član bez potvrde i korisnik je ne daju (dokaz stvarnosti čl. 20 st. 1;
+   * učesnik; gost Kola i korisnik je ne daju (dokaz stvarnosti čl. 20 st. 1;
    * čl. 6 st. 2 t. 3). Za onoga ko prima nije uslov.
    */
   potvrdjen: boolean;

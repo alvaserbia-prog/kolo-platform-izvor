@@ -93,7 +93,7 @@ export default async function SistemPage({
       select: { balance: true },
     }),
     prisma.user.count({ where: { oauthPending: false, deaktiviranAt: null, status: "ACTIVE" } }),
-    // U Kolu (verifikovani: član bez potvrde, član Kola, čuvar, osnivač) — samo
+    // U Kolu (verifikovani: gost Kola, član Kola, čuvar, osnivač) — samo
     // živi punoletni nalozi (CLAUDE.md pravilo 19). 🔴 Dete se ne broji ovde: dete
     // nikad nije ni korisnik ni verifikovan, ono ide u svoj broj (`aktivneDece`).
     prisma.user.count({

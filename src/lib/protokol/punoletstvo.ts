@@ -9,7 +9,7 @@
  *     minus, po istom pravilu nadoknade kao kod raskida.
  *  2. **Dete dobija verifikaciju od roditelja** — jednu (set 4.8.2): prvi roditelj
  *     po redu povezivanja koji je član Kola ili osnivač daje potvrdu; ako takvog
- *     nema, prvi član bez potvrde daje uvođenje u Kolo; ako nijedan roditelj nije
+ *     nema, prvi gost Kola daje uvođenje u Kolo; ako nijedan roditelj nije
  *     verifikovan, punoletni je korisnik (deca čl. 35 st. 4; dokaz stvarnosti čl. 7).
  *  3. **Prijateljstva se brišu.** Bila su mehanizam dečjeg prostora; njihovo mesto
  *     zauzima lanac potvrda.
@@ -273,7 +273,7 @@ async function prevediUPunoletni(deteId: string) {
   //
   // Po redu povezivanja: prvi roditelj koji je ČLAN KOLA ili OSNIVAČ daje POTVRDU
   // (punoletni postaje član Kola). Ako takvog nema, prvi roditelj koji je ČLAN BEZ
-  // POTVRDE daje UVOĐENJE (punoletni postaje član bez potvrde; dokaz čl. 7 st. 2). Drugi
+  // POTVRDE daje UVOĐENJE (punoletni postaje gost Kola; dokaz čl. 7 st. 2). Drugi
   // roditelj ne daje ništa. Ako nijedan roditelj nije verifikovan, punoletni ostaje
   // korisnik. Položaj se čita PRE brisanja veza (korak 2–3), a zaustavljena veza
   // (deca čl. 17 st. 2) ne daje ovlašćenja roditelja, pa ni verifikaciju.
@@ -317,7 +317,7 @@ async function prevediUPunoletni(deteId: string) {
       (ishod === "POTVRDA"
         ? `Roditelj te je potvrdio, pa si sada član Kola.`
         : ishod === "UVODJENJE"
-          ? `Roditelj te je uveo u Kolo, pa si sada član bez potvrde. Član Kola koji te lično zna može da te potvrdi — pokaži mu svoj kod.`
+          ? `Roditelj te je uveo u Kolo, pa si sada gost Kola. Član Kola koji te lično zna može da te potvrdi — pokaži mu svoj kod.`
           : `Nijedan roditelj nije u Kolu, pa si sada korisnik. Član Kola koji te lično zna može da te potvrdi — pokaži mu svoj kod.`),
     link: "/verifikacija",
   }).catch(() => {});

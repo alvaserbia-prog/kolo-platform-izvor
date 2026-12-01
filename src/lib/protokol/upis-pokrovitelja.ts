@@ -126,7 +126,7 @@ export async function upisiPokrovitelja(
   if (korisnik.maloletan) throw new UpisGreska("Upis pokrovitelja ne vrši maloletni korisnik.", 403);
   // 🔴 Potvrda stvarnosti NIJE uslov za upis (set 4.8.0): novčano pokroviteljstvo je
   // jedan od dva puta kojim nov član postaje potvrđen (dokaz stvarnosti čl. 8 st. 1 t. 3).
-  // Prijavu dobara korisnik koji nije u Kolu podnosi samo kao lice iz registra (čl. 28 st. 1,
+  // Prijavu dobara kandidat Kola podnosi samo kao lice iz registra (čl. 28 st. 1,
   // set 5.1.2; `upisSpremanZaPrijavu`).
 
   // Adresa elektronske pošte za kontakt (donacije čl. 16 st. 2 t. 2) se ne traži u formi:

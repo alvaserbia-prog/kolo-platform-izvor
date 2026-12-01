@@ -34,7 +34,7 @@ const DOZVOLJENI_TIPOVI: ProgramType[] = [
 const DOKAZI_SPOSOBNOSTI = ["RESENJE", "BOLEST_AKUTNA", "BOLEST_HRONICNA"];
 
 // POST /api/programi/[type]/prijava — prijava na socijalni program.
-// Pravo ostvaruje VERIFIKOVAN učesnik — i član bez potvrde (Pravilnik o programima
+// Pravo ostvaruje VERIFIKOVAN učesnik — i gost Kola (Pravilnik o programima
 // podrške čl. 4 st. 1; dokaz stvarnosti čl. 6 st. 1; set 4.8.2). Anti-malverzaciju nose
 // čl. 5 i 6: izričit pristanak i potvrda ispunjenosti uslova od člana Kola koji
 // podnosioca lično zna (`dohvatiPotvrdioceUslova`), odnosno od Fondacije, pre nego
@@ -130,7 +130,7 @@ export async function POST(
   }
 
   // Ko potvrđuje ispunjenost uslova: članovi Kola koji podnosioca lično znaju
-  // (čl. 5 st. 1–2). Uvoditelj telefonom i član bez potvrde ne ulaze. Prazan skup
+  // (čl. 5 st. 1–2). Uvoditelj telefonom i gost Kola ne ulaze. Prazan skup
   // nije prepreka — tada odlučuje Fondacija, uz obrazloženje.
   const verifikatori = await dohvatiPotvrdioceUslova(prisma, session.user.id);
 

@@ -9,7 +9,7 @@ import { StanjeNaSpisku } from "@/components/verifikacija/ZelimDaMeNekoNazove";
 import PokaziKodDugme from "@/components/verifikacija/PokaziKodDugme";
 
 /**
- * „Tvoja tri koraka" — Početna korisnika koji nije u Kolu (29.11.2026, posle
+ * „Tvoja tri koraka" — Početna kandidata Kola (29.11.2026, posle
  * simuliranih korisnika; docs/provera-teksta/simulirani-korisnici-2026-11-29.md).
  *
  * Isti put kao vodič: Nalog → Prvi oglas → Upoznavanje. Kartica nosi STANJE: posle

@@ -67,7 +67,7 @@ interface ProfilProps {
   stanjeDeteta?: "NA_CEKANJU" | "POVEZANO" | "AKTIVNO" | null;
   /**
    * Status učesnika (set 4.8.2), izveden na serveru (`prikazStatusa`). Imenuje ga
-   * samo `OznakaStatusa`; kartica nosi obavezne rečenice člana bez potvrde, položaj
+   * samo `OznakaStatusa`; kartica nosi obavezne rečenice gosta Kola, položaj
    * ZRNA i, kod deteta, na šta se čeka.
    */
   status?: StatusUcesnika | null;

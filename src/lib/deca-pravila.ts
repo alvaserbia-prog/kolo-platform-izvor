@@ -196,7 +196,7 @@ export type StanjeDeteta = "NA_CEKANJU" | "POVEZANO" | "AKTIVNO";
 export type RoditeljStanje = {
   /** Nalog roditelja radi (nije ugašen ni isključen). */
   aktivan: boolean;
-  /** Član Kola ili osnivač (`potvrdjenIzPolja`). Član bez potvrde NIJE (čl. 5 st. 2). */
+  /** Član Kola ili osnivač (`potvrdjenIzPolja`). Gost Kola NIJE (čl. 5 st. 2). */
   potvrdjen: boolean;
   /** Ovom roditelju je postojanje deteta potvrđeno i potvrda nije poništena (čl. 13). */
   postojanjePotvrdjeno: boolean;

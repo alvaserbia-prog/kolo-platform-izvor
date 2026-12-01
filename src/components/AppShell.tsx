@@ -132,7 +132,7 @@ export default function AppShell({ verified, isAdmin, jeNadzornik, children }: A
       </div>
       </div>
       {prikaziPristanak && <PolitikaPristanak />}
-      {/* Član bez potvrde: „Želim da me neko nazove radi potvrde" (dokaz čl. 8, 16). */}
+      {/* Gost Kola: „Želim da me neko nazove radi potvrde" (dokaz čl. 8, 16). */}
       {!prikaziPristanak && <PlutajucaPotvrda />}
     </div>
   );

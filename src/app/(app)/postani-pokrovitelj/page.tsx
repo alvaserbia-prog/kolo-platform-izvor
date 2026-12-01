@@ -44,7 +44,7 @@ export default async function PokroviteljstvoPage() {
   const obrisani = upisi.filter((u) => u.obrisanAt);
   // Maloletni korisnik upis ne vrši (čl. 16 st. 1). Potvrda stvarnosti nije uslov
   // (set 4.8.0): novčano pokroviteljstvo i samo potvrđuje podnosioca (dokaz
-  // stvarnosti čl. 8 st. 1 t. 3); prijavu dobara korisnik koji nije u Kolu podnosi samo kao
+  // stvarnosti čl. 8 st. 1 t. 3); prijavu dobara kandidat Kola podnosi samo kao
   // lice iz registra (čl. 28 st. 1, set 5.1.2).
   const smeUpis = !session.user.maloletan;
 

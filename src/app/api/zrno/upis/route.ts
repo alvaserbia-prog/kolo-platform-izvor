@@ -15,12 +15,12 @@ export async function POST(req: NextRequest) {
   const session = await getServerSession(authOptions);
   if (!session) return await greska("Nije prijavljen.", 401);
   // Set 4.8.2 (Pravilnik čl. 22 st. 3): ZRNO upisuje član Kola i član bez
-  // potvrde; korisnik i dete ne upisuju. Član bez potvrde upisom ne postaje čuvar
+  // potvrde; korisnik i dete ne upisuju. Gost Kola upisom ne postaje čuvar
   // Kola i ZRNO ne aktivira dok ne bude potvrđen. Status se čita iz baze, ne iz
   // sesije (sesija se osvežava sa zakašnjenjem).
   const status = await ucitajStatus(session.user.id);
   if (!status || !smeUpisatiZrno(status))
-    return await greska("ZRNO upisuje član Kola, odnosno član bez potvrde.", 403);
+    return await greska("ZRNO upisuje član Kola, odnosno gost Kola.", 403);
 
   // ZRNO se upisuje od Faze 2, pod istim uslovima za sve, i za osnivače (Pravilnik
   // čl. 22 st. 1; osnivački čl. 9) — izuzetka za osnivača nema.

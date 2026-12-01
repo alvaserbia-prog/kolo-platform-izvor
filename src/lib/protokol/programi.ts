@@ -95,7 +95,7 @@ export type RevizijaRazlog = "revizija" | "indeks";
  *  - "indeks": učesnik više nije VERIFIKOVAN (pala mu je verifikacija) — osnov na
  *    kojem je program odobren više ne važi. Ime razloga je interno i ostaje.
  *
- * Uslov je verifikovanost (programi čl. 4 st. 1; set 4.8.2 — i član bez potvrde).
+ * Uslov je verifikovanost (programi čl. 4 st. 1; set 4.8.2 — i gost Kola).
  * 🔴 Imunitet `NOSILAC_ZRNA` je ukinut setom 4.8.2: čuvar Kola kome padne
  * verifikacija postaje korisnik (dokaz stvarnosti čl. 31 st. 2), pa i njemu program
  * staje. Jedini izuzetak je osnivač, koji je uvek potvrđen (dokaz čl. 29).

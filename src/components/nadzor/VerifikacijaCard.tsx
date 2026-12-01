@@ -2,7 +2,7 @@
 
 /**
  * Kartica zapisa koji čeka nadzor: verifikacija (potvrda ili uvođenje u Kolo),
- * potvrda člana bez potvrde (i automatska potvrda lanca) ili potvrda postojanja
+ * potvrda gosta Kola (i automatska potvrda lanca) ili potvrda postojanja
  * deteta (dokaz stvarnosti čl. 22, set 4.8.2).
  *
  * Do 4.2.0 je imala jedno dugme — „Potvrdi nadzor". Nadzornik koji nešto posumnja

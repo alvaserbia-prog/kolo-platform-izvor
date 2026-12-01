@@ -76,7 +76,7 @@ export async function oboriVerifikacijeNaloga(
   const vezeKaoVerifikovani = await prisma.verifikacionaVeza.findMany({
     where: { verifikovaniId: userId },
   });
-  // Potvrde člana bez potvrde koje je nalog dao ili primio (deca čl. 16 st. 1).
+  // Potvrde gosta Kola koje je nalog dao ili primio (deca čl. 16 st. 1).
   const potvrdeClana = await prisma.potvrdaClana.findMany({
     where: { OR: [{ potvrdioId: userId }, { potvrdjeniId: userId }] },
     select: { id: true, potvrdjeniId: true },

@@ -10,6 +10,7 @@ import { smeDaPrepise, trebaOdobrenjeRoditelja, ucitajUcesnika } from "@/lib/pro
 import { izvrsiPrepis, PrepisGreska } from "@/lib/protokol/prepis";
 import { zatraziOdobrenje } from "@/lib/protokol/prepis-odobrenje";
 import { ograniceno } from "@/lib/protokol/ogranicenje-primljenog";
+import { javiRazmenuSaGostom } from "@/lib/protokol/verifikacija-service";
 
 export async function POST(req: NextRequest) {
   const session = await getServerSession(authOptions);
@@ -143,6 +144,10 @@ export async function POST(req: NextRequest) {
     if (e instanceof PrepisGreska) return await greska("Nemate dovoljno POENA.", 400);
     throw e;
   }
+
+  // Razmena člana Kola i gosta Kola: član Kola dobija obaveštenje da gosta može da
+  // potvrdi (dokaz stvarnosti čl. 5). Van transakcije prepisa i ne baca; ne potvrđuje ništa.
+  await javiRazmenuSaGostom(posiljac.id, primalac.id, iznos);
 
   return NextResponse.json({ ok: true });
 }

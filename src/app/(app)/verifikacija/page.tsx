@@ -32,6 +32,7 @@ import { dohvatiZabelezenePotvrde } from "@/lib/protokol/potvrda-poen";
 import SpisakCekanja from "@/components/SpisakCekanja";
 import SpisakZaPoziv from "@/components/verifikacija/SpisakZaPoziv";
 import ZelimDaMeNekoNazove, { type MojZahtevNaSpisku, type UslovPrikaz } from "@/components/verifikacija/ZelimDaMeNekoNazove";
+import SpisakRazmena from "@/components/verifikacija/SpisakRazmena";
 import SpisakPovezanih from "@/components/verifikacija/SpisakPovezanih";
 import ZahteviPostojanjaDeteta from "@/components/verifikacija/ZahteviPostojanjaDeteta";
 import { POEN_VERIFIKATOR } from "@/lib/protokol/dokaz-stvarnosti";
@@ -50,9 +51,6 @@ import Kartica from "@/components/ui/Kartica";
 import NaslovSekcije from "@/components/ui/NaslovSekcije";
 import Stranica from "@/components/ui/Stranica";
 import KrugoviKola, { type Dugme, type KodKruga, type Krug } from "@/components/verifikacija/KrugoviKola";
-import { MINIMUM_POEN_ZA_UPIS_ZRNA } from "@/lib/protokol/zrno";
-import { PRAG_FAZE_2_POEN } from "@/lib/protokol/faza-sistema";
-import { DANA_U_KOLU_ZA_RAZGOVOR } from "@/lib/potvrda-clana-pravila";
 
 // Naslov kartice pregledača (iza „ — KOLO" iz korenskog šablona); tekst iz prevoda.
 export async function generateMetadata(): Promise<Metadata> {
@@ -118,13 +116,13 @@ export default async function VerifikacijaPage() {
   const korisnik = status === "KORISNIK";
   const bezPotvrde = status === "CLAN_BEZ_POTVRDE";
   const potvrdjen = jePotvrdjen(status);
-  // Verifikuje svaki verifikovan učesnik: član bez potvrde UVODI (čl. 4 st. 2),
+  // Verifikuje svaki verifikovan učesnik: gost Kola UVODI (čl. 4 st. 2),
   // član Kola, čuvar i osnivač POTVRĐUJU. Kočnica je dnevni tempo (čl. 21), a broj
   // današnjih verifikacija ide formi, koja sama pokazuje upozorenje.
   const mozeDaVerifikuje = jeVerifikovan(status);
   const potvrdaDanas = mozeDaVerifikuje ? await brojVerifikacijaDanas(userId) : 0;
   // „Moj kod" služi onome ko verifikaciju još može da primi: korisnik (od bilo kog
-  // verifikovanog) i član bez potvrde (samo potvrdu člana Kola). Osnivač nikad.
+  // verifikovanog) i gost Kola (samo potvrdu člana Kola). Osnivač nikad.
 
   // Ko je ovog učesnika verifikovao — jedna verifikacija (dokaz stvarnosti čl. 15).
   const mojVerifikator = user.verifikacijeKojeSuMeVerifikovale[0] ?? null;
@@ -173,7 +171,7 @@ export default async function VerifikacijaPage() {
   }));
 
   // „Želim da me neko nazove" — korisnik (dokaz čl. 8; tabela dozvola br. 12) i,
-  // radi potvrde, član bez potvrde (čl. 16; br. 12a).
+  // radi potvrde, gost Kola (čl. 16; br. 12a).
   const [osnovi, mojUpis] = korisnik
     ? await Promise.all([osnoviZaSpisak(userId), mojZahtev(userId)])
     : bezPotvrde
@@ -204,22 +202,15 @@ export default async function VerifikacijaPage() {
   // statusa; osnivač je početni čuvar, pa je u sredini. Brojevi idu iz pravila.
   const tvojKrug: KodKruga =
     status === "KORISNIK" ? "korisnik" : status === "CLAN_BEZ_POTVRDE" ? "bez_potvrde" : status === "CLAN_KOLA" ? "clan" : "cuvar";
-  const brojevi = {
-    dana: DANA_U_KOLU_ZA_RAZGOVOR,
-    min: MINIMUM_POEN_ZA_UPIS_ZRNA.toLocaleString("sr-RS"),
-    prag: PRAG_FAZE_2_POEN.toLocaleString("sr-RS"),
-  };
   const krugovi: Krug[] = (["korisnik", "bez_potvrde", "clan", "cuvar"] as const).map((k) => ({
     kod: k,
     naziv: t(`krug_${k}_naziv`),
     opis: t(`krug_${k}_opis`),
-    ko: t(`krug_${k}_ko`),
-    ulaz: t(`krug_${k}_ulaz`, brojevi),
-    otvara: t(`krug_${k}_otvara`),
+    tekst: t(`krug_${k}_tekst`),
   }));
   // Dugmad rade na mestu (odluka vlasnika 29.11.2026): „Pokaži svoj kod" otvara kod u
   // prozoru, a „Želim da me neko nazove" vodi pravo na obrazac — ne spuštaju niz stranicu.
-  // Članu bez potvrde koji još ne ispunjava uslov obrazac vraća na `#nazove`, gde piše koji.
+  // Gostu Kola koji još ne ispunjava uslov obrazac vraća na `#nazove`, gde piše koji.
   const dugmad: Dugme[] =
     tvojKrug === "korisnik"
       ? [
@@ -236,8 +227,7 @@ export default async function VerifikacijaPage() {
           : [];
   // Sledeći korak ide kao poslednji stav opisa tvog kruga; čuvar ga nema, jer bi
   // ponovio ono što opis njegovog kruga već kaže.
-  const sledece =
-    tvojKrug === "cuvar" ? null : { tekst: t(`sledece_${tvojKrug}_tekst`, brojevi), dugmad, naSpisku };
+  const sledece = { dugmad, naSpisku };
 
   return (
     <Stranica>
@@ -283,7 +273,7 @@ export default async function VerifikacijaPage() {
       <div className="grid lg:grid-cols-2 gap-6">
         <div className="flex flex-col gap-6">
           {/* Status je u zelenom zaglavlju (oznaka u redu brojki), a obavezne rečenice
-              člana bez potvrde (dokaz stvarnosti čl. 6) u polju njegovog kruga — zasebne
+              gosta Kola (dokaz stvarnosti čl. 6) u polju njegovog kruga — zasebne
               kartice statusa nema (odluka vlasnika 29.11.2026). */}
           {korisnik && moj && <ZelimDaMeNekoNazove osnovi={osnovi} mojZahtev={moj} dokCekas />}
 
@@ -304,6 +294,7 @@ export default async function VerifikacijaPage() {
               `#zahtevi`, `#postojanje-deteta` i `#povezani` nose same komponente. */}
           {potvrdjen && <SpisakZaPoziv />}
           {potvrdjen && <ZahteviPostojanjaDeteta />}
+          {potvrdjen && <SpisakRazmena />}
           {potvrdjen && <SpisakPovezanih />}
 
           {mozeDaVerifikuje && (
@@ -370,7 +361,7 @@ export default async function VerifikacijaPage() {
         )}
       </div>
 
-      {/* Član bez potvrde: „Koga si uveo" (kad njega neko potvrdi, oni mu dolaze na
+      {/* Gost Kola: „Koga si uveo" (kad njega neko potvrdi, oni mu dolaze na
           spisak povezanih — čl. 17). Član Kola, čuvar, osnivač: oznake. */}
       {mozeDaVerifikuje && <MojeOznake osobe={mojeOznake} rezim={bezPotvrde ? "UVODJENJE" : "POTVRDA"} />}
 

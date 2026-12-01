@@ -4,10 +4,10 @@
  * Servisni ulaz je `src/lib/protokol/zrno.ts`, koji ove funkcije re-eksportuje
  * (CLAUDE.md pravilo 9).
  *
- *  - ZRNO upisuje član Kola i član bez potvrde; korisnik ne upisuje (Pravilnik
- *    čl. 22 st. 3, 28 st. 3). Član bez potvrde upisom NE postaje čuvar Kola.
+ *  - ZRNO upisuje član Kola i gost Kola; korisnik ne upisuje (Pravilnik
+ *    čl. 22 st. 3, 28 st. 3). Gost Kola upisom NE postaje čuvar Kola.
  *  - Aktivira samo čuvar Kola (Pravilnik čl. 23 st. 1–2, 28 st. 3).
- *  - Slobodno ZRNO otpisuje čuvar Kola i član bez potvrde; korisniku je ZRNO
+ *  - Slobodno ZRNO otpisuje čuvar Kola i gost Kola; korisniku je ZRNO
  *    zamrznuto — ne aktivira ga, ne otpisuje ga, ne delegira (Pravilnik čl. 23,
  *    29 st. 1).
  *  - Gornje Kolo čine čuvari Kola sa aktiviranim ZRNOM; sastav se utvrđuje za
@@ -17,7 +17,7 @@
  *    proizvodi dejstvo: moć iz nje se ne računa nikome, dok status ne bude vraćen.
  *
  * 🔴 Status se uvek čita iz `statusUcesnika` (`status-ucesnika-pravila.ts`), nikad
- * iz same kolone `tipKorisnika`: član bez potvrde sa ZRNOM je `REGULARNI`, a
+ * iz same kolone `tipKorisnika`: gost Kola sa ZRNOM je `REGULARNI`, a
  * korisnik kome je pala verifikacija je `NEVERIFIKOVAN` iako mu ZRNO ostaje upisano.
  */
 import { jeCuvar, jeVerifikovan, sme, type StatusUcesnika } from "@/lib/status-ucesnika-pravila";
@@ -28,13 +28,13 @@ export function glasackaMoc(aktivno: number): number {
   return Math.floor(Math.sqrt(aktivno));
 }
 
-/** Upis ZRNA: član bez potvrde, član Kola, čuvar Kola, osnivač (Pravilnik čl. 22 st. 3). */
+/** Upis ZRNA: gost Kola, član Kola, čuvar Kola, osnivač (Pravilnik čl. 22 st. 3). */
 export const smeUpisatiZrno = (s: StatusUcesnika): boolean => sme("ZRNO_UPIS", s);
 
 /** Aktiviranje ZRNA: samo čuvar Kola (Pravilnik čl. 23 st. 2, 28 st. 3). */
 export const smeAktiviratiZrno = (s: StatusUcesnika): boolean => sme("ZRNO_AKTIVIRANJE", s);
 
-/** Otpis slobodnog ZRNA: čuvar Kola i član bez potvrde; korisniku zamrznuto (čl. 23 st. 2, 29 st. 1). */
+/** Otpis slobodnog ZRNA: čuvar Kola i gost Kola; korisniku zamrznuto (čl. 23 st. 2, 29 st. 1). */
 export const smeOtpisatiZrno = (s: StatusUcesnika): boolean => sme("ZRNO_OTPIS", s);
 
 /** Vraćanje aktivnog ZRNA u slobodno na zahtev: čuvar Kola (čl. 23 st. 2). */
@@ -54,7 +54,7 @@ export function smeUGornjeKolo(s: StatusUcesnika, aktivno: number): boolean {
 }
 
 /**
- * Predlog Gornjem Kolu podnosi SVAKI UČESNIK — član bez potvrde, član Kola, čuvar
+ * Predlog Gornjem Kolu podnosi SVAKI UČESNIK — gost Kola, član Kola, čuvar
  * Kola, osnivač (Pravilnik čl. 43 st. 2; Gornje Kolo čl. 9 st. 1). Korisnik koji
  * nije u Kolu i dete ne podnose. 🔴 Ne sužavati na sastav Gornjeg Kola: sastav
  * odlučuje samo o podršci i glasu.
@@ -81,7 +81,7 @@ export const vidiPseudonimeGornjegKola = (s: StatusUcesnika | null | undefined):
  * Ime funkcije je interno i ostaje (pravilo 12); ZRNO nije položaj, nego zapis
  * (Pravilnik čl. 2 t. 7; set 5.1.5):
  *  - `zamrznuto` — korisnik kome je upisano ZRNO (Pravilnik čl. 29 st. 1);
- *  - `bez_potvrde` — član bez potvrde kome je upisano ZRNO (čl. 22 st. 3);
+ *  - `bez_potvrde` — gost Kola kome je upisano ZRNO (čl. 22 st. 3);
  *  - `null` — ništa posebno (čuvar, član Kola bez ZRNA, korisnik bez ZRNA).
  */
 export function polozajZrna(s: StatusUcesnika, upisano: number): "zamrznuto" | "bez_potvrde" | null {

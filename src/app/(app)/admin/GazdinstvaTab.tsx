@@ -71,7 +71,7 @@ const poen = (n: number) => `${n.toLocaleString("sr-RS")} POEN`;
  * Odobrenjem Fondacija UTVRĐUJE da su uslovi ispunjeni (potpuna prijava, data
  * izjava, tri oglasa koji su stvarna ponuda) — ne odlučuje o doprinosu (Pravilnik
  * čl. 39 st. 2). Podatke u državnom registru ne proverava; kad podnosilac koji je
- * korisnik ili član bez potvrde priloži izvod iz Registra, podatke iz prijave
+ * korisnik ili gost Kola priloži izvod iz Registra, podatke iz prijave
  * poredi sa njim (čl. 3 st. 3). Pre odobrenja razgovara SAMO sa nosiocem (čl. 8);
  * svaki član osim podnosioca mora biti član Kola (čl. 10).
  *

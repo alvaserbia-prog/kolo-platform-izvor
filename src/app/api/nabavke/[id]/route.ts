@@ -18,7 +18,7 @@ import { stanjeDopunskogRoka } from "@/lib/protokol/nabavka";
  * se ne vraća u tabelu sa brojem POEN-a po delu. Brana: `nabavka-dinarska-strana-izvor.test.ts`.
  *
  * 🔴 Spisak preuzimalaca (pseudonim i mesto u redu) dobijaju SAMO učesnici (čl. 37
- * st. 3; Pravilnik čl. 56) — korisnik koji nije u Kolu i dete dobijaju samo broj.
+ * st. 3; Pravilnik čl. 56) — kandidat Kola i dete dobijaju samo broj.
  * Broj POEN-a u zapisu se uz spisak nikad ne objavljuje. Kod za preuzimanje vidi
  * isključivo sam korisnik.
  */

@@ -86,7 +86,7 @@ interface Props {
    */
   razlogZabrane?: "neverifikovan" | "ceka_roditelja";
   /**
-   * Korisnik koji nije u Kolu, bez ijedne objavljene ponude i bez doprinosa za prvi
+   * Kandidat Kola, bez ijedne objavljene ponude i bez doprinosa za prvi
    * oglas (odlučuje server). Uz nulu na zapisu dobija jednu karticu ka Pijaci.
    */
   korisnikBezPonude?: boolean;

@@ -74,7 +74,7 @@ export * from "@/lib/gazdinstvo-pravila";
  * potvrđenost). `upravljaId` od seta 4.8.2 znači „lice koje odgovara za izjavu o
  * tačnosti" (čl. 12) — ime kolone ostaje (CLAUDE.md pravilo 12).
  *
- * 🔴 Izvod iz Registra (zatečeni postupak; po gazd. čl. 3 st. 3 izvod se ne prilaže) prilagao je samo korisnik ili član bez potvrde kao
+ * 🔴 Izvod iz Registra (zatečeni postupak; po gazd. čl. 3 st. 3 izvod se ne prilaže) prilagao je samo korisnik ili gost Kola kao
  * nosilac upisanog gazdinstva; čuva se u bazi, čita ga samo admin, BRIŠE SE pri
  * svakoj odluci o prijavi. Izvod i odobrenje NE potvrđuju stvarnost (čl. 4
  * st. 3) — nosilac-korisnik dolazi samo na spisak za poziv.
@@ -469,7 +469,7 @@ export async function zabeleziRazgovorSaSpiska(clanKolaId: string, nosilacId: st
 
 // ─── Izvod iz Registra (zatečeni postupak; gazd. čl. 3 st. 3: izvod se ne prilaže) ──────────────────────────────────────────────
 
-/** Da li prijava traži izvod: podnosilac je korisnik ili član bez potvrde, gazdinstvo je u Registru. */
+/** Da li prijava traži izvod: podnosilac je korisnik ili gost Kola, gazdinstvo je u Registru. */
 async function prijavaTraziIzvod(gazdinstvoId: string, neregistrovano: boolean): Promise<boolean> {
   if (neregistrovano) return false;
   const podnosilac = await podnosilacGazdinstva(gazdinstvoId);

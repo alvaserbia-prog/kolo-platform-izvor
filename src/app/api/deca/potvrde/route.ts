@@ -9,7 +9,7 @@ import { zahteviPostojanjaZaPotvrdu } from "@/lib/protokol/deca";
  * član Kola vidi na stranici Potvrde (Pravilnik o učešću dece čl. 13 st. 2; set 4.8.2).
  * Putanja ostaje iz ranijeg postupka (CLAUDE.md pravilo 12).
  *
- * 🔴 Vidi ih SAMO član Kola ili osnivač; član bez potvrde, korisnik i dete dobijaju
+ * 🔴 Vidi ih SAMO član Kola ili osnivač; gost Kola, korisnik i dete dobijaju
  * 403 (čl. 13 st. 2–3). Odgovor nosi ISKLJUČIVO pseudonim roditelja — ni
  * pseudonim, ni uzrast, ni pol, ni školu deteta.
  */

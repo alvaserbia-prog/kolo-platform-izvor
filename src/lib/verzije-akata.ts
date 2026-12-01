@@ -59,7 +59,7 @@ export const AKT_USLOVI: Akt = {
   // preporuku daje samo verifikovani.
   // 4.8.3 — učesnik u Kolu; potvrda telefonom i spisak povezanih (čl. 16, 16b);
   // gazdinstvo prijavljuje svako, bez izvoda.
-  // 4.8.2 — statusi (korisnik, član bez potvrde, član Kola, čuvar Kola), spisak za
+  // 4.8.2 — statusi (korisnik, gost Kola, član Kola, čuvar Kola), spisak za
   // poziv umesto zahteva za razgovor, uvođenje u Kolo; ceo set nosi istu šifru.
   // 4.8.4 — čl. 4 (elementi e-novca koji nedostaju), čl. 8, 16b, 28 i 37a: spisak za
   // poziv sa imenom, mestom i brojem, poređenje, utvrđenje višestrukog naloga.
@@ -68,14 +68,15 @@ export const AKT_USLOVI: Akt = {
   // gazdinstvu — samo ko je lagao ili znao).
   // 5.0.0 — ceo set prenumerisan bez podčlanova; sporovi preko zadruge, prijava smrti,
   // rokovi prigovora brojem, zaštita iz ZOO čl. 265 za svako ograničenje odgovornosti.
-  // 5.0.2 — čl. 14 st. 4: korisnik koji nije u Kolu uzima vaučere programa raspodele hrane.
+  // 5.0.2 — čl. 14 st. 4: kandidat Kola uzima vaučere programa raspodele hrane.
   // 5.0.9 — čl. 32 st. 1 t. 9 (lažna potvrda o uplati) i čl. 40 st. 2 t. 12 (ograničenje i otpis primljenog).
   // 5.1.0 — čl. 21 st. 3 (dinarski iznos kao jednosmerna mera obima doprinosa, bez poricanja)
   // i čl. 28 st. 4 (povreda zabrane prometa POEN-a utvrđuje se po prijavi, prepisi se ne prate).
   // 5.1.5 — čl. 28 st. 3: princip nekonvertibilnosti glasi na POEN i ZRNO, ne na „obračunsku jedinicu”.
-  // 5.2.1 — čl. 14 st. 3–4 i čl. 25 st. 1: vaučer uzima i korisnik koji nije u Kolu.
-  verzija: "5.2.1",
-  fajl: "uslovi_koriscenja_5_2_1.md",
+  // 5.2.1 — čl. 14 st. 3–4 i čl. 25 st. 1: vaučer uzima i kandidat Kola.
+  // 5.2.3 — statusi: kandidat Kola i gost Kola (odluka vlasnika 01.12.2026).
+  verzija: "5.2.3",
+  fajl: "uslovi_koriscenja_5_2_3.md",
 };
 
 export const AKT_POLITIKA: Akt = {
@@ -99,7 +100,7 @@ export const AKT_POLITIKA: Akt = {
   // program traži potvrdu jednog verifikatora; nov 4.16 (preporuke), čl. 6 i 10.
   // 4.8.1 — nov 4.17 (zahtev za razgovor); 4.8 i čl. 6: vidljivost za
   // neverifikovanog korisnika; 4.13 i čl. 10: telefon člana gazdinstva.
-  // 4.8.3 — zahtev člana bez potvrde za razgovor radi potvrde (4.17); izvod iz
+  // 4.8.3 — zahtev gosta Kola za razgovor radi potvrde (4.17); izvod iz
   // Registra se ne prikuplja (4.13); spisak povezanih umesto automatske potvrde lanca.
   // 4.8.2 — spisak za poziv (ime i telefon vidi član Kola, beleži se ko je
   // otvarao), izvod iz RPG do odluke o prijavi, potvrda uplatom ukinuta.
@@ -112,8 +113,9 @@ export const AKT_POLITIKA: Akt = {
   // 5.0.9 — čl. 20 st. 1 (poziv na broj, potvrda o uplati) i čl. 39 (kartično plaćanje uklonjeno).
   // 5.2.1 — čl. 24 st. 8: ime iz evidencije identiteta drugima samo uz izbor prikaza na profilu.
   // 5.2.2 — „na osnovu razgovora telefonom" umesto „posle razgovora telefonom".
-  verzija: "5.2.2",
-  fajl: "politika_5_2_2.md",
+  // 5.2.3 — statusi: kandidat Kola i gost Kola (odluka vlasnika 01.12.2026).
+  verzija: "5.2.3",
+  fajl: "politika_5_2_3.md",
 };
 
 /**
@@ -131,8 +133,9 @@ export const AKT_RIZICI: Akt = {
   // doprinosa; otpis slobodnog ZRNA može dati i manje POEN-a nego što je utrošeno.
   // 5.1.5 — čl. 4 st. 2 i 4, čl. 5 st. 1, čl. 18 t. 2: ZRNO je zapis po definiciji iz
   // Pravilnika čl. 2 t. 7, ne „obračunska jedinica” ni „evidencija položaja”.
-  verzija: "5.1.7",
-  fajl: "rizici_5_1_7.md",
+  // 5.2.3 — statusi: kandidat Kola i gost Kola (odluka vlasnika 01.12.2026).
+  verzija: "5.2.3",
+  fajl: "rizici_5_2_3.md",
 };
 
 /**

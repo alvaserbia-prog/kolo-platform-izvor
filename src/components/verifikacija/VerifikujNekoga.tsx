@@ -28,8 +28,8 @@ type Rezim = "POTVRDA" | "UVODJENJE";
  * Dva režima (vrstu na kraju ipak određuje server po statusu obe strane):
  *  - `POTVRDA` — član Kola, čuvar ili osnivač: „Potvrdi". Uz to bira „Znam ga
  *    lično" ili „Upoznali smo se telefonom" (osoba sa spiska za poziv → uvođenje).
- *    Istim kodom potvrđuje i člana bez potvrde koga lično zna.
- *  - `UVODJENJE` — član bez potvrde: „Uvedi u Kolo" poznanika (čl. 4 st. 2).
+ *    Istim kodom potvrđuje i gosta Kola koga lično zna.
+ *  - `UVODJENJE` — gost Kola: „Uvedi u Kolo" poznanika (čl. 4 st. 2).
  *
  * 🔴 Upozorenje iz dokaza stvarnosti čl. 21 („PRE treće i pre četvrte potvrde u
  * danu") stoji IZNAD forme, pre unosa koda — ne tek u odgovoru posle upisa.
@@ -42,7 +42,7 @@ export default function VerifikujNekoga({
 }: {
   mozeDaVerifikuje: boolean;
   potvrdaDanas: number;
-  /** `UVODJENJE` za člana bez potvrde (čl. 4 st. 2); podrazumevano `POTVRDA`. */
+  /** `UVODJENJE` za gosta Kola (čl. 4 st. 2); podrazumevano `POTVRDA`. */
   rezim?: Rezim;
 }) {
   const t = useTranslations("verifikacija");

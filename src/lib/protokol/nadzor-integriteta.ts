@@ -135,7 +135,7 @@ export async function pokreniNadzorIntegriteta(): Promise<NadzorRezultat> {
       dodaj(verifikatorId, { kod: "P1", nivo: "UPOZORENJE", opis: `Verifikovao ${u24} naloga za 24h (granica >${P1_PRAG})` });
     }
 
-    // Čuvar Kola = potvrđen nosilac ZRNA ili osnivač (set 4.8.2). Član bez potvrde
+    // Čuvar Kola = potvrđen nosilac ZRNA ili osnivač (set 4.8.2). Gost Kola
     // koji drži ZRNO nije čuvar — on ide u nadzor po čl. 22 i P1/P2 ga hvataju.
     const k = korisnikById.get(verifikatorId);
     if (k && !k.maloletan && jeCuvar(statusUcesnika(k)) && u7d > P11_PRAG) {

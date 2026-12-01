@@ -2,7 +2,7 @@
  * GET /api/admin/nadzor/predmeti — nadzorni predmeti (dokaz stvarnosti čl. 27).
  *
  * Predmet nastaje kad nadzornik evidentira ishod „za proveru" ili „sporno". Predmet
- * se odnosi na verifikaciju, potvrdu člana bez potvrde ili potvrdu postojanja deteta
+ * se odnosi na verifikaciju, potvrdu gosta Kola ili potvrdu postojanja deteta
  * (čl. 22 st. 1, set 4.8.2) — polje `vrstaPredmeta`.
  * Vidi ga SAMO superadmin (UO Fondacije) — ne ostali nadzornici, ne verifikator,
  * ne verifikovani, ne javnost (čl. 27 st. 2).

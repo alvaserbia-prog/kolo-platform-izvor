@@ -16,7 +16,7 @@ import { getTranslations } from "next-intl/server";
  *
  * Krugovi su KOLO Zajednica — „opisni pojam za sveukupnost učesnika sistema"
  * (Pravilnik čl. 2): u centru čuvari Kola (sa aktiviranim ZRNOM čine Gornje
- * Kolo, od javnog otvaranja), oko njih članovi Kola, pa članovi bez potvrde — to
+ * Kolo, od javnog otvaranja), oko njih članovi Kola, pa gosti Kola — to
  * je Kolo, krug u lancu potvrda; spolja korisnici i deca (deca su zaseban luk,
  * jer nisu korisnici, Pravilnik čl. 2 i deca čl. 2 st. 2). Delovi oko krugova NISU
  * učesnici: gazdinstvo nema zapis u Protokolu (čl. 39 st. 1), a firma i udruženje su
@@ -25,7 +25,7 @@ import { getTranslations } from "next-intl/server";
 
 const CX = 230;
 const CY = 230;
-// Poluprečnici: centar, članovi Kola, članovi bez potvrde (granica Kola), Zajednica.
+// Poluprečnici: centar, članovi Kola, gosti Kola (granica Kola), Zajednica.
 const R = [78, 124, 170, 222] as const;
 
 const ZELENA = "#1B6B3A";
@@ -80,7 +80,7 @@ export default async function ArhitekturaSistema() {
             {/* Spoljni prsten: korisnici, sa lukom za decu na dnu. */}
             <circle cx={CX} cy={CY} r={R[3]} fill="#FFFFFF" stroke="#C9D6CE" strokeWidth="1.6" />
             <path d={isecak(R[2], R[3], 60, 120)} fill="#FFF8EC" stroke="#F0C060" strokeWidth="1.4" />
-            {/* Kolo: članovi bez potvrde, članovi Kola, čuvari. */}
+            {/* Kolo: gosti Kola, članovi Kola, čuvari. */}
             <circle cx={CX} cy={CY} r={R[2]} fill="#F0F9F4" stroke={ZELENA} strokeWidth="1.6" strokeDasharray="5 3" />
             <circle cx={CX} cy={CY} r={R[1]} fill="#E3F2E9" stroke="#B3DFC5" strokeWidth="1.4" />
             <circle cx={CX} cy={CY} r={R[0]} fill="#FFFBEB" stroke="#F0C060" strokeWidth="2.2" />
@@ -100,7 +100,7 @@ export default async function ArhitekturaSistema() {
             <text x={CX} y={CY - 199} textAnchor="middle" fill={ZELENA} fontSize="14" fontWeight="700">{t("svg_korisnici")}</text>
             <text x={CX} y={CY - 184} textAnchor="middle" fill={ZELENA_TEKST} fontSize="12">{t("svg_korisnici_opis")}</text>
 
-            {/* Granica Kola — natpis na dnu prstena članova bez potvrde */}
+            {/* Granica Kola — natpis na dnu prstena gostiju Kola */}
             <text x={CX} y={CY + 152} textAnchor="middle" fill={ZELENA} fontSize="11" fontWeight="700" letterSpacing="1">{t("svg_kolo_krug")}</text>
 
             {/* Deca — luk na dnu spoljnog prstena */}

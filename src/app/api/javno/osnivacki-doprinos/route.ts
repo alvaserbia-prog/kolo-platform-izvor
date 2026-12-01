@@ -11,7 +11,7 @@ import { dohvatiStatusKanala, vidljivostUdela } from "@/lib/protokol/osnivacki";
  * osnivačkom doprinosu čl. 11 st. 1). Udeli iz odluke o raspodeli dostupni su
  * svim korisnicima (svako sa nalogom), a pseudonim osnivača uz udeo samo
  * učesnicima (čl. 11 st. 2; Pravilnik čl. 56). Vidljivost sprovodi server:
- * korisnik koji nije u Kolu ne dobija ni pseudonim ni napomenu.
+ * kandidat Kola ne dobija ni pseudonim ni napomenu.
  */
 export async function GET() {
   try {

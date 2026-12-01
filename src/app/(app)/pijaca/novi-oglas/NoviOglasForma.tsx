@@ -447,7 +447,7 @@ export default function NoviOglasForma({
       );
     const oglas = uspeh.id ? `/pijaca/${uspeh.id}` : null;
     const opis = uspeh.prvi ? t("uspeh_opis_prvi", { iznos: IZNOS.toLocaleString("sr-RS") }) : t("uspeh_opis");
-    // Korisniku koji nije u Kolu (i nije na spisku) potvrda kaže i SLEDEĆI korak —
+    // Kandidatu Kola (i nije na spisku) potvrda kaže i SLEDEĆI korak —
     // upoznavanje — sa glavnim dugmetom „Želim da me neko nazove" (29.11.2026; ranije
     // posle objave nije pisalo šta dalje). Obrazac za poziv popunjava se iz oglasa.
     if (!verifikovan && !naSpisku) {

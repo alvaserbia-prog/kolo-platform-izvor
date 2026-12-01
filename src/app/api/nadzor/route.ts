@@ -1,7 +1,7 @@
 /**
  * GET /api/nadzor
  *
- * Sve što čeka nadzor ovog nadzornika: verifikacije, potvrde člana bez potvrde i
+ * Sve što čeka nadzor ovog nadzornika: verifikacije, potvrde gosta Kola i
  * potvrde postojanja deteta (dokaz stvarnosti čl. 22, set 4.8.2). Dostupno samo
  * čuvaru Kola (`mozeNadzor`). Filtrira predmete u kojima je nadzornik učestvovao.
  */

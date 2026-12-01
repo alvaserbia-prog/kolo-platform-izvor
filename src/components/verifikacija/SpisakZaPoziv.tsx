@@ -43,7 +43,7 @@ type Otvoreno = {
 /**
  * „Žele da ih neko nazove" — spisak za poziv za člana Kola (dokaz stvarnosti čl.
  * 8–12; set 4.8.3). Bez propova; server odbija svakog ko nije član
- * Kola, pa se tada ne prikazuje ništa (član bez potvrde spisak ne vidi). Zahteve
+ * Kola, pa se tada ne prikazuje ništa (gost Kola spisak ne vidi). Zahteve
  * radi potvrde (čl. 10 st. 1, 16) server šalje samo čuvarima Kola; upisnik ZRNA je prvi.
  * Kod nosioca gazdinstva član Kola posle razgovora beleži i razgovor radi odobrenja
  * gazdinstva (gazd. čl. 8 st. 2) — jedan razgovor.

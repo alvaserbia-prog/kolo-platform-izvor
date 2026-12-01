@@ -514,7 +514,7 @@ model User {
   jeOsnivac               Boolean      @default(false)
   indeksStvarnosti        Int          @default(0)
   /// Član je POTVRĐEN (član Kola, Pravilnik čl. 28; set 4.8.2). Null = korisnik ili
-  /// član bez potvrde (Pravilnik čl. 28 st. 3). Keš izveden iz grafa (veza vrste POTVRDA ili
+  /// gost Kola (Pravilnik čl. 28 st. 3). Keš izveden iz grafa (veza vrste POTVRDA ili
   /// uvođenje sa živom `PotvrdaClana`; osnivač uvek). 🔴 Upisuje ga ISKLJUČIVO
   /// `preracunajStatusNaloga()` u `src/lib/protokol/status.ts` (izuzeci: migracija,
   /// seed, skripta prelaza, `reset-korisnika.ts`). Brana `status-ucesnika-izvor.test.ts`.
@@ -618,7 +618,7 @@ model User {
   potvrdeFondacijeOMeni            RoditeljstvoPotvrdaFondacije[] @relation("PotvrdaFondacijeRoditelj")
   potvrdeFondacijeOdlucio          RoditeljstvoPotvrdaFondacije[] @relation("PotvrdaFondacijeOdlucio")
   zahtevZaRazgovor                 ZahtevZaRazgovor?
-  // ─── Set 4.8.2: statusi, potvrda člana bez potvrde, spisak za poziv ──────
+  // ─── Set 4.8.2: statusi, potvrda gosta Kola, spisak za poziv ──────
   potvrdeClanaPrimljene            PotvrdaClana[]                 @relation("PotvrdaClanaPotvrdjeni")
   potvrdeClanaDate                 PotvrdaClana[]                 @relation("PotvrdaClanaPotvrdio")
   potvrdePostojanjaKaoDete         PotvrdaPostojanjaDeteta[]      @relation("PostojanjeDete")
@@ -3529,7 +3529,7 @@ model VerifikacionaVeza {
   /// Vrsta verifikacije (dokaz stvarnosti čl. 4, čl. 18 st. 1 t. 5): potvrda (član
   /// Kola koji osobu lično zna) ili uvođenje u Kolo.
   vrsta                   VrstaVerifikacije @default(POTVRDA)
-  /// Verifikator je u trenutku verifikacije bio član bez potvrde (čl. 4 st. 2 —
+  /// Verifikator je u trenutku verifikacije bio gost Kola (čl. 4 st. 2 —
   /// lanac teče samo kroz takva uvođenja; čl. 25 — red i signal nadzora).
   verifikatorBezPotvrde   Boolean           @default(false)
   potvrdeClana            PotvrdaClana[]
@@ -3552,7 +3552,7 @@ enum VrstaVerifikacije {
   UVODJENJE
 }
 
-/// Ko je potvrdio člana bez potvrde (dokaz stvarnosti čl. 5).
+/// Ko je potvrdio gosta Kola (dokaz stvarnosti čl. 5).
 enum IzvorPotvrdeClana {
   CLAN_KOLA
   FONDACIJA
@@ -3561,7 +3561,7 @@ enum IzvorPotvrdeClana {
   LANAC
 }
 
-/// Kako je član Kola potvrdio člana bez potvrde (dokaz stvarnosti čl. 5, 16, 17;
+/// Kako je član Kola potvrdio gosta Kola (dokaz stvarnosti čl. 5, 16, 17;
 /// set 4.8.3). Samo uz izvor CLAN_KOLA; zatečeni redovi ostaju null (pravilo 11).
 enum NacinPotvrdeClana {
   /// Lično poznanstvo (čl. 5 st. 1 t. 1).
@@ -3570,9 +3570,12 @@ enum NacinPotvrdeClana {
   TELEFONOM
   /// Označavanje sa spiska povezanih (čl. 17).
   SPISAK_POVEZANIH
+  /// Susret pri razmeni (čl. 5 st. 1 t. 1 i st. 5; set 5.2.3): član Kola potvrđuje gosta Kola
+  /// sa kojim je razmenio i sreo se. Uvek lična izjava, nikad automatski.
+  RAZMENOM
 }
 
-/// Potvrda člana bez potvrde (dokaz stvarnosti čl. 5, set 4.8.2).
+/// Potvrda gosta Kola (dokaz stvarnosti čl. 5, set 4.8.2).
 ///
 /// NIJE nova verifikacija: ne nastaje nova `VerifikacionaVeza`, ne nosi POEN i ne
 /// menja indeks. Vezuje se za uvođenje kojim je član verifikovan i beleži ko je
@@ -3596,7 +3599,7 @@ model PotvrdaClana {
   lanacOdId        String?
   lanacOd          PotvrdaClana?      @relation("LanacPotvrda", fields: [lanacOdId], references: [id], onDelete: SetNull)
   lanacPotvrde     PotvrdaClana[]     @relation("LanacPotvrda")
-  /// Korak u lancu (1..n od potvrđenog člana bez potvrde); samo kod LANAC.
+  /// Korak u lancu (1..n od potvrđenog gosta Kola); samo kod LANAC.
   korak            Int?
   /// Obavezno kod FONDACIJA (odluka sa obrazloženjem).
   obrazlozenje     String?
@@ -3657,7 +3660,7 @@ enum OsnovSpiska {
   POKROVITELJSTVO
   /// Ime ostaje (pravilo 12); od seta 4.8.3 svako gazdinstvo, i van registra.
   GAZDINSTVO_RPG
-  /// Član bez potvrde traži razgovor radi potvrde sa čuvarom Kola (čl. 8 st. 4, čl. 16; set 4.8.3).
+  /// Gost Kola traži razgovor radi potvrde sa čuvarom Kola (čl. 8 st. 4, čl. 16; set 4.8.3).
   POTVRDA
 }
 

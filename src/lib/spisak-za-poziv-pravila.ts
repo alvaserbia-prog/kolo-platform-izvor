@@ -27,7 +27,7 @@ export const PRAG_POTVRDE_UPLATOM_RSD = 5_000;
 
 /**
  * Osnovi dospeća na spisak (čl. 8 st. 1) — iste vrednosti kao enum `OsnovSpiska` u
- * šemi. `POTVRDA` je zahtev člana bez potvrde za razgovor radi potvrde (čl. 16 st. 2;
+ * šemi. `POTVRDA` je zahtev gosta Kola za razgovor radi potvrde (čl. 16 st. 2;
  * set 4.8.3); `GAZDINSTVO_RPG` od seta 4.8.3 znači svako gazdinstvo (ime ostaje).
  */
 export const OSNOVI_SPISKA = ["ZAHTEV", "DONACIJA", "POKROVITELJSTVO", "GAZDINSTVO_RPG", "POTVRDA"] as const;
@@ -39,7 +39,7 @@ export function jeOsnovSpiska(x: unknown): x is OsnovSpiska {
 
 /**
  * Na spisak dolazi samo KORISNIK (Uslovi čl. 14 st. 5; dokaz čl. 8; tabela dozvola
- * `ULAZ_NA_SPISAK`). Član bez potvrde je već uveden u Kolo i spisak ne vidi ni kao
+ * `ULAZ_NA_SPISAK`). Gost Kola je već uveden u Kolo i spisak ne vidi ni kao
  * pozvani; dete ne dolazi na spisak (čl. 8 st. 5).
  */
 export function smeNaSpisak(status: string): boolean {

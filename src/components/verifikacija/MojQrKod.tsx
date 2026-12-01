@@ -35,9 +35,9 @@ type MojIndeks = {
  * Generiše token za verifikaciju i prikazuje QR + 6-cifren broj + countdown (24 sata).
  * Polluje moj-indeks endpoint i pokazuje obaveštenje kad se verifikacija desi.
  *
- * Kod pokazuje korisnik (da ga verifikuje neko ko ga lično zna) i član bez potvrde
+ * Kod pokazuje korisnik (da ga verifikuje neko ko ga lično zna) i gost Kola
  * (da ga potvrdi član Kola — `zaClanaBezPotvrde`). Promena se prepoznaje po
- * STATUSU: kod potvrde člana bez potvrde ni tip ni indeks se ne menjaju.
+ * STATUSU: kod potvrde gosta Kola ni tip ni indeks se ne menjaju.
  */
 function formatPreostalo(sekundi: number): string {
   const h = Math.floor(sekundi / 3600);
@@ -141,7 +141,7 @@ export default function MojQrKod({
           // osvežava sama: posle osvežavanja potvrđenom više ne treba „Pokaži kod",
           // pa je kartica „Upisano je!" nestajala posle sekunde, pre nego što se
           // pročita. Kartica stoji dok je čovek ne zatvori (odluka vlasnika,
-          // 24.10.2026) — članu bez potvrde nosi rečenice koje akt traži na ekranu.
+          // 24.10.2026) — gostu Kola nosi rečenice koje akt traži na ekranu.
           osveziRef.current = osveziSesiju().catch(() => {});
         }
       } catch {

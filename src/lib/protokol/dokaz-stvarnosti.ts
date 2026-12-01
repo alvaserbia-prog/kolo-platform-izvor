@@ -49,7 +49,7 @@ export function izracunajIndeks(brojVerifikacija: number): number {
 export type VrstaVerifikacije = "POTVRDA" | "UVODJENJE";
 export type IzvorPotvrdeClana = "CLAN_KOLA" | "FONDACIJA" | "LANAC";
 /** Način potvrde uz izvor CLAN_KOLA (čl. 5, 16, 17; set 4.8.3) — isto kao enum u šemi. */
-export type NacinPotvrdeClana = "LICNO" | "TELEFONOM" | "SPISAK_POVEZANIH";
+export type NacinPotvrdeClana = "LICNO" | "TELEFONOM" | "SPISAK_POVEZANIH" | "RAZMENOM";
 
 /**
  * Da li verifikacija podleže nadzoru (dokaz stvarnosti čl. 22, 29 st. 5; set 4.8.2).
@@ -57,7 +57,7 @@ export type NacinPotvrdeClana = "LICNO" | "TELEFONOM" | "SPISAK_POVEZANIH";
  *  - osnivač: nikad, ni uvođenje sa spiska za poziv (čl. 29 st. 5);
  *  - čuvar Kola: samo uvođenje u Kolo posle razgovora telefonom sa korisnikom sa
  *    spiska za poziv (čl. 22 st. 1 t. 5);
- *  - svi ostali (član Kola koji nije čuvar, član bez potvrde): uvek (čl. 22 st. 1 t. 1).
+ *  - svi ostali (član Kola koji nije čuvar, gost Kola): uvek (čl. 22 st. 1 t. 1).
  *
  * 🔴 Imunitet „NOSILAC_ZRNA ne podleže" je ukinut: čuvar je POTVRĐEN nosilac ZRNA,
  * a status se čita iz `statusUcesnika`, ne iz `tipKorisnika`.
@@ -73,7 +73,7 @@ export function podlezeNadzoru(u: {
 }
 
 /**
- * Da li potvrda člana bez potvrde podleže nadzoru (čl. 5 st. 4, 16, 17, 22;
+ * Da li potvrda gosta Kola podleže nadzoru (čl. 5 st. 4, 16, 17, 22;
  * set 4.8.3).
  *
  *  - potvrda posle razgovora telefonom (čl. 16 st. 3) i potvrda uvodioca sa spiska

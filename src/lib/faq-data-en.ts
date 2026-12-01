@@ -10,7 +10,7 @@ export const FAQ_SEKCIJE_EN: FaqSekcija[] = [
         pitanje: `I don't know anyone in the Kolo — can anyone confirm me?`,
         odgovor: `They can. You are brought into the Kolo by a person, and that acquaintance is yet to be made.
 
-Choose “I'd like someone to call me” in the menu. You leave your place, a few words about yourself, when you are available and your phone number. A Kolo member will call you within seven days at the latest and will see your name, if it has been entered, and your number. If after the conversation they judge that they can answer for you, they bring you into the Kolo and you become a member without confirmation. The conversation does not oblige them to do so. Who sees your number and what is recorded is described in the section Privacy and leaving.
+Choose “I'd like someone to call me” in the menu. You leave your place, a few words about yourself, when you are available and your phone number. A Kolo member will call you within seven days at the latest and will see your name, if it has been entered, and your number. If after the conversation they judge that they can answer for you, they bring you into the Kolo and you become a Kolo guest. The conversation does not oblige them to do so. Who sees your number and what is recorded is described in the section Privacy and leaving.
 
 The Foundation also offers you the list when you donate publicly at least 5,000 dinars in a single payment from an account in your name that is not linked to another account, when it receives a cash sponsorship under your application, or when you register a farm as its holder. You then leave your phone number and consent yourself. Neither the payment nor the application confirms reality, and the donation, the sponsorship and the POEN for them do not depend on the call.
 
@@ -90,7 +90,7 @@ If you come across any of this: do not share your data, do not click the link, a
 
 So re-register POEN only once you have received the goods or the service. That is the one rule that really protects you.
 
-What the labels mean. A Kolo member is someone whose reality has been confirmed by a person who knows them personally — unknown to you, but not to the network. A member without confirmation has been introduced into the Kolo, but has not yet been confirmed by a Kolo member who knows them personally. For both, someone is answerable: the person who confirmed or introduced them. A user is not yet in the Kolo, and their listing carries a label that the advertiser is not in the chain of confirmations.
+What the labels mean. A Kolo member is someone whose reality has been confirmed by a person who knows them personally — unknown to you, but not to the network. A Kolo guest has been introduced into the Kolo, but has not yet been confirmed by a Kolo member who knows them personally. For both, someone is answerable: the person who confirmed or introduced them. A user is not yet in the Kolo, and their listing carries a label that the advertiser is not in the chain of acquaintances.
 
 What works in your favour. The system remembers permanently. Every update of the record stays logged under a pseudonym and visible to participants — bad conduct is not erased from an account.
 
@@ -103,13 +103,13 @@ It is best to meet in person and carry out the exchange face to face. That lower
       {
         id: 83,
         pitanje: `How many listings can I post before I enter the Kolo?`,
-        odgovor: `As many as you like, both offers and want ads. The first listing in which you offer something earns you 1,000 POEN: the listing is on the Marketplace straight away, and the POEN is recorded once the Foundation approves it. While you are a user, your listing carries a label that the advertiser is not yet in the chain of confirmations.
+        odgovor: `As many as you like, both offers and want ads. The first listing in which you offer something earns you 1,000 POEN: the listing is on the Marketplace straight away, and the POEN is recorded once the Foundation approves it. While you are a user, your listing carries a label that the advertiser is not yet in the chain of acquaintances.
 
 Every listing must have a title, a description, a photograph, a category and a place. There is no prescribed minimum length — write as much as it takes for a person to understand what you are offering.
 
 Even before entering the Kolo you write in the Chat Room, reply to those who get in touch with you, receive and re-register POEN, take vouchers, and write to an advertiser yourself about their listing, up to three new conversations a day.
 
-Once you enter the Kolo, even as a member without confirmation, the following opens up:
+Once you enter the Kolo, even as a Kolo guest, the following opens up:
 
 • conversation with any user, without a daily limit
 
@@ -128,11 +128,11 @@ Confirmation as a Kolo member adds confirming others, the list of those who want
       {
         id: 7,
         pitanje: `How do I join the Kolo and what do I get from it?`,
-        odgovor: `Joining the Kolo is not mandatory: even without it you post listings, write in the Chat room, transfer POEN and take vouchers. The Kolo opens what requires a known person to stand behind the account.
+        odgovor: `Joining the Kolo is not mandatory: as a Kolo candidate too you post listings, write in the Chat room, transfer POEN and take vouchers. The Kolo opens what requires a known person to stand behind the account.
 
-There are two ways in. A Kolo member who knows you personally confirms that you are a real person, and you become a Kolo member. Or you are brought in by an acquaintance who was brought in themselves, or by a Kolo member after a phone conversation, and then you are a member without confirmation. In both cases you show or read out your code. No documents are required.
+There are two ways in. A Kolo member who knows you personally confirms that you are a real person, and you become a Kolo member. Or you are brought in by an acquaintance who was brought in themselves, or by a Kolo member after a phone conversation, and then you are a Kolo guest. In both cases you show or read out your code. No documents are required.
 
-A member without confirmation is later confirmed by a Kolo member who knows them personally. If there is no such person, after 30 days in the Kolo, and if they meet the conditions, they can choose “I'd like someone to call me for confirmation”, and after the conversation a Kolo keeper confirms them. Once you become a Kolo member, you get a list of those you brought in and the person who brought you in, and from it you confirm those you know personally.
+A Kolo guest is later confirmed by a Kolo member who knows them personally or met them during an exchange. When you exchange, the Kolo member gets a notification and marks “We know each other” on the Acquaintances page; an exchange alone confirms no one. If there is no such person, after 30 days in the Kolo, and if they meet the conditions, they can choose “I'd like someone to call me for confirmation”, and after the conversation a Kolo keeper confirms them. Once you become a Kolo member, you get a list of those you brought in and the person who brought you in, and from it you confirm those you know personally.
 
 Joining opens listing contacts, conversation without a daily limit, programmes, the cooperative, procurements and entering ZRNO. 1,000 POEN is noted for you and for the person who confirmed you or brought you in, and it is recorded when you make your first contribution.`,
       },
@@ -151,7 +151,7 @@ Joining opens listing contacts, conversation without a daily limit, programmes, 
         pitanje: `What if the person who confirmed me leaves, or the confirmation is found to be false?`,
         odgovor: `If the person who confirmed you or brought you in closes their account, your standing and your POEN remain. Only established falseness cancels them, and it is judged person by person and does not pass to those that person confirmed.
 
-Someone whose entry into the Kolo is cancelled becomes a user: the account remains, and someone who knows them personally can bring them into the Kolo or confirm them again. Someone whose confirmation alone is cancelled remains a member without confirmation.
+Someone whose entry into the Kolo is cancelled becomes a user: the account remains, and someone who knows them personally can bring them into the Kolo or confirm them again. Someone whose confirmation alone is cancelled remains a Kolo guest.
 
 Anyone who confirms or brings in someone who is not a real person loses those 1,000 POEN, even if they have already spent them, so their entry goes below zero. A false confirmation is a serious breach of the Terms of Use and as a rule leads to exclusion.`,
       },
@@ -186,7 +186,7 @@ A pseudonym may contain Latin letters, digits and the characters _ . - without s
 
 Links shared earlier keep working: the old address leads to your profile after the change too, and an abandoned pseudonym cannot be taken by someone else — otherwise an already shared link would quietly lead to a different person.
 
-The account itself does not change: the chain of confirmations, your standing in the Kolo and the record of contributions stay the same, because only the name they are seen under has changed.`,
+The account itself does not change: the chain of acquaintances, your standing in the Kolo and the record of contributions stay the same, because only the name they are seen under has changed.`,
       },
     ],
   },
@@ -219,7 +219,7 @@ Note: this applies to exchange on the Marketplace. Community tasks (operational 
       {
         id: 41,
         pitanje: `Is my listing on the Marketplace publicly visible?`,
-        odgovor: `Yes. The content of the listing (description, amount in POEN, location and your pseudonym) is visible to all visitors, including those who are not registered, so that exchange is accessible and easy to find. While you are not in the Kolo, the listing also carries a visible label that the advertiser is not yet in the chain of confirmations.
+        odgovor: `Yes. The content of the listing (description, amount in POEN, location and your pseudonym) is visible to all visitors, including those who are not registered, so that exchange is accessible and easy to find. While you are not in the Kolo, the listing also carries a visible label that the advertiser is not yet in the chain of acquaintances.
 
 What is not public: your contact phone number is seen only by participants. Anyone with an account can write to you about the listing — and someone who is not yet in the Kolo, up to three new conversations a day. To those who are not registered, your pseudonym on the listing does not lead to your profile, and to users it leads only to a narrowed profile, without the history of transactions.`,
       },
@@ -287,7 +287,7 @@ An expiry is not ruled out forever: a mechanism for POEN to “age”, which wou
 
 How it is acquired. You record ZRNO with POEN you already have. How much POEN one ZRNO takes is shown by the coefficient. You can also write ZRNO off.
 
-Who records it. ZRNO is recorded by a participant: a Kolo member or a member without confirmation. By recording it, a Kolo member becomes a Kolo keeper. A member without confirmation can record ZRNO and write off free ZRNO, but recording it does not make them a Kolo keeper: they do not activate ZRNO, have no vote and do not delegate it until a Kolo member confirms them. A Kolo keeper who loses their place in the Kolo becomes a user and keeps the recorded ZRNO, but frozen: they do not activate it, do not write it off and do not delegate the vote until they are confirmed again. If only their confirmation falls while their introduction into the Kolo stands, they become a member without confirmation, and active ZRNO becomes free.
+Who records it. ZRNO is recorded by a participant: a Kolo member or a Kolo guest. By recording it, a Kolo member becomes a Kolo keeper. A Kolo guest can record ZRNO and write off free ZRNO, but recording it does not make them a Kolo keeper: they do not activate ZRNO, have no vote and do not delegate it until a Kolo member confirms them. A Kolo keeper who loses their place in the Kolo becomes a user and keeps the recorded ZRNO, but frozen: they do not activate it, do not write it off and do not delegate the vote until they are confirmed again. If only their confirmation falls while their introduction into the Kolo stands, they become a Kolo guest, and active ZRNO becomes free.
 
 How it gives you a vote. Only a Kolo keeper activates (locks) recorded ZRNO, and only active ZRNO carries voting power. Only a Kolo keeper can delegate the vote, and only to another Kolo keeper. The vote does not grow in a straight line: the number of votes is the square root of the number of active ZRNO, so someone with a hundred times more ZRNO has ten times more votes, not a hundred. That way no one can take over decision-making by accumulating.
 
@@ -365,7 +365,7 @@ Farming makes no sense:
 
 • Anyone who confirms or brings in someone who is not a real person loses those 1,000 POEN, and a false confirmation as a rule leads to exclusion.
 
-• The same person does not bring an entry twice: when a member without confirmation is later confirmed by a Kolo member, no new POEN is entered.`,
+• The same person does not bring an entry twice: when a Kolo guest is later confirmed by a Kolo member, no new POEN is entered.`,
       },
       {
         id: 54,
@@ -448,9 +448,9 @@ Approved farms are shown on the map of local producers, so anyone can see who pr
         pitanje: `Do I have to be entered in the Register of Agricultural Holdings?`,
         odgovor: `No. Entry in the Register of Agricultural Holdings is not a condition. If you have a garden, an orchard, chickens or beehives, or make home-made food and offer it to others, a farm can be registered even if it is not entered. The conditions are the same for an entered and a non-entered farm, and no extract from the register is attached.
 
-Any adult user can register a farm. A Kolo member registers it as the holder or as a member, with other members. A member without confirmation or a user registers only as the holder, without other members; for a user, the registration opens the way to the list of those who want someone to call them (the phone number and consent for the list are left separately). When a Kolo member from the list calls them, the same conversation also counts for the farm's approval. Once a Kolo member confirms you, the farm can also take in members.
+Any adult user can register a farm. A Kolo member registers it as the holder or as a member, with other members. A Kolo guest or a user registers only as the holder, without other members; for a user, the registration opens the way to the list of those who want someone to call them (the phone number and consent for the list are left separately). When a Kolo member from the list calls them, the same conversation also counts for the farm's approval. Once a Kolo member confirms you, the farm can also take in members.
 
-If the farm is entered, you write the agricultural holding number (BPG) in the registration. No extract from the register is attached. Approval of the farm does not confirm the holder's reality; that is confirmed only in the chain of confirmations. The Foundation does not check the data in the register, and otherwise relies on your statement. The BPG is not shown to other users.
+If the farm is entered, you write the agricultural holding number (BPG) in the registration. No extract from the register is attached. Approval of the farm does not confirm the holder's reality; that is confirmed only in the chain of acquaintances. The Foundation does not check the data in the register, and otherwise relies on your statement. The BPG is not shown to other users.
 
 Entry in the register opens the way for a farm to government subsidies, fairs and rural development programmes, so it is worth considering. That is the farm's decision.`,
       },
@@ -470,11 +470,11 @@ Before approval the Foundation talks with the holder, by phone or in person, to 
         pitanje: `Who can be a farm member?`,
         odgovor: `A farm member is an adult user who works on the farm permanently or occasionally. A farm may be registered by its holder or by a farm member.
 
-A farm takes in members when it was registered by a Kolo member. A farm registered by a user or a member without confirmation takes them in only once the applicant has been confirmed by a Kolo member who knows them personally, or otherwise by the Foundation.
+A farm takes in members when it was registered by a Kolo member. A farm registered by a user or a Kolo guest takes them in only once the applicant has been confirmed by a Kolo member who knows them personally, or otherwise by the Foundation.
 
 Members are invited by any farm member who is a Kolo member, and only people they know personally, by entering their pseudonym; the person who invited them is answerable for the invitee. The invited person joins by accepting the invitation, with a declaration that they work on the farm and their name and surname. Joining is approved when the invitee is a Kolo member; if they are not, they are confirmed by the person who invited them or by another Kolo member who knows them personally. Once the farm has been approved, every new joining is reviewed by the Foundation.
 
-All farm members who are Kolo members manage the farm on the platform equally, and an applicant who is a user or a member without confirmation manages it in the same way. A member whose confirmation ends loses the right to manage and to invite until they are confirmed again; the farm carries on, and their membership and contribution are not touched. One person is answerable for the declaration that the data are accurate: the holder of a farm entered in the register, or the applicant for a farm outside the register. If a farm entered in the register was registered by a member, the holder takes over the declaration on joining.
+All farm members who are Kolo members manage the farm on the platform equally, and an applicant who is a user or a Kolo guest manages it in the same way. A member whose confirmation ends loses the right to manage and to invite until they are confirmed again; the farm carries on, and their membership and contribution are not touched. One person is answerable for the declaration that the data are accurate: the holder of a farm entered in the register, or the applicant for a farm outside the register. If a farm entered in the register was registered by a member, the holder takes over the declaration on joining.
 
 A person can be a member of only one farm. A minor's account cannot be a farm member or be invited.`,
       },
@@ -528,7 +528,7 @@ A cooperative is managed by its members, through the bodies provided by law and 
       {
         id: 112,
         pitanje: `How is a cooperative founded in my place?`,
-        odgovor: `The first cooperative in a place can be entered in the system when that place has at least 50 participants, Kolo members and members without confirmation. The Foundation participates in its establishment with organisational and expert support. You can see your place's progress on the Cooperatives page.
+        odgovor: `The first cooperative in a place can be entered in the system when that place has at least 50 participants, Kolo members and Kolo guests. The Foundation participates in its establishment with organisational and expert support. You can see your place's progress on the Cooperatives page.
 
 Once a cooperative already operates in a place, each subsequent one can be entered in the system on the initiative of participants, with at least five cooperative members; the 50-participant condition does not apply to it.
 
@@ -537,7 +537,7 @@ In both cases the cooperative is first entered in the register under the Law on 
       {
         id: 113,
         pitanje: `Who can be a cooperative member?`,
-        odgovor: `Only a participant — a Kolo member or a member without confirmation — whom the cooperative has admitted to membership under its own rules can be a cooperative member. A minor's account is not linked to a cooperative, and one person can be a member of only one cooperative.
+        odgovor: `Only a participant — a Kolo member or a Kolo guest — whom the cooperative has admitted to membership under its own rules can be a cooperative member. A minor's account is not linked to a cooperative, and one person can be a member of only one cooperative.
 
 The cooperative gives the Foundation your first and last name and pseudonym, only if you have agreed to it. Your name is entered in the identity register and is not shown to other users.
 
@@ -588,7 +588,7 @@ The social programmes cover groups whose participation in the community is const
 
 Alongside them, the Programmes also include contributions: the platform content contribution (the first listing and the farm), operational contribution (work for the common good through published tasks) and the children's contribution (children's participation in the children's space, described in the section “Children and parents”). Each is explained in its own question.
 
-Applying for the social programmes is open to participants, including a member without confirmation. A minor user is not entitled to support programmes. Before approval, that the conditions are met is confirmed by a Kolo member who knows you personally, or otherwise by the Foundation.`,
+Applying for the social programmes is open to participants, including a Kolo guest. A minor user is not entitled to support programmes. Before approval, that the conditions are met is confirmed by a Kolo member who knows you personally, or otherwise by the Foundation.`,
       },
       {
         id: 17,
@@ -650,7 +650,7 @@ The application follows the same rules as the other social programmes: through t
 
 You enter the data into a form on the platform: for Support for Mothers, for example, only the date of birth of each child. The amount recorded for you depends on the number and the age of the children.
 
-That the conditions are met is then confirmed, without sight of the data you entered, by a Kolo member who knows you personally: the person who confirmed you or another Kolo member who knows you. A Kolo member who brought you into the Kolo or confirmed you after a phone conversation, and a member without confirmation, cannot do this; if there is no such Kolo member, the Foundation establishes whether the conditions are met. The application is then approved by the Foundation. The data you entered is not public: only the person processing the application sees it. This is sensitive data, so it is processed only with your explicit consent, and you can withdraw that consent at any moment — the automatic recording of POEN then stops as well.
+That the conditions are met is then confirmed, without sight of the data you entered, by a Kolo member who knows you personally: the person who confirmed you or another Kolo member who knows you. A Kolo member who brought you into the Kolo or confirmed you after a phone conversation, and a Kolo guest, cannot do this; if there is no such Kolo member, the Foundation establishes whether the conditions are met. The application is then approved by the Foundation. The data you entered is not public: only the person processing the application sees it. This is sensitive data, so it is processed only with your explicit consent, and you can withdraw that consent at any moment — the automatic recording of POEN then stops as well.
 
 The closer conditions by which the status is confirmed for each group are set by the Rules on support programmes, published on the site.`,
       },
@@ -677,7 +677,7 @@ An exchange by itself does not record new POEN: when you re-register POEN to som
         pitanje: `How does the operational contribution work?`,
         odgovor: `The operational contribution records work for the common good that would otherwise stay invisible — volunteering, care for the elderly, work in joint activities, creative contributions.
 
-Everything runs through a published task: someone posts it, a participant (a member without confirmation as well) applies and carries it out, the performance is confirmed — and only then does the Protocol record POEN. In the initial phase the Foundation posts the tasks and confirms performance; once community governance is activated, the Upper Kolo and Kolo keepers post tasks as well, and Kolo keepers confirm performance.
+Everything runs through a published task: someone posts it, a participant (a Kolo member or a Kolo guest) applies and carries it out, the performance is confirmed — and only then does the Protocol record POEN. In the initial phase the Foundation posts the tasks and confirms performance; once community governance is activated, the Upper Kolo and Kolo keepers post tasks as well, and Kolo keepers confirm performance.
 
 There is no hourly rate. A proposed POEN figure stands with the task, but it is a weighting guide, not a price — the amount actually recorded depends on how many contributions share the common daily frame that day, so the amounts are distributed proportionally.`,
       },
@@ -752,9 +752,9 @@ The step is irreversible. The account becomes an adult account on its own, on th
 
 2. Take over the child and declare that the child is yours. The account thereby becomes a child with a parent: the child writes to their friends, chooses a school and sees listings, but does not post listings and does not re-register POEN, not even with you.
 
-3. Have a Kolo member who knows you personally confirm you. If you were introduced into the Kolo by an acquaintance who is not yet confirmed, or by a Kolo member after a phone conversation, you are a member without confirmation, and your child does not yet become a Kolo child.
+3. Have a Kolo member who knows you personally confirm you. If you were introduced into the Kolo by an acquaintance who is not yet confirmed, or by a Kolo member after a phone conversation, you are a Kolo guest, and your child does not yet become a Kolo child.
 
-4. Request confirmation that you have the child. Once you are a Kolo member, you send a request for each child separately. Kolo members see it on the Confirmations page, with your pseudonym and without any data about the child, and it is confirmed by a Kolo member who knows you personally. The child's other parent does not give this confirmation, nor does a member without confirmation. The request has no deadline and brings POEN to no one. If the confirmation does not come, nothing is taken from you: your standing and your record remain, and the child's account remains a child with a parent.
+4. Request confirmation that you have the child. Once you are a Kolo member, you send a request for each child separately. Kolo members see it on the Acquaintances page, with your pseudonym and without any data about the child, and it is confirmed by a Kolo member who knows you personally. The child's other parent does not give this confirmation, nor does a Kolo guest. The request has no deadline and brings POEN to no one. If the confirmation does not come, nothing is taken from you: your standing and your record remain, and the child's account remains a child with a parent.
 
 Once the child's existence is confirmed, the account becomes a Kolo child: listings, re-registrations and POEN from friendships. Friendships are made and logged in the meantime, and the POEN for them is recorded once both children are Kolo children.`,
       },
@@ -872,9 +872,9 @@ If the children later make friends again, the POEN is recorded again.`,
 
 The POEN earned through friendships is annulled — 500 for every friendship for which the recording was carried out. A child with thirty such friendships loses 15,000 POEN. The write-off also hits the other side: each of those friends has 500 written off for that friendship, and that is why the notification goes to them too. As with ending a friendship, the ledger may go below zero and that is not a debt.
 
-The friendships are deleted. Their place is taken by the chain of confirmations.
+The friendships are deleted. Their place is taken by the chain of acquaintances.
 
-The account enters the chain of confirmations automatically, through the first parent, in the order of linking, who is a Kolo member: that is a confirmation, and the young person becomes a Kolo member. If there is no such parent but a parent is a member without confirmation, the first such parent introduces them into the Kolo and they become a member without confirmation. If no parent is in the Kolo, they become a user. The other parent takes no action. When a parent confirms them or introduces them into the Kolo, 1,000 POEN is recorded at once, both for them and for that parent, without waiting for a first contribution.
+The account enters the chain of acquaintances automatically, through the first parent, in the order of linking, who is a Kolo member: that is a confirmation, and the young person becomes a Kolo member. If there is no such parent but a parent is a Kolo guest, the first such parent introduces them into the Kolo and they become a Kolo guest. If no parent is in the Kolo, they become a user. The other parent takes no action. When a parent confirms them or introduces them into the Kolo, 1,000 POEN is recorded at once, both for them and for that parent, without waiting for a first contribution.
 
 Nothing else is touched: the POEN you re-registered to the child, POEN from exchanges on the Marketplace, listings and history all remain.`,
       },
@@ -1001,7 +1001,7 @@ And finally, the activation of the Upper Kolo: from then on the rules of the Pro
       {
         id: 28,
         pitanje: `What is the Upper Kolo and when is it activated?`,
-        odgovor: `The Upper Kolo is a body made up of the Kolo keepers who have activated ZRNO — the highest decision-making body on the rules of the system. It is not an assembly that is elected: a Kolo keeper enters it by activating ZRNO and leaves it when none of their ZRNO is active any longer or when their confirmation falls. A member without confirmation who has recorded ZRNO is not in the Upper Kolo until a Kolo member confirms them.
+        odgovor: `The Upper Kolo is a body made up of the Kolo keepers who have activated ZRNO — the highest decision-making body on the rules of the system. It is not an assembly that is elected: a Kolo keeper enters it by activating ZRNO and leaves it when none of their ZRNO is active any longer or when their confirmation falls. A Kolo guest who has recorded ZRNO is not in the Upper Kolo until a Kolo member confirms them.
 
 Because the number of active ZRNO changes all the time, the composition of the Upper Kolo and the voting power of each keeper are determined for each day separately and apply only on that day. A vote carries the power of the day on which it was cast; whoever changes their vote while voting is open, the changed vote carries the power of the day of the change. A Kolo keeper can delegate their vote only to another Kolo keeper. A user whose ZRNO is frozen is not in the Upper Kolo, does not vote and does not delegate.
 
@@ -1009,7 +1009,7 @@ It is activated automatically once the total amount of POEN recorded reaches 1,0
 
 Before that, all decisions are made by the Foundation; after it, key system decisions (amendments to the Rulebook, new programmes, suspension of a programme) are made by the Upper Kolo through square-root voting. The Upper Kolo is not a body of the Foundation: it refers its decision to the Board of Directors, which carries it out.
 
-A proposal can be submitted by any participant (a member without confirmation, a Kolo member, a Kolo keeper), one at a time: while the procedure on their proposal is under way, they do not submit a new one. The procedure lasts three days, from midnight to midnight. On the first day the proposal is submitted, and from then on all users can see it. On the second day Kolo keepers in the Upper Kolo can support it; support is not a vote, does not oblige anyone to vote “for” and is not delegated, and a proposal by a Kolo keeper in the Upper Kolo is considered supported by the very act of submitting it. On the third day the Upper Kolo votes on the supported proposal. A proposal that no one supports is closed without a vote and entered in the register of decisions. The Foundation does not decide whether a proposal will be voted on.
+A proposal can be submitted by any participant (a Kolo guest, a Kolo member, a Kolo keeper), one at a time: while the procedure on their proposal is under way, they do not submit a new one. The procedure lasts three days, from midnight to midnight. On the first day the proposal is submitted, and from then on all users can see it. On the second day Kolo keepers in the Upper Kolo can support it; support is not a vote, does not oblige anyone to vote “for” and is not delegated, and a proposal by a Kolo keeper in the Upper Kolo is considered supported by the very act of submitting it. On the third day the Upper Kolo votes on the supported proposal. A proposal that no one supports is closed without a vote and entered in the register of decisions. The Foundation does not decide whether a proposal will be voted on.
 
 A proposal of the same content that was not adopted or not supported can be submitted again only after 30 days. The pseudonyms of the proposer and of those who supported the proposal are seen only by participants, while the number of supports is seen by every user.`,
       },
@@ -1023,7 +1023,7 @@ The aim is that no one can tip a decision by sheer quantity of ZRNO — influenc
       {
         id: 120,
         pitanje: `What is review of confirmations?`,
-        odgovor: `Review is a subsequent check of confirmations and introductions. It is carried out by every Kolo keeper, never in a case they took part in themselves. It covers confirmations and introductions given by members without confirmation and by Kolo members who are not keepers, every confirmation after a phone conversation, and the confirmation of the person who brought the confirmer in. An introduction from the call list always goes to review, except when given by a founder. Not reviewed are confirmations and introductions by founders, other confirmations and introductions by keepers, and a confirmation the Foundation gives by its own decision. Review does not change the effect of a confirmation and is not paid.`,
+        odgovor: `Review is a subsequent check of confirmations and introductions. It is carried out by every Kolo keeper, never in a case they took part in themselves. It covers confirmations and introductions given by Kolo guests and by Kolo members who are not keepers, every confirmation after a phone conversation, and the confirmation of the person who brought the confirmer in. An introduction from the call list always goes to review, except when given by a founder. Not reviewed are confirmations and introductions by founders, other confirmations and introductions by keepers, and a confirmation the Foundation gives by its own decision. Review does not change the effect of a confirmation and is not paid.`,
       },
     ],
   },
@@ -1073,11 +1073,11 @@ You can have at most three open complaints of the same type at the same time.`,
 
 A visitor without an account sees the system's aggregate figures and the listings on the Marketplace, without individual transactions.
 
-A user who is not in the Kolo sees the amounts and times of record updates, without the parties' pseudonyms and without balances. They see other people's profiles in a limited view: pseudonym, picture, place if shown, status, listings and number of recommendations.
+A Kolo candidate sees the amounts and times of record updates, without the parties' pseudonyms and without balances. They see other people's profiles in a limited view: pseudonym, picture, place if shown, status, listings and number of recommendations.
 
 A participant sees pseudonyms, all transactions with the parties' pseudonyms, balances and profiles. Transactions involving a child are not seen by anyone outside the children's space.
 
-Users who are not in the Kolo and participants see the list of donations in the same way: the public donor's name, the amount and the date, without the pseudonym.
+Kolo candidates and participants see the list of donations in the same way: the public donor's name, the amount and the date, without the pseudonym.
 
 A listing on the Marketplace (description, amount in POEN, place, pseudonym) is visible to everyone. The contact and the link to the history are visible only to participants.`,
       },
@@ -1119,7 +1119,7 @@ It is also up to you to choose a pseudonym that does not contain personal data t
         pitanje: `How is my privacy protected?`,
         odgovor: `Data minimisation is one of the system's four unchangeable principles — the platform collects only what is necessary for it to work.
 
-You enter the Kolo in the chain of confirmations: a Kolo member confirms your reality on the basis of personal acquaintance or, after a conversation, introduces you into the Kolo, without collecting or submitting personal documents. In doing so the platform only records technically that a confirmation or an introduction was given — it collects no personal data about the person entering the Kolo.
+You enter the Kolo in the chain of acquaintances: a Kolo member confirms your reality on the basis of personal acquaintance or, after a conversation, introduces you into the Kolo, without collecting or submitting personal documents. In doing so the platform only records technically that a confirmation or an introduction was given — it collects no personal data about the person entering the Kolo.
 
 Administrative actions are logged in an audit trail that is not rewritten. The Foundation does not sell data and does not share it with third parties for their own purposes: it is processed only by infrastructure providers on the Foundation's behalf (described in the Privacy Policy), and it is disclosed to the competent authorities only where the law so requires.
 
@@ -1191,7 +1191,7 @@ The documentation and the system's texts are licensed under CC BY-SA 4.0 — fre
 
 The code and the content are a common good: the software is under the AGPL-3.0 licence, the content under CC BY-SA 4.0. A contribution in code is accepted on the DCO principle (the “Signed-off-by” line) — that is a certificate of the contribution's origin, not a transfer of copyright to the Foundation. Your attribution on the contribution is permanent and remains even if you later delete your account.
 
-For POEN to be recorded for you, you need to be in the Kolo, as a Kolo member or a member without confirmation, and the contribution goes through a published task: in the initial phase the Foundation posts the tasks and confirms performance, and once community governance is activated the Upper Kolo and Kolo keepers post tasks as well, with Kolo keepers confirming performance. You apply, you carry out the task, the performance is confirmed — and then POEN is recorded.`,
+For POEN to be recorded for you, you need to be in the Kolo, as a Kolo member or a Kolo guest, and the contribution goes through a published task: in the initial phase the Foundation posts the tasks and confirms performance, and once community governance is activated the Upper Kolo and Kolo keepers post tasks as well, with Kolo keepers confirming performance. You apply, you carry out the task, the performance is confirmed — and then POEN is recorded.`,
       },
       {
         id: 70,

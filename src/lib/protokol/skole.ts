@@ -82,7 +82,7 @@ export const USLOV_AKTIVNO_DETE = {
         status: UserStatus.ACTIVE,
         deaktiviranAt: null,
         maloletan: false,
-        // `potvrdjen`: član Kola ili osnivač (član bez potvrde NE — čl. 5 st. 2).
+        // `potvrdjen`: član Kola ili osnivač (gost Kola NE — čl. 5 st. 2).
         OR: [
           { jeOsnivac: true },
           { verified: true, indeksStvarnosti: { gte: FUNKCIONALNI_PRAG_INDEKSA }, potvrdjenAt: { not: null } },

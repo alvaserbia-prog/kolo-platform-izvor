@@ -5,10 +5,10 @@
  * Verifikacija je POTVRDA ili UVOĐENJE U KOLO (čl. 4 st. 1):
  *  - član Kola, čuvar ili osnivač koji osobu lično zna je POTVRĐUJE → član Kola;
  *  - član Kola posle razgovora telefonom sa korisnikom sa spiska za poziv ga UVODI
- *    (`poPozivu`) → član bez potvrde;
- *  - član bez potvrde UVEK samo uvodi (čl. 4 st. 2) → član bez potvrde.
+ *    (`poPozivu`) → gost Kola;
+ *  - gost Kola UVEK samo uvodi (čl. 4 st. 2) → gost Kola.
  *
- * Potvrda člana bez potvrde (čl. 5) NIJE nova verifikacija: ne nastaje
+ * Potvrda gosta Kola (čl. 5) NIJE nova verifikacija: ne nastaje
  * nova `VerifikacionaVeza`, ne upisuje se POEN, nego se uz uvođenje beleži
  * `PotvrdaClana` sa načinom potvrde: lično (čl. 5 st. 1 t. 1), čuvar Kola posle razgovora
  * telefonom (čl. 16) ili sa spiska povezanih (čl. 17).
@@ -51,6 +51,7 @@ import {
   porukaUslovaRazgovora,
 } from "@/lib/protokol/zahtev-razgovor";
 import { spisakPovezanih, type Povezan } from "@/lib/potvrda-clana-pravila";
+import { MIN_POEN_RAZMENE, USLOV_RAZMENE } from "@/lib/razmena-brojac-pravila";
 import { PORUKA_DETE_VAN_LANCA, smeULanacPotvrda } from "@/lib/deca-pravila";
 import {
   jeCuvar,
@@ -108,7 +109,7 @@ export async function generisiTokenZaVerifikaciju(korisnikId: string) {
     throw new VerifikacijaGreska(PORUKA_DETE_VAN_LANCA, 403);
   }
   // Kod generiše onaj ko verifikaciju prima (tabela dozvola 1.5, red 13): korisnik
-  // (od bilo kog verifikovanog) i član bez potvrde (da ga potvrdi član Kola). Član
+  // (od bilo kog verifikovanog) i gost Kola (da ga potvrdi član Kola). Član
   // Kola i osnivač ne primaju ništa (čl. 2 st. 2, čl. 29 st. 4).
   if (!sme("PRIMA_VERIFIKACIJU", statusUcesnika(korisnik))) {
     throw new VerifikacijaGreska("Ovaj član je već potvrđen. Stvarnost se potvrđuje jednom.", 409);
@@ -145,7 +146,7 @@ export async function generisiTokenZaVerifikaciju(korisnikId: string) {
 /** Kako je član Kola upoznao osobu sa spiska za poziv (otvoreno pitanje 1). */
 export type NacinVerifikacije = "LICNO" | "TELEFONOM";
 
-/** Ishod: verifikacija (potvrda ili uvođenje) ili potvrda člana bez potvrde. */
+/** Ishod: verifikacija (potvrda ili uvođenje) ili potvrda gosta Kola. */
 export type VrstaIshoda = "POTVRDA" | "UVODJENJE" | "POTVRDA_CLANA";
 
 export type IzvrsiVerifikacijuInput = {
@@ -163,9 +164,9 @@ export type IzvrsiVerifikacijuInput = {
 
 export type IzvrsiVerifikacijuRezultat = {
   vrsta: VrstaIshoda;
-  /** Verifikaciona veza (kod potvrde člana bez potvrde — uvođenje uz koje se beleži). */
+  /** Verifikaciona veza (kod potvrde gosta Kola — uvođenje uz koje se beleži). */
   verifikacijaId: string;
-  /** Samo kod potvrde člana bez potvrde. */
+  /** Samo kod potvrde gosta Kola. */
   potvrdaClanaId: string | null;
   verifikovaniId: string;
   verifikovaniPseudonim: string;
@@ -216,7 +217,7 @@ const IZBOR_UCESNIKA = {
 
 /**
  * Broj verifikacija koje je verifikator obavio danas, za dnevni tempo (čl. 21 st. 1):
- * verifikacije (potvrde i uvođenja) i potvrde člana bez potvrde koje je on dao — lično,
+ * verifikacije (potvrde i uvođenja) i potvrde gosta Kola koje je on dao — lično,
  * telefonom i sa spiska povezanih (sve su `izvor: CLAN_KOLA`). Odluka Fondacije i
  * stari zapisi automatske potvrde lanca se ne broje. Ekran `/verifikacija`
  * koristi isti broj, da upozorenje stoji PRE unosa koda.
@@ -250,7 +251,7 @@ async function proveriTempo(tx: Tx, verifikatorId: string): Promise<number | nul
   return tempo.upozorenje ? tempo.sledeca : null;
 }
 
-/** Lanac bez kruga (čl. 28) — važi i za potvrdu člana bez potvrde (čl. 5 st. 4). */
+/** Lanac bez kruga (čl. 28) — važi i za potvrdu gosta Kola (čl. 5 st. 4). */
 async function proveriKrug(tx: Tx, verifikatorId: string, metaId: string): Promise<void> {
   const zapisi = await tx.verifikacionaVeza.findMany({
     select: { verifikatorId: true, verifikovaniId: true },
@@ -262,7 +263,7 @@ async function proveriKrug(tx: Tx, verifikatorId: string, metaId: string): Promi
 }
 
 /**
- * Potvrda člana bez potvrde (čl. 5, 16, 17). NIJE nova verifikacija: nema
+ * Potvrda gosta Kola (čl. 5, 16, 17). NIJE nova verifikacija: nema
  * `verifikacionaVeza.create`, nema POEN-a; beleži se `PotvrdaClana` uz uvođenje kojim
  * je član verifikovan, sa načinom potvrde, i preračunava se status. Potvrđeni silazi
  * sa spiska za poziv (dokaz stvarnosti čl. 12 st. 3). 🔴 Ništa se ne potvrđuje automatski.
@@ -321,8 +322,8 @@ async function potvrdiClana(
 
 /**
  * Spisak povezanih (dokaz stvarnosti čl. 17 st. 1): za člana Kola, odnosno osnivača,
- * oni koje je uveo dok je bio član bez potvrde (naniže) i onaj ko je njega uveo
- * (naviše) — samo dok su još članovi bez potvrde. Prazan za svakog ko nije potvrđen.
+ * oni koje je uveo dok je bio gost Kola (naniže) i onaj ko je njega uveo
+ * (naviše) — samo dok su još gosti Kola. Prazan za svakog ko nije potvrđen.
  * Sastavlja se iz grafa verifikacija; ništa se ne prikuplja.
  */
 export async function spisakPovezanihZa(
@@ -366,7 +367,7 @@ export async function spisakPovezanihZa(
  * provere (statusi, čl. 3, 4, 6; jedna verifikacija, čl. 2; lanac bez kruga, čl. 28;
  * osnivač nije meta, čl. 29; dnevni tempo, čl. 21) i grana po statusu mete:
  *
- *  1. meta je ČLAN BEZ POTVRDE → potvrda člana bez potvrde (samo potvrđen davalac);
+ *  1. meta je ČLAN BEZ POTVRDE → potvrda gosta Kola (samo potvrđen davalac);
  *  2. meta je KORISNIK → verifikacija; vrsta po statusu verifikatora i spisku za poziv;
  *  3. meta je potvrđena ili osnivač → 409/403.
  *
@@ -410,7 +411,7 @@ async function izvrsiJezgroVerifikacije(
   const statusMete = statusUcesnika(verifikovani);
 
   // Korisnik ne verifikuje nikoga (čl. 15 st. 1: verifikator je član Kola, osnivač
-  // ili član bez potvrde). 🔴 Imunitet NOSILAC_ZRNA je ukinut — status se čita iz
+  // ili gost Kola). 🔴 Imunitet NOSILAC_ZRNA je ukinut — status se čita iz
   // grafa, ne iz `tipKorisnika`.
   if (!jeVerifikovan(statusVerifikatora)) {
     throw new VerifikacijaGreska(
@@ -428,15 +429,15 @@ async function izvrsiJezgroVerifikacije(
     throw new VerifikacijaGreska("Ovaj član je već potvrđen. Stvarnost se potvrđuje jednom.", 409);
   }
 
-  // ── 1. Potvrda člana bez potvrde (čl. 5) ────────────────────────────
+  // ── 1. Potvrda gosta Kola (čl. 5) ────────────────────────────
   if (statusMete === "CLAN_BEZ_POTVRDE") {
     if (opcije.vrsta) {
-      // Punoletstvo cilja tek punoletnog korisnika, nikad člana bez potvrde.
+      // Punoletstvo cilja tek punoletnog korisnika, nikad gosta Kola.
       throw new VerifikacijaGreska("Ovaj član je već uveden u Kolo.", 409);
     }
     if (!jePotvrdjen(statusVerifikatora)) {
       throw new VerifikacijaGreska(
-        "Člana bez potvrde potvrđuje samo član Kola koji ga lično zna.",
+        "Gosta Kola potvrđuje samo član Kola koji ga lično zna.",
         403
       );
     }
@@ -452,7 +453,7 @@ async function izvrsiJezgroVerifikacije(
     if (telefonom) {
       if (!jeCuvar(statusVerifikatora)) {
         throw new VerifikacijaGreska(
-          "Posle razgovora telefonom člana bez potvrde potvrđuje samo čuvar Kola.",
+          "Posle razgovora telefonom gosta Kola potvrđuje samo čuvar Kola.",
           403
         );
       }
@@ -495,7 +496,7 @@ async function izvrsiJezgroVerifikacije(
     );
   }
 
-  // Dnevni tempo (čl. 21) — važi i za osnivače, čuvare i članove bez potvrde.
+  // Dnevni tempo (čl. 21) — važi i za osnivače, čuvare i goste Kola.
   const upozorenjeDnevno = dnevnoPravilo ? await proveriTempo(tx, verifikatorId) : null;
   await proveriKrug(tx, verifikatorId, verifikovani.id);
 
@@ -504,7 +505,7 @@ async function izvrsiJezgroVerifikacije(
   let vrsta: VrstaVerifikacije;
   let poPozivu = false;
   if (verifikatorBezPotvrde) {
-    // Član bez potvrde uvek samo uvodi (čl. 4 st. 2), i pri punoletstvu (čl. 7 st. 2).
+    // Gost Kola uvek samo uvodi (čl. 4 st. 2), i pri punoletstvu (čl. 7 st. 2).
     vrsta = "UVODJENJE";
   } else if (opcije.vrsta) {
     // Punoletstvo: roditelj član Kola daje potvrdu (čl. 7 st. 1).
@@ -536,7 +537,7 @@ async function izvrsiJezgroVerifikacije(
   const treboNadzor = podlezeNadzoru({ verifikatorStatus: statusVerifikatora, vrsta, poPozivu });
 
   // Spisak za poziv: korisnik silazi sa spiska pri SVAKOJ verifikaciji (dokaz stvarnosti čl.
-  // 12 st. 3), ne i pri potvrdi člana bez potvrde.
+  // 12 st. 3), ne i pri potvrdi gosta Kola.
   await ukloniSaSpiskaPoVerifikaciji(verifikovani.id, tx);
 
   const veza = await tx.verifikacionaVeza.create({
@@ -624,7 +625,7 @@ async function javiSpisakPovezanih(promena: Promena): Promise<number> {
  * verifikaciji (čl. 19; i uvođenje nosi POEN, čl. 4 st. 3), doprinos gazdinstva i
  * posledice promene statusa (ZRNO, deca, gazdinstva).
  *
- * 🔴 Potvrda člana bez potvrde ne nosi POEN (čl. 5 st. 3, 16 st. 3, 17 st. 2):
+ * 🔴 Potvrda gosta Kola ne nosi POEN (čl. 5 st. 3, 16 st. 3, 17 st. 2):
  * za `POTVRDA_CLANA` se `probajUpisatiPotvrdu` NE zove.
  */
 async function dovrsiVerifikaciju(
@@ -703,7 +704,7 @@ async function javiZaustavljanje(verifikatorId: string): Promise<void> {
  * Izvršava verifikaciju preko TOKENA (QR / 6-cifren broj) — verifikacija uživo.
  * Token-match + provere (jezgro) + DB upis + POEN emisija.
  *
- * Isti ulaz služi za potvrdu, uvođenje u Kolo i potvrdu člana bez potvrde — vrstu
+ * Isti ulaz služi za potvrdu, uvođenje u Kolo i potvrdu gosta Kola — vrstu
  * određuje jezgro po statusu obe strane (vidi `izvrsiJezgroVerifikacije`).
  */
 export async function izvrsiVerifikaciju(
@@ -803,10 +804,10 @@ export async function izvrsiVerifikaciju(
  *
  * 🔴 Postoji ISKLJUČIVO zbog verifikacije pri punoletstvu (dokaz stvarnosti čl. 7;
  * Pravilnik o učešću dece čl. 35 st. 4): prvi roditelj po redu povezivanja koji je član Kola,
- * odnosno osnivač, daje POTVRDU; ako takvog nema, prvi roditelj član bez potvrde daje
+ * odnosno osnivač, daje POTVRDU; ako takvog nema, prvi roditelj gost Kola daje
  * UVOĐENJE U KOLO; ako nijedan roditelj nije verifikovan, nalog ostaje korisnik.
  * Pozivalac (`punoletstvo.ts`) bira roditelja i šalje `vrsta`; jezgro vrstu ipak
- * izvodi iz stvarnog statusa roditelja — član bez potvrde uvek samo uvodi (čl. 4 st. 2).
+ * izvodi iz stvarnog statusa roditelja — gost Kola uvek samo uvodi (čl. 4 st. 2).
  *
  * 🔴 NE otvarati ovaj put ničemu drugom. Sve ostale verifikacije idu kroz
  * `izvrsiVerifikaciju`, gde jednokratni kod dokazuje da su se dvoje stvarno našli.
@@ -844,7 +845,7 @@ export async function izvrsiVerifikacijuBezTokena(
 /**
  * Potvrda sa spiska povezanih (dokaz stvarnosti čl. 17): član Kola, odnosno osnivač,
  * označava povezanog koga lično zna — bez koda i bez novog razgovora. Svaka označena
- * osoba je posebna potvrda člana bez potvrde (čl. 5): ulazi u dnevni tempo,
+ * osoba je posebna potvrda gosta Kola (čl. 5): ulazi u dnevni tempo,
  * podleže nadzoru po čl. 22, ne nosi POEN. Potvrda uvodioca (naviše) je izuzetak od
  * čl. 28 i uvek je u nadzoru (čl. 17 st. 3). Potvrđeni dobija sopstveni spisak.
  */
@@ -913,7 +914,7 @@ export async function potvrdiSaSpiskaPovezanih(
       parametri: { verifikator: rez.verifikatorPseudonim },
       naslov: "Postao si član Kola",
       tekst:
-        `„${rez.verifikatorPseudonim}" te je potvrdio sa spiska povezanih, pa si od člana bez potvrde postao član Kola. ` +
+        `„${rez.verifikatorPseudonim}" te je potvrdio sa spiska povezanih, pa si od gosta Kola postao član Kola. ` +
         `Na stranici Potvrde imaš i ti spisak povezanih: potvrdi sa njega samo one koje lično znaš. ` +
         `Pripadnost Kolu nije članstvo u Fondaciji. Ako ne poznaješ ovu osobu, prijavi to na stranici Potvrde.`,
       link: "/verifikacija",
@@ -924,11 +925,173 @@ export async function potvrdiSaSpiskaPovezanih(
   return rez;
 }
 
-/** Najkraće obrazloženje odluke Fondacije o potvrdi člana bez potvrde. */
+/**
+ * Spisak razmena (dokaz stvarnosti čl. 5 st. 1 t. 1 i st. 5; set 5.2.3): za člana Kola,
+ * odnosno osnivača, gosti Kola sa kojima ima bar jednu razmenu (`USLOV_RAZMENE`),
+ * u bilo kom smeru. Prazan za svakog ko nije potvrđen. Sastavlja se iz evidencije
+ * prepisa između te dve strane; ništa se ne prikuplja i ništa se ne čuva.
+ *
+ * 🔴 Ovo NIJE praćenje prepisa: čita se samo da li su dve strane razmenile, da bi
+ * član Kola dobio priliku da da ličnu izjavu. Bez izjave se ništa ne potvrđuje.
+ */
+export async function spisakRazmenaZa(
+  userId: string,
+  db: Tx | typeof prisma = prisma,
+): Promise<{ userId: string; pseudonim: string }[]> {
+  const ja = await db.user.findUnique({
+    where: { id: userId },
+    select: { ...IZBOR_UCESNIKA, wallet: { select: { id: true } } },
+  });
+  if (!ja || ja.maloletan || !ja.wallet || !jePotvrdjen(statusUcesnika(ja))) return [];
+  const w = ja.wallet.id;
+  const prepisi = await db.transaction.findMany({
+    where: { ...USLOV_RAZMENE, OR: [{ fromWalletId: w }, { toWalletId: w }] },
+    select: { fromWalletId: true, toWalletId: true },
+  });
+  const drugi = new Set<string>();
+  for (const p of prepisi) {
+    const id = p.fromWalletId === w ? p.toWalletId : p.fromWalletId;
+    if (id) drugi.add(id);
+  }
+  if (drugi.size === 0) return [];
+  const ljudi = await db.user.findMany({
+    where: { wallet: { id: { in: [...drugi] } }, status: "ACTIVE", deaktiviranAt: null, maloletan: false },
+    select: IZBOR_UCESNIKA,
+    orderBy: { pseudonim: "asc" },
+  });
+  return ljudi
+    .filter((l) => statusUcesnika(l) === "CLAN_BEZ_POTVRDE")
+    .map((l) => ({ userId: l.id, pseudonim: l.pseudonim }));
+}
+
+/**
+ * Potvrda posle razmene (dokaz stvarnosti čl. 5 st. 1 t. 1 i st. 5; set 5.2.3): član Kola,
+ * odnosno osnivač, potvrđuje gosta Kola sa kojim je razmenio i sreo se — bez koda.
+ * Posebna potvrda gosta Kola (čl. 5): ulazi u dnevni tempo, podleže nadzoru po
+ * čl. 22, važi lanac bez kruga (čl. 28), ne nosi POEN.
+ *
+ * 🔴 Razmena sama ne potvrđuje nikoga: bez lične izjave (`izjavaSusreta`) nema potvrde.
+ */
+export async function potvrdiPosleRazmene(
+  potvrdilacId: string,
+  metaId: string,
+  izjavaSusreta: boolean,
+): Promise<IzvrsiVerifikacijuRezultat> {
+  if (!izjavaSusreta) {
+    throw new VerifikacijaGreska("Moraš potvrditi da ste se sreli pri razmeni i da za to odgovaraš.", 400);
+  }
+  let fazaJedan: FazaJedan;
+  try {
+    fazaJedan = await prisma.$transaction(
+      async (tx) => {
+        const ja = await tx.user.findUnique({ where: { id: potvrdilacId }, select: IZBOR_UCESNIKA });
+        if (!ja) throw new VerifikacijaGreska("Član koji potvrđuje ne postoji.", 404);
+        const statusJa = statusUcesnika(ja);
+        if (!jePotvrdjen(statusJa)) {
+          throw new VerifikacijaGreska("Gosta Kola posle razmene potvrđuje samo član Kola.", 403);
+        }
+        const naSpisku = (await spisakRazmenaZa(potvrdilacId, tx)).some((p) => p.userId === metaId);
+        if (!naSpisku) {
+          throw new VerifikacijaGreska("Sa ovom osobom nemaš razmenu ili ona više nije gost Kola.", 404);
+        }
+        const meta = await tx.user.findUnique({ where: { id: metaId }, select: IZBOR_UCESNIKA });
+        if (!meta) throw new VerifikacijaGreska("Član koga potvrđuješ ne postoji.", 404);
+        const upozorenjeDnevno = await proveriTempo(tx, potvrdilacId);
+        await proveriKrug(tx, potvrdilacId, metaId);
+        const p = await potvrdiClana(tx, {
+          potvrdjeniId: metaId,
+          izvor: "CLAN_KOLA",
+          potvrdioId: potvrdilacId,
+          davalacStatus: statusJa,
+          nacin: "RAZMENOM",
+        });
+        return {
+          vrsta: "POTVRDA_CLANA" as const,
+          verifikacijaId: p.verifikacijaId,
+          potvrdaClanaId: p.potvrdaId,
+          verifikatorId: potvrdilacId,
+          verifikatorPseudonim: ja.pseudonim,
+          verifikovaniId: metaId,
+          verifikovaniPseudonim: meta.pseudonim,
+          verifikovaniNoviIndeks: meta.indeksStvarnosti,
+          upozorenjeDnevno,
+          promena: p.promena,
+        };
+      },
+      { isolationLevel: Prisma.TransactionIsolationLevel.Serializable }
+    );
+  } catch (e) {
+    if (e instanceof VerifikacijaGreska && e.zaustavljeno) {
+      await javiZaustavljanje(potvrdilacId);
+    }
+    mapTransakcijaGreska(e);
+  }
+  const rez = await dovrsiVerifikaciju(fazaJedan);
+  try {
+    await obavesti(metaId, {
+      tip: "POTVRDA_CLANA",
+      kljuc: "notifikacije.potvrda_posle_razmene",
+      parametri: { verifikator: rez.verifikatorPseudonim },
+      naslov: "Postao si član Kola",
+      tekst:
+        `„${rez.verifikatorPseudonim}" je posle razmene označio da se poznajete, pa si od gosta Kola postao član Kola. ` +
+        `Pripadnost Kolu nije članstvo u Fondaciji. Ako se sa ovom osobom nisi sreo, prijavi to na stranici Poznanstva.`,
+      link: "/verifikacija",
+    });
+  } catch {
+    /* obaveštenje ne obara potvrdu */
+  }
+  return rez;
+}
+
+/**
+ * Posle prepisa: kad su razmenili član Kola (odnosno osnivač) i gost Kola, član Kola
+ * dobija obaveštenje da gosta može da potvrdi (dokaz stvarnosti čl. 5 st. 5).
+ * Javlja se samo po PRVOJ razmeni tog para i samo za razmenu (`MIN_POEN_RAZMENE`).
+ * Ne baca: obaveštenje ne sme da pokvari prepis. 🔴 Ne potvrđuje ništa.
+ */
+export async function javiRazmenuSaGostom(aId: string, bId: string, iznos: number): Promise<void> {
+  if (iznos < MIN_POEN_RAZMENE) return;
+  try {
+    const ljudi = await prisma.user.findMany({
+      where: { id: { in: [aId, bId] }, status: "ACTIVE", deaktiviranAt: null, maloletan: false },
+      select: { ...IZBOR_UCESNIKA, wallet: { select: { id: true } } },
+    });
+    if (ljudi.length !== 2) return;
+    const clan = ljudi.find((l) => jePotvrdjen(statusUcesnika(l)));
+    const gost = ljudi.find((l) => statusUcesnika(l) === "CLAN_BEZ_POTVRDE");
+    if (!clan || !gost || !clan.wallet || !gost.wallet) return;
+    const razmena = await prisma.transaction.count({
+      where: {
+        ...USLOV_RAZMENE,
+        OR: [
+          { fromWalletId: clan.wallet.id, toWalletId: gost.wallet.id },
+          { fromWalletId: gost.wallet.id, toWalletId: clan.wallet.id },
+        ],
+      },
+    });
+    if (razmena !== 1) return;
+    await obavesti(clan.id, {
+      tip: "RAZMENA_SA_GOSTOM",
+      kljuc: "notifikacije.razmena_sa_gostom",
+      parametri: { pseudonim: gost.pseudonim },
+      naslov: "Razmenio si sa gostom Kola",
+      tekst:
+        `Razmenio si sa „${gost.pseudonim}", koji je gost Kola. Ako ste se sreli i znaš da je stvaran čovek, ` +
+        `označi na stranici Poznanstva da se poznajete. Tada postaje član Kola.`,
+      link: "/verifikacija#razmene",
+      email: false,
+    });
+  } catch (e) {
+    console.error("[verifikacija] razmena sa gostom nije javljena", aId, bId, e);
+  }
+}
+
+/** Najkraće obrazloženje odluke Fondacije o potvrdi gosta Kola. */
 export const MIN_OBRAZLOZENJE_FONDACIJE = 10;
 
 /**
- * Potvrda člana bez potvrde odlukom Fondacije (dokaz stvarnosti čl. 5 st. 1 t. 4;
+ * Potvrda gosta Kola odlukom Fondacije (dokaz stvarnosti čl. 5 st. 1 t. 4;
  * Pravilnik čl. 28 st. 3). Fondacija potvrđuje po sopstvenoj odluci, uz obrazloženje;
  * merila posebnom odlukom ne postoje (brisana u setu 4.9.0). Radnju sme samo superadmin,
  * a obrazloženje je obavezno.
@@ -956,7 +1119,7 @@ export async function potvrdiClanaOdlukomFondacije(
         const clan = await tx.user.findUnique({ where: { id: userId }, select: IZBOR_UCESNIKA });
         if (!clan) throw new VerifikacijaGreska("Član ne postoji.", 404);
         if (statusUcesnika(clan) !== "CLAN_BEZ_POTVRDE") {
-          throw new VerifikacijaGreska("Odlukom Fondacije potvrđuje se samo član bez potvrde.", 409);
+          throw new VerifikacijaGreska("Odlukom Fondacije potvrđuje se samo gost Kola.", 409);
         }
         const p = await potvrdiClana(tx, {
           potvrdjeniId: clan.id,

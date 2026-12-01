@@ -13,8 +13,8 @@ type Povezan = { id: string; pseudonim: string; smer: "NANIZE" | "NAVISE" };
  * Spisak povezanih — na stranici Potvrde, sidro `#povezani` (Pravilnik o dokazu
  * stvarnosti čl. 17; set 4.8.3).
  *
- * Bez propova. Član Kola vidi one koje je uveo u Kolo dok je bio član bez potvrde i
- * onoga ko je njega uveo, dok su još članovi bez potvrde. Prazan spisak se ne crta.
+ * Bez propova. Član Kola vidi one koje je uveo u Kolo dok je bio gost Kola i
+ * onoga ko je njega uveo, dok su još gosti Kola. Prazan spisak se ne crta.
  *
  * 🔴 Ništa se ne potvrđuje automatski: svaka osoba se označava posebno, uz izjavu da je
  * potvrđivač lično zna. Svaka označena osoba je posebna potvrda — ulazi u dnevni tempo

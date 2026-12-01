@@ -25,7 +25,7 @@ export async function POST(req: NextRequest) {
   if (!delegat) return await greska("Korisnik nije pronađen.", 404);
   if (delegat.id === session.user.id)
     return await greska("Ne možete delegirati sebi.", 400);
-  // Delegat je takođe čuvar Kola; član bez potvrde glas ni ne prima (Gornje Kolo čl. 14).
+  // Delegat je takođe čuvar Kola; gost Kola glas ni ne prima (Gornje Kolo čl. 14).
   const delegatStatus = await ucitajStatus(delegat.id);
   if (!delegatStatus || !smeDelegirati(mojStatus, delegatStatus))
     return await greska("Glas se delegira samo drugom čuvaru Kola.", 400);

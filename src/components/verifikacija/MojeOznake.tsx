@@ -127,7 +127,7 @@ function Red({ osoba }: { osoba: VerifikovanaOsoba }) {
 }
 
 /**
- * `rezim="UVODJENJE"` — pogled člana bez potvrde: „Koga si uveo", uz rečenicu da
+ * `rezim="UVODJENJE"` — pogled gosta Kola: „Koga si uveo", uz rečenicu da
  * oni mu dolaze na spisak povezanih kad njega neko potvrdi (čl. 17; ranije automatska potvrda lanca, čl. 5a
  * st. 5).
  */

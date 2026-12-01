@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 /**
  * /nadzor — stranica za nadzor.
  * Vidljiva samo čuvarima Kola (dokaz stvarnosti čl. 23: nadzornik je svaki
- * čuvar Kola). Predmet je verifikacija, potvrda člana bez potvrde ili potvrda
+ * čuvar Kola). Predmet je verifikacija, potvrda gosta Kola ili potvrda
  * postojanja deteta (čl. 22 st. 1, set 4.8.2).
  */
 import { getServerSession } from "next-auth";
@@ -42,7 +42,7 @@ export default async function NadzorPage() {
   }
 
   // Svaki zapis ostaje u nadzoru (čl. 22). Redosled (čl. 25): prvo verifikacije koje
-  // je obavio član bez potvrde, zatim one sa više signala, a među jednakima
+  // je obavio gost Kola, zatim one sa više signala, a među jednakima
   // najstariji — isti redosled vraća i `/api/nadzor`.
   const { lista, signali } = await listajZaNadzorSaSignalima(session.user.id);
 

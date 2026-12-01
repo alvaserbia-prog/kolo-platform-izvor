@@ -280,7 +280,7 @@ export async function ponistiZabelezen(oglasId: string, adminId?: string): Promi
  */
 async function javiEvidentiran(userId: string, doprinosId: string, iznos: number): Promise<boolean> {
   try {
-    // Korisnika koji nije u Kolu obaveštenje vodi na Početnu, gde kartica „Tvoja tri
+    // Kandidata Kola obaveštenje vodi na Početnu, gde kartica „Tvoja tri
     // koraka" pokazuje sledeći korak (upoznavanje); učesnika na POEN (29.11.2026).
     const u = await prisma.user.findUnique({ where: { id: userId }, select: { verified: true } });
     await obavesti(userId, {
@@ -429,7 +429,7 @@ export type RevizijaDoprinosa = {
   bezMinimuma: Array<RevizijaStavka & { razlog: string }>;
   /** Zabeležen kod redovnog člana — duguje mu se evidentiranje (dugme ispod). */
   zabelezenVerifikovan: RevizijaStavka[];
-  /** Zabeležen kod člana bez potvrde — čeka odobrenje u tabu „Prvi oglasi". */
+  /** Zabeležen kod gosta Kola — čeka odobrenje u tabu „Prvi oglasi". */
   zabelezenNeverifikovan: number;
   /** POEN je upisan, ali čoveku nije javljeno. */
   evidentiranBezObavestenja: RevizijaStavka[];
@@ -559,7 +559,7 @@ export async function revidirajDoprinose(): Promise<RevizijaDoprinosa> {
  *
  * Uzima se PRVI kvalifikovan oglas i uvek se beleži kao ZABELEZEN — evidentiranje
  * ostaje na redovnom putu (dugme za redovne članove, odnosno odobrenje u tabu
- * „Prvi oglasi" za članove bez potvrde). Idempotentno: jedinstveni indeks nad
+ * „Prvi oglasi" za goste Kola). Idempotentno: jedinstveni indeks nad
  * `userId` odbija drugi zapis.
  */
 async function zabeleziNedostajuce(): Promise<number> {

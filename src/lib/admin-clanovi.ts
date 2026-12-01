@@ -25,7 +25,7 @@ import { PRAG_VERIFIKACIJE } from "@/lib/status-ucesnika-pravila";
  * `punoletni` je prvi red bez dece (admin Pregled): deca se tamo prikazuju u
  * sopstvenom odeljku, a ne pomešana sa pokazateljima sistema.
  *
- * Razlaganje po statusu iz akata (korisnik, član bez potvrde, član Kola, čuvar Kola,
+ * Razlaganje po statusu iz akata (korisnik, gost Kola, član Kola, čuvar Kola,
  * osnivač, deca po stanju) daje `brojeviStatusa()`.
  */
 export async function brojeviClanova() {
@@ -96,12 +96,12 @@ export const USLOVI_STATUSA = {
       OSNIVAC_PRESTAO,
     ],
   },
-  /** Verifikovan: član bez potvrde, član Kola, čuvar Kola, osnivač. */
+  /** Verifikovan: gost Kola, član Kola, čuvar Kola, osnivač. */
   verifikovan: {
     ...PUNOLETAN,
     OR: [OSNIVAC_ZIV, { verified: true, indeksStvarnosti: { gte: PRAG_VERIFIKACIJE } }],
   },
-  /** Član bez potvrde (Pravilnik čl. 28 st. 3; dokaz stvarnosti čl. 6). */
+  /** Gost Kola (Pravilnik čl. 28 st. 3; dokaz stvarnosti čl. 6). */
   bezPotvrde: { ...VERIFIKOVAN_NE_OSNIVAC, potvrdjenAt: null },
   /** Član Kola (Pravilnik čl. 28) — potvrđen, bez ZRNA. */
   clanKola: {

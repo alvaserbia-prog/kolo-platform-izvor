@@ -202,7 +202,7 @@ export type IshodProvere = { ok: true } | { ok: false; razlog: string };
 /**
  * Sme li korisnik da uzme vaučer partije, odnosno lanca:
  *  - punoletni korisnik sa aktivnim nalogom (čl. 43 st. 3) — potvrda stvarnosti se NE traži
- *    (Uslovi čl. 14 st. 4: korisnik koji nije u Kolu učestvuje u programu raspodele hrane);
+ *    (Uslovi čl. 14 st. 4: kandidat Kola učestvuje u programu raspodele hrane);
  *  - nije karika te partije, odnosno lanca (shodno čl. 33 st. 1 i donacije čl. 36);
  *  - dao je izjavu i pristanak na prikaz zapisa uz pseudonim (shodno čl. 33 st. 1);
  *  - nema već dva neiskorišćena vaučera, računajući i vaučere pokroviteljstva dobrima;

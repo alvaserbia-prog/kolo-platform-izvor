@@ -221,7 +221,7 @@ export default async function PocetnaPage() {
       chatInicijalno={chat}
       jeAdminViewer={jeAdmin(session.user)}
       // Po statusu (set 4.8.2; odluke vlasnika 02.11. i 29.11.2026): korisniku
-      // kartica „Tvoja tri koraka" (nalog, prvi oglas, upoznavanje); članu bez potvrde kartica sa
+      // kartica „Tvoja tri koraka" (nalog, prvi oglas, upoznavanje); gostu Kola kartica sa
       // obaveznim rečenicama (Pravilnik čl. 2, 28; dokaz stvarnosti čl. 6; Uslovi
       // čl. 2). Član Kola, čuvar i osnivač dobijaju samo „Čeka na tebe".
       karticaStatusa={

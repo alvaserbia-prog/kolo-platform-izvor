@@ -102,7 +102,7 @@ export type PromenaStatusa = {
  *    dobija `now()`, pad je briše;
  *  - `tipKorisnika`: NEVERIFIKOVAN ako nije verifikovan (i svako dete);
  *    NOSILAC_ZRNA ako je potvrđen i drži ZRNO (`slobodno + aktivno > 0`) ili je
- *    osnivač; inače REGULARNI. Član bez potvrde sa ZRNOM je zato REGULARNI.
+ *    osnivač; inače REGULARNI. Gost Kola sa ZRNOM je zato REGULARNI.
  *
  * 🔴 Nalog kome je status PRESTAO (`prestaoStatus`: `EXCLUDED` ili `deaktiviranAt`;
  * Pravilnik čl. 32, 33) nema status učesnika: upisuje mu se `verified = false`,
@@ -194,9 +194,9 @@ const OBAVESTENJE: Partial<Record<StatusUcesnika, { naslov: string; tekst: strin
       "Tvoj nalog više nije ni uveden u Kolo ni potvrđen, pa si sada korisnik. Oglasi, prepis POEN-a i donacije ostaju ti dostupni; upisano ZRNO je zamrznuto. Član Kola koji te lično zna može da te potvrdi — pokaži mu svoj kod.",
   },
   CLAN_BEZ_POTVRDE: {
-    naslov: "Tvoj status je sada: član bez potvrde",
+    naslov: "Tvoj status je sada: gost Kola",
     tekst:
-      "Kao član bez potvrde ne možeš da potvrđuješ druge ni da glasaš. Ne vidiš ko želi da ga neko nazove, ne potvrđuješ postojanje deteta, ne daješ preporuku i ne aktiviraš ZRNO. Ništa se ne plaća. Onaj ko te uvede u Kolo ne dobija ništa dok ti sam ne doprineseš. Pripadnost Kolu nije članstvo u Fondaciji. Član Kola koji te lično zna može da te potvrdi — pokaži mu svoj kod.",
+      "Kao gost Kola ne možeš da potvrđuješ druge ni da glasaš. Ne vidiš ko želi da ga neko nazove, ne potvrđuješ postojanje deteta, ne daješ preporuku i ne aktiviraš ZRNO. Ništa se ne plaća. Onaj ko te uvede u Kolo ne dobija ništa dok ti sam ne doprineseš. Pripadnost Kolu nije članstvo u Fondaciji. Član Kola koji te lično zna može da te potvrdi — pokaži mu svoj kod.",
   },
   CLAN_KOLA: {
     naslov: "Tvoj status je sada: član Kola",
@@ -226,7 +226,7 @@ export type OpcijePosledica = {
  *    dokaz čl. 31 st. 3);
  *  - deca roditelja: `posleStatusaRoditelja` (deca čl. 6, 13 st. 1);
  *  - gazdinstva: `osveziPravaGazdinstvaPoStatusu` i `probajEvidentiratiGazdinstvo`;
- *  - obaveštenje samom učesniku (za člana bez potvrde sa obaveznim rečenicama, §4.3).
+ *  - obaveštenje samom učesniku (za gosta Kola sa obaveznim rečenicama, §4.3).
  */
 export async function posledicePromeneStatusa(
   userId: string,

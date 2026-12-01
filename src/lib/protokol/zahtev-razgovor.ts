@@ -10,7 +10,7 @@
  * iz RPG kojom je nosilac. Za osnove van zahteva Fondacija mu samo NUDI spisak
  * (`ponudiSpisak`); broj telefona i pristanak ostavlja sam.
  *
- * Spisak vide samo članovi Kola (član bez potvrde ne vidi). Ime i prezime iz
+ * Spisak vide samo članovi Kola (gost Kola ne vidi). Ime i prezime iz
  * evidencije identiteta, kad je upisano, i broj telefona otvaraju se klikom —
  * „Otvori ime i broj" — samo članu Kola koji je poziv otvorio i samo dok je
  * otvoren (`BROJ_OTVOREN_MINUTA`). Poziv je u isto vreme otvoren kod jednog člana
@@ -30,7 +30,7 @@
  * 🔴 Dospeće na spisak ne potvrđuje stvarnost; od njega ne zavise donacija,
  * pokroviteljstvo, gazdinstvo ni doprinos po njima (čl. 12 st. 1).
  *
- * Zahtev radi potvrde (set 4.8.3; čl. 8 st. 4, 16; osnov `POTVRDA`): član bez potvrde koji
+ * Zahtev radi potvrde (set 4.8.3; čl. 8 st. 4, 16; osnov `POTVRDA`): gost Kola koji
  * je u Kolu najmanje 30 dana, bez usvojene prijave razmene ili oglasa i bez nadzornog
  * predmeta završenog utvrđenjem lažne verifikacije, traži razgovor sa čuvarom Kola.
  * Taj red vide i otvaraju SAMO čuvari Kola (`smeVidetiRed`). Upisnik ZRNA je prvi na
@@ -108,7 +108,7 @@ export const PRISTANAK_ZAHTEVA_POTVRDA: string = sr.kontakt.pristanak_potvrda;
 /**
  * Uslov „član Kola koji sme da vidi spisak i otvori poziv" (tabela dozvola
  * `VIDI_SPISAK_ZA_POZIV`): potvrđen (`potvrdjenAt`) ili osnivač, punoletan, aktivan.
- * 🔴 Član bez potvrde (verifikovan, bez `potvrdjenAt`) spisak ne vidi (čl. 10 st. 1).
+ * 🔴 Gost Kola (verifikovan, bez `potvrdjenAt`) spisak ne vidi (čl. 10 st. 1).
  */
 const POTVRDJEN_AKTIVAN = {
   maloletan: false,
@@ -137,7 +137,7 @@ const CUVAR_AKTIVAN = {
 } satisfies Prisma.UserWhereInput;
 
 /**
- * Uslovi iz čl. 16 st. 1 za člana bez potvrde: najmanje 30 dana od uvođenja, bez
+ * Uslovi iz čl. 16 st. 1 za gosta Kola: najmanje 30 dana od uvođenja, bez
  * usvojene prijave razmene (prepis poništen) ili prijave oglasa (oglas uklonjen), i
  * bez nadzornog predmeta protiv njega završenog utvrđenjem lažne verifikacije. Isto
  * proverava i potvrda telefonom (`verifikacija-service.ts`).
@@ -183,7 +183,7 @@ export function porukaUslovaRazgovora(p: ProveraRazgovora): string {
     : "Razgovor radi potvrde moguć je posle 30 dana u Kolu.";
 }
 
-/** Da li je član bez potvrde upisao ZRNO (prvo mesto na spisku, čl. 8 st. 4). */
+/** Da li je gost Kola upisao ZRNO (prvo mesto na spisku, čl. 8 st. 4). */
 export async function upisaoZrno(userId: string, db: Klijent = prisma): Promise<boolean> {
   const z = await db.zrnoStanje.findUnique({ where: { userId }, select: { slobodno: true, aktivno: true } });
   return !!z && z.slobodno + z.aktivno > 0;
@@ -274,7 +274,7 @@ export async function osnoviZaSpisak(userId: string): Promise<OsnovSpiska[]> {
 
 /**
  * Upis ili izmena na spisku. Upisuje se samo KORISNIK — punoletan, aktivan, koga
- * niko nije uveo u Kolo (član bez potvrde i član Kola se odbijaju, dete takođe).
+ * niko nije uveo u Kolo (gost Kola i član Kola se odbijaju, dete takođe).
  * Osnov van zahteva mora da postoji (`osnoviZaSpisak`). Prvi upis obaveštava SAMO
  * članove Kola (zvonce i push, bez imena, broja i mejla — radnja br. 24).
  */
@@ -290,9 +290,9 @@ export async function posaljiZahtev(userId: string, unos: Omit<UnosZahteva, "mes
   if (!jeOsnovSpiska(osnov)) throw new ZahtevGreska("Nepoznat osnov.", 400);
 
   if (osnov === "POTVRDA") {
-    // Zahtev radi potvrde (čl. 16 st. 2) — samo član bez potvrde koji ispunjava uslove.
+    // Zahtev radi potvrde (čl. 16 st. 2) — samo gost Kola koji ispunjava uslove.
     if (!status || !smeNaSpisakRadiPotvrde(status))
-      throw new ZahtevGreska("Razgovor radi potvrde traži član bez potvrde.", 409);
+      throw new ZahtevGreska("Razgovor radi potvrde traži gost Kola.", 409);
     const uslov = await uslovRazgovoraRadiPotvrde(userId);
     if (!uslov.ok) throw new ZahtevGreska(porukaUslovaRazgovora(uslov), 403);
   } else if (!status || !smeNaSpisak(status)) {
@@ -346,7 +346,7 @@ export async function povuciZahtev(userId: string) {
 
 /**
  * Uklanjanje sa spiska pri SVAKOJ verifikaciji korisnika — i uvođenju i potvrdi
- * (dokaz stvarnosti čl. 12 st. 3). Potvrda člana bez potvrde ovo ne zove: on na spisku ni
+ * (dokaz stvarnosti čl. 12 st. 3). Potvrda gosta Kola ovo ne zove: on na spisku ni
  * ne može biti. Vraća da li je korisnik bio na spisku (ugovor sa
  * `verifikacija-service.ts`). Zapis otvaranja ostaje (čuva se dok postoji nalog
  * pozvanog). Ne baca na praznom spisku.
@@ -439,8 +439,8 @@ async function obavestiClanoveKola(autorId: string, pseudonim: string, osnov: Os
               tip: "spisak_nov",
               kljuc: "notifikacije.spisak_nov_potvrda",
               parametri: { pseudonim },
-              naslov: "Član bez potvrde traži razgovor",
-              tekst: `„${pseudonim}" je član bez potvrde i traži razgovor radi potvrde sa čuvarom Kola.`,
+              naslov: "Gost Kola traži razgovor",
+              tekst: `„${pseudonim}" je gost Kola i traži razgovor radi potvrde sa čuvarom Kola.`,
               link: "/verifikacija#zahtevi",
               email: false,
             }
@@ -579,7 +579,7 @@ async function zakasneliPozivi(sada: Date = new Date()) {
 /**
  * Broj zakasnelih poziva za crveni krug. Administrator vidi sve; član Kola samo
  * redove koje sme da vidi na spisku (`smeVidetiRed` — zahtev radi potvrde samo
- * čuvar), bez sopstvenog. Korisnik i član bez potvrde dobijaju nulu.
+ * čuvar), bez sopstvenog. Korisnik i gost Kola dobijaju nulu.
  */
 export async function brojZakasnelihPoziva(posmatracId: string, admin: boolean): Promise<number> {
   const zakasneli = await zakasneliPozivi();

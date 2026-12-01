@@ -2,7 +2,7 @@
  * Provera zatvorene grupe (Pravilnik o dokazu stvarnosti čl. 26, set
  * 4.8.2) — ČISTA funkcija, bez Prisme (CLAUDE.md pravilo 9).
  *
- * Prepoznaje grupe članova bez potvrde koji su međusobno uveli jedni druge u Kolo i
+ * Prepoznaje grupe gostiju Kola koji su međusobno uveli jedni druge u Kolo i
  * koji razmenjuju samo unutar grupe, bez razmene sa članom Kola.
  *
  * 🔴 Provera NE PROIZVODI NIKAKVO DEJSTVO: ne menja status, verifikaciju ni zapise,
@@ -40,7 +40,7 @@ export function zatvoreneGrupe(
 ): ZatvorenaGrupa[] {
   const bezPotvrde = (id: string) => statusi.get(id) === "CLAN_BEZ_POTVRDE";
 
-  // Union-find nad uvođenjima između dva člana bez potvrde.
+  // Union-find nad uvođenjima između dva gosta Kola.
   const roditelj = new Map<string, string>();
   const nadji = (x: string): string => {
     let r = x;

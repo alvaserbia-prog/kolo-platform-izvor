@@ -22,7 +22,7 @@ export async function GET(req: NextRequest) {
   // Gost vidi samo agregat — pojedinačne transakcije se ne izlažu neprijavljenima.
   //
   // 🔴 Dnevni zbir po programu ide i njemu: čl. 20 st. 2 Pravilnika o programima
-  // podrške kaže da se „neprijavljenim licima i korisnicima koji nisu u Kolu
+  // podrške kaže da se „neprijavljenim licima i kandidatima Kola
   // prikazuje isključivo dnevni zbir po programu". Do seta 4.6.7 je
   // gostu izostajao i on, pa je proverljivost evidencije za njega bila prazna.
   if (!prijavljen) {

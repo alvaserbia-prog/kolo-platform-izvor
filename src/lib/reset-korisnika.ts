@@ -142,7 +142,7 @@ export async function resetujNalogNaPrviDan(userId: string): Promise<ResetRezult
   const { ponisteno: ponistenoVerifikacija, poenVracenOdDrugih } =
     await oboriVerifikacijeNaloga(userId);
 
-  // Potvrde člana bez potvrde (dokaz stvarnosti čl. 5, set 4.8.2) koje je
+  // Potvrde gosta Kola (dokaz stvarnosti čl. 5, set 4.8.2) koje je
   // ovaj nalog DAO drugima: padaju zajedno sa njegovim verifikacijama, pa se
   // potvrđenima status preračunava (keš piše samo `preracunajStatusNaloga`).
   // Primljene padaju kaskadno sa vezama iznad, ali se brišu i ovde, za svaki slučaj.

@@ -130,7 +130,7 @@ export default async function NovcanikPage({
         zabelezenPokroviteljstvo={maloletan ? 0 : (zabelezenPokr._sum.bonusPoen ?? 0) + (zabelezenDobra._sum.poenEvidentirano ?? 0) + zabelezenPartnerstvo}
         ogranicenoIznos={ogranicenoIznos}
         maloletan={maloletan}
-        // Korisnik koji nije u Kolu prepisuje i prima prepis (Uslovi čl. 14 st. 3);
+        // Kandidat Kola prepisuje i prima prepis (Uslovi čl. 14 st. 3);
         // da li dugme stoji, odlučuje samo `smeDaSalje`.
         //
         // 🔴 Maloletni korisnik je IZUZETAK i mora se rešavati posebno. On je

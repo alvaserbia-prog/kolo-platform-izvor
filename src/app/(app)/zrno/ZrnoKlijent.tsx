@@ -30,13 +30,13 @@ interface Props {
   kanalAktivan: boolean;
   /** Set 4.8.2: ograničenje upisanog ZRNA koje se objašnjava (`zamrznuto` / `bez_potvrde`); prop se zove `polozaj` iz istorijskih razloga. */
   polozaj: "zamrznuto" | "bez_potvrde" | null;
-  /** Član bez potvrde: upisom ne postaje čuvar Kola (Pravilnik čl. 22 st. 3, 28 st. 3). */
+  /** Gost Kola: upisom ne postaje čuvar Kola (Pravilnik čl. 22 st. 3, 28 st. 3). */
   jeBezPotvrde: boolean;
   /** Član Kola bez ZRNA: aktivira tek kad upisom postane čuvar Kola (čl. 28 st. 3). */
   jeClanKolaBezZrna: boolean;
-  /** Upis: član bez potvrde i član Kola (Pravilnik čl. 22 st. 3). */
+  /** Upis: gost Kola i član Kola (Pravilnik čl. 22 st. 3). */
   smeUpis: boolean;
-  /** Otpis slobodnog: čuvar Kola i član bez potvrde (čl. 23 st. 2, 29 st. 1). */
+  /** Otpis slobodnog: čuvar Kola i gost Kola (čl. 23 st. 2, 29 st. 1). */
   smeOtpis: boolean;
   /** Aktiviranje i vraćanje u slobodno: čuvar Kola (čl. 23 st. 2, 29 st. 2). */
   smeAktivirati: boolean;
@@ -81,7 +81,7 @@ export default function ZrnoKlijent(props: Props) {
   const broj = (n: number) => n.toLocaleString(intlTag(locale));
   const koef = props.koeficijent.toLocaleString(intlTag(locale), { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
-  // Korisnik koji nije u Kolu ZRNO ne upisuje (čl. 22 st. 3); ako ga ima, zamrznuto je (čl. 29 st. 1).
+  // Kandidat Kola ZRNO ne upisuje (čl. 22 st. 3); ako ga ima, zamrznuto je (čl. 29 st. 1).
   const korisnik = !props.smeUpis && !props.jeBezPotvrde;
   const imaZrna = props.slobodno + props.aktivno > 0;
   const ispodMinimuma = props.poenBalans < props.minimumPoenZaUpis;
@@ -191,7 +191,7 @@ function DoPonoci({ upisZahtev, otpisZahtev, statusZahtevi, onRefresh }: Props &
  * Jedna kartica, jedno polje i jedno dugme (Pravilnik čl. 22–23). Pregled ishoda se
  * računa dok čovek kuca, a potvrda ponavlja istu rečenicu. Dugme se ne gasi zbog
  * praznog polja — klik kaže šta fali (docs/dizajn-sistem.md).
- * 🔴 Napomena članu bez potvrde pre upisa se ne uklanja: upisom ne postaje čuvar Kola.
+ * 🔴 Napomena gostu Kola pre upisa se ne uklanja: upisom ne postaje čuvar Kola.
  */
 function PromenaZrna(props: Props & { onRefresh: () => void }) {
   const {

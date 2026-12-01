@@ -37,9 +37,9 @@ type Props = {
    * `oznaka` — samo naziv u pilulici; `kartica` — naziv, opis i ono što status
    * nosi; `kratko` — naziv, jedna rečenica i veza na Potvrde, gde stoji puna
    * kartica (za stranice na kojima je puna kartica samo ponavljanje, npr. Sistem).
-   * 🔴 Obavezne rečenice člana bez potvrde nose SAMO `kartica` i `obaveze`; `kratko`
+   * 🔴 Obavezne rečenice gosta Kola nose SAMO `kartica` i `obaveze`; `kratko`
    * se ne koristi tamo gde ih pravilo traži (Profil, Početna, Potvrde).
-   * `obaveze` — samo obavezne rečenice člana bez potvrde (i napomena o ZRNU), za tamnu
+   * `obaveze` — samo obavezne rečenice gosta Kola (i napomena o ZRNU), za tamnu
    * podlogu: na Potvrdama stoje u zelenom zaglavlju, uz status u redu brojki
    * (odluka vlasnika 29.11.2026). Za drugi status ne crta ništa.
    */
@@ -50,7 +50,7 @@ type Props = {
   opis?: boolean;
   /** Dete: na šta nalog čeka (`naStaSeCeka` iz `deca-pravila`). */
   naStaSeCeka?: NaStaSeCeka | null;
-  /** ZRNO korisnika je zamrznuto, odnosno član bez potvrde ga ne aktivira. */
+  /** ZRNO korisnika je zamrznuto, odnosno gost Kola ga ne aktivira. */
   zrno?: ZrnoPolozaj;
   /** Kartica korisnika: veza „Želim da me neko nazove". */
   vezaNazove?: boolean;
@@ -102,20 +102,12 @@ export default function OznakaStatusa({
 
   if (varijanta === "obaveze") {
     if (status !== "CLAN_BEZ_POTVRDE") return null;
-    // Iste obavezne rečenice kao u kartici (dokaz stvarnosti čl. 6 i 19), bez skraćivanja.
+    // Na Poznanstvima (odluka vlasnika 01.12.2026) bez spiska onoga što gost Kola ne
+    // može: ostaju rečenice na kojima stoji odbrana (ništa se ne plaća, uvodilac ne dobija
+    // ništa dok gost sam ne doprinese, pripadnost Kolu nije članstvo u Fondaciji). Pun
+    // spisak i dalje nosi `kartica` (Profil, Početna).
     return (
       <div className={`space-y-2 text-sm leading-relaxed text-white/90 ${className}`}>
-        <p className="font-semibold text-white">{t("bez_potvrde_ne_mozes")}</p>
-        <p className="text-white/80">
-          {t("bez_potvrde_takodje")}{" "}
-          {[
-            t("bez_potvrde_ne_spisak"),
-            t("bez_potvrde_ne_dete"),
-            t("bez_potvrde_ne_preporuka"),
-            t("bez_potvrde_ne_zrno"),
-          ].join(", ")}
-          .
-        </p>
         <p>{t("nista_se_ne_placa")}</p>
         <p>{t("uvodilac_ne_dobija")}</p>
         <p>{t("kolo_nije_clanstvo")}</p>
@@ -155,7 +147,7 @@ export default function OznakaStatusa({
         </div>
       )}
 
-      {/* Obavezne rečenice za člana bez potvrde (Pravilnik čl. 2, 28; Uslovi čl. 2;
+      {/* Obavezne rečenice za gosta Kola (Pravilnik čl. 2, 28; Uslovi čl. 2;
           dokaz stvarnosti čl. 6 i 19). Ne skraćuju se i ne sklanjaju iza „više". */}
       {status === "CLAN_BEZ_POTVRDE" && (
         <div className="mt-3 space-y-2 text-sm text-kolo-text">

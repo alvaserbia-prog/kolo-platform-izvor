@@ -25,7 +25,7 @@ export async function generateMetadata(): Promise<Metadata> {
  * Ruta je pod javnim prefiksom `/gazdinstva` (mapa je javna), pa sesiju
  * proverava sama. Maloletni nalog ne može biti član gazdinstva.
  *
- * Ko šta sme da prijavi zavisi od statusa (čl. 4): korisnik i član bez potvrde
+ * Ko šta sme da prijavi zavisi od statusa (čl. 4): korisnik i gost Kola
  * samo kao nosilac, bez članova; izvod iz Registra se ne prilaže (čl. 3 st. 3).
  * Forma to prikazuje; server (`smePrijaviti`) proverava isto.
  */

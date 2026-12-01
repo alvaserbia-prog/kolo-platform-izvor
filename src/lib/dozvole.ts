@@ -104,7 +104,7 @@ export function smeRaditiZaZadrugu(
 /**
  * Upis ishoda nadzora — čuvar Kola (dokaz stvarnosti čl. 23 st. 1: nadzornik je
  * svaki čuvar Kola; Uslovi čl. 15 st. 3). Čuvar je potvrđen i `NOSILAC_ZRNA`;
- * član bez potvrde sa ZRNOM ostaje REGULARNI, pa ovde ne prolazi.
+ * gost Kola sa ZRNOM ostaje REGULARNI, pa ovde ne prolazi.
  *
  * Admin bez statusa čuvara NE upisuje ishod (set 4.8.2) — za čitanje vidi
  * `mozeCitatiNadzor`.

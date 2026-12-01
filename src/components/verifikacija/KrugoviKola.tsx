@@ -7,10 +7,10 @@ import PokaziKodDugme from "./PokaziKodDugme";
 import { StanjeNaSpisku } from "./ZelimDaMeNekoNazove";
 
 /**
- * Krugovi Kola u zelenom zaglavlju stranice Potvrde (odluka vlasnika 29.11.2026).
+ * Krugovi Kola u zelenom zaglavlju stranice Poznanstva (ruta `/verifikacija`) (odluka vlasnika 29.11.2026).
  *
- * Gornji deo koncentričnih elipsi (kupola): spolja korisnici (ceo okvir), pa članovi
- * bez potvrde, članovi Kola, a u sredini, uz donju ivicu, čuvari Kola. Zlatni okvir
+ * Gornji deo koncentričnih elipsi (kupola): spolja kandidati Kola (ceo okvir), pa gosti
+ * Kola, članovi Kola, a u sredini, uz donju ivicu, čuvari Kola. Zlatni okvir
  * je uvek isti; tvoje mesto pokazuje samo zlatna strelica „Ti si ovde", levo od
  * teksta tvog kruga. Svi natpisi su tačno na sredini — strelica se prilagođava
  * prostoru, tekst se ne pomera. Klik na krug u polju ispod pokazuje kako se u njega
@@ -28,10 +28,11 @@ export type Krug = {
   kod: KodKruga;
   naziv: string;
   opis: string;
-  /** „Ko je to": šta taj krug znači (odluka vlasnika 29.11.2026). */
-  ko: string;
-  ulaz: string;
-  otvara: string;
+  /**
+   * Jedan objedinjen tekst kruga (odluka vlasnika 01.12.2026): ko je to, šta može i
+   * kako ide dalje — bez zasebnog „sledećeg koraka", bez nabrajanja sitnica i zabrana.
+   */
+  tekst: string;
 };
 
 /** Dugme sledećeg koraka: veza na stranicu, ili „Pokaži svoj kod" koji otvara kod u prozoru. */
@@ -218,22 +219,20 @@ export default function KrugoviKola({
   /** Od spoljnog ka centru: korisnik, bez_potvrde, clan, cuvar. */
   krugovi: Krug[];
   tvoj: KodKruga;
-  /** Šta je sledeći korak za tvoj krug; `null` kad nema ničeg novog (čuvar). */
+  /** Dugmad uz tvoj krug i, kad si na spisku za poziv, do kada će te zvati. */
   sledece: {
-    tekst: string;
     dugmad: Dugme[];
-    /** Već na spisku za poziv: umesto rečenice o sledećem koraku stoji do kada će ga zvati. */
     naSpisku?: { od: string; radiPotvrde: boolean; upisnikZrna: boolean } | null;
-  } | null;
+  };
   tekstovi: {
     oznaka: string;
     tiSiOvde: string;
     savet: string;
   };
-  /** Obavezne rečenice uz tvoj status (član bez potvrde) — stoje u polju tvog kruga. */
+  /** Obavezne rečenice uz tvoj status (gost Kola) — stoje u polju tvog kruga. */
   obaveze?: ReactNode;
 }) {
-  // Tvoj krug je otvoren od početka, sa sledećim korakom na kraju opisa; klik na drugi
+  // Tvoj krug je otvoren od početka; klik na drugi
   // krug pokazuje njega, a klik na tvoj krug vraća na tvoj (odluka vlasnika 29.11.2026).
   const [izabran, setIzabran] = useState<KodKruga>(tvoj);
   // Kad se status promeni (npr. korisnika uvedu dok mu je kod otvoren), polje se vraća
@@ -262,26 +261,19 @@ export default function KrugoviKola({
           // slovima: „ČLAN KOLA" bi glasilo „član KOLA".
           <div className="mx-auto max-w-prose text-center">
             <p className="text-xl font-bold text-white">{krug.naziv}</p>
-            {/* Za tvoj krug se ne ponavlja „ko je to" (piše već u crtežu) ni „kako se ulazi". */}
-            {!svoj && <p className="mt-2 text-sm leading-relaxed text-white/90">{krug.ko}</p>}
-            {!svoj && <p className="mt-2 text-sm leading-relaxed text-white/90">{krug.ulaz}</p>}
-            <p className="mt-2 text-sm leading-relaxed text-white/90">{krug.otvara}</p>
+            {/* Isti tekst vidi svako, i za svoj i za tuđi krug; uz svoj krug idu još
+                stanje na spisku za poziv i dugmad. */}
+            <p className="mt-2 text-sm leading-relaxed text-white/90">{krug.tekst}</p>
             {svoj && obaveze && <div className="mt-3 border-t border-white/15 pt-3">{obaveze}</div>}
-            {/* Sledeći korak je poslednji stav opisa tvog kruga, sa dugmadima — bez
-                zasebnog polja „Šta još možeš" (odluka vlasnika 29.11.2026). Veze „nazad
-                na svoj krug" nema: tvoj krug se vraća klikom na njega. */}
-            {svoj &&
-              sledece && (
+            {svoj && (
                 <>
-                  {sledece.naSpisku ? (
+                  {sledece.naSpisku && (
                     <StanjeNaSpisku
                       od={sledece.naSpisku.od}
                       radiPotvrde={sledece.naSpisku.radiPotvrde}
                       upisnikZrna={sledece.naSpisku.upisnikZrna}
                       className="mt-2 text-sm leading-relaxed text-white"
                     />
-                  ) : (
-                    <p className="mt-2 text-sm leading-relaxed text-white">{sledece.tekst}</p>
                   )}
                   {sledece.dugmad.length > 0 && (
                     // Na telefonu dugmad su pune širine, jedno ispod drugog.

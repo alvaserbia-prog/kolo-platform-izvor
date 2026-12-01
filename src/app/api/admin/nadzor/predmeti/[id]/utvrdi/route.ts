@@ -1,11 +1,11 @@
 /**
  * POST /api/admin/nadzor/predmeti/[id]/utvrdi
  *
- * Upravni odbor utvrđuje lažnu verifikaciju, lažnu potvrdu člana bez potvrde ili
+ * Upravni odbor utvrđuje lažnu verifikaciju, lažnu potvrdu gosta Kola ili
  * lažnu potvrdu postojanja deteta po nadzornom predmetu (Pravilnik o dokazu
  * stvarnosti čl. 32 st. 4, 33; set 4.8.2). Grana po meti predmeta:
  *  — verifikacija → `ponistiVerifikaciju` (verifikovani postaje korisnik, čl. 31);
- *  — potvrda člana → `ponistiPotvrduClana` (ostaje član bez potvrde, čl. 31 st. 3);
+ *  — potvrda člana → `ponistiPotvrduClana` (ostaje gost Kola, čl. 31 st. 3);
  *  — potvrda postojanja deteta → `ponistiPotvrduPostojanja` (deca čl. 13 st. 5).
  *
  * Telo: { nepostojeciNalog: boolean, beleska?: string }
@@ -168,9 +168,9 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
     await obavesti(potvrdaPala, {
       tip: "STATUS_PAO",
       kljuc: "notifikacije.status_pao_potvrda",
-      naslov: "Potvrda poništena — ponovo si član bez potvrde",
+      naslov: "Potvrda poništena — ponovo si gost Kola",
       tekst:
-        "Upravni odbor je utvrdio da je potvrda kojom si postao član Kola lažna, pa je poništena. Uvođenje u Kolo ti i dalje važi, pa si ponovo član bez potvrde. Upisano ZRNO ostaje, a aktivno prelazi u slobodno. Član Kola koji te lično zna može ponovo da te potvrdi.",
+        "Upravni odbor je utvrdio da je potvrda kojom si postao član Kola lažna, pa je poništena. Uvođenje u Kolo ti i dalje važi, pa si ponovo gost Kola. Upisano ZRNO ostaje, a aktivno prelazi u slobodno. Član Kola koji te lično zna može ponovo da te potvrdi.",
       link: "/verifikacija",
     });
   }

@@ -48,7 +48,7 @@ export default async function OsnivackiDoprinosPage() {
             redniBroj: true,
             udeoBrojilac: true,
             udeoImenilac: true,
-            // Pseudonim i napomena se korisniku koji nije u Kolu ni ne čitaju.
+            // Pseudonim i napomena se kandidatu Kola ni ne čitaju.
             napomena: saPseudonimom,
             user: saPseudonimom ? { select: { pseudonim: true } } : false,
           },

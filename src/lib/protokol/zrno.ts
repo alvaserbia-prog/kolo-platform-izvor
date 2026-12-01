@@ -183,7 +183,7 @@ export async function izvrsiZrnoOperacije(datum: Date) {
         });
 
         // Pravilnik čl. 22 st. 2–3, čl. 28 st. 3: član Kola upisom ZRNA postaje čuvar
-        // Kola; član bez potvrde upisom NE postaje čuvar (ostaje REGULARNI) i
+        // Kola; gost Kola upisom NE postaje čuvar (ostaje REGULARNI) i
         // ZRNO ne aktivira dok ne bude potvrđen (čl. 28 st. 3). Status piše samo
         // `preracunajStatusNaloga` (set 4.8.2) — ovde nema direktnog upisa
         // `tipKorisnika`.
@@ -274,7 +274,7 @@ export async function izvrsiZrnoOperacije(datum: Date) {
 
       if (z.akcija === "ZAKLJUCAJ") {
         // Aktivira samo čuvar Kola u trenutku izvršenja (Pravilnik čl. 23 st. 2,
-        // 28 st. 3, 29): član bez potvrde, korisnik kome je ZRNO zamrznuto
+        // 28 st. 3, 29): gost Kola, korisnik kome je ZRNO zamrznuto
         // i čuvar kome je u međuvremenu pala potvrda — odbija se.
         if (!smeAktiviratiZrno(statusUcesnika(z.user))) { await cancelStatus(z.id); continue; }
         if (st.slobodno < z.kolicina) { await cancelStatus(z.id); continue; }

@@ -1,8 +1,8 @@
 /**
- * Potvrda člana bez potvrde posle razgovora telefonom i spisak povezanih
+ * Potvrda gosta Kola posle razgovora telefonom i spisak povezanih
  * (Pravilnik o dokazu stvarnosti čl. 8, 11, 16, 17; set 4.8.3) — ČISTA pravila, bez Prisme.
  *
- *  - Čuvar Kola sme da potvrdi člana bez potvrde posle razgovora telefonom samo kad
+ *  - Čuvar Kola sme da potvrdi gosta Kola posle razgovora telefonom samo kad
  *    je ovaj u Kolu najmanje `DANA_U_KOLU_ZA_RAZGOVOR` dana, protiv njega nije
  *    usvojena prijava razmene ni prijava oglasa, i nije završen nadzorni predmet
  *    utvrđenjem lažne verifikacije (čl. 16 st. 1). Iste uslove ispunjava i ko traži
@@ -10,7 +10,7 @@
  *  - Svakome na spisku Fondacija obezbeđuje poziv u roku od `ROK_POZIVA_DANA` dana;
  *    upisnik ZRNA je prvi, a njemu u roku od `ROK_POZIVA_UPISNIKA_ZRNA_DANA` dana (čl. 11).
  *  - Spisak povezanih: jedan nivo naniže (koje je uveo dok je bio bez potvrde) i
- *    jedan naviše (ko je njega uveo), samo dok su još članovi bez potvrde (čl. 17).
+ *    jedan naviše (ko je njega uveo), samo dok su još gosti Kola (čl. 17).
  *    Potvrda uvodioca je izuzetak od čl. 28 i uvek je u nadzoru (čl. 17 st. 3).
  *
  * 🔴 Potvrda nikad ne nastupa automatski — svaka je lična odluka onoga ko potvrđuje.
@@ -99,8 +99,8 @@ export type Povezan = { userId: string; smer: "NANIZE" | "NAVISE" };
 
 /**
  * Spisak povezanih (čl. 17 st. 1) iz grafa: `uveo` su uvođenja koja je učesnik obavio
- * dok je bio član bez potvrde, `uvodilac` je onaj ko je njega uveo. Ostaju samo oni
- * koji su još članovi bez potvrde (`bezPotvrde`).
+ * dok je bio gost Kola, `uvodilac` je onaj ko je njega uveo. Ostaju samo oni
+ * koji su još gosti Kola (`bezPotvrde`).
  */
 export function spisakPovezanih(u: {
   uveo: string[];

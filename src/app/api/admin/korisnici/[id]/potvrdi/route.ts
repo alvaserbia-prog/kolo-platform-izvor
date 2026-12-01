@@ -1,5 +1,5 @@
 /**
- * POST /api/admin/korisnici/[id]/potvrdi — potvrda člana bez potvrde ODLUKOM
+ * POST /api/admin/korisnici/[id]/potvrdi — potvrda gosta Kola ODLUKOM
  * FONDACIJE (Pravilnik o dokazu stvarnosti čl. 5 st. 1 t. 4; Pravilnik čl. 28 st. 3).
  *
  * Telo: { obrazlozenje: string } — obavezno (dokaz stvarnosti čl. 5 st. 1 t. 4: po sopstvenoj odluci, uz obrazloženje).

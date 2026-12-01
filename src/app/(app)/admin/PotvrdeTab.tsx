@@ -2,7 +2,7 @@
 
 /**
  * Potvrde — POEN po potvrdi koji čeka trag stvarnog učešća (dokaz stvarnosti čl. 19),
- * i potvrda člana bez potvrde odlukom Fondacije (čl. 5 st. 1 t. 4, set 4.8.2).
+ * i potvrda gosta Kola odlukom Fondacije (čl. 5 st. 1 t. 4, set 4.8.2).
  *
  * 🔴 Postupak Fondacije za potvrdu postojanja deteta (`PotvrdeDetetaFondacija`) je
  * ukinut setom 4.8.2 — postojanje deteta potvrđuje član Kola (deca čl. 13).
@@ -86,7 +86,7 @@ type NadzorPregled = {
 };
 
 /**
- * Potvrda člana bez potvrde odlukom Fondacije (dokaz stvarnosti čl. 5 st. 1 t. 4;
+ * Potvrda gosta Kola odlukom Fondacije (dokaz stvarnosti čl. 5 st. 1 t. 4;
  * Pravilnik čl. 28 st. 3). Samo superadmin, uz obavezno obrazloženje sa pozivom na
  * odluku o merilima. Ne nosi POEN, ne podleže nadzoru; trag ide u audit.
  */
@@ -350,7 +350,7 @@ export default function PotvrdeTab({ jeSuperadmin, onDone }: { jeSuperadmin: boo
     <div className="space-y-8">
       {greska && <Obavestenje vrsta="greska">{greska}</Obavestenje>}
 
-      {/* ── Potvrda člana bez potvrde odlukom Fondacije (čl. 5 st. 1 t. 4) ────── */}
+      {/* ── Potvrda gosta Kola odlukom Fondacije (čl. 5 st. 1 t. 4) ────── */}
       {jeSuperadmin && <PotvrdaOdlukomFondacije onDone={onDone} />}
 
       {/* ── Mogući višestruki nalozi (dokaz stvarnosti čl. 13, 14; set 4.8.4) ── */}

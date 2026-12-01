@@ -204,7 +204,7 @@ export default function SistemKlijent({
     return skup.size;
   }, [clanovi]);
 
-  // Napredak do prve zadruge: mesto sa najviše učesnika (član bez potvrde, član
+  // Napredak do prve zadruge: mesto sa najviše učesnika (gost Kola, član
   // Kola, čuvar, osnivač — isti broj kao na kartici lokacije i `/zadruge`).
   const najviseUMestu = useMemo(() => {
     const po = new Map<string, number>();

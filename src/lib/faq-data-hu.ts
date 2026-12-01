@@ -21,7 +21,7 @@ export const FAQ_SEKCIJE_HU: FaqSekcija[] = [
         pitanje: `Senkit sem ismerek a Kolóban — megerősíthet engem bárki?`,
         odgovor: `Igen. A Kolóba egy ember vezet be, az ismeretségnek pedig még létre kell jönnie.
 
-Válaszd a menüben a „Szeretném, ha felhívna valaki” lehetőséget. Megadod a településedet, pár szót magadról, hogy mikor vagy elérhető, és a telefonszámodat. Egy Kolo-tag legkésőbb hét napon belül felhív, és látni fogja a nevedet, ha meg van adva, és a számodat. Ha a beszélgetés után úgy ítéli meg, hogy felelősséget tud vállalni érted, bevezet a Kolóba, és megerősítés nélküli tag leszel. A beszélgetés erre nem kötelezi. Hogy ki látja a számodat, és mit rögzítünk közben, azt a Magánélet és kilépés szakasz írja le.
+Válaszd a menüben a „Szeretném, ha felhívna valaki” lehetőséget. Megadod a településedet, pár szót magadról, hogy mikor vagy elérhető, és a telefonszámodat. Egy Kolo-tag legkésőbb hét napon belül felhív, és látni fogja a nevedet, ha meg van adva, és a számodat. Ha a beszélgetés után úgy ítéli meg, hogy felelősséget tud vállalni érted, bevezet a Kolóba, és Kolo-vendég leszel. A beszélgetés erre nem kötelezi. Hogy ki látja a számodat, és mit rögzítünk közben, azt a Magánélet és kilépés szakasz írja le.
 
 Az Alapítvány akkor is felajánlja a listát, ha nyilvánosan legalább 5000 dinárt adományozol egy összegben egy olyan, a nevedre szóló számláról, amely nem kapcsolódik másik fiókhoz, ha a bejelentésed alapján pénzbeli pártfogás érkezik hozzá, vagy ha gazdaságvezetőként bejelentesz egy gazdaságot. A telefonszámodat és a hozzájárulásodat ilyenkor magad adod meg. Sem a befizetés, sem a bejelentés nem erősíti meg a valóságot, az adomány, a pártfogás és az utánuk járó POEN pedig nem függ a hívástól.
 
@@ -101,7 +101,7 @@ Ha ezek közül bármivel találkozol: ne adj ki adatokat, ne kattints a linkre,
 
 Ezért csak akkor írd át a POEN-t, amikor megkaptad az árut vagy a szolgáltatást. Ez az egyetlen szabály, amely valóban megvéd.
 
-Mit jelentenek a jelölések. Kolo-tag az, akinek a valódiságát olyasvalaki erősítette meg, aki személyesen ismeri — neked ismeretlen, de a hálózatnak nem. A megerősítés nélküli tagot bevezették a Kolóba, de még nem erősítette meg egy őt személyesen ismerő Kolo-tag. Mindkettőért felel valaki: aki megerősítette, illetve aki bevezette. A felhasználó még nincs a Kolóban, és a hirdetésén jelölés mutatja, hogy a hirdető nincs a megerősítési láncban.
+Mit jelentenek a jelölések. Kolo-tag az, akinek a valódiságát olyasvalaki erősítette meg, aki személyesen ismeri — neked ismeretlen, de a hálózatnak nem. A Kolo-vendéget bevezették a Kolóba, de még nem erősítette meg egy őt személyesen ismerő Kolo-tag. Mindkettőért felel valaki: aki megerősítette, illetve aki bevezette. A felhasználó még nincs a Kolóban, és a hirdetésén jelölés mutatja, hogy a hirdető nincs az ismeretségi láncban.
 
 Mi szól melletted. A rendszer tartósan emlékszik. A nyilvántartás minden frissítése álnév alatt rögzítve marad és látható a résztvevők számára; a rossz viselkedés nem törlődik a fiókról.
 
@@ -114,13 +114,13 @@ A legjobb, ha személyesen találkoztok, és a cserét szemtől szemben bonyolí
       {
         id: 83,
         pitanje: `Hány hirdetést adhatok fel, mielőtt belépek a Kolóba?`,
-        odgovor: `Annyit, amennyit akarsz, ajánlatot és keresést is. Az első hirdetés, amellyel kínálsz valamit, 1.000 POEN-t hoz neked: a hirdetés azonnal fent van a Piacon, a POEN pedig akkor rögzül, amikor az Alapítvány jóváhagyja. Amíg felhasználó vagy, a hirdetésed jelölése mutatja, hogy a hirdető még nincs a megerősítési láncban.
+        odgovor: `Annyit, amennyit akarsz, ajánlatot és keresést is. Az első hirdetés, amellyel kínálsz valamit, 1.000 POEN-t hoz neked: a hirdetés azonnal fent van a Piacon, a POEN pedig akkor rögzül, amikor az Alapítvány jóváhagyja. Amíg felhasználó vagy, a hirdetésed jelölése mutatja, hogy a hirdető még nincs az ismeretségi láncban.
 
 Minden hirdetésnek címet, leírást, fényképet, kategóriát és helységet kell tartalmaznia. Előírt legkisebb hossz nincs — annyit írj, amennyi kell ahhoz, hogy az ember megértse, mit kínálsz.
 
 A Kolóba való belépés előtt is írsz a Beszélgetőben, válaszolsz azoknak, akik megkeresnek, kapsz és átírsz POEN-t, utalványokat veszel fel, és magad is írsz egy hirdetőnek a hirdetése kapcsán, naponta legfeljebb három új beszélgetésben.
 
-Amikor belépsz a Kolóba, akár megerősítés nélküli tagként is, megnyílik előtted:
+Amikor belépsz a Kolóba, akár Kolo-vendégként is, megnyílik előtted:
 
 • beszélgetés bármely felhasználóval, napi korlát nélkül
 
@@ -139,11 +139,11 @@ A Kolo-tagként kapott megerősítés ehhez hozzáadja mások megerősítését,
       {
         id: 7,
         pitanje: `Hogyan lépek be a Kolóba, és mit nyerek vele?`,
-        odgovor: `A Kolóba lépés nem kötelező: nélküle is feladsz hirdetéseket, írsz a Beszélgetőben, POEN-t vezetsz át és utalványokat veszel fel. A Kolo azt nyitja meg, amihez az kell, hogy a fiók mögött ismert ember álljon.
+        odgovor: `A Kolóba lépés nem kötelező: Kolo-jelöltként is feladsz hirdetéseket, írsz a Beszélgetőben, POEN-t vezetsz át és utalványokat veszel fel. A Kolo azt nyitja meg, amihez az kell, hogy a fiók mögött ismert ember álljon.
 
-Kétféleképpen lehet belépni. Egy Kolo-tag, aki személyesen ismer, megerősíti, hogy valós személy vagy, és Kolo-taggá válsz. Vagy bevezet egy ismerős, akit szintén bevezettek, illetve egy Kolo-tag telefonos beszélgetés után, és ekkor megerősítés nélküli tag vagy. Mindkét esetben megmutatod vagy lediktálod a kódodat. Dokumentumokat nem kérünk.
+Kétféleképpen lehet belépni. Egy Kolo-tag, aki személyesen ismer, megerősíti, hogy valós személy vagy, és Kolo-taggá válsz. Vagy bevezet egy ismerős, akit szintén bevezettek, illetve egy Kolo-tag telefonos beszélgetés után, és ekkor Kolo-vendég vagy. Mindkét esetben megmutatod vagy lediktálod a kódodat. Dokumentumokat nem kérünk.
 
-A megerősítés nélküli tagot később egy Kolo-tag erősíti meg, aki személyesen ismeri. Ha nincs ilyen, 30 nap Kolóban töltött idő után, ha megfelel a feltételeknek, választhatja a „Szeretném, ha felhívna valaki a megerősítés miatt” lehetőséget, és a beszélgetés után egy Kolo-őrző erősíti meg. Amikor Kolo-tag leszel, megkapod azok listáját, akiket bevezettél, és azét, aki téged bevezetett, és onnan megerősíted azokat, akiket személyesen ismersz.
+A Kolo-vendéget később egy Kolo-tag erősíti meg, aki személyesen ismeri, vagy aki a csere során találkozott vele. Amikor cseréltek, a Kolo-tag értesítést kap, és az Ismeretségek oldalon megjelöli: „Ismerjük egymást”; a csere önmagában senkit sem erősít meg. Ha nincs ilyen, 30 nap Kolóban töltött idő után, ha megfelel a feltételeknek, választhatja a „Szeretném, ha felhívna valaki a megerősítés miatt” lehetőséget, és a beszélgetés után egy Kolo-őrző erősíti meg. Amikor Kolo-tag leszel, megkapod azok listáját, akiket bevezettél, és azét, aki téged bevezetett, és onnan megerősíted azokat, akiket személyesen ismersz.
 
 A belépés megnyitja a hirdetések elérhetőségeit, a napi korlát nélküli beszélgetést, a programokat, a szövetkezetet, a beszerzéseket és a ZRNO bejegyzését. Neked és annak, aki megerősített vagy bevezetett, 1000-1000 POEN-t jegyzünk fel, amelyet akkor tartunk nyilván, amikor megteszed az első hozzájárulásodat.`,
       },
@@ -162,7 +162,7 @@ A belépés megnyitja a hirdetések elérhetőségeit, a napi korlát nélküli 
         pitanje: `Mi történik, ha az, aki megerősített, távozik, vagy kiderül, hogy a megerősítés hamis?`,
         odgovor: `Ha az, aki megerősített vagy bevezetett, megszünteti a fiókját, a helyzeted és a POEN-ed megmarad. Csak a megállapított hamisság törli őket, ezt pedig személyenként ítélik meg, és nem terjed át azokra, akiket az a személy erősített meg.
 
-Akinek a Kolóba lépését törlik, felhasználó lesz: a fiók megmarad, és a Kolóba ismét bevezetheti vagy megerősítheti valaki, aki személyesen ismeri. Akinek csak a megerősítését törlik, megerősítés nélküli tag marad.
+Akinek a Kolóba lépését törlik, felhasználó lesz: a fiók megmarad, és a Kolóba ismét bevezetheti vagy megerősítheti valaki, aki személyesen ismeri. Akinek csak a megerősítését törlik, Kolo-vendég marad.
 
 Aki olyasvalakit erősít meg vagy vezet be, aki nem valós személy, elveszíti ezt az 1000 POEN-t akkor is, ha már elköltötte, így a bejegyzése mínuszba kerül. A hamis megerősítés a Felhasználási feltételek súlyos megsértése, és rendszerint kizárással jár.`,
       },
@@ -197,7 +197,7 @@ Az álnév latin betűket, számjegyeket és a _ . - jeleket tartalmazhatja, sz�
 
 A korábban megosztott linkek továbbra is működnek: a régi cím a változtatás után is a profilodra vezet, az elhagyott álnevet pedig más nem veheti fel, különben egy már megosztott link csendben egy másik személyhez vezetne.
 
-Maga a fiók ezzel nem változik: a megerősítési lánc, a helyzeted a Kolóban és a hozzájárulások nyilvántartása ugyanaz marad, mert csak a név változott, amelyen látnak.`,
+Maga a fiók ezzel nem változik: az ismeretségi lánc, a helyzeted a Kolóban és a hozzájárulások nyilvántartása ugyanaz marad, mert csak a név változott, amelyen látnak.`,
       },
     ],
   },
@@ -230,7 +230,7 @@ Megjegyzés: ez a Piacon zajló cserére vonatkozik. A közösségi feladatok (o
       {
         id: 41,
         pitanje: `Nyilvánosan látható-e a hirdetésem a Piacon?`,
-        odgovor: `Igen. A hirdetés tartalma (leírás, összeg POEN-ben, helyszín és az álneved) minden látogató számára látható, a nem regisztráltaknak is, hogy a csere elérhető és könnyen megtalálható legyen. Amíg nem vagy a Kolóban, a hirdetésen látható jelölés is mutatja, hogy a hirdető még nincs a megerősítési láncban.
+        odgovor: `Igen. A hirdetés tartalma (leírás, összeg POEN-ben, helyszín és az álneved) minden látogató számára látható, a nem regisztráltaknak is, hogy a csere elérhető és könnyen megtalálható legyen. Amíg nem vagy a Kolóban, a hirdetésen látható jelölés is mutatja, hogy a hirdető még nincs az ismeretségi láncban.
 
 Ami nem nyilvános: a telefonos elérhetőségedet csak a résztvevők látják. A hirdetés kapcsán bárki írhat neked, akinek fiókja van; aki még nincs a Kolóban, naponta legfeljebb három új beszélgetésben. A nem regisztráltak számára az álneved a hirdetésen nem vezet a profilodra, a felhasználók számára pedig csak a szűkített profilodra vezet, a tranzakciók előzményei nélkül.`,
       },
@@ -298,7 +298,7 @@ A lejárat nincs örökre kizárva: a POEN „öregedésének” mechanizmusa, a
 
 Hogyan szerezhető. ZRNO-t a már meglévő POEN-nel jegyzel. Hogy egy ZRNO-hoz hány POEN szükséges, azt az együttható mutatja. A ZRNO-t le is írhatod.
 
-Ki jegyezhet. ZRNO-t résztvevő jegyez: a Kolo-tag és a megerősítés nélküli tag. A Kolo-tag a jegyzéssel Kolo-őrzővé válik. A megerősítés nélküli tag jegyezhet ZRNO-t és leírhatja a szabad ZRNO-t, de a jegyzéssel nem válik Kolo-őrzővé: a ZRNO-t nem aktiválja, nincs szavazata, és nem ruházza át, amíg meg nem erősíti egy Kolo-tag. Az a Kolo-őrző, akinek megszűnik a helye a Kolóban, felhasználóvá válik, és megtartja a jegyzett ZRNO-t, de befagyasztva: nem aktiválja, nem írja le és nem ruházza át a szavazatát, amíg újra meg nem erősítik. Ha csak a megerősítése szűnik meg, a Kolóba való bevezetése pedig érvényes, megerősítés nélküli taggá válik, az aktív ZRNO pedig szabaddá válik.
+Ki jegyezhet. ZRNO-t résztvevő jegyez: a Kolo-tag és a Kolo-vendég. A Kolo-tag a jegyzéssel Kolo-őrzővé válik. A Kolo-vendég jegyezhet ZRNO-t és leírhatja a szabad ZRNO-t, de a jegyzéssel nem válik Kolo-őrzővé: a ZRNO-t nem aktiválja, nincs szavazata, és nem ruházza át, amíg meg nem erősíti egy Kolo-tag. Az a Kolo-őrző, akinek megszűnik a helye a Kolóban, felhasználóvá válik, és megtartja a jegyzett ZRNO-t, de befagyasztva: nem aktiválja, nem írja le és nem ruházza át a szavazatát, amíg újra meg nem erősítik. Ha csak a megerősítése szűnik meg, a Kolóba való bevezetése pedig érvényes, Kolo-vendéggé válik, az aktív ZRNO pedig szabaddá válik.
 
 Hogyan ad szavazatot. Csak a Kolo-őrző aktiválja (zárolja) a jegyzett ZRNO-t, és csak az aktív ZRNO hordoz szavazóerőt. A szavazatot csak Kolo-őrző ruházhatja át, és csak egy másik Kolo-őrzőre. A szavazat nem lineárisan nő: a szavazatok száma az aktív ZRNO-k számának négyzetgyöke, így akinek százszor több ZRNO-ja van, annak tízszer több szavazata van, nem százszor. Így senki sem veheti át a döntéshozatalt felhalmozással.
 
@@ -375,7 +375,7 @@ A farmolásnak nincs értelme:
 
 • Aki olyasvalakit erősít meg vagy vezet be, aki nem valós személy, elveszíti ezt az 1000 POEN-t, a hamis megerősítés pedig rendszerint kizárással jár.
 
-• Ugyanaz a személy nem hoz kétszer bejegyzést: amikor egy megerősítés nélküli tagot később egy Kolo-tag megerősít, új POEN nem kerül bejegyzésre.`,
+• Ugyanaz a személy nem hoz kétszer bejegyzést: amikor egy Kolo-vendéget később egy Kolo-tag megerősít, új POEN nem kerül bejegyzésre.`,
       },
       {
         id: 54,
@@ -457,9 +457,9 @@ A jóváhagyott gazdaságok megjelennek a helyi termelők térképén, így mind
         pitanje: `Szerepelnem kell a mezőgazdasági termelők nyilvántartásában?`,
         odgovor: `Nem. A mezőgazdasági termelők nyilvántartásába való bejegyzés nem feltétel. Ha van kerted, gyümölcsösöd, tyúkjaid, kaptáraid, vagy házi ételt készítesz és kínálsz másoknak, a gazdaság akkor is bejelenthető, ha nincs bejegyezve. A feltételek ugyanazok a bejegyzett és a be nem jegyzett gazdaságra, és nyilvántartási kivonatot nem kell csatolni.
 
-Gazdaságot bármely nagykorú felhasználó bejelenthet. Kolo-tag gazdaságvezetőként vagy tagként jelenti be, más tagokkal együtt. Megerősítés nélküli tag vagy felhasználó csak gazdaságvezetőként jelentheti be, más tagok nélkül; felhasználónak a bejelentés megnyitja az utat azok listájára, akik szeretnék, ha valaki felhívná őket (a telefonszámot és a listához szükséges hozzájárulást külön adja meg). Amikor egy Kolo-tag a listáról felhívja, ugyanez a beszélgetés a gazdaság jóváhagyásához is számít. Amikor egy Kolo-tag megerősít, a gazdaság tagokat is fogadhat.
+Gazdaságot bármely nagykorú felhasználó bejelenthet. Kolo-tag gazdaságvezetőként vagy tagként jelenti be, más tagokkal együtt. Kolo-vendég vagy felhasználó csak gazdaságvezetőként jelentheti be, más tagok nélkül; felhasználónak a bejelentés megnyitja az utat azok listájára, akik szeretnék, ha valaki felhívná őket (a telefonszámot és a listához szükséges hozzájárulást külön adja meg). Amikor egy Kolo-tag a listáról felhívja, ugyanez a beszélgetés a gazdaság jóváhagyásához is számít. Amikor egy Kolo-tag megerősít, a gazdaság tagokat is fogadhat.
 
-Ha a gazdaság be van jegyezve, a bejelentésbe beírod a mezőgazdasági termelő nyilvántartási számát (BPG). Nyilvántartási kivonatot nem kell csatolni. A gazdaság jóváhagyása nem erősíti meg a gazdaságvezető valóságát; az csak a megerősítési láncban erősíthető meg. Az Alapítvány a nyilvántartásban szereplő adatokat nem ellenőrzi, egyébként pedig a nyilatkozatodra támaszkodik. A BPG-t más felhasználók nem látják.
+Ha a gazdaság be van jegyezve, a bejelentésbe beírod a mezőgazdasági termelő nyilvántartási számát (BPG). Nyilvántartási kivonatot nem kell csatolni. A gazdaság jóváhagyása nem erősíti meg a gazdaságvezető valóságát; az csak az ismeretségi láncban erősíthető meg. Az Alapítvány a nyilvántartásban szereplő adatokat nem ellenőrzi, egyébként pedig a nyilatkozatodra támaszkodik. A BPG-t más felhasználók nem látják.
 
 A nyilvántartásba vétel megnyitja a gazdaság előtt az utat az állami támogatások, vásárok és vidékfejlesztési programok felé, ezért érdemes megfontolni. Ez a gazdaság döntése.`,
       },
@@ -479,11 +479,11 @@ Jóváhagyás előtt az Alapítvány beszél a gazdával, telefonon vagy személ
         pitanje: `Ki lehet a gazdaság tagja?`,
         odgovor: `A gazdaság tagja olyan nagykorú felhasználó, aki állandóan vagy időnként a gazdaságban dolgozik. A gazdaságot a gazda vagy a gazdaság tagja jelentheti be.
 
-A gazdaság akkor vehet fel tagokat, ha Kolo-tag jelentette be. A felhasználó vagy megerősítés nélküli tag által bejelentett gazdaság csak akkor vesz fel tagokat, amikor a bejelentőt megerősíti egy őt személyesen ismerő Kolo-tag, illetve az Alapítvány.
+A gazdaság akkor vehet fel tagokat, ha Kolo-tag jelentette be. A felhasználó vagy Kolo-vendég által bejelentett gazdaság csak akkor vesz fel tagokat, amikor a bejelentőt megerősíti egy őt személyesen ismerő Kolo-tag, illetve az Alapítvány.
 
 Tagokat a gazdaság minden olyan tagja meghívhat, aki Kolo-tag, mégpedig olyan embereket, akiket személyesen ismer, az álnevük beírásával; a meghívottért az felel, aki meghívta. A meghívott a meghívás elfogadásával csatlakozik, nyilatkozva arról, hogy a gazdaságban dolgozik, és megadva a vezeték- és utónevét. A csatlakozást akkor hagyják jóvá, ha a meghívott Kolo-tag; ha nem az, megerősíti az, aki meghívta, vagy egy másik Kolo-tag, aki személyesen ismeri. Ha a gazdaságot már jóváhagyták, minden új csatlakozást az Alapítvány néz át.
 
-A gazdaságot a platformon egyenlő módon irányítja a gazdaság minden tagja, aki Kolo-tag, és ugyanígy irányítja az a bejelentő is, aki felhasználó vagy megerősítés nélküli tag. Az a tag, akinek megszűnik a megerősítése, elveszíti az irányítási és meghívási jogot, amíg újra meg nem erősítik; a gazdaság tovább működik, tagságához és hozzájárulásához pedig nem nyúlnak. Az adatok pontosságáról szóló nyilatkozatért egy személy felel: a bejegyzett gazdaság gazdája, illetve a nyilvántartáson kívüli gazdaságnál a bejelentő. Ha a bejegyzett gazdaságot egy tag jelentette be, a gazda a csatlakozáskor átveszi a nyilatkozatot.
+A gazdaságot a platformon egyenlő módon irányítja a gazdaság minden tagja, aki Kolo-tag, és ugyanígy irányítja az a bejelentő is, aki felhasználó vagy Kolo-vendég. Az a tag, akinek megszűnik a megerősítése, elveszíti az irányítási és meghívási jogot, amíg újra meg nem erősítik; a gazdaság tovább működik, tagságához és hozzájárulásához pedig nem nyúlnak. Az adatok pontosságáról szóló nyilatkozatért egy személy felel: a bejegyzett gazdaság gazdája, illetve a nyilvántartáson kívüli gazdaságnál a bejelentő. Ha a bejegyzett gazdaságot egy tag jelentette be, a gazda a csatlakozáskor átveszi a nyilatkozatot.
 
 Egy személy csak egy gazdaság tagja lehet. Kiskorú fiók nem lehet gazdaság tagja, és nem hívható meg.`,
       },
@@ -537,7 +537,7 @@ A szövetkezetet a tagjai irányítják, a törvényben és a szövetkezeti szab
       {
         id: 112,
         pitanje: `Hogyan alakul szövetkezet a településemen?`,
-        odgovor: `A település első szövetkezete akkor jegyezhető be a rendszerbe, amikor abban a településen legalább 50 résztvevő van, Kolo-tagok és megerősítés nélküli tagok. Alapításában az Alapítvány szervezési és szakmai támogatással vesz részt. A településed előrehaladását a Szövetkezetek oldalon látod.
+        odgovor: `A település első szövetkezete akkor jegyezhető be a rendszerbe, amikor abban a településen legalább 50 résztvevő van, Kolo-tagok és Kolo-vendégek. Alapításában az Alapítvány szervezési és szakmai támogatással vesz részt. A településed előrehaladását a Szövetkezetek oldalon látod.
 
 Ha a településen már működik szövetkezet, minden további a résztvevők kezdeményezésére jegyezhető be a rendszerbe, legalább öt szövetkezeti taggal; az 50 résztvevőre vonatkozó feltétel rá nem vonatkozik.
 
@@ -546,7 +546,7 @@ Mindkét esetben a szövetkezetet először a szövetkezetekről szóló törvé
       {
         id: 113,
         pitanje: `Ki lehet szövetkezeti tag?`,
-        odgovor: `Szövetkezeti tag kizárólag résztvevő lehet, Kolo-tag vagy megerősítés nélküli tag, akit a szövetkezet a saját szabályai szerint felvett a tagjai közé. Kiskorú fiók nem kapcsolható szövetkezethez, és egy személy csak egy szövetkezetben lehet szövetkezeti tag.
+        odgovor: `Szövetkezeti tag kizárólag résztvevő lehet, Kolo-tag vagy Kolo-vendég, akit a szövetkezet a saját szabályai szerint felvett a tagjai közé. Kiskorú fiók nem kapcsolható szövetkezethez, és egy személy csak egy szövetkezetben lehet szövetkezeti tag.
 
 A szövetkezet a vezeték- és utónevedet és az álnevedet csak akkor adja át az Alapítványnak, ha ehhez hozzájárultál. A vezeték- és utónév a személyazonossági nyilvántartásba kerül, és a többi felhasználónak nem jelenik meg.
 
@@ -597,7 +597,7 @@ A szociális programok azokat a csoportokat fedik le, amelyek részvétele a kö
 
 Rajtuk kívül a Programokhoz tartoznak a hozzájárulások is: a platform tartalmához való hozzájárulás (az első hirdetés és a gazdaság), az működési hozzájárulás (munka a közös jóért közzétett feladatokon keresztül) és a gyerekhozzájárulás (a gyerekek részvétele a gyermektérben, lásd a „Gyerekek és szülők” szakaszt). Mindegyiket külön kérdés magyarázza.
 
-A szociális programokra a résztvevők jelentkezhetnek, a megerősítés nélküli tag is. Kiskorú felhasználó nem jogosult támogatási programokra. A feltételek teljesülését a jóváhagyás előtt egy Kolo-tag erősíti meg, aki személyesen ismer, illetve az Alapítvány.`,
+A szociális programokra a résztvevők jelentkezhetnek, a Kolo-vendég is. Kiskorú felhasználó nem jogosult támogatási programokra. A feltételek teljesülését a jóváhagyás előtt egy Kolo-tag erősíti meg, aki személyesen ismer, illetve az Alapítvány.`,
       },
       {
         id: 17,
@@ -659,7 +659,7 @@ A jelentkezés ugyanazok szerint a szabályok szerint történik, mint a többi 
 
 Az adatokat a platformon egy űrlapba írod be: az Anyák támogatásánál például csak minden gyerek születési dátumát. A neked rögzülő összeg a gyerekek számától és életkorától függ.
 
-A feltételek teljesülését ezután, a beírt adatokba való betekintés nélkül egy Kolo-tag erősíti meg, aki személyesen ismer: aki megerősített, vagy egy másik Kolo-tag, aki ismer. Az a Kolo-tag, aki telefonos beszélgetés után vezetett be a Kolóba vagy erősített meg, valamint a megerősítés nélküli tag erre nem jogosult; ha ilyen Kolo-tag nincs, a feltételek teljesülését az Alapítvány állapítja meg. A kérelmet ezután az Alapítvány hagyja jóvá. A beírt adatok nem nyilvánosak: csak az látja őket, aki a kérelmet feldolgozza. Érzékeny adatokról van szó, ezért csak a kifejezett hozzájárulásoddal kezelik őket, a hozzájárulást pedig bármikor visszavonhatod — ekkor a POEN automatikus bejegyzése is megszűnik.
+A feltételek teljesülését ezután, a beírt adatokba való betekintés nélkül egy Kolo-tag erősíti meg, aki személyesen ismer: aki megerősített, vagy egy másik Kolo-tag, aki ismer. Az a Kolo-tag, aki telefonos beszélgetés után vezetett be a Kolóba vagy erősített meg, valamint a Kolo-vendég erre nem jogosult; ha ilyen Kolo-tag nincs, a feltételek teljesülését az Alapítvány állapítja meg. A kérelmet ezután az Alapítvány hagyja jóvá. A beírt adatok nem nyilvánosak: csak az látja őket, aki a kérelmet feldolgozza. Érzékeny adatokról van szó, ezért csak a kifejezett hozzájárulásoddal kezelik őket, a hozzájárulást pedig bármikor visszavonhatod — ekkor a POEN automatikus bejegyzése is megszűnik.
 
 Az egyes csoportok jogállásának megerősítésére vonatkozó részletes feltételeket a honlapon közzétett, Támogatási programokról szóló szabályzat határozza meg.`,
       },
@@ -686,7 +686,7 @@ A csere önmagában nem jegyez be új POEN-t: amikor valakinek átírsz POEN-t, 
         pitanje: `Hogyan működik a működési hozzájárulás?`,
         odgovor: `Az működési hozzájárulás a közös jóért végzett munkát rögzíti, amely egyébként láthatatlan maradna: önkéntességet, idősekről való gondoskodást, közös tevékenységekben végzett munkát, alkotó hozzájárulásokat.
 
-Minden egy közzétett feladaton keresztül történik: valaki közzéteszi, egy résztvevő (Kolo-tag vagy megerősítés nélküli tag) jelentkezik és elvégzi, a teljesítést megerősítik, és csak ekkor jegyez be a Protokoll POEN-t. A kezdeti szakaszban a feladatokat az Alapítvány teszi közzé, és a teljesítést is ő erősíti meg; a közösségi irányítás aktiválása után a feladatokat a Felső Kolo és a Kolo-őrzők is közzéteszik, a teljesítést pedig a Kolo-őrzők erősítik meg.
+Minden egy közzétett feladaton keresztül történik: valaki közzéteszi, egy résztvevő (Kolo-tag vagy Kolo-vendég) jelentkezik és elvégzi, a teljesítést megerősítik, és csak ekkor jegyez be a Protokoll POEN-t. A kezdeti szakaszban a feladatokat az Alapítvány teszi közzé, és a teljesítést is ő erősíti meg; a közösségi irányítás aktiválása után a feladatokat a Felső Kolo és a Kolo-őrzők is közzéteszik, a teljesítést pedig a Kolo-őrzők erősítik meg.
 
 Nincs óradíj. A feladat mellett javasolt POEN áll, de ez súlyozási tájékoztató, nem ár — a ténylegesen bejegyzett összeg attól függ, hány hozzájárulás osztozik aznap a közös napi kereten, így az összegek arányosan oszlanak el.`,
       },
@@ -761,9 +761,9 @@ A lépés visszafordíthatatlan. A fiók a tizennyolcadik születésnapon magát
 
 2. Vedd át a gyereket, és jelentsd ki, hogy a tiéd. A fiók ezzel szülős gyermek lesz: a gyerek a barátainak ír, iskolát választ és látja a hirdetéseket, de nem ad fel hirdetést, és nem ír át POEN-t, veled sem.
 
-3. Erősítsen meg egy Kolo-tag, aki személyesen ismer. Ha a Kolóba egy még meg nem erősített ismerősöd, vagy egy Kolo-tag telefonos beszélgetés után vezetett be, megerősítés nélküli tag vagy, és a gyereked ezzel még nem válik Kolo-gyermekké.
+3. Erősítsen meg egy Kolo-tag, aki személyesen ismer. Ha a Kolóba egy még meg nem erősített ismerősöd, vagy egy Kolo-tag telefonos beszélgetés után vezetett be, Kolo-vendég vagy, és a gyereked ezzel még nem válik Kolo-gyermekké.
 
-4. Kérd annak megerősítését, hogy van gyereked. Kolo-tagként a kérést minden gyerekre külön küldöd el. A Kolo-tagok látják a Megerősítések oldalon, az álneveddel és a gyerekről szóló adatok nélkül, és egy Kolo-tag erősíti meg, aki személyesen ismer. Ugyanannak a gyereknek a másik szülője nem adhat megerősítést, és a megerősítés nélküli tag sem. A kérésnek nincs határideje, és senkinek sem hoz POEN-t. Ha a megerősítés nem érkezik meg, semmit sem vesznek el tőled: a helyzeted és a nyilvántartásod megmarad, a gyerek fiókja pedig szülős gyermek marad.
+4. Kérd annak megerősítését, hogy van gyereked. Kolo-tagként a kérést minden gyerekre külön küldöd el. A Kolo-tagok látják az Ismeretségek oldalon, az álneveddel és a gyerekről szóló adatok nélkül, és egy Kolo-tag erősíti meg, aki személyesen ismer. Ugyanannak a gyereknek a másik szülője nem adhat megerősítést, és a Kolo-vendég sem. A kérésnek nincs határideje, és senkinek sem hoz POEN-t. Ha a megerősítés nem érkezik meg, semmit sem vesznek el tőled: a helyzeted és a nyilvántartásod megmarad, a gyerek fiókja pedig szülős gyermek marad.
 
 Amikor a gyerek létezését megerősítették, a fiók Kolo-gyermekké válik: hirdetések, átírások és barátságokból származó POEN. A barátságok közben is létrejönnek és rögzülnek, az utánuk járó POEN pedig akkor rögzül, amikor mindkét gyerek Kolo-gyermek.`,
       },
@@ -881,9 +881,9 @@ Ha a gyerekek később újra barátságot kötnek, a POEN újra rögzül.`,
 
 A barátságokkal szerzett POEN megsemmisül, 500 minden olyan barátságért, amelyért a bejegyzés megtörtént. Az a gyerek, akinek harminc ilyen barátsága van, 15.000 POEN-t veszít. A leírás a másik felet is érinti: mindegyik barátjától 500-at írnak le az adott barátságért, ezért az értesítés nekik is megy. Ahogy a felbontásnál, a nyilvántartás mínuszba kerülhet, és ez nem tartozás.
 
-A barátságok törlődnek. Helyüket a megerősítési lánc veszi át.
+A barátságok törlődnek. Helyüket az ismeretségi lánc veszi át.
 
-A fiók automatikusan bekerül a megerősítési láncba, a kapcsolódás sorrendjében első olyan szülőn keresztül, aki Kolo-tag: ez megerősítés, és a fiatal Kolo-taggá válik. Ha ilyen szülő nincs, de valamelyik szülő megerősítés nélküli tag, az első ilyen bevezeti a Kolóba, és a fiatal megerősítés nélküli taggá válik. Ha egyik szülő sincs a Kolóban, felhasználóvá válik. A másik szülőnek semmit sem kell tennie. Amikor a szülő megerősíti vagy bevezeti a Kolóba, 1.000-1.000 POEN azonnal rögzül neki is és ennek a szülőnek is, az első hozzájárulásra való várakozás nélkül.
+A fiók automatikusan bekerül az ismeretségi láncba, a kapcsolódás sorrendjében első olyan szülőn keresztül, aki Kolo-tag: ez megerősítés, és a fiatal Kolo-taggá válik. Ha ilyen szülő nincs, de valamelyik szülő Kolo-vendég, az első ilyen bevezeti a Kolóba, és a fiatal Kolo-vendéggé válik. Ha egyik szülő sincs a Kolóban, felhasználóvá válik. A másik szülőnek semmit sem kell tennie. Amikor a szülő megerősíti vagy bevezeti a Kolóba, 1.000-1.000 POEN azonnal rögzül neki is és ennek a szülőnek is, az első hozzájárulásra való várakozás nélkül.
 
 A többihez nem nyúlnak: a gyereknek átírt POEN, a Piacon lebonyolított cseréből származó POEN, a hirdetések és az előzmények megmaradnak.`,
       },
@@ -1009,7 +1009,7 @@ Végül a Felső Kolo aktiválása: ettől kezdve a Protokoll szabályait a Kolo
       {
         id: 28,
         pitanje: `Mi a Felső Kolo, és mikor aktiválódik?`,
-        odgovor: `A Felső Kolo az a testület, amelyet a ZRNO-t aktiváló Kolo-őrzők alkotnak — a rendszer szabályairól döntő legfelső testület. Nem választott közgyűlés: a Kolo-őrző a ZRNO aktiválásával lép be, és akkor lép ki, amikor már egyetlen ZRNO-ja sem aktív, vagy amikor megszűnik a megerősítése. Az a megerősítés nélküli tag, akinek ZRNO-t jegyeztek be, nincs a Felső Koloban, amíg egy Kolo-tag meg nem erősíti.
+        odgovor: `A Felső Kolo az a testület, amelyet a ZRNO-t aktiváló Kolo-őrzők alkotnak — a rendszer szabályairól döntő legfelső testület. Nem választott közgyűlés: a Kolo-őrző a ZRNO aktiválásával lép be, és akkor lép ki, amikor már egyetlen ZRNO-ja sem aktív, vagy amikor megszűnik a megerősítése. Az a Kolo-vendég, akinek ZRNO-t jegyeztek be, nincs a Felső Koloban, amíg egy Kolo-tag meg nem erősíti.
 
 Mivel az aktív ZRNO-k száma folyamatosan változik, a Felső Kolo összetételét és minden Kolo-őrző szavazóerejét minden napra külön állapítják meg, és csak aznap érvényesek. A szavazat annak a napnak az erejét hordozza, amelyen leadták; aki a szavazás tartama alatt módosítja a szavazatát, a módosított szavazat a módosítás napjának erejét hordozza. A Kolo-őrző a szavazatát csak egy másik Kolo-őrzőre ruházhatja át. Az a felhasználó, akinek a ZRNO-ja befagyott, nincs a Felső Koloban, nem szavaz és nem ruház át.
 
@@ -1017,7 +1017,7 @@ Automatikusan aktiválódik, amikor a bejegyzett POEN összmennyisége eléri az
 
 Addig minden döntést az Alapítvány hoz; ezt követően a kulcsfontosságú rendszerdöntéseket (a Szabályzat módosításai, új programok, programok felfüggesztése) a Felső Kolo hozza négyzetgyök szerinti szavazással. A Felső Kolo nem az Alapítvány szerve: döntését az Igazgatóságnak továbbítja, amely végrehajtja.
 
-Javaslatot bármely résztvevő (megerősítés nélküli tag, Kolo-tag, Kolo-őrző) benyújthat, mégpedig egyenként: amíg a javaslatáról folyó eljárás tart, újat nem nyújt be. Az eljárás három napig tart, éjféltől éjfélig. Az első napon benyújtják a javaslatot, és attól kezdve minden felhasználó látja. A második napon a Felső Kolo Kolo-őrzői támogathatják; a támogatás nem szavazat, nem kötelez „mellette” szavazásra, és nem ruházható át, a Felső Kolóhoz tartozó Kolo-őrző javaslata pedig már a benyújtással támogatottnak minősül. A harmadik napon a támogatott javaslatról a Felső Kolo szavaz. Az a javaslat, amelyet senki sem támogat, szavazás nélkül lezárul, és bekerül a döntések nyilvántartásába. Az Alapítvány nem dönt arról, hogy a javaslatról szavaznak-e.
+Javaslatot bármely résztvevő (Kolo-vendég, Kolo-tag, Kolo-őrző) benyújthat, mégpedig egyenként: amíg a javaslatáról folyó eljárás tart, újat nem nyújt be. Az eljárás három napig tart, éjféltől éjfélig. Az első napon benyújtják a javaslatot, és attól kezdve minden felhasználó látja. A második napon a Felső Kolo Kolo-őrzői támogathatják; a támogatás nem szavazat, nem kötelez „mellette” szavazásra, és nem ruházható át, a Felső Kolóhoz tartozó Kolo-őrző javaslata pedig már a benyújtással támogatottnak minősül. A harmadik napon a támogatott javaslatról a Felső Kolo szavaz. Az a javaslat, amelyet senki sem támogat, szavazás nélkül lezárul, és bekerül a döntések nyilvántartásába. Az Alapítvány nem dönt arról, hogy a javaslatról szavaznak-e.
 
 Az el nem fogadott vagy nem támogatott, azonos tartalmú javaslat csak 30 nap elteltével nyújtható be újra. A javaslattevő és a javaslatot támogatók álnevét csak a résztvevők látják, a támogatások számát pedig minden felhasználó látja.`,
       },
@@ -1031,7 +1031,7 @@ A cél, hogy senki ne dönthesse el a kérdést pusztán a ZRNO mennyiségével:
       {
         id: 120,
         pitanje: `Mi a megerősítések felügyelete?`,
-        odgovor: `A felügyelet a megerősítések és bevezetések utólagos átvizsgálása. Minden Kolo-őrző végzi, soha nem olyan ügyben, amelyben maga is részt vett. Átvizsgálja a megerősítés nélküli tagok és a nem őrző Kolo-tagok által adott megerősítéseket és bevezetéseket, minden telefonos beszélgetés utáni megerősítést, valamint annak megerősítését, aki a megerősítőt bevezette. A hívási listáról történő bevezetés mindig felügyeletre kerül, kivéve, ha alapító adja. Felügyelet nélküliek az alapítók megerősítései és bevezetései, az őrzők egyéb megerősítései és bevezetései, valamint az a megerősítés, amelyet az Alapítvány saját döntésével ad. A felügyelet nem változtat a megerősítés hatályán, és nem jár érte díjazás.`,
+        odgovor: `A felügyelet a megerősítések és bevezetések utólagos átvizsgálása. Minden Kolo-őrző végzi, soha nem olyan ügyben, amelyben maga is részt vett. Átvizsgálja a Kolo-vendégek és a nem őrző Kolo-tagok által adott megerősítéseket és bevezetéseket, minden telefonos beszélgetés utáni megerősítést, valamint annak megerősítését, aki a megerősítőt bevezette. A hívási listáról történő bevezetés mindig felügyeletre kerül, kivéve, ha alapító adja. Felügyelet nélküliek az alapítók megerősítései és bevezetései, az őrzők egyéb megerősítései és bevezetései, valamint az a megerősítés, amelyet az Alapítvány saját döntésével ad. A felügyelet nem változtat a megerősítés hatályán, és nem jár érte díjazás.`,
       },
     ],
   },
@@ -1081,11 +1081,11 @@ Egyszerre legfeljebb három azonos fajtájú nyitott kifogásod lehet.`,
 
 A fiók nélküli látogató a rendszer összesített számait és a Piac hirdetéseit látja, egyedi tranzakciók nélkül.
 
-A Kolón kívüli felhasználó a nyilvántartás frissítéseinek összegét és idejét látja, a felek álneve és az egyenlegek nélkül. Mások profilját szűkítve látja: álnév, kép, település, ha meg van jelenítve, státusz, hirdetések és az ajánlások száma.
+A Kolo-jelölt a nyilvántartás frissítéseinek összegét és idejét látja, a felek álneve és az egyenlegek nélkül. Mások profilját szűkítve látja: álnév, kép, település, ha meg van jelenítve, státusz, hirdetések és az ajánlások száma.
 
 A résztvevő látja az álneveket, az összes tranzakciót a felek álnevével, az egyenlegeket és a profilokat. Azokat a tranzakciókat, amelyekben gyermek vesz részt, senki sem látja a gyermektéren kívül.
 
-Az adományok listáját a Kolón kívüli felhasználók és a résztvevők egyformán látják: a nyilvános adományozó nevét, az összeget és a dátumot, álnév nélkül.
+Az adományok listáját a Kolo-jelöltek és a résztvevők egyformán látják: a nyilvános adományozó nevét, az összeget és a dátumot, álnév nélkül.
 
 A Piacon lévő hirdetést (leírás, POEN-mennyiség, település, álnév) bárki látja. Az elérhetőséget és az előzményekkel való kapcsolatot csak a résztvevők látják.`,
       },
@@ -1127,7 +1127,7 @@ Rajtad is múlik, hogy az álneved ne tartalmazzon olyan személyes adatot, amel
         pitanje: `Hogyan védik a magánéletemet?`,
         odgovor: `Az adattakarékosság a rendszer négy megváltoztathatatlan alapelvének egyike — a platform csak azt gyűjti, ami a működéshez elengedhetetlen.
 
-A Kolóba a megerősítési láncon keresztül lehet belépni: egy Kolo-tag személyes ismeretség alapján megerősíti a valódiságodat, vagy beszélgetés után bevezet a Kolóba, személyes dokumentumok gyűjtése vagy átadása nélkül. A platform ennek során csak technikailag rögzíti, hogy a megerősítést, illetve a bevezetést megadták, a Kolóba belépő személyes adatait nem gyűjti.
+A Kolóba az ismeretségi láncon keresztül lehet belépni: egy Kolo-tag személyes ismeretség alapján megerősíti a valódiságodat, vagy beszélgetés után bevezet a Kolóba, személyes dokumentumok gyűjtése vagy átadása nélkül. A platform ennek során csak technikailag rögzíti, hogy a megerősítést, illetve a bevezetést megadták, a Kolóba belépő személyes adatait nem gyűjti.
 
 Az adminisztrátori műveleteket egy át nem írható ellenőrzési naplóban rögzítik. Az Alapítvány nem adja el az adatokat, és nem osztja meg harmadik felekkel azok saját céljaira: csak az infrastruktúra-szolgáltatók kezelik őket az Alapítvány nevében (az Adatvédelmi szabályzatban ismertetve), az illetékes hatóságoknak pedig csak akkor adják ki, ha a törvény előírja.
 
@@ -1199,7 +1199,7 @@ A dokumentáció és a rendszer szövegei CC BY-SA 4.0 licenc alatt állnak — 
 
 A kód és a tartalom közös jó: a szoftver AGPL-3.0, a tartalom CC BY-SA 4.0 licenc alatt áll. A kóddal való hozzájárulást a DCO elve szerint fogadják el („Signed-off-by” aláírás) — ez a hozzájárulás eredetének megerősítése, nem a szerzői jogok átruházása az Alapítványra. A hozzájáruláson szereplő attribúciód tartós, és akkor is megmarad, ha később törlöd a fiókodat.
 
-Ahhoz, hogy POEN rögzüljön neked, a Kolóban kell lenned, Kolo-tagként vagy megerősítés nélküli tagként, a hozzájárulás pedig közzétett feladaton keresztül történik: a kezdeti szakaszban a feladatokat az Alapítvány teszi közzé, és a teljesítést is ő erősíti meg, a közösségi irányítás aktiválása után a feladatokat a Felső Kolo és a Kolo-őrzők is közzéteszik, a teljesítést pedig a Kolo-őrzők erősítik meg. Jelentkezel, elvégzed a feladatot, a teljesítést megerősítik, és ekkor rögzül a POEN.`,
+Ahhoz, hogy POEN rögzüljön neked, a Kolóban kell lenned, Kolo-tagként vagy Kolo-vendégként, a hozzájárulás pedig közzétett feladaton keresztül történik: a kezdeti szakaszban a feladatokat az Alapítvány teszi közzé, és a teljesítést is ő erősíti meg, a közösségi irányítás aktiválása után a feladatokat a Felső Kolo és a Kolo-őrzők is közzéteszik, a teljesítést pedig a Kolo-őrzők erősítik meg. Jelentkezel, elvégzed a feladatot, a teljesítést megerősítik, és ekkor rögzül a POEN.`,
       },
       {
         id: 70,

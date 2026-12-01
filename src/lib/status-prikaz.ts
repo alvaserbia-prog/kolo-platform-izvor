@@ -9,7 +9,7 @@
  *    funkciju `naStaCekaNalog` iz `protokol/deca.ts` (isti sastojci kao stanje deteta);
  *  - za korisnika sa ZRNOM — da mu je ZRNO zamrznuto (Pravilnik čl. 29 st. 1;
  *    dokaz stvarnosti čl. 31 st. 2);
- *  - za člana bez potvrde sa ZRNOM — da ga ne aktivira (Pravilnik čl. 22 st. 3, 23 st. 2).
+ *  - za gosta Kola sa ZRNOM — da ga ne aktivira (Pravilnik čl. 22 st. 3, 23 st. 2).
  */
 import { prisma } from "@/lib/prisma";
 import { ucitajStatus, type StatusUcesnika } from "@/lib/protokol/status";

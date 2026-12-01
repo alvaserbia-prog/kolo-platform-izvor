@@ -25,7 +25,7 @@ export const FAQ_SEKCIJE: FaqSekcija[] = [
         pitanje: `Ne poznajem nikoga u Kolu, može li me iko potvrditi?`,
         odgovor: `Može. U Kolo te uvodi čovek, a poznanstvo tek treba da nastane.
 
-Izaberi „Želim da me neko nazove“ u meniju. Ostaviš mesto, par reči o sebi, kada si dostupan i broj telefona. Pozvaće te član Kola najkasnije u roku od sedam dana i videće tvoje ime, ako je upisano, i broj. Ako posle razgovora proceni da za tebe može da odgovara, uvodi te u Kolo i postaješ član bez potvrde. Razgovor ga na to ne obavezuje. Ko vidi tvoj broj i šta se pri tom beleži, piše u odeljku Privatnost i izlazak.
+Izaberi „Želim da me neko nazove“ u meniju. Ostaviš mesto, par reči o sebi, kada si dostupan i broj telefona. Pozvaće te član Kola najkasnije u roku od sedam dana i videće tvoje ime, ako je upisano, i broj. Ako posle razgovora proceni da za tebe može da odgovara, uvodi te u Kolo i postaješ gost Kola. Razgovor ga na to ne obavezuje. Ko vidi tvoj broj i šta se pri tom beleži, piše u odeljku Privatnost i izlazak.
 
 Fondacija ti spisak nudi i kad javno doniraš najmanje 5.000 dinara jednom uplatom sa računa na tvoje ime koji ne stoji uz drugi nalog, kad joj stigne novčano pokroviteljstvo po tvojoj prijavi ili kad kao nosilac prijaviš gazdinstvo. Broj telefona i pristanak tada ostavljaš sam. Ni uplata ni prijava ne potvrđuju stvarnost, a donacija, pokroviteljstvo i POEN po njima ne zavise od poziva.
 
@@ -105,7 +105,7 @@ Ako naiđeš na bilo šta od ovoga: ne deli podatke, ne klikći na link i piši 
 
 Zato prepiši POEN tek kad primiš robu ili uslugu. To je jedino pravilo koje te stvarno štiti.
 
-Šta znače oznake. Član Kola je onaj čiju je stvarnost potvrdio neko ko ga lično zna, nepoznat tebi, ali ne i mreži. Član bez potvrde je uveden u Kolo, ali ga još nije potvrdio član Kola koji ga lično zna. Za oba neko odgovara: onaj ko ga je potvrdio, odnosno uveo. Korisnik još nije u Kolu, i njegov oglas nosi oznaku da oglašivač nije u lancu potvrda.
+Šta znače oznake. Član Kola je onaj čiju je stvarnost potvrdio neko ko ga lično zna, nepoznat tebi, ali ne i mreži. Gost Kola je uveden u Kolo, ali ga još nije potvrdio član Kola koji ga lično zna. Za oba neko odgovara: onaj ko ga je potvrdio, odnosno uveo. Korisnik još nije u Kolu, i njegov oglas nosi oznaku da oglašivač nije u lancu poznanstava.
 
 Šta radi u tvoju korist. Sistem trajno pamti. Svako ažuriranje evidencije ostaje zabeleženo pod pseudonimom i vidljivo učesnicima, loše ponašanje se ne briše sa naloga.
 
@@ -118,13 +118,13 @@ Najbolje je da se nađete uživo i razmenu obavite licem u lice. Tako rizik pada
       {
         id: 83,
         pitanje: `Koliko oglasa mogu da postavim pre nego što uđem u Kolo?`,
-        odgovor: `Koliko hoćeš, i ponude i potražnje. Prvi oglas kojim nešto nudiš nosi ti 1.000 POENA: oglas je na Pijaci odmah, a POEN se upisuje kad ga Fondacija odobri. Tvoj oglas dok si korisnik nosi oznaku da oglašivač još nije u lancu potvrda.
+        odgovor: `Koliko hoćeš, i ponude i potražnje. Prvi oglas kojim nešto nudiš nosi ti 1.000 POENA: oglas je na Pijaci odmah, a POEN se upisuje kad ga Fondacija odobri. Tvoj oglas dok si korisnik nosi oznaku da oglašivač još nije u lancu poznanstava.
 
 Svaki oglas mora imati naslov, opis, fotografiju, kategoriju i mesto. Nema propisane najmanje dužine, piši onoliko koliko treba da čovek razume šta nudiš.
 
 I pre ulaska u Kolo pišeš u Pričaonici, odgovaraš onima koji ti se jave, primaš i prepisuješ POEN, uzimaš vaučere i sam pišeš oglašivaču povodom njegovog oglasa, do tri nova razgovora dnevno.
 
-Kad uđeš u Kolo, makar i kao član bez potvrde, otvara ti se:
+Kad uđeš u Kolo, makar i kao gost Kola, otvara ti se:
 
 • razgovor sa svakim korisnikom, bez dnevnog ograničenja
 
@@ -143,11 +143,11 @@ Potvrda člana Kola dodaje još potvrđivanje drugih, spisak onih koji žele da 
       {
         id: 7,
         pitanje: `Kako ulazim u Kolo i šta time dobijam?`,
-        odgovor: `Ulazak u Kolo nije obavezan: i bez njega objavljuješ oglase, pišeš u Pričaonici, prepisuješ POEN i uzimaš vaučere. Kolo otvara ono što traži da iza naloga stoji poznat čovek.
+        odgovor: `Ulazak u Kolo nije obavezan: i kao kandidat Kola objavljuješ oglase, pišeš u Pričaonici, prepisuješ POEN i uzimaš vaučere. Kolo otvara ono što traži da iza naloga stoji poznat čovek.
 
-Ulazi se na dva načina. Član Kola koji te lično zna potvrdi da si stvarna osoba, i postaješ član Kola. Ili te uvede poznanik koji je i sam uveden, odnosno član Kola posle razgovora telefonom, i tada si član bez potvrde. U oba slučaja pokažeš ili izdiktiraš svoj kod. Dokumenti se ne traže.
+Ulazi se na dva načina. Član Kola koji te lično zna potvrdi da si stvarna osoba, i postaješ član Kola. Ili te uvede poznanik koji je i sam uveden, odnosno član Kola posle razgovora telefonom, i tada si gost Kola. U oba slučaja pokažeš ili izdiktiraš svoj kod. Dokumenti se ne traže.
 
-Člana bez potvrde kasnije potvrđuje član Kola koji ga lično zna. Ako takvog nema, posle 30 dana u Kolu, ako ispunjava uslove, može da izabere „Želim da me neko nazove radi potvrde“, pa ga posle razgovora potvrđuje čuvar Kola. Kad postaneš član Kola, dobijaš spisak onih koje si uveo i onoga ko je tebe uveo, i sa njega potvrđuješ one koje lično znaš.
+Gosta Kola kasnije potvrđuje član Kola koji ga lično zna ili se sa njim sreo pri razmeni. Kad razmenite, član Kola dobija obaveštenje i na stranici Poznanstva označi „Poznajemo se“; razmena sama nikoga ne potvrđuje. Ako takvog nema, posle 30 dana u Kolu, ako ispunjava uslove, može da izabere „Želim da me neko nazove radi potvrde“, pa ga posle razgovora potvrđuje čuvar Kola. Kad postaneš član Kola, dobijaš spisak onih koje si uveo i onoga ko je tebe uveo, i sa njega potvrđuješ one koje lično znaš.
 
 Ulazak otvara kontakt sa oglasa, razgovor bez dnevnog ograničenja, programe, zadrugu, nabavke i upis ZRNA. Tebi i onome ko te je potvrdio ili uveo beleži se po 1.000 POENA, a evidentira se kad ostvariš prvi doprinos.`,
       },
@@ -166,7 +166,7 @@ Ulazak otvara kontakt sa oglasa, razgovor bez dnevnog ograničenja, programe, za
         pitanje: `Šta ako onaj ko me je potvrdio ode, ili se utvrdi da je potvrda lažna?`,
         odgovor: `Ako onaj ko te je potvrdio ili uveo ugasi nalog, tvoj položaj i POEN ostaju. Poništava ih samo utvrđena lažnost, a ona se ceni po čoveku i ne prenosi se na one koje je taj čovek potvrdio.
 
-Kome se poništi ulazak u Kolo, postaje korisnik: nalog ostaje, a u Kolo ga ponovo može uvesti ili potvrditi neko ko ga lično zna. Kome se poništi samo potvrda, ostaje član bez potvrde.
+Kome se poništi ulazak u Kolo, postaje korisnik: nalog ostaje, a u Kolo ga ponovo može uvesti ili potvrditi neko ko ga lično zna. Kome se poništi samo potvrda, ostaje gost Kola.
 
 Ko potvrdi ili uvede nekoga ko nije stvarna osoba, gubi tih 1.000 POENA, i kad ih je već potrošio, pa mu zapis ide u minus. Lažna potvrda je teža povreda Uslova korišćenja i po pravilu povlači isključenje.`,
       },
@@ -201,7 +201,7 @@ Pseudonim sme da sadrži latinična slova, cifre i znake _ . - bez razmaka i bez
 
 Ranije podeljeni linkovi i dalje rade: stara adresa vodi na tvoj profil i posle promene, a napušteni pseudonim ne može da uzme neko drugi, inače bi već podeljen link tiho odveo na drugu osobu.
 
-Sam nalog se time ne menja: lanac potvrda, tvoj položaj u Kolu i evidencija doprinosa ostaju isti, jer je promenjeno samo ime pod kojim se vide.`,
+Sam nalog se time ne menja: lanac poznanstava, tvoj položaj u Kolu i evidencija doprinosa ostaju isti, jer je promenjeno samo ime pod kojim se vide.`,
       },
     ],
   },
@@ -234,7 +234,7 @@ Napomena: ovo važi za razmenu na Pijaci. Zadaci zajednice (operativni doprinos)
       {
         id: 41,
         pitanje: `Da li je moj oglas na Pijaci javno vidljiv?`,
-        odgovor: `Da. Sadržaj oglasa (opis, iznos u POENIMA, lokacija i tvoj pseudonim) vidljiv je svim posetiocima, uključujući neregistrovane, da bi razmena bila dostupna i laka za pronalaženje. Dok nisi u Kolu, oglas nosi i vidljivu oznaku da oglašivač još nije u lancu potvrda.
+        odgovor: `Da. Sadržaj oglasa (opis, iznos u POENIMA, lokacija i tvoj pseudonim) vidljiv je svim posetiocima, uključujući neregistrovane, da bi razmena bila dostupna i laka za pronalaženje. Dok nisi u Kolu, oglas nosi i vidljivu oznaku da oglašivač još nije u lancu poznanstava.
 
 Šta nije javno: tvoj kontakt telefon vide samo učesnici. Da ti piše povodom oglasa može svako ko ima nalog, a ko još nije u Kolu do tri nova razgovora dnevno. Neregistrovanima tvoj pseudonim na oglasu ne vodi ka profilu, a korisnicima vodi samo do suženog profila, bez istorije transakcija.`,
       },
@@ -302,7 +302,7 @@ Rok trajanja nije isključen zauvek: mehanizam „starenja“ POENA, koji bi pod
 
 Kako se stiče. ZRNO upisuješ POENOM koji već imaš. Koliko je POENA potrebno za jedno ZRNO pokazuje koeficijent. ZRNO možeš i otpisati.
 
-Ko upisuje. ZRNO upisuje učesnik: član Kola i član bez potvrde. Član Kola upisom postaje čuvar Kola. Član bez potvrde može da upiše ZRNO i da otpiše slobodno ZRNO, ali upisom ne postaje čuvar Kola: ZRNO ne aktivira, nema glas i ne delegira ga dok ga ne potvrdi član Kola. Čuvar Kola kome padne mesto u Kolu postaje korisnik i zadržava upisano ZRNO, ali zamrznuto: ne aktivira ga, ne otpisuje ga i ne delegira glas dok ponovo ne bude potvrđen. Ako mu padne samo potvrda, a uvođenje u Kolo važi, postaje član bez potvrde, a aktivno ZRNO prelazi u slobodno.
+Ko upisuje. ZRNO upisuje učesnik: član Kola i gost Kola. Član Kola upisom postaje čuvar Kola. Gost Kola može da upiše ZRNO i da otpiše slobodno ZRNO, ali upisom ne postaje čuvar Kola: ZRNO ne aktivira, nema glas i ne delegira ga dok ga ne potvrdi član Kola. Čuvar Kola kome padne mesto u Kolu postaje korisnik i zadržava upisano ZRNO, ali zamrznuto: ne aktivira ga, ne otpisuje ga i ne delegira glas dok ponovo ne bude potvrđen. Ako mu padne samo potvrda, a uvođenje u Kolo važi, postaje gost Kola, a aktivno ZRNO prelazi u slobodno.
 
 Kako daje glas. Samo čuvar Kola upisano ZRNO aktivira (zaključava), i tek aktivno ZRNO nosi glasačku moć. Glas može da delegira samo čuvar Kola, i to samo drugom čuvaru Kola. Glas ne raste pravolinijski: broj glasova je kvadratni koren broja aktivnih ZRNA, pa ko ima sto puta više ZRNA ima deset puta više glasova, a ne sto. Tako niko ne može da preuzme odlučivanje gomilanjem.
 
@@ -380,7 +380,7 @@ Farmanje nema smisla:
 
 • Ko potvrdi ili uvede nekoga ko nije stvarna osoba, gubi tih 1.000 POENA, a lažna potvrda po pravilu povlači isključenje.
 
-• Ista osoba ne donosi upis dvaput: kad člana bez potvrde kasnije potvrdi član Kola, novi POEN se ne upisuje.`,
+• Ista osoba ne donosi upis dvaput: kad gosta Kola kasnije potvrdi član Kola, novi POEN se ne upisuje.`,
       },
       {
         id: 54,
@@ -463,9 +463,9 @@ Odobrena gazdinstva su prikazana na mapi domaćih proizvođača, pa svako može 
         pitanje: `Da li moram da budem upisan u Registar poljoprivrednih gazdinstava?`,
         odgovor: `Ne. Upis u Registar poljoprivrednih gazdinstava nije uslov. Ako imaš baštu, voćnjak, kokoške, košnice ili praviš domaću hranu i nudiš je drugima, gazdinstvo se može prijaviti i kad nije upisano. Uslovi su isti za upisano i neupisano gazdinstvo, a izvod iz registra se ne prilaže.
 
-Gazdinstvo prijavljuje svaki punoletni korisnik. Član Kola ga prijavljuje kao nosilac ili kao član, sa drugim članovima. Član bez potvrde ili korisnik prijavljuje samo kao nosilac, bez drugih članova; korisniku prijava otvara put na spisak onih koji žele da ih neko nazove (broj telefona i pristanak za spisak ostavlja posebno). Kad ga član Kola sa spiska pozove, isti razgovor važi i za odobrenje gazdinstva. Kad te potvrdi član Kola, gazdinstvo može da primi i članove.
+Gazdinstvo prijavljuje svaki punoletni korisnik. Član Kola ga prijavljuje kao nosilac ili kao član, sa drugim članovima. Gost Kola ili korisnik prijavljuje samo kao nosilac, bez drugih članova; korisniku prijava otvara put na spisak onih koji žele da ih neko nazove (broj telefona i pristanak za spisak ostavlja posebno). Kad ga član Kola sa spiska pozove, isti razgovor važi i za odobrenje gazdinstva. Kad te potvrdi član Kola, gazdinstvo može da primi i članove.
 
-Ako je gazdinstvo upisano, u prijavu upisuješ broj poljoprivrednog gazdinstva (BPG). Izvod iz registra se ne prilaže. Odobrenje gazdinstva ne potvrđuje stvarnost nosioca; ona se potvrđuje samo u lancu potvrda. Fondacija podatke u registru ne proverava, a u ostalom se oslanja na tvoju izjavu. BPG se ne prikazuje drugim korisnicima.
+Ako je gazdinstvo upisano, u prijavu upisuješ broj poljoprivrednog gazdinstva (BPG). Izvod iz registra se ne prilaže. Odobrenje gazdinstva ne potvrđuje stvarnost nosioca; ona se potvrđuje samo u lancu poznanstava. Fondacija podatke u registru ne proverava, a u ostalom se oslanja na tvoju izjavu. BPG se ne prikazuje drugim korisnicima.
 
 Upis u registar gazdinstvu otvara put ka državnim podsticajima, sajmovima i programima ruralnog razvoja, pa vredi razmisliti o njemu. To je odluka gazdinstva.`,
       },
@@ -485,11 +485,11 @@ Pre odobrenja Fondacija razgovara sa nosiocem, telefonom ili uživo, da se uveri
         pitanje: `Ko može biti član gazdinstva?`,
         odgovor: `Član gazdinstva je punoletan korisnik koji stalno ili povremeno radi na gazdinstvu. Gazdinstvo može prijaviti nosilac ili član gazdinstva.
 
-Gazdinstvo prima članove kad ga je prijavio član Kola. Gazdinstvo koje je prijavio korisnik ili član bez potvrde prima ih tek kad podnosioca potvrdi član Kola koji ga lično zna, odnosno Fondacija.
+Gazdinstvo prima članove kad ga je prijavio član Kola. Gazdinstvo koje je prijavio korisnik ili gost Kola prima ih tek kad podnosioca potvrdi član Kola koji ga lično zna, odnosno Fondacija.
 
 Članove poziva svaki član gazdinstva koji je član Kola, i to ljude koje lično zna, upisom pseudonima; za pozvanog odgovara onaj ko ga je pozvao. Pozvani pristupa prihvatanjem poziva, uz izjavu da radi na gazdinstvu i svoje ime i prezime. Pristupanje se odobrava kad je pozvani član Kola; ako nije, potvrdi ga onaj ko ga je pozvao ili drugi član Kola koji ga lično zna. Kad je gazdinstvo već odobreno, svako novo pristupanje pregleda Fondacija.
 
-Gazdinstvom na platformi jednako upravljaju svi članovi gazdinstva koji su članovi Kola, a na isti način njime upravlja i podnosilac koji je korisnik ili član bez potvrde. Član kome prestane potvrda gubi pravo upravljanja i pozivanja dok ponovo ne bude potvrđen; gazdinstvo radi dalje, a njegovo članstvo i doprinos se ne diraju. Za izjavu o tačnosti podataka odgovara jedno lice: nosilac upisanog gazdinstva, odnosno podnosilac kod gazdinstva van registra. Ako je upisano gazdinstvo prijavio član, nosilac pri pristupanju preuzima izjavu.
+Gazdinstvom na platformi jednako upravljaju svi članovi gazdinstva koji su članovi Kola, a na isti način njime upravlja i podnosilac koji je korisnik ili gost Kola. Član kome prestane potvrda gubi pravo upravljanja i pozivanja dok ponovo ne bude potvrđen; gazdinstvo radi dalje, a njegovo članstvo i doprinos se ne diraju. Za izjavu o tačnosti podataka odgovara jedno lice: nosilac upisanog gazdinstva, odnosno podnosilac kod gazdinstva van registra. Ako je upisano gazdinstvo prijavio član, nosilac pri pristupanju preuzima izjavu.
 
 Lice može biti član samo jednog gazdinstva. Maloletan nalog ne može biti član gazdinstva niti biti pozvan.`,
       },
@@ -543,7 +543,7 @@ Zadrugom upravljaju zadrugari, preko organa iz zakona i zadružnih pravila. Fond
       {
         id: 112,
         pitanje: `Kako se osniva zadruga u mom mestu?`,
-        odgovor: `Prva zadruga u mestu može se upisati u sistem kad u tom mestu ima najmanje 50 učesnika, članova Kola i članova bez potvrde. U njenom osnivanju učestvuje Fondacija, organizacionom i stručnom podrškom. Napredak svog mesta vidiš na stranici Zadruge.
+        odgovor: `Prva zadruga u mestu može se upisati u sistem kad u tom mestu ima najmanje 50 učesnika, članova Kola i gostiju Kola. U njenom osnivanju učestvuje Fondacija, organizacionom i stručnom podrškom. Napredak svog mesta vidiš na stranici Zadruge.
 
 Kad u mestu već deluje zadruga, svaka sledeća može da se upiše u sistem na inicijativu učesnika, sa najmanje pet zadrugara; uslov od 50 učesnika za nju ne važi.
 
@@ -552,7 +552,7 @@ U oba slučaja zadruga se najpre upisuje u registar po Zakonu o zadrugama, a sa 
       {
         id: 113,
         pitanje: `Ko može da bude zadrugar?`,
-        odgovor: `Zadrugar može biti isključivo učesnik, član Kola ili član bez potvrde, koga je zadruga primila u članstvo po svojim pravilima. Maloletni nalog se ne povezuje sa zadrugom, a jedno lice može biti zadrugar samo u jednoj zadruzi.
+        odgovor: `Zadrugar može biti isključivo učesnik, član Kola ili gost Kola, koga je zadruga primila u članstvo po svojim pravilima. Maloletni nalog se ne povezuje sa zadrugom, a jedno lice može biti zadrugar samo u jednoj zadruzi.
 
 Zadruga Fondaciji dostavlja tvoje ime i prezime i pseudonim, samo ako si na to pristao. Ime i prezime se upisuje u evidenciju identiteta i ne prikazuje se drugim korisnicima.
 
@@ -603,7 +603,7 @@ Socijalni programi pokrivaju grupe čije je učešće u zajednici stalno i razu�
 
 Pored njih, u Programe spadaju i doprinosi: doprinos sadržaju platforme (prvi oglas i gazdinstvo), operativni doprinos (rad za zajedničko dobro kroz objavljene zadatke) i dečji doprinos (učešće dece u dečjem prostoru, opisano u sekciji „Deca i roditelji“). Svaki je objašnjen u posebnom pitanju.
 
-Prijava na socijalne programe otvorena je učesnicima, i članu bez potvrde. Maloletni korisnik nema pravo na programe podrške. Ispunjenost uslova pre odobrenja potvrđuje član Kola koji te lično zna, odnosno Fondacija.`,
+Prijava na socijalne programe otvorena je učesnicima, i gostu Kola. Maloletni korisnik nema pravo na programe podrške. Ispunjenost uslova pre odobrenja potvrđuje član Kola koji te lično zna, odnosno Fondacija.`,
       },
       {
         id: 17,
@@ -665,7 +665,7 @@ Prijava ide po istim pravilima kao za druge socijalne programe: kroz platformu, 
 
 Podatke uneseš u formu na platformi: za Podršku majkama, na primer, samo datum rođenja svakog deteta. Iznos koji ti se upisuje zavisi od broja i uzrasta dece.
 
-Ispunjenost uslova zatim, bez uvida u unete podatke, potvrđuje član Kola koji te lično zna: onaj ko te je potvrdio ili drugi član Kola koji te poznaje. Član Kola koji te je uveo u Kolo ili potvrdio posle razgovora telefonom i član bez potvrde to ne mogu; ako takvog člana Kola nema, ispunjenost uslova utvrđuje Fondacija. Prijavu potom odobrava Fondacija. Uneti podaci nisu javni: vidi ih samo onaj ko obrađuje prijavu. Reč je o osetljivim podacima, pa se obrađuju samo uz tvoj izričit pristanak, a pristanak možeš povući u svakom trenutku, tada prestaje i automatski upis POENA.
+Ispunjenost uslova zatim, bez uvida u unete podatke, potvrđuje član Kola koji te lično zna: onaj ko te je potvrdio ili drugi član Kola koji te poznaje. Član Kola koji te je uveo u Kolo ili potvrdio posle razgovora telefonom i gost Kola to ne mogu; ako takvog člana Kola nema, ispunjenost uslova utvrđuje Fondacija. Prijavu potom odobrava Fondacija. Uneti podaci nisu javni: vidi ih samo onaj ko obrađuje prijavu. Reč je o osetljivim podacima, pa se obrađuju samo uz tvoj izričit pristanak, a pristanak možeš povući u svakom trenutku, tada prestaje i automatski upis POENA.
 
 Bliži uslovi kojima se potvrđuje status za svaku grupu uređeni su Pravilnikom o programima podrške, objavljenim na sajtu.`,
       },
@@ -692,7 +692,7 @@ Razmena sama po sebi ne upisuje nov POEN: kad nekome prepišeš POEN, on samo pr
         pitanje: `Kako radi operativni doprinos?`,
         odgovor: `Operativni doprinos evidentira rad za zajedničko dobro koji bi inače ostao nevidljiv, volontiranje, brigu o starijima, rad u zajedničkim aktivnostima, kreativne doprinose.
 
-Sve teče kroz objavljen zadatak: neko ga objavi, učesnik (član Kola ili član bez potvrde) se prijavi i izvrši ga, izvršenje se potvrdi, i tek tada Protokol upisuje POEN. U početnoj fazi zadatke objavljuje i izvršenje potvrđuje Fondacija; po aktivaciji upravljanja zajednicom zadatke objavljuju i Gornje Kolo i čuvari Kola, a izvršenje potvrđuju čuvari Kola.
+Sve teče kroz objavljen zadatak: neko ga objavi, učesnik (član Kola ili gost Kola) se prijavi i izvrši ga, izvršenje se potvrdi, i tek tada Protokol upisuje POEN. U početnoj fazi zadatke objavljuje i izvršenje potvrđuje Fondacija; po aktivaciji upravljanja zajednicom zadatke objavljuju i Gornje Kolo i čuvari Kola, a izvršenje potvrđuju čuvari Kola.
 
 Nema tarife po satu. Uz zadatak stoji predloženi POEN, ali to je težinski orijentir, ne cena, stvarno upisani iznos zavisi od toga koliko doprinosa tog dana deli zajednički dnevni okvir, pa se iznosi srazmerno raspoređuju.`,
       },
@@ -767,9 +767,9 @@ Radnja je nepovratna. U punoletni nalog prelazi sam, na dan osamnaestog rođenda
 
 2. Preuzmi dete i izjavi da je tvoje. Nalog time postaje dete sa roditeljem: dete piše svojim prijateljima, bira školu i vidi oglase, ali ne objavljuje oglase i ne prepisuje POEN, ni sa tobom.
 
-3. Neka te potvrdi član Kola koji te lično zna. Ako te je u Kolo uveo poznanik koji još nije potvrđen ili član Kola posle razgovora telefonom, član si bez potvrde, i tvoje dete time još ne postaje dete Kola.
+3. Neka te potvrdi član Kola koji te lično zna. Ako te je u Kolo uveo poznanik koji još nije potvrđen ili član Kola posle razgovora telefonom, gost si Kola, i tvoje dete time još ne postaje dete Kola.
 
-4. Zatraži potvrdu da imaš dete. Kad si član Kola, zahtev šalješ za svako dete posebno. Vide ga članovi Kola na stranici Potvrde, uz tvoj pseudonim i bez ikakvih podataka o detetu, a potvrđuje ga član Kola koji te lično zna. Drugi roditelj istog deteta potvrdu ne daje, a ni član bez potvrde. Zahtev nema rok i ne donosi POEN nikome. Ako potvrda ne stigne, ništa ti se ne oduzima: tvoj položaj i zapis ostaju, a nalog deteta ostaje dete sa roditeljem.
+4. Zatraži potvrdu da imaš dete. Kad si član Kola, zahtev šalješ za svako dete posebno. Vide ga članovi Kola na stranici Poznanstva, uz tvoj pseudonim i bez ikakvih podataka o detetu, a potvrđuje ga član Kola koji te lično zna. Drugi roditelj istog deteta potvrdu ne daje, a ni gost Kola. Zahtev nema rok i ne donosi POEN nikome. Ako potvrda ne stigne, ništa ti se ne oduzima: tvoj položaj i zapis ostaju, a nalog deteta ostaje dete sa roditeljem.
 
 Kad je postojanje deteta potvrđeno, nalog postaje dete Kola: oglasi, prepisi i POEN iz prijateljstava. Prijateljstva se u međuvremenu sklapaju i beleže, a POEN po njima upisuje se kad su oba deteta deca Kola.`,
       },
@@ -887,9 +887,9 @@ Ako deca kasnije ponovo sklope prijateljstvo, POEN se upisuje ponovo.`,
 
 Poništava se POEN zarađen prijateljstvima, po 500 za svako prijateljstvo za koje je upis izvršen. Dete sa trideset takvih prijateljstava gubi 15.000 POENA. Otpis pogađa i drugu stranu: svakom od tih prijatelja otpisuje se po 500 za to prijateljstvo, i zbog toga obaveštenje ide i njima. Kao i pri raskidu, zapis sme u minus i to nije dug.
 
-Prijateljstva se brišu. Njihovo mesto zauzima lanac potvrda.
+Prijateljstva se brišu. Njihovo mesto zauzima lanac poznanstava.
 
-Nalog ulazi u lanac potvrda automatski, preko prvog roditelja po redu povezivanja koji je član Kola: to je potvrda i mladi postaje član Kola. Ako takvog roditelja nema, a neki roditelj je član bez potvrde, prvi takav ga uvodi u Kolo i on postaje član bez potvrde. Ako nijedan roditelj nije u Kolu, postaje korisnik. Drugi roditelj ne preduzima ništa. Kad ga roditelj potvrdi ili uvede u Kolo, po 1.000 POENA upisuje se odmah, i njemu i tom roditelju, bez čekanja na prvi doprinos.
+Nalog ulazi u lanac poznanstava automatski, preko prvog roditelja po redu povezivanja koji je član Kola: to je potvrda i mladi postaje član Kola. Ako takvog roditelja nema, a neki roditelj je gost Kola, prvi takav ga uvodi u Kolo i on postaje gost Kola. Ako nijedan roditelj nije u Kolu, postaje korisnik. Drugi roditelj ne preduzima ništa. Kad ga roditelj potvrdi ili uvede u Kolo, po 1.000 POENA upisuje se odmah, i njemu i tom roditelju, bez čekanja na prvi doprinos.
 
 Ostalo se ne dira: POEN koji si prepisao detetu, POEN iz razmene na Pijaci, oglasi i istorija ostaju.`,
       },
@@ -1016,7 +1016,7 @@ I konačno, aktivacija Gornjeg Kola: od tada pravila Protokola usvajaju čuvari 
       {
         id: 28,
         pitanje: `Šta je Gornje Kolo i kada se aktivira?`,
-        odgovor: `Gornje Kolo je telo koje čine čuvari Kola koji su aktivirali ZRNO, najviše telo odlučivanja o pravilima sistema. Nije skupština koja se bira: čuvar Kola u njega ulazi aktiviranjem ZRNA, a izlazi kad mu nijedno ZRNO više nije aktivno ili kad mu padne potvrda. Član bez potvrde kome je upisano ZRNO nije u Gornjem Kolu dok ga ne potvrdi član Kola.
+        odgovor: `Gornje Kolo je telo koje čine čuvari Kola koji su aktivirali ZRNO, najviše telo odlučivanja o pravilima sistema. Nije skupština koja se bira: čuvar Kola u njega ulazi aktiviranjem ZRNA, a izlazi kad mu nijedno ZRNO više nije aktivno ili kad mu padne potvrda. Gost Kola kome je upisano ZRNO nije u Gornjem Kolu dok ga ne potvrdi član Kola.
 
 Pošto se broj aktivnih ZRNA stalno menja, sastav Gornjeg Kola i glasačka moć svakog čuvara utvrđuju se za svaki dan posebno i važe samo tog dana. Glas nosi moć dana u kome je dat; ko glas izmeni dok glasanje traje, izmenjen glas nosi moć dana izmene. Čuvar Kola može svoj glas delegirati samo drugom čuvaru Kola. Korisnik kome je ZRNO zamrznuto nije u Gornjem Kolu, ne glasa i ne delegira.
 
@@ -1024,7 +1024,7 @@ Aktivira se automatski kad ukupan broj upisanih POENA dostigne 1.000.000 (u evid
 
 Pre toga sve odluke donosi Fondacija; posle toga ključne sistemske odluke (izmene Pravilnika, novi programi, suspenzija programa) donosi Gornje Kolo glasanjem po kvadratnom korenu. Gornje Kolo nije organ Fondacije: odluku upućuje Upravnom odboru, koji je sprovodi.
 
-Predlog može podneti svaki učesnik (član bez potvrde, član Kola, čuvar Kola), i to jedan po jedan: dok postupak o njegovom predlogu traje, novi ne podnosi. Postupak traje tri dana, od ponoći do ponoći. Prvog dana predlog se podnosi i od tada ga vide svi korisnici. Drugog dana čuvari Kola iz Gornjeg Kola mogu da ga podrže; podrška nije glas, ne obavezuje na glas „za“ i ne delegira se, a predlog čuvara Kola iz Gornjeg Kola smatra se podržanim samim podnošenjem. Trećeg dana o podržanom predlogu glasa Gornje Kolo. Predlog koji niko ne podrži zatvara se bez glasanja i upisuje u registar odluka. Fondacija ne odlučuje o tome da li će se o predlogu glasati.
+Predlog može podneti svaki učesnik (gost Kola, član Kola, čuvar Kola), i to jedan po jedan: dok postupak o njegovom predlogu traje, novi ne podnosi. Postupak traje tri dana, od ponoći do ponoći. Prvog dana predlog se podnosi i od tada ga vide svi korisnici. Drugog dana čuvari Kola iz Gornjeg Kola mogu da ga podrže; podrška nije glas, ne obavezuje na glas „za“ i ne delegira se, a predlog čuvara Kola iz Gornjeg Kola smatra se podržanim samim podnošenjem. Trećeg dana o podržanom predlogu glasa Gornje Kolo. Predlog koji niko ne podrži zatvara se bez glasanja i upisuje u registar odluka. Fondacija ne odlučuje o tome da li će se o predlogu glasati.
 
 Neusvojen ili nepodržan predlog iste sadržine može se ponovo podneti tek posle 30 dana. Pseudonim predlagača i onih koji su predlog podržali vide samo učesnici, a broj podrški vidi svaki korisnik.`,
       },
@@ -1038,7 +1038,7 @@ Cilj je da niko ne može prevagnuti odluku samom količinom ZRNA, uticaj raste m
       {
         id: 120,
         pitanje: `Šta je nadzor potvrda?`,
-        odgovor: `Nadzor je naknadni pregled potvrda i uvođenja. Vrši ga svaki čuvar Kola, nikad u predmetu u kome je sam učestvovao. Pregleda potvrde i uvođenja koje su dali članovi bez potvrde i članovi Kola koji nisu čuvari, svaku potvrdu posle razgovora telefonom i potvrdu onoga ko je potvrđivača uveo. Uvođenje sa spiska za poziv ide u nadzor uvek, osim kad ga da osnivač. Bez nadzora su potvrde i uvođenja osnivača, ostale potvrde i uvođenja čuvara i potvrda koju Fondacija da svojom odlukom. Nadzor ne menja dejstvo potvrde i ne plaća se.`,
+        odgovor: `Nadzor je naknadni pregled potvrda i uvođenja. Vrši ga svaki čuvar Kola, nikad u predmetu u kome je sam učestvovao. Pregleda potvrde i uvođenja koje su dali gosti Kola i članovi Kola koji nisu čuvari, svaku potvrdu posle razgovora telefonom i potvrdu onoga ko je potvrđivača uveo. Uvođenje sa spiska za poziv ide u nadzor uvek, osim kad ga da osnivač. Bez nadzora su potvrde i uvođenja osnivača, ostale potvrde i uvođenja čuvara i potvrda koju Fondacija da svojom odlukom. Nadzor ne menja dejstvo potvrde i ne plaća se.`,
       },
     ],
   },
@@ -1088,11 +1088,11 @@ Istovremeno možeš imati najviše tri otvorena prigovora iste vrste.`,
 
 Posetilac bez naloga vidi zbirne brojeve sistema i oglase na Pijaci, bez pojedinačnih transakcija.
 
-Korisnik koji nije u Kolu vidi iznose i vreme ažuriranja evidencije, bez pseudonima strana i bez stanja. Tuđi profil vidi sužen: pseudonim, sliku, mesto ako je prikazano, status, oglase i broj preporuka.
+Kandidat Kola vidi iznose i vreme ažuriranja evidencije, bez pseudonima strana i bez stanja. Tuđi profil vidi sužen: pseudonim, sliku, mesto ako je prikazano, status, oglase i broj preporuka.
 
 Učesnik vidi pseudonime, sve transakcije sa pseudonimima strana, stanja i profile. Transakcije u kojima učestvuje dete ne vidi niko van dečjeg prostora.
 
-Listu donacija korisnici koji nisu u Kolu i učesnici vide isto: ime javnog donatora, iznos i datum, bez pseudonima.
+Listu donacija kandidati Kola i učesnici vide isto: ime javnog donatora, iznos i datum, bez pseudonima.
 
 Oglas na Pijaci (opis, iznos u POENIMA, mesto, pseudonim) vidi svako. Kontakt i vezu sa istorijom vide samo učesnici.`,
       },
@@ -1134,7 +1134,7 @@ Na tebi je i da pseudonim ne sadrži lične podatke koji bi te odali.`,
         pitanje: `Kako se štiti moja privatnost?`,
         odgovor: `Minimizacija podataka jedan je od četiri nepromenljiva principa sistema, platforma prikuplja samo ono što je neophodno za rad.
 
-U Kolo se ulazi u lancu potvrda: član Kola potvrđuje tvoju stvarnost na osnovu ličnog poznavanja ili te, posle razgovora, uvodi u Kolo, bez prikupljanja ili dostavljanja ličnih dokumenata. Platforma pritom samo tehnički beleži da je potvrda, odnosno uvođenje dato, ne prikuplja lične podatke onoga ko ulazi u Kolo.
+U Kolo se ulazi u lancu poznanstava: član Kola potvrđuje tvoju stvarnost na osnovu ličnog poznavanja ili te, posle razgovora, uvodi u Kolo, bez prikupljanja ili dostavljanja ličnih dokumenata. Platforma pritom samo tehnički beleži da je potvrda, odnosno uvođenje dato, ne prikuplja lične podatke onoga ko ulazi u Kolo.
 
 Administratorske radnje beleže se u revizijskom dnevniku koji se ne prepravlja. Fondacija ne prodaje podatke i ne deli ih sa trećima za njihove svrhe: obrađuju ih samo pružaoci infrastrukture u ime Fondacije (opisani u Politici privatnosti), a nadležnim organima dostavljaju se samo kad zakon nalaže.
 
@@ -1206,7 +1206,7 @@ Dokumentacija i tekstovi sistema licencirani su pod CC BY-SA 4.0, slobodni za ko
 
 Kod i sadržaj su zajedničko dobro: softver je pod licencom AGPL-3.0, sadržaj pod CC BY-SA 4.0. Doprinos kodom prihvata se po principu DCO (potpis „Signed-off-by“), to je potvrda porekla doprinosa, ne prenos autorskih prava na Fondaciju. Tvoja atribucija na doprinosu je trajna i ostaje i ako kasnije obrišeš nalog.
 
-Da bi ti se POEN upisao, treba da budeš u Kolu, kao član Kola ili član bez potvrde, a doprinos ide kroz objavljen zadatak: u početnoj fazi zadatke objavljuje i izvršenje potvrđuje Fondacija, a po aktivaciji upravljanja zajednicom zadatke objavljuju i Gornje Kolo i čuvari Kola, a izvršenje potvrđuju čuvari Kola. Ti se prijaviš, izvršiš zadatak, izvršenje se potvrdi, i tada se POEN upiše.`,
+Da bi ti se POEN upisao, treba da budeš u Kolu, kao član Kola ili gost Kola, a doprinos ide kroz objavljen zadatak: u početnoj fazi zadatke objavljuje i izvršenje potvrđuje Fondacija, a po aktivaciji upravljanja zajednicom zadatke objavljuju i Gornje Kolo i čuvari Kola, a izvršenje potvrđuju čuvari Kola. Ti se prijaviš, izvršiš zadatak, izvršenje se potvrdi, i tada se POEN upiše.`,
       },
       {
         id: 70,

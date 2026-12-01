@@ -3,7 +3,7 @@
 /**
  * Odluke — nadzorni predmeti koje su otvorili nadzornici
  * (Pravilnik o dokazu stvarnosti čl. 27 i 32). Predmet se odnosi na verifikaciju
- * (potvrdu ili uvođenje u Kolo), potvrdu člana bez potvrde ili potvrdu postojanja
+ * (potvrdu ili uvođenje u Kolo), potvrdu gosta Kola ili potvrdu postojanja
  * deteta (čl. 22 st. 1, set 4.8.2) — prikazuje se vrsta predmeta.
  *
  * Razdvojen je od taba „Nadzor": Nadzor je AUTOMAT (noćni radnik obeležava sumnjive
@@ -202,7 +202,7 @@ export default function OdlukeTab() {
     const opseg = nepostojeci
       ? `Padaju SVE potvrde koje nalog ${p.verifikovani.pseudonim} dodiruje.`
       : p.vrstaPredmeta === "POTVRDA_CLANA"
-        ? `Poništava se samo ova potvrda; ${p.verifikovani.pseudonim} ostaje član bez potvrde.`
+        ? `Poništava se samo ova potvrda; ${p.verifikovani.pseudonim} ostaje gost Kola.`
         : "Poništava se samo ova potvrda.";
     if (
       !(await potvrdi({

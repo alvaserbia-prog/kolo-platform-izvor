@@ -19,7 +19,7 @@ function imaPunPristup(verified: boolean, indeksStvarnosti: number): boolean {
 }
 
 /**
- * Set 4.8.2: `session.user.verified` znači VERIFIKOVAN (član bez potvrde, član
+ * Set 4.8.2: `session.user.verified` znači VERIFIKOVAN (gost Kola, član
  * Kola, čuvar Kola, osnivač). `potvrdjen` je uži skup — član Kola, čuvar Kola,
  * osnivač (Pravilnik čl. 28). Jedno pravilo: `potvrdjenIzPolja`.
  */

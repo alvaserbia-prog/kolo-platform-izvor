@@ -273,10 +273,10 @@ export function smePrijavuDobaraBezUcesca(u: {
 }
 
 export const PORUKA_PARTNERSTVO_SAMO_UCESNIK =
-  "Prijavu partnerstva podnosi učesnik, a korisnik koji nije u Kolu samo kao zakonski zastupnik, preduzetnik ili nosilac gazdinstva iz odobrenog upisa.";
+  "Prijavu partnerstva podnosi učesnik, a kandidat Kola samo kao zakonski zastupnik, preduzetnik ili nosilac gazdinstva iz odobrenog upisa.";
 
 export const PORUKA_DOBRA_SAMO_UCESNIK =
-  "Prijavu pokroviteljstva dobrima podnosi učesnik, a korisnik koji nije u Kolu samo kao zakonski zastupnik, preduzetnik ili nosilac gazdinstva iz odobrenog upisa.";
+  "Prijavu pokroviteljstva dobrima podnosi učesnik, a kandidat Kola samo kao zakonski zastupnik, preduzetnik ili nosilac gazdinstva iz odobrenog upisa.";
 
 /**
  * Sme li korisnik da podnese prijavu iz upisa (čl. 18 st. 3–4, čl. 19 st. 1, čl. 28
@@ -313,7 +313,7 @@ export function upisSpremanZaPrijavu(
     (u.vrsta === "FIRMA" ? !u.maticniBroj || !u.pib || !u.adresaSedista : !u.bpg) ||
     (p.vrstaPrijave !== "NOVAC" && (!u.kontaktEmail || !u.kontaktTelefon));
   if (nedostaje) return { ok: false, razlog: "Upis nema sve podatke potrebne za ugovor — dopuni ih u podacima pokrovitelja." };
-  // Čl. 28 st. 1 (set 5.1.2): korisnik koji nije u Kolu — samo kao lice iz registra.
+  // Čl. 28 st. 1 (set 5.1.2): kandidat Kola — samo kao lice iz registra.
   if (p.vrstaPrijave === "DOBRA" && p.ucesnik === false && !smePrijavuDobaraBezUcesca(u))
     return { ok: false, razlog: PORUKA_DOBRA_SAMO_UCESNIK };
   // Donacije čl. 41 st. 1 (set 5.1.2): prijavu partnerstva podnosi lice koje vodi upis, pod
