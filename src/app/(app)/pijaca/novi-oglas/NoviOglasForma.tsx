@@ -505,6 +505,37 @@ export default function NoviOglasForma({
         </Obavestenje>
       )}
 
+      {/* Uputstvo na klik (odluka vlasnika 01.12.2026): šta se može ponuditi — viškovi,
+          proizvodi, znanje i rad, ono što stoji neiskorišćeno (neiskorišćeni kapaciteti,
+          kao kod Greca) — i kako se piše oglas. Zatvoreno dok ga čovek ne otvori, da
+          obrazac ostane kratak (29.11.2026). Merenje 26–30.11: ko nije objavio, otvorio je
+          obrazac odmah posle registracije i izašao, jer nije znao šta da ponudi. Samo uz
+          ponudu i ne za dete — primeri (prevoz, alat) nisu za dečji nalog. */}
+      {!jePotraznja && !maloletan && (
+        <details className="group mb-5 rounded-kontrola border border-kolo-border bg-kolo-surface px-4 py-3">
+          <summary className="cursor-pointer list-none text-sm font-semibold text-kolo-green-700 [&::-webkit-details-marker]:hidden">
+            {t("uputstvo_naslov")}
+            <span aria-hidden className="ml-1.5 inline-block transition-transform group-open:rotate-180">▾</span>
+          </summary>
+          <div className="mt-3 space-y-3 text-sm text-kolo-text">
+            <p>{t("uputstvo_uvod")}</p>
+            <ul className="space-y-1.5">
+              {(["viskovi", "proizvodi", "rad", "kapaciteti"] as const).map((k) => (
+                <li key={k}>
+                  <span className="font-semibold">{t(`uputstvo_${k}_naslov`)}</span>: {t(`uputstvo_${k}`)}
+                </li>
+              ))}
+            </ul>
+            <p className="font-semibold">{t("uputstvo_kako_naslov")}</p>
+            <ul className="list-disc space-y-1 pl-5">
+              {([1, 2, 3, 4, 5] as const).map((n) => (
+                <li key={n}>{t(`uputstvo_kako_${n}`)}</li>
+              ))}
+            </ul>
+          </div>
+        </details>
+      )}
+
       <form onSubmit={handleSubmit} noValidate className="space-y-5">
         {/* Nudim / Tražim — od seta 4.8.1 i za novog člana (Uslovi čl. 14 st. 2) */}
         <div>

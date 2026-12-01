@@ -22,7 +22,7 @@ import { KATEGORIJE } from "@/lib/kategorije";
 import { PRAG_PRVE_ZADRUGE } from "@/lib/zadruga-pravila";
 import Obavestenje from "@/components/ui/Obavestenje";
 import { klaseDugmeta } from "@/components/ui/Dugme";
-import NaslovnaMape from "@/components/NaslovnaMape";
+import MapeKola from "@/components/MapeKola";
 import { mestaZaMapu } from "@/lib/mapa-korisnika-pravila";
 import { gazdinstvaZaMapu } from "@/lib/protokol/gazdinstvo";
 import { pokroviteljiZaMapu, mestaPredajeZaMapu } from "@/lib/protokol/upis-pokrovitelja";
@@ -480,7 +480,7 @@ export default async function Home() {
         {(naMapi.length > 0 || tackeMape.length > 0) && (
           <section className="border border-kolo-border bg-kolo-surface rounded-kartica shadow-kartica p-4 sm:p-6 md:p-8 space-y-4">
             <h2 className="text-xl font-bold text-kolo-green-900 tracking-tight">{t("mape_naslov")}</h2>
-            <NaslovnaMape
+            <MapeKola
               mesta={naMapi}
               tacke={tackeMape}
               tekst={{

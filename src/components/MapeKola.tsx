@@ -10,12 +10,15 @@ import type { TackaMape } from "@/lib/mapa-pravila";
 
 const MapaKorisnika = dynamic(() => import("@/components/MapaKorisnika"), { ssr: false });
 
-type Prikaz = "KORISNICI" | "GAZDINSTVA";
+export type PrikazMape = "KORISNICI" | "GAZDINSTVA";
+type Prikaz = PrikazMape;
 
 /**
- * Mape Kola na naslovnoj (odluka vlasnika 30.11.2026): „Korisnici" — broj korisnika po
- * mestu (isti zbir kao na `/sistem` → Lokacije, bez dece), i „Firme i gazdinstva" —
- * ista mapa kao `/mapa`. Na mapi korisnika je samo zbir po mestu, bez podatka po licu.
+ * Mape Kola (odluke vlasnika 30.11. i 01.12.2026) — na naslovnoj i na stranici Mapa:
+ * „Korisnici" — broj korisnika po mestu (isti zbir kao na `/sistem` → Lokacije, bez
+ * dece), i „Firme i gazdinstva" — mapa gazdinstava i pokrovitelja. Na naslovnoj nema
+ * filtera Sve / Gazdinstva / Firme (`filterFirmi`), na stranici Mapa ga ima. Na mapi
+ * korisnika je samo zbir po mestu, bez podatka po licu.
  */
 /** Tekstovi stižu sa servera: namespace `landing` se ne šalje pregledaču (`SERVER_ONLY_NS` u `layout.tsx`). */
 export type TekstNaslovnihMapa = {
@@ -26,17 +29,23 @@ export type TekstNaslovnihMapa = {
   firmeOpis: string;
 };
 
-export default function NaslovnaMape({
+export default function MapeKola({
   mesta,
   tacke,
   tekst,
+  pocetni,
+  filterFirmi = false,
+  prijavljen = false,
 }: {
   mesta: MestoNaMapi[];
   tacke: TackaMape[];
   tekst: TekstNaslovnihMapa;
+  pocetni?: PrikazMape;
+  filterFirmi?: boolean;
+  prijavljen?: boolean;
 }) {
   const ts = useTranslations("sistem");
-  const [prikaz, setPrikaz] = useState<Prikaz>(mesta.length > 0 ? "KORISNICI" : "GAZDINSTVA");
+  const [prikaz, setPrikaz] = useState<Prikaz>(pocetni ?? (mesta.length > 0 ? "KORISNICI" : "GAZDINSTVA"));
   const tekstovi = useMemo(
     () => ({ korisnika: (n: number) => ts("lok_mapa_korisnika", { n }), uvecaj: ts("lok_mapa_uvecaj") }),
     [ts],
@@ -64,7 +73,7 @@ export default function NaslovnaMape({
       ) : (
         <>
           <p className="text-sm text-kolo-muted">{tekst.firmeOpis}</p>
-          <MapaZajednicka tacke={tacke} prijavljen={false} />
+          <MapaZajednicka tacke={tacke} prijavljen={prijavljen} saFilterom={filterFirmi} />
         </>
       )}
     </div>

@@ -13,10 +13,19 @@ const MapaDomacih = dynamic(() => import("@/components/MapaDomacih"), { ssr: fal
  * Jedna javna mapa gazdinstava i pokrovitelja (Pravilnik o gazdinstvima čl. 19) sa
  * filterom Sve / Gazdinstva / Firme. Tekst kartice se prevodi u pretraživaču.
  */
-export default function MapaZajednicka({ tacke, prijavljen }: { tacke: TackaMape[]; prijavljen: boolean }) {
+export default function MapaZajednicka({
+  tacke,
+  prijavljen,
+  saFilterom = true,
+}: {
+  tacke: TackaMape[];
+  prijavljen: boolean;
+  /** Na naslovnoj filtera nema (odluka vlasnika 01.12.2026). */
+  saFilterom?: boolean;
+}) {
   const t = useTranslations("gazdinstva");
   const [filter, setFilter] = useState<FilterMape>("SVE");
-  const vidljive = useMemo(() => filtriraj(tacke, filter), [tacke, filter]);
+  const vidljive = useMemo(() => (saFilterom ? filtriraj(tacke, filter) : tacke), [tacke, filter, saFilterom]);
   const tekstovi: TekstoviMape = useMemo(
     () => ({
       domace: t("mapa_domace"),
@@ -36,6 +45,7 @@ export default function MapaZajednicka({ tacke, prijavljen }: { tacke: TackaMape
   ];
   return (
     <div className="space-y-2">
+      {saFilterom && (
       <div className="sm:max-w-md">
       <Segmenti
         punaSirina
@@ -45,6 +55,7 @@ export default function MapaZajednicka({ tacke, prijavljen }: { tacke: TackaMape
         onPromena={setFilter}
       />
       </div>
+      )}
       <MapaDomacih tacke={vidljive} prijavljen={prijavljen} tekstovi={tekstovi} />
     </div>
   );
