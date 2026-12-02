@@ -5,6 +5,7 @@ import { authOptions } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { eksportLanca } from "@/lib/protokol/lanac";
 import { izvozKutijeZelja } from "@/lib/protokol/kutija-zelja";
+import { izvozTimKola } from "@/lib/protokol/tim-kola";
 
 /**
  * GET /api/profil/eksport
@@ -53,6 +54,7 @@ export async function GET() {
     praceneKategorije,
     zahteviZaPrepis,
     partnerstva,
+    timKola,
   ] = await Promise.all([
     prisma.user.findUnique({
       where: { id: userId },
@@ -376,6 +378,8 @@ export async function GET() {
       },
       orderBy: { createdAt: "desc" },
     }),
+    // Tim Kola (Politika čl. 30 st. 6): sopstveni volonterski zapis i prijave na termine.
+    izvozTimKola(userId),
   ]);
 
   const eksport = {
@@ -427,6 +431,7 @@ export async function GET() {
       },
       orderBy: { createdAt: "desc" },
     }),
+    timKola,
     partnerstvo: partnerstva.map((p) => ({
       ...p,
       cenaPoJedinici: Number(p.cenaPoJedinici),

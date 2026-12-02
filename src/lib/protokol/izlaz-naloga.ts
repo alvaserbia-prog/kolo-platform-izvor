@@ -36,6 +36,7 @@ import { obrisiIdentitet } from "./identitet";
 import { obrisiPreporuke } from "./preporuka";
 import { KLJUC_ZAHTEV_POTVRDA } from "./program-potvrda";
 import { obrisiKutijuZelja } from "./kutija-zelja";
+import { zatvoriTimKolaPriIzlazu } from "./tim-kola";
 import { obrisiSadrzajPriPrestanku } from "./prestanak-sadrzaja";
 
 type Tx = Prisma.TransactionClient;
@@ -89,6 +90,9 @@ export type IzlazNaloga = {
  *     deteta, opis zapisa sa podatkom o ličnosti — pri SVAKOM prestanku statusa
  *     (istupanje, isključenje, nepostojeći nalog; Politika čl. 42 st. 1–2, Pravilnik
  *     čl. 55 st. 2). Fotografije sa R2 briše `poslediceIzlaskaNaloga`.
+ * 16. Tim Kola — volontiranje prestaje (lice bez statusa učesnika ne volontira,
+ *     operativni čl. 28 st. 1): prijave na termine se brišu (čuvaju se dok traje ugovor),
+ *     a datum zaključenja i prestanka ugovora ostaje (Politika čl. 30 st. 8, radnja br. 30).
  */
 export async function ugasiOznakeNaloga(tx: Tx, userId: string): Promise<IzlazNaloga> {
   const u = await tx.user.findUnique({
@@ -218,6 +222,9 @@ export async function ugasiOznakeNaloga(tx: Tx, userId: string): Promise<IzlazNa
   // 15. Slobodan tekst, dokazi i opisi (Politika čl. 42 st. 2).
   const novcanik = await tx.wallet.findUnique({ where: { userId }, select: { id: true } });
   const { slike: slikeDokaza } = await obrisiSadrzajPriPrestanku(tx, userId, novcanik?.id ?? null);
+
+  // 16. Tim Kola.
+  await zatvoriTimKolaPriIzlazu(tx, userId);
 
   return { promena, delegatori, prepisiDece, slikeDokaza };
 }

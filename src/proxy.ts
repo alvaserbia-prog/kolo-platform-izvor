@@ -86,7 +86,7 @@ export const POZNATI_SEGMENTI = [
   "podrzi-kolo", "pokrovitelji", "politika-prihvati", "pomoc", "poruke", "postani-pokrovitelj", "potvrdi-email",
   "pravilnik", "pravilnik-prihvati", "pravna-pozicija", "prijatelji", "privatnost",
   "profil", "programi", "radnje-obrade", "registracija", "reset-lozinka", "rizici",
-  "sistem", "skole", "statut", "tabla-jemstva", "uskoro", "uslovi", "vauceri",
+  "sistem", "skole", "statut", "tabla-jemstva", "tim-kola", "uskoro", "uslovi", "vauceri",
   "verifikacija", "vesti", "whitepaper", "zaboravljena-lozinka", "zadruge",
   "zajednicko-dobro", "zrno",
 ];

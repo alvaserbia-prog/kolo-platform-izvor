@@ -23,5 +23,7 @@
 // (whitepaper 5.0, pogl. 7). Pregled sadržaja, kao „pijaca"; autor se ne vidi.
 // „lanci" = program raspodele hrane i lanac proizvodnje i distribucije (nabavke Glave X i XI):
 // poziv, prijave, partije, upis odluke o lancu (samo superadmin), potvrde karika, izveštaj.
-export const ADMIN_TABOVI = ["dashboard", "programi", "ped", "pokrovitelji", "donacije", "prigovori", "korisnici", "pijaca", "prvi-oglasi", "potvrde", "razmene", "nabavke", "lanci", "zadruge", "gazdinstva", "emisija", "osnivaci", "vesti", "obavestenja", "politika", "audit", "aktivnost", "levak", "nadzor", "odluke", "kutija-zelja"] as const;
+// „tim-kola" = upis odluke UO o otvaranju i zatvaranju odseka Tima Kola, zaključen ugovor o
+// volontiranju, prestanak i koordinator (operativni čl. 26–31). Bez POEN-a (čl. 31).
+export const ADMIN_TABOVI = ["dashboard", "programi", "ped", "pokrovitelji", "donacije", "prigovori", "korisnici", "pijaca", "prvi-oglasi", "potvrde", "razmene", "nabavke", "lanci", "zadruge", "gazdinstva", "emisija", "osnivaci", "vesti", "obavestenja", "politika", "audit", "aktivnost", "levak", "nadzor", "odluke", "kutija-zelja", "tim-kola"] as const;
 export type Tab = (typeof ADMIN_TABOVI)[number];

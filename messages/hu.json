@@ -29,7 +29,8 @@
     "grupa_zajednicko_dobro": "Közös jó",
     "podrzi": "A KOLO támogatása",
     "pomoc": "Súgó",
-    "kutija_zelja": "Kívánságdoboz"
+    "kutija_zelja": "Kívánságdoboz",
+    "tim_kola": "Kolo Csapat"
   },
   "zadruge": {
     "naslov": "Szövetkezetek",
@@ -1406,11 +1407,11 @@
     "otvoriDokument": "Dokumentum megnyitása →",
     "uslovi": {
       "naslov": "A KOLO platform felhasználási feltételei",
-      "ver": "5.2.3"
+      "ver": "5.2.4"
     },
     "privatnost": {
       "naslov": "A KOLO platform adatvédelmi szabályzata",
-      "ver": "5.2.3"
+      "ver": "5.2.5"
     },
     "statut": {
       "naslov": "A KOLO Alapítvány alapszabálya",
@@ -1418,11 +1419,11 @@
     },
     "dpia": {
       "naslov": "DPIA — Adatvédelmi hatásvizsgálat",
-      "ver": "5.2.3"
+      "ver": "5.2.5"
     },
     "radnjeObrade": {
       "naslov": "Adatkezelési tevékenységek nyilvántartása",
-      "ver": "5.2.3"
+      "ver": "5.2.5"
     },
     "rizici": {
       "naslov": "Kockázatvállalási nyilatkozat",
@@ -1430,11 +1431,11 @@
     },
     "whitepaper": {
       "naslov": "KOLO Whitepaper",
-      "ver": "5.2.3"
+      "ver": "5.2.4"
     },
     "pravilnik": {
       "naslov": "KOLO rendszer szabályzatai",
-      "ver": "5.2.3",
+      "ver": "5.2.4",
       "sviPravilnici": "← Összes szabályzat",
       "pravilnici": "Szabályzatok"
     },
@@ -1455,21 +1456,21 @@
       "odluke": "Az Alapítvány határozatai"
     },
     "meta_uslovi_title": "Felhasználási feltételek · KOLO",
-    "meta_uslovi_desc": "A KOLO platform felhasználási feltételei, 5.2.3-ös verzió",
+    "meta_uslovi_desc": "A KOLO platform felhasználási feltételei, 5.2.4-ös verzió",
     "meta_privatnost_title": "Adatvédelmi szabályzat · KOLO",
-    "meta_privatnost_desc": "A KOLO platform adatvédelmi szabályzata, 5.2.3-es verzió",
+    "meta_privatnost_desc": "A KOLO platform adatvédelmi szabályzata, 5.2.5-es verzió",
     "meta_statut_title": "A KOLO Alapítvány alapszabálya · KOLO",
     "meta_statut_desc": "A KOLO Alapítvány alapszabálya, 4.1-es verzió",
     "meta_dpia_title": "DPIA · KOLO",
-    "meta_dpia_desc": "Adatvédelmi hatásvizsgálat, 5.2.3-es verzió",
+    "meta_dpia_desc": "Adatvédelmi hatásvizsgálat, 5.2.5-es verzió",
     "meta_radnje_title": "Adatkezelési tevékenységek nyilvántartása · KOLO",
-    "meta_radnje_desc": "Személyes adatok kezelési tevékenységeinek nyilvántartása, 5.2.3-es verzió",
+    "meta_radnje_desc": "Személyes adatok kezelési tevékenységeinek nyilvántartása, 5.2.5-es verzió",
     "meta_rizici_title": "Kockázatvállalási nyilatkozat · KOLO",
     "meta_rizici_desc": "A KOLO rendszerben való részvétel kockázatainak elfogadásáról szóló nyilatkozat, 5.2.3-ös verzió",
     "meta_whitepaper_title": "Whitepaper · KOLO",
-    "meta_whitepaper_desc": "KOLO Whitepaper, 5.2.3-ös verzió",
+    "meta_whitepaper_desc": "KOLO Whitepaper, 5.2.4-ös verzió",
     "meta_pravilnik_title": "KOLO rendszer szabályzatai · KOLO",
-    "meta_pravilnik_desc": "A KOLO rendszer szabályzatainak indexe, 5.2.3-ös verzió",
+    "meta_pravilnik_desc": "A KOLO rendszer szabályzatainak indexe, 5.2.4-ös verzió",
     "rb": {
       "kolo-sistem": {
         "naziv": "Szabályzat a KOLO rendszerről",
@@ -1489,7 +1490,7 @@
       },
       "operativni": {
         "naziv": "Szabályzat a működési hozzájárulásról",
-        "opis": "A működési program mechanikája: a feladatokat az Alapítvány, a Felső Kolo vagy a Kolo-őrzők teszik közzé, a teljesítést pedig a Kolo-őrzők és az Igazgatótanács által felhatalmazott személy erősítik meg."
+        "opis": "A működési program mechanikája: a feladatokat az Alapítvány, a Felső Kolo vagy a Kolo-őrzők teszik közzé, a teljesítést pedig a Kolo-őrzők és az Igazgatótanács által felhatalmazott személy erősítik meg. Kolo Csapat: a közösség szektorai és önkéntes tevékenység önkéntes szerződés alapján."
       },
       "osnivacki": {
         "naziv": "Szabályzat az alapítói hozzájárulásról",
@@ -2252,12 +2253,12 @@
     "objavi_potraznja": "Kereslet közzététele",
     "uspeh_dugme": "Tovább a Piactérre",
     "neverif_opis": "A hirdetés azonnal megjelenik a Piacon. Az első hirdetésedért, amelyben kínálsz valamit, {iznos} POEN kerül nyilvántartásba, amikor az Alapítvány jóváhagyja.",
-    "uputstvo_naslov": "Útmutató: mit kínálhatsz, és hogyan írj hirdetést",
-    "uputstvo_uvod": "Szinte mindenkinek van valamije, amire másnak szüksége van. A Piacon azt kínálod, amiből több van, mint amennyi kell, amit el tudsz készíteni, és amit nem használsz.",
+    "uputstvo_naslov": "Útmutató a hirdetés feladásához",
+    "uputstvo_uvod": "A Piacon azt kínálod, amiből több van, mint amennyi kell, amire egyáltalán nincs szükséged, amit meg tudsz csinálni vagy el tudsz készíteni, és amit nem használsz.",
     "uputstvo_viskovi_naslov": "Fölösleg",
-    "uputstvo_viskovi": "gyümölcs és zöldség a kertből, tojás, méz, befőtt, ruhák és tárgyak, amelyeket már nem használsz.",
+    "uputstvo_viskovi": "gyümölcs és zöldség a kertből, tojás, méz, befőtt, dió és mogyoró, palánták, vetőmag és virág, széna és szalma, tűzifa, ruha és cipő, gyerekholmi és játékok, könyvek, edények és tárgyak, amelyeket már nem használsz.",
     "uputstvo_proizvodi_naslov": "Termékek",
-    "uputstvo_proizvodi": "kenyér és sütemény, sajt, palánták, kézműves tárgyak, bútor.",
+    "uputstvo_proizvodi": "kenyér és sütemény, torta, sajt és tejföl, ajvár, lekvár és dzsem, gyümölcslé, aszalt gyümölcs és teák, kolbász és füstölt hús, szappan és gyertya, kötött és horgolt holmik, ékszer, fatárgyak, kézműves tárgyak, bútor.",
     "uputstvo_rad_naslov": "Tudás és munka",
     "uputstvo_rad": "javítások a házban, hajvágás, varrás és ruhaigazítás, órák, kerti munka, festés, háziállat-felügyelet.",
     "uputstvo_kapaciteti_naslov": "Amit nem használsz",
@@ -3389,7 +3390,19 @@
     "razmena_sa_gostom_naslov": "Egy Kolo-vendéggel cseréltél",
     "razmena_sa_gostom_tekst": "Cseréltél „{pseudonim}” felhasználóval, aki Kolo-vendég. Ha találkoztatok, és tudod, hogy valós személy, jelöld meg az Ismeretségek oldalon, hogy ismeritek egymást. Ekkor Kolo-taggá válik.",
     "potvrda_posle_razmene_naslov": "Kolo-tag lettél",
-    "potvrda_posle_razmene_tekst": "„{verifikator}” a csere után megjelölte, hogy ismeritek egymást, így Kolo-vendégből Kolo-tag lettél. A Kolóhoz tartozás nem tagság az Alapítványban. Ha nem találkoztál ezzel a személlyel, jelentsd az Ismeretségek oldalon."
+    "potvrda_posle_razmene_tekst": "„{verifikator}” a csere után megjelölte, hogy ismeritek egymást, így Kolo-vendégből Kolo-tag lettél. A Kolóhoz tartozás nem tagság az Alapítványban. Ha nem találkoztál ezzel a személlyel, jelentsd az Ismeretségek oldalon.",
+    "tim_kola_ugovor_naslov": "Az önkéntes szerződést rögzítették",
+    "tim_kola_ugovor_tekst": "Most már jelentkezhetsz a részleged alkalmaira a Kolo Csapatban.",
+    "tim_kola_termin_otkazan_naslov": "Az alkalmat lemondták",
+    "tim_kola_termin_otkazan_tekst": "A Kolo Csapat alkalmát, amelyre jelentkeztél, lemondták. A jelentkezés nem számít távolmaradásnak.",
+    "tim_kola_nedolazak_podsetnik_naslov": "Emlékeztető: Kolo Csapat alkalom",
+    "tim_kola_nedolazak_podsetnik_tekst": "Rögzítették, hogy nem jelentél meg egy alkalmon, amelyre jelentkeztél. A jelentkezést következmény nélkül legkésőbb 24 órával a kezdés előtt vonhatod vissza.",
+    "tim_kola_nedolazak_nadoknada_naslov": "Második távolmaradás 90 napon belül",
+    "tim_kola_nedolazak_nadoknada_tekst": "90 napon belül másodszor nem jelentél meg egy alkalmon, amelyre jelentkeztél. Egyeztesd a részleg koordinátorával, mikor pótolod az alkalmat.",
+    "tim_kola_nedolazak_zabrana_naslov": "Harmadik távolmaradás 90 napon belül",
+    "tim_kola_nedolazak_zabrana_tekst": "90 napon belül harmadszor nem jelentél meg egy alkalmon. A következő 30 napban nem jelentkezhetsz ennek a részlegnek az alkalmaira. A következmény nem érinti a POEN-edet.",
+    "tim_kola_nedolazak_trajno_naslov": "Ismételt távolmaradás",
+    "tim_kola_nedolazak_trajno_tekst": "A 30 napos korlátozás után ismét nem jelentél meg egy alkalmon. Ennek a részlegnek az alkalmaira többé nem jelentkezhetsz. A következmény nem érinti a POEN-edet."
   },
   "transakcije": {
     "verifikacija": "Tag megerősítése: {pseudonim}",
@@ -4870,5 +4883,222 @@
     "hrana_zastita": "Növényvédelem",
     "zastita_BEZ_PO_POTREBI": "vegyszer nélkül vagy szükség szerint",
     "zastita_PO_KALENDARU": "rendszeres vegyszeres védelem naptár szerint"
+  },
+  "timKola": {
+    "naslov": "Kolo Csapat",
+    "uvod": "A Kolo Csapat a felhasználók közösségéért végez önkéntes tevékenységet: hogy a szabályok ismertek legyenek, a kínálat keresletre találjon, az emberek halljanak a rendszerről, és a platform működjön.",
+    "napomena": "Az önkéntes tevékenység önkéntes, és az Alapítvánnyal mint önkéntes fogadó szervezettel kötött önkéntes szerződésen alapul, az Alapítvány díjazása nélkül. Az önkéntes tevékenység önmagában nem hoz POEN-t.",
+    "sektori_naslov": "Szektorok és részlegek",
+    "sektori_opis": "A szektorok a közösség szektorai, nem az Alapítvány részei. A részleget az Igazgatóbizottság nyitja meg, ha feladataira van igény és vannak önkéntesek.",
+    "otvoren": "Nyitott",
+    "uskoro": "Hamarosan",
+    "poslovi": "Feladatok",
+    "znanje": "Hasznos ismeretek és tapasztalat",
+    "znanje_napomena": "Az ismeretek és a tapasztalat segítenek a munkában, de nem feltételei az önkéntes tevékenységnek.",
+    "ko": "Ki lehet önkéntes: {ko}",
+    "ko_U": "bármely nagykorú résztvevő (Kolo-vendég, Kolo-tag, Kolo-őrző, alapító)",
+    "ko_K": "Kolo-tag, Kolo-őrző vagy alapító",
+    "ko_C": "Kolo-őrző vagy alapító",
+    "broj_volontera": "Önkéntesek: {broj}",
+    "javi_se": "Jelentkezem",
+    "javi_se_naslov": "Jelentkezel a(z) „{odsek}” részlegbe",
+    "javi_se_opis": "Az Alapítvány felveszi veled a kapcsolatot az önkéntes szerződés miatt. Akkor vagy önkéntes, amikor a szerződés létrejött. Egy részlegben lehet önkéntes tevékenységet végezni.",
+    "poverljivost": "Kijelentem, hogy a más felhasználóknak az ebben a részlegben látott személyes adatait csak arra a tevékenységre használom, amelyhez megkaptam őket, azon kívül nem hozom nyilvánosságra, és utána nem őrzöm meg.",
+    "poverljivost_fali": "Ennél a részlegnél az első betekintés előtt titoktartási nyilatkozatot kell tenni.",
+    "posalji": "Küldés",
+    "odustani": "Mégse",
+    "javljeno": "Jelentkeztél. Amikor az Alapítvány rögzíti, hogy az önkéntes szerződés létrejött, látni fogod a beosztást.",
+    "kandidat": "A Kolo Csapatban résztvevők végeznek önkéntes tevékenységet. Ha belépsz a Koloba, jelentkezhetsz.",
+    "dete": "A Kolo Csapat nagykorú résztvevőknek szól.",
+    "moj_naslov": "Az én részlegem",
+    "moj_status_PRIJAVLJEN": "Az önkéntes szerződésre vár",
+    "moj_status_AKTIVAN": "Önkéntes",
+    "moj_koordinator": "A részleg koordinátora",
+    "moj_ugovor": "Szerződés létrejött: {datum}",
+    "moj_status_ne_dozvoljava": "A státuszod jelenleg nem teszi lehetővé az önkéntes tevékenységet ebben a részlegben. A beosztás és a jelentkezések addig zárva vannak, amíg ez nem változik.",
+    "prestani": "Befejezem az önkéntes tevékenységet",
+    "prestani_potvrda": "Indoklás nélkül befejezed az önkéntes tevékenységet ebben a részlegben. Az alkalmakra szóló jelentkezéseid törlődnek.",
+    "prestao": "Már nem vagy önkéntes a Kolo Csapatban.",
+    "zabrana": "{datum}-ig nem jelentkezhetsz ennek a részlegnek az alkalmaira.",
+    "trajno": "Ennek a részlegnek az alkalmaira többé nem jelentkezhetsz.",
+    "posledice_naslov": "Távolmaradások ebben a részlegben",
+    "posledice_napomena": "A távolmaradás következménye csak a KOLO rendszeren belül érvényes, nem pénzbeli, és nem érinti a POEN-edet.",
+    "posledica_PODSETNIK": "Emlékeztető",
+    "posledica_NADOKNADA": "Az alkalom pótlása",
+    "posledica_ZABRANA": "30 napig nincs jelentkezés alkalmakra",
+    "posledica_TRAJNO": "Véglegesen nincs jelentkezés alkalmakra",
+    "raspored_naslov": "Beosztás",
+    "raspored_prazno": "Még nincsenek alkalmak.",
+    "termin_mesta": "Helyek: {zauzeto}/{mesta}",
+    "termin_otkazan": "Lemondva",
+    "prijavi_se": "Jelentkezés",
+    "prijavljen": "Jelentkeztél",
+    "povuci": "Jelentkezés visszavonása",
+    "povuci_rok": "A jelentkezés következmény nélkül legkésőbb 24 órával a kezdés előtt vonható vissza.",
+    "povuci_kasno": "A visszavonás határideje lejárt.",
+    "prijavljeni": "Jelentkezők",
+    "nema_prijavljenih": "Még senki sem jelentkezett.",
+    "status_PRIJAVLJEN": "Jelentkezett",
+    "status_DOSAO": "Megjelent",
+    "status_NIJE_DOSAO": "Nem jelent meg",
+    "dosao": "Megjelent",
+    "nije_dosao": "Nem jelent meg",
+    "nije_dosao_potvrda": "Rögzíted, hogy {pseudonim} nem jelent meg. Az önkéntes értesítést kap a következményről.",
+    "otkazi": "Alkalom lemondása",
+    "otkazi_potvrda": "Lemondod az alkalmat. A jelentkezők értesítést kapnak, és ez nem számít távolmaradásnak.",
+    "nov_termin_naslov": "Új alkalom",
+    "nov_pocetak": "Kezdés",
+    "nov_kraj": "Befejezés",
+    "nov_opis": "A tevékenység leírása",
+    "nov_mesta": "Helyek száma",
+    "nov_dugme": "Alkalom létrehozása",
+    "napravljen": "Az alkalom létrejött.",
+    "ucitavanje": "Betöltés…",
+    "greska": "Valami hiba történt. Próbáld újra.",
+    "sektor": {
+      "PRAVILA_VOLONTERI_OPSTI": "Szabályok, önkéntesek és általános ügyek szektora",
+      "DONACIJE_POKROVITELJI_NABAVKE": "Adományok, pártfogók és beszerzések szektora",
+      "RAZMENA_PRACENJE": "Csere és rendszerkövetés szektora",
+      "KOMUNIKACIJA_EDUKACIJA": "Kommunikáció és oktatás szektora",
+      "PLATFORMA_PODRSKA": "Platform és felhasználótámogatás szektora",
+      "LOKALNA_MREZA": "Helyi hálózat szektora"
+    },
+    "odsek": {
+      "PRAVILA_AKTI": {
+        "naziv": "Szabályok és aktusok",
+        "poslovi": "az aktusok és módosításaik követése; tervezetek és összehasonlító szöveg előkészítése; a hivatkozások ellenőrzése; válaszok a felhasználóknak arról, hogy mit ír elő a szabály",
+        "znanje": "jogi végzettség vagy jogszabályokkal kapcsolatos tapasztalat; figyelmes olvasás; pontos fogalmazás"
+      },
+      "VOLONTERI": {
+        "naziv": "Önkéntesek",
+        "poslovi": "az önkéntesek iránti igények közzététele; a beugrásra készek listája; beosztás és helyettesítések; az önkéntes szerződések nyilvántartása; új önkéntesek bevezetése",
+        "znanje": "emberek szervezése; munka egyesületekben, klubokban vagy személyügyi szolgálatnál; megbízhatóság"
+      },
+      "PROVERA_ZAPISA": {
+        "naziv": "Feljegyzések ellenőrzése",
+        "poslovi": "az elvégzett tevékenységekről szóló feljegyzések szúrópróbaszerű ellenőrzése; megállapítás és javaslat",
+        "znanje": "könyvvizsgálat, minőségellenőrzés vagy számvitel; pártatlanság"
+      },
+      "MEDIJACIJA": {
+        "naziv": "Mediáció",
+        "poslovi": "közvetítés az önkéntesek közötti nézeteltérésekben",
+        "znanje": "mediáció, pszichológia, szociális munka vagy pedagógia"
+      },
+      "OPSTI_POSLOVI_ARHIVA": {
+        "naziv": "Általános ügyek és a közösség archívuma",
+        "poslovi": "a közösség dokumentumainak archívuma; a részlegek üléseinek jegyzőkönyvei; naptár",
+        "znanje": "ügyintézés; rendszeretet"
+      },
+      "DONATORI_POKROVITELJI": {
+        "naziv": "Adományozók és pártfogók",
+        "poslovi": "az adomány és a pártfogás elmagyarázása; segítség a pártfogó felvételében és az áruval és szolgáltatással nyújtott pártfogásra vonatkozó kérelemben; válaszok a cégeknek",
+        "znanje": "értékesítés vagy cégekkel végzett munka; a hozzáadottérték-adó és a számlázás alapjai"
+      },
+      "KOLEKTIVNE_NABAVKE": {
+        "naziv": "Kollektív beszerzések",
+        "poslovi": "az igények összegyűjtése; a felhívás előkészítése; az ajánlatok áttekintése az Alapítvány segítségére; az átvétel megszervezése",
+        "znanje": "beszerzés, logisztika vagy kereskedelem"
+      },
+      "IZVESTAJI_DINARSKA_STRANA": {
+        "naziv": "Beszámolók a dináros oldalról",
+        "poslovi": "összesített áttekintések a nyilvánosság számára a kapott és elköltött összegekről, a közzétett adatokból",
+        "znanje": "könyvvitel vagy pénzügy; táblázatkezelés"
+      },
+      "POVEZIVANJE_PONUDE_POTRAZNJE": {
+        "naziv": "A kínálat és a kereslet összekapcsolása",
+        "poslovi": "a kínálat nélküli kereslet és a kereslet nélküli kínálat felismerése; azoknak a hirdetőknek az értesítése, akiknek hirdetései szünetelnek; javaslat arra, hogy kihez fordulhat a felhasználó",
+        "znanje": "értékesítés, kereskedelem vagy közvetítés; a saját helység és lakói ismerete"
+      },
+      "PRACENJE_IZVESTAJI": {
+        "naziv": "Követés és beszámolók",
+        "poslovi": "a rendszer összesített mutatói; a napi korlát és az elosztási együttható; beszámolók a közösség számára, kizárólag élő fiókok alapján és személyenkénti adatok nélkül",
+        "znanje": "statisztika, közgazdaságtan vagy táblázatkezelés"
+      },
+      "PREDLOZI_TIM": {
+        "naziv": "Javaslatok a Kolo Csapat munkájára",
+        "poslovi": "javaslat új részlegek és önkéntesek szükségességére, a támogatási programokra gyakorolt hatás bemutatásával",
+        "znanje": "közgazdaságtan vagy elemzés"
+      },
+      "DRUSTVENE_MREZE": {
+        "naziv": "Közösségi média és internet",
+        "poslovi": "közzétételek; rövid videók; válaszok a hozzászólásokban; hirdetés a közösségi médiában",
+        "znanje": "közösségi média, fényképezés, vágás vagy írás"
+      },
+      "MEDIJI": {
+        "naziv": "Média",
+        "poslovi": "kapcsolattartás az újságírókkal; sajtóközlemények; vendégszereplések",
+        "znanje": "újságírás vagy közönségkapcsolat; világos fogalmazás"
+      },
+      "EDUKACIJA_GRADJANA": {
+        "naziv": "A polgárok oktatása",
+        "poslovi": "műhelyfoglalkozások; személyes segítség a regisztrációban; a rendszer elmagyarázása az idősebbeknek",
+        "znanje": "oktatás, idősekkel végzett munka vagy nyilvános szereplés; türelem"
+      },
+      "NAUKA_ISTRAZIVANJE": {
+        "naziv": "Tudomány és kutatás",
+        "poslovi": "a szakirodalom követése; összesített adatok előkészítése; együttműködés egyetemekkel",
+        "znanje": "közgazdaságtan, szociológia vagy rokon területek; angol nyelv"
+      },
+      "SARADNJA_SREDINE": {
+        "naziv": "Együttműködés más közösségekkel",
+        "poslovi": "kapcsolatfelvétel szervezetekkel a rendszer terjesztése céljából",
+        "znanje": "munka egyesületekben és projektekben"
+      },
+      "RAZVOJ": {
+        "naziv": "Fejlesztés",
+        "poslovi": "programozás; tesztek; kódáttekintés",
+        "znanje": "programozás (TypeScript, Next.js, PostgreSQL)"
+      },
+      "DIZAJN_TEKSTOVI": {
+        "naziv": "Dizájn és szövegek",
+        "poslovi": "a képernyők megjelenése; egyszerű szövegek; az érthetőség ellenőrzése",
+        "znanje": "dizájn, szerkesztés vagy korrektúra"
+      },
+      "PREVODI": {
+        "naziv": "Fordítások",
+        "poslovi": "a weboldal és az aktusok fordítása angol, orosz, horvát és magyar nyelvre",
+        "znanje": "kiváló nyelvtudás; aktusok esetében jogi szövegekkel kapcsolatos tapasztalat"
+      },
+      "KORISNICKA_PODRSKA": {
+        "naziv": "Felhasználótámogatás",
+        "poslovi": "válaszok a kérdésekre; segítség a hirdetés közzétételében és a POEN átírásában; útmutatók",
+        "znanje": "emberekkel végzett munka vagy ügyfélszolgálat; a platform ismerete"
+      },
+      "RED_NA_PLATFORMI": {
+        "naziv": "Rend a platformon",
+        "poslovi": "a Felhasználási feltételeket sértő hirdetések és tartalmak felismerése és az Alapítvány értesítése, amely dönt",
+        "znanje": "pártatlanság; a Felhasználási feltételek ismerete"
+      },
+      "LOKALNI_AKTIVISTI": {
+        "naziv": "Helyi aktivisták és promóterek",
+        "poslovi": "jelenlét piacokon és rendezvényeken; stand; a szomszédok megismertetése a rendszerrel",
+        "znanje": "a helység és lakóinak ismerete; aktivizmus vagy helyi egyesületek"
+      },
+      "KONTAKTI_ZAJEDNICA": {
+        "naziv": "Kapcsolat a közösséggel",
+        "poslovi": "helyi közösségek, iskolák, vallási közösségek, nyugdíjasegyesületek, kulturális-művészeti egyesületek, helyi média",
+        "znanje": "munka a helyi közösségben és intézményekkel"
+      },
+      "GAZDINSTVA": {
+        "naziv": "Gazdaságok",
+        "poslovi": "a gazdaság bejelentésének elmagyarázása; segítség a bejelentésben és a fényképekben",
+        "znanje": "mezőgazdaság és falu"
+      },
+      "ZADRUGE": {
+        "naziv": "Szövetkezetek",
+        "poslovi": "a szövetkezetet alapító résztvevők támogatása; kapcsolattartás a szövetkezetekkel",
+        "znanje": "szövetkezeti tevékenység vagy csoportok vezetése"
+      },
+      "FIRME_NA_TERENU": {
+        "naziv": "Cégek a terepen",
+        "poslovi": "első kapcsolatfelvétel a helyi cégekkel; a pártfogás és az utalványok elmagyarázása",
+        "znanje": "értékesítés vagy saját vállalkozás"
+      },
+      "MESTA_PREDAJE": {
+        "naziv": "Átadási helyek",
+        "poslovi": "segítség az átadási és átvételi helyeken",
+        "znanje": "megbízhatóság; vezetői engedély"
+      }
+    }
   }
 }

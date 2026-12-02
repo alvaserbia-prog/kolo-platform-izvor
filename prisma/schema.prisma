@@ -637,6 +637,11 @@ model User {
   zeljePregledane                  ZeljaDeteta[]                  @relation("ZeljaPregledao")
   podrskeZelja                     PodrskaZelje[]                 @relation("ZeljaPodrska")
   odgovoriNaZelje                  OdgovorNaZelju[]               @relation("ZeljaOdgovorio")
+  // Tim Kola (operativni čl. 26–31, set 5.2.4)
+  timVolonter                      TimVolonter[]                  @relation("TimVolonter")
+  timTerminiNapravljeni            TimTermin[]                    @relation("TimTerminAutor")
+  timPrijave                       TimPrijavaTermina[]            @relation("TimPrijava")
+  timDolasciZabelezeni             TimPrijavaTermina[]            @relation("TimPrijavaBelezio")
   memberHash                       String                         @unique
   location                         String?
   telefon                          String?
@@ -4965,4 +4970,100 @@ model LanacVaucer {
 
   @@index([lanacId, status])
   @@index([imalacId, status])
+}
+
+// ─── Tim Kola (Pravilnik o operativnom doprinosu Glava VIII, čl. 26–31; set 5.2.4) ──
+//
+// 🔴 Volontiranje samo po sebi NE evidentira POEN (čl. 31): ove tabele nemaju vezu
+// sa `Wallet` ni `Transaction`, nema kvote, sati ni težine sata. Lični podaci iz
+// ugovora o volontiranju (ime, adresa, datum rođenja) NE ulaze u bazu — ugovor je
+// na papiru; beleži se samo datum zaključenja i prestanka (Registar radnja br. 30).
+// Brana `__tests__/tim-kola-izvor.test.ts`.
+
+enum TimVolonterStatus {
+  PRIJAVLJEN
+  AKTIVAN
+  PRESTAO
+}
+
+enum TimPrijavaStatus {
+  PRIJAVLJEN
+  POVUCEN
+  DOSAO
+  NIJE_DOSAO
+}
+
+/// Odsek Tima Kola koji je otvoren odlukom UO (u Fazi 2 UO i Gornjeg Kola), čl. 27 st. 3.
+/// Spisak odseka je u `tim-kola-pravila.ts` (`SEKTORI`); red nastaje kad se odsek prvi put
+/// otvori. Upisuje ga admin (operativa) — UO odlučuje van platforme.
+model TimOdsek {
+  kod        String              @id
+  otvorenAt  DateTime?
+  zatvorenAt DateTime?
+  /// Odluka na koju se upis poziva (obavezna pri otvaranju i zatvaranju).
+  napomena   String
+  volonteri  TimVolonter[]
+  termini    TimTermin[]
+}
+
+/// Volonter Tima Kola (čl. 28–29). `PRIJAVLJEN` = javio se sam; `AKTIVAN` = admin je
+/// upisao da je ugovor o volontiranju zaključen; `PRESTAO` = volonter je prestao
+/// (u svakom trenutku, bez obrazloženja) ili mu je status učesnika prestao.
+model TimVolonter {
+  id                String            @id @default(uuid())
+  userId            String
+  user              User              @relation("TimVolonter", fields: [userId], references: [id], onDelete: Cascade)
+  odsekKod          String
+  odsek             TimOdsek          @relation(fields: [odsekKod], references: [kod], onDelete: Restrict)
+  status            TimVolonterStatus @default(PRIJAVLJEN)
+  ugovorZakljucenAt DateTime?
+  /// Izjava o poverljivosti pre prvog uvida (čl. 28 st. 4) — samo trenutak.
+  poverljivostAt    DateTime?
+  /// Koordinator odseka: određuju ga volonteri dogovorom, upisuje admin.
+  koordinator       Boolean           @default(false)
+  createdAt         DateTime          @default(now())
+  prestaoAt         DateTime?
+  /// = userId dok volonter nije PRESTAO — jedan živ odsek po čoveku (odluka vlasnika).
+  aktivanKljuc      String?           @unique
+
+  @@index([userId])
+  @@index([odsekKod, status])
+}
+
+/// Termin aktivnosti odseka (čl. 30). Prave ga koordinator odseka i admin.
+model TimTermin {
+  id          String              @id @default(uuid())
+  odsekKod    String
+  odsek       TimOdsek            @relation(fields: [odsekKod], references: [kod], onDelete: Restrict)
+  pocetak     DateTime
+  kraj        DateTime
+  opis        String
+  mesta       Int
+  createdById String?
+  createdBy   User?               @relation("TimTerminAutor", fields: [createdById], references: [id], onDelete: SetNull)
+  createdAt   DateTime            @default(now())
+  otkazanAt   DateTime?
+  prijave     TimPrijavaTermina[]
+
+  @@index([odsekKod, pocetak])
+}
+
+/// Prijava volontera na termin (čl. 30). Prijava je potvrda dolaska; povlači se bez
+/// posledice najkasnije 24 sata pre početka. `NIJE_DOSAO` je osnov posledice nedolaska,
+/// koja se izvodi iz ovih redova (`tim-kola-pravila.ts`), ne čuva se zasebno.
+model TimPrijavaTermina {
+  id         String           @id @default(uuid())
+  terminId   String
+  termin     TimTermin        @relation(fields: [terminId], references: [id], onDelete: Cascade)
+  userId     String
+  user       User             @relation("TimPrijava", fields: [userId], references: [id], onDelete: Cascade)
+  status     TimPrijavaStatus @default(PRIJAVLJEN)
+  createdAt  DateTime         @default(now())
+  povucenAt  DateTime?
+  beleziId   String?
+  belezi     User?            @relation("TimPrijavaBelezio", fields: [beleziId], references: [id], onDelete: SetNull)
+  belezenoAt DateTime?
+
+  @@unique([terminId, userId])
+  @@index([userId, status])
 }

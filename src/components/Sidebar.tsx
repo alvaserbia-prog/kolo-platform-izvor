@@ -119,6 +119,9 @@ function NavIkona({ href, mali }: { href: string; mali?: boolean }) {
     // Kutija sa zvezdicom — želja, ne glasačka kutija (deca ne upravljaju sistemom).
     case "/kutija-zelja":
       return <svg {...p}><path d="M3 10h18v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1Z" /><path d="M2 7h20v3H2Z" /><path d="m12 2 1.2 2.4 2.6.4-1.9 1.8.5 2.6L12 8l-2.4 1.2.5-2.6-1.9-1.8 2.6-.4Z" /></svg>;
+    // Tim Kola — tri spojene ruke u krugu: zajednica koja radi zajedno, ne radno mesto.
+    case "/tim-kola":
+      return <svg {...p}><circle cx="12" cy="5" r="2" /><circle cx="5" cy="17" r="2" /><circle cx="19" cy="17" r="2" /><path d="M10.3 6.3 6.5 15.3" /><path d="m13.7 6.3 3.8 9" /><path d="M7 17h10" /></svg>;
     case "/admin":
       return <svg {...p}><circle cx="12" cy="12" r="3" /><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" /></svg>;
     default:
@@ -353,6 +356,8 @@ function SidebarContent({
               // zajednici (Pravilnik o projektima i kolektivnim nabavkama čl. 10).
               { href: "/nabavke", label: t("nabavke") },
               { href: "/programi", label: t("programi") },
+              // Tim Kola (operativni čl. 26–31): volontiranje za zajednicu, samo učesnici.
+              { href: "/tim-kola", label: t("tim_kola") },
             ] }]),
         ...adminGrupa,
       ];

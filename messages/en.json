@@ -29,7 +29,8 @@
     "grupa_zajednicko_dobro": "Common good",
     "podrzi": "Support KOLO",
     "pomoc": "Help",
-    "kutija_zelja": "Wish Box"
+    "kutija_zelja": "Wish Box",
+    "tim_kola": "Kolo Team"
   },
   "zadruge": {
     "naslov": "Cooperatives",
@@ -1406,11 +1407,11 @@
     "otvoriDokument": "Open document →",
     "uslovi": {
       "naslov": "Terms of Use of the KOLO Platform",
-      "ver": "5.2.3"
+      "ver": "5.2.4"
     },
     "privatnost": {
       "naslov": "Privacy Policy of the KOLO Platform",
-      "ver": "5.2.3"
+      "ver": "5.2.5"
     },
     "statut": {
       "naslov": "Statute of the KOLO Foundation",
@@ -1418,11 +1419,11 @@
     },
     "dpia": {
       "naslov": "Data Protection Impact Assessment (DPIA)",
-      "ver": "5.2.3"
+      "ver": "5.2.5"
     },
     "radnjeObrade": {
       "naslov": "Records of Processing Activities of Personal Data",
-      "ver": "5.2.3"
+      "ver": "5.2.5"
     },
     "rizici": {
       "naslov": "Risk Acceptance Statement",
@@ -1430,11 +1431,11 @@
     },
     "whitepaper": {
       "naslov": "KOLO Whitepaper",
-      "ver": "5.2.3"
+      "ver": "5.2.4"
     },
     "pravilnik": {
       "naslov": "KOLO System Rulebooks",
-      "ver": "5.2.3",
+      "ver": "5.2.4",
       "sviPravilnici": "← All rulebooks",
       "pravilnici": "Rulebooks"
     },
@@ -1455,21 +1456,21 @@
       "odluke": "Foundation decisions"
     },
     "meta_uslovi_title": "Terms of Use · KOLO",
-    "meta_uslovi_desc": "Terms of Use of the KOLO Platform, version 5.2.3",
+    "meta_uslovi_desc": "Terms of Use of the KOLO Platform, version 5.2.4",
     "meta_privatnost_title": "Privacy Policy · KOLO",
-    "meta_privatnost_desc": "Privacy Policy of the KOLO Platform, version 5.2.3",
+    "meta_privatnost_desc": "Privacy Policy of the KOLO Platform, version 5.2.5",
     "meta_statut_title": "Statute of the KOLO Foundation · KOLO",
     "meta_statut_desc": "Statute of the KOLO Foundation, version 4.1",
     "meta_dpia_title": "DPIA · KOLO",
-    "meta_dpia_desc": "Data Protection Impact Assessment, version 5.2.3",
+    "meta_dpia_desc": "Data Protection Impact Assessment, version 5.2.5",
     "meta_radnje_title": "Records of Processing Activities · KOLO",
-    "meta_radnje_desc": "Records of Processing Activities of Personal Data, version 5.2.3",
+    "meta_radnje_desc": "Records of Processing Activities of Personal Data, version 5.2.5",
     "meta_rizici_title": "Risk Acceptance Statement · KOLO",
     "meta_rizici_desc": "Risk acceptance statement for participation in the KOLO system, version 5.2.3",
     "meta_whitepaper_title": "Whitepaper · KOLO",
-    "meta_whitepaper_desc": "KOLO Whitepaper, version 5.2.3",
+    "meta_whitepaper_desc": "KOLO Whitepaper, version 5.2.4",
     "meta_pravilnik_title": "KOLO System Rulebooks · KOLO",
-    "meta_pravilnik_desc": "Index of KOLO system rulebooks, version 5.2.3",
+    "meta_pravilnik_desc": "Index of KOLO system rulebooks, version 5.2.4",
     "rb": {
       "kolo-sistem": {
         "naziv": "Rulebook on the KOLO System",
@@ -1489,7 +1490,7 @@
       },
       "operativni": {
         "naziv": "Rulebook on Operational Contribution",
-        "opis": "How the operational programme works: tasks are published by the Foundation, the Upper Kolo or Kolo keepers, and their completion is confirmed by Kolo keepers and the person authorised by the Management Board."
+        "opis": "How the operational programme works: tasks are published by the Foundation, the Upper Kolo or Kolo keepers, and their completion is confirmed by Kolo keepers and the person authorised by the Management Board. Kolo Team: community sectors and volunteering under a volunteering agreement."
       },
       "osnivacki": {
         "naziv": "Rulebook on Founding Contribution",
@@ -2252,12 +2253,12 @@
     "objavi_potraznja": "Post request",
     "uspeh_dugme": "Go to Marketplace",
     "neverif_opis": "The listing is on the Marketplace right away. For your first listing offering something, {iznos} POEN is recorded once the Foundation approves it.",
-    "uputstvo_naslov": "Guide: what you can offer and how to write a listing",
-    "uputstvo_uvod": "Almost everyone has something someone else needs. On the Marketplace you offer what you have more of than you need, what you can make, and what you don't use.",
+    "uputstvo_naslov": "How to post a listing",
+    "uputstvo_uvod": "On the Marketplace you offer what you have more of than you need, what you don't need at all, what you can do or make, and what you don't use.",
     "uputstvo_viskovi_naslov": "Surplus",
-    "uputstvo_viskovi": "fruit and vegetables from the garden, eggs, honey, preserves, clothes and things you no longer use.",
+    "uputstvo_viskovi": "fruit and vegetables from the garden, eggs, honey, preserves, walnuts and hazelnuts, seedlings, seeds and flowers, hay and straw, firewood, clothes and shoes, children's things and toys, books, dishes and things you no longer use.",
     "uputstvo_proizvodi_naslov": "Products",
-    "uputstvo_proizvodi": "bread and pastries, cheese, seedlings, handicrafts, furniture.",
+    "uputstvo_proizvodi": "bread and pastries, cakes, cheese and kaymak, ajvar, jams and preserves, juices, dried fruit and teas, sausages and cured meat, soaps and candles, knitted and crocheted items, jewellery, wooden items, handicrafts, furniture.",
     "uputstvo_rad_naslov": "Knowledge and work",
     "uputstvo_rad": "home repairs, haircuts, sewing and clothing alterations, lessons, garden work, painting walls, pet sitting.",
     "uputstvo_kapaciteti_naslov": "What you don't use",
@@ -3389,7 +3390,19 @@
     "razmena_sa_gostom_naslov": "You exchanged with a Kolo guest",
     "razmena_sa_gostom_tekst": "You exchanged with “{pseudonim}”, who is a Kolo guest. If you met and you know this is a real person, mark on the Acquaintances page that you know each other. They then become a Kolo member.",
     "potvrda_posle_razmene_naslov": "You have become a Kolo member",
-    "potvrda_posle_razmene_tekst": "“{verifikator}” marked after an exchange that you know each other, so you went from Kolo guest to Kolo member. Belonging to the Kolo is not membership of the Foundation. If you did not meet this person, report it on the Acquaintances page."
+    "potvrda_posle_razmene_tekst": "“{verifikator}” marked after an exchange that you know each other, so you went from Kolo guest to Kolo member. Belonging to the Kolo is not membership of the Foundation. If you did not meet this person, report it on the Acquaintances page.",
+    "tim_kola_ugovor_naslov": "The volunteering agreement has been recorded",
+    "tim_kola_ugovor_tekst": "You can now sign up for sessions of your section in the Kolo Team.",
+    "tim_kola_termin_otkazan_naslov": "The session has been cancelled",
+    "tim_kola_termin_otkazan_tekst": "The Kolo Team session you signed up for has been cancelled. The sign-up does not count as an absence.",
+    "tim_kola_nedolazak_podsetnik_naslov": "Reminder: Kolo Team session",
+    "tim_kola_nedolazak_podsetnik_tekst": "It was recorded that you did not attend a session you signed up for. You can withdraw a sign-up without consequence no later than 24 hours before the start.",
+    "tim_kola_nedolazak_nadoknada_naslov": "Second absence in 90 days",
+    "tim_kola_nedolazak_nadoknada_tekst": "For the second time in 90 days you did not attend a session you signed up for. Agree with the section coordinator when you will make up the session.",
+    "tim_kola_nedolazak_zabrana_naslov": "Third absence in 90 days",
+    "tim_kola_nedolazak_zabrana_tekst": "For the third time in 90 days you did not attend a session. For the next 30 days you cannot sign up for sessions of this section. The consequence does not affect your POEN.",
+    "tim_kola_nedolazak_trajno_naslov": "Repeated absence",
+    "tim_kola_nedolazak_trajno_tekst": "After the 30-day restriction you again did not attend a session. You can no longer sign up for sessions of this section. The consequence does not affect your POEN."
   },
   "transakcije": {
     "verifikacija": "Confirmation of member {pseudonim}",
@@ -4870,5 +4883,222 @@
     "hrana_zastita": "Plant protection",
     "zastita_BEZ_PO_POTREBI": "no chemicals, or as needed",
     "zastita_PO_KALENDARU": "regular scheduled chemical protection"
+  },
+  "timKola": {
+    "naslov": "Kolo Team",
+    "uvod": "The Kolo Team volunteers for the community of users: so that the rules are known, supply meets demand, people hear about the system and the platform works.",
+    "napomena": "Volunteering is voluntary and is based on a volunteering agreement with the Foundation as the volunteering organiser, without any remuneration from the Foundation. Volunteering in itself does not bring POEN.",
+    "sektori_naslov": "Sectors and sections",
+    "sektori_opis": "The sectors are sectors of the community, not parts of the Foundation. A section is opened by the Management Board when there is a need for its work and there are volunteers.",
+    "otvoren": "Open",
+    "uskoro": "Coming soon",
+    "poslovi": "Work",
+    "znanje": "Useful knowledge and experience",
+    "znanje_napomena": "Knowledge and experience help with the work, but they are not a condition for volunteering.",
+    "ko": "Who volunteers: {ko}",
+    "ko_U": "any adult participant (Kolo guest, Kolo member, Kolo keeper, founder)",
+    "ko_K": "a Kolo member, a Kolo keeper or a founder",
+    "ko_C": "a Kolo keeper or a founder",
+    "broj_volontera": "Volunteers: {broj}",
+    "javi_se": "Volunteer",
+    "javi_se_naslov": "You are volunteering for the section “{odsek}”",
+    "javi_se_opis": "The Foundation will contact you about the volunteering agreement. You are a volunteer once the agreement is concluded. You volunteer in one section.",
+    "poverljivost": "I declare that I will use the personal data of other users that I see in this section only for the activity for which I received it, that I will not disclose it outside that activity and that I will not keep it afterwards.",
+    "poverljivost_fali": "For this section a confidentiality statement is given before first access.",
+    "posalji": "Send",
+    "odustani": "Cancel",
+    "javljeno": "You have volunteered. Once the Foundation records that the volunteering agreement is concluded, you will see the schedule.",
+    "kandidat": "Participants volunteer in the Kolo Team. Once you join Kolo, you can volunteer.",
+    "dete": "The Kolo Team is for adult participants.",
+    "moj_naslov": "My section",
+    "moj_status_PRIJAVLJEN": "Waiting for the volunteering agreement",
+    "moj_status_AKTIVAN": "Volunteer",
+    "moj_koordinator": "Section coordinator",
+    "moj_ugovor": "Agreement concluded: {datum}",
+    "moj_status_ne_dozvoljava": "Your status currently does not allow volunteering in this section. The schedule and sign-ups are closed until that changes.",
+    "prestani": "Stop volunteering",
+    "prestani_potvrda": "You are stopping volunteering in this section, without giving reasons. Your sign-ups for sessions are deleted.",
+    "prestao": "You no longer volunteer in the Kolo Team.",
+    "zabrana": "Until {datum} you cannot sign up for sessions of this section.",
+    "trajno": "You can no longer sign up for sessions of this section.",
+    "posledice_naslov": "Absences in this section",
+    "posledice_napomena": "The consequence of an absence exists only within the KOLO system, it is not monetary and does not affect your POEN.",
+    "posledica_PODSETNIK": "Reminder",
+    "posledica_NADOKNADA": "Making up the session",
+    "posledica_ZABRANA": "30 days without signing up for sessions",
+    "posledica_TRAJNO": "Permanently without signing up for sessions",
+    "raspored_naslov": "Schedule",
+    "raspored_prazno": "No sessions yet.",
+    "termin_mesta": "Places: {zauzeto}/{mesta}",
+    "termin_otkazan": "Cancelled",
+    "prijavi_se": "Sign up",
+    "prijavljen": "You are signed up",
+    "povuci": "Withdraw sign-up",
+    "povuci_rok": "A sign-up can be withdrawn without consequence no later than 24 hours before the start.",
+    "povuci_kasno": "The deadline for withdrawal has passed.",
+    "prijavljeni": "Signed up",
+    "nema_prijavljenih": "Nobody has signed up yet.",
+    "status_PRIJAVLJEN": "Signed up",
+    "status_DOSAO": "Attended",
+    "status_NIJE_DOSAO": "Did not attend",
+    "dosao": "Attended",
+    "nije_dosao": "Did not attend",
+    "nije_dosao_potvrda": "You are recording that {pseudonim} did not attend. The volunteer receives a notification about the consequence.",
+    "otkazi": "Cancel session",
+    "otkazi_potvrda": "You are cancelling the session. Those signed up receive a notification, and it does not count as an absence.",
+    "nov_termin_naslov": "New session",
+    "nov_pocetak": "Start",
+    "nov_kraj": "End",
+    "nov_opis": "Description of the activity",
+    "nov_mesta": "Number of places",
+    "nov_dugme": "Create session",
+    "napravljen": "The session has been created.",
+    "ucitavanje": "Loading…",
+    "greska": "Something went wrong. Please try again.",
+    "sektor": {
+      "PRAVILA_VOLONTERI_OPSTI": "Sector for Rules, Volunteers and General Affairs",
+      "DONACIJE_POKROVITELJI_NABAVKE": "Sector for Donations, Sponsors and Procurement",
+      "RAZMENA_PRACENJE": "Sector for Exchange and System Monitoring",
+      "KOMUNIKACIJA_EDUKACIJA": "Sector for Communication and Education",
+      "PLATFORMA_PODRSKA": "Sector for the Platform and User Support",
+      "LOKALNA_MREZA": "Sector for the Local Network"
+    },
+    "odsek": {
+      "PRAVILA_AKTI": {
+        "naziv": "Rules and acts",
+        "poslovi": "monitoring the acts and their amendments; preparing drafts and comparative texts; checking cross-references; answering users about what a rule provides",
+        "znanje": "legal education or experience with regulations; careful reading; precise writing"
+      },
+      "VOLONTERI": {
+        "naziv": "Volunteers",
+        "poslovi": "publishing the need for volunteers; list of those ready to step in; schedule and substitutions; register of volunteering agreements; induction of new volunteers",
+        "znanje": "organising people; work in associations, clubs or a human resources department; reliability"
+      },
+      "PROVERA_ZAPISA": {
+        "naziv": "Checking of records",
+        "poslovi": "random checking of records of activities performed; finding and proposal",
+        "znanje": "auditing, quality control or accounting; impartiality"
+      },
+      "MEDIJACIJA": {
+        "naziv": "Mediation",
+        "poslovi": "mediation in misunderstandings among volunteers",
+        "znanje": "mediation, psychology, social work or pedagogy"
+      },
+      "OPSTI_POSLOVI_ARHIVA": {
+        "naziv": "General affairs and community archive",
+        "poslovi": "archive of community documents; minutes of section meetings; calendar",
+        "znanje": "administration; orderliness"
+      },
+      "DONATORI_POKROVITELJI": {
+        "naziv": "Donors and sponsors",
+        "poslovi": "explaining donation and sponsorship; assistance with the entry of sponsors and the registration of goods; answering companies",
+        "znanje": "sales or work with companies; basics of VAT and invoicing"
+      },
+      "KOLEKTIVNE_NABAVKE": {
+        "naziv": "Collective procurement",
+        "poslovi": "collecting needs; preparing the call; reviewing offers as assistance to the Foundation; organising collection",
+        "znanje": "procurement, logistics or trade"
+      },
+      "IZVESTAJI_DINARSKA_STRANA": {
+        "naziv": "Reports on the dinar side",
+        "poslovi": "aggregate overviews of what was received and spent, for the public, from published data",
+        "znanje": "bookkeeping or finance; work with spreadsheets"
+      },
+      "POVEZIVANJE_PONUDE_POTRAZNJE": {
+        "naziv": "Matching supply and demand",
+        "poslovi": "identifying demand without supply and supply without demand; notifying advertisers whose listings are dormant; suggesting whom a user may contact",
+        "znanje": "sales, trade or brokerage; knowing one's own place and its people"
+      },
+      "PRACENJE_IZVESTAJI": {
+        "naziv": "Monitoring and reports",
+        "poslovi": "aggregate system indicators; the daily limit and the distribution coefficient; reports for the community, only on live accounts and without data per person",
+        "znanje": "statistics, economics or work with spreadsheets"
+      },
+      "PREDLOZI_TIM": {
+        "naziv": "Proposals for the work of the Kolo Team",
+        "poslovi": "proposing the need for new sections and volunteers, with a presentation of the impact on support programmes",
+        "znanje": "economics or analytics"
+      },
+      "DRUSTVENE_MREZE": {
+        "naziv": "Social networks and the internet",
+        "poslovi": "posts; short videos; replies in comments; advertising on social networks",
+        "znanje": "social networks, photography, video editing or writing"
+      },
+      "MEDIJI": {
+        "naziv": "Media",
+        "poslovi": "contact with journalists; press releases; guest appearances",
+        "znanje": "journalism or public relations; clear writing"
+      },
+      "EDUKACIJA_GRADJANA": {
+        "naziv": "Education of citizens",
+        "poslovi": "workshops; in-person assistance with registration; explaining the system to older people",
+        "znanje": "teaching, work with older people or public speaking; patience"
+      },
+      "NAUKA_ISTRAZIVANJE": {
+        "naziv": "Science and research",
+        "poslovi": "following the literature; preparing aggregate data; cooperation with faculties",
+        "znanje": "economics, sociology or related fields; English language"
+      },
+      "SARADNJA_SREDINE": {
+        "naziv": "Cooperation with other communities",
+        "poslovi": "contact with organisations for the purpose of spreading the system",
+        "znanje": "work in associations and projects"
+      },
+      "RAZVOJ": {
+        "naziv": "Development",
+        "poslovi": "programming; tests; code review",
+        "znanje": "programming (TypeScript, Next.js, PostgreSQL)"
+      },
+      "DIZAJN_TEKSTOVI": {
+        "naziv": "Design and texts",
+        "poslovi": "screen layout; plain texts; checking comprehensibility",
+        "znanje": "design, editing or proofreading"
+      },
+      "PREVODI": {
+        "naziv": "Translations",
+        "poslovi": "translation of the website and the acts into English, Russian, Croatian and Hungarian",
+        "znanje": "excellent command of the language; for the acts, experience with legal texts"
+      },
+      "KORISNICKA_PODRSKA": {
+        "naziv": "User support",
+        "poslovi": "answering questions; assistance with publishing listings and re-registering POEN; instructions",
+        "znanje": "work with people or customer service; knowledge of the platform"
+      },
+      "RED_NA_PLATFORMI": {
+        "naziv": "Order on the platform",
+        "poslovi": "identifying listings and content that breach the Terms of Use and notifying the Foundation, which decides",
+        "znanje": "impartiality; knowledge of the Terms of Use"
+      },
+      "LOKALNI_AKTIVISTI": {
+        "naziv": "Local activists and promoters",
+        "poslovi": "presence at markets and events; stand; introducing neighbours to the system",
+        "znanje": "knowing the place and its people; activism or local associations"
+      },
+      "KONTAKTI_ZAJEDNICA": {
+        "naziv": "Community contacts",
+        "poslovi": "local communities, schools, religious communities, pensioners' associations, cultural and artistic societies, local media",
+        "znanje": "work in the local community and with institutions"
+      },
+      "GAZDINSTVA": {
+        "naziv": "Farms",
+        "poslovi": "explaining the registration of a farm; assistance with registration and photographs",
+        "znanje": "agriculture and the countryside"
+      },
+      "ZADRUGE": {
+        "naziv": "Cooperatives",
+        "poslovi": "support to participants founding a cooperative; liaison with cooperatives",
+        "znanje": "cooperatives or leading groups"
+      },
+      "FIRME_NA_TERENU": {
+        "naziv": "Companies in the field",
+        "poslovi": "first contact with local companies; explaining sponsorship and vouchers",
+        "znanje": "sales or own business"
+      },
+      "MESTA_PREDAJE": {
+        "naziv": "Handover points",
+        "poslovi": "assistance at handover and collection points",
+        "znanje": "reliability; driving licence"
+      }
+    }
   }
 }

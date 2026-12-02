@@ -29,7 +29,8 @@
     "grupa_zajednicko_dobro": "Zajedničko dobro",
     "podrzi": "Podrži KOLO",
     "pomoc": "Pomoć",
-    "kutija_zelja": "Kutija želja"
+    "kutija_zelja": "Kutija želja",
+    "tim_kola": "Tim Kola"
   },
   "zadruge": {
     "naslov": "Zadruge",
@@ -1406,11 +1407,11 @@
     "otvoriDokument": "Otvori dokument →",
     "uslovi": {
       "naslov": "Uslovi korišćenja KOLO platforme",
-      "ver": "5.2.3"
+      "ver": "5.2.4"
     },
     "privatnost": {
       "naslov": "Politika privatnosti KOLO platforme",
-      "ver": "5.2.3"
+      "ver": "5.2.5"
     },
     "statut": {
       "naslov": "Statut KOLO Fondacije",
@@ -1418,11 +1419,11 @@
     },
     "dpia": {
       "naslov": "DPIA. Procena uticaja na zaštitu podataka o ličnosti",
-      "ver": "5.2.3"
+      "ver": "5.2.5"
     },
     "radnjeObrade": {
       "naslov": "Registar radnji obrade podataka o ličnosti",
-      "ver": "5.2.3"
+      "ver": "5.2.5"
     },
     "rizici": {
       "naslov": "Izjava o prihvatanju rizika",
@@ -1430,11 +1431,11 @@
     },
     "whitepaper": {
       "naslov": "KOLO Whitepaper",
-      "ver": "5.2.3"
+      "ver": "5.2.4"
     },
     "pravilnik": {
       "naslov": "Pravilnici KOLO sistema",
-      "ver": "5.2.3",
+      "ver": "5.2.4",
       "sviPravilnici": "← Svi pravilnici",
       "pravilnici": "Pravilnici"
     },
@@ -1455,21 +1456,21 @@
       "odluke": "Odluke Fondacije"
     },
     "meta_uslovi_title": "Uslovi korišćenja · KOLO",
-    "meta_uslovi_desc": "Uslovi korišćenja KOLO platforme, verzija 5.2.3",
+    "meta_uslovi_desc": "Uslovi korišćenja KOLO platforme, verzija 5.2.4",
     "meta_privatnost_title": "Politika privatnosti · KOLO",
-    "meta_privatnost_desc": "Politika privatnosti KOLO platforme, verzija 5.2.3",
+    "meta_privatnost_desc": "Politika privatnosti KOLO platforme, verzija 5.2.5",
     "meta_statut_title": "Statut KOLO Fondacije · KOLO",
     "meta_statut_desc": "Statut KOLO Fondacije, verzija 4.1",
     "meta_dpia_title": "DPIA · KOLO",
-    "meta_dpia_desc": "Procena uticaja na zaštitu podataka o ličnosti, verzija 5.2.3",
+    "meta_dpia_desc": "Procena uticaja na zaštitu podataka o ličnosti, verzija 5.2.5",
     "meta_radnje_title": "Registar radnji obrade · KOLO",
-    "meta_radnje_desc": "Registar radnji obrade podataka o ličnosti, verzija 5.2.3",
+    "meta_radnje_desc": "Registar radnji obrade podataka o ličnosti, verzija 5.2.5",
     "meta_rizici_title": "Izjava o prihvatanju rizika · KOLO",
     "meta_rizici_desc": "Izjava o prihvatanju rizika učešća u KOLO sistemu, verzija 5.2.3",
     "meta_whitepaper_title": "Whitepaper · KOLO",
-    "meta_whitepaper_desc": "KOLO Whitepaper, verzija 5.2.3",
+    "meta_whitepaper_desc": "KOLO Whitepaper, verzija 5.2.4",
     "meta_pravilnik_title": "Pravilnici KOLO sistema · KOLO",
-    "meta_pravilnik_desc": "Indeks pravilnika KOLO sistema, verzija 5.2.3",
+    "meta_pravilnik_desc": "Indeks pravilnika KOLO sistema, verzija 5.2.4",
     "rb": {
       "kolo-sistem": {
         "naziv": "Pravilnik o KOLO sistemu",
@@ -1489,7 +1490,7 @@
       },
       "operativni": {
         "naziv": "Pravilnik o operativnom doprinosu",
-        "opis": "Mehanika operativnog programa: zadatke objavljuju Fondacija, Gornje Kolo ili čuvari Kola, a izvršenje potvrđuju čuvari Kola i lice koje Upravni odbor ovlasti."
+        "opis": "Mehanika operativnog programa: zadatke objavljuju Fondacija, Gornje Kolo ili čuvari Kola, a izvršenje potvrđuju čuvari Kola i lice koje Upravni odbor ovlasti. Tim Kola: sektori zajednice i volontiranje po ugovoru o volontiranju."
       },
       "osnivacki": {
         "naziv": "Pravilnik o osnivačkom doprinosu",
@@ -2252,12 +2253,12 @@
     "objavi_potraznja": "Objavi potražnju",
     "uspeh_dugme": "Idi na Pijacu",
     "neverif_opis": "Oglas je na Pijaci odmah. Za prvi oglas kojim nešto nudiš evidentira se {iznos} POENA kad ga Fondacija odobri.",
-    "uputstvo_naslov": "Uputstvo: šta možeš da ponudiš i kako da napišeš oglas",
-    "uputstvo_uvod": "Skoro svako ima nešto što drugome treba. Na Pijaci se nudi ono čega imaš više nego što ti treba, ono što umeš da napraviš i ono što ne koristiš.",
+    "uputstvo_naslov": "Uputstvo za postavljanje oglasa",
+    "uputstvo_uvod": "Na Pijaci se nudi ono čega imaš više nego što ti je potrebno, ono što ti uopšte ne treba, ono što umeš da uradiš ili napraviš i ono što ne koristiš.",
     "uputstvo_viskovi_naslov": "Viškovi",
-    "uputstvo_viskovi": "voće i povrće iz bašte, jaja, med, zimnica, odeća i stvari koje više ne koristiš.",
+    "uputstvo_viskovi": "voće i povrće iz bašte, jaja, med, zimnica, orasi i lešnici, sadnice, seme i cveće, seno i slama, drva za ogrev, odeća i obuća, dečje stvari i igračke, knjige, posuđe i stvari koje više ne koristiš.",
     "uputstvo_proizvodi_naslov": "Proizvodi",
-    "uputstvo_proizvodi": "hleb i kolači, sir, sadnice, rukotvorine, nameštaj.",
+    "uputstvo_proizvodi": "hleb i kolači, torte, sir i kajmak, ajvar, slatko i džem, sokovi, sušeno voće i čajevi, kobasice i suvo meso, sapuni i sveće, pletene i heklane stvari, nakit, drveni predmeti, rukotvorine, nameštaj.",
     "uputstvo_rad_naslov": "Znanje i rad",
     "uputstvo_rad": "popravke u kući, šišanje, šivenje i prepravka odeće, časovi, rad u bašti, krečenje, čuvanje kućnih ljubimaca.",
     "uputstvo_kapaciteti_naslov": "Ono što ne koristiš",
@@ -4223,7 +4224,33 @@
     "lanac_ustanova": "Predaj ostatak koji nije preuzet",
     "lanac_ustanova_napomena": "Kome se predaje ostatak koji objekat, odnosno poslednji partner nije mogao da preuzme ni uz poništenje iz zapisa (program podrške ili ustanova socijalne zaštite). Pre predaje se sprovodi preuzimanje.",
     "lanac_izvestaj": "Izveštaj",
-    "lanac_izvestaj_napomena": "Vrednost u dinarima objavljuje se samo u izveštaju o raspolaganju sredstvima Fondacije (nabavke čl. 37 st. 2, čl. 47), nikad uz broj POEN-a po vaučeru."
+    "lanac_izvestaj_napomena": "Vrednost u dinarima objavljuje se samo u izveštaju o raspolaganju sredstvima Fondacije (nabavke čl. 37 st. 2, čl. 47), nikad uz broj POEN-a po vaučeru.",
+    "tab_tim_kola": "Tim Kola",
+    "tim_naslov": "Tim Kola",
+    "tim_opis": "Odsek otvara i zatvara Upravni odbor (u Fazi 2 Upravni odbor i Gornje Kolo, operativni čl. 27 st. 3); ovde se upisuje odluka, uz napomenu na koju odluku se upis poziva. Ugovor o volontiranju je na papiru: ime, adresa i datum rođenja se ovde ne upisuju.",
+    "tim_odseci": "Odseci",
+    "tim_otvoren": "Otvoren",
+    "tim_zatvoren": "Zatvoren",
+    "tim_napomena": "Napomena (odluka UO, broj i datum)",
+    "tim_otvori": "Otvori odsek",
+    "tim_zatvori": "Zatvori odsek",
+    "tim_volonteri": "Volonteri",
+    "tim_prazno": "Još se niko nije javio.",
+    "tim_status_PRIJAVLJEN": "Javio se, čeka ugovor",
+    "tim_status_AKTIVAN": "Aktivan",
+    "tim_status_PRESTAO": "Prestao",
+    "tim_ugovor": "Ugovor zaključen",
+    "tim_prestanak": "Upiši prestanak",
+    "tim_koordinator_da": "Odredi za koordinatora",
+    "tim_koordinator_ne": "Ukloni koordinatora",
+    "tim_koordinator": "koordinator",
+    "tim_poverljivost": "izjava o poverljivosti: {datum}",
+    "tim_javio_se": "javio se: {datum}",
+    "tim_ugovor_datum": "ugovor: {datum}",
+    "tim_prestao_datum": "prestao: {datum}",
+    "tim_greska": "Radnja nije uspela.",
+    "tim_ucitavanje": "Učitava se…",
+    "tim_ko": "ko: {ko}"
   },
   "kolacici": {
     "aria": "Pristanak na kolačiće",
@@ -4644,7 +4671,19 @@
     "razmena_sa_gostom_naslov": "Razmenio si sa gostom Kola",
     "razmena_sa_gostom_tekst": "Razmenio si sa „{pseudonim}“, koji je gost Kola. Ako ste se sreli i znaš da je stvaran čovek, označi na stranici Poznanstva da se poznajete. Tada postaje član Kola.",
     "potvrda_posle_razmene_naslov": "Postao si član Kola",
-    "potvrda_posle_razmene_tekst": "„{verifikator}“ je posle razmene označio da se poznajete, pa si od gosta Kola postao član Kola. Pripadnost Kolu nije članstvo u Fondaciji. Ako se sa ovom osobom nisi sreo, prijavi to na stranici Poznanstva."
+    "potvrda_posle_razmene_tekst": "„{verifikator}“ je posle razmene označio da se poznajete, pa si od gosta Kola postao član Kola. Pripadnost Kolu nije članstvo u Fondaciji. Ako se sa ovom osobom nisi sreo, prijavi to na stranici Poznanstva.",
+    "tim_kola_ugovor_naslov": "Ugovor o volontiranju je upisan",
+    "tim_kola_ugovor_tekst": "Sada možeš da se prijavljuješ na termine svog odseka u Timu Kola.",
+    "tim_kola_termin_otkazan_naslov": "Termin je otkazan",
+    "tim_kola_termin_otkazan_tekst": "Termin na koji si se prijavio u Timu Kola je otkazan. Prijava se ne računa kao nedolazak.",
+    "tim_kola_nedolazak_podsetnik_naslov": "Podsetnik: termin u Timu Kola",
+    "tim_kola_nedolazak_podsetnik_tekst": "Zabeleženo je da nisi došao na termin na koji si se prijavio. Prijavu možeš da povučeš bez posledice najkasnije 24 sata pre početka.",
+    "tim_kola_nedolazak_nadoknada_naslov": "Drugi nedolazak u 90 dana",
+    "tim_kola_nedolazak_nadoknada_tekst": "Drugi put u 90 dana nisi došao na termin na koji si se prijavio. Dogovori sa koordinatorom odseka kada nadoknađuješ termin.",
+    "tim_kola_nedolazak_zabrana_naslov": "Treći nedolazak u 90 dana",
+    "tim_kola_nedolazak_zabrana_tekst": "Treći put u 90 dana nisi došao na termin. Narednih 30 dana ne možeš da se prijavljuješ na termine ovog odseka. Posledica ne dira tvoj POEN.",
+    "tim_kola_nedolazak_trajno_naslov": "Ponovljen nedolazak",
+    "tim_kola_nedolazak_trajno_tekst": "Posle zabrane od 30 dana ponovo nisi došao na termin. Na termine ovog odseka više ne možeš da se prijavljuješ. Posledica ne dira tvoj POEN."
   },
   "transakcije": {
     "verifikacija": "Potvrda člana {pseudonim}",
@@ -6125,5 +6164,222 @@
     "hrana_zastita": "Zaštita bilja",
     "zastita_BEZ_PO_POTREBI": "bez hemije ili po potrebi",
     "zastita_PO_KALENDARU": "redovna hemijska zaštita po kalendaru"
+  },
+  "timKola": {
+    "naslov": "Tim Kola",
+    "uvod": "Tim Kola volontira za zajednicu korisnika: da pravila budu poznata, da ponuda nađe potražnju, da ljudi čuju za sistem i da platforma radi.",
+    "napomena": "Volontiranje je dobrovoljno i zasniva se na ugovoru o volontiranju sa Fondacijom kao organizatorom volontiranja, bez naknade Fondacije. Volontiranje samo po sebi ne donosi POEN.",
+    "sektori_naslov": "Sektori i odseci",
+    "sektori_opis": "Sektori su sektori zajednice, a ne delovi Fondacije. Odsek otvara Upravni odbor kad za njegove poslove postoje potreba i volonteri.",
+    "otvoren": "Otvoren",
+    "uskoro": "Uskoro",
+    "poslovi": "Poslovi",
+    "znanje": "Korisno znanje i iskustvo",
+    "znanje_napomena": "Znanje i iskustvo pomažu u poslu, ali nisu uslov za volontiranje.",
+    "ko": "Ko volontira: {ko}",
+    "ko_U": "svaki punoletni učesnik (gost Kola, član Kola, čuvar Kola, osnivač)",
+    "ko_K": "član Kola, čuvar Kola ili osnivač",
+    "ko_C": "čuvar Kola ili osnivač",
+    "broj_volontera": "Volontera: {broj}",
+    "javi_se": "Javi se",
+    "javi_se_naslov": "Javljaš se za odsek „{odsek}“",
+    "javi_se_opis": "Fondacija te kontaktira radi ugovora o volontiranju. Volonter si kad je ugovor zaključen. Volontira se u jednom odseku.",
+    "poverljivost": "Izjavljujem da ću lične podatke drugih korisnika koje vidim u ovom odseku koristiti samo za aktivnost zbog koje sam ih dobio, da ih neću iznositi van nje i da ih neću čuvati posle nje.",
+    "poverljivost_fali": "Za ovaj odsek se pre prvog uvida daje izjava o poverljivosti.",
+    "posalji": "Pošalji",
+    "odustani": "Odustani",
+    "javljeno": "Javio si se. Kad Fondacija upiše da je ugovor o volontiranju zaključen, videćeš raspored termina.",
+    "kandidat": "U Timu Kola volontiraju učesnici. Kad uđeš u Kolo, možeš da se javiš.",
+    "dete": "Tim Kola je za punoletne učesnike.",
+    "moj_naslov": "Moj odsek",
+    "moj_status_PRIJAVLJEN": "Čeka se ugovor o volontiranju",
+    "moj_status_AKTIVAN": "Volonter",
+    "moj_koordinator": "Koordinator odseka",
+    "moj_ugovor": "Ugovor zaključen: {datum}",
+    "moj_status_ne_dozvoljava": "Tvoj status trenutno ne dozvoljava volontiranje u ovom odseku. Raspored i prijave su zatvoreni dok se to ne promeni.",
+    "prestani": "Prestani da volontiram",
+    "prestani_potvrda": "Prestaješ da volontiraš u ovom odseku, bez obrazloženja. Tvoje prijave na termine se brišu.",
+    "prestao": "Više ne volontiraš u Timu Kola.",
+    "zabrana": "Do {datum} ne možeš da se prijavljuješ na termine ovog odseka.",
+    "trajno": "Na termine ovog odseka više ne možeš da se prijavljuješ.",
+    "posledice_naslov": "Nedolasci u ovom odseku",
+    "posledice_napomena": "Posledica nedolaska je samo u KOLO sistemu, nije novčana i ne dira tvoj POEN.",
+    "posledica_PODSETNIK": "Podsetnik",
+    "posledica_NADOKNADA": "Nadoknada termina",
+    "posledica_ZABRANA": "30 dana bez prijave na termine",
+    "posledica_TRAJNO": "Trajno bez prijave na termine",
+    "raspored_naslov": "Raspored termina",
+    "raspored_prazno": "Još nema termina.",
+    "termin_mesta": "Mesta: {zauzeto}/{mesta}",
+    "termin_otkazan": "Otkazan",
+    "prijavi_se": "Prijavi se",
+    "prijavljen": "Prijavljen si",
+    "povuci": "Povuci prijavu",
+    "povuci_rok": "Prijava se povlači bez posledice najkasnije 24 sata pre početka.",
+    "povuci_kasno": "Rok za povlačenje je prošao.",
+    "prijavljeni": "Prijavljeni",
+    "nema_prijavljenih": "Još niko nije prijavljen.",
+    "status_PRIJAVLJEN": "Prijavljen",
+    "status_DOSAO": "Došao",
+    "status_NIJE_DOSAO": "Nije došao",
+    "dosao": "Došao",
+    "nije_dosao": "Nije došao",
+    "nije_dosao_potvrda": "Beležiš da {pseudonim} nije došao. Volonter dobija obaveštenje o posledici.",
+    "otkazi": "Otkaži termin",
+    "otkazi_potvrda": "Otkazuješ termin. Prijavljeni dobijaju obaveštenje, a prijava im se ne računa kao nedolazak.",
+    "nov_termin_naslov": "Nov termin",
+    "nov_pocetak": "Početak",
+    "nov_kraj": "Kraj",
+    "nov_opis": "Opis aktivnosti",
+    "nov_mesta": "Broj mesta",
+    "nov_dugme": "Napravi termin",
+    "napravljen": "Termin je napravljen.",
+    "ucitavanje": "Učitava se…",
+    "greska": "Nešto nije u redu. Pokušaj ponovo.",
+    "sektor": {
+      "PRAVILA_VOLONTERI_OPSTI": "Sektor za pravila, volontere i opšte poslove",
+      "DONACIJE_POKROVITELJI_NABAVKE": "Sektor za donacije, pokrovitelje i nabavke",
+      "RAZMENA_PRACENJE": "Sektor za razmenu i praćenje sistema",
+      "KOMUNIKACIJA_EDUKACIJA": "Sektor za komunikaciju i edukaciju",
+      "PLATFORMA_PODRSKA": "Sektor za platformu i podršku korisnicima",
+      "LOKALNA_MREZA": "Sektor za lokalnu mrežu"
+    },
+    "odsek": {
+      "PRAVILA_AKTI": {
+        "naziv": "Pravila i akti",
+        "poslovi": "praćenje akata i njihovih izmena; priprema nacrta i uporednog teksta; provera upućivanja; odgovori korisnicima o tome šta pravilo predviđa",
+        "znanje": "pravno obrazovanje ili iskustvo sa propisima; pažljivo čitanje; precizno pisanje"
+      },
+      "VOLONTERI": {
+        "naziv": "Volonteri",
+        "poslovi": "objava potreba za volonterima; spisak spremnih za uskakanje; raspored i zamene; evidencija ugovora o volontiranju; uvođenje novih volontera",
+        "znanje": "organizacija ljudi; rad u udruženjima, klubovima ili kadrovskoj službi; pouzdanost"
+      },
+      "PROVERA_ZAPISA": {
+        "naziv": "Provera zapisa",
+        "poslovi": "nasumična provera zapisa o obavljenim aktivnostima; nalaz i predlog",
+        "znanje": "revizija, kontrola kvaliteta ili računovodstvo; nepristrasnost"
+      },
+      "MEDIJACIJA": {
+        "naziv": "Medijacija",
+        "poslovi": "posredovanje u nesporazumima među volonterima",
+        "znanje": "medijacija, psihologija, socijalni rad ili pedagogija"
+      },
+      "OPSTI_POSLOVI_ARHIVA": {
+        "naziv": "Opšti poslovi i arhiva zajednice",
+        "poslovi": "arhiva dokumenata zajednice; zapisnici sastanaka odseka; kalendar",
+        "znanje": "administracija; urednost"
+      },
+      "DONATORI_POKROVITELJI": {
+        "naziv": "Donatori i pokrovitelji",
+        "poslovi": "objašnjavanje donacije i pokroviteljstva; pomoć pri upisu pokrovitelja i prijavi dobara; odgovori firmama",
+        "znanje": "prodaja ili rad sa firmama; osnovi PDV-a i fakturisanja"
+      },
+      "KOLEKTIVNE_NABAVKE": {
+        "naziv": "Kolektivne nabavke",
+        "poslovi": "prikupljanje potreba; priprema poziva; pregled ponuda kao pomoć Fondaciji; organizacija preuzimanja",
+        "znanje": "nabavka, logistika ili trgovina"
+      },
+      "IZVESTAJI_DINARSKA_STRANA": {
+        "naziv": "Izveštaji o dinarskoj strani",
+        "poslovi": "zbirni pregledi primljenog i potrošenog za javnost, iz objavljenih podataka",
+        "znanje": "knjigovodstvo ili finansije; rad sa tabelama"
+      },
+      "POVEZIVANJE_PONUDE_POTRAZNJE": {
+        "naziv": "Povezivanje ponude i potražnje",
+        "poslovi": "uočavanje potražnje bez ponude i ponude bez potražnje; obaveštavanje oglašivača čiji oglasi miruju; predlog kome se korisnik može javiti",
+        "znanje": "prodaja, trgovina ili posredovanje; poznavanje sopstvenog mesta i ljudi"
+      },
+      "PRACENJE_IZVESTAJI": {
+        "naziv": "Praćenje i izveštaji",
+        "poslovi": "zbirni pokazatelji sistema; dnevni limit i koeficijent raspodele; izveštaji za zajednicu, samo nad živim nalozima i bez podataka po licu",
+        "znanje": "statistika, ekonomija ili rad sa tabelama"
+      },
+      "PREDLOZI_TIM": {
+        "naziv": "Predlozi za rad Tima Kola",
+        "poslovi": "predlog potrebe za novim odsecima i volonterima, uz prikaz uticaja na programe podrške",
+        "znanje": "ekonomija ili analitika"
+      },
+      "DRUSTVENE_MREZE": {
+        "naziv": "Društvene mreže i internet",
+        "poslovi": "objave; kratki video; odgovori u komentarima; oglašavanje na mrežama",
+        "znanje": "društvene mreže, fotografija, montaža ili pisanje"
+      },
+      "MEDIJI": {
+        "naziv": "Mediji",
+        "poslovi": "kontakt sa novinarima; saopštenja; gostovanja",
+        "znanje": "novinarstvo ili odnosi sa javnošću; jasno pisanje"
+      },
+      "EDUKACIJA_GRADJANA": {
+        "naziv": "Edukacija građana",
+        "poslovi": "radionice; pomoć pri registraciji uživo; objašnjavanje sistema starijima",
+        "znanje": "nastava, rad sa starijima ili javni nastup; strpljenje"
+      },
+      "NAUKA_ISTRAZIVANJE": {
+        "naziv": "Nauka i istraživanje",
+        "poslovi": "praćenje literature; priprema zbirnih podataka; saradnja sa fakultetima",
+        "znanje": "ekonomija, sociologija ili srodne oblasti; engleski jezik"
+      },
+      "SARADNJA_SREDINE": {
+        "naziv": "Saradnja sa drugim sredinama",
+        "poslovi": "kontakt sa organizacijama radi širenja sistema",
+        "znanje": "rad u udruženjima i projektima"
+      },
+      "RAZVOJ": {
+        "naziv": "Razvoj",
+        "poslovi": "programiranje; testovi; pregled koda",
+        "znanje": "programiranje (TypeScript, Next.js, PostgreSQL)"
+      },
+      "DIZAJN_TEKSTOVI": {
+        "naziv": "Dizajn i tekstovi",
+        "poslovi": "izgled ekrana; jednostavni tekstovi; provera razumljivosti",
+        "znanje": "dizajn, uredništvo ili lektura"
+      },
+      "PREVODI": {
+        "naziv": "Prevodi",
+        "poslovi": "prevod sajta i akata na engleski, ruski, hrvatski i mađarski jezik",
+        "znanje": "odlično znanje jezika; za akte, iskustvo sa pravnim tekstom"
+      },
+      "KORISNICKA_PODRSKA": {
+        "naziv": "Korisnička podrška",
+        "poslovi": "odgovori na pitanja; pomoć pri objavi oglasa i prepisu POEN-a; uputstva",
+        "znanje": "rad sa ljudima ili korisnički servis; poznavanje platforme"
+      },
+      "RED_NA_PLATFORMI": {
+        "naziv": "Red na platformi",
+        "poslovi": "uočavanje oglasa i sadržaja koji krše Uslove korišćenja i obaveštavanje Fondacije, koja odlučuje",
+        "znanje": "nepristrasnost; poznavanje Uslova korišćenja"
+      },
+      "LOKALNI_AKTIVISTI": {
+        "naziv": "Lokalni aktivisti i promoteri",
+        "poslovi": "prisustvo na pijacama i događajima; štand; upoznavanje komšija sa sistemom",
+        "znanje": "poznavanje mesta i ljudi; aktivizam ili lokalna udruženja"
+      },
+      "KONTAKTI_ZAJEDNICA": {
+        "naziv": "Kontakti sa zajednicom",
+        "poslovi": "mesne zajednice, škole, verske zajednice, udruženja penzionera, kulturno-umetnička društva, lokalni mediji",
+        "znanje": "rad u lokalnoj zajednici i sa institucijama"
+      },
+      "GAZDINSTVA": {
+        "naziv": "Gazdinstva",
+        "poslovi": "objašnjavanje prijave gazdinstva; pomoć pri prijavi i fotografijama",
+        "znanje": "poljoprivreda i selo"
+      },
+      "ZADRUGE": {
+        "naziv": "Zadruge",
+        "poslovi": "podrška učesnicima koji osnivaju zadrugu; veza sa zadrugama",
+        "znanje": "zadrugarstvo ili vođenje grupa"
+      },
+      "FIRME_NA_TERENU": {
+        "naziv": "Firme na terenu",
+        "poslovi": "prvi kontakt sa lokalnim firmama; objašnjenje pokroviteljstva i vaučera",
+        "znanje": "prodaja ili sopstveni posao"
+      },
+      "MESTA_PREDAJE": {
+        "naziv": "Mesta predaje",
+        "poslovi": "pomoć na mestima predaje i preuzimanja",
+        "znanje": "pouzdanost; vozačka dozvola"
+      }
+    }
   }
 }

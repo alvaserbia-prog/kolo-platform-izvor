@@ -58,6 +58,7 @@ const ZadrugeTab = dynamic(() => import("./ZadrugeTab"), { ssr: false });
 const GazdinstvaTab = dynamic(() => import("./GazdinstvaTab"), { ssr: false });
 const OdlukeTab = dynamic(() => import("./OdlukeTab"), { ssr: false });
 const KutijaZeljaTab = dynamic(() => import("./KutijaZeljaTab"), { ssr: false });
+const TimKolaTab = dynamic(() => import("./TimKolaTab"), { ssr: false });
 const OperativniUoTab = dynamic(() => import("./OperativniUoTab"), { ssr: false });
 
 interface KorisnikInfo {
@@ -374,6 +375,7 @@ export default function AdminKlijent({ users, opticaj, adminProgrami, adminPed, 
     nadzor: t("tab_nadzor"),
     odluke: t("tab_odluke"),
     "kutija-zelja": t("tab_kutija_zelja"),
+    "tim-kola": t("tab_tim_kola"),
   };
   // Tabovi samo za superadmina: cirkularna pošta (obaveštenja), pristanak na
   // nove akte (politika — odluka vlasnika, Uslovi čl. 43), audit, aktivnost,
@@ -387,7 +389,7 @@ export default function AdminKlijent({ users, opticaj, adminProgrami, adminPed, 
   type Grupa = { kljuc: string; oznaka: string; tabovi: Tab[] };
   const GRUPE: Grupa[] = ([
     { kljuc: "pregled", oznaka: t("grupa_pregled"), tabovi: ["dashboard"] },
-    { kljuc: "clanovi", oznaka: t("grupa_clanovi"), tabovi: ["korisnici", "potvrde", "osnivaci"] },
+    { kljuc: "clanovi", oznaka: t("grupa_clanovi"), tabovi: ["korisnici", "potvrde", "osnivaci", "tim-kola"] },
     { kljuc: "pijaca", oznaka: t("grupa_pijaca"), tabovi: ["pijaca", "prvi-oglasi", "razmene", "gazdinstva"] },
     { kljuc: "novac", oznaka: t("grupa_novac"), tabovi: ["donacije", "pokrovitelji", "programi", "ped", "nabavke", "lanci", "zadruge"] },
     { kljuc: "provere", oznaka: t("grupa_provere"), tabovi: ["prigovori", "nadzor", "odluke", "kutija-zelja"] },
@@ -570,6 +572,7 @@ export default function AdminKlijent({ users, opticaj, adminProgrami, adminPed, 
       {/* Odluke — nadzorni predmeti koje su otvorili nadzornici (samo superadmin) */}
       {tab === "odluke" && viewerJeSuperadmin && <OdlukeTab />}
       {tab === "kutija-zelja" && <KutijaZeljaTab onDone={() => router.refresh()} />}
+      {tab === "tim-kola" && <TimKolaTab onDone={() => router.refresh()} />}
 
       {/* Osnivači */}
       {tab === "osnivaci" && <OsnivaciTab verifikovaniKorisnici={verifikovaniKorisnici} onDone={() => router.refresh()} />}

@@ -115,8 +115,8 @@ const PRAVILNICI: Record<string, { fajl: string; verzija: string }> = {
   // 5.2.1 — čl. 31 st. 5: ime i prezime drugim korisnicima prikazuje se samo kada ga korisnik
   // sam izabere za prikaz na profilu, dok izbor ne povuče.
   "kolo-sistem": {
-    fajl: "Pravilnik_5_2_3.md",
-    verzija: "5.2.3",
+    fajl: "Pravilnik_5_2_4.md",
+    verzija: "5.2.4",
   },
   // 4.4.6 — čl. 12 st. 4 više ne prenosi nadležnost za opšte akte na Gornje Kolo
   // (akt nižeg ranga to ne može po sopstvenom čl. 8 st. 2); nov st. 6.
@@ -149,8 +149,8 @@ const PRAVILNICI: Record<string, { fajl: string; verzija: string }> = {
   // 5.2.2 — uvođenje i potvrda „na osnovu razgovora telefonom" (trenutak se ne određuje,
   // čl. 12 st. 2: „u razgovoru"); iz čl. 9 st. 1 izbačeno obaveštenje o tome šta član Kola ne traži.
   "dokaz-stvarnosti": {
-    fajl: "dokaz_stvarnosti_5_2_3.md",
-    verzija: "5.2.3",
+    fajl: "dokaz_stvarnosti_5_2_4.md",
+    verzija: "5.2.4",
   },
   // 4.4.3 — obrazloženje koeficijenta evidencije (čl. 4) i definicija koeficijenta
   // bez jedinične formulacije „po jednom dinaru" (čl. 2).
@@ -204,8 +204,10 @@ const PRAVILNICI: Record<string, { fajl: string; verzija: string }> = {
   // nabraja elemente pojma prihoda koji nedostaju.
   // 5.2.0 — čl. 20: dnevni limit po formuli iz razmene (odluka vlasnika 29.11.2026),
   // umesto 10% ukupnog broja POEN-a; čl. 25: učesnici vide brojeve iz kojih je izračunat.
-    fajl: "operativni_5_2_3.md",
-    verzija: "5.2.3",
+  // 5.2.5 — Glava VIII: Tim Kola, sektori, volontiranje po ugovoru o volontiranju,
+  // bez POEN-a po samom volontiranju (čl. 26–31, prilozi 1 i 2).
+    fajl: "operativni_5_2_5.md",
+    verzija: "5.2.5",
   },
   // 4.4.5 — osnov gornje granice (čl. 5): utrošena sopstvena sredstva i vreme, uz
   // aritmetički razlog zašto taj rad operativni kanal ne može da evidentira (limit
@@ -215,8 +217,8 @@ const PRAVILNICI: Record<string, { fajl: string; verzija: string }> = {
   "osnivacki": {
   // 4.5.9 — čl. 4 (R-02): osnivački rad nije naručen posao ni ugovor o delu.
   // Jedini kanal koji sam sebe u aktu naziva radom, pa mu je odbrana bila nužna.
-    fajl: "osnivacki_5_2_0.md",
-    verzija: "5.2.0",
+    fajl: "osnivacki_5_2_4.md",
+    verzija: "5.2.4",
   },
   // 4.4.6 — statutarni osnov (čl. 2), dinamičan sastav bez imenovanja (čl. 4),
   // sprovođenje odluke aktom UO (čl. 17), izmenu pravilnika donosi UO (čl. 23).
@@ -266,8 +268,8 @@ const PRAVILNICI: Record<string, { fajl: string; verzija: string }> = {
     // 4.8.4 — D2–D4: obrazloženje zašto se uzrast ne proverava (čl. 3), veza
     // roditelj–dete dostupna učesnicima (čl. 15b), ponovljena prijava ne zaustavlja vezu (čl. 4e).
     // 5.0.9 — čl. 31 st. 1: otpis po poništenju donacije unapred i ograničenje primljenog.
-    fajl: "ucesce_dece_5_2_3.md",
-    verzija: "5.2.3",
+    fajl: "ucesce_dece_5_2_4.md",
+    verzija: "5.2.4",
   },
   // Nov akt uz set 4.4.1 — osnov u čl. 14a i 51a Pravilnika o KOLO sistemu.
   // 4.4.3 — broj POEN-a po delu je parametar odluke o nabavci (čl. 17), a ne izvod
@@ -331,8 +333,8 @@ const PRAVILNICI: Record<string, { fajl: string; verzija: string }> = {
   "gazdinstva": {
   // 5.0.4 — čl. 17 st. 4 i čl. 20 st. 1: netačni podaci na osnovu kojih je utvrđeno poreklo.
     // 4.8.4 — U5: isključenje zbog lažne izjave samo za onog ko je lagao ili znao (čl. 12 st. 3).
-    fajl: "gazdinstva_5_2_3.md",
-    verzija: "5.2.3",
+    fajl: "gazdinstva_5_2_4.md",
+    verzija: "5.2.4",
   },
 };
 
