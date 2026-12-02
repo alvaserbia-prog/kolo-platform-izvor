@@ -112,6 +112,84 @@ export function aprPretragaUrl(oblik: string | null | undefined): string {
   return oblik === "UDRUZENJE" ? APR_PRETRAGA_UDRUZENJA_URL : APR_PRETRAGA_URL;
 }
 
+// ─── Status pokrovitelja u registru (čl. 18 st. 1, čl. 29 st. 6; set 5.2.6) ────────────
+
+/**
+ * Status koji Fondacija beleži pri poređenju sa registrom (čl. 18 st. 1, set 5.2.6, odluka
+ * vlasnika 02.12.2026). Samo za pravno lice i preduzetnika; gazdinstvo se ne poredi sa APR-om.
+ *
+ * 🔴 BRISAN_LIKVIDACIJA_STECAJ (jedna oznaka za brisan, u likvidaciji ili u stečaju; odluka
+ * vlasnika 02.12.2026 — posledica je ista, pa je i izbor jedan): upis se odbija, a iz već odobrenog upisa ne ide nijedna
+ * prijava (`statusZatvaraPokroviteljstvo`) — nema ko da zaključi ugovor ili raspolaganje bez
+ * naknade može biti osporeno.
+ * 🔴 PRIVREMENI_PREKID (preduzetnik koji je privremeno prekinuo obavljanje delatnosti): ugovor o
+ * dobrima samo u kvoti iz čl. 29 st. 6 (`kvotaUPrekidu`). Razlog je to što se POEN beleži pri
+ * zaključenju, pre predaje, a registar kaže da davalac ne radi — kvota smanjuje taj iznos.
+ * Zatečen upis bez statusa (`null`) radi kao do sada (pravilo 11: bez retroaktivnog popunjavanja).
+ */
+export const STATUSI_U_REGISTRU = ["AKTIVAN", "PRIVREMENI_PREKID", "BRISAN_LIKVIDACIJA_STECAJ"] as const;
+export type StatusURegistru = (typeof STATUSI_U_REGISTRU)[number];
+
+/** Statusi sa kojima nema upisa ni prijave (čl. 18 st. 1). */
+export const STATUSI_BEZ_POKROVITELJSTVA: readonly StatusURegistru[] = ["BRISAN_LIKVIDACIJA_STECAJ"];
+
+export function jeStatusURegistru(v: unknown): v is StatusURegistru {
+  return typeof v === "string" && (STATUSI_U_REGISTRU as readonly string[]).includes(v);
+}
+
+/** Da li zabeleženi status zatvara upis i svaku prijavu iz upisa (čl. 18 st. 1). */
+export function statusZatvaraPokroviteljstvo(s: string | null | undefined): boolean {
+  return !!s && (STATUSI_BEZ_POKROVITELJSTVA as readonly string[]).includes(s);
+}
+
+export const PORUKA_STATUS_ZATVARA =
+  "Pokrovitelj je u registru brisan, u likvidaciji ili u stečaju, pa ne može biti upisan niti podneti prijavu pokroviteljstva.";
+
+/** Čl. 29 st. 6 — najmanji zbir vrednosti vaučera davaoca u prekidu (isti kao najmanja vrednost ugovora). */
+export const PREKID_MIN_VREDNOST_RSD = 10_000;
+/** Čl. 29 st. 6 — najviša cena po jedinici kod davaoca u prekidu (jedan vaučer do te vrednosti). */
+export const PREKID_MAX_CENA_RSD = 20_000;
+
+/**
+ * Čl. 29 st. 6 (set 5.2.6) — broj vaučera davaoca u prekidu delatnosti: NAJMANJI broj čija
+ * je ukupna vrednost bar 10.000 dinara (cena 4.000 → 3 vaučera; cena od 10.000 do 20.000 → 1).
+ * Cena preko 20.000 → `null` (takav ugovor nije moguć). Cenu i dalje određuje davalac iz
+ * cenovnika — Fondacija je ne procenjuje (čl. 29 st. 2); kvota određuje samo broj vaučera.
+ */
+export function brojVauceraUPrekidu(cenaPoJedinici: number): number | null {
+  if (!Number.isFinite(cenaPoJedinici) || cenaPoJedinici <= 0 || cenaPoJedinici > PREKID_MAX_CENA_RSD) return null;
+  return Math.ceil(PREKID_MIN_VREDNOST_RSD / cenaPoJedinici);
+}
+
+/**
+ * Provera obima ugovora prema statusu davaoca u registru (čl. 29 st. 3 i 6). Za davaoca u
+ * prekidu broj vaučera mora biti tačno `brojVauceraUPrekidu(cena)`; za ostale važi okvir od
+ * 10.000 do 50.000 dinara.
+ */
+export function obimPoStatusu(
+  statusURegistru: string | null | undefined,
+  brojVaucera: number,
+  cenaPoJedinici: number,
+): IshodProvere {
+  if (statusURegistru === "PRIVREMENI_PREKID") {
+    const n = brojVauceraUPrekidu(cenaPoJedinici);
+    if (n === null)
+      return {
+        ok: false,
+        razlog: `Davalac koji je privremeno prekinuo obavljanje delatnosti daje vaučere čija cena po jedinici nije veća od ${PREKID_MAX_CENA_RSD.toLocaleString("sr-RS")} dinara.`,
+      };
+    if (brojVaucera !== n)
+      return {
+        ok: false,
+        razlog: `Davalac koji je privremeno prekinuo obavljanje delatnosti daje najmanji broj vaučera čija je vrednost bar ${PREKID_MIN_VREDNOST_RSD.toLocaleString("sr-RS")} dinara — za ovu cenu ${n}.`,
+      };
+    return { ok: true };
+  }
+  if (!uGranicamaVrednosti(vrednostUgovora(brojVaucera, cenaPoJedinici)))
+    return { ok: false, razlog: "Vrednost ugovora (broj vaučera × cena) mora biti između 10.000 i 50.000 dinara." };
+  return { ok: true };
+}
+
 // ─── Odnos podnosioca prema davaocu (čl. 16 st. 2 t. 4, čl. 17) ───────────────────────
 
 export const ODNOSI_FIRME = ["ZASTUPNIK", "PREDUZETNIK", "VLASNIK", "JEDAN_OD_VLASNIKA", "STVARNI_VLASNIK", "OVLASCENO_LICE"] as const;

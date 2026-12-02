@@ -206,7 +206,7 @@ The following terms are also used in this Rulebook:
 
 ### Article 18 — Check, amendment and deletion of the entry
 
-(1) The Foundation compares the name, the legal form, the registration number and the representative with the data of the register in which the sponsor is entered, records that the comparison was carried out, and approves or rejects the entry with a statement of reasons.
+(1) The Foundation compares the name, the legal form, the registration number and the representative with the data of the register in which the sponsor is entered, records that the comparison was carried out and the sponsor's status in the register, and approves or rejects the entry with a statement of reasons. The entry is rejected when the sponsor is deleted from the register, in liquidation or in bankruptcy. The Foundation may compare the sponsor's status with the register again at any time; when it establishes that the sponsor is deleted, in liquidation or in bankruptcy, no new application is submitted from the entry, while concluded contracts and issued vouchers remain.
 
 (2) The same legal entity, entrepreneur or holding is entered once, and the entry is maintained by the user who made it, or by the person who accepted, from their own account, an entry prepared by the Foundation (Article 16 paragraph 6). A change of the name, the registration number or the logo is subject to a renewed check by the Foundation; contact details are changed without a check.
 
@@ -370,6 +370,8 @@ A giver holding a certificate for organic production has no deductions for ferti
 (4) The giver may conclude a subsequent agreement when at least half of the vouchers issued under the previous agreement have been used. The expiry of the vouchers' validity period does not open the possibility of a subsequent agreement. The Foundation may, by its own decision and with a statement of reasons, permit a subsequent agreement even before half of the vouchers have been used.
 
 (5) A voucher is valid for 12 months from issuance.
+
+(6) When the giver is entered in the register as a person who has temporarily suspended its activity, the contract contains the smallest number of vouchers whose total value is at least 10,000 dinars, and the price per unit may not exceed 20,000 dinars.
 
 ### Article 30 — Subject of a voucher
 

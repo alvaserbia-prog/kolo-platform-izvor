@@ -44,9 +44,11 @@ export type UpisZaProfil = {
   izmenaLogoUrl: string | null;
   izmenaNaProveri: boolean;
   izmenaOdbijenaRazlog: string | null;
+  /** Status u registru koji je Fondacija zabeležila (čl. 18 st. 1, set 5.2.6); `null` = nije zabeležen. */
+  statusURegistru: string | null;
 };
 
-type KodNespremnosti = "NIJE_ODOBREN" | "ZABRANA" | "NEPOTPUN" | "NIJE_UCESNIK";
+type KodNespremnosti = "NIJE_ODOBREN" | "ZABRANA" | "NEPOTPUN" | "NIJE_UCESNIK" | "STATUS_REGISTRA";
 type Tab = "ugovori" | "partnerstvo" | "vauceri" | "zaposleni" | "podaci";
 const TABOVI: Tab[] = ["ugovori", "partnerstvo", "vauceri", "zaposleni", "podaci"];
 
@@ -91,6 +93,7 @@ export default function UpisProfil({
     ZABRANA: t("razlog_zabrana"),
     NEPOTPUN: t("razlog_nepotpun"),
     NIJE_UCESNIK: t("razlog_nije_ucesnik"),
+    STATUS_REGISTRA: t("razlog_status_registra"),
   };
   const NASLOV_TABA: Record<Tab, string> = {
     ugovori: t("tab_ugovori"),
@@ -141,7 +144,7 @@ export default function UpisProfil({
 
       {panel === "novac" && !novac && <NovcanaPrijava upisId={upis.id} onPoslato={posle} />}
       {panel === "partnerstvo" && !partnerstvo && <PrijavaPartnerstva upisId={upis.id} onPoslato={poslePartnerstva} />}
-      {panel === "dobra" && !dobra && <PrijavaDobra upisId={upis.id} mesto={upis.mapaMesto} adresa={upis.mapaAdresa} onPoslato={posle} />}
+      {panel === "dobra" && !dobra && <PrijavaDobra upisId={upis.id} mesto={upis.mapaMesto} adresa={upis.mapaAdresa} uPrekidu={upis.statusURegistru === "PRIVREMENI_PREKID"} onPoslato={posle} />}
 
       <nav className="overflow-x-auto">
         <Segmenti

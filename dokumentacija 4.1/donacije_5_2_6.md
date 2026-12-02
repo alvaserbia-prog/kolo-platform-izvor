@@ -204,7 +204,7 @@ U ovom pravilniku koriste se i sledeći izrazi:
 
 ### Član 18 — Provera, izmena i brisanje upisa
 
-(1) Fondacija naziv, pravni oblik, matični broj i zastupnika upoređuje sa podacima registra u kojem je pokrovitelj upisan, beleži da je poređenje izvršeno i upis odobrava ili odbija uz obrazloženje.
+(1) Fondacija naziv, pravni oblik, matični broj i zastupnika upoređuje sa podacima registra u kojem je pokrovitelj upisan, beleži da je poređenje izvršeno i status pokrovitelja u registru i upis odobrava ili odbija uz obrazloženje. Upis se odbija kada je pokrovitelj u registru brisan, u likvidaciji ili u stečaju. Fondacija status pokrovitelja može ponovo uporediti sa registrom u svakom trenutku; kada utvrdi da je pokrovitelj brisan, u likvidaciji ili u stečaju, iz upisa se ne podnosi nova prijava, a zaključeni ugovori i izdati vaučeri ostaju.
 
 (2) Isto pravno lice, preduzetnik odnosno gazdinstvo upisuje se jednom, a upis vodi korisnik koji ga je izvršio, odnosno lice koje je sa sopstvenog naloga prihvatilo upis koji je pripremila Fondacija (član 16 stav 6). Izmena naziva, matičnog broja i logotipa ide na ponovnu proveru Fondacije; kontakt podaci menjaju se bez provere.
 
@@ -368,6 +368,8 @@ Davalac sa sertifikatom za organsku proizvodnju nema umanjenja za đubrivo i za�
 (4) Davalac može zaključiti naredni ugovor kada je iskorišćena najmanje polovina vaučera izdatih po prethodnom ugovoru. Istek roka važenja vaučera ne otvara mogućnost narednog ugovora. Fondacija može, po sopstvenoj odluci i uz obrazloženje, dozvoliti naredni ugovor i pre nego što je iskorišćena polovina vaučera.
 
 (5) Vaučer važi 12 meseci od izdavanja.
+
+(6) Kada je davalac u registru upisan kao lice koje je privremeno prekinulo obavljanje delatnosti, ugovor sadrži najmanji broj vaučera čija je ukupna vrednost najmanje 10.000 dinara, a cena po jedinici ne može biti veća od 20.000 dinara.
 
 ### Član 30 — Predmet vaučera
 

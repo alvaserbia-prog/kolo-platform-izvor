@@ -35,6 +35,8 @@ import {
   ocistiBpgDavaoca,
   ocistiKontaktEmail,
   ocistiKontaktTelefon,
+  statusZatvaraPokroviteljstvo,
+  PORUKA_STATUS_ZATVARA,
   type OdnosPremaDavaocu,
   type VrstaDavaoca,
   type PravniOblik,
@@ -244,6 +246,8 @@ export type UpisZaPrijavu = {
   /** Poređenje sa registrom (čl. 18 st. 1) i odluka o upisu — za prijavu dobara bez učešća. */
   aprProveraAt?: Date | null;
   odlukaAt?: Date | null;
+  /** Status u registru (čl. 18 st. 1, set 5.2.6); `null` = zatečen upis. */
+  statusURegistru?: string | null;
 };
 
 /**
@@ -303,6 +307,8 @@ export function upisSpremanZaPrijavu(
   if (u.obrisanAt) return { ok: false, razlog: "Upis pokrovitelja je obrisan." };
   if (u.status !== "ODOBREN")
     return { ok: false, razlog: "Prijava se podnosi iz odobrenog upisa — sačekaj da Fondacija odobri upis." };
+  // Čl. 18 st. 1 (set 5.2.6): brisan, u likvidaciji ili u stečaju — nijedna prijava.
+  if (statusZatvaraPokroviteljstvo(u.statusURegistru)) return { ok: false, razlog: PORUKA_STATUS_ZATVARA };
   if (p.vrstaPrijave === "DOBRA" && p.naListiZabrane)
     return {
       ok: false,

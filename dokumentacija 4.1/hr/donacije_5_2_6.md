@@ -206,7 +206,7 @@ U ovom se pravilniku koriste i sljedeći izrazi:
 
 ### Članak 18. — Provjera, izmjena i brisanje upisa
 
-(1) Zaklada naziv, pravni oblik, matični broj i zastupnika uspoređuje s podacima registra u kojem je pokrovitelj upisan, bilježi da je usporedba izvršena i upis odobrava ili odbija uz obrazloženje.
+(1) Zaklada naziv, pravni oblik, matični broj i zastupnika uspoređuje s podacima registra u kojem je pokrovitelj upisan, bilježi da je usporedba izvršena i status pokrovitelja u registru te upis odobrava ili odbija uz obrazloženje. Upis se odbija kada je pokrovitelj u registru brisan, u likvidaciji ili u stečaju. Zaklada status pokrovitelja može ponovno usporediti s registrom u svakom trenutku; kada utvrdi da je pokrovitelj brisan, u likvidaciji ili u stečaju, iz upisa se ne podnosi nova prijava, a sklopljeni ugovori i izdani vaučeri ostaju.
 
 (2) Ista pravna osoba, obrtnik odnosno gospodarstvo upisuje se jednom, a upis vodi korisnik koji ga je izvršio, odnosno osoba koja je sa svojeg računa prihvatila upis koji je pripremila Zaklada (članak 16. stavak 6.). Izmjena naziva, matičnog broja i logotipa ide na ponovnu provjeru Zaklade; podaci za kontakt mijenjaju se bez provjere.
 
@@ -370,6 +370,8 @@ Davatelj s certifikatom za ekološku proizvodnju nema umanjenja za gnojivo i za�
 (4) Davatelj može sklopiti sljedeći ugovor kada je iskorištena najmanje polovina vaučera izdanih po prethodnom ugovoru. Istek roka valjanosti vaučera ne otvara mogućnost sljedećeg ugovora. Zaklada može, po vlastitoj odluci i uz obrazloženje, dopustiti sljedeći ugovor i prije nego što je iskorištena polovina vaučera.
 
 (5) Vaučer vrijedi 12 mjeseci od izdavanja.
+
+(6) Kada je davatelj u registru upisan kao osoba koja je privremeno prekinula obavljanje djelatnosti, ugovor sadrži najmanji broj vaučera čija je ukupna vrijednost najmanje 10.000 dinara, a cijena po jedinici ne može biti veća od 20.000 dinara.
 
 ### Članak 30. — Predmet vaučera
 

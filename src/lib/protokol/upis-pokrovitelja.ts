@@ -34,6 +34,9 @@ import {
   type TackaPokrovitelja,
 } from "@/lib/upis-pokrovitelja-pravila";
 import { koordinateZaMesto } from "@/lib/udaljenost";
+import {
+  jeStatusURegistru, statusZatvaraPokroviteljstvo, PORUKA_STATUS_ZATVARA, type StatusURegistru,
+} from "@/lib/pokroviteljstvo-dobrima-pravila";
 
 export * from "@/lib/upis-pokrovitelja-pravila";
 
@@ -383,6 +386,8 @@ export async function listaUpisaZaAdmina() {
     izjavaOvlascenjaAt: u.izjavaOvlascenjaAt?.toISOString() ?? null,
     potvrdaEvidentiranjaAt: u.potvrdaEvidentiranjaAt?.toISOString() ?? null,
     aprProveraAt: u.aprProveraAt?.toISOString() ?? null,
+    statusURegistru: u.statusURegistru,
+    statusURegistruAt: u.statusURegistruAt?.toISOString() ?? null,
     odbijenoRazlog: u.odbijenoRazlog,
     izmenaNaziv: u.izmenaNaziv,
     izmenaMaticniBroj: u.izmenaMaticniBroj,
@@ -401,24 +406,32 @@ export async function listaUpisaZaAdmina() {
  * subjekata; beleži se samo DA je poređenje izvršeno. Gazdinstvo se ne poredi sa
  * APR-om (Fondacija može zatražiti potvrdu o upisu u registar kad za to postoji razlog).
  */
-export async function odobriUpis(id: string, adminId: string, potvrde: { aprUporedjeno: boolean }) {
+export async function odobriUpis(
+  id: string,
+  adminId: string,
+  potvrde: { aprUporedjeno: boolean; statusURegistru?: unknown },
+) {
   const u = await prisma.upisPokrovitelja.findUnique({ where: { id } });
   if (!u) throw new UpisGreska("Upis nije pronađen.", 404);
   if (u.obrisanAt) throw new UpisGreska("Upis je obrisan.", 409);
   const firma = u.vrsta === "FIRMA";
   if (firma && !potvrde.aprUporedjeno)
     throw new UpisGreska("Pre odobrenja potvrdi da se naziv, matični broj i zastupnik poklapaju sa registrom (APR).");
+  // Čl. 18 st. 1 (set 5.2.6): uz poređenje Fondacija beleži i status u registru.
+  const statusURegistru: StatusURegistru | null = firma && jeStatusURegistru(potvrde.statusURegistru) ? potvrde.statusURegistru : null;
+  if (firma && !statusURegistru) throw new UpisGreska("Izaberi status pokrovitelja u registru (APR).");
+  if (statusZatvaraPokroviteljstvo(statusURegistru)) throw new UpisGreska(`${PORUKA_STATUS_ZATVARA} Odbij upis uz obrazloženje.`, 409);
   if (u.status !== "NA_PROVERI") throw new UpisGreska("Upis je već obrađen.", 409);
   const sada = new Date();
   const r = await prisma.upisPokrovitelja.updateMany({
     where: { id, status: "NA_PROVERI", obrisanAt: null },
     data: {
       status: "ODOBREN", odlukaAt: sada, odlukaAdminId: adminId, odbijenoRazlog: null,
-      ...(firma ? { aprProveraAt: sada, aprProverioId: adminId } : {}),
+      ...(firma ? { aprProveraAt: sada, aprProverioId: adminId, statusURegistru, statusURegistruAt: sada } : {}),
     },
   });
   if (r.count === 0) throw new UpisGreska("Upis je već obrađen.", 409);
-  await logAdminAkcija(adminId, "UPIS_POKROVITELJA_ODOBREN", id, firma ? "poređenje sa registrom izvršeno" : "gazdinstvo");
+  await logAdminAkcija(adminId, "UPIS_POKROVITELJA_ODOBREN", id, firma ? `poređenje sa registrom izvršeno; status ${statusURegistru}` : "gazdinstvo");
   await obavesti(u.vlasnikUserId, {
     tip: "upis_pokrovitelja",
     kljuc: "notifikacije.upis_pokrovitelja_odobren",
@@ -427,6 +440,43 @@ export async function odobriUpis(id: string, adminId: string, potvrde: { aprUpor
     tekst: `Fondacija je odobrila upis „${u.naziv}". Sada možeš da podneseš prijavu pokroviteljstva.`,
     link: `/postani-pokrovitelj/${id}`,
   });
+}
+
+/**
+ * Ponovna provera statusa u registru (čl. 18 st. 1, set 5.2.6) — za odobren upis pravnog
+ * lica ili preduzetnika, u svakom trenutku. Brisan, likvidacija i stečaj zatvaraju svaku dalju
+ * prijavu (`upisSpremanZaPrijavu`) i prihvatanje prijave u toku; zaključeni ugovori i izdati
+ * vaučeri se ne diraju — za njih važe ugovor i čl. 35. Prekid delatnosti uvodi kvotu (čl. 29 st. 6).
+ */
+export async function zabeleziStatusURegistru(id: string, adminId: string, status: unknown) {
+  if (!jeStatusURegistru(status)) throw new UpisGreska("Izaberi status pokrovitelja u registru (APR).");
+  const u = await prisma.upisPokrovitelja.findUnique({
+    where: { id },
+    select: { vrsta: true, status: true, obrisanAt: true, statusURegistru: true, vlasnikUserId: true, naziv: true },
+  });
+  if (!u) throw new UpisGreska("Upis nije pronađen.", 404);
+  if (u.vrsta !== "FIRMA") throw new UpisGreska("Gazdinstvo se ne poredi sa APR-om.", 409);
+  if (u.status !== "ODOBREN" || u.obrisanAt) throw new UpisGreska("Status se beleži uz odobren upis.", 409);
+  const sada = new Date();
+  await prisma.upisPokrovitelja.update({
+    where: { id },
+    data: { statusURegistru: status, statusURegistruAt: sada, aprProveraAt: sada, aprProverioId: adminId },
+  });
+  await logAdminAkcija(adminId, "UPIS_POKROVITELJA_STATUS_REGISTRA", id, `${u.statusURegistru ?? "—"} → ${status}`);
+  if (u.statusURegistru !== status && status !== "AKTIVAN") {
+    await obavesti(u.vlasnikUserId, {
+      tip: "upis_pokrovitelja",
+      kljuc: statusZatvaraPokroviteljstvo(status)
+        ? "notifikacije.upis_pokrovitelja_status_zatvara"
+        : "notifikacije.upis_pokrovitelja_status_prekid",
+      parametri: { naziv: u.naziv },
+      naslov: "Status pokrovitelja u registru",
+      tekst: statusZatvaraPokroviteljstvo(status)
+        ? `Prema registru, „${u.naziv}" je brisan, u likvidaciji ili u stečaju, pa iz upisa više ne može da se podnese prijava pokroviteljstva. Zaključeni ugovori i izdati vaučeri ostaju.`
+        : `Prema registru, „${u.naziv}" je privremeno prekinuo obavljanje delatnosti. Dok traje prekid, ugovor o dobrima sadrži najmanji broj vaučera čija je vrednost bar 10.000 dinara, po ceni do 20.000 dinara.`,
+      link: `/postani-pokrovitelj/${id}`,
+    });
+  }
 }
 
 export async function odbijUpis(id: string, adminId: string, razlog: string) {

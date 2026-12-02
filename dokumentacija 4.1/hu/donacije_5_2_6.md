@@ -206,7 +206,7 @@ E szabályzatban a következő kifejezések is használatosak:
 
 ### 18. cikk — A felvétel ellenőrzése, módosítása és törlése
 
-(1) Az Alapítvány a nevet, a jogi formát, a törzsszámot és a képviselőt összeveti annak a nyilvántartásnak az adataival, amelybe a pártfogót bejegyezték, rögzíti az összevetés megtörténtét, és a felvételt indokolással jóváhagyja vagy elutasítja.
+(1) Az Alapítvány a nevet, a jogi formát, a törzsszámot és a képviselőt összeveti annak a nyilvántartásnak az adataival, amelybe a pártfogót bejegyezték, rögzíti az összevetés megtörténtét és a pártfogó nyilvántartási státuszát, és a felvételt indokolással jóváhagyja vagy elutasítja. A felvételt el kell utasítani, ha a pártfogót a nyilvántartásból törölték, vagy felszámolás, illetve csődeljárás alatt áll. Az Alapítvány a pártfogó státuszát bármikor ismét összevetheti a nyilvántartással; ha megállapítja, hogy a pártfogót törölték, vagy felszámolás, illetve csődeljárás alatt áll, a felvétel alapján új kérelem nem nyújtható be, a megkötött szerződések és a kiállított utalványok azonban megmaradnak.
 
 (2) Ugyanaz a jogi személy, egyéni vállalkozó, illetve gazdaság egyszer vehető fel, a felvételt pedig az a felhasználó kezeli, aki azt elvégezte, illetve az a személy, aki az Alapítvány által előkészített felvételt saját fiókjáról elfogadta (16. cikk (6) bekezdés). A név, a törzsszám és a logó módosítása az Alapítvány ismételt ellenőrzésére kerül; a kapcsolattartási adatok ellenőrzés nélkül módosíthatók.
 
@@ -370,6 +370,8 @@ Az ökológiai termelésről szóló tanúsítvánnyal rendelkező juttatónál 
 (4) A juttató akkor köthet újabb szerződést, ha az előző szerződés alapján kiállított utalványoknak legalább a felét felhasználták. Az utalvány érvényességi idejének lejárta nem nyitja meg az újabb szerződés lehetőségét. Az Alapítvány saját döntése alapján, indokolással, az újabb szerződést akkor is engedélyezheti, ha az utalványok felét még nem használták fel.
 
 (5) Az utalvány a kiállítástól számított 12 hónapig érvényes.
+
+(6) Ha a juttatót a nyilvántartásba olyan személyként jegyezték be, aki tevékenységét átmenetileg szüneteltette, a szerződés a legkisebb olyan számú utalványt tartalmazza, amelyek együttes értéke legalább 10 000 dinár, és az egységár nem haladhatja meg a 20 000 dinárt.
 
 ### 30. cikk — Az utalvány tárgya
 

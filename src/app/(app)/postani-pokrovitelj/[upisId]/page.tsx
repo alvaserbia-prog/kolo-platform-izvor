@@ -3,6 +3,7 @@ import { redirect, notFound } from "next/navigation";
 import { authOptions } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { upisNaListiZabrane, upisSpremanZaPrijavu, smePrijavuDobaraBezUcesca } from "@/lib/protokol/upis-pokrovitelja";
+import { statusZatvaraPokroviteljstvo } from "@/lib/pokroviteljstvo-dobrima-pravila";
 import UpisProfil from "./UpisProfil";
 
 export const metadata = { title: "Pokrovitelj — KOLO" };
@@ -34,6 +35,7 @@ export default async function UpisPokroviteljaPage({ params }: { params: Promise
   // Zašto dugme nije dostupno — kod, a tekst bira ekran iz `messages/`.
   const kod = (vrsta: "NOVAC" | "DOBRA" | "PARTNERSTVO") =>
     u.status !== "ODOBREN" ? "NIJE_ODOBREN"
+      : statusZatvaraPokroviteljstvo(u.statusURegistru) ? "STATUS_REGISTRA"
       : vrsta === "DOBRA" && naListiZabrane ? "ZABRANA"
       : vrsta !== "NOVAC" && !ucesnik && !smePrijavuDobaraBezUcesca(u) ? "NIJE_UCESNIK"
       : "NEPOTPUN";
@@ -66,6 +68,7 @@ export default async function UpisPokroviteljaPage({ params }: { params: Promise
         izmenaLogoUrl: u.izmenaLogoUrl,
         izmenaNaProveri: !!u.izmenaPodnetaAt,
         izmenaOdbijenaRazlog: u.izmenaOdbijenaRazlog,
+        statusURegistru: u.vrsta === "FIRMA" ? u.statusURegistru : null,
       }}
       naListiZabrane={naListiZabrane}
       novac={novac.ok ? null : kod("NOVAC")}

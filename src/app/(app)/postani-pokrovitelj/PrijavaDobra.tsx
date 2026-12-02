@@ -10,7 +10,10 @@ import {
   MAX_VREDNOST_UGOVORA_RSD,
   DOKAZ_MAX_FAJLOVA,
   vrednostUgovora,
-  uGranicamaVrednosti,
+  obimPoStatusu,
+  brojVauceraUPrekidu,
+  PREKID_MIN_VREDNOST_RSD,
+  PREKID_MAX_CENA_RSD,
 } from "@/lib/pokroviteljstvo-dobrima-pravila";
 import Kartica from "@/components/ui/Kartica";
 import NaslovSekcije from "@/components/ui/NaslovSekcije";
@@ -30,6 +33,10 @@ import Polje, { KLASE_UNOSA } from "@/components/ui/Polje";
  * 🔴 Na ovom obrascu se ne pominje POEN: vrednost je dinarska (cena koju davalac
  * primenjuje u prometu), a broj POEN-a nije cena i ne izvodi se iz nje pred
  * davaocem. Fotografiju cenovnika vidi samo administratorski tim.
+ *
+ * Set 5.2.6 (čl. 29 st. 6): davalac koji je u registru privremeno prekinuo obavljanje
+ * delatnosti (`uPrekidu`) ne bira broj vaučera — izvodi se iz cene (`brojVauceraUPrekidu`:
+ * najmanji broj čija je vrednost bar 10.000 dinara, cena do 20.000). Isto pravilo proverava server.
  */
 const PRIHVATA = "image/jpeg,image/png,image/webp";
 
@@ -41,12 +48,15 @@ export default function PrijavaDobra({
   upisId,
   mesto,
   adresa,
+  uPrekidu = false,
   onPoslato,
 }: {
   upisId: string;
   /** Mesto i adresa iz upisa (za gazdinstvo preuzeti iz gazdinstva) — ne traže se ponovo, mogu se izmeniti. */
   mesto: string | null;
   adresa: string | null;
+  /** Davalac u prekidu delatnosti (čl. 29 st. 6) — broj vaučera se izvodi iz cene. */
+  uPrekidu?: boolean;
   onPoslato: () => void;
 }) {
   const t = useTranslations("postaniPokrovitelj");
@@ -61,8 +71,11 @@ export default function PrijavaDobra({
   const [greska, setGreska] = useState<string | null>(null);
 
   const postavi = (k: keyof typeof f) => (e: { target: { value: string } }) => setF((s) => ({ ...s, [k]: e.target.value }));
-  const vrednost = vrednostUgovora(Number(f.brojVaucera) || 0, Number(f.cenaPoJedinici) || 0);
-  const vrednostOk = uGranicamaVrednosti(vrednost);
+  const cena = Number(f.cenaPoJedinici) || 0;
+  const brojUPrekidu = uPrekidu ? brojVauceraUPrekidu(cena) : null;
+  const broj = uPrekidu ? (brojUPrekidu ?? 0) : Number(f.brojVaucera) || 0;
+  const vrednost = vrednostUgovora(broj, cena);
+  const vrednostOk = obimPoStatusu(uPrekidu ? "PRIVREMENI_PREKID" : null, broj, cena).ok;
 
   async function posalji() {
     setGreska(null);
@@ -75,7 +88,7 @@ export default function PrijavaDobra({
     setRadi(true);
     const fd = new FormData();
     fd.append("upisId", upisId);
-    for (const [k, v] of Object.entries(f)) fd.append(k, v);
+    for (const [k, v] of Object.entries(f)) fd.append(k, k === "brojVaucera" && uPrekidu ? String(broj) : v);
     mestaUFormu(fd, mesta);
     fd.append("izjavaPropisi", izjavaPropisi ? "true" : "false");
     if (f.vrsta === "DOBRO") for (const [k, v] of Object.entries(hranaUPolja(hrana))) fd.append(k, v);
@@ -105,7 +118,14 @@ export default function PrijavaDobra({
         <Polje className="md:col-span-2" oznaka={t("dobra_opis_label")} pomoc={t("dobra_iskljuceno")}>
           <textarea value={f.opis} onChange={postavi("opis")} rows={2} placeholder={t("dobra_opis_primer")} className={polje} />
         </Polje>
-        <Polje oznaka={t("dobra_broj_label")}><input type="number" min={1} value={f.brojVaucera} onChange={postavi("brojVaucera")} className={polje} /></Polje>
+        <Polje oznaka={t("dobra_broj_label")} pomoc={uPrekidu ? t("dobra_broj_prekid", {
+          min: PREKID_MIN_VREDNOST_RSD.toLocaleString(intlTag(locale)),
+          max: PREKID_MAX_CENA_RSD.toLocaleString(intlTag(locale)),
+        }) : undefined}>
+          {uPrekidu
+            ? <input type="number" readOnly value={brojUPrekidu ?? ""} className={polje} />
+            : <input type="number" min={1} value={f.brojVaucera} onChange={postavi("brojVaucera")} className={polje} />}
+        </Polje>
         <Polje oznaka={t("dobra_cena_label")}><input type="number" min={0} step="0.01" value={f.cenaPoJedinici} onChange={postavi("cenaPoJedinici")} className={polje} /></Polje>
       </div>
       {/* Set 5.0.6 — više mesta predaje, odnosno pružanja (donacije čl. 28 st. 2 t. 5), sa tačnom tačkom po izboru. */}
@@ -116,11 +136,13 @@ export default function PrijavaDobra({
       {f.vrsta === "DOBRO" && <HranaPolja h={hrana} onChange={setHrana} />}
 
       <p className={`text-sm ${vrednostOk || vrednost === 0 ? "text-kolo-muted" : "text-kolo-danger"}`}>
-        {t("dobra_vrednost", {
-          vrednost: vrednost.toLocaleString(intlTag(locale)),
-          min: MIN_VREDNOST_UGOVORA_RSD.toLocaleString(intlTag(locale)),
-          max: MAX_VREDNOST_UGOVORA_RSD.toLocaleString(intlTag(locale)),
-        })}
+        {uPrekidu
+          ? t("dobra_vrednost_prekid", { vrednost: vrednost.toLocaleString(intlTag(locale)) })
+          : t("dobra_vrednost", {
+              vrednost: vrednost.toLocaleString(intlTag(locale)),
+              min: MIN_VREDNOST_UGOVORA_RSD.toLocaleString(intlTag(locale)),
+              max: MAX_VREDNOST_UGOVORA_RSD.toLocaleString(intlTag(locale)),
+            })}
       </p>
       <p className="text-xs text-kolo-muted">{t("dobra_rok_napomena")}</p>
 

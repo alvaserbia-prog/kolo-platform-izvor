@@ -12,7 +12,9 @@ import { klaseKartice } from "@/components/ui/Kartica";
 import { klaseDugmeta } from "@/components/ui/Dugme";
 import PraznoStanje from "@/components/ui/PraznoStanje";
 import { useDijalog } from "@/components/ui/Dijalog";
-import { aprPretragaUrl } from "@/lib/pokroviteljstvo-dobrima-pravila";
+import {
+  aprPretragaUrl, STATUSI_U_REGISTRU, statusZatvaraPokroviteljstvo, jeStatusURegistru, type StatusURegistru,
+} from "@/lib/pokroviteljstvo-dobrima-pravila";
 
 /**
  * Admin → Pokrovitelji → Upisi (Pravilnik o pokroviteljstvu i donacijama čl. 16–18).
@@ -23,6 +25,11 @@ import { aprPretragaUrl } from "@/lib/pokroviteljstvo-dobrima-pravila";
  * odbija uz obrazloženje. Isto za izmenu naziva odnosno MB (čl. 18 st. 2). Gazdinstvo
  * se ne poredi sa APR-om. Iz odobrenog upisa korisnik podnosi prijave; prijava
  * dobrima se posle toga proverava samo na cenovnik.
+ *
+ * Set 5.2.6 (čl. 18 st. 1, čl. 29 st. 6): uz poređenje se bira i STATUS u registru. Brisan,
+ * likvidacija i stečaj se ne odobravaju (samo „Odbij"); prekid delatnosti uvodi kvotu
+ * vaučera. Status odobrenog upisa se ponovo proverava u svakom trenutku. APR pretraga ne
+ * prima MB kroz adresu, pa jedno dugme kopira MB i otvara pretragu (nalepi se sa Ctrl+V).
  */
 type Upis = {
   id: string;
@@ -47,6 +54,8 @@ type Upis = {
   izjavaOvlascenjaAt: string | null;
   potvrdaEvidentiranjaAt: string | null;
   aprProveraAt: string | null;
+  statusURegistru: string | null;
+  statusURegistruAt: string | null;
   odbijenoRazlog: string | null;
   izmenaNaziv: string | null;
   izmenaMaticniBroj: string | null;
@@ -70,6 +79,8 @@ export default function PokroviteljUpisiTab({ onDone }: { onDone?: () => void })
     },
   });
   const [apr, setApr] = useState<Record<string, boolean>>({});
+  const [statusReg, setStatusReg] = useState<Record<string, StatusURegistru | "">>({});
+  const [kopirano, setKopirano] = useState<string | null>(null);
   const [radi, setRadi] = useState<string | null>(null);
   const { dijalog, unesi, obavesti } = useDijalog();
   const upisi = data?.upisi ?? [];
@@ -115,19 +126,38 @@ export default function PokroviteljUpisiTab({ onDone }: { onDone?: () => void })
         const firma = u.vrsta === "FIRMA";
         const potvrda = apr[u.id] === true;
         const izmenaRegistra = firma && !!(u.izmenaNaziv || u.izmenaMaticniBroj);
+        const izabran = statusReg[u.id] ?? "";
+        const zatvara = statusZatvaraPokroviteljstvo(izabran || null);
+        // APR pretraga ne prima MB kroz adresu: jedan klik kopira MB i otvara pretragu.
         const aprAlat = (mb: string | null) => firma && (
           <div className="flex flex-wrap items-center gap-2">
-            <a href={aprPretragaUrl(u.pravniOblik)} target="_blank" rel="noreferrer noopener"
+            <button type="button"
+              onClick={() => {
+                void navigator.clipboard?.writeText(mb ?? "").then(() => setKopirano(u.id)).catch(() => {});
+                window.open(aprPretragaUrl(u.pravniOblik), "_blank", "noopener,noreferrer");
+              }}
               className={klaseDugmeta({ varijanta: "sekundarno", velicina: "sm" })}>
-              {t("dobra_apr_otvori")}
-            </a>
+              {t("dobra_apr_kopiraj_otvori")}
+            </button>
             <span className="text-xs text-kolo-muted">
               {t("pokr_prijave_mb")} <span className="font-mono select-all text-kolo-text">{mb}</span>
+              {kopirano === u.id && <> · {t("dobra_apr_kopirano")}</>}
             </span>
-            <button type="button" onClick={() => void navigator.clipboard?.writeText(mb ?? "")} className={klaseDugmeta({ varijanta: "tiho", velicina: "sm" })}>
-              {t("dobra_apr_kopiraj")}
-            </button>
           </div>
+        );
+        const izborStatusa = firma && (
+          <label className="flex flex-wrap items-center gap-2 text-sm text-kolo-text">
+            {t("upisi_status_registra")}
+            <select value={izabran}
+              onChange={(e) => setStatusReg((s) => ({ ...s, [u.id]: jeStatusURegistru(e.target.value) ? e.target.value : "" }))}
+              className="rounded-md border border-kolo-border bg-kolo-surface px-2 py-1 text-sm">
+              <option value="">{t("upisi_status_registra_izaberi")}</option>
+              {STATUSI_U_REGISTRU.map((st) => <option key={st} value={st}>{t(`status_registra_${st}`)}</option>)}
+            </select>
+          </label>
+        );
+        const posledicaStatusa = firma && izabran && (
+          <p className={`text-xs ${zatvara ? "text-kolo-danger" : "text-kolo-muted"}`}>{t(`status_registra_${izabran}_posledica`)}</p>
         );
         return (
           <div key={u.id} className={`${klaseKartice({ padding: "sm" })} space-y-2 ${u.obrisanAt ? "opacity-70" : ""}`}>
@@ -156,6 +186,11 @@ export default function PokroviteljUpisiTab({ onDone }: { onDone?: () => void })
                   {u.potvrdaEvidentiranjaAt && `${t("dobra_potvrda_evidentiranja_data")} · `}
                   {u.aprProveraAt ? `${t("pokr_prijave_apr_uporedjen")} (${datum(u.aprProveraAt)})` : ""}
                 </p>
+                {firma && u.statusURegistru && (
+                  <p className={`text-xs ${statusZatvaraPokroviteljstvo(u.statusURegistru) ? "text-kolo-danger" : u.statusURegistru === "PRIVREMENI_PREKID" ? "text-kolo-gold-700" : "text-kolo-muted"}`}>
+                    {t("upisi_status_registra")} {t(`status_registra_${u.statusURegistru}`)} ({datum(u.statusURegistruAt)})
+                  </p>
+                )}
                 <p className="text-xs mt-1">
                   <span className={`font-semibold ${u.status === "ODOBREN" ? "text-kolo-green-700" : u.status === "ODBIJEN" ? "text-kolo-danger" : "text-kolo-gold-700"}`}>
                     {STATUS[u.status]}
@@ -173,16 +208,20 @@ export default function PokroviteljUpisiTab({ onDone }: { onDone?: () => void })
               <div className="space-y-2 border-t border-kolo-border pt-2">
                 {aprAlat(u.maticniBroj)}
                 {firma ? (
-                  <label className="flex items-start gap-2 text-sm text-kolo-text">
-                    <input type="checkbox" className="mt-0.5" checked={potvrda} onChange={(e) => setApr((s) => ({ ...s, [u.id]: e.target.checked }))} />
-                    {t("pokr_prijave_apr_cekiraj")}
-                  </label>
+                  <>
+                    <label className="flex items-start gap-2 text-sm text-kolo-text">
+                      <input type="checkbox" className="mt-0.5" checked={potvrda} onChange={(e) => setApr((s) => ({ ...s, [u.id]: e.target.checked }))} />
+                      {t("pokr_prijave_apr_cekiraj")}
+                    </label>
+                    {izborStatusa}
+                    {posledicaStatusa}
+                  </>
                 ) : (
                   <p className="text-xs text-kolo-muted">{t("dobra_gazdinstvo_bez_apr")}</p>
                 )}
                 <div className="flex gap-2">
-                  <button disabled={(firma && !potvrda) || radi === u.id}
-                    onClick={() => radnja(u.id, `/api/admin/pokroviteljstvo/upisi/${u.id}/odobri`, { aprUporedjeno: potvrda })}
+                  <button disabled={(firma && (!potvrda || !izabran || zatvara)) || radi === u.id}
+                    onClick={() => radnja(u.id, `/api/admin/pokroviteljstvo/upisi/${u.id}/odobri`, { aprUporedjeno: potvrda, statusURegistru: izabran })}
                     className={klaseDugmeta({ varijanta: "primarno", velicina: "sm" })}>
                     {t("upisi_odobri")}
                   </button>
@@ -192,6 +231,22 @@ export default function PokroviteljUpisiTab({ onDone }: { onDone?: () => void })
                   </button>
                 </div>
               </div>
+            )}
+
+            {firma && u.status === "ODOBREN" && !u.obrisanAt && (
+              <details className="border-t border-kolo-border pt-2">
+                <summary className="cursor-pointer text-sm text-kolo-text">{t("upisi_status_registra_ponovo")}</summary>
+                <div className="mt-2 space-y-2">
+                  {aprAlat(u.maticniBroj)}
+                  {izborStatusa}
+                  {posledicaStatusa}
+                  <button disabled={!izabran || radi === u.id}
+                    onClick={() => radnja(u.id, `/api/admin/pokroviteljstvo/upisi/${u.id}/status-registra`, { statusURegistru: izabran })}
+                    className={klaseDugmeta({ varijanta: "primarno", velicina: "sm" })}>
+                    {t("upisi_status_registra_sacuvaj")}
+                  </button>
+                </div>
+              </details>
             )}
 
             {u.izmenaPodnetaAt && !u.obrisanAt && (

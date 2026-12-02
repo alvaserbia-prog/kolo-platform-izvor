@@ -2787,6 +2787,12 @@ model UpisPokrovitelja {
   /// beleži se samo da je poređenje izvršeno.
   aprProveraAt              DateTime?
   aprProverioId             String?
+  /// Status pokrovitelja u registru (čl. 18 st. 1, set 5.2.6): AKTIVAN, PRIVREMENI_PREKID,
+  /// BRISAN_LIKVIDACIJA_STECAJ (`STATUSI_U_REGISTRU`). Beleži ga Fondacija pri poređenju i
+  /// pri svakoj ponovnoj proveri. 🔴 BRISAN_LIKVIDACIJA_STECAJ: nema upisa ni prijave;
+  /// PRIVREMENI_PREKID: ugovor o dobrima samo u kvoti iz čl. 29 st. 6. Zatečeni upisi `null`.
+  statusURegistru           String?
+  statusURegistruAt         DateTime?
   odlukaAt                  DateTime?
   odlukaAdminId             String?
   odbijenoRazlog            String?

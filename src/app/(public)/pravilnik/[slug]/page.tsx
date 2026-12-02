@@ -191,9 +191,12 @@ const PRAVILNICI: Record<string, { fajl: string; verzija: string }> = {
   // donacija unapred, ograničenje i otpis kod primalaca), 10 st. 2, 20 st. 2–3; kartica uklonjena.
   // 5.1.3 — čl. 29 st. 1: cena za Republiku Srbiju = aritmetički prosek dominantnih cena pijaca
   // iz poslednjeg biltena sistema tržišnih informacija, zaokružen po stepenima; bilten se navodi.
+  // 5.2.6 — čl. 18 st. 1: Fondacija beleži status pokrovitelja u registru; brisan, u likvidaciji
+  // ili u stečaju se ne upisuje; čl. 29 st. 6: davalac u prekidu delatnosti — najmanji broj
+  // vaučera čija je vrednost bar 10.000 dinara, cena po jedinici do 20.000 dinara.
   "pokroviteljstvo-donacije": {
-    fajl: "donacije_5_1_7.md",
-    verzija: "5.1.7",
+    fajl: "donacije_5_2_6.md",
+    verzija: "5.2.6",
   },
   // 4.4.4 — pravna priroda operativnog doprinosa (čl. 27): nema naručioca, nema
   // naknade, rezultat ide u zajedničko dobro pod licencama iz Glave II. Brisan
