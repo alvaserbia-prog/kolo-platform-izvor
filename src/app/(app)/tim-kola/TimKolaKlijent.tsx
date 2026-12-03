@@ -102,7 +102,6 @@ export default function TimKolaKlijent({ vrsta }: { vrsta: "ucesnik" | "kandidat
     <Stranica>
       {dijalog}
       <NaslovStranice naslov={t("naslov")} opis={t("uvod")} />
-      <Obavestenje vrsta="info">{t("napomena")}</Obavestenje>
 
       {vrsta === "dete" && <Obavestenje vrsta="info">{t("dete")}</Obavestenje>}
       {vrsta === "kandidat" && <Obavestenje vrsta="info">{t("kandidat")}</Obavestenje>}
@@ -142,7 +141,6 @@ export default function TimKolaKlijent({ vrsta }: { vrsta: "ucesnik" | "kandidat
                     </li>
                   ))}
                 </ul>
-                <p className="text-sm text-kolo-muted">{t("posledice_napomena")}</p>
               </div>
             )}
             <Dugme varijanta="sekundarno" velicina="sm" onClick={prestani}>
@@ -157,8 +155,7 @@ export default function TimKolaKlijent({ vrsta }: { vrsta: "ucesnik" | "kandidat
 
       {podaci && (
         <section className="space-y-4">
-          <NaslovSekcije opis={t("sektori_opis")}>{t("sektori_naslov")}</NaslovSekcije>
-          <p className="text-sm text-kolo-muted">{t("znanje_napomena")}</p>
+          <NaslovSekcije>{t("sektori_naslov")}</NaslovSekcije>
           {podaci.sektori.map((s) => (
             <div key={s.kod} className="space-y-3">
               <NaslovSekcije nivo={3}>{t(`sektor.${s.kod}`)}</NaslovSekcije>

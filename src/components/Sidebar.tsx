@@ -343,21 +343,24 @@ function SidebarContent({
           // Upoznavanje → U Kolu"); ostalima ostaje „Potvrde". Ruta se ne menja (pravilo 12).
           { href: "/verifikacija", label: korisnik ? t("verifikacija_korisnik") : t("verifikacija") },
           ...(korisnik ? [{ href: "/kontaktiraj-nas", label: t("kontaktiraj_nas") }] : []),
-          ...(jeNadzornik ? [{ href: "/nadzor", label: t("nadzor") }] : []),
           // Bivši čuvar kome je ZRNO zamrznuto (Pravilnik čl. 29 st. 1) postaje korisnik,
-          // ali svoje ZRNO i dalje vidi u meniju (odluka vlasnika 29.11.2026).
-          ...(korisnik && !imaZrno ? [] : [{ href: "/zrno", label: t("zrno") }]),
+          // ali svoje ZRNO i dalje vidi u meniju (odluka vlasnika 29.11.2026). Grupu
+          // „Zajedničko dobro" korisnik ne vidi, pa mu ZRNO ostaje ovde.
+          ...(korisnik && imaZrno ? [{ href: "/zrno", label: t("zrno") }] : []),
         ] },
         ...(korisnik
           ? []
           : [{ label: t("grupa_zajednicko_dobro"), padajuca: "zajednicko_dobro" as const, links: [
+              // Redosled po odluci vlasnika 02.12.2026: Tim, Zadaci, Programi, Nabavke, Nadzor, ZRNO.
+              // Tim Kola (operativni čl. 26–31); u meniju samo „Tim".
+              { href: "/tim-kola", label: t("tim_kola") },
               { href: "/doprinos-oglasi", label: t("doprinos") },
+              { href: "/programi", label: t("programi") },
               // Registar predloga radi i pre ijedne nabavke — on je mapa rupa u
               // zajednici (Pravilnik o projektima i kolektivnim nabavkama čl. 10).
               { href: "/nabavke", label: t("nabavke") },
-              { href: "/programi", label: t("programi") },
-              // Tim Kola (operativni čl. 26–31): volontiranje za zajednicu, samo učesnici.
-              { href: "/tim-kola", label: t("tim_kola") },
+              ...(jeNadzornik ? [{ href: "/nadzor", label: t("nadzor") }] : []),
+              ...(korisnik && !imaZrno ? [] : [{ href: "/zrno", label: t("zrno") }]),
             ] }]),
         ...adminGrupa,
       ];
