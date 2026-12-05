@@ -1,4 +1,4 @@
-import { lokacijaUSrbiji } from "@/lib/gazdinstvo-pravila";
+import { KOD_DRZAVE, bezOznakeDrzave, drzavaMesta, tackaUDrzavi } from "@/lib/drzava-pravila";
 
 /**
  * Pretraga adrese → tačka na mapi, za prijavu gazdinstva (Politika privatnosti
@@ -16,15 +16,20 @@ const NOMINATIM = "https://nominatim.openstreetmap.org/search";
 
 export type Tacka = { lat: number; lng: number };
 
+/**
+ * Država pretrage čita se iz naselja („Bijeljina (BiH)” → Bosna i Hercegovina), a
+ * oznaka države se pre upita skida iz naziva — servis je ne poznaje.
+ */
 export async function nadjiAdresu(adresa: string, naselje: string): Promise<Tacka | null> {
-  const upit = [adresa.trim(), naselje.trim()].filter(Boolean).join(", ");
+  const drzava = drzavaMesta(naselje);
+  const upit = [adresa.trim(), bezOznakeDrzave(naselje.trim())].filter(Boolean).join(", ");
   if (!upit) return null;
-  const url = `${NOMINATIM}?format=jsonv2&limit=1&countrycodes=rs&accept-language=sr-Latn&q=${encodeURIComponent(upit)}`;
+  const url = `${NOMINATIM}?format=jsonv2&limit=1&countrycodes=${KOD_DRZAVE[drzava]}&accept-language=sr-Latn&q=${encodeURIComponent(upit)}`;
   const res = await fetch(url, { headers: { Accept: "application/json" } });
   if (!res.ok) return null;
   const nadjeno = (await res.json()) as { lat?: string; lon?: string }[];
   const prvo = nadjeno[0];
   if (!prvo?.lat || !prvo?.lon) return null;
   const tacka = { lat: Number(prvo.lat), lng: Number(prvo.lon) };
-  return lokacijaUSrbiji(tacka.lat, tacka.lng) ? tacka : null;
+  return tackaUDrzavi(tacka.lat, tacka.lng, drzava) ? tacka : null;
 }

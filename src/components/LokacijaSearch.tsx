@@ -2,8 +2,8 @@
 
 import { useState, useRef, useEffect } from "react";
 import { useTranslations } from "next-intl";
+import { SVA_NASELJA, normalizujNaselje as normalizuj, razresiNaselje, razresiNaseljeUSrbiji } from "@/lib/naselje";
 import { NASELJA_SRBIJE } from "@/lib/naselja-srbije";
-import { normalizujNaselje as normalizuj, razresiNaselje } from "@/lib/naselje";
 
 interface Props {
   value: string;
@@ -18,9 +18,31 @@ interface Props {
    * sopstvena rečenica ne ispisuje, da ista greška ne stoji dvaput.
    */
   "aria-invalid"?: boolean;
+  /**
+   * Samo naselja u Srbiji — za polja u delovima sistema koji van Srbije još nisu
+   * otvoreni (pokrovitelj, mesto predaje vaučera). Isti uslov proverava server.
+   */
+  samoSrbija?: boolean;
 }
 
-export default function LokacijaSearch({ value, onChange, placeholder = "npr. Sombor", className = "", id, "aria-describedby": opisano, "aria-invalid": spoljnaGreska }: Props) {
+/**
+ * Do deset predloga za uneti tekst. Prvo naselja koja POČINJU unetim tekstom, pa ona
+ * koja ga sadrže: sa dva šifarnika „sar” inače ne bi stiglo do Sarajeva od naselja
+ * koja ta slova nose u sredini.
+ */
+function predlozi(unos: string, samoSrbija: boolean): string[] {
+  const q = normalizuj(unos.trim());
+  const pocinju: string[] = [];
+  const sadrze: string[] = [];
+  for (const n of samoSrbija ? NASELJA_SRBIJE : SVA_NASELJA) {
+    const k = normalizuj(n);
+    if (k.startsWith(q)) pocinju.push(n);
+    else if (k.includes(q)) sadrze.push(n);
+  }
+  return [...pocinju, ...sadrze].slice(0, 10);
+}
+
+export default function LokacijaSearch({ value, onChange, placeholder = "npr. Sombor", className = "", id, "aria-describedby": opisano, "aria-invalid": spoljnaGreska, samoSrbija = false }: Props) {
   const tc = useTranslations("common");
   const [query, setQuery] = useState(value);
   const [sugestije, setSugestije] = useState<string[]>([]);
@@ -58,7 +80,7 @@ export default function LokacijaSearch({ value, onChange, placeholder = "npr. So
       if (value !== "") onChange("");
       return;
     }
-    const naselje = razresiNaselje(s);
+    const naselje = samoSrbija ? razresiNaseljeUSrbiji(s) : razresiNaselje(s);
     if (naselje) {
       setGreska(false);
       if (naselje !== query) setQuery(naselje);
@@ -80,12 +102,7 @@ export default function LokacijaSearch({ value, onChange, placeholder = "npr. So
       setShowSugestije(false);
       return;
     }
-    const q = normalizuj(val.trim());
-    const rezultati = NASELJA_SRBIJE.filter((n) =>
-      normalizuj(n).startsWith(q) ||
-      normalizuj(n).includes(q)
-    ).slice(0, 10);
-    setSugestije(rezultati);
+    setSugestije(predlozi(val, samoSrbija));
     setShowSugestije(true);
   }
 
@@ -132,8 +149,7 @@ export default function LokacijaSearch({ value, onChange, placeholder = "npr. So
         onChange={(e) => handleInput(e.target.value)}
         onFocus={() => {
           if (query.trim().length >= 2) {
-            const q = normalizuj(query.trim());
-            setSugestije(NASELJA_SRBIJE.filter((n) => normalizuj(n).includes(q)).slice(0, 10));
+            setSugestije(predlozi(query, samoSrbija));
             setShowSugestije(true);
           }
         }}
@@ -145,7 +161,7 @@ export default function LokacijaSearch({ value, onChange, placeholder = "npr. So
         aria-expanded={showSugestije && sugestije.length > 0}
         aria-invalid={greska || !!spoljnaGreska}
         // 16px (text-base): manji font tera iOS Safari da zumira ekran pri fokusu.
-        className={`w-full px-4 py-3 rounded-xl border text-base outline-none transition-colors ${
+        className={`w-full min-h-11 px-4 py-2.5 rounded-kontrola border bg-kolo-surface text-base text-kolo-text outline-none transition-colors placeholder:text-kolo-muted ${
           spoljnaGreska ? "border-kolo-danger focus:border-kolo-danger"
             : greska ? "border-kolo-danger/30 focus:border-kolo-danger"
             : "border-kolo-border focus:border-kolo-green-600"

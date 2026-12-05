@@ -35,6 +35,15 @@ export function formatCenaGlavni(
   return c.price.toLocaleString(locale);
 }
 
+/**
+ * Broj po kome se bira oblik jedinice posle iznosa („1 POEN", „1.500 POENA"):
+ * kod raspona gornji iznos, jer reč stoji posle njega (odluka vlasnika 05.12.2026).
+ * Ide u `common.poen_jedinica`, pa oblik određuje prevod, ne kod.
+ */
+export function iznosZaJedinicu(c: CenaPolja): number {
+  return (c.cenaTip === "RASPON" && c.cenaDo != null ? c.cenaDo : c.price) ?? 0;
+}
+
 // Da li uz cenu prikazati jedinicu (POEN). Za „po dogovoru" se ne prikazuje.
 export function prikaziJedinicuCene(c: CenaPolja): boolean {
   return !(c.cenaTip === "DOGOVOR" || c.price == null);

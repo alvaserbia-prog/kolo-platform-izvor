@@ -16,6 +16,7 @@
  * nosi isto ime. Oba naloga vidi samo superadmin. Brana `n4-jedinstvenost-izvor.test.ts`.
  */
 import { kljucImena } from "./identitet-pravila";
+import { POZIVNI_BROJ, drzavaMesta } from "./drzava-pravila";
 
 export { kljucImena };
 
@@ -23,12 +24,17 @@ export { kljucImena };
  * Ključ poređenja broja telefona: samo cifre, domaći oblik sveden na međunarodni
  * (06x… → 3816x…, 00381… → 381…). „064 123 4567", „+381 64 123-4567" i
  * „00381641234567" daju isti ključ. Kraći od šest cifara nije ključ.
+ *
+ * Domaći oblik („06x…”) čita se po državi mesta sa naloga (Pravilnik čl. 53 st. 5):
+ * uz mesto u Bosni i Hercegovini „065 123 456” je +387 65 123 456, ne srpski broj.
+ * Bez toga bi se isti broj upisan jednom u domaćem, a drugi put u međunarodnom obliku
+ * razišao, a broj iz druge države bi se lažno poklopio sa srpskim. Bez mesta: Srbija.
  */
-export function kljucTelefona(telefon: string | null | undefined): string | null {
+export function kljucTelefona(telefon: string | null | undefined, mesto?: string | null): string | null {
   if (!telefon) return null;
   let c = telefon.replace(/\D/g, "");
   if (c.startsWith("00")) c = c.slice(2);
-  if (c.startsWith("0")) c = "381" + c.slice(1);
+  else if (c.startsWith("0")) c = POZIVNI_BROJ[drzavaMesta(mesto)] + c.slice(1);
   return c.length >= 6 ? c : null;
 }
 
@@ -44,12 +50,12 @@ export type DrugiNalog = { telefon: string | null; imePrezime: string | null; me
 
 /** Oznake za jedan nalog prema skupu drugih naloga. Čista funkcija. */
 export function oznakeDuplikata(
-  moj: { telefon: string | null; imePrezime: string | null },
+  moj: { telefon: string | null; imePrezime: string | null; mesto?: string | null },
   drugi: DrugiNalog[],
 ): OznakeDuplikata {
-  const kt = kljucTelefona(moj.telefon);
+  const kt = kljucTelefona(moj.telefon, moj.mesto);
   const ki = kljucImena(moj.imePrezime);
-  const istiTelefon = kt !== null && drugi.some((d) => kljucTelefona(d.telefon) === kt);
+  const istiTelefon = kt !== null && drugi.some((d) => kljucTelefona(d.telefon, d.mesto) === kt);
   const istoImeMesta = ki === null
     ? []
     : [...new Set(drugi.filter((d) => kljucImena(d.imePrezime) === ki).map((d) => d.mesto ?? ""))];

@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
+import { raspolozivo } from "@/lib/protokol/nadoknada";
 import { getServerSession } from "next-auth";
 import OznakaStatusa from "@/components/OznakaStatusa";
 import { prikazStatusa } from "@/lib/status-prikaz";
 import CekaNaTebe from "@/components/CekaNaTebe";
+import { smeVidetiRed } from "@/lib/spisak-za-poziv-pravila";
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import { redirect } from "next/navigation";
@@ -96,7 +98,8 @@ export default async function PocetnaPage() {
         skola={karticaSkole}
         pseudonim={session.user.pseudonim}
         mojId={ja.id}
-        poen={zapis?.balance ?? 0}
+        // Dete u nadoknadi vidi nulu, kao na ekranu POEN (nadoknada je tamo zaseban red).
+        poen={raspolozivo(zapis?.balance ?? 0)}
         brojPrijatelja={prijatelji.broj}
         poenNaCekanju={prijatelji.poenNaCekanju}
         stanje={ja.stanje}
@@ -158,12 +161,18 @@ export default async function PocetnaPage() {
     ? await Promise.all([
         // Broj, ne spisak: `spisakZaPoziv` usput čisti istekla otvaranja (upis), a
         // Početna se otvara često. Isti uslov kao spisak na Potvrdama.
-        prisma.zahtevZaRazgovor.count({
-          where: {
-            userId: { not: session.user.id },
-            user: { status: "ACTIVE", deaktiviranAt: null, maloletan: false },
-          },
-        }),
+        // 🔴 Broje se samo redovi koje posmatrač sme da vidi (radi potvrde samo
+        // čuvar, `smeVidetiRed`), isto kao crveni broj uz Poznanstva u meniju —
+        // ranije je Početna brojala ceo spisak, pa su se dva broja razilazila.
+        prisma.zahtevZaRazgovor
+          .findMany({
+            where: {
+              userId: { not: session.user.id },
+              user: { status: "ACTIVE", deaktiviranAt: null, maloletan: false },
+            },
+            select: { osnov: true },
+          })
+          .then((redovi) => redovi.filter((r) => prikaz && smeVidetiRed(r.osnov, prikaz.status)).length),
         zahteviPostojanjaZaPotvrdu(session.user.id).then((r) => r.length).catch(() => 0),
       ])
     : [0, 0];
@@ -236,7 +245,7 @@ export default async function PocetnaPage() {
             <CekaNaTebe roditelj={roditelj} />
           </div>
         ) : prikaz?.status === "CLAN_BEZ_POTVRDE" ? (
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 items-start">
+          <div className="grid grid-cols-1 gap-4 items-start lg:grid-cols-[repeat(auto-fit,minmax(20rem,1fr))]">
             <OznakaStatusa varijanta="kartica" svoj status={prikaz.status} zrno={prikaz.zrno}>
               {/* Sledeći korak kao dugme, ne kao poslednja rečenica kartice. */}
               <Link href="/verifikacija" className={klaseDugmeta() + " mt-4"}>

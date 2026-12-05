@@ -89,7 +89,15 @@ export default async function PrijavaGazdinstvaPage({
 
   return (
     <Stranica>
-      <NaslovStranice naslov={t("prijava_naslov")} opis={t("prijava_uvod", { min: MIN_OGLASA_UZ_PRIJAVU })} />
+      {/* Uvod u jednu-dve rečenice, ostatak iza „Saznaj više" (odluka vlasnika 05.12.2026). */}
+      <NaslovStranice naslov={t("prijava_naslov")} opis={t("prijava_uvod_kratko", { min: MIN_OGLASA_UZ_PRIJAVU })} />
+      <details className="group -mt-2 text-sm text-kolo-muted">
+        <summary className="inline-flex min-h-9 cursor-pointer list-none items-center gap-1 font-medium text-kolo-green-700 underline [&::-webkit-details-marker]:hidden">
+          {t("saznaj_vise")}
+          <span aria-hidden="true" className="transition-transform group-open:rotate-90">›</span>
+        </summary>
+        <p className="mt-1">{t("prijava_uvod", { min: MIN_OGLASA_UZ_PRIJAVU })}</p>
+      </details>
       {samoNosilac && <Obavestenje vrsta="upozorenje">{t("prijava_samo_rpg")}</Obavestenje>}
       <PrijavaForma upisanoIme={upisanoIme} samoNosilac={samoNosilac} trebaTelefon />
     </Stranica>

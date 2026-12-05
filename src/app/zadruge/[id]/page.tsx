@@ -56,6 +56,7 @@ export default async function ZadrugaPage({ params }: { params: Promise<{ id: st
   if (!z || !z.zadruga) notFound();
 
   const t = await getTranslations("zadruge");
+  const tc = await getTranslations("common");
   const locale = await getLocale();
   const verified = session.user.verified;
   const broj = (n: number) => n.toLocaleString(intlTag(locale));
@@ -108,7 +109,7 @@ export default async function ZadrugaPage({ params }: { params: Promise<{ id: st
 
       <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
         <StatKartica oznaka={t("broj_zadrugara")} vrednost={broj(zadrugari.length)} />
-        <StatKartica oznaka={t("zapis_zadruge")} vrednost={`${broj(z.wallet?.balance ?? 0)} POEN`} />
+        <StatKartica oznaka={t("zapis_zadruge")} vrednost={tc("poen_n", { n: z.wallet?.balance ?? 0 })} />
         <Kartica padding="sm" className="col-span-2 md:col-span-1">
           <p className="text-xs text-kolo-muted">{t("sledeci_prag")}</p>
           <p className="text-sm font-semibold mt-1">

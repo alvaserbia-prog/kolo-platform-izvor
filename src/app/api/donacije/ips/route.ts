@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { greska } from "@/lib/greska-api";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
+import { proveriDeoSistema } from "@/lib/protokol/drzava";
 import { prisma } from "@/lib/prisma";
 import {
   MIN_IPS_RSD,
@@ -48,6 +49,9 @@ export async function GET() {
 export async function POST(req: NextRequest) {
   const session = await getServerSession(authOptions);
   if (!session) return await greska("Nije prijavljen.", 401);
+  // Pravilnik čl. 53 st. 4: deo sistema koji licima van Srbije nije otvoren odbija server.
+  const zatvoreno = await proveriDeoSistema(session.user.id, "DONACIJE");
+  if (zatvoreno) return zatvoreno;
   // Donirati sme i korisnik koga niko nije uveo u Kolo (R-01, mera M-9).
 
   const cfg = dohvatiIpsConfig();

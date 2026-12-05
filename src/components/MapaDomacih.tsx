@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import "leaflet/dist/leaflet.css";
+import { dodajPodlogu } from "@/lib/mapa-podloga";
 import type { Map as LeafletMap, LayerGroup } from "leaflet";
 import { grupisi, prikaziLabelu, pijacaHref, vauceriHref, type TackaMape } from "@/lib/mapa-pravila";
 
@@ -92,10 +93,7 @@ export default function MapaDomacih({
           setZakljucana(false);
         });
       }
-      L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-        maxZoom: 18,
-        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
-      }).addTo(m);
+      dodajPodlogu(L, m);
       sloj.current = L.layerGroup().addTo(m);
       m.on("zoomend", () => crtajRef.current());
       mapa.current = m;

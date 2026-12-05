@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { greska } from "@/lib/greska-api";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
-import { razresiNaselje } from "@/lib/naselje";
+import { razresiNaseljeUSrbiji } from "@/lib/naselje";
 import { procitajLogoUrl } from "@/lib/protokol/logotip-pokrovitelja";
 import { izmeniUpis, obrisiUpis, odgovorNaGreskuUpisa } from "@/lib/protokol/upis-pokrovitelja";
 
@@ -27,7 +27,7 @@ export async function PATCH(req: NextRequest, { params }: { params: Promise<{ id
     if (!logo.ok) return await greska(logo.razlog, 400);
   }
   try {
-    await izmeniUpis(id, session.user.id, body, razresiNaselje(body.mapaMesto));
+    await izmeniUpis(id, session.user.id, body, razresiNaseljeUSrbiji(body.mapaMesto));
     return NextResponse.json({ ok: true });
   } catch (e) {
     return await odgovorNaGreskuUpisa(e);

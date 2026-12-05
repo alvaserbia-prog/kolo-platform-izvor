@@ -98,13 +98,17 @@ export default function TimKolaKlijent({ vrsta }: { vrsta: "ucesnik" | "kandidat
     await ucitaj();
   };
 
+  // Dok nijedan odsek nije otvoren, ekran to kaže jednom, na vrhu.
+  const nijedanOtvoren = !!podaci && podaci.sektori.every((s) => s.odseci.every((o) => !o.otvoren));
+
   return (
     <Stranica>
       {dijalog}
-      <NaslovStranice naslov={t("naslov")} opis={t("uvod")} />
+      <NaslovStranice naslov={t("naslov")} opis={nijedanOtvoren ? t("uvod_uskoro") : t("uvod")} />
 
       {vrsta === "dete" && <Obavestenje vrsta="info">{t("dete")}</Obavestenje>}
       {vrsta === "kandidat" && <Obavestenje vrsta="info">{t("kandidat")}</Obavestenje>}
+      {vrsta === "ucesnik" && nijedanOtvoren && <Obavestenje vrsta="info">{t("prijave_uskoro")}</Obavestenje>}
       {poruka && <Obavestenje vrsta="uspeh">{poruka}</Obavestenje>}
       {greska && <Obavestenje vrsta="greska">{greska}</Obavestenje>}
 
@@ -154,20 +158,31 @@ export default function TimKolaKlijent({ vrsta }: { vrsta: "ucesnik" | "kandidat
       )}
 
       {podaci && (
-        <section className="space-y-4">
+        <section className="space-y-3">
           <NaslovSekcije>{t("sektori_naslov")}</NaslovSekcije>
+          {/* Sektori su sklopljeni (odluka vlasnika 05.12.2026): ekran ne ponavlja isti
+              pečat „Uskoro" uz svaki odsek, nego jednom kaže da prijave tek počinju. */}
           {podaci.sektori.map((s) => (
-            <div key={s.kod} className="space-y-3">
-              <NaslovSekcije nivo={3}>{t(`sektor.${s.kod}`)}</NaslovSekcije>
-              <ul className="space-y-3">
+            <Kartica as="div" key={s.kod} padding="nema">
+              <details className="group">
+                <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 px-5 py-3 [&::-webkit-details-marker]:hidden">
+                  <span className="text-base font-semibold text-kolo-text">{t(`sektor.${s.kod}`)}</span>
+                  <span className="flex items-center gap-3 text-sm text-kolo-muted">
+                    {t("odseka_n", { n: s.odseci.length })}
+                    <span aria-hidden="true" className="transition-transform group-open:rotate-90">›</span>
+                  </span>
+                </summary>
+              <ul className="divide-y divide-kolo-border border-t border-kolo-border">
                 {s.odseci.map((o) => {
                   const naziv = t(`odsek.${o.kod}.naziv`);
                   const mozeJaviti = o.otvoren && o.smem && !podaci.moj && vrsta === "ucesnik";
                   return (
-                    <Kartica as="li" key={o.kod} className="space-y-2">
+                    <li key={o.kod} className="space-y-2 px-5 py-4">
                       <div className="flex flex-wrap items-center gap-2">
                         <span className="text-base font-semibold text-kolo-text">{naziv}</span>
-                        <Pecat ton={o.otvoren ? "zeleni" : "sivi"}>{o.otvoren ? t("otvoren") : t("uskoro")}</Pecat>
+                        <span className={`rounded-kontrola border px-2 py-0.5 text-xs ${o.otvoren ? "border-kolo-green-700 text-kolo-green-700" : "border-kolo-border text-kolo-muted"}`}>
+                          {o.otvoren ? t("otvoren") : t("uskoro")}
+                        </span>
                       </div>
                       <p className="text-sm text-kolo-text">
                         <span className="font-semibold">{t("poslovi")}: </span>
@@ -177,7 +192,10 @@ export default function TimKolaKlijent({ vrsta }: { vrsta: "ucesnik" | "kandidat
                         <span className="font-semibold">{t("znanje")}: </span>
                         {t(`odsek.${o.kod}.znanje`)}
                       </p>
-                      <p className="text-sm text-kolo-muted">{t("ko", { ko: t(`ko_${o.ko}`) })}</p>
+                      <p className="text-sm text-kolo-muted">
+                        <span className="font-semibold">{t("ko_oznaka")}: </span>
+                        {t(`ko_${o.ko}`)}
+                      </p>
                       {o.otvoren && <p className="text-sm text-kolo-muted">{t("broj_volontera", { broj: o.brojAktivnih })}</p>}
                       {mozeJaviti && otvorenJavi !== o.kod && (
                         <Dugme velicina="sm" onClick={() => { setOtvorenJavi(o.kod); setPoverljivost(false); setGreska(null); }}>
@@ -209,11 +227,12 @@ export default function TimKolaKlijent({ vrsta }: { vrsta: "ucesnik" | "kandidat
                           </div>
                         </div>
                       )}
-                    </Kartica>
+                    </li>
                   );
                 })}
               </ul>
-            </div>
+              </details>
+            </Kartica>
           ))}
         </section>
       )}

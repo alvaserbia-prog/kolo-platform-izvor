@@ -8,6 +8,7 @@ import { pristanakStatus } from "@/lib/politika";
 import { stanjeNaloga } from "@/lib/protokol/deca";
 import { prevedi, type Parametri } from "@/lib/prevod-servera";
 import { getLocale } from "next-intl/server";
+import { drzavaMesta, zatvoreniDelovi } from "@/lib/drzava-pravila";
 
 /**
  * GET /api/me — KONSOLIDOVAN endpoint za ceo „chrome" (Header + Sidebar).
@@ -38,7 +39,7 @@ export async function GET() {
     prisma.wallet.findUnique({ where: { userId: meId }, select: { balance: true } }),
     prisma.user.findUnique({
       where: { id: meId },
-      select: { avatar: true, vodicVidjenAt: true, maloletan: true, zrnoStanje: { select: { slobodno: true, aktivno: true } } },
+      select: { avatar: true, vodicVidjenAt: true, maloletan: true, location: true, zrnoStanje: { select: { slobodno: true, aktivno: true } } },
     }),
     prisma.poruka.count({
       where: {
@@ -102,5 +103,9 @@ export async function GET() {
     // Upisano ZRNO (i zamrznuto, Pravilnik čl. 29 st. 1): korisniku čija je verifikacija
     // pala meni i dalje nudi ZRNO (odluka vlasnika 29.11.2026).
     imaZrno: ((user?.zrnoStanje?.slobodno ?? 0) + (user?.zrnoStanje?.aktivno ?? 0)) > 0,
+    // Delovi sistema koji licu nisu otvoreni jer živi u državi kojoj je sistem otvoren
+    // samo delom (Pravilnik čl. 53 st. 4). Po ovome meni izostavlja stavke, a okvir
+    // ispisuje napomenu; radnju odbija server (`proveriDeoSistema`). Za Srbiju prazno.
+    zatvoreniDelovi: zatvoreniDelovi(drzavaMesta(user?.location)),
   });
 }

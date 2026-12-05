@@ -1,5 +1,6 @@
 "use client";
 
+import { poenUzBroj } from "@/lib/format";
 import { useCallback, useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 import NaslovSekcije from "@/components/ui/NaslovSekcije";
@@ -30,7 +31,7 @@ type Zadruga = {
   zadrugari: Zadrugar[];
 };
 
-const poen = (n: number) => `${n.toLocaleString("sr-RS")} POEN`;
+const poen = (n: number) => `${n.toLocaleString("sr-RS")} ${poenUzBroj(n)}`;
 
 /**
  * Admin tab „Zadruge" — Pravilnik o zadrugama (set 4.7.0).
@@ -77,6 +78,9 @@ export default function ZadrugeTab() {
       setZadruge(d.zadruge ?? []);
       setIznosJedinice(typeof d.iznosJedinice === "number" ? d.iznosJedinice : null);
       setSamoSvoja(Boolean(d.samoSvoja));
+      // Zadružni admin ima jednu zadrugu — otvara se odmah, da se radnje i zadrugari
+      // vide bez traženja skrivenog klika (pregled izgleda 05.12.2026).
+      if (d.samoSvoja && (d.zadruge ?? []).length === 1) setOtvorena((o) => o ?? d.zadruge[0].id);
     }
     setUcitava(false);
   }, []);
@@ -125,6 +129,7 @@ export default function ZadrugeTab() {
             type="button"
             className="flex w-full flex-wrap items-baseline justify-between gap-2 text-left"
             onClick={() => setOtvorena(otvorena === z.id ? null : z.id)}
+            aria-expanded={otvorena === z.id}
           >
             <h3 className="font-semibold">
               {z.naziv} <span className="font-normal text-kolo-muted">· {z.lokalitet}</span>
@@ -133,6 +138,7 @@ export default function ZadrugeTab() {
               {t("zad_zadrugara", { n: z.zadrugari.length })} · {poen(z.zapis)}
               {z.prestanakAt && <span className="ml-2 text-kolo-danger">{t("zad_prestala")}</span>}
               {!z.prestanakAt && z.zamrznutoAt && <span className="ml-2 text-kolo-danger">{t("zad_zamrznut")}</span>}
+              <span aria-hidden="true" className={`ml-2 inline-block text-kolo-muted transition-transform ${otvorena === z.id ? "rotate-90" : ""}`}>›</span>
             </span>
           </button>
           <p className="mt-1 text-xs text-kolo-muted">

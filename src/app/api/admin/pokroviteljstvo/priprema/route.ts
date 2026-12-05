@@ -3,7 +3,7 @@ import { greska } from "@/lib/greska-api";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
 import { jeSuperadmin } from "@/lib/dozvole";
-import { razresiNaselje, PORUKA_MESTO_IZ_SPISKA } from "@/lib/naselje";
+import { razresiNaseljeUSrbiji, PORUKA_MESTO_IZ_SPISKA } from "@/lib/naselje";
 import { procitajLogoUrl } from "@/lib/protokol/logotip-pokrovitelja";
 import {
   pripremiPokroviteljstvo,
@@ -61,7 +61,7 @@ export async function POST(req: NextRequest) {
   } else if (vrsta === "DOBRA") {
     const polja = json(fd.get("predmet"));
     if (!polja) return await greska("Nedostaju podaci prijave dobara.", 400);
-    const mestoPredaje = razresiNaselje(fd.get("mestoPredaje"));
+    const mestoPredaje = razresiNaseljeUSrbiji(fd.get("mestoPredaje"));
     if (!mestoPredaje) return await greska(PORUKA_MESTO_IZ_SPISKA, 400);
     const cenovnici: { nazivFajla: string; contentType: string; sadrzaj: Buffer }[] = [];
     for (const f of fd.getAll("cenovnik")) {
@@ -73,7 +73,7 @@ export async function POST(req: NextRequest) {
     const dodatneAdrese = fd.getAll("dodatnaAdresa");
     const dodatna: { mesto: string; adresa: unknown }[] = [];
     for (let i = 0; i < dodatnaMesta.length; i++) {
-      const m = razresiNaselje(dodatnaMesta[i]);
+      const m = razresiNaseljeUSrbiji(dodatnaMesta[i]);
       if (!m) return await greska(PORUKA_MESTO_IZ_SPISKA, 400);
       dodatna.push({ mesto: m, adresa: dodatneAdrese[i] });
     }
@@ -98,7 +98,7 @@ export async function POST(req: NextRequest) {
       korisnik: String(fd.get("korisnik") ?? ""),
       postojeciUpisId,
       upis,
-      mapaMesto: razresiNaselje(fd.get("mapaMesto")),
+      mapaMesto: razresiNaseljeUSrbiji(fd.get("mapaMesto")),
       logoUrl: logo.url,
       aprUporedjeno: fd.get("aprUporedjeno") === "true",
       prijava,

@@ -58,3 +58,13 @@ export function fmtDatumVreme(
 ): string {
   return new Date(d).toLocaleString(intlTag(locale), opcije);
 }
+
+/**
+ * „POEN" ili „POENA" posle broja (1 POEN, 21 POEN, 2 POENA, 11 POENA), isto pravilo
+ * kao `common.poen_n` u prevodu. Samo za admin panel, koji živi samo na srpskom
+ * (`admin` namespace); ostali ekrani idu kroz prevod.
+ */
+export function poenUzBroj(n: number): string {
+  const a = Math.abs(n);
+  return a % 10 === 1 && a % 100 !== 11 ? "POEN" : "POENA";
+}

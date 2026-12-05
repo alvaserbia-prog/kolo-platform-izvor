@@ -81,6 +81,8 @@ interface DonacijeData {
 export default function DonacijeKlijent() {
   const locale = useLocale();
   const t = useTranslations("donacije");
+  // Koeficijent sa decimalnim zarezom, kao na ZRNO i pokroviteljstvu („1,10“, ne „1.10“).
+  const koef = (k: number) => k.toLocaleString(intlTag(locale), { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   const tc = useTranslations("common");
   const [data, setData] = useState<DonacijeData | null>(null);
   const [loading, setLoading] = useState(true);
@@ -148,7 +150,8 @@ export default function DonacijeKlijent() {
         naslov={t("naslov")}
         opis={t("objasnjenje")}
         brojke={[
-          { vrednost: t("nivo", { n: data.trenutniNivo }), oznaka: t("zaglavlje_nivo") },
+          // Samo „Nivo 1" — reč „dostignut" je uz nulti iznos zbunjivala (odluka vlasnika 05.12.2026).
+          { vrednost: t("nivo", { n: data.trenutniNivo }), oznaka: null },
           { vrednost: `${data.kumulativRSD.toLocaleString(intlTag(locale))} RSD`, oznaka: t("zaglavlje_ukupno") },
         ]}
         radnja={
@@ -182,7 +185,18 @@ export default function DonacijeKlijent() {
           </span>
         </label>
         {javno && (
-          <Obavestenje vrsta="upozorenje">{t("vidljivost_upozorenje")}</Obavestenje>
+          // Prvo jedna rečenica, ostatak iza „Saznaj više" (odluka vlasnika 05.12.2026);
+          // pun tekst ostaje na ekranu, samo sklopljen.
+          <Obavestenje vrsta="info">
+            <p>{t("vidljivost_kratko")}</p>
+            <details className="group mt-1">
+              <summary className="inline-flex min-h-9 cursor-pointer list-none items-center gap-1 font-medium underline [&::-webkit-details-marker]:hidden">
+                {t("saznaj_vise")}
+                <span aria-hidden="true" className="transition-transform group-open:rotate-90">›</span>
+              </summary>
+              <p className="mt-1">{t("vidljivost_upozorenje")}</p>
+            </details>
+          </Obavestenje>
         )}
       </Kartica>
 
@@ -194,12 +208,12 @@ export default function DonacijeKlijent() {
       <Kartica className="space-y-2">
         <div className="flex items-baseline justify-between gap-3">
           <p className="text-sm font-semibold text-kolo-text">{t("trenutni_kurs")} <span className="font-normal text-kolo-muted">{t("kurs_opis")}</span></p>
-          <p className="text-2xl font-bold text-kolo-gold-700">{data.trenutniKurs.toFixed(2)}</p>
+          <p className="text-2xl font-bold text-kolo-gold-700">{koef(data.trenutniKurs)}</p>
         </div>
         <p className="text-xs text-kolo-muted">{t("rang_pojasnjenje")}</p>
         {sledeci && (
           <p className="text-xs text-kolo-muted">
-            {t("do_nivoa", { n: sledeci.nivo, kurs: sledeci.kurs.toFixed(2) })}{" "}
+            {t("do_nivoa", { n: sledeci.nivo, kurs: koef(sledeci.kurs) })}{" "}
             <span className="font-semibold text-kolo-text">
               {(sledeci.do - data.kumulativRSD).toLocaleString(intlTag(locale))} RSD
             </span>
@@ -209,9 +223,10 @@ export default function DonacijeKlijent() {
 
       {/* Tabela rangova — sklopljena, otvara se klikom (C2, uloga 1). */}
       <Kartica padding="nema" className="overflow-hidden">
-        <details>
-        <summary className="flex min-h-11 items-center px-4 py-3 border-b border-kolo-border cursor-pointer text-sm font-semibold text-kolo-text">
+        <details className="group">
+        <summary className="flex min-h-11 list-none items-center justify-between px-4 py-3 border-b border-kolo-border cursor-pointer text-sm font-semibold text-kolo-text [&::-webkit-details-marker]:hidden">
           {t("tabela_naslov")}
+          <span aria-hidden="true" className="text-kolo-muted transition-transform group-open:rotate-90">›</span>
         </summary>
         <div className="overflow-x-auto">
           <table className="w-full min-w-[280px] text-sm">
@@ -238,7 +253,7 @@ export default function DonacijeKlijent() {
                       {r.do.toLocaleString(intlTag(locale))}
                     </td>
                     <td className={`px-4 py-2.5 text-right ${active ? "text-kolo-green-700 font-semibold" : "text-kolo-muted"}`}>
-                      {r.kurs.toFixed(2)}
+                      {koef(r.kurs)}
                     </td>
                   </tr>
                 );

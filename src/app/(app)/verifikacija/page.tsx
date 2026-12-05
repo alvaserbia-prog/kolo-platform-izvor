@@ -41,7 +41,6 @@ import MiniStablo, {
   type CvorVerifikator,
   type CvorVerifikovani,
 } from "@/components/verifikacija/MiniStablo";
-import MojQrKod from "@/components/verifikacija/MojQrKod";
 import VerifikujNekoga from "@/components/verifikacija/VerifikujNekoga";
 import MojeOznake, { type VerifikovanaOsoba } from "@/components/verifikacija/MojeOznake";
 import PrijaviVerifikaciju from "@/components/verifikacija/PrijaviVerifikaciju";
@@ -222,15 +221,15 @@ export default async function VerifikacijaPage() {
             { tekst: t("zaglavlje_pokazi_kod"), pokaziKod: { zaClanaBezPotvrde: true } },
             ...(naSpisku ? [] : [{ tekst: t("krugovi_dugme_nazove_potvrda"), href: "/kontaktiraj-nas" }]),
           ]
-        : tvojKrug === "clan"
-          ? [{ tekst: t("krugovi_dugme_zrno"), href: "/zrno" }]
-          : [];
+        // Član Kola nema „sledeći korak" ka ZRNU: krugovi nose jedan tekst po
+        // nazivu (CLAUDE.md, 01.12.2026; odluka vlasnika 05.12.2026).
+        : [];
   // Sledeći korak ide kao poslednji stav opisa tvog kruga; čuvar ga nema, jer bi
   // ponovio ono što opis njegovog kruga već kaže.
   const sledece = { dugmad, naSpisku };
 
   return (
-    <Stranica>
+    <Stranica sirina="siroka">
       {/* Zeleno zaglavlje (odluka vlasnika 02.11.2026): rečenica, brojke koliko ih
           podaci daju; od 29.11.2026 krugovi Kola sa strelicom „Ti si ovde" i poljem
           sa opisom tvog kruga i sledećim korakom (sa „Pokaži svoj kod" onome ko verifikaciju još može da primi). */}
@@ -246,6 +245,7 @@ export default async function VerifikacijaPage() {
             ? [{
                 vrednost: mojVerifikator.verifikator.pseudonim,
                 oznaka: mojVerifikator.vrsta === "UVODJENJE" ? t("zaglavlje_uveo_te") : t("zaglavlje_potvrdio_te"),
+                oznakaIspred: true,
               }]
             : []),
           ...(mozeDaVerifikuje
@@ -253,7 +253,10 @@ export default async function VerifikacijaPage() {
                 vrednost: user.verifikacijeKojeSamObavio.length.toLocaleString("sr-RS"),
                 oznaka: t(bezPotvrde ? "zaglavlje_uveo_si" : "zaglavlje_potvrdio_si", { broj: user.verifikacijeKojeSamObavio.length }),
               },
-              { vrednost: potvrdaDanas.toLocaleString("sr-RS"), oznaka: t("zaglavlje_danas"), oznakaIspred: true }]
+              {
+                vrednost: potvrdaDanas.toLocaleString("sr-RS"),
+                oznaka: t(bezPotvrde ? "zaglavlje_danas_uvodjenja" : "zaglavlje_danas_potvrda", { broj: potvrdaDanas }),
+              }]
             : []),
         ]}
       >
@@ -266,24 +269,24 @@ export default async function VerifikacijaPage() {
             tiSiOvde: t("krugovi_ti_si_ovde"),
             savet: t("krugovi_savet"),
           }}
-          obaveze={<OznakaStatusa status={status} varijanta="obaveze" zrno={prikaz.zrno} />}
+          obaveze={status === "CLAN_BEZ_POTVRDE" ? <OznakaStatusa status={status} varijanta="obaveze" zrno={prikaz.zrno} /> : undefined}
         />
       </NaslovStranice>
 
-      <div className="grid lg:grid-cols-2 gap-6">
+      {/* Dve kolone samo kad postoji lanac (kandidat ga nema), poravnate gore, da se
+          kraća kolona ne rasteže u praznu karticu (pregled izgleda 05.12.2026). */}
+      <div className={`grid items-start gap-6 ${korisnik ? "" : "lg:grid-cols-2"}`}>
         <div className="flex flex-col gap-6">
           {/* Status je u zelenom zaglavlju (oznaka u redu brojki), a obavezne rečenice
               gosta Kola (dokaz stvarnosti čl. 6) u polju njegovog kruga — zasebne
               kartice statusa nema (odluka vlasnika 29.11.2026). */}
           {korisnik && moj && <ZelimDaMeNekoNazove osnovi={osnovi} mojZahtev={moj} dokCekas />}
 
-          {/* Korisniku kod otvara dugme u zaglavlju (prozor), pa kartice nema. */}
-          {bezPotvrde && (
-            <div id="moj-kod">
-              <MojQrKod zaClanaBezPotvrde />
-            </div>
-          )}
-          {bezPotvrde && (
+          {/* Kandidatu i gostu kod otvara dugme u zaglavlju (prozor), pa kartice nema, a
+              „Želim da me neko nazove radi potvrde" stoji kao kartica samo kad je gost na
+              spisku ili kad mu uslov još nije ispunjen — tada kartica kaže koji
+              (odluka vlasnika 05.12.2026: bez ponavljanja radnji iz zaglavlja). */}
+          {bezPotvrde && (moj || (uslovRazgovora && !uslovRazgovora.ok)) && (
             <ZelimDaMeNekoNazove osnovi={[]} mojZahtev={moj} radiPotvrde uslov={uslovRazgovora} />
           )}
 
@@ -356,6 +359,8 @@ export default async function VerifikacijaPage() {
             verifikovaniIspod={mozeDaVerifikuje}
             jeJaPocetni={user.jeOsnivac}
             prikaziNadzor={admin}
+            // Gost Kola ne potvrđuje, nego uvodi (dokaz stvarnosti čl. 4).
+            tekstovi={bezPotvrde ? { bezVerifikovanih: t("stablo_bez_uvedenih") } : undefined}
           />
         </div>
         )}
@@ -366,7 +371,7 @@ export default async function VerifikacijaPage() {
       {mozeDaVerifikuje && <MojeOznake osobe={mojeOznake} rezim={bezPotvrde ? "UVODJENJE" : "POTVRDA"} />}
 
       {/* Diskretna prijava pogrešne/neželjene verifikacije (hrani nadzor integriteta). */}
-      {mozeDaVerifikuje && verifikatorCvorovi.length > 0 && <PrijaviVerifikaciju />}
+      {mozeDaVerifikuje && verifikatorCvorovi.length > 0 && <PrijaviVerifikaciju uvodjenje={bezPotvrde} />}
     </Stranica>
   );
 }

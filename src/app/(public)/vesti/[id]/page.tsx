@@ -35,7 +35,7 @@ export default async function VestPage({ params }: { params: Promise<{ id: strin
   if (!o) notFound();
 
   return (
-    <div className="max-w-uska mx-auto space-y-6 pb-12">
+    <div className="max-w-uska space-y-6 pb-12">
       <article className="bg-kolo-surface border border-kolo-border rounded-kartica shadow-kartica p-6 md:p-8">
         <p className="text-xs text-kolo-muted mb-1">{fmtDatum(o.publishedAt, locale, { day: "numeric", month: "long", year: "numeric" })}</p>
         <h1 className="kolo-naslov text-kolo-green-900 mb-5">

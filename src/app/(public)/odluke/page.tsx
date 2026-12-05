@@ -24,7 +24,7 @@ export default async function OdlukeIndex() {
   const tp = await getTranslations("pravne");
 
   return (
-    <div className="max-w-uska mx-auto pb-16">
+    <div className="max-w-uska pb-16">
       <div className="mb-8">
         <p className="text-xs text-kolo-muted mb-1">{tp("eyebrow")}</p>
         <h1 className="kolo-naslov text-kolo-green-900">{t("naslov")}</h1>

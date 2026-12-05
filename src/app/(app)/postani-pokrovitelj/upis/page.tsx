@@ -41,11 +41,11 @@ export default async function UpisPage({ searchParams }: { searchParams: Promise
         />
         <div className="grid gap-3 sm:grid-cols-2">
           <Kartica href="/postani-pokrovitelj/upis?vrsta=FIRMA">
-            <p className="font-semibold text-kolo-text">{t("upis_vrsta_firma")}</p>
+            <p className="font-semibold text-kolo-text">{t("upis_vrsta_firma")} <span aria-hidden="true" className="text-kolo-green-700">→</span></p>
             <p className="mt-1 text-sm text-kolo-muted">{t("upis_vrsta_firma_opis")}</p>
           </Kartica>
           <Kartica href="/postani-pokrovitelj/upis?vrsta=GAZDINSTVO">
-            <p className="font-semibold text-kolo-text">{t("upis_vrsta_gazdinstvo")}</p>
+            <p className="font-semibold text-kolo-text">{t("upis_vrsta_gazdinstvo")} <span aria-hidden="true" className="text-kolo-green-700">→</span></p>
             <p className="mt-1 text-sm text-kolo-muted">{t("upis_vrsta_gazdinstvo_opis")}</p>
           </Kartica>
         </div>

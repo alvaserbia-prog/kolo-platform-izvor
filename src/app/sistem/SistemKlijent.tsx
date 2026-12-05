@@ -425,7 +425,7 @@ function FondacijaSekcija() {
   }
 
   const datum = (iso: string) =>
-    new Date(iso).toLocaleDateString(intlTag(locale), { day: "2-digit", month: "2-digit", year: "2-digit" });
+    new Date(iso).toLocaleDateString(intlTag(locale), { day: "2-digit", month: "2-digit", year: "numeric" });
 
   return (
     <div className={`${klaseKartice({ padding: "nema" })} overflow-hidden`}>
@@ -796,7 +796,7 @@ function PregledSekcija({
               <div className="hidden sm:grid grid-cols-[9rem_1fr_7rem_7rem] gap-x-3 items-center text-sm">
                 <span className="text-kolo-muted">
                   {new Date(r.datum).toLocaleDateString(intlTag(locale), {
-                    day: "2-digit", month: "2-digit", year: "2-digit",
+                    day: "2-digit", month: "2-digit", year: "numeric",
                   })}
                 </span>
                 <span className="text-kolo-text">{r.label}</span>
@@ -815,7 +815,7 @@ function PregledSekcija({
                 <div className="flex items-center gap-3 text-xs text-kolo-muted">
                   <span>
                     {new Date(r.datum).toLocaleDateString(intlTag(locale), {
-                      day: "2-digit", month: "2-digit", year: "2-digit",
+                      day: "2-digit", month: "2-digit", year: "numeric",
                     })}
                   </span>
                   <span className="ml-auto">{t("programi_zbir_korisnika")}: {r.korisnika}</span>

@@ -41,10 +41,10 @@ function brojZadatakaKljuc(n: number): "aktivan_zadatak" | "aktivna_zadatka" | "
 const sourceCls: Record<string, string> = {
   FONDACIJA: "bg-kolo-green-100 text-kolo-green-700",
   KRUG: "bg-kolo-info-light text-kolo-info",
-  PROJEKAT: "bg-purple-50 text-purple-700",
+  PROJEKAT: "bg-kolo-gold-100 text-kolo-gold-700",
 };
 
-export default function DoprinosOglasiKlijent({ oglasi, isVerified, ulazZaPotvrde = false }: { oglasi: OglasItem[]; isVerified: boolean; ulazZaPotvrde?: boolean }) {
+export default function DoprinosOglasiKlijent({ oglasi, isVerified, ulazZaPotvrde = null }: { oglasi: OglasItem[]; isVerified: boolean; ulazZaPotvrde?: "OPSTE" | "ZADRUGA" | null }) {
   const t = useTranslations("doprinosOglasi");
 
   const prijavaStatusBadge: Record<string, { label: string; cls: string }> = {
@@ -60,7 +60,7 @@ export default function DoprinosOglasiKlijent({ oglasi, isVerified, ulazZaPotvrd
   };
 
   return (
-    <div className="space-y-6">
+    <div className="max-w-uska w-full space-y-6 pb-16">
       <NaslovStranice naslov={t("naslov")} opis={t("opis")} />
 
       {!isVerified && (
@@ -70,15 +70,18 @@ export default function DoprinosOglasiKlijent({ oglasi, isVerified, ulazZaPotvrd
       {/* Ulaz za čuvare Kola i lice koje UO ovlasti (operativni 5.0 čl. 13; #51). */}
       {ulazZaPotvrde && (
         <Kartica padding="sm" className="flex flex-wrap items-center justify-between gap-3">
-          <p className="text-sm text-kolo-text">{t("potvrde_ulaz_opis")}</p>
+          <p className="text-sm text-kolo-text">{t(ulazZaPotvrde === "ZADRUGA" ? "potvrde_ulaz_opis_zadrugar" : "potvrde_ulaz_opis")}</p>
           <Link href="/doprinos-oglasi/potvrde" className={klaseDugmeta({ velicina: "sm" })}>{t("potvrde_ulaz")}</Link>
         </Kartica>
       )}
 
-      <Kartica padding="sm" className="text-center text-sm">
-        <p className="text-lg font-bold text-kolo-text">{oglasi.length}</p>
-        <p className="text-xs text-kolo-muted mt-0.5">{t(brojZadatakaKljuc(oglasi.length))}</p>
-      </Kartica>
+      {/* Brojač samo kad ima zadataka; uz nulu bi stajale dve prazne kartice zaredom. */}
+      {oglasi.length > 0 && (
+        <Kartica padding="sm" className="text-center text-sm">
+          <p className="text-lg font-bold text-kolo-text">{oglasi.length}</p>
+          <p className="text-xs text-kolo-muted mt-0.5">{t(brojZadatakaKljuc(oglasi.length))}</p>
+        </Kartica>
+      )}
 
       {oglasi.length === 0 ? (
         <Kartica padding="nema">

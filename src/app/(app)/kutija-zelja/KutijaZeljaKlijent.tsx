@@ -186,6 +186,12 @@ export default function KutijaZeljaKlijent({ otvorena }: { otvorena: boolean }) 
             {t("predlozi_prazno")}
           </p>
         ) : (
+          <>
+          {/* Kad nijednu želju ne može da podrži (sve su odgovorene ili su njegove),
+              uvod „Možeš i da podržiš želje" ne bi imao dugme — ekran to kaže. */}
+          {!podaci.predlozi.some((p) => !p.moj && p.stanje === "PRIKAZAN") && (
+            <p className="text-base text-kolo-muted">{t("nema_za_podrsku")}</p>
+          )}
           <ul className="space-y-3">
             {podaci.predlozi.map((p) => (
               <li key={p.id} className="rounded-3xl border-[3px] border-deca-more-400 bg-white p-5">
@@ -217,6 +223,7 @@ export default function KutijaZeljaKlijent({ otvorena }: { otvorena: boolean }) 
               </li>
             ))}
           </ul>
+          </>
         )}
       </section>
 

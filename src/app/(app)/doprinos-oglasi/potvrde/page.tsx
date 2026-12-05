@@ -4,7 +4,7 @@ import { getServerSession } from "next-auth";
 import { redirect } from "next/navigation";
 import { authOptions } from "@/lib/auth";
 import {
-  imaUlazZaPotvrde,
+  osnovUlazaZaPotvrde,
   pregledZaPotvrdu,
   rokIzjasnjavanja,
   ROK_CELINA_DANA,
@@ -28,11 +28,13 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function PotvrdePage() {
   const session = await getServerSession(authOptions);
   if (!session) redirect("/login");
-  if (!(await imaUlazZaPotvrde(session.user.id))) redirect("/doprinos-oglasi");
+  const osnov = await osnovUlazaZaPotvrde(session.user.id);
+  if (!osnov) redirect("/doprinos-oglasi");
   const p = await pregledZaPotvrdu(session.user.id);
   const iso = (d: Date) => d.toISOString();
   return (
     <PotvrdeZadataka
+      samoZadruga={osnov === "ZADRUGA"}
       prijave={p.prijave.map((x) => ({
         id: x.id,
         pseudonim: x.user.pseudonim,

@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { greska } from "@/lib/greska-api";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
+import { proveriDeoSistema } from "@/lib/protokol/drzava";
 import { DecaGreska } from "@/lib/protokol/deca";
 import {
   obrisiPoTokenu,
@@ -53,6 +54,10 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ tok
 
     const session = await getServerSession(authOptions);
     if (!session) return await greska("Prijavi se svojim nalogom da preuzmeš nalog deteta.", 401);
+    // Pravilnik čl. 53 st. 4: nalozi dece licima van Srbije nisu otvoreni. Odbijanje i
+    // brisanje poziva (gore) ostaju svakome — to su prava lica čija je adresa upotrebljena.
+    const zatvoreno = await proveriDeoSistema(session.user.id, "DECA");
+    if (zatvoreno) return zatvoreno;
 
     const datum = parsirajDatumRodjenja(body.datumRodjenja);
     if (datum === undefined) return await greska("Datum rođenja nije ispravan.", 400);

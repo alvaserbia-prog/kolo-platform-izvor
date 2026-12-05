@@ -6,7 +6,7 @@ import { authOptions } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import DoprinosOglasiKlijent from "./DoprinosOglasiKlijent";
 import { statusZadatka, zauzimaMesto } from "@/lib/operativni-pravila";
-import { imaUlazZaPotvrde } from "@/lib/protokol/operativni-postupak";
+import { osnovUlazaZaPotvrde } from "@/lib/protokol/operativni-postupak";
 
 // Naslov kartice pregledača (iza „ — KOLO" iz korenskog šablona); tekst iz prevoda.
 export async function generateMetadata(): Promise<Metadata> {
@@ -33,7 +33,7 @@ export default async function DoprinosOglasiPage() {
       where: { userId: session.user.id, aktivanKljuc: { not: null } },
       select: { oglasId: true, status: true },
     }),
-    imaUlazZaPotvrde(session.user.id),
+    osnovUlazaZaPotvrde(session.user.id),
   ]);
 
   const prijaveMap = Object.fromEntries(mojePrijaveRaw.map((p) => [p.oglasId, p.status]));

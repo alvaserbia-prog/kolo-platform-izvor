@@ -1,5 +1,6 @@
 "use client";
 
+import { raspolozivo } from "@/lib/protokol/nadoknada";
 import { useState, useRef, useCallback, useEffect } from "react";
 import { MojiPristanci } from "@/components/profil/MojiPristanci";
 import { intlTag } from "@/lib/format";
@@ -598,7 +599,7 @@ export default function ProfilKlijent({ user, praceneKategorije, maloletan = fal
             )}
             <div className="flex justify-between">
               <dt className="text-kolo-muted">{t("poen_stanje_label")}</dt>
-              <dd className="font-bold text-kolo-green-700">{tc("poen_n", { n: user.balance })}</dd>
+              <dd className="font-bold text-kolo-green-700">{tc("poen_n", { n: raspolozivo(user.balance) })}</dd>
             </div>
             {user.punoIme && (
               <div className="flex justify-between">
@@ -638,7 +639,7 @@ export default function ProfilKlijent({ user, praceneKategorije, maloletan = fal
                 type="text"
                 value={punoIme}
                 onChange={(e) => setPunoIme(e.target.value)}
-                placeholder={t("puno_ime_placeholder")}
+                placeholder={t(maloletan ? "puno_ime_placeholder_dete" : "puno_ime_placeholder")}
                 maxLength={100}
                 className={KLASE_UNOSA + " flex-1 min-w-0"}
               />
@@ -653,7 +654,7 @@ export default function ProfilKlijent({ user, praceneKategorije, maloletan = fal
                 type="text"
                 value={opis}
                 onChange={(e) => setOpis(e.target.value)}
-                placeholder={t("opis_placeholder")}
+                placeholder={t(maloletan ? "opis_placeholder_dete" : "opis_placeholder")}
                 maxLength={200}
                 className={KLASE_UNOSA + " flex-1 min-w-0"}
               />
@@ -697,67 +698,6 @@ export default function ProfilKlijent({ user, praceneKategorije, maloletan = fal
           </button>
         </form>
       </Kartica>
-
-      {/* Promena pseudonima + Promena lozinke — jedno pored drugog */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <Kartica padding="lg">
-          <div className="mb-4"><NaslovSekcije>{t("promena_pseudonima")}</NaslovSekcije></div>
-          {mozeMenjatiPseudonim ? (
-            <form onSubmit={promeniPseudonim} className="space-y-3">
-              <input
-                type="text"
-                minLength={3}
-                maxLength={30}
-                placeholder={t("novi_pseudonim")}
-                aria-label={t("novi_pseudonim")}
-                value={noviPseudonim}
-                onChange={(e) => setNoviPseudonim(e.target.value)}
-                className={KLASE_UNOSA}
-              />
-              <p className="text-xs text-kolo-muted">{t("pseudonim_pravilo")}</p>
-              {psError && <Obavestenje vrsta="greska">{psError}</Obavestenje>}
-              {psSuccess && <Obavestenje vrsta="uspeh">{psSuccess}</Obavestenje>}
-              <button type="submit" className={klaseDugmeta({ velicina: "lg", punaSirina: true })}>
-                {t("promeni_pseudonim")}
-              </button>
-            </form>
-          ) : (
-            <p className="text-sm text-kolo-muted">
-              {t("pseudonim_30_dana")}{" "}
-              {user.pseudonimChangedAt && (
-                <>{t("sledeca_promena")} {new Date(new Date(user.pseudonimChangedAt).getTime() + 30 * 24 * 60 * 60 * 1000).toLocaleDateString(intlTag(locale))}.</>
-              )}
-            </p>
-          )}
-        </Kartica>
-
-        <Kartica padding="lg">
-          <div className="mb-4"><NaslovSekcije>{t("promena_lozinke")}</NaslovSekcije></div>
-          <form onSubmit={promeniLozinku} className="space-y-3">
-            <input
-              type="password"
-              placeholder={t("trenutna_lozinka")}
-              aria-label={t("trenutna_lozinka")}
-              value={staraLozinka}
-              onChange={(e) => setStaraLozinka(e.target.value)}
-              className={KLASE_UNOSA}
-            />
-            <input
-              type="password"
-              placeholder={t("nova_lozinka")}
-              aria-label={t("nova_lozinka")}
-              value={novaLozinka}
-              onChange={(e) => setNovaLozinka(e.target.value)}
-              className={KLASE_UNOSA}
-            />
-            {lzError && <Obavestenje vrsta="greska">{lzError}</Obavestenje>}
-            {lzSuccess && <Obavestenje vrsta="uspeh">{lzSuccess}</Obavestenje>}
-            <button type="submit" className={klaseDugmeta({ velicina: "lg", punaSirina: true })}>
-              {t("promeni_lozinku")}
-            </button>
-          </form>
-        </Kartica>
-      </div>
 
       {/* Crop modal */}
       {cropSrc && (
@@ -852,6 +792,10 @@ export default function ProfilKlijent({ user, praceneKategorije, maloletan = fal
         <CategoryChips selected={pracene} onChange={togglePracenje} />
       </Kartica>
 
+      {/* Lično gore, podešavanja naloga dole pod jednom oznakom (odluka vlasnika
+          05.12.2026): imejl, pseudonim, lozinka, prigovor, izvoz i brisanje. */}
+      <NaslovSekcije varijanta="oznaka">{t("podesavanja_oznaka")}</NaslovSekcije>
+
       {/* Obaveštenja — email prekidač gasi SVE obaveštajne mejlove (mejl za reset
           lozinke ne zavisi od njega jer bez njega nalog nije povratljiv); ispod je
           prekidač za push na ovom uređaju, isti koji stoji u meniju zvonca. */}
@@ -873,6 +817,67 @@ export default function ProfilKlijent({ user, praceneKategorije, maloletan = fal
           <PushObavestenja varijanta="profil" />
         </div>
       </Kartica>
+
+      {/* Promena pseudonima + Promena lozinke — jedno pored drugog */}
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <Kartica padding="lg">
+          <div className="mb-4"><NaslovSekcije>{t("promena_pseudonima")}</NaslovSekcije></div>
+          {mozeMenjatiPseudonim ? (
+            <form onSubmit={promeniPseudonim} className="space-y-3">
+              <input
+                type="text"
+                minLength={3}
+                maxLength={30}
+                placeholder={t("novi_pseudonim")}
+                aria-label={t("novi_pseudonim")}
+                value={noviPseudonim}
+                onChange={(e) => setNoviPseudonim(e.target.value)}
+                className={KLASE_UNOSA}
+              />
+              <p className="text-xs text-kolo-muted">{t("pseudonim_pravilo")}</p>
+              {psError && <Obavestenje vrsta="greska">{psError}</Obavestenje>}
+              {psSuccess && <Obavestenje vrsta="uspeh">{psSuccess}</Obavestenje>}
+              <button type="submit" className={klaseDugmeta({ velicina: "lg", punaSirina: true })}>
+                {t("promeni_pseudonim")}
+              </button>
+            </form>
+          ) : (
+            <p className="text-sm text-kolo-muted">
+              {t("pseudonim_30_dana")}{" "}
+              {user.pseudonimChangedAt && (
+                <>{t("sledeca_promena")} {new Date(new Date(user.pseudonimChangedAt).getTime() + 30 * 24 * 60 * 60 * 1000).toLocaleDateString(intlTag(locale))}.</>
+              )}
+            </p>
+          )}
+        </Kartica>
+
+        <Kartica padding="lg">
+          <div className="mb-4"><NaslovSekcije>{t("promena_lozinke")}</NaslovSekcije></div>
+          <form onSubmit={promeniLozinku} className="space-y-3">
+            <input
+              type="password"
+              placeholder={t("trenutna_lozinka")}
+              aria-label={t("trenutna_lozinka")}
+              value={staraLozinka}
+              onChange={(e) => setStaraLozinka(e.target.value)}
+              className={KLASE_UNOSA}
+            />
+            <input
+              type="password"
+              placeholder={t("nova_lozinka")}
+              aria-label={t("nova_lozinka")}
+              value={novaLozinka}
+              onChange={(e) => setNovaLozinka(e.target.value)}
+              className={KLASE_UNOSA}
+            />
+            {lzError && <Obavestenje vrsta="greska">{lzError}</Obavestenje>}
+            {lzSuccess && <Obavestenje vrsta="uspeh">{lzSuccess}</Obavestenje>}
+            <button type="submit" className={klaseDugmeta({ velicina: "lg", punaSirina: true })}>
+              {t("promeni_lozinku")}
+            </button>
+          </form>
+        </Kartica>
+      </div>
 
       {/* Podaci i privatnost — prigovor levo; desno prenosivost (gore) + gašenje (dole).
           Detetu se ne prikazuje: prigovor Fondaciji, GDPR eksport i nepovratno

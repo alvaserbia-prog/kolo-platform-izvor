@@ -170,9 +170,10 @@ export async function izvrsiZrnoOperacije(datum: Date) {
           toWalletId: PROTOKOL_WALLET_ID,
           amount: utrosenoPoen,
           type: TransactionType.UPIS_ZRNO,
-          description: `Upis ${zrnaDobija} ZRNA po koeficijentu ${koeficijent.toFixed(2)}`,
+          // Koeficijent sa decimalnim zarezom (odluka vlasnika 05.12.2026, samo novi zapisi).
+          description: `Upis ${zrnaDobija} ZRNA po koeficijentu ${koeficijent.toFixed(2).replace(".", ",")}`,
           opisKljuc: "transakcije.zrno_upis",
-          opisParametri: { zrna: zrnaDobija, koeficijent: koeficijent.toFixed(2) },
+          opisParametri: { zrna: zrnaDobija, koeficijent: koeficijent.toFixed(2).replace(".", ",") },
         }});
 
         // ZRNO: Protokol → user
@@ -232,9 +233,9 @@ export async function izvrsiZrnoOperacije(datum: Date) {
           toWalletId: z.user.wallet!.id,
           amount: evidentiranoPoen,
           type: TransactionType.OTPIS_ZRNO,
-          description: `Otpis ${z.kolicina} ZRNA po koeficijentu ${koeficijent.toFixed(2)}`,
+          description: `Otpis ${z.kolicina} ZRNA po koeficijentu ${koeficijent.toFixed(2).replace(".", ",")}`,
           opisKljuc: "transakcije.zrno_otpis",
-          opisParametri: { zrna: z.kolicina, koeficijent: koeficijent.toFixed(2) },
+          opisParametri: { zrna: z.kolicina, koeficijent: koeficijent.toFixed(2).replace(".", ",") },
         }});
 
         // ZRNO: user → Protokol

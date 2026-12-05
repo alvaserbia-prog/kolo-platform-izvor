@@ -26,7 +26,7 @@ type Primedba = { id: string; oglasId: string; naslov: string; predmet: string; 
  * nudi radnje. Odbijanje, uslovna potvrda i završna odluka osim „izvršen" traže
  * obrazloženje.
  */
-export default function PotvrdeZadataka({ prijave, izvrsenja, zavrsne, primedbe }: { prijave: Prijava[]; izvrsenja: Izvrsenje[]; zavrsne: Zavrsna[]; primedbe: Primedba[] }) {
+export default function PotvrdeZadataka({ prijave, izvrsenja, zavrsne, primedbe, samoZadruga = false }: { prijave: Prijava[]; izvrsenja: Izvrsenje[]; zavrsne: Zavrsna[]; primedbe: Primedba[]; samoZadruga?: boolean }) {
   const t = useTranslations("doprinosOglasi");
   const locale = useLocale();
   const router = useRouter();
@@ -64,8 +64,8 @@ export default function PotvrdeZadataka({ prijave, izvrsenja, zavrsne, primedbe 
   const nista = prijave.length + izvrsenja.length + zavrsne.length + primedbe.length === 0;
 
   return (
-    <div className="space-y-6">
-      <NaslovStranice nazad={{ href: "/doprinos-oglasi", oznaka: t("naslov") }} naslov={t("potvrde_naslov")} opis={t("potvrde_opis")} />
+    <div className="max-w-uska w-full space-y-6 pb-16">
+      <NaslovStranice nazad={{ href: "/doprinos-oglasi", oznaka: t("naslov") }} naslov={t("potvrde_naslov")} opis={t(samoZadruga ? "potvrde_opis_zadrugar" : "potvrde_opis")} />
       {nista && <Kartica padding="nema"><PraznoStanje naslov={t("potvrde_nista")} /></Kartica>}
 
       {izvrsenja.length > 0 && (

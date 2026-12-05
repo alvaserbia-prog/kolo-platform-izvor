@@ -75,8 +75,10 @@ export const AKT_USLOVI: Akt = {
   // 5.1.5 — čl. 28 st. 3: princip nekonvertibilnosti glasi na POEN i ZRNO, ne na „obračunsku jedinicu”.
   // 5.2.1 — čl. 14 st. 3–4 i čl. 25 st. 1: vaučer uzima i kandidat Kola.
   // 5.2.3 — statusi: kandidat Kola i gost Kola (odluka vlasnika 01.12.2026).
-  verzija: "5.2.4",
-  fajl: "uslovi_koriscenja_5_2_4.md",
+  // 5.2.8 — čl. 1 st. 4: Platforma je namenjena i licima koja žive u državi kojoj je sistem
+  // otvoren odlukom iz čl. 53 Pravilnika, u delovima sistema koje ta odluka odredi.
+  verzija: "5.2.8",
+  fajl: "uslovi_koriscenja_5_2_8.md",
 };
 
 export const AKT_POLITIKA: Akt = {
@@ -115,8 +117,10 @@ export const AKT_POLITIKA: Akt = {
   // 5.2.2 — „na osnovu razgovora telefonom" umesto „posle razgovora telefonom".
   // 5.2.3 — statusi: kandidat Kola i gost Kola (odluka vlasnika 01.12.2026).
   // 5.2.5 — čl. 30 st. 6–9: Tim Kola i ugovor o volontiranju (radnja br. 30).
-  verzija: "5.2.5",
-  fajl: "politika_5_2_5.md",
+  // 5.2.8 — čl. 4 st. 3–4 i čl. 43 st. 4: lica koja žive u državi kojoj je sistem otvoren
+  // (ista obrada, ista prava, obraćanje i organu te države).
+  verzija: "5.2.8",
+  fajl: "politika_5_2_8.md",
 };
 
 /**

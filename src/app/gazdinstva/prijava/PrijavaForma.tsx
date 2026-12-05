@@ -8,7 +8,8 @@ import { useTranslations } from "next-intl";
 import LokacijaSearch from "@/components/LokacijaSearch";
 import { koordinateZaMesto } from "@/lib/udaljenost";
 import { nadjiAdresu } from "@/lib/geokodiranje";
-import { MAX_NAZIV, MAX_OPIS, lokacijaUSrbiji } from "@/lib/gazdinstvo-pravila";
+import { MAX_NAZIV, MAX_OPIS } from "@/lib/gazdinstvo-pravila";
+import { drzavaMesta, tackaUDrzavi } from "@/lib/drzava-pravila";
 import { MAX_IME_PREZIME, procitajImePrezime } from "@/lib/identitet-pravila";
 import { ispravanTelefon } from "@/lib/nov-clan-pravila";
 import Dugme from "@/components/ui/Dugme";
@@ -95,6 +96,12 @@ export default function PrijavaForma({
   }, [naselje, tacka]);
   const centar = pronadjeno ?? centarNaselja;
 
+  // Gazdinstvo u državi kojoj je sistem otvoren (Pravilnik čl. 53) nije u Registru
+  // poljoprivrednih gazdinstava Srbije: BPG se ne pita, a tačka mora biti u toj državi.
+  // Isto odlučuje server (`procitajPrijavu`).
+  const drzava = drzavaMesta(naselje);
+  const uSrbiji = drzava === "RS";
+
   async function pronadjiNaMapi() {
     if (!adresa.trim() || trazi) return;
     setTrazi(true);
@@ -120,11 +127,11 @@ export default function PrijavaForma({
     (!trebaTelefon || ispravanTelefon(telefon)) &&
     naziv.trim().length >= 2 &&
     opis.trim().length > 0 &&
-    (neregistrovano || bpg.trim().length > 0) &&
+    (!uSrbiji || neregistrovano || bpg.trim().length > 0) &&
     naselje.trim().length > 0 &&
     adresa.trim().length >= 3 &&
     tacka !== null &&
-    lokacijaUSrbiji(tacka.lat, tacka.lng) &&
+    tackaUDrzavi(tacka.lat, tacka.lng, drzava) &&
     izjava &&
     (!trebaIzjavaAdrese || izjavaAdresa);
 
@@ -145,8 +152,8 @@ export default function PrijavaForma({
         body: JSON.stringify({
           naziv,
           opis,
-          bpg: neregistrovano ? "" : bpg,
-          neregistrovano,
+          bpg: neregistrovano || !uSrbiji ? "" : bpg,
+          neregistrovano: neregistrovano || !uSrbiji,
           naselje,
           adresa,
           lat: tacka.lat,
@@ -211,7 +218,7 @@ export default function PrijavaForma({
         <input id="polje-prijava-1" className={polje} maxLength={MAX_NAZIV} value={naziv} onChange={(e) => setNaziv(e.target.value)} placeholder={t("polje_naziv_primer")} />
       </div>
 
-      <div>
+      {uSrbiji && <div>
         <label htmlFor="polje-prijava-2" className={oznaka}>{t("polje_bpg")}</label>
         <input id="polje-prijava-2"
           className={polje}
@@ -225,7 +232,7 @@ export default function PrijavaForma({
           {t("polje_neregistrovano")}
         </label>
         <p className="mt-1 text-xs text-kolo-muted">{t("polje_bpg_napomena")}</p>
-      </div>
+      </div>}
 
       <div>
         <p className={oznaka}>{t("polje_uloga")}</p>

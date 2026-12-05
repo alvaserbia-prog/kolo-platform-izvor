@@ -21,7 +21,7 @@ export default async function RadnjeObradePage() {
   const sadrzaj = await ucitajPravniDokument("radnje_obrade_5_2_5.md", locale);
 
   return (
-    <div className="max-w-uska mx-auto pb-16">
+    <div className="max-w-uska pb-16">
 
       <div className="mb-8">
         <p className="text-xs text-kolo-muted mb-1">{t("eyebrow")}</p>

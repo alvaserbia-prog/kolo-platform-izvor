@@ -62,7 +62,7 @@ export default async function OsnivackiDoprinosPage() {
   ]);
 
   return (
-    <div className="max-w-uska mx-auto pb-16">
+    <div className="max-w-uska pb-16">
       <div className="mb-6">
         <h1 className="kolo-naslov text-kolo-green-900 mb-3">{t("naslov")}</h1>
         <p className="text-kolo-muted leading-relaxed text-body">
@@ -161,7 +161,7 @@ export default async function OsnivackiDoprinosPage() {
                     <td className="px-3 sm:px-6 py-3 text-kolo-muted whitespace-nowrap">
                       {new Date(k.createdAt).toLocaleDateString(
                         intlTag(locale),
-                        { day: "2-digit", month: "long", year: "numeric" }
+                        { day: "numeric", month: "long", year: "numeric" }
                       )}
                     </td>
                   </tr>

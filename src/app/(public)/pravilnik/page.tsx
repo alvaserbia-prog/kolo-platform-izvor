@@ -33,7 +33,7 @@ export default async function PravilniciIndex() {
   const t = await getTranslations("pravne");
 
   return (
-    <div className="max-w-uska mx-auto pb-16">
+    <div className="max-w-uska pb-16">
 
       <div className="mb-8">
         <p className="text-xs text-kolo-muted mb-1">{t("eyebrow")}</p>

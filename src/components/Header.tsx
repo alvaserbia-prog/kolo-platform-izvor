@@ -319,13 +319,17 @@ function BellNotifikacije() {
 
   // Toast za novo obaveštenje: okida se kada broj nepročitanih poraste između
   // dve osvežene vrednosti keša (/api/me poll ili invalidacija).
+  // Prva vrednost se upisuje tek kad `/api/me` stigne — pre toga je brojač 0, pa
+  // bi se svako učitavanje stranice čitalo kao „porast" i staro obaveštenje bi
+  // iskakalo na svakom ekranu (pregled izgleda 05.12.2026).
   useEffect(() => {
+    if (!me) return;
     if (prevNeprocitanoRef.current !== null && neprocitano > prevNeprocitanoRef.current) {
       const najnovija = notifikacije.find((n) => !n.procitana);
       if (najnovija) setToast(najnovija);
     }
     prevNeprocitanoRef.current = neprocitano;
-  }, [neprocitano, notifikacije]);
+  }, [me, neprocitano, notifikacije]);
 
   useEffect(() => {
     function handleClick(e: MouseEvent) {
@@ -370,17 +374,23 @@ function BellNotifikacije() {
   return (
     <div className="relative flex items-center" ref={panelRef}>
       {toast && (
+        // Na telefonu preko cele širine sa jednakim ivicama, na računaru u uglu;
+        // otvaranje je pravo dugme (tastatura, čitač ekrana).
         <div
-          className="fixed bottom-6 right-6 z-[100] w-80 bg-kolo-surface rounded-kartica shadow-plutajuce border border-kolo-border p-4 flex items-start gap-3 animate-slide-up"
-          onClick={() => { setToast(null); if (toast.link) router.push(toast.link); }}
-          style={{ cursor: toast.link ? "pointer" : "default" }}
+          role="status"
+          aria-live="polite"
+          className="fixed inset-x-4 bottom-4 sm:inset-x-auto sm:bottom-6 sm:right-6 sm:w-80 z-[100] bg-kolo-surface rounded-kartica shadow-plutajuce border border-kolo-border p-4 flex items-start gap-3 animate-slide-up"
         >
-          <div className="mt-0.5 w-2 h-2 rounded-full bg-kolo-green-700 shrink-0" />
-          <div className="flex-1 min-w-0">
-            <p className={`text-sm font-semibold ${TIP_BOJA[toast.tip] ?? "text-kolo-text"}`}>{toast.naslov}</p>
-            <p className="text-xs text-kolo-muted mt-0.5 leading-relaxed line-clamp-2">{toast.tekst}</p>
-          </div>
-          <button onClick={(e) => { e.stopPropagation(); setToast(null); }} aria-label={tc("zatvori")} className="w-10 h-10 -m-2.5 text-kolo-muted hover:text-kolo-text text-lg leading-none shrink-0">×</button>
+          <div className="mt-1.5 w-2 h-2 rounded-full bg-kolo-green-700 shrink-0" />
+          <button
+            type="button"
+            onClick={() => { setToast(null); if (toast.link) router.push(toast.link); }}
+            className={`flex-1 min-w-0 text-left ${toast.link ? "cursor-pointer" : "cursor-default"}`}
+          >
+            <span className={`block text-sm font-semibold ${TIP_BOJA[toast.tip] ?? "text-kolo-text"}`}>{toast.naslov}</span>
+            <span className="block text-xs text-kolo-muted mt-0.5 leading-relaxed line-clamp-2">{toast.tekst}</span>
+          </button>
+          <button type="button" onClick={() => setToast(null)} aria-label={tc("zatvori")} className="w-10 h-10 -m-2.5 text-kolo-muted hover:text-kolo-text text-lg leading-none shrink-0">×</button>
         </div>
       )}
       <button

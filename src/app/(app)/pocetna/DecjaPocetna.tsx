@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 import type { KarticaSkole } from "@/lib/skola";
@@ -272,13 +272,9 @@ export default function DecjaPocetna({
                   {o.imaSliku ? (
                     // Slika je za dete koje tek čita sadržaj, ne ukras; ime linka
                     // ionako nosi naslov oglasa, pa slika ostaje bez svog imena da
-                    // se naslov ne bi čitao dvaput.
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img
-                      src={`/api/pijaca/slika/${o.id}/0`}
-                      alt=""
-                      className="h-full w-full object-cover"
-                    />
+                    // se naslov ne bi čitao dvaput. Kad slika ne stigne, isto što i
+                    // oglas bez slike — ne ikonica polomljene slike (kao `SlikaOglasa`).
+                    <SlikaDeteta src={`/api/pijaca/slika/${o.id}/0`} rezerva={<span className="text-sm text-kolo-muted">{t("bez_slike")}</span>} />
                   ) : (
                     <span className="text-sm text-kolo-muted">{t("bez_slike")}</span>
                   )}
@@ -648,4 +644,12 @@ function SkolaKartica({
       )}
     </section>
   );
+}
+
+/** Slika oglasa na dečjoj Početnoj sa rezervom kad slika ne stigne. */
+function SlikaDeteta({ src, rezerva }: { src: string; rezerva: ReactNode }) {
+  const [pala, setPala] = useState(false);
+  if (pala) return <>{rezerva}</>;
+  // eslint-disable-next-line @next/next/no-img-element
+  return <img src={src} alt="" className="h-full w-full object-cover" onError={() => setPala(true)} />;
 }

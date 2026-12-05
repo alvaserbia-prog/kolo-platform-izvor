@@ -10,7 +10,7 @@ export default async function PublicFooter() {
 
   return (
     <footer className="border-t border-kolo-border bg-white mt-8">
-      <div className="max-w-[1140px] mx-auto px-6 py-8">
+      <div className="max-w-[68rem] mx-auto px-4 md:px-8 py-8">
         {/* Na telefonu dve kolone veza (brend preko cele širine): u jednoj koloni
             podnožje je bilo dugačko ~1.000 px. */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-x-6 gap-y-8 mb-8">

@@ -204,7 +204,7 @@ export default function PodaciUpisa({ upis }: { upis: UpisZaProfil }) {
         <div className="pt-2"><NaslovSekcije nivo={3}>{t("upis_mapa_naslov")}</NaslovSekcije></div>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <Polje oznaka={t("upis_mapa_mesto_label")}>
-            <LokacijaSearch value={f.mapaMesto} onChange={postaviMapu("mapaMesto")} />
+            <LokacijaSearch samoSrbija value={f.mapaMesto} onChange={postaviMapu("mapaMesto")} />
           </Polje>
           <div>
             <label htmlFor="podaci-mapa-adresa" className={labela}>{t("upis_mapa_adresa_label")}</label>

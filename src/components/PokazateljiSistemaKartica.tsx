@@ -68,12 +68,14 @@ export default function PokazateljiSistemaKartica({
           <li key={p.sifra}>
             <details className="group">
               <summary className="cursor-pointer list-none rounded-kontrola [&::-webkit-details-marker]:hidden">
-                <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-0.5">
-                  <h3 className="text-sm font-semibold text-kolo-text">
+                {/* Naziv levo, procenat uvek desno u istom redu — bez prelamanja koje je
+                    na telefonu spuštalo broj ispod naziva samo kod nekih redova. */}
+                <div className="flex items-baseline justify-between gap-x-4">
+                  <h3 className="min-w-0 text-sm font-semibold text-kolo-text">
                     {t(`naziv_${p.sifra}`)}
                     <span aria-hidden className="ml-1.5 inline-block text-kolo-muted transition-transform group-open:rotate-180">▾</span>
                   </h3>
-                  <p className="text-sm text-kolo-text">
+                  <p className="shrink-0 text-right text-sm text-kolo-text">
                     <span className="text-lg font-bold">{t("procenat_cilja", { procenat: procenat(p.ostvarenost) })}</span>
                     {p.ostvarenost !== null && p.ostvarenost >= 100 && (
                       <span className="text-kolo-green-700"> · {t("cilj_ispunjen")}</span>

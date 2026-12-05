@@ -44,7 +44,7 @@ import { dohvatiFazuStatus } from "./faza-sistema";
 import { cenaStipsZa } from "./stips";
 import { obavesti } from "@/lib/notifikacije";
 import { logAdminAkcija } from "@/lib/audit";
-import { razresiNaselje } from "@/lib/naselje";
+import { razresiNaseljeUSrbiji } from "@/lib/naselje";
 import { gdePseudonim } from "@/lib/pseudonim";
 import type { Kategorija, VrstaHrane, OdgovoriHrane } from "@/lib/hrana-pravila";
 import { procitajOdgovoreHrane, koeficijentIzOdgovora } from "@/lib/hrana-pravila";
@@ -219,7 +219,7 @@ export async function prijaviNaPoziv(
   if (!u) throw new LanacGreska("Prijavu podnosi punoletni korisnik sa aktivnim nalogom.", 403);
   const poziv = await prisma.lanacPoziv.findUnique({ where: { id: pozivId }, select: { zatvorenAt: true } });
   if (!poziv || poziv.zatvorenAt) throw new LanacGreska("Poziv nije otvoren.", 404);
-  const mesto = razresiNaselje(body.mesto);
+  const mesto = razresiNaseljeUSrbiji(body.mesto);
   if (!mesto) throw new LanacGreska("Izaberi mesto iz spiska naselja.");
   const postoji = await prisma.lanacPrijava.findFirst({
     where: { pozivId, userId, uloga, status: { in: ["NA_PREGLEDU", "PRIHVACENA"] } },

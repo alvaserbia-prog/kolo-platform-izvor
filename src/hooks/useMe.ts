@@ -2,6 +2,7 @@
 
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useCallback, useEffect } from "react";
+import type { DeoSistema } from "@/lib/drzava-pravila";
 
 export interface Notifikacija {
   id: string;
@@ -42,6 +43,11 @@ export interface MeData {
    * i „povezano" nose različita ograničenja.
    */
   stanjeDeteta?: "NA_CEKANJU" | "POVEZANO" | "AKTIVNO" | null;
+  /**
+   * Delovi sistema koji nalogu nisu otvoreni jer lice živi u državi kojoj je sistem
+   * otvoren samo delom (Pravilnik čl. 53 st. 4). Za lice koje živi u Srbiji prazno.
+   */
+  zatvoreniDelovi?: DeoSistema[];
 }
 
 export const ME_KEY = ["me"] as const;

@@ -6,7 +6,7 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import Segmenti from "@/components/ui/Segmenti";
 import { useTranslations, useLocale } from "next-intl";
-import { formatCenaGlavni, prikaziJedinicuCene } from "@/lib/cena-oglas";
+import { formatCenaGlavni, iznosZaJedinicu, prikaziJedinicuCene } from "@/lib/cena-oglas";
 import { kategorijaKljuc } from "@/lib/kategorije";
 import NaslovStranice from "@/components/ui/NaslovStranice";
 import Dugme, { klaseDugmeta } from "@/components/ui/Dugme";
@@ -38,6 +38,7 @@ const MOZE_DA_SE_AKTIVIRA = new Set(["EXPIRED", "RAZMENJEN"]);
 export default function MojiOglasiKlijent({ listings, provera = false }: { listings: Oglas[]; provera?: boolean }) {
   const locale = useLocale();
   const t = useTranslations("profil");
+  const tc = useTranslations("common");
   const tPijaca = useTranslations("pijaca");
   const router = useRouter();
   const [tab, setTab] = useState<"aktivni" | "arhiva">("aktivni");
@@ -115,7 +116,7 @@ export default function MojiOglasiKlijent({ listings, provera = false }: { listi
                   <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 mt-1 text-xs">
                     <span className="text-kolo-muted">{tPijaca(`kategorija_${kategorijaKljuc(l.category)}`)}</span>
                     <span className="text-kolo-muted" aria-hidden>·</span>
-                    <span className="font-semibold text-kolo-green-700">{formatCenaGlavni(l, t("cena_po_dogovoru"))}{prikaziJedinicuCene(l) ? " POEN" : ""}</span>
+                    <span className="font-semibold text-kolo-green-700">{formatCenaGlavni(l, t("cena_po_dogovoru"))}{prikaziJedinicuCene(l) ? ` ${tc("poen_jedinica", { n: iznosZaJedinicu(l) })}` : ""}</span>
                     {l.status === "UKLONJEN" && (
                       <span className="px-1.5 py-0.5 rounded-md font-medium bg-kolo-danger-light text-kolo-danger">{tPijaca("oglas_uklonjen")}</span>
                     )}

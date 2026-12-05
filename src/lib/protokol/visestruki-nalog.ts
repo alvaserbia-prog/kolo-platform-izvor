@@ -75,11 +75,11 @@ async function drugiNalozi(osimId: string): Promise<(DrugiNalog & { id: string; 
 export async function oznakeZaNalog(userId: string): Promise<OznakeDuplikata> {
   const u = await prisma.user.findUnique({
     where: { id: userId },
-    select: { telefon: true, identitet: { select: { imePrezime: true } } },
+    select: { telefon: true, location: true, identitet: { select: { imePrezime: true } } },
   });
   if (!u) return { istiTelefon: false, istoImeMesta: [] };
   return oznakeDuplikata(
-    { telefon: u.telefon, imePrezime: u.identitet?.imePrezime ?? null },
+    { telefon: u.telefon, imePrezime: u.identitet?.imePrezime ?? null, mesto: u.location },
     await drugiNalozi(userId),
   );
 }
@@ -102,7 +102,7 @@ export async function moguciVisestrukiNalozi(): Promise<GrupaDuplikata[]> {
   const grupe = new Map<string, GrupaDuplikata>();
   for (const n of svi) {
     const kljucevi: [GrupaDuplikata["osnov"], string | null][] = [
-      ["TELEFON", kljucTelefona(n.telefon)],
+      ["TELEFON", kljucTelefona(n.telefon, n.mesto)],
       ["IME", kljucImena(n.imePrezime)],
     ];
     for (const [osnov, k] of kljucevi) {

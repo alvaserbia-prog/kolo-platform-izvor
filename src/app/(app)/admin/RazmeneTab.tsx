@@ -16,7 +16,7 @@
  */
 
 import { useState, useEffect, useCallback } from "react";
-import { intlTag } from "@/lib/format";
+import { intlTag, poenUzBroj } from "@/lib/format";
 import { useLocale } from "next-intl";
 import Pseudonim from "@/components/Pseudonim";
 import { profilHref } from "@/lib/profil-link";
@@ -167,7 +167,7 @@ export default function RazmeneTab({ onDone }: { onDone?: () => void }) {
                     <Pseudonim>{s.prijavioc.pseudonim}</Pseudonim>
                   </a>
                   <span className="text-kolo-muted">prepisao/la</span>
-                  <span className="font-bold text-kolo-text">{s.prepis.iznos.toLocaleString("sr-RS")} POEN</span>
+                  <span className="font-bold text-kolo-text">{s.prepis.iznos.toLocaleString("sr-RS")} {poenUzBroj(s.prepis.iznos)}</span>
                   <span className="text-kolo-muted">→</span>
                   <a href={profilHref(s.protiv)} className="font-semibold text-kolo-green-700 hover:underline">
                     <Pseudonim>{s.protiv.pseudonim}</Pseudonim>
@@ -203,7 +203,7 @@ export default function RazmeneTab({ onDone }: { onDone?: () => void }) {
                       </strong>
                       {s.resenAt ? ` · ${datum(s.resenAt)}` : ""}
                       {s.status === "PONISTENA" && s.vraceno !== null
-                        ? ` · vraćeno ${s.vraceno.toLocaleString("sr-RS")} POEN`
+                        ? ` · vraćeno ${s.vraceno.toLocaleString("sr-RS")} ${poenUzBroj(s.vraceno)}`
                         : ""}
                     </p>
                     {s.odluka && <p>Obrazloženje: {s.odluka}</p>}

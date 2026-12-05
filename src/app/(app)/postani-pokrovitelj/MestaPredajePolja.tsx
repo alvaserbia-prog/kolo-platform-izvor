@@ -60,7 +60,7 @@ export default function MestaPredajePolja({
         return (
           <div key={i} className={`grid grid-cols-1 md:grid-cols-2 gap-4 ${i > 0 ? "border-t border-kolo-border pt-3" : ""}`}>
             <Polje oznaka={i === 0 ? t("dobra_mesto_label") : t("dobra_dodatno_mesto_label", { broj: i + 1 })}>
-              <LokacijaSearch value={m.mesto} onChange={(v) => promeni(i, { mesto: v, tacka: null })} />
+              <LokacijaSearch samoSrbija value={m.mesto} onChange={(v) => promeni(i, { mesto: v, tacka: null })} />
             </Polje>
             <Polje oznaka={t("dobra_adresa_label")}>
               <input value={m.adresa} onChange={(e) => promeni(i, { adresa: e.target.value })} className={KLASE_UNOSA} />

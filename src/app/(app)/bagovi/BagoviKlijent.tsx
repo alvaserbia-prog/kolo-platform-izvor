@@ -9,7 +9,8 @@ import Pseudonim from "@/components/Pseudonim";
 import NaslovStranice from "@/components/ui/NaslovStranice";
 import Dugme from "@/components/ui/Dugme";
 import Obavestenje from "@/components/ui/Obavestenje";
-import Kartica from "@/components/ui/Kartica";
+import NaslovSekcije from "@/components/ui/NaslovSekcije";
+import Kartica, { klaseKartice } from "@/components/ui/Kartica";
 import PraznoStanje from "@/components/ui/PraznoStanje";
 import Segmenti from "@/components/ui/Segmenti";
 import { KLASE_UNOSA } from "@/components/ui/Polje";
@@ -124,12 +125,12 @@ export default function BagoviKlijent() {
     : [];
 
   return (
-    <div className="space-y-6">
+    <div className="max-w-uska w-full space-y-6 pb-16">
       <NaslovStranice naslov={t("naslov")} opis={t("uvod")} />
 
       {/* Forma za prijavu */}
-      <form onSubmit={posalji} className="bg-kolo-surface rounded-kartica shadow-kartica border border-kolo-border p-5 space-y-3">
-        <p className="text-sm font-semibold text-kolo-text">{t("forma_naslov")}</p>
+      <form onSubmit={posalji} className={`${klaseKartice()} space-y-3`}>
+        <NaslovSekcije>{t("forma_naslov")}</NaslovSekcije>
         <input
           type="text"
           value={naslov}

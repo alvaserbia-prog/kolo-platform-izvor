@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { greska } from "@/lib/greska-api";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
+import { proveriDeoSistema } from "@/lib/protokol/drzava";
 import { TimGreska, povuciPrijavu, prijaviNaTermin } from "@/lib/protokol/tim-kola";
 
 /**
@@ -11,6 +12,9 @@ import { TimGreska, povuciPrijavu, prijaviNaTermin } from "@/lib/protokol/tim-ko
 export async function POST(_req: Request, { params }: { params: Promise<{ id: string }> }) {
   const session = await getServerSession(authOptions);
   if (!session) return await greska("Nije prijavljen.", 401);
+  // Pravilnik čl. 53 st. 4: deo sistema koji licima van Srbije nije otvoren odbija server.
+  const zatvoreno = await proveriDeoSistema(session.user.id, "TIM_KOLA");
+  if (zatvoreno) return zatvoreno;
   const { id } = await params;
   try {
     return NextResponse.json(await prijaviNaTermin(session.user.id, id));

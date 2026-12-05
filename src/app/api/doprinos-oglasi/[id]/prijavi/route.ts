@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { greska } from "@/lib/greska-api";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
+import { proveriDeoSistema } from "@/lib/protokol/drzava";
 import { posaljiAdminAlert } from "@/lib/adminAlert";
 import { imaFunkcionalniPristup } from "@/lib/protokol/pristup";
 import { OperativniGreska, podnesiPrijavu } from "@/lib/protokol/operativni-postupak";
@@ -19,6 +20,9 @@ export async function POST(
 ) {
   const session = await getServerSession(authOptions);
   if (!session) return await greska("Nije autorizovano.", 401);
+  // Pravilnik čl. 53 st. 4: deo sistema koji licima van Srbije nije otvoren odbija server.
+  const zatvoreno = await proveriDeoSistema(session.user.id, "OPERATIVNI");
+  if (zatvoreno) return zatvoreno;
   if (!session.user.verified) return await greska("Potrebna je verifikacija.", 403);
   if (!(await imaFunkcionalniPristup(session.user.id)))
     return await greska("Potrebno je da te neko potvrdi u lancu potvrda.", 403);

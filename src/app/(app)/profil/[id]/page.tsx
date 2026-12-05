@@ -13,7 +13,7 @@ import type { StatusUcesnika } from "@/lib/status-ucesnika-pravila";
 import type { NaStaSeCeka } from "@/lib/deca-pravila";
 import Pseudonim from "@/components/Pseudonim";
 import { useTranslations, useLocale } from "next-intl";
-import { formatCenaGlavni, prikaziJedinicuCene } from "@/lib/cena-oglas";
+import { formatCenaGlavni, iznosZaJedinicu, prikaziJedinicuCene } from "@/lib/cena-oglas";
 import { kategorijaKljuc } from "@/lib/kategorije";
 import { profilHref } from "@/lib/profil-link";
 import PrijavaRoditeljstva from "@/components/deca/PrijavaRoditeljstva";
@@ -648,7 +648,7 @@ export default function JavniProfilPage() {
                     <p className="text-xs text-kolo-muted mt-0.5">{tPijaca(`kategorija_${kategorijaKljuc(oglas.category)}`)}</p>
                   </div>
                   <span className="text-sm font-semibold text-kolo-green-700 shrink-0 ml-4">
-                    {formatCenaGlavni(oglas, t("cena_po_dogovoru"))}{prikaziJedinicuCene(oglas) ? " POEN" : ""}
+                    {formatCenaGlavni(oglas, t("cena_po_dogovoru"))}{prikaziJedinicuCene(oglas) ? ` ${tc("poen_jedinica", { n: iznosZaJedinicu(oglas) })}` : ""}
                   </span>
                 </Link>
               </li>

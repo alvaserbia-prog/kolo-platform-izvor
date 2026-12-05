@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { greska } from "@/lib/greska-api";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
+import { proveriDeoSistema } from "@/lib/protokol/drzava";
 import { prisma } from "@/lib/prisma";
 import bcrypt from "bcryptjs";
 import { validanPseudonim, PSEUDONIM_PRAVILO } from "@/lib/validacija";
@@ -35,6 +36,9 @@ export async function GET() {
 export async function POST(req: NextRequest) {
   const session = await getServerSession(authOptions);
   if (!session) return await greska("Nije prijavljen.", 401);
+  // Pravilnik čl. 53 st. 4: deo sistema koji licima van Srbije nije otvoren odbija server.
+  const zatvoreno = await proveriDeoSistema(session.user.id, "DECA");
+  if (zatvoreno) return zatvoreno;
 
   // Otvaranje je dostupno i nepotvrđenom nalogu (čl. 7 st. 1), pa ograničenje drži
   // da se dečji nalozi ne otvaraju na veliko.

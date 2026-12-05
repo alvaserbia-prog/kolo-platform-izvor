@@ -4,9 +4,11 @@ import Link from "next/link";
 import Image from "next/image";
 import Logo from "@/components/ui/Logo";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import JezikSvitcer from "@/components/JezikSvitcer";
+import { useMe } from "@/hooks/useMe";
+import { STRANICE_DELA } from "@/lib/drzava-pravila";
 
 interface DnevniBrojevi {
   pocetna: number;
@@ -137,6 +139,7 @@ function NavLink({ href, label, broj, hitno = 0, aktivan, uvuceno, onClick }: {
     <Link
       href={href}
       onClick={onClick}
+      aria-current={aktivan ? "page" : undefined}
       className={`group relative flex items-center gap-2.5 ${uvlaka} pr-3 py-2 rounded-kontrola text-base font-medium transition-all duration-150 ${
         aktivan ? "bg-white/12 text-white" : "text-white/75 hover:bg-white/10 hover:text-white"
       }`}
@@ -249,7 +252,14 @@ function SidebarContent({
   dnevniBrojevi?: DnevniBrojevi | null;
 }) {
   const pathname = usePathname();
+  // Aktivna stavka se dovodi u vidno polje menija: na ekranu 1280×800 sa otvorenom
+  // grupom „Zajedničko dobro" ZRNO i Nadzor su stajali ispod donje ivice (pregled 05.12.2026).
+  const navRef = useRef<HTMLElement>(null);
+  useEffect(() => {
+    navRef.current?.querySelector('[aria-current="page"]')?.scrollIntoView({ block: "nearest" });
+  }, [pathname]);
   const t = useTranslations("nav");
+  const { data: me } = useMe();
 
   const badge: Record<string, number> = dnevniBrojevi ? {
     "/pocetna": dnevniBrojevi.pocetna,
@@ -335,7 +345,9 @@ function SidebarContent({
           // Zadruge su po lokalitetima (Pravilnik čl. 50, `docs/zadruge-model.md`).
           ...(korisnik ? [] : [{ href: "/zadruge", label: t("zadruge") }]),
         ] },
-        { links: [{ href: "/podrzi-kolo", label: t("podrzi") }] },
+        // Prijavljeni ostaje u aplikaciji: „Podrži KOLO" vodi na Donacije, ne na javnu
+        // stranicu bez menija (odluka vlasnika 05.12.2026).
+        { links: [{ href: "/donacije", label: t("podrzi") }] },
         // Korisniku su u „Poverenju" dva puta: Potvrde („Moj kod") i „Želim da me
         // neko nazove" — ulaz na spisak za poziv (dokaz stvarnosti čl. 8, set 4.8.2).
         { label: t("grupa_poverenje"), links: [
@@ -365,11 +377,21 @@ function SidebarContent({
         ...adminGrupa,
       ];
 
+  // Lice koje živi u državi kojoj je sistem otvoren samo delom (Pravilnik čl. 53 st. 4)
+  // ne dobija stavke delova koji mu nisu otvoreni. Meni je putokaz: radnju odbija
+  // server (`proveriDeoSistema`), a ko stranicu otvori starim linkom vidi napomenu.
+  const skrivene = new Set((me?.zatvoreniDelovi ?? []).flatMap((d) => STRANICE_DELA[d]));
+  const prikazaneGrupe = skrivene.size === 0
+    ? grupe
+    : grupe
+        .map((g) => ({ ...g, links: g.links.filter((l) => !skrivene.has(l.href)) }))
+        .filter((g) => g.links.length > 0);
+
   return (
     <>
       {/* Brending i jezik switcher su u headeru (gore-levo); sidebar je samo navigacija */}
-      <nav className="flex-1 pl-1 pr-2.5 pt-4 pb-3 space-y-1 overflow-y-auto">
-        {grupe.map((grupa, gi) => (
+      <nav ref={navRef} className="flex-1 pl-1 pr-2.5 pt-4 pb-3 space-y-1 overflow-y-auto">
+        {prikazaneGrupe.map((grupa, gi) => (
           // Svaka grupa (osim prve) odvojena je tankom horizontalnom linijom — celine ostaju
           // jasno razdvojene bez obzira na nejednak broj stavki. Imenovane grupe nose i naslov.
           <div key={grupa.label ?? `grupa-${gi}`} className={gi > 0 ? "mt-2 pt-2 border-t border-white/10" : ""}>

@@ -116,9 +116,11 @@ const PRAVILNICI: Record<string, { fajl: string; verzija: string }> = {
   // sam izabere za prikaz na profilu, dok izbor ne povuče.
   // 5.2.7 — čl. 2 st. 6 t. 9: značenje izraza „novac” (zakonsko sredstvo plaćanja i novčana
   // sredstva), da „POEN nije novac” u svim aktima ima jedno značenje.
+  // 5.2.8 — čl. 53: sistem se licima koja žive u drugoj državi otvara odlukom (Faza 1:
+  // Upravni odbor, Faza 2: Gornje Kolo), koja određuje delove sistema koji se otvaraju.
   "kolo-sistem": {
-    fajl: "Pravilnik_5_2_7.md",
-    verzija: "5.2.7",
+    fajl: "Pravilnik_5_2_8.md",
+    verzija: "5.2.8",
   },
   // 4.4.6 — čl. 12 st. 4 više ne prenosi nadležnost za opšte akte na Gornje Kolo
   // (akt nižeg ranga to ne može po sopstvenom čl. 8 st. 2); nov st. 6.
@@ -150,9 +152,11 @@ const PRAVILNICI: Record<string, { fajl: string; verzija: string }> = {
   // (utvrđivanje višestrukog naloga), čl. 5 i 18 (verifikator ne jemči jedinstvenost).
   // 5.2.2 — uvođenje i potvrda „na osnovu razgovora telefonom" (trenutak se ne određuje,
   // čl. 12 st. 2: „u razgovoru"); iz čl. 9 st. 1 izbačeno obaveštenje o tome šta član Kola ne traži.
+  // 5.2.8 — čl. 12 st. 4: razgovorom telefonom smatra se i poziv preko aplikacije za
+  // komunikaciju na broj telefona sa spiska.
   "dokaz-stvarnosti": {
-    fajl: "dokaz_stvarnosti_5_2_4.md",
-    verzija: "5.2.4",
+    fajl: "dokaz_stvarnosti_5_2_8.md",
+    verzija: "5.2.8",
   },
   // 4.4.3 — obrazloženje koeficijenta evidencije (čl. 4) i definicija koeficijenta
   // bez jedinične formulacije „po jednom dinaru" (čl. 2).
@@ -374,7 +378,7 @@ export default async function PravilnikSlugPage({ params }: Props) {
   const sadrzaj = await ucitajPravniDokument(p.fajl, locale);
 
   return (
-    <div className="max-w-uska mx-auto pb-16">
+    <div className="max-w-uska pb-16">
 
       <div className="mb-8">
         <p className="text-xs text-kolo-muted mb-1">

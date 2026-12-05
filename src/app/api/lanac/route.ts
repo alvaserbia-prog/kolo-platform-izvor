@@ -3,6 +3,7 @@ import { greska } from "@/lib/greska-api";
 import { getServerSession } from "next-auth";
 import { getLocale } from "next-intl/server";
 import { authOptions } from "@/lib/auth";
+import { proveriDeoSistema } from "@/lib/protokol/drzava";
 import { prevedi } from "@/lib/prevod-servera";
 import {
   javnePartije,
@@ -56,6 +57,9 @@ export async function POST(req: NextRequest) {
   try {
     switch (b.radnja) {
       case "uzmi": {
+        // Pravilnik čl. 53 st. 4: vaučeri licima van Srbije nisu otvoreni.
+        const zatvoreno = await proveriDeoSistema(ja, "VAUCERI");
+        if (zatvoreno) return zatvoreno;
         const r = await uzmiVaucerLanca(
           ja,
           id,
@@ -70,6 +74,9 @@ export async function POST(req: NextRequest) {
       case "prijava": {
         const uloga = b.uloga === "OBJEKAT" ? "OBJEKAT" : b.uloga === "GAZDINSTVO" ? "GAZDINSTVO" : null;
         if (!uloga) return await greska("Izaberi da li prijavljuješ gazdinstvo ili objekat.", 400);
+        // Pravilnik čl. 53 st. 4: lanac proizvodnje i distribucije licima van Srbije nije otvoren.
+        const zatvoreno = await proveriDeoSistema(ja, "NABAVKE");
+        if (zatvoreno) return zatvoreno;
         const tekst = prevedi(jezik, uloga === "GAZDINSTVO" ? "lanac.izjava_gazdinstvo" : "lanac.izjava_objekat");
         const p = await prijaviNaPoziv(ja, id, uloga, b, tekst);
         return NextResponse.json({ ok: true, id: p.id }, { status: 201 });

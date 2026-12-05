@@ -130,7 +130,7 @@ function Sadrzaj({
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
             {zadruge.map((z) => (
               <Kartica key={z.id} href={`/zadruge/${z.id}`} padding="sm">
-                <p className="font-semibold text-kolo-text">{z.naziv}</p>
+                <p className="font-semibold text-kolo-text">{z.naziv} <span aria-hidden="true" className="text-kolo-green-700">→</span></p>
                 <p className="text-xs text-kolo-muted mt-0.5">
                   {z.lokalitet} · {t("zadrugara", { n: z.zadrugara })}
                 </p>
@@ -145,9 +145,10 @@ function Sadrzaj({
           koliko fali — revizija teksta, uloga 6 (krug 2). Sklopivo, ispod spiska
           (odluka vlasnika 02.11.2026). */}
       <Kartica as="section" padding="nema">
-        <details>
-          <summary className="flex min-h-11 cursor-pointer items-center px-5 py-3 text-base font-semibold text-kolo-text">
+        <details className="group">
+          <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between px-5 py-3 text-base font-semibold text-kolo-text [&::-webkit-details-marker]:hidden">
             {t("zajednica_naslov")}
+            <span aria-hidden="true" className="text-kolo-muted transition-transform group-open:rotate-90">›</span>
           </summary>
           <div className="space-y-2 px-5 pb-5">
             <ol className="list-decimal pl-5 space-y-1 text-sm text-kolo-text">

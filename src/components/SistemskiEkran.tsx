@@ -177,12 +177,14 @@ export function SistemskiEkran({ tekst, naDugme, oznakaGreske }: Props) {
           ) : null}
           <a
             href="/"
-            className="kolo-link"
+            className={naDugme && tekst.dugme ? "kolo-link" : "kolo-dugme"}
+            // Bez druge radnje (404) „Na početnu" je glavno dugme (odluka vlasnika 05.12.2026).
             style={{
               padding: "12px 20px",
               borderRadius: "12px",
-              border: `1px solid ${IVICA}`,
-              color: ZELENA,
+              border: `1px solid ${naDugme && tekst.dugme ? IVICA : ZELENA}`,
+              background: naDugme && tekst.dugme ? "transparent" : ZELENA,
+              color: naDugme && tekst.dugme ? ZELENA : "#FFFFFF",
               fontSize: "15px",
               fontWeight: 600,
               textDecoration: "none",

@@ -13,6 +13,7 @@ import { PROTOKOL_WALLET_ID } from "./zrno";
 import { iskljuciKorisnika } from "./iskljucenje";
 import { ucitajStatus, jePotvrdjen, jeVerifikovan, type StatusUcesnika } from "./status";
 import { razresiNaselje, PORUKA_MESTO_IZ_SPISKA } from "@/lib/naselje";
+import { drzavaMesta } from "@/lib/drzava-pravila";
 import { obavesti } from "@/lib/notifikacije";
 import { posaljiAdminAlert } from "@/lib/adminAlert";
 import { logAdminAkcija } from "@/lib/audit";
@@ -280,7 +281,10 @@ async function imeClana(userId: string, unos: unknown): Promise<string | null> {
 function procitajPrijavu(p: PodaciPrijave) {
   const naselje = typeof p.naselje === "string" ? razresiNaselje(p.naselje) : null;
   if (!naselje) throw new GazdinstvoGreska(PORUKA_MESTO_IZ_SPISKA);
-  const neregistrovano = p.neregistrovano === true;
+  // Gazdinstvo u državi kojoj je sistem otvoren (Pravilnik čl. 53) nije u Registru
+  // poljoprivrednih gazdinstava Srbije: BPG se ne uzima ni kad ga pretraživač pošalje.
+  const drzava = drzavaMesta(naselje);
+  const neregistrovano = drzava !== "RS" || p.neregistrovano === true;
   const unos = {
     naziv: typeof p.naziv === "string" ? p.naziv.trim().replace(/\s+/g, " ") : "",
     opis: typeof p.opis === "string" ? p.opis.trim() : "",
@@ -290,6 +294,7 @@ function procitajPrijavu(p: PodaciPrijave) {
     lat: Number(p.lat),
     lng: Number(p.lng),
     uloga: p.uloga === "NOSILAC" ? ("NOSILAC" as const) : p.uloga === "CLAN" ? ("CLAN" as const) : ("" as never),
+    drzava,
   };
   proveri(proveriPrijavu(unos));
   return { ...unos, naselje };

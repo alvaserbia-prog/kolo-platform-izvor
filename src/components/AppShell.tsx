@@ -11,6 +11,8 @@ import AppFooter from "./AppFooter";
 import { useMe, useMeEventBridge, useMePatch, ME_KEY } from "@/hooks/useMe";
 import { useSkrolPamcenje } from "@/hooks/useSkrolPamcenje";
 import { useTranslations } from "next-intl";
+import DeoNijeOtvoren from "./DeoNijeOtvoren";
+import { deoStranice } from "@/lib/drzava-pravila";
 
 interface AppShellProps {
   verified: boolean;
@@ -35,6 +37,12 @@ export default function AppShell({ verified, isAdmin, jeNadzornik, children }: A
   const patchMe = useMePatch();
 
   const dnevniBrojevi = me?.dnevniBrojevi ?? null;
+
+  // Lice koje živi u državi kojoj je sistem otvoren samo delom (Pravilnik čl. 53 st. 4):
+  // kad otvori stranicu dela koji mu nije otvoren (stari link, obaveštenje), iznad
+  // sadržaja stoji napomena. Ovo je samo objašnjenje — radnju odbija server.
+  const deoOveStranice = deoStranice(pathname);
+  const deoNijeOtvoren = deoOveStranice !== null && (me?.zatvoreniDelovi ?? []).includes(deoOveStranice);
   const brojZaNadzor = me?.nadzorBroj ?? 0;
 
   // Gejt za pristanak na nove akte (Uslovi čl. 43, Politika čl. 47).
@@ -124,6 +132,7 @@ export default function AppShell({ verified, isAdmin, jeNadzornik, children }: A
                 (64rem), a uska stoji uz levu ivicu okvira, pa se ivica sadržaja ne
                 pomera pri prelazu između stranica. Admin radi sa tabelama i nema okvir. */}
             <div className={pathname.startsWith("/admin") ? "" : "mx-auto w-full max-w-siroka"}>
+              {deoNijeOtvoren && <DeoNijeOtvoren />}
               {children}
             </div>
           </div>

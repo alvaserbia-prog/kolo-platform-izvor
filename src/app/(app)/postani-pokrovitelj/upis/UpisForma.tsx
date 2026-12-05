@@ -244,7 +244,7 @@ export default function UpisForma({
       <p className="text-xs text-kolo-muted">{t("upis_mapa_opis")}</p>
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <Polje oznaka={t("upis_mapa_mesto_label")}>
-          <LokacijaSearch value={f.mapaMesto} onChange={(v) => setF((s) => ({ ...s, mapaMesto: v }))} />
+          <LokacijaSearch samoSrbija value={f.mapaMesto} onChange={(v) => setF((s) => ({ ...s, mapaMesto: v }))} />
         </Polje>
         <div>
           <label htmlFor="upis-mapa-adresa" className={labela}>{t("upis_mapa_adresa_label")}</label>

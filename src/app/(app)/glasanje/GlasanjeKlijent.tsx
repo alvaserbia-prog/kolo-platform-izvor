@@ -58,8 +58,8 @@ export default function GlasanjeKlijent({ predlozi, mojaGlasackaMoc, smePredlozi
           </div>
       </div>
 
-      {/* Ko glasa — informacija, ne upozorenje. */}
-      {mojaGlasackaMoc === 0 && <p className="text-sm text-kolo-muted">{t("nema_zrna")}</p>}
+      {/* „Ko glasa" već kaže opis stranice; isti pasus se ispod više ne ponavlja
+          (odluka vlasnika 05.12.2026). */}
 
       {showNovi && (
         <NoviPredlogForma onSuccess={() => { setShowNovi(false); router.refresh(); }} onCancel={() => setShowNovi(false)} />
@@ -90,7 +90,7 @@ const PredlogKartica = memo(function PredlogKartica({ p, mojaGlasackaMoc, onRefr
   const [podrskaLoading, setPodrskaLoading] = useState(false);
   const [poruka, setPoruka] = useState<string | null>(null);
 
-  const fmt = (d: Date) => d.toLocaleDateString(intlTag(locale), { day: "2-digit", month: "long", year: "numeric", timeZone: ZONA });
+  const fmt = (d: Date) => d.toLocaleDateString(intlTag(locale), { day: "numeric", month: "long", year: "numeric", timeZone: ZONA });
   const ukupno = p.zaGlasova + p.protiGlasova;
   const zaProc = ukupno > 0 ? Math.round((p.zaGlasova / ukupno) * 100) : 0;
   const uToku = p.faza === "U_TOKU";

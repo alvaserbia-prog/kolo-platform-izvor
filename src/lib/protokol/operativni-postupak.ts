@@ -136,6 +136,17 @@ export async function ucitajLicePotvrde(userId: string): Promise<LiceKojePotvrdj
   };
 }
 
+/**
+ * Po kom osnovu korisnik potvrđuje: opšte zadatke (čuvar Kola, lice koje UO ovlasti)
+ * ili samo celine svoje zadruge. Ekran po tome bira tekst (odluka vlasnika
+ * 05.12.2026) — zadrugaru se ne piše „Kao čuvar Kola…".
+ */
+export async function osnovUlazaZaPotvrde(userId: string): Promise<"OPSTE" | "ZADRUGA" | null> {
+  const l = await ucitajLicePotvrde(userId);
+  if (smePotvrdjivati(l)) return "OPSTE";
+  return (l.zadruge ?? []).length > 0 ? "ZADRUGA" : null;
+}
+
 /** Da li korisnik uopšte ima ulaz na ekran Potvrde zadataka. */
 export async function imaUlazZaPotvrde(userId: string): Promise<boolean> {
   return imaUlazZaPotvrdeLica(await ucitajLicePotvrde(userId));

@@ -11,6 +11,8 @@ import Kartica from "@/components/ui/Kartica";
 import NaslovSekcije from "@/components/ui/NaslovSekcije";
 import Stranica from "@/components/ui/Stranica";
 import NaslovStranice from "@/components/ui/NaslovStranice";
+import PraznoStanje from "@/components/ui/PraznoStanje";
+import { klaseDugmeta } from "@/components/ui/Dugme";
 
 export async function generateMetadata() {
   const t = await getTranslations("vauceri");
@@ -32,7 +34,7 @@ export default async function DavalacPage() {
 
   return (
     <Stranica>
-      <NaslovStranice naslov={t("davalac_naslov")} opis={t("davalac_uvod")} />
+      <NaslovStranice nazad={{ href: "/vauceri", oznaka: t("naslov") }} naslov={t("davalac_naslov")} opis={t("davalac_uvod")} />
 
       {moji.length > 0 && (
         <Kartica as="section" className="space-y-2">
@@ -67,10 +69,12 @@ export default async function DavalacPage() {
       {(moji.length > 0 || davaoci.length > 0) ? (
         <ProveraVaucera />
       ) : (
-        <p className="text-sm text-kolo-muted bg-kolo-bg rounded-kontrola px-3 py-2">
-          {t("ugovori_prazno")}{" "}
-          <Link href="/postani-pokrovitelj" className="underline">{t("prijava_link")}</Link>
-        </p>
+        <Kartica padding="nema">
+          <PraznoStanje
+            naslov={t("ugovori_prazno")}
+            radnja={<Link href="/postani-pokrovitelj" className={klaseDugmeta({ varijanta: "sekundarno", velicina: "sm" })}>{t("prijava_link")}</Link>}
+          />
+        </Kartica>
       )}
     </Stranica>
   );

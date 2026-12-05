@@ -601,7 +601,7 @@ const sourceLabel = (t: ReturnType<typeof useTranslations<"admin">>): Record<str
 const sourceCls: Record<string, string> = {
   FONDACIJA: "bg-kolo-green-100 text-kolo-green-700",
   KRUG:   "bg-kolo-info-light text-kolo-info",
-  PROJEKAT:  "bg-purple-50 text-purple-700",
+  PROJEKAT:  "bg-kolo-gold-100 text-kolo-gold-700",
 };
 
 function AdminPedTab({ data, onDone }: { data: AdminPedData; onDone: () => void }) {
@@ -1871,7 +1871,7 @@ function PrigovorKartica({ p, onDone }: { p: PrigovorItem; onDone: () => void })
         </div>
         <p className="font-semibold text-kolo-text text-sm">{p.pseudonim}</p>
         <p className="text-sm text-kolo-muted mt-1 whitespace-pre-wrap">{p.opis}</p>
-        <p className="text-xs text-kolo-muted mt-1">{new Date(p.createdAt).toLocaleDateString(intlTag(locale), { day: "2-digit", month: "long", year: "numeric" })}</p>
+        <p className="text-xs text-kolo-muted mt-1">{new Date(p.createdAt).toLocaleDateString(intlTag(locale), { day: "numeric", month: "long", year: "numeric" })}</p>
       </div>
       <textarea value={odgovor} onChange={(e) => setOdgovor(e.target.value)} rows={2}
         placeholder={t("prigovori_odgovor_placeholder")} aria-label={t("prigovori_odgovor_placeholder")}

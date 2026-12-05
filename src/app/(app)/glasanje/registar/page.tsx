@@ -51,7 +51,7 @@ export default async function RegistarOdlukaPage() {
           {odluke.map((o) => {
             const usvojen = o.ishodUsvojen === true;
             // Rok je ponoć kojom se postupak zatvorio (srpsko vreme); ispisuje se poslednji dan.
-            const datum = new Date(new Date(o.rok).getTime() - 1).toLocaleDateString(intlTag(locale), { day: "2-digit", month: "long", year: "numeric", timeZone: "Europe/Belgrade" });
+            const datum = new Date(new Date(o.rok).getTime() - 1).toLocaleDateString(intlTag(locale), { day: "numeric", month: "long", year: "numeric", timeZone: "Europe/Belgrade" });
             return (
               <Kartica key={o.id} className="space-y-2">
                 <div className="flex items-start justify-between gap-3">

@@ -162,6 +162,8 @@ export default function VauceriKlijent({ mojaLokacija = null }: { mojaLokacija?:
   const vazeci = vauceri.filter((v) => v.status === "DODELJEN").length;
   // Zbir preostalih vaučera u celoj ponudi (ne samo u filteru „Blizu mene").
   const ukupnoDostupno = dostupni.reduce((z, d) => z + d.preostalo, 0);
+  // Kod koliko pokrovitelja su ti vaučeri (upis = jedan pokrovitelj).
+  const pokroviteljaDostupno = new Set(dostupni.filter((d) => d.preostalo > 0).map((d) => d.upisId ?? d.davalac)).size;
 
   const datum = (d: string | null) =>
     d ? new Date(d).toLocaleDateString(intlTag(locale), { day: "2-digit", month: "2-digit", year: "numeric" }) : "";
@@ -220,7 +222,7 @@ export default function VauceriKlijent({ mojaLokacija = null }: { mojaLokacija?:
         naslov={t("naslov")}
         opis={t("uvod")}
         brojke={ucitava ? undefined : [
-          { vrednost: broj(ukupnoDostupno), oznaka: t("zaglavlje_dostupno") },
+          { vrednost: broj(ukupnoDostupno), oznaka: t("zaglavlje_dostupno_kod", { n: ukupnoDostupno, p: pokroviteljaDostupno }) },
           { vrednost: broj(vazeci), oznaka: t("zaglavlje_moji"), oznakaIspred: true },
         ]}
       />
@@ -279,7 +281,7 @@ export default function VauceriKlijent({ mojaLokacija = null }: { mojaLokacija?:
                   opis={d.opis}
                   mesto={d.mestaPrikaz.join("; ")}
                   km={d.km}
-                  poen={t("poen_po_vauceru", { poen: broj(d.poen) })}
+                  poen={t("poen_po_vauceru_n", { n: d.poen })}
                   onClick={() => setIzabran(d.id)}
                   pecati={
                     <>
@@ -401,7 +403,7 @@ export default function VauceriKlijent({ mojaLokacija = null }: { mojaLokacija?:
                 <IkonaVaucera ikona={ikonaVaucera(r.opis, r.vrsta)} velicina={40} />
               </div>
               <div className="flex w-24 shrink-0 items-center justify-center border-r border-kolo-border px-2 py-4">
-                <span className="text-center text-lg font-bold leading-tight text-kolo-green-700">{t("poen_po_vauceru", { poen: broj(r.poen) })}</span>
+                <span className="text-center text-lg font-bold leading-tight text-kolo-green-700">{t("poen_po_vauceru_n", { n: r.poen })}</span>
               </div>
               <div className="flex min-w-0 flex-1 flex-col justify-center gap-1.5 p-4 text-sm text-kolo-muted">
                 <span>{t("preostalo", { broj: r.preostalo })}</span>

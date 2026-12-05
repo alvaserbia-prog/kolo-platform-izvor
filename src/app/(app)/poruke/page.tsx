@@ -411,7 +411,7 @@ function PorukeContent() {
                   }
                 />
               ) : (
-                <PraznoStanje naslov={<span className="whitespace-pre-line">{t("nema_konverzacija")}</span>} />
+                <PraznoStanje naslov={<span className="whitespace-pre-line">{t(maloletan ? "nema_konverzacija_dete" : "nema_konverzacija")}</span>} />
               )}
             </div>
           ) : (

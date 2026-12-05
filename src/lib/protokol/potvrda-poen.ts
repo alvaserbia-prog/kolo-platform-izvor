@@ -93,6 +93,7 @@ async function podaciZaUpis(vezaId: string) {
     where: { id: vezaId },
     select: {
       id: true,
+      vrsta: true,
       poenStatus: true,
       nadzorPoenStatus: true,
       nadzoranAt: true,
@@ -122,6 +123,7 @@ export async function probajUpisatiPotvrdu(
   try {
     const veza = await podaciZaUpis(vezaId);
     if (!veza || veza.poenStatus !== PotvrdaPoenStatus.ZABELEZEN) return { upisano: false, uslov: null };
+    const uvodjenje = veza.vrsta === "UVODJENJE";
 
     const verifikatorWalletId = veza.verifikator.wallet?.id;
     const verifikovaniWalletId = veza.verifikovani.wallet?.id;
@@ -159,8 +161,13 @@ export async function probajUpisatiPotvrdu(
           verifikatorWalletId,
           POEN_VERIFIKATOR,
           TransactionType.EMISIJA_VERIFIKACIJA,
-          `Potvrda člana ${veza.verifikovani.pseudonim}`,
-          { kljuc: "transakcije.verifikacija", parametri: { pseudonim: veza.verifikovani.pseudonim } },
+          // Uvođenje se u opisu zove uvođenjem (odluka vlasnika 05.12.2026; važi za
+          // nove zapise — snimljen opis se ne prepravlja, pravilo 11).
+          uvodjenje ? `Uvođenje u Kolo: ${veza.verifikovani.pseudonim}` : `Potvrda člana ${veza.verifikovani.pseudonim}`,
+          {
+            kljuc: uvodjenje ? "transakcije.uvodjenje" : "transakcije.verifikacija",
+            parametri: { pseudonim: veza.verifikovani.pseudonim },
+          },
         );
         verifikatorTxId = transaction.id;
       } catch (e) {
@@ -180,8 +187,11 @@ export async function probajUpisatiPotvrdu(
         verifikovaniWalletId,
         POEN_VERIFIKOVANI,
         TransactionType.EMISIJA_VERIFIKACIJA,
-        `Primljena potvrda od ${veza.verifikator.pseudonim}`,
-        { kljuc: "transakcije.primljena_verifikacija", parametri: { pseudonim: veza.verifikator.pseudonim } },
+        uvodjenje ? `Uvođenje u Kolo od ${veza.verifikator.pseudonim}` : `Primljena potvrda od ${veza.verifikator.pseudonim}`,
+        {
+          kljuc: uvodjenje ? "transakcije.primljeno_uvodjenje" : "transakcije.primljena_verifikacija",
+          parametri: { pseudonim: veza.verifikator.pseudonim },
+        },
       );
       verifikovaniTxId = transaction.id;
     } catch (e) {

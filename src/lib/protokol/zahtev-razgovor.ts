@@ -48,6 +48,7 @@ import {
 } from "@/generated/prisma/client";
 import { obavesti } from "@/lib/notifikacije";
 import { razresiNaselje } from "@/lib/naselje";
+import { razlogProtivMesta } from "./drzava";
 import { istoIme, procitajImePrezime, PORUKA_DRUGO_IME } from "@/lib/identitet-pravila";
 import { upisiIdentitet } from "./identitet";
 import { oznakeZaNalog } from "./visestruki-nalog";
@@ -304,6 +305,9 @@ export async function posaljiZahtev(userId: string, unos: Omit<UnosZahteva, "mes
   const mesto = unos.mesto === null || unos.mesto === undefined || unos.mesto === "" ? null : razresiNaselje(unos.mesto);
   const provera = proveriZahtev({ ...unos, osnov, mesto });
   if (!provera.ok) throw new ZahtevGreska(provera.razlog, provera.status);
+  // Mesto sa spiska postaje mesto naloga, a po njemu se čita država (Pravilnik čl. 53 st. 5).
+  const protivMesta = await razlogProtivMesta(userId, mesto);
+  if (protivMesta) throw new ZahtevGreska(protivMesta, 409);
   const ime = procitajImePrezime(unos.imePrezime);
   if (!ime.ok) throw new ZahtevGreska(ime.razlog, 400);
 

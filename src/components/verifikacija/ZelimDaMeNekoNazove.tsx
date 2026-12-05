@@ -47,7 +47,9 @@ export function StanjeNaSpisku({
   const datum = (d: Date) => d.toLocaleDateString(intlTag(locale), { timeZone: "Europe/Belgrade" }).replace(/\.$/, "");
   const prosao = rok.getTime() < Date.now();
   const kljuc = prosao
-    ? radiPotvrde ? "na_spisku_rok_prosao_potvrda" : "na_spisku_rok_prosao"
+    // Kad rok prođe, kandidat ne čita „rok je prošao" (zvučalo je kao prekršen rok
+    // Fondacije), nego da je među prvima (odluka vlasnika 05.12.2026).
+    ? radiPotvrde ? "na_spisku_prvi_potvrda" : "na_spisku_prvi"
     : radiPotvrde ? "na_spisku_od_potvrda" : "na_spisku_od";
   return <p className={className}>{t(kljuc, { od: datum(pocetak), rok: datum(rok) })}</p>;
 }

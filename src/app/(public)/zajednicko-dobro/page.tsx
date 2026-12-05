@@ -16,7 +16,7 @@ export default async function ZajednickoDobroPage() {
   const t = await getTranslations("zajednickoDobroPage");
 
   return (
-    <div className="max-w-uska mx-auto pb-16">
+    <div className="max-w-uska pb-16">
       <div className="mb-6">
         <h1 className="kolo-naslov text-kolo-green-900 mb-3">{t("naslov")}</h1>
         <p className="text-kolo-muted leading-relaxed text-body">

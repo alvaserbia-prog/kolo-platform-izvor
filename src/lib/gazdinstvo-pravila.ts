@@ -17,6 +17,7 @@ import {
   jePotvrdjen,
   type StatusUcesnika,
 } from "@/lib/status-ucesnika-pravila";
+import { tackaUDrzavi, type Drzava } from "@/lib/drzava-pravila";
 
 export type Provera = { ok: true } | { ok: false; razlog: string; status: 400 | 403 };
 
@@ -103,10 +104,7 @@ export function jeDomace(oglas: {
 
 /** Granice Srbije (sa malim pojasom) — tačka van njih je greška unosa. */
 export function lokacijaUSrbiji(lat: number, lng: number): boolean {
-  return (
-    Number.isFinite(lat) && Number.isFinite(lng) &&
-    lat >= 41.8 && lat <= 46.3 && lng >= 18.7 && lng <= 23.1
-  );
+  return tackaUDrzavi(lat, lng, "RS");
 }
 
 /** BPG je neobavezan; ako je naveden, sastoji se od cifara. */
@@ -127,6 +125,12 @@ export type UnosPrijave = {
   lat: number;
   lng: number;
   uloga: "NOSILAC" | "CLAN";
+  /**
+   * Država izabranog naselja (`drzavaMesta`). Gazdinstvo van Srbije nema BPG —
+   * u prijavi je gazdinstvo koje u Registar poljoprivrednih gazdinstava nije upisano
+   * (gazdinstva čl. 3), a tačka na mapi mora biti u toj državi. Bez vrednosti: Srbija.
+   */
+  drzava?: Drzava;
 };
 
 /** Čl. 5 — provera polja prijave (naselje proverava `razresiNaselje`, van ovog fajla). */
@@ -147,7 +151,7 @@ export function proveriPrijavu(u: UnosPrijave): Provera {
   if (adresa.length < 3) return { ok: false, razlog: "Upiši adresu gazdinstva.", status: 400 };
   if (adresa.length > MAX_ADRESA)
     return { ok: false, razlog: `Adresa može imati najviše ${MAX_ADRESA} znakova.`, status: 400 };
-  if (!lokacijaUSrbiji(u.lat, u.lng))
+  if (!tackaUDrzavi(u.lat, u.lng, u.drzava ?? "RS"))
     return { ok: false, razlog: "Označi lokaciju gazdinstva na mapi.", status: 400 };
   if (u.uloga !== "NOSILAC" && u.uloga !== "CLAN")
     return { ok: false, razlog: "Izaberi svoju ulogu u gazdinstvu.", status: 400 };

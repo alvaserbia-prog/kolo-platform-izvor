@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { greska } from "@/lib/greska-api";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
+import { proveriDeoSistema } from "@/lib/protokol/drzava";
 import { proveriDokaze } from "@/lib/pokroviteljstvo-dobrima-pravila";
 import {
   procitajPrijavuPartnerstva,
@@ -33,6 +34,9 @@ export async function GET(req: NextRequest) {
 export async function POST(req: NextRequest) {
   const session = await getServerSession(authOptions);
   if (!session) return await greska("Nije prijavljen.", 401);
+  // Pravilnik čl. 53 st. 4: deo sistema koji licima van Srbije nije otvoren odbija server.
+  const zatvoreno = await proveriDeoSistema(session.user.id, "POKROVITELJSTVO");
+  if (zatvoreno) return zatvoreno;
   const fd = await req.formData().catch(() => null);
   if (!fd) return await greska("Neispravan zahtev.", 400);
 

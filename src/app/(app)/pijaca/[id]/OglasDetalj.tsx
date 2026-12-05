@@ -14,7 +14,7 @@ import Pseudonim from "@/components/Pseudonim";
 import { profilHref } from "@/lib/profil-link";
 import CenaUnos from "@/components/CenaUnos";
 import PodeliOglas from "@/components/PodeliOglas";
-import { formatCenaGlavni, prikaziJedinicuCene, parsirajCenu, type CenaTip } from "@/lib/cena-oglas";
+import { formatCenaGlavni, iznosZaJedinicu, prikaziJedinicuCene, parsirajCenu, type CenaTip } from "@/lib/cena-oglas";
 import { kategorijaKljuc, kategorijaEmoji } from "@/lib/kategorije";
 import { PRIJAVA_RAZLOZI, type PrijavaRazlogKod } from "@/lib/moderacija";
 
@@ -316,7 +316,7 @@ export default function OglasDetalj({
                 </span>
               )}
               <p className="text-2xl font-bold text-kolo-green-700">{formatCenaGlavni(oglas, t("cena_po_dogovoru"))}</p>
-              {prikaziJedinicuCene(oglas) && <p className="text-sm text-kolo-green-700">{tc("poen")}</p>}
+              {prikaziJedinicuCene(oglas) && <p className="text-sm text-kolo-green-700">{tc("poen_jedinica", { n: iznosZaJedinicu(oglas) })}</p>}
             </div>
           </div>
 
@@ -430,7 +430,7 @@ export default function OglasDetalj({
               ) : !jePrijavljen ? (
                 /* Gost: potvrdu ne može ni da zatraži dok nema nalog, pa mu se
                    nudi korak koji je na njemu — otvaranje naloga. */
-                <Obavestenje vrsta="upozorenje">
+                <Obavestenje vrsta="info">
                   <p>
                     <span className="font-semibold">{t("kontakt_samo_redovni")}</span>{" "}
                     {t("kontakt_gost_opis")}
@@ -438,7 +438,8 @@ export default function OglasDetalj({
                   <div className="flex gap-2">
                     <Link
                       href="/registracija"
-                      className={klaseDugmeta() + " flex-1"}
+                      // „Pridruži se" je jedino zlatno dugme (dizajn sistem).
+                      className={klaseDugmeta({ varijanta: "zlatno" }) + " flex-1"}
                     >
                       {t("registruj_se")}
                     </Link>

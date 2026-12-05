@@ -1,5 +1,6 @@
 "use client";
 
+import { poenUzBroj } from "@/lib/format";
 import { useCallback, useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 import NaslovSekcije from "@/components/ui/NaslovSekcije";
@@ -63,7 +64,7 @@ type Pristupanje = {
   gazdinstvo: { id: string; naziv: string; naselje: string };
 };
 
-const poen = (n: number) => `${n.toLocaleString("sr-RS")} POEN`;
+const poen = (n: number) => `${n.toLocaleString("sr-RS")} ${poenUzBroj(n)}`;
 
 /**
  * Admin tab „Gazdinstva" — Pravilnik o gazdinstvima (set 4.8.2).

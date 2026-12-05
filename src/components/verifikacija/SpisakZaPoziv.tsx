@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import Link from "next/link";
 import { BROJ_OTVOREN_MINUTA } from "@/lib/nov-clan-pravila";
@@ -10,6 +10,9 @@ import Dugme from "@/components/ui/Dugme";
 import Obavestenje from "@/components/ui/Obavestenje";
 import Kartica from "@/components/ui/Kartica";
 import NaslovSekcije from "@/components/ui/NaslovSekcije";
+
+/** Koliko zahteva se vidi pre „Prikaži sve". */
+const PRVIH = 5;
 
 type Red = {
   id: string;
@@ -65,6 +68,13 @@ export default function SpisakZaPoziv() {
   // Izjava o poverljivosti pre prvog otvaranja (dokaz stvarnosti čl. 10 st. 3; S2-M1).
   const [poverljivostData, setPoverljivostData] = useState(true);
   const [izjava, setIzjava] = useState(false);
+  // Klik na „Otvori ime i broj" bez izjave ne gasi dugme, nego vodi do kućice
+  // (odluka vlasnika 05.12.2026: dugme se ne gasi zbog nepotpunog obrasca).
+  const [traziIzjavu, setTraziIzjavu] = useState(false);
+  const izjavaRef = useRef<HTMLInputElement>(null);
+  // Prvih nekoliko zahteva, ostali iza „Prikaži sve" (odluka vlasnika 05.12.2026):
+  // spisak od 40 i više zahteva gurao je „Poznajemo se" hiljadama piksela niže.
+  const [sviVidljivi, setSviVidljivi] = useState(false);
 
   const ucitaj = useCallback(async () => {
     const r = await fetch("/api/zahtev-razgovor", { cache: "no-store" });
@@ -114,6 +124,12 @@ export default function SpisakZaPoziv() {
   }, [otvoreno]);
 
   async function otvori(id: string) {
+    if (!poverljivostData && !izjava) {
+      setTraziIzjavu(true);
+      izjavaRef.current?.scrollIntoView({ block: "center", behavior: "smooth" });
+      izjavaRef.current?.focus();
+      return;
+    }
     setRadi(id);
     setGreska(null);
     const r = await fetch(`/api/zahtev-razgovor/${id}/broj`, {
@@ -176,16 +192,34 @@ export default function SpisakZaPoziv() {
       <NaslovSekcije opis={t("opis_clan_kola", { minuta: BROJ_OTVOREN_MINUTA })}>{t("naslov")}</NaslovSekcije>
       {greska && <Obavestenje vrsta="greska">{greska}</Obavestenje>}
       {!poverljivostData && redovi.length > 0 && (
-        <label className="flex items-start gap-2 rounded-kontrola bg-kolo-bg p-3 text-sm text-kolo-text cursor-pointer">
-          <input type="checkbox" checked={izjava} onChange={(e) => setIzjava(e.target.checked)} className="mt-0.5 h-4 w-4 accent-kolo-green-700" />
-          <span>{t("izjava_poverljivosti")}</span>
-        </label>
+        <div className="space-y-1">
+          <label
+            className={`flex items-start gap-2 rounded-kontrola bg-kolo-bg p-3 text-sm text-kolo-text cursor-pointer ${
+              traziIzjavu && !izjava ? "ring-2 ring-kolo-gold-600" : ""
+            }`}
+          >
+            <input
+              ref={izjavaRef}
+              type="checkbox"
+              checked={izjava}
+              onChange={(e) => { setIzjava(e.target.checked); if (e.target.checked) setTraziIzjavu(false); }}
+              className="mt-0.5 h-4 w-4 accent-kolo-green-700"
+            />
+            <span>{t("izjava_poverljivosti")}</span>
+          </label>
+          {traziIzjavu && !izjava && <p className="text-xs font-medium text-kolo-gold-700">{t("izjava_potrebna")}</p>}
+        </div>
+      )}
+      {/* Jedno upozorenje za ceo spisak; uz zahtev samo sitna oznaka roka. */}
+      {redovi.some((z) => z.zakasnio) && (
+        <Obavestenje vrsta="upozorenje">{t("zakasnelih_n", { n: redovi.filter((z) => z.zakasnio).length })}</Obavestenje>
       )}
       {redovi.length === 0 ? (
         <p className="text-sm text-kolo-muted">{t("prazan")}</p>
       ) : (
+        <>
         <ul className="divide-y divide-kolo-border">
-          {redovi.map((z) => {
+          {(sviVidljivi ? redovi : redovi.slice(0, PRVIH)).map((z) => {
             const o = otvoreno[z.id];
             return (
               <li key={z.id} className="py-3 space-y-1.5">
@@ -199,8 +233,8 @@ export default function SpisakZaPoziv() {
                   </span>
                 </div>
                 {z.rokPozivaDo && (
-                  <p className={z.zakasnio ? "text-xs font-semibold text-kolo-danger" : z.prioritet ? "text-xs font-semibold text-kolo-gold-700" : "text-xs text-kolo-muted"}>
-                    {t(z.zakasnio ? "rok_prosao" : z.prioritet ? "prioritet_zrno" : "rok_poziva", { datum: new Date(z.rokPozivaDo).toLocaleDateString(intlTag(locale)) })}
+                  <p className={z.zakasnio ? "text-xs text-kolo-danger" : z.prioritet ? "text-xs font-semibold text-kolo-gold-700" : "text-xs text-kolo-muted"}>
+                    {t(z.zakasnio ? "rok_prosao" : z.prioritet ? "prioritet_zrno" : "rok_poziva", { datum: new Date(z.rokPozivaDo).toLocaleDateString(intlTag(locale)).replace(/\.$/, "") })}
                   </p>
                 )}
                 {z.opis && <p className="text-sm text-kolo-text whitespace-pre-line break-words">{z.opis}</p>}
@@ -275,7 +309,7 @@ export default function SpisakZaPoziv() {
                 ) : z.zakljucan ? (
                   <p className="text-xs text-kolo-muted">{t("zakljucan")}</p>
                 ) : (
-                  <Dugme velicina="sm" onClick={() => otvori(z.id)} disabled={radi === z.id || (!poverljivostData && !izjava)}>
+                  <Dugme velicina="sm" onClick={() => otvori(z.id)} disabled={radi === z.id}>
                     {z.otvorenMeni ? t("prikazi_ponovo") : t("otvori")}
                   </Dugme>
                 )}
@@ -283,6 +317,12 @@ export default function SpisakZaPoziv() {
             );
           })}
         </ul>
+        {!sviVidljivi && redovi.length > PRVIH && (
+          <Dugme varijanta="sekundarno" velicina="sm" onClick={() => setSviVidljivi(true)}>
+            {t("prikazi_sve", { n: redovi.length })}
+          </Dugme>
+        )}
+        </>
       )}
     </Kartica>
   );

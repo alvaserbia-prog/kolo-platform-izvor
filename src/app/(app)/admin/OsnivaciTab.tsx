@@ -5,7 +5,7 @@ import NaslovSekcije from "@/components/ui/NaslovSekcije";
 import { klaseKartice } from "@/components/ui/Kartica";
 import { useDijalog } from "@/components/ui/Dijalog";
 import { useState } from "react";
-import { intlTag } from "@/lib/format";
+import { intlTag, poenUzBroj } from "@/lib/format";
 import { useQuery } from "@tanstack/react-query";
 import { useTranslations, useLocale } from "next-intl";
 import Pseudonim from "@/components/Pseudonim";
@@ -232,8 +232,8 @@ export default function OsnivaciTab({
           </div>
           <div className="grid grid-cols-2 md:grid-cols-3 gap-4 text-sm">
             <Stat label={t("osnivaci_stat_koraka")} value={`${status.brojKoraka} / ${status.ukupnoKoraka ?? 100}`} />
-            <Stat label={t("osnivaci_stat_evidentirano")} value={`${fmt(status.ukupnoEvidentirano, locale)} POEN`} />
-            <Stat label={t("osnivaci_stat_preostalo")} value={`${fmt(status.preostalo, locale)} POEN`} />
+            <Stat label={t("osnivaci_stat_evidentirano")} value={`${fmt(status.ukupnoEvidentirano, locale)} ${poenUzBroj(status.ukupnoEvidentirano)}`} />
+            <Stat label={t("osnivaci_stat_preostalo")} value={`${fmt(status.preostalo, locale)} ${poenUzBroj(status.preostalo)}`} />
             <Stat label={t("osnivaci_stat_iskoriscenos")} value={`${status.procenatIskoriscenja}%`} />
             <Stat label={t("osnivaci_stat_poen_u_sistemu")} value={fmt(status.ukupanPoenUSistemu, locale)} />
             <Stat label={t("osnivaci_stat_sledeci_prag")} value={fmt(status.sledeciPrag, locale)} />

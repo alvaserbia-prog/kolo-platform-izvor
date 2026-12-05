@@ -17,7 +17,7 @@ import { usloviVidljivostiOglasa } from "@/lib/protokol/deca";
 import { USLOV_CLANA_U_SPISKU } from "@/lib/clanovi-spisak";
 import { getTranslations, getLocale } from "next-intl/server";
 import { pageMetadata } from "@/lib/seo";
-import { formatCenaGlavni, prikaziJedinicuCene } from "@/lib/cena-oglas";
+import { formatCenaGlavni, iznosZaJedinicu, prikaziJedinicuCene } from "@/lib/cena-oglas";
 import { KATEGORIJE } from "@/lib/kategorije";
 import { PRAG_PRVE_ZADRUGE } from "@/lib/zadruga-pravila";
 import Obavestenje from "@/components/ui/Obavestenje";
@@ -60,7 +60,7 @@ async function getPijacaPreview() {
         location: true,
         createdAt: true,
         images: true,
-        seller: { select: { pseudonim: true } },
+        seller: { select: { pseudonim: true, verified: true } },
       },
     });
 
@@ -158,6 +158,8 @@ export default async function Home() {
 
   const locale = await getLocale();
   const t = await getTranslations("landing");
+  const tPijaca = await getTranslations("pijaca");
+  const tCommon = await getTranslations("common");
 
   const [pijacaOglasi, agregati, brojGazdinstava, mestaKorisnika, gazdinstvaMapa, pokroviteljiMapa, mestaPredaje] = await Promise.all([
     getPijacaPreview(),
@@ -213,7 +215,9 @@ export default async function Home() {
 
       <PublicHeader />
 
-      <div className="max-w-[932px] mx-auto px-6 py-8 space-y-6 pb-20">
+      {/* Isti okvir kao aplikacija i ostale javne stranice: široka mera, centriran,
+          sa istim razmacima kao zaglavlje (odluka vlasnika 05.12.2026). */}
+      <div className="max-w-[68rem] mx-auto px-4 md:px-8 py-8 space-y-6 pb-20">
 
         {/* Redosled (odluka vlasnika, 22.10.2026): šta je KOLO → problem → bunar →
             koraci → šta se sada nudi → brojke → za koga → primer → ko je pokrenuo →
@@ -389,6 +393,14 @@ export default async function Home() {
                         </svg>
                       </div>
                     )}
+                    {/* Oznaka da oglašivač nije u Kolu stoji svuda gde je oglas vidljiv,
+                        i neprijavljenom posetiocu (Uslovi čl. 18 st. 2) — isti natpis
+                        kao na Pijaci. Dečji oglas se ovde ne prikazuje. */}
+                    {!oglas.seller.verified && (
+                      <span className="absolute top-2 right-2 rounded-kontrola border border-kolo-border bg-kolo-surface/95 px-2 py-0.5 text-xs font-medium text-kolo-muted">
+                        {tPijaca("oznaka_neverifikovan")}
+                      </span>
+                    )}
                   </div>
                   {/* Info */}
                   <div className="p-4 flex items-start justify-between gap-2">
@@ -396,7 +408,7 @@ export default async function Home() {
                       {oglas.title}
                     </p>
                     <span className="text-sm font-bold text-kolo-green-700 shrink-0 whitespace-nowrap">
-                      {formatCenaGlavni(oglas, t("cena_po_dogovoru"))}{prikaziJedinicuCene(oglas) ? ` ${t("pijaca_poen")}` : ""}
+                      {formatCenaGlavni(oglas, t("cena_po_dogovoru"))}{prikaziJedinicuCene(oglas) ? ` ${tCommon("poen_jedinica", { n: iznosZaJedinicu(oglas) })}` : ""}
                     </span>
                   </div>
                 </Link>

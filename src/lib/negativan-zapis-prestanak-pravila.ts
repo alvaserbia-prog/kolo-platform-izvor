@@ -71,13 +71,13 @@ export function poklapanja(sacuvani: SacuvaniRed[], nalozi: NoviNalog[], sada: D
   const rezultat: Poklapanje[] = [];
   for (const r of sacuvani) {
     if (istekao(r.istice, sada)) continue;
-    const kt = kljucTelefona(r.telefon);
+    const kt = kljucTelefona(r.telefon, r.mesto);
     const ki = kljucImena(r.imePrezime);
     if (!kt && !ki) continue;
     for (const n of nalozi) {
       if (n.createdAt.getTime() < r.prestanakAt.getTime()) continue;
       const osnovi: OsnovPoklapanja[] = [];
-      if (kt && kljucTelefona(n.telefon) === kt) osnovi.push("TELEFON");
+      if (kt && kljucTelefona(n.telefon, n.mesto) === kt) osnovi.push("TELEFON");
       if (ki && kljucImena(n.imePrezime) === ki) osnovi.push("IME");
       if (osnovi.length === 0) continue;
       const istoMesto = !!r.mesto && !!n.mesto && r.mesto.trim().toLowerCase() === n.mesto.trim().toLowerCase();

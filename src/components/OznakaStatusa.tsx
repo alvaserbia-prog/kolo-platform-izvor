@@ -20,6 +20,7 @@
  */
 import type { ReactNode } from "react";
 import Link from "next/link";
+import { klaseDugmeta } from "@/components/ui/Dugme";
 import { useTranslations } from "next-intl";
 import { jeDete, porukaStatusa, type StatusUcesnika } from "@/lib/status-ucesnika-pravila";
 import type { NaStaSeCeka } from "@/lib/deca-pravila";
@@ -120,7 +121,7 @@ export default function OznakaStatusa({
     return (
       <section className={`rounded-kartica border border-kolo-border bg-kolo-surface px-5 py-4 shadow-kartica flex flex-wrap items-center gap-x-3 gap-y-2 ${className}`}>
         {oznaka}
-        <p className="min-w-0 flex-1 text-sm text-kolo-text">{t(`${kljuc}_opis`)}</p>
+        <p className="order-last min-w-0 basis-full text-sm text-kolo-text sm:order-none sm:basis-0 sm:flex-1">{t(`${kljuc}_opis`)}</p>
         <Link href="/verifikacija" className="inline-flex min-h-10 items-center text-sm font-semibold text-kolo-green-700 hover:underline">
           {t("vise_o_statusu")} →
         </Link>
@@ -179,7 +180,7 @@ export default function OznakaStatusa({
       {vezaNazove && status === "KORISNIK" && (
         <Link
           href="/kontaktiraj-nas"
-          className="mt-4 inline-block rounded-xl bg-kolo-green-700 px-4 py-2 text-sm font-semibold text-white hover:bg-kolo-green-900 transition-colors"
+          className={`${klaseDugmeta()} mt-4`}
         >
           {t("nazove_veza")}
         </Link>

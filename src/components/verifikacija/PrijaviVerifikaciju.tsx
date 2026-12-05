@@ -10,7 +10,8 @@ import { KLASE_UNOSA } from "@/components/ui/Polje";
  * Šalje /api/verifikacija/prijavi → upisuje RizikNalaz (OTVOREN) u Nadzor i javi
  * superadminu. Bez automatske radnje — korektiv je čovek.
  */
-export default function PrijaviVerifikaciju() {
+/** `uvodjenje`: gost Kola je uveden, nije potvrđen, pa link to i kaže. */
+export default function PrijaviVerifikaciju({ uvodjenje = false }: { uvodjenje?: boolean }) {
   const t = useTranslations("verifikacija");
   const [otvoreno, setOtvoreno] = useState(false);
   const [razlog, setRazlog] = useState("");
@@ -44,7 +45,7 @@ export default function PrijaviVerifikaciju() {
         onClick={() => setOtvoreno(true)}
         className="inline-flex min-h-10 items-center text-xs text-kolo-muted underline hover:text-kolo-text mt-2"
       >
-        {t("prijava_link")}
+        {t(uvodjenje ? "prijava_link_uvodjenje" : "prijava_link")}
       </button>
     );
   }

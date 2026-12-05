@@ -9,7 +9,7 @@ import Image from "next/image";
 import SlikaOglasa from "@/components/SlikaOglasa";
 import Pseudonim from "@/components/Pseudonim";
 import CategoryChips from "@/components/CategoryChips";
-import { formatCenaGlavni, prikaziJedinicuCene } from "@/lib/cena-oglas";
+import { formatCenaGlavni, iznosZaJedinicu, prikaziJedinicuCene } from "@/lib/cena-oglas";
 import { KATEGORIJE, kategorijaKljuc, kategorijaEmoji } from "@/lib/kategorije";
 import { koordinateZaMesto, udaljenostKm, type Koordinate } from "@/lib/udaljenost";
 import { mestaOglasa } from "@/lib/mesta-pravila";
@@ -292,13 +292,14 @@ export default function PijacaKlijent({
           type="button"
           onClick={() => setShowKategorije((v) => !v)}
           aria-expanded={showKategorije}
-          aria-label={t("kategorija_filter")}
-          className={`inline-flex min-h-10 items-center gap-1 px-3 rounded-kontrola border bg-kolo-surface transition-colors ${
+          className={`inline-flex min-h-10 items-center gap-1 px-3 rounded-kontrola border bg-kolo-surface text-sm font-medium transition-colors ${
             selektovaneKat.length > 0
               ? "border-kolo-green-700 text-kolo-green-700"
               : "border-kolo-border text-kolo-muted hover:border-kolo-green-700 hover:text-kolo-green-700"
           }`}
         >
+          {/* Vidljiv natpis (odluka vlasnika 05.12.2026): ranije je stajala samo strelica. */}
+          {t("kategorije_dugme")}
           {selektovaneKat.length > 0 && (
             <span className="text-xs font-semibold">{selektovaneKat.length}</span>
           )}
@@ -596,7 +597,7 @@ const OglasKartica = memo(function OglasKartica({
             alt={oglas.title}
             fill
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 400px"
-            className="object-contain"
+            className="object-cover"
             priority={prioritet}
             rezerva={<span className="text-4xl" aria-hidden="true">{kategorijaEmoji(oglas.category)}</span>}
           />
@@ -626,7 +627,7 @@ const OglasKartica = memo(function OglasKartica({
           ) : !oglas.sellerVerified ? (
             // Oznaka mora da ostane (Uslovi čl. 18 st. 2), ali kao miran natpis, ne zlatni
             // pečat: simulirani korisnici su je čitali kao „žig nepoverenja" (29.11.2026).
-            <span className="rounded-md border border-kolo-border bg-kolo-surface/95 px-2 py-0.5 text-[11px] font-medium text-kolo-muted">
+            <span className="rounded-kontrola border border-kolo-border bg-kolo-surface/95 px-2 py-0.5 text-xs font-medium text-kolo-muted">
               {t("oznaka_neverifikovan")}
             </span>
           ) : null}
@@ -660,7 +661,7 @@ const OglasKartica = memo(function OglasKartica({
               <p className="text-sm font-bold text-kolo-green-700 leading-none">
                 {formatCenaGlavni(oglas, t("cena_po_dogovoru"))}
                 {prikaziJedinicuCene(oglas) && (
-                  <span className="ml-1 text-xs font-semibold">{tc("poen")}</span>
+                  <span className="ml-1 text-xs font-semibold">{tc("poen_jedinica", { n: iznosZaJedinicu(oglas) })}</span>
                 )}
               </p>
             </div>
@@ -671,7 +672,7 @@ const OglasKartica = memo(function OglasKartica({
               </p>
               {prikaziJedinicuCene(oglas) && (
                 <p className="text-xs text-kolo-green-700">
-                  {tc("poen")}
+                  {tc("poen_jedinica", { n: iznosZaJedinicu(oglas) })}
                 </p>
               )}
             </div>
@@ -687,7 +688,8 @@ const OglasKartica = memo(function OglasKartica({
             )}
             {oglas.location && <span className="ml-1">· {mestaOglasa(oglas).join(", ")}</span>}
             {udaljenost != null && (
-              <span className="ml-1 text-kolo-green-700 font-medium">· ~{udaljenost} km</span>
+              // Isto mesto ne piše „~0 km", nego „u tvom mestu".
+              <span className="ml-1 text-kolo-green-700 font-medium">· {udaljenost === 0 ? t("u_tvom_mestu") : `~${udaljenost} km`}</span>
             )}
           </span>
           {/* Dete piše drugom detetu bezuslovno (deca čl. 22), a punoletnom članu samo

@@ -51,9 +51,6 @@ function flat(locale) {
 const DOZVOLJENO_ISTO_KAO_EN = new Set([
   "oSistemu.topla_voda_citat_izvor",
   "oSistemu.margaret_izvor",
-  // Oznaka jedinice uz cenu na javnoj početnoj: „1.500 POEN" na srpskom, „1.500 P"
-  // na ostalim jezicima. Skraćeno namerno, nije propušten prevod.
-  "landing.pijaca_poen",
   // Jedinica u polju za iznos na obrascu oglasa: „POEN" je ime, mađarski je isti kao engleski.
   "pijaca.cena_jedinica",
   // Naslovi stranica čiji se naziv ne prevodi („DPIA", „Whitepaper"); razlika
@@ -63,6 +60,12 @@ const DOZVOLJENO_ISTO_KAO_EN = new Set([
   "pravne.meta_whitepaper_title",
   // „{prvi} / {ostali} POEN" — samo parametri i jedinica, pa je mađarski isti kao engleski.
   "kakoFunkcionisePage.n9_iznos",
+  // Broj i jedinica POEN: mađarski posle broja zadržava jedninu („8 POEN“), pa je
+  // oblik isti kao engleski, gde je „POEN“ ime i nema množine.
+  "common.poen_n",
+  "common.poen_jedinica",
+  "common.poen_iznos",
+  "vauceri.poen_po_vauceru_n",
 ]);
 
 /**

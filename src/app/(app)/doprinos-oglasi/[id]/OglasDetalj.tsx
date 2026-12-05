@@ -77,7 +77,7 @@ interface OglasData {
 const sourceCls: Record<string, string> = {
   FONDACIJA: "bg-kolo-green-100 text-kolo-green-700",
   KRUG: "bg-kolo-info-light text-kolo-info",
-  PROJEKAT: "bg-purple-50 text-purple-700",
+  PROJEKAT: "bg-kolo-gold-100 text-kolo-gold-700",
 };
 
 export default function OglasDetalj({
@@ -220,12 +220,12 @@ export default function OglasDetalj({
 
         {oglas.deadline && (
           <p className="text-xs text-kolo-muted">
-            {t("rok_za_prijavu")}: <strong className="text-kolo-muted">{new Date(oglas.deadline).toLocaleDateString(intlTag(locale), { day: "2-digit", month: "long", year: "numeric" })}</strong>
+            {t("rok_za_prijavu")}: <strong className="text-kolo-muted">{new Date(oglas.deadline).toLocaleDateString(intlTag(locale), { day: "numeric", month: "long", year: "numeric" })}</strong>
           </p>
         )}
         {oglas.rokIzvrsenja && (
           <p className="text-xs text-kolo-muted">
-            {t("rok_za_izvrsenje")}: <strong className="text-kolo-muted">{new Date(oglas.rokIzvrsenja).toLocaleDateString(intlTag(locale), { day: "2-digit", month: "long", year: "numeric" })}</strong>
+            {t("rok_za_izvrsenje")}: <strong className="text-kolo-muted">{new Date(oglas.rokIzvrsenja).toLocaleDateString(intlTag(locale), { day: "numeric", month: "long", year: "numeric" })}</strong>
           </p>
         )}
 

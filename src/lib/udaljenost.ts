@@ -1,4 +1,4 @@
-// Udaljenost između mesta u Srbiji.
+// Udaljenost između mesta (Srbija i države kojima je sistem otvoren po čl. 53 Pravilnika).
 // Lokacije oglasa/korisnika su slobodan tekst (LokacijaSearch nudi naselja iz
 // naselja-srbije.ts). Naziv se razrešava u koordinate SAMOG NASELJA
 // (naselja-koordinate.ts, GeoNames) kad postoje; za naselja bez sopstvenih
@@ -7,6 +7,8 @@
 
 import { NASELJE_OPSTINA, OPSTINA_KOORDINATE } from "./naselja-geo";
 import { NASELJE_KOORDINATE } from "./naselja-koordinate";
+import { NASELJA_BIH_KOORDINATE } from "./naselja-bih";
+import { saOznakomDrzave } from "./drzava-pravila";
 import { normalizujNaselje as normalizuj, razresiNaselje } from "./naselje";
 
 export type Koordinate = readonly [number, number];
@@ -31,6 +33,11 @@ const INDEKS: Map<string, Koordinate> = (() => {
     // Naziv opštine/naselja sa koordinatama ima prednost nad istoimenim
     // naseljem u drugoj opštini (prvo upisano važi).
     if (koord && !m.has(kljuc)) m.set(kljuc, koord);
+  }
+  // Naselja Bosne i Hercegovine: ključ je naziv sa oznakom države („sarajevo (bih)”),
+  // pa se istoimeno naselje u Srbiji ne pregazi.
+  for (const [naselje, koord] of Object.entries(NASELJA_BIH_KOORDINATE)) {
+    m.set(normalizuj(saOznakomDrzave(naselje, "BA")), koord);
   }
   return m;
 })();

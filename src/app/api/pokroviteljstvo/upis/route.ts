@@ -3,8 +3,9 @@ import { greska } from "@/lib/greska-api";
 import { getServerSession } from "next-auth";
 import { getLocale } from "next-intl/server";
 import { authOptions } from "@/lib/auth";
+import { proveriDeoSistema } from "@/lib/protokol/drzava";
 import { prevedi } from "@/lib/prevod-servera";
-import { razresiNaselje } from "@/lib/naselje";
+import { razresiNaseljeUSrbiji } from "@/lib/naselje";
 import { jePravniOblik } from "@/lib/pokroviteljstvo-dobrima-pravila";
 import { kljuceviIzjavaUpisa } from "@/lib/upis-pokrovitelja-pravila";
 import { procitajLogoUrl } from "@/lib/protokol/logotip-pokrovitelja";
@@ -29,6 +30,9 @@ export async function GET() {
 export async function POST(req: NextRequest) {
   const session = await getServerSession(authOptions);
   if (!session) return await greska("Nije prijavljen.", 401);
+  // Pravilnik čl. 53 st. 4: deo sistema koji licima van Srbije nije otvoren odbija server.
+  const zatvoreno = await proveriDeoSistema(session.user.id, "POKROVITELJSTVO");
+  if (zatvoreno) return zatvoreno;
   const body = await req.json().catch(() => null);
   if (!body || typeof body !== "object") return await greska("Neispravan zahtev.", 400);
 
@@ -41,7 +45,7 @@ export async function POST(req: NextRequest) {
   const potvrdaTekst = prevedi(jezik, `postaniPokrovitelj.${kljuceviIzjavaUpisa(oblik).potvrda}`);
   try {
     const u = await upisiPokrovitelja(session.user.id, body, {
-      mesto: razresiNaselje(body.mapaMesto),
+      mesto: razresiNaseljeUSrbiji(body.mapaMesto),
       logoUrl: logo.url,
       potvrdaTekst,
     });

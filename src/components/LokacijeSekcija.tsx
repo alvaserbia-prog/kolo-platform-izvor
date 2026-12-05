@@ -5,6 +5,8 @@
 // `/zadruge` — da isti grad ne bi na dva mesta imao dva različita broja.
 // Zadruge nastaju po lokalitetima (docs/zadruge-model.md, t. 2.10).
 
+import { klaseKartice } from "@/components/ui/Kartica";
+import NaslovSekcije from "@/components/ui/NaslovSekcije";
 import { useState, useMemo } from "react";
 import Link from "next/link";
 import { useTranslations, useLocale } from "next-intl";
@@ -136,8 +138,8 @@ export default function LokacijeSekcija({
   return (
     <div className="space-y-4">
       {/* Objašnjenje koncepta */}
-      <div className="bg-kolo-surface rounded-kartica border border-kolo-border p-4 md:p-5 shadow-kartica">
-        <p className="text-sm text-kolo-text font-semibold">{t("lok_naslov")}</p>
+      <div className={klaseKartice()}>
+        <NaslovSekcije nivo={3}>{t("lok_naslov")}</NaslovSekcije>
         {!bezUvoda && <p className="text-sm text-kolo-muted mt-1">{t("lok_uvod")}</p>}
         <div className="flex flex-wrap gap-x-6 gap-y-2 mt-3 text-xs text-kolo-muted">
           <span>
@@ -147,7 +149,7 @@ export default function LokacijeSekcija({
           {bezLokacije > 0 && !bezRangListe && (
             <span>
               <span className="font-semibold text-kolo-text">{bezLokacije}</span>{" "}
-              {t("lok_bez_lokacije")}
+              {t("lok_bez_mesta", { n: bezLokacije })}
             </span>
           )}
         </div>

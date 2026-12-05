@@ -5,7 +5,8 @@ import { PROTOKOL_WALLET_ID } from "./zrno";
 import { smeDaSalje } from "@/lib/doprinos-pravila";
 import { jeNadoknada } from "./nadoknada";
 import { ograniceno } from "./ogranicenje-primljenog";
-import { razresiNaselje } from "@/lib/naselje";
+import { razresiNaseljeUSrbiji } from "@/lib/naselje";
+import { razlogZatvorenogDela } from "./drzava";
 import { obavesti } from "@/lib/notifikacije";
 import { upisiIdentitet, procitajImePrezime } from "./identitet";
 import { gdePseudonim } from "@/lib/pseudonim";
@@ -130,7 +131,7 @@ export type PodaciZadruge = {
 export async function upisiZadrugu(adminId: string, p: PodaciZadruge) {
   const naziv = typeof p.naziv === "string" ? p.naziv.trim().replace(/\s+/g, " ") : "";
   if (naziv.length < 3) throw new ZadrugaGreska("Naziv zadruge mora imati najmanje 3 znaka.");
-  const lokalitet = razresiNaselje(p.lokalitet);
+  const lokalitet = razresiNaseljeUSrbiji(p.lokalitet);
   if (!lokalitet) throw new ZadrugaGreska("Lokalitet mora biti naselje iz šifarnika.");
   const maticniBroj = typeof p.maticniBroj === "string" ? p.maticniBroj.replace(/\s/g, "") : "";
   if (!/^\d{8}$/.test(maticniBroj)) throw new ZadrugaGreska("Matični broj ima osam cifara.");
@@ -209,6 +210,10 @@ export async function dodajZadrugara(
     select: { id: true, pseudonim: true, tipKorisnika: true, maloletan: true, status: true, deaktiviranAt: true },
   });
   if (!korisnik) throw new ZadrugaGreska("Korisnik sa tim pseudonimom ne postoji.", 404);
+  // Pravilnik čl. 53 st. 4: zadruge licima koja žive van Srbije nisu otvorene. Zadrugara
+  // povezuje administrator, pa se ovde proverava država LICA koje se povezuje.
+  const zatvoreno = await razlogZatvorenogDela(korisnik.id, "ZADRUGE");
+  if (zatvoreno) throw new ZadrugaGreska(zatvoreno, 403);
   proveri(
     smeBitiZadrugar({
       tipKorisnika: korisnik.tipKorisnika,

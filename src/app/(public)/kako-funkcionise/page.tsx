@@ -129,7 +129,7 @@ export default async function KakoFunkcionisePage() {
               </div>
               <div>
                 <p className="text-sm text-kolo-muted leading-relaxed mb-2 whitespace-pre-line">{k.opis}</p>
-                <span className={`text-xs font-semibold px-2 py-0.5 rounded-full ${k.istaknut ? "bg-kolo-gold-400 text-kolo-green-900" : "bg-kolo-green-100 text-kolo-green-700"}`}>
+                <span className={`inline-block text-xs font-semibold px-2 py-0.5 rounded-kontrola ${k.istaknut ? "bg-kolo-gold-400 text-kolo-green-900" : "bg-kolo-green-100 text-kolo-green-700"}`}>
                   {k.detalj}
                 </span>
               </div>

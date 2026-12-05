@@ -32,7 +32,7 @@ export default async function OdlukaStranica({ params }: { params: Promise<{ slu
   const sadrzaj = await ucitajOdluku(o);
 
   return (
-    <div className="max-w-uska mx-auto pb-16">
+    <div className="max-w-uska pb-16">
       <div className="mb-8">
         <Link href="/odluke" className="text-sm text-kolo-green-700 hover:underline">{t("nazad")}</Link>
         <h1 className="kolo-naslov text-kolo-green-900 mt-3">{t(`stavke.${o.slug}.naziv`)}</h1>

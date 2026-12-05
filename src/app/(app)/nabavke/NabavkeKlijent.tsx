@@ -167,6 +167,9 @@ export default function NabavkeKlijent({ zakljucano = false }: { zakljucano?: bo
           registar predloga, pa završene — ko dođe da vidi šta se nabavlja ne
           počinje od obrasca. */}
       {/* ── Tvoj predlog (čl. 9) ─────────────────────────────────────────── */}
+      {/* Kandidat Kola predlog ne podnosi (server ga odbija, čl. 4), pa mu se obrazac
+          ne prikazuje ispod „Nabavke koristi ko je u Kolu" (odluka vlasnika 05.12.2026). */}
+      {!zakljucano && (
       <Kartica as="section">
         <NaslovSekcije opis={t("predlog_opis")}>{t("predlog_naslov")}</NaslovSekcije>
 
@@ -213,6 +216,7 @@ export default function NabavkeKlijent({ zakljucano = false }: { zakljucano?: bo
         {greska && <Obavestenje vrsta="greska" className="mt-3">{greska}</Obavestenje>}
         {poruka && <Obavestenje vrsta="uspeh" className="mt-3">{poruka}</Obavestenje>}
       </Kartica>
+      )}
 
       {/* ── Registar predloga (čl. 10) ────────────────────────────────────── */}
       <Kartica as="section">
@@ -246,8 +250,9 @@ export default function NabavkeKlijent({ zakljucano = false }: { zakljucano?: bo
         <section className="space-y-2">
           <NaslovSekcije>{t("zavrsene_naslov")}</NaslovSekcije>
           {zavrsene.map((n) => (
-            <Kartica key={n.id} href={`/nabavke/${n.id}`} padding="sm" className="text-sm">
-              {n.naziv}
+            <Kartica key={n.id} href={`/nabavke/${n.id}`} padding="sm" className="flex items-center justify-between gap-3 text-sm">
+              <span>{n.naziv}</span>
+              <span aria-hidden="true" className="text-kolo-green-700">→</span>
             </Kartica>
           ))}
         </section>

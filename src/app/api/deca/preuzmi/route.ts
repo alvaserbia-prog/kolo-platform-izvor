@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { greska } from "@/lib/greska-api";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
+import { proveriDeoSistema } from "@/lib/protokol/drzava";
 import { rateLimit, klijentIP } from "@/lib/rate-limit";
 import { DecaGreska } from "@/lib/protokol/deca";
 import { parsirajDatumRodjenja, poziviZaEmail, preuzmiKodom } from "@/lib/protokol/deca-poziv";
@@ -33,6 +34,9 @@ export async function GET() {
 export async function POST(req: NextRequest) {
   const session = await getServerSession(authOptions);
   if (!session) return await greska("Nije prijavljen.", 401);
+  // Pravilnik čl. 53 st. 4: deo sistema koji licima van Srbije nije otvoren odbija server.
+  const zatvoreno = await proveriDeoSistema(session.user.id, "DECA");
+  if (zatvoreno) return zatvoreno;
 
   // Šest cifara je mali prostor — bez ograničenja bi se pogađao redom.
   const rl = rateLimit(`deca-preuzmi:${session.user.id}:${klijentIP(req)}`, 10, 60 * 60 * 1000);

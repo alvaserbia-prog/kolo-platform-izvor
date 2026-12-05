@@ -52,6 +52,7 @@ export default async function GazdinstvoPage({ params, searchParams }: Props) {
   const session = await sesija();
   if (session?.user.maloletan) redirect("/pocetna");
   const t = await getTranslations("gazdinstva");
+  const tPijaca = await getTranslations("pijaca");
 
   const g = await prisma.gazdinstvo.findUnique({
     where: { id },
@@ -100,7 +101,7 @@ export default async function GazdinstvoPage({ params, searchParams }: Props) {
       },
     },
     orderBy: { createdAt: "desc" },
-    select: { id: true, title: true, category: true, location: true, seller: { select: { pseudonim: true } } },
+    select: { id: true, title: true, category: true, location: true, seller: { select: { pseudonim: true, verified: true } } },
   });
 
   const javniClanovi = g.clanovi.filter((c) => c.status === (odobreno ? "ODOBREN" : "PRISTUPIO") || c.status === "ODOBREN");
@@ -214,6 +215,12 @@ export default async function GazdinstvoPage({ params, searchParams }: Props) {
                       {o.seller.pseudonim}
                       {o.location ? ` · ${o.location}` : ""}
                     </span>
+                    {/* Uslovi čl. 18 st. 2: oznaka svuda gde je oglas vidljiv. */}
+                    {!o.seller.verified && (
+                      <span className="mt-1 inline-block rounded-kontrola border border-kolo-border px-2 py-0.5 text-xs font-medium text-kolo-muted">
+                        {tPijaca("oznaka_neverifikovan")}
+                      </span>
+                    )}
                   </span>
                 </Kartica>
               </li>

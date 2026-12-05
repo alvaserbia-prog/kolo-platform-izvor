@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import "leaflet/dist/leaflet.css";
+import { dodajPodlogu } from "@/lib/mapa-podloga";
 import type { Map as LeafletMap, CircleMarker, LayerGroup } from "leaflet";
 
 export type TackaGazdinstva = {
@@ -81,10 +82,7 @@ export default function MapaGazdinstava({
           setZakljucana(false);
         });
       }
-      L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-        maxZoom: 18,
-        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
-      }).addTo(m);
+      dodajPodlogu(L, m);
       sloj.current = L.layerGroup().addTo(m);
       m.on("click", (e) => {
         onIzborRef.current?.({ lat: e.latlng.lat, lng: e.latlng.lng });

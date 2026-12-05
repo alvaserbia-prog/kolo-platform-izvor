@@ -17,6 +17,7 @@ import Kartica from "@/components/ui/Kartica";
 import NaslovStranice from "@/components/ui/NaslovStranice";
 import PraznoStanje from "@/components/ui/PraznoStanje";
 import Stranica from "@/components/ui/Stranica";
+import ZakljucanModul from "@/components/ui/ZakljucanModul";
 
 // Naslov kartice pregledača (iza „ — KOLO" iz korenskog šablona); tekst iz prevoda.
 export async function generateMetadata(): Promise<Metadata> {
@@ -26,6 +27,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function NadzorPage() {
   const t = await getTranslations("nadzor");
+  const tNav = await getTranslations("nav");
   const session = await getServerSession(authOptions);
   if (!session) redirect("/login");
 
@@ -36,7 +38,8 @@ export default async function NadzorPage() {
   if (!user || !mozeNadzor(user)) {
     return (
       <Stranica>
-        <NaslovStranice naslov={t("nema_ovlascenja_naslov")} opis={t("nema_ovlascenja_opis")} />
+        <NaslovStranice naslov={t("page_naslov")} />
+        <ZakljucanModul poruka={t("nema_ovlascenja_opis")} href="/zrno" dugme={tNav("zrno")} />
       </Stranica>
     );
   }
@@ -48,7 +51,15 @@ export default async function NadzorPage() {
 
   return (
     <Stranica>
-      <NaslovStranice naslov={t("page_naslov")} opis={t("page_opis")} />
+      {/* Kratak opis, ostatak iza „Saznaj više" (odluka vlasnika 05.12.2026). */}
+      <NaslovStranice naslov={t("page_naslov")} opis={t("page_opis_kratko")} />
+      <details className="group -mt-2 text-sm text-kolo-muted">
+        <summary className="inline-flex min-h-9 cursor-pointer list-none items-center gap-1 font-medium text-kolo-green-700 underline [&::-webkit-details-marker]:hidden">
+          {t("saznaj_vise")}
+          <span aria-hidden="true" className="transition-transform group-open:rotate-90">›</span>
+        </summary>
+        <p className="mt-1">{t("page_opis")}</p>
+      </details>
 
       {lista.length === 0 ? (
         <Kartica padding="nema">
