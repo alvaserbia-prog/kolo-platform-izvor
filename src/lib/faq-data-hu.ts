@@ -970,7 +970,7 @@ Az Alapítvány sem adó-, sem jogi tanácsot nem ad. Ha nyugdíjat vagy valamil
       {
         id: 77,
         pitanje: `Az Alapítvány a pénzmosás megelőzéséről szóló szabályok (AML/KYC) kötelezettje-e, és azonosítja-e az adományozókat?`,
-        odgovor: `Az Alapítvány nem pénzügyi intézmény, és nem kezeli a felhasználók pénzét — a POEN nem pénz, a felhasználók közötti csere pedig nem pénzforgalmi művelet. Tevékenysége szerint az Alapítvány nincs azon kötelezettek között, amelyeket a pénzmosás és a terrorizmus finanszírozása megelőzéséről szóló szabályok felsorolnak.
+        odgovor: `Az Alapítvány nem pénzügyi intézmény, és nem kezeli a felhasználók pénzét. A POEN nem pénz: nem vásárolható meg és nem váltható pénzre, a felhasználók közötti csere pedig nem pénzforgalmi művelet. Tevékenysége szerint az Alapítvány nincs azon kötelezettek között, amelyeket a pénzmosás és a terrorizmus finanszírozása megelőzéséről szóló szabályok felsorolnak.
 
 Az adományokat ettől függetlenül nem fogadjuk névtelenül. A banki rendszeren keresztül érkeznek — az Alapítvány számlájára történő átutalással —, olyan számláról, amelynek tulajdonosa azonosított, így a befizető azonosítását és a pénzeszközök eredetének ellenőrzését a bank végzi a saját szabályai szerint. A patrónusok jogi személyek és egyéni vállalkozók, akiket szerződés azonosít.
 

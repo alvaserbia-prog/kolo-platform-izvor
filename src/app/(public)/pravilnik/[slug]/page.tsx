@@ -114,9 +114,11 @@ const PRAVILNICI: Record<string, { fajl: string; verzija: string }> = {
   // i glasanje po kvadratnom korenu ne menja ni Gornje Kolo ni Upravni odbor.
   // 5.2.1 — čl. 31 st. 5: ime i prezime drugim korisnicima prikazuje se samo kada ga korisnik
   // sam izabere za prikaz na profilu, dok izbor ne povuče.
+  // 5.2.7 — čl. 2 st. 6 t. 9: značenje izraza „novac” (zakonsko sredstvo plaćanja i novčana
+  // sredstva), da „POEN nije novac” u svim aktima ima jedno značenje.
   "kolo-sistem": {
-    fajl: "Pravilnik_5_2_4.md",
-    verzija: "5.2.4",
+    fajl: "Pravilnik_5_2_7.md",
+    verzija: "5.2.7",
   },
   // 4.4.6 — čl. 12 st. 4 više ne prenosi nadležnost za opšte akte na Gornje Kolo
   // (akt nižeg ranga to ne može po sopstvenom čl. 8 st. 2); nov st. 6.

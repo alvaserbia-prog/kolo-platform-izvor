@@ -185,11 +185,11 @@ Ha az Alapítvány megszűnik, a közjó nem szűnik meg: a szoftver és a tarta
 
 # 5. POEN és ZRNO
 
-## A POEN bejegyzés, nem eszköz
+## A POEN bejegyzés a nyilvántartásban
 
 A POEN belső elszámolási egység: a Protokoll nyilvántartásában szereplő bejegyzés, amely a hozzájárulást és a közjóban való részvétel más formáit rögzíti. A POEN-nek nincs hordozója. Nem olyan tárgyként létezik, amelyet valaki birtokol és átad, hanem csak a Protokoll által vezetett nyilvántartás egy soraként.
 
-Hasznos megkülönböztetni az eszközt a nyilvántartástól. A pénznek, a tokennek vagy az ajándékkártyának olyan értéke van, amely velük együtt száll át. Az anyakönyv, a telekkönyvi lap vagy a jegyzőkönyv tényt rögzít, maguk azonban nem érték. A POEN a második fajtához tartozik: rögzíti, hogy a hozzájárulás megtörtént, maga a bejegyzés azonban nem kézről kézre átadott érték, és nem jövőbeli haszon ígérete; az átírás a nyilvántartást változtatja meg, nem eszközt ad át. A kölcsönös hitelhálózatok már megmutatták, hogy a csere nyilvántartáson keresztül, bankjegyek és egységek vásárlása nélkül is folyhat (Greco, 2009). A KOLO nyilvántartás, de abban különbözik a kölcsönös hiteltől, hogy a bejegyzés nem eladósodással keletkezik.
+A POEN-nel mérik és rögzítik a cserét a közösségben: amikor két felhasználó árut vagy szolgáltatást cserél, az egyik bejegyzése nő, a másiké csökken. A pénztől ellenőrizhető tulajdonságok különböztetik meg: nem vásárolható meg, nem váltható készpénzre, nem áll mögötte senkinek a kötelezettsége, és nem létezik a Protokoll nyilvántartásán kívül. Ezért a bejegyzés nem a felhasználó vagyona, és a rendszeren kívül nincs értéke. A kölcsönös hitelhálózatok már megmutatták, hogy a csere nyilvántartáson keresztül, bankjegyek és egységek vásárlása nélkül is folyhat (Greco, 2009). A KOLO nyilvántartás, de abban különbözik a kölcsönös hiteltől, hogy a bejegyzés nem eladósodással keletkezik.
 
 ## Hogyan keletkezik a POEN
 

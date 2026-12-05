@@ -977,7 +977,7 @@ Fondacija ne pruža poreski ni pravni savet. Ako primaš penziju ili neko socija
       {
         id: 77,
         pitanje: `Da li je Fondacija obveznik propisa o sprečavanju pranja novca (AML/KYC) i identifikuje li donatore?`,
-        odgovor: `Fondacija nije finansijska institucija i ne posluje novcem korisnika. POEN nije novac, a razmena među korisnicima nije platna transakcija. Po svojoj delatnosti Fondacija nije među obveznicima koje propisi o sprečavanju pranja novca i finansiranja terorizma nabrajaju.
+        odgovor: `Fondacija nije finansijska institucija i ne posluje novcem korisnika. POEN nije novac: ne kupuje se i ne može se unovčiti, a razmena među korisnicima nije platna transakcija. Po svojoj delatnosti Fondacija nije među obveznicima koje propisi o sprečavanju pranja novca i finansiranja terorizma nabrajaju.
 
 Donacije se ipak ne primaju anonimno. Primaju se kroz bankarski sistem (prenosom na račun Fondacije) sa računa čiji je vlasnik identifikovan, pa identifikaciju uplatioca i proveru porekla sredstava sprovodi banka po svojim propisima. Pokrovitelji su pravna lica i preduzetnici koji se identifikuju ugovorom.
 

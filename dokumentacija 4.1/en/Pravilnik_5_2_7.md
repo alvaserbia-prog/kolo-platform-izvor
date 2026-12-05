@@ -100,6 +100,8 @@
 
 8) **goods and services**: the Serbian original uses one term, „dobra“, which covers both merchandise (things) and services; where a provision concerns only things, the original says „roba“ (goods), and where it concerns only services, „usluge“ (services).
 
+9) **money**: legal tender and monetary funds: cash, funds on an account and electronic money.
+
 (7) Terms used in the masculine grammatical gender in the acts of the KOLO system apply equally to persons of male and female gender.
 
 (8) Terms not defined in this Article have the meaning established in the relevant articles of this Rulebook or in separate rulebooks.

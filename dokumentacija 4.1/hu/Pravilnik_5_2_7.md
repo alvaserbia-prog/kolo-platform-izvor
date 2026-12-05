@@ -100,6 +100,8 @@
 
 8) **javak és szolgáltatások**: a szerb eredeti egyetlen kifejezést használ – „dobra” –, amely az árukat (dolgokat) és a szolgáltatásokat egyaránt felöleli; ahol a rendelkezés csak dolgokra vonatkozik, az eredetiben „roba” (áru), ahol csak szolgáltatásokra, „usluge” (szolgáltatások) áll.
 
+9) **pénz**: a törvényes fizetőeszköz és a pénzeszközök: a készpénz, a számlán lévő pénzeszközök és az elektronikus pénz.
+
 (7) A KOLO rendszer aktusaiban használt kifejezések a férfiakra és a nőkre egyaránt vonatkoznak.
 
 (8) Az e cikkben nem meghatározott kifejezések e szabályzat megfelelő cikkeiben vagy a külön szabályzatokban megállapított jelentéssel bírnak.

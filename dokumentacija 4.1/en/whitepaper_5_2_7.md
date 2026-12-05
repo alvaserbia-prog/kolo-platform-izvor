@@ -185,11 +185,11 @@ If the Foundation ceases to exist, the common good does not cease: the software 
 
 # 5. POEN and ZRNO
 
-## POEN is a record, not a means
+## POEN is a record in the ledger
 
 POEN is an internal accounting unit: a record in the Protocol's ledger by which contribution and other forms of participation in the common good are recorded. POEN has no holder. It does not exist as an object that someone holds and hands over, but only as a line in the ledger kept by the Protocol.
 
-It is useful to distinguish a means from a ledger. Money, a token or a gift card have a value that is transferred with them. A civil register, a land-registry sheet or minutes record a fact, and are not themselves a value. POEN belongs to the second kind: it records that a contribution took place, but the record itself is neither a value handed from hand to hand nor a promise of future benefit; re-registration changes the ledger and does not hand over a means. Mutual credit networks have already shown that exchange can run through a ledger, without banknotes and without buying units (Greco, 2009). KOLO is a ledger, but differs from mutual credit in that a record does not arise through indebtedness.
+POEN is what exchange in the community is measured and recorded in: when two users exchange a good or a service, the record of one increases and the record of the other decreases. It differs from money in properties that can be checked: it is not bought, it cannot be cashed, no one's obligation stands behind it and it does not exist outside the Protocol's ledger. That is why the record is not the user's property and has no value outside the system. Mutual credit networks have already shown that exchange can run through a ledger, without banknotes and without buying units (Greco, 2009). KOLO is a ledger, but differs from mutual credit in that a record does not arise through indebtedness.
 
 ## How POEN arises
 

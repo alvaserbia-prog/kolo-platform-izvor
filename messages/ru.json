@@ -1431,11 +1431,11 @@
     },
     "whitepaper": {
       "naslov": "KOLO Whitepaper",
-      "ver": "5.2.4"
+      "ver": "5.2.7"
     },
     "pravilnik": {
       "naslov": "Регламенты системы КОЛО",
-      "ver": "5.2.4",
+      "ver": "5.2.7",
       "sviPravilnici": "← Все регламенты",
       "pravilnici": "Регламенты"
     },
@@ -1468,9 +1468,9 @@
     "meta_rizici_title": "Заявление о принятии рисков · КОЛО",
     "meta_rizici_desc": "Заявление о принятии рисков участия в системе КОЛО, версия 5.2.3",
     "meta_whitepaper_title": "Whitepaper · КОЛО",
-    "meta_whitepaper_desc": "KOLO Whitepaper, версия 5.2.4",
+    "meta_whitepaper_desc": "KOLO Whitepaper, версия 5.2.7",
     "meta_pravilnik_title": "Регламенты системы КОЛО · КОЛО",
-    "meta_pravilnik_desc": "Указатель регламентов системы КОЛО, версия 5.2.4",
+    "meta_pravilnik_desc": "Указатель регламентов системы КОЛО, версия 5.2.7",
     "rb": {
       "kolo-sistem": {
         "naziv": "Регламент о системе КОЛО",

@@ -183,11 +183,11 @@ Ako Fondacija prestane, zajedničko dobro ne prestaje: softver i sadržaj ostaju
 
 # 5. POEN i ZRNO
 
-## POEN je zapis, ne sredstvo
+## POEN je zapis u evidenciji
 
 POEN je interna obračunska jedinica: zapis u evidenciji Protokola kojim se beleži doprinos i drugi oblici učešća u zajedničkom dobru. POEN nema nosioca. Ne postoji kao predmet koji neko drži i predaje, nego samo kao red u evidenciji koju vodi Protokol.
 
-Korisno je razlikovati sredstvo od evidencije. Novac, token ili poklon kartica imaju vrednost koja se prenosi sa njima. Matična knjiga, katastarski list ili zapisnik beleže činjenicu, a sami nisu vrednost. POEN pripada drugoj vrsti: beleži da se doprinos dogodio, ali sam zapis nije vrednost koja se predaje iz ruke u ruku ni obećanje buduće koristi; prepis menja evidenciju, a ne predaje sredstvo. Mreže uzajamnog kredita već su pokazale da razmena može teći preko evidencije, bez novčanica i bez kupovine jedinica (Greco, 2009). KOLO je evidencija, ali se od uzajamnog kredita razlikuje po tome što zapis ne nastaje zaduženjem.
+POEN-om se razmena u zajednici meri i beleži: kad dva korisnika razmene dobro, zapis jednog se uvećava, a drugog umanjuje. Od novca ga razlikuju svojstva koja se mogu proveriti: ne kupuje se, ne može se unovčiti, iza njega ne stoji ničija obaveza i ne postoji van evidencije Protokola. Zato zapis nije imovina korisnika i nema vrednost van sistema. Mreže uzajamnog kredita već su pokazale da razmena može teći preko evidencije, bez novčanica i bez kupovine jedinica (Greco, 2009). KOLO je evidencija, ali se od uzajamnog kredita razlikuje po tome što zapis ne nastaje zaduženjem.
 
 ## Kako POEN nastaje
 

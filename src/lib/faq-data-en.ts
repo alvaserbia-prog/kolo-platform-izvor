@@ -962,7 +962,7 @@ The Foundation provides neither tax nor legal advice. If you receive a pension o
       {
         id: 77,
         pitanje: `Is the Foundation subject to anti-money-laundering rules (AML/KYC), and does it identify donors?`,
-        odgovor: `The Foundation is not a financial institution and does not handle users' money — POEN is not money, and an exchange between users is not a payment transaction. By its activity the Foundation is not among the obliged entities listed in the regulations on the prevention of money laundering and the financing of terrorism.
+        odgovor: `The Foundation is not a financial institution and does not handle users' money. POEN is not money: it is not bought and cannot be cashed, and an exchange between users is not a payment transaction. By its activity the Foundation is not among the obliged entities listed in the regulations on the prevention of money laundering and the financing of terrorism.
 
 Donations are nevertheless not accepted anonymously. They are received through the banking system — by transfer into the Foundation's account — from an account whose holder is identified, so the identification of the payer and the check on the origin of funds are carried out by the bank under its own rules. Sponsors are legal entities and sole traders identified by contract.
 

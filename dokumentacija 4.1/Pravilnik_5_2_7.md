@@ -98,6 +98,8 @@
 
 8) **dobra**: roba i usluge; kada se odredba odnosi samo na stvari, akt piše „roba“, a kada se odnosi samo na usluge, „usluge“.
 
+9) **novac**: zakonsko sredstvo plaćanja i novčana sredstva: gotov novac, sredstva na računu i elektronski novac.
+
 (7) Izrazi u aktima KOLO sistema upotrebljeni u muškom gramatičkom rodu odnose se podjednako na lica muškog i ženskog roda.
 
 (8) Izrazi koji nisu definisani ovim članom imaju značenje utvrđeno u odgovarajućim članovima ovog pravilnika ili u posebnim pravilnicima.
