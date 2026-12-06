@@ -47,7 +47,7 @@ import {
   UserStatus,
 } from "@/generated/prisma/client";
 import { obavesti } from "@/lib/notifikacije";
-import { razresiNaselje } from "@/lib/naselje";
+import { razresiMesto } from "@/lib/naselje";
 import { razlogProtivMesta } from "./drzava";
 import { istoIme, procitajImePrezime, PORUKA_DRUGO_IME } from "@/lib/identitet-pravila";
 import { upisiIdentitet } from "./identitet";
@@ -302,7 +302,7 @@ export async function posaljiZahtev(userId: string, unos: Omit<UnosZahteva, "mes
   if (osnov !== "ZAHTEV" && osnov !== "POTVRDA" && !(await osnoviZaSpisak(userId)).includes(osnov))
     throw new ZahtevGreska("Fondacija nije utvrdila osnov po kome bi došao na spisak. Pošalji zahtev za razgovor.", 403);
 
-  const mesto = unos.mesto === null || unos.mesto === undefined || unos.mesto === "" ? null : razresiNaselje(unos.mesto);
+  const mesto = unos.mesto === null || unos.mesto === undefined || unos.mesto === "" ? null : razresiMesto(unos.mesto);
   const provera = proveriZahtev({ ...unos, osnov, mesto });
   if (!provera.ok) throw new ZahtevGreska(provera.razlog, provera.status);
   // Mesto sa spiska postaje mesto naloga, a po njemu se čita država (Pravilnik čl. 53 st. 5).

@@ -10,7 +10,7 @@
 
 (3) Imperativni propisi o zaštiti potrošača i zaštiti slabije ugovorne strane primenjuju se neposredno i ostaju nedirnuti odredbama ovih Uslova.
 
-(4) Platforma je namenjena licima koja žive u Republici Srbiji i licima koja žive u državi kojoj je sistem otvoren odlukom iz člana 53 Pravilnika, u delovima sistema koje ta odluka odredi. Odluka se objavljuje na Platformi. Mesto se bira iz šifarnika naselja u Srbiji i u državi kojoj je sistem otvoren, donacije se primaju u dinarima, a Fondacija je registrovana u Srbiji. Prevodi Platforme i akata na druge jezike postoje radi pripadnika nacionalnih manjina i stranaca koji žive u Srbiji i radi lica koja žive u državi kojoj je sistem otvoren, a ne radi nuđenja usluga licima u ostalim državama.
+(4) Platforma je namenjena licima koja žive u Republici Srbiji i licima koja žive u državi kojoj je sistem otvoren odlukom iz člana 53 Pravilnika, u delovima sistema koje ta odluka odredi. Odluka se objavljuje na Platformi. Mesto se bira iz šifarnika naselja u Srbiji i u državi kojoj je sistem otvoren, a lice koje živi u državi čija naselja nisu u šifarniku bira državu sa spiska i upisuje mesto; donacije se primaju u dinarima, a Fondacija je registrovana u Srbiji. Prevodi Platforme i akata na druge jezike postoje radi pripadnika nacionalnih manjina i stranaca koji žive u Srbiji i radi lica koja žive u državi kojoj je sistem otvoren, a ne radi nuđenja usluga licima u ostalim državama.
 
 ### Član 2 — Pojmovi
 

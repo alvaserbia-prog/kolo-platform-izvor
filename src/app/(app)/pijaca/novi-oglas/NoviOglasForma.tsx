@@ -10,7 +10,7 @@ import { MAX_MESTA_OGLASA } from "@/lib/mesta-pravila";
 import CenaUnos from "@/components/CenaUnos";
 import { KATEGORIJE, kategorijaEmoji, kategorijaKljuc } from "@/lib/kategorije";
 import { MAX_CENA_TEKST, parsirajCenu, type CenaParseRezultat, type CenaTip } from "@/lib/cena-oglas";
-import { razresiNaselje } from "@/lib/naselje";
+import { razresiMesto } from "@/lib/naselje";
 import { IZNOS, oglasIspunjavaMinimum } from "@/lib/doprinos-pravila";
 import {
   MAX_SLIKA,
@@ -308,7 +308,7 @@ export default function NoviOglasForma({
 
   const mestoTekst = location.trim();
   // Mesto se šalje u kanonskom obliku iz šifarnika — isto ga razrešava i server.
-  const mesto = mestoTekst ? razresiNaselje(mestoTekst) : null;
+  const mesto = mestoTekst ? razresiMesto(mestoTekst) : null;
 
   /**
    * Sve greške odjednom, redom polja na stranici. Sadržinski minimum (naslov,
@@ -325,7 +325,7 @@ export default function NoviOglasForma({
     // Ista rečenica kao uz polje (`LokacijaSearch`) i sa servera (PORUKA_MESTO_IZ_SPISKA).
     if (mestoTekst && !mesto) g.mesto = tc("mesto_iz_spiska");
     else if (!verifikovan && !mesto) g.mesto = t("fali_mesto");
-    if (mesto && dodatnaMesta.some((m) => m.trim() && !razresiNaselje(m))) g.dodatnaMesta = tc("mesto_iz_spiska");
+    if (mesto && dodatnaMesta.some((m) => m.trim() && !razresiMesto(m))) g.dodatnaMesta = tc("mesto_iz_spiska");
     if (!verifikovan && slike.length === 0) g.slike = t("fali_slika");
     return { g, cena };
   }
@@ -760,6 +760,8 @@ export default function NoviOglasForma({
             greska={greske.mesto}
           >
             <LokacijaSearch
+              vanSrbije
+              oznakaVanSrbije={tc("mesto_van_srbije_oglas")}
               id={ID_POLJA.mesto}
               value={location}
               onChange={(v) => { setLocation(v); ocisti("mesto", "dodatnaMesta"); }}

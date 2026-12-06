@@ -44,7 +44,7 @@
 
 (2) Statusi korisnika (kandidat Kola, gost Kola, član Kola i čuvar Kola) i položaj maloletnog korisnika utvrđeni su članovima 2, 28 i 52 Pravilnika o KOLO sistemu. Od statusa zavisi šta korisnik vidi o drugima (Glava III).
 
-(3) Platforma je namenjena licima koja žive u Republici Srbiji i licima koja žive u državi kojoj je sistem otvoren odlukom iz člana 53 Pravilnika o KOLO sistemu, u delovima sistema koje ta odluka odredi: mesto se bira iz šifarnika naselja u Srbiji i u toj državi, donacije se primaju u dinarima, a Fondacija je registrovana u Srbiji. Prevodi Platforme i akata postoje radi pripadnika nacionalnih manjina i stranaca koji žive u Srbiji i radi lica koja žive u državi kojoj je sistem otvoren, a ne radi nuđenja usluga licima u ostalim državama. Obrada se vrši po ZZPL-u.
+(3) Platforma je namenjena licima koja žive u Republici Srbiji i licima koja žive u državi kojoj je sistem otvoren odlukom iz člana 53 Pravilnika o KOLO sistemu, u delovima sistema koje ta odluka odredi: mesto se bira iz šifarnika naselja u Srbiji i u toj državi, a lice koje živi u državi čija naselja nisu u šifarniku bira državu sa spiska i upisuje mesto; donacije se primaju u dinarima, a Fondacija je registrovana u Srbiji. Prevodi Platforme i akata postoje radi pripadnika nacionalnih manjina i stranaca koji žive u Srbiji i radi lica koja žive u državi kojoj je sistem otvoren, a ne radi nuđenja usluga licima u ostalim državama. Obrada se vrši po ZZPL-u, a za lica koja žive u državi članici Evropske unije i po Opštoj uredbi o zaštiti podataka (Uredba (EU) 2016/679), u meri u kojoj se na tu obradu primenjuje; prava iz člana 43 ta lica ostvaruju na isti način i na istoj adresi.
 
 (4) Podaci lica koje živi u državi kojoj je sistem otvoren prikupljaju se neposredno od tog lica i obrađuju u iste svrhe, na isti način i kod istih obrađivača kao podaci lica koje živi u Republici Srbiji. To lice ostvaruje prava iz člana 43 na isti način i na istoj adresi.
 
@@ -170,7 +170,7 @@
 
 ### Član 12 — Oglasi
 
-(1) Oglas sadrži pseudonim oglašivača, naslov i opis dobra, kategoriju, iznos, mesto (naselje iz šifarnika), fotografije koje oglašivač sam prilaže i, po izboru oglašivača, broj telefona. Oglas kandidata Kola nosi oznaku da oglašivač nije u Kolu.
+(1) Oglas sadrži pseudonim oglašivača, naslov i opis dobra, kategoriju, iznos, mesto (naselje iz šifarnika, odnosno mesto i država koje upisuje lice koje živi u državi čija naselja nisu u šifarniku), fotografije koje oglašivač sam prilaže i, po izboru oglašivača, broj telefona. Oglas kandidata Kola nosi oznaku da oglašivač nije u Kolu.
 
 (2) Oglas je javan: vide ga svi posetioci Platforme, uključujući neprijavljena lica, i indeksiraju ga pretraživači. Broj telefona oglašivača dostupan je samo učesnicima.
 
@@ -686,7 +686,7 @@
 
 (3) Ako smatrate da je obrada Vaših podataka nezakonita, možete podneti pritužbu Povereniku, Bulevar kralja Aleksandra 15, Beograd, www.poverenik.rs.
 
-(4) Ako živite u državi kojoj je sistem otvoren odlukom iz člana 53 Pravilnika o KOLO sistemu, možete se obratiti i organu nadležnom za zaštitu podataka o ličnosti u toj državi; u Bosni i Hercegovini to je Agencija za zaštitu ličnih podataka u Bosni i Hercegovini, www.azlp.ba.
+(4) Ako živite u državi kojoj je sistem otvoren odlukom iz člana 53 Pravilnika o KOLO sistemu, možete se obratiti i organu nadležnom za zaštitu podataka o ličnosti u toj državi; u Bosni i Hercegovini to je Agencija za zaštitu ličnih podataka u Bosni i Hercegovini, www.azlp.ba. Ako živite u državi članici Evropske unije, pritužbu možete podneti i nadzornom organu za zaštitu podataka o ličnosti u toj državi.
 
 ## XI — Bezbednost i procena uticaja
 

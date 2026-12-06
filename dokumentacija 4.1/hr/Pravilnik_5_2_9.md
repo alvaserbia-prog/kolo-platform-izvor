@@ -718,6 +718,8 @@ Gornje Kolo posebno je tijelo Zaklade koje se obrazuje ovim pravilnikom, na teme
 
 (6) Odluka se objavljuje na platformi prije početka primjene.
 
+(7) Odlukom se sustav može otvoriti i osobama koje žive u svim državama za koje posebna odluka nije donesena, u istim dijelovima sustava za sve te države. Pravna analiza iz stavka 3. tada se odnosi osobito na propise Europske unije o zaštiti osobnih podataka. Osoba koja živi u državi čija naselja nisu u šifrarniku naselja Platforme navodi u svom računu državu i mjesto.
+
 ## X — Zaštita osobnih podataka
 
 ### Članak 54. — Pseudonimnost

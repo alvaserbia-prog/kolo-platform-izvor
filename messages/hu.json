@@ -315,6 +315,15 @@
     "detalji": "Részletek →",
     "pretrazi_clanove": "Felhasználók keresése…",
     "mesto_iz_spiska": "Válassz egy települést a felkínált listából — csak egy helyet adj meg.",
+    "zivim_van_srbije": "Szerbián kívül élek",
+    "mesto_van_srbije_oglas": "A helység Szerbián kívül van",
+    "van_srbije_bih": "Bosznia-Hercegovinai helység esetén ezt ne jelöld be, hanem válaszd ki a fenti listából.",
+    "van_srbije_napomena": "Válaszd ki az államot, és írd be a helységet. A Szerbián kívüli helység nem jelenik meg a térképen. Számodra nyitva állnak a hirdetések és a csere, a Beszélgető és az üzenetek és az ismeretségek, a rendszer többi része egyelőre nem nyílt meg.",
+    "drzava_label": "Állam",
+    "drzava_izaberi": "Válassz államot",
+    "mesto_van_srbije_label": "Helység",
+    "mesto_van_srbije_primer": "pl. München",
+    "mesto_van_srbije_greska": "Válaszd ki az államot, és írd be a helység nevét, 2–60 betű, zárójel nélkül.",
     "kako_u_kolo": "Hogyan kerülök be a Kolóba",
     "poen_n": "{n, plural, other {# POEN}}",
     "poen_jedinica": "{n, plural, one {POEN} other {POEN}}",
@@ -1416,11 +1425,11 @@
     "otvoriDokument": "Dokumentum megnyitása →",
     "uslovi": {
       "naslov": "A KOLO platform felhasználási feltételei",
-      "ver": "5.2.8"
+      "ver": "5.2.9"
     },
     "privatnost": {
       "naslov": "A KOLO platform adatvédelmi szabályzata",
-      "ver": "5.2.8"
+      "ver": "5.2.9"
     },
     "statut": {
       "naslov": "A KOLO Alapítvány alapszabálya",
@@ -1428,11 +1437,11 @@
     },
     "dpia": {
       "naslov": "DPIA — Adatvédelmi hatásvizsgálat",
-      "ver": "5.2.8"
+      "ver": "5.2.9"
     },
     "radnjeObrade": {
       "naslov": "Adatkezelési tevékenységek nyilvántartása",
-      "ver": "5.2.5"
+      "ver": "5.2.9"
     },
     "rizici": {
       "naslov": "Kockázatvállalási nyilatkozat",
@@ -1440,11 +1449,11 @@
     },
     "whitepaper": {
       "naslov": "KOLO Whitepaper",
-      "ver": "5.2.8"
+      "ver": "5.2.9"
     },
     "pravilnik": {
       "naslov": "KOLO rendszer szabályzatai",
-      "ver": "5.2.8",
+      "ver": "5.2.9",
       "sviPravilnici": "← Összes szabályzat",
       "pravilnici": "Szabályzatok"
     },
@@ -1465,21 +1474,21 @@
       "odluke": "Az Alapítvány határozatai"
     },
     "meta_uslovi_title": "Felhasználási feltételek · KOLO",
-    "meta_uslovi_desc": "A KOLO platform felhasználási feltételei, 5.2.8-as verzió",
+    "meta_uslovi_desc": "A KOLO platform felhasználási feltételei, 5.2.9-es verzió",
     "meta_privatnost_title": "Adatvédelmi szabályzat · KOLO",
-    "meta_privatnost_desc": "A KOLO platform adatvédelmi szabályzata, 5.2.8-as verzió",
+    "meta_privatnost_desc": "A KOLO platform adatvédelmi szabályzata, 5.2.9-es verzió",
     "meta_statut_title": "A KOLO Alapítvány alapszabálya · KOLO",
     "meta_statut_desc": "A KOLO Alapítvány alapszabálya, 4.1-es verzió",
     "meta_dpia_title": "DPIA · KOLO",
-    "meta_dpia_desc": "Adatvédelmi hatásvizsgálat, 5.2.8-as verzió",
+    "meta_dpia_desc": "Adatvédelmi hatásvizsgálat, 5.2.9-es verzió",
     "meta_radnje_title": "Adatkezelési tevékenységek nyilvántartása · KOLO",
-    "meta_radnje_desc": "Személyes adatok kezelési tevékenységeinek nyilvántartása, 5.2.5-es verzió",
+    "meta_radnje_desc": "Személyes adatok kezelési tevékenységeinek nyilvántartása, 5.2.9-es verzió",
     "meta_rizici_title": "Kockázatvállalási nyilatkozat · KOLO",
     "meta_rizici_desc": "A KOLO rendszerben való részvétel kockázatainak elfogadásáról szóló nyilatkozat, 5.2.3-ös verzió",
     "meta_whitepaper_title": "Whitepaper · KOLO",
-    "meta_whitepaper_desc": "KOLO Whitepaper, 5.2.8-as verzió",
+    "meta_whitepaper_desc": "KOLO Whitepaper, 5.2.9-es verzió",
     "meta_pravilnik_title": "KOLO rendszer szabályzatai · KOLO",
-    "meta_pravilnik_desc": "A KOLO rendszer szabályzatainak indexe, 5.2.8-as verzió",
+    "meta_pravilnik_desc": "A KOLO rendszer szabályzatainak indexe, 5.2.9-es verzió",
     "rb": {
       "kolo-sistem": {
         "naziv": "Szabályzat a KOLO rendszerről",
@@ -3975,7 +3984,9 @@
     "oglas_nije_objavljen_zbog_greske_na_nasoj_strani_pokusaj_ponovo_za_koji_minut": "A hirdetés a mi hibánkból nem jelent meg. Próbáld újra egy perc múlva.",
     "iznos_moze_biti_najvise_1_000_000_000": "Az összeg legfeljebb 1.000.000.000 lehet.",
     "ovaj_deo_sistema_jos_nije_otvoren_za_ljude_koji_zive_u_bosni_i_hercegovini": "A rendszernek ez a része még nem nyílt meg a Bosznia-Hercegovinában élők számára.",
-    "nalozi_dece_jos_nisu_otvoreni_za_ljude_koji_zive_u_bosni_i_hercegovini_pa_se_uz_": "A gyermekfiókok még nem nyíltak meg a Bosznia-Hercegovinában élők számára, ezért ehhez a fiókhoz nem adható meg település ebben az országban."
+    "nalozi_dece_jos_nisu_otvoreni_za_ljude_koji_zive_u_bosni_i_hercegovini_pa_se_uz_": "A gyermekfiókok még nem nyíltak meg a Bosznia-Hercegovinában élők számára, ezért ehhez a fiókhoz nem adható meg település ebben az országban.",
+    "ovaj_deo_sistema_jos_nije_otvoren_za_ljude_koji_zive_van_srbije": "A rendszernek ez a része még nem nyílt meg a Szerbián kívül élők számára.",
+    "nalozi_dece_jos_nisu_otvoreni_za_ljude_koji_zive_van_srbije_pa_se_uz_ovaj_nalog_": "A gyermekfiókok még nem nyíltak meg a Szerbián kívül élők számára, ezért ehhez a fiókhoz nem adható meg Szerbián kívüli helység."
   },
   "deca": {
     "zahtevi_fali_izjava": "A megerősítéshez jelöld be a gomb feletti nyilatkozatot.",
@@ -5132,6 +5143,8 @@
   },
   "drzava": {
     "nije_otvoreno_bih": "A rendszernek ez a része még nem nyílt meg a Bosznia-Hercegovinában élők számára.",
-    "sta_je_otvoreno": "Számodra nyitva állnak a hirdetések és a csere, a Beszélgető és az üzenetek, az ismeretségek és a gazdaságok."
+    "sta_je_otvoreno": "Számodra nyitva állnak a hirdetések és a csere, a Beszélgető és az üzenetek, az ismeretségek és a gazdaságok.",
+    "nije_otvoreno_ostale": "A rendszernek ez a része még nem nyílt meg a Szerbián kívül élők számára.",
+    "sta_je_otvoreno_ostale": "Számodra nyitva állnak a hirdetések és a csere, a Beszélgető és az üzenetek és az ismeretségek."
   }
 }

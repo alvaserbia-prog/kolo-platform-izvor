@@ -270,7 +270,7 @@ export default function RegistracijaPage() {
 
           {/* Mesto (opciono) */}
           <Polje oznaka={t("mesto")} opciono={t("opciono")} pomoc={t("mesto_opis")}>
-            <LokacijaSearch value={mesto} onChange={setMesto} placeholder={t("mesto_primer")} />
+            <LokacijaSearch vanSrbije value={mesto} onChange={setMesto} placeholder={t("mesto_primer")} />
           </Polje>
 
           {/* Kvačice.

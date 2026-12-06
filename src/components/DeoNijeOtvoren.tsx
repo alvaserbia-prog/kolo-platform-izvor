@@ -2,6 +2,7 @@
 
 import { useTranslations } from "next-intl";
 import Obavestenje from "@/components/ui/Obavestenje";
+import type { Drzava } from "@/lib/drzava-pravila";
 
 /**
  * Napomena licu koje živi u državi kojoj je sistem otvoren samo delom (Pravilnik o KOLO
@@ -11,11 +12,12 @@ import Obavestenje from "@/components/ui/Obavestenje";
  * 🔴 Ovo je samo objašnjenje: radnju odbija server (`proveriDeoSistema`). Tekst ne
  * obećava rok otvaranja — deo se otvara novom odlukom (brana `drzava-izvor.test.ts`).
  */
-export default function DeoNijeOtvoren() {
+export default function DeoNijeOtvoren({ drzava }: { drzava?: Drzava }) {
   const t = useTranslations("drzava");
+  const ostale = drzava === "OSTALE";
   return (
-    <Obavestenje className="mb-4 max-w-uska" naslov={t("nije_otvoreno_bih")}>
-      <p>{t("sta_je_otvoreno")}</p>
+    <Obavestenje className="mb-4 max-w-uska" naslov={t(ostale ? "nije_otvoreno_ostale" : "nije_otvoreno_bih")}>
+      <p>{t(ostale ? "sta_je_otvoreno_ostale" : "sta_je_otvoreno")}</p>
     </Obavestenje>
   );
 }

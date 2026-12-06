@@ -12,7 +12,7 @@
 
 (3) Prisilni propisi o zaštiti potrošača i zaštiti slabije ugovorne strane primjenjuju se neposredno i ostaju nedirnuti odredbama ovih Uvjeta.
 
-(4) Platforma je namijenjena osobama koje žive u Republici Srbiji i osobama koje žive u državi kojoj je sustav otvoren odlukom iz članka 53. Pravilnika, u dijelovima sustava koje ta odluka odredi. Odluka se objavljuje na Platformi. Mjesto se bira iz šifrarnika naselja u Srbiji i u državi kojoj je sustav otvoren, donacije se primaju u dinarima, a Zaklada je registrirana u Srbiji. Prijevodi Platforme i akata na druge jezike postoje radi pripadnika nacionalnih manjina i stranaca koji žive u Srbiji i radi osoba koje žive u državi kojoj je sustav otvoren, a ne radi nuđenja usluga osobama u ostalim državama.
+(4) Platforma je namijenjena osobama koje žive u Republici Srbiji i osobama koje žive u državi kojoj je sustav otvoren odlukom iz članka 53. Pravilnika, u dijelovima sustava koje ta odluka odredi. Odluka se objavljuje na Platformi. Mjesto se bira iz šifrarnika naselja u Srbiji i u državi kojoj je sustav otvoren, a osoba koja živi u državi čija naselja nisu u šifrarniku bira državu s popisa i upisuje mjesto; donacije se primaju u dinarima, a Zaklada je registrirana u Srbiji. Prijevodi Platforme i akata na druge jezike postoje radi pripadnika nacionalnih manjina i stranaca koji žive u Srbiji i radi osoba koje žive u državi kojoj je sustav otvoren, a ne radi nuđenja usluga osobama u ostalim državama.
 
 ### Članak 2. — Pojmovi
 

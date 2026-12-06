@@ -4,7 +4,7 @@ import bcrypt from "bcryptjs";
 import { prisma } from "@/lib/prisma";
 import { WalletType } from "@/generated/prisma/client";
 import { normalizujEmail, validanEmail, validanPseudonim, PSEUDONIM_PRAVILO } from "@/lib/validacija";
-import { razresiNaselje, PORUKA_MESTO_IZ_SPISKA } from "@/lib/naselje";
+import { razresiMesto, PORUKA_MESTO_IZ_SPISKA } from "@/lib/naselje";
 import { poljaPseudonima, porukaZauzeca, proveriZauzece } from "@/lib/pseudonim";
 import { rateLimit, klijentIP } from "@/lib/rate-limit";
 import { obavestiAdmineNoviKorisnik } from "@/lib/notifikacije";
@@ -78,7 +78,7 @@ export async function POST(req: NextRequest) {
     // ni sa koordinatama za udaljenost. Upisuje se kanonski naziv.
     let mesto: string | null = null;
     if (location) {
-      mesto = razresiNaselje(location);
+      mesto = razresiMesto(location);
       if (!mesto) return await greska(PORUKA_MESTO_IZ_SPISKA, 400);
     }
 

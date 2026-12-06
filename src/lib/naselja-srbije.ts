@@ -1,4 +1,7 @@
-// Naselja Republike Srbije — popis 2022, bez KiM
+// Naselja Republike Srbije — popis 2022 (bez KiM), uz blok škola iz JISP-a, i naselja
+// Autonomne pokrajine Kosovo i Metohija iz `naselja-kim.ts` (odluka vlasnika 05.12.2026).
+import { NASELJA_KIM } from "./naselja-kim";
+
 // Organizovano po opštinama radi lakšeg održavanja
 const RAW: string[] = [
   // ── BEOGRAD ──────────────────────────────────────────────────────────────
@@ -990,7 +993,10 @@ const RAW: string[] = [
   "Štubik", "Žabare", "Žbevac", "Žerovnica", "Žitkovac", "Žitni Potok", "Preoce", "Stanišor", "Žiča",
 ];
 
+const poAbecedi = (a: string, b: string) => a.localeCompare(b, "sr-Latn", { sensitivity: "base" });
+
+/** Popisni spisak sa blokom škola, bez naselja iz `naselja-kim.ts` — ulaz generatora te liste. */
+export const NASELJA_SRBIJE_POPIS: string[] = [...new Set(RAW)].sort(poAbecedi);
+
 // Dedupliciraj i sortiraj po abecedi (srpska latinica)
-export const NASELJA_SRBIJE: string[] = [...new Set(RAW)].sort((a, b) =>
-  a.localeCompare(b, "sr-Latn", { sensitivity: "base" })
-);
+export const NASELJA_SRBIJE: string[] = [...new Set([...RAW, ...NASELJA_KIM])].sort(poAbecedi);

@@ -128,7 +128,7 @@ U kolonama „Primaoci / obrađivači“ i „Prenos u treću zemlju“ navodi s
 | **Svrha obrade** | Objavljivanje ponude i potražnje radi razmene dobara na Pijaci i uspostavljanje kontakta povodom oglasa. |
 | --- | --- |
 | **Kategorije lica** | Korisnici koji objavljuju oglas. |
-| **Kategorije podataka** | Pseudonim oglašivača, vrsta oglasa, naslov i opis dobra, kategorija, iznos ili „po dogovoru“, mesto (naselje iz šifarnika), fotografije koje korisnik prilaže i, po izboru, broj telefona; oznaka da oglašivač nije u Kolu. |
+| **Kategorije podataka** | Pseudonim oglašivača, vrsta oglasa, naslov i opis dobra, kategorija, iznos ili „po dogovoru“, mesto (naselje iz šifarnika, odnosno mesto i država koje upisuje lice koje živi u državi čija naselja nisu u šifarniku), fotografije koje korisnik prilaže i, po izboru, broj telefona; oznaka da oglašivač nije u Kolu. |
 | **Pravni osnov** | Pristanak (član 12 stav 1 tačka 1 ZZPL-a), dat objavom oglasa, uz upozorenje da je oglas javno vidljiv. Povlači se uklanjanjem oglasa, bez posledica po status. |
 | **Primaoci / obrađivači** | Infrastruktura; fotografije kod Cloudflare, Inc. (Cloudflare R2). Oglas je javno dostupan, i neprijavljenim licima, i indeksiraju ga pretraživači. Broj telefona dostupan je samo učesnicima. Oglas maloletnog korisnika prikazuje se samo onima kojima je dostupan po Pravilniku o učešću dece. |
 | **Prenos u treću zemlju** | Fotografije (Cloudflare R2). |

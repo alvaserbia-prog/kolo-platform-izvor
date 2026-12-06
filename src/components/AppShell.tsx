@@ -132,7 +132,7 @@ export default function AppShell({ verified, isAdmin, jeNadzornik, children }: A
                 (64rem), a uska stoji uz levu ivicu okvira, pa se ivica sadržaja ne
                 pomera pri prelazu između stranica. Admin radi sa tabelama i nema okvir. */}
             <div className={pathname.startsWith("/admin") ? "" : "mx-auto w-full max-w-siroka"}>
-              {deoNijeOtvoren && <DeoNijeOtvoren />}
+              {deoNijeOtvoren && <DeoNijeOtvoren drzava={me?.drzava} />}
               {children}
             </div>
           </div>

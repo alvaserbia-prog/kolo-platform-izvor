@@ -718,6 +718,8 @@ The Upper Kolo is a special body of the Foundation established by this Rulebook,
 
 (6) The decision is published on the platform before it begins to apply.
 
+(7) A decision may also open the system to persons living in all states for which no separate decision has been adopted, in the same parts of the system for all those states. The legal analysis under paragraph 3 then concerns in particular the regulations of the European Union on personal data protection. A person living in a state whose settlements are not in the Platform's register of settlements states the country and the place in their account.
+
 ## X — Protection of Personal Data
 
 ### Article 54 — Pseudonymity

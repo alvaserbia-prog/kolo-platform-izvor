@@ -315,6 +315,15 @@
     "detalji": "Detalji →",
     "pretrazi_clanove": "Pretraži korisnike…",
     "mesto_iz_spiska": "Odaberi mjesto s ponuđenog popisa naselja, upiši samo jedno mjesto.",
+    "zivim_van_srbije": "Živim izvan Srbije",
+    "mesto_van_srbije_oglas": "Mjesto je izvan Srbije",
+    "van_srbije_bih": "Za mjesto u Bosni i Hercegovini ne označavaj ovo, nego ga odaberi s popisa iznad.",
+    "van_srbije_napomena": "Odaberi državu i upiši mjesto. Mjesto izvan Srbije ne prikazuje se na karti. Otvoreni su ti oglasi i razmjena, Pričaonica i poruke i poznanstva, a ostali dijelovi sustava zasad nisu otvoreni.",
+    "drzava_label": "Država",
+    "drzava_izaberi": "Odaberi državu",
+    "mesto_van_srbije_label": "Mjesto",
+    "mesto_van_srbije_primer": "npr. München",
+    "mesto_van_srbije_greska": "Odaberi državu i upiši naziv mjesta, od 2 do 60 slova, bez zagrada.",
     "kako_u_kolo": "Kako da uđem u Kolo",
     "poen_n": "{n, plural, one {# POEN} other {# POENA}}",
     "poen_jedinica": "{n, plural, one {POEN} few {POENA} other {POENA}}",
@@ -1416,11 +1425,11 @@
     "otvoriDokument": "Otvori dokument →",
     "uslovi": {
       "naslov": "Uvjeti korištenja KOLO platforme",
-      "ver": "5.2.8"
+      "ver": "5.2.9"
     },
     "privatnost": {
       "naslov": "Politika privatnosti KOLO platforme",
-      "ver": "5.2.8"
+      "ver": "5.2.9"
     },
     "statut": {
       "naslov": "Statut KOLO Zaklade",
@@ -1428,11 +1437,11 @@
     },
     "dpia": {
       "naslov": "DPIA. Procjena učinka na zaštitu osobnih podataka",
-      "ver": "5.2.8"
+      "ver": "5.2.9"
     },
     "radnjeObrade": {
       "naslov": "Registar radnji obrade osobnih podataka",
-      "ver": "5.2.5"
+      "ver": "5.2.9"
     },
     "rizici": {
       "naslov": "Izjava o prihvaćanju rizika",
@@ -1440,11 +1449,11 @@
     },
     "whitepaper": {
       "naslov": "KOLO Whitepaper",
-      "ver": "5.2.8"
+      "ver": "5.2.9"
     },
     "pravilnik": {
       "naslov": "Pravilnici KOLO sustava",
-      "ver": "5.2.8",
+      "ver": "5.2.9",
       "sviPravilnici": "← Svi pravilnici",
       "pravilnici": "Pravilnici"
     },
@@ -1465,21 +1474,21 @@
       "odluke": "Odluke Zaklade"
     },
     "meta_uslovi_title": "Uvjeti korištenja · KOLO",
-    "meta_uslovi_desc": "Uvjeti korištenja KOLO platforme, verzija 5.2.8",
+    "meta_uslovi_desc": "Uvjeti korištenja KOLO platforme, verzija 5.2.9",
     "meta_privatnost_title": "Politika privatnosti · KOLO",
-    "meta_privatnost_desc": "Politika privatnosti KOLO platforme, verzija 5.2.8",
+    "meta_privatnost_desc": "Politika privatnosti KOLO platforme, verzija 5.2.9",
     "meta_statut_title": "Statut KOLO Zaklade · KOLO",
     "meta_statut_desc": "Statut KOLO Zaklade, verzija 4.1",
     "meta_dpia_title": "DPIA · KOLO",
-    "meta_dpia_desc": "Procjena učinka na zaštitu osobnih podataka, verzija 5.2.8",
+    "meta_dpia_desc": "Procjena učinka na zaštitu osobnih podataka, verzija 5.2.9",
     "meta_radnje_title": "Registar radnji obrade · KOLO",
-    "meta_radnje_desc": "Registar radnji obrade osobnih podataka, verzija 5.2.5",
+    "meta_radnje_desc": "Registar radnji obrade osobnih podataka, verzija 5.2.9",
     "meta_rizici_title": "Izjava o prihvaćanju rizika · KOLO",
     "meta_rizici_desc": "Izjava o prihvaćanju rizika sudjelovanja u KOLO sustavu, verzija 5.2.3",
     "meta_whitepaper_title": "Whitepaper · KOLO",
-    "meta_whitepaper_desc": "KOLO Whitepaper, verzija 5.2.8",
+    "meta_whitepaper_desc": "KOLO Whitepaper, verzija 5.2.9",
     "meta_pravilnik_title": "Pravilnici KOLO sustava · KOLO",
-    "meta_pravilnik_desc": "Indeks pravilnika KOLO sustava, verzija 5.2.8",
+    "meta_pravilnik_desc": "Indeks pravilnika KOLO sustava, verzija 5.2.9",
     "rb": {
       "kolo-sistem": {
         "naziv": "Pravilnik o KOLO sustavu",
@@ -3975,7 +3984,9 @@
     "oglas_nije_objavljen_zbog_greske_na_nasoj_strani_pokusaj_ponovo_za_koji_minut": "Oglas nije objavljen zbog greške na našoj strani. Pokušaj ponovno za koju minutu.",
     "iznos_moze_biti_najvise_1_000_000_000": "Iznos može biti najviše 1.000.000.000.",
     "ovaj_deo_sistema_jos_nije_otvoren_za_ljude_koji_zive_u_bosni_i_hercegovini": "Ovaj dio sustava još nije otvoren za ljude koji žive u Bosni i Hercegovini.",
-    "nalozi_dece_jos_nisu_otvoreni_za_ljude_koji_zive_u_bosni_i_hercegovini_pa_se_uz_": "Računi djece još nisu otvoreni za ljude koji žive u Bosni i Hercegovini, pa se uz ovaj račun ne može upisati mjesto u toj državi."
+    "nalozi_dece_jos_nisu_otvoreni_za_ljude_koji_zive_u_bosni_i_hercegovini_pa_se_uz_": "Računi djece još nisu otvoreni za ljude koji žive u Bosni i Hercegovini, pa se uz ovaj račun ne može upisati mjesto u toj državi.",
+    "ovaj_deo_sistema_jos_nije_otvoren_za_ljude_koji_zive_van_srbije": "Ovaj dio sustava još nije otvoren za ljude koji žive izvan Srbije.",
+    "nalozi_dece_jos_nisu_otvoreni_za_ljude_koji_zive_van_srbije_pa_se_uz_ovaj_nalog_": "Računi djece još nisu otvoreni za ljude koji žive izvan Srbije, pa se uz ovaj račun ne može upisati mjesto izvan Srbije."
   },
   "deca": {
     "naslov": "Moja djeca",
@@ -5132,6 +5143,8 @@
   },
   "drzava": {
     "nije_otvoreno_bih": "Ovaj dio sustava još nije otvoren za ljude koji žive u Bosni i Hercegovini.",
-    "sta_je_otvoreno": "Otvoreni su ti oglasi i razmjena, Pričaonica i poruke, poznanstva i gospodarstva."
+    "sta_je_otvoreno": "Otvoreni su ti oglasi i razmjena, Pričaonica i poruke, poznanstva i gospodarstva.",
+    "nije_otvoreno_ostale": "Ovaj dio sustava još nije otvoren za ljude koji žive izvan Srbije.",
+    "sta_je_otvoreno_ostale": "Otvoreni su ti oglasi i razmjena, Pričaonica i poruke i poznanstva."
   }
 }

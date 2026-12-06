@@ -46,7 +46,7 @@
 
 (2) The statuses of users (Kolo candidate, Kolo guest, Kolo member and Kolo keeper) and the position of a minor user are established by Articles 2, 28 and 52 of the Rulebook on the KOLO System. What a user sees about others depends on their status (Chapter III).
 
-(3) The Platform is intended for persons living in the Republic of Serbia and for persons living in a state to which the system has been opened by a decision under Article 53 of the Rulebook on the KOLO System, in the parts of the system determined by that decision: the place is selected from the register of settlements in Serbia and in that state, donations are received in dinars, and the Foundation is registered in Serbia. Translations of the Platform and of the acts exist for members of national minorities and foreigners living in Serbia and for persons living in a state to which the system has been opened, and not for offering services to persons in the remaining states. Processing is carried out under the LPDP.
+(3) The Platform is intended for persons living in the Republic of Serbia and for persons living in a state to which the system has been opened by a decision under Article 53 of the Rulebook on the KOLO System, in the parts of the system determined by that decision: the place is selected from the register of settlements in Serbia and in that state, and a person living in a state whose settlements are not in the register selects the country from a list and enters the place; donations are received in dinars, and the Foundation is registered in Serbia. Translations of the Platform and of the acts exist for members of national minorities and foreigners living in Serbia and for persons living in a state to which the system has been opened, and not for offering services to persons in the remaining states. Processing is carried out under the LPDP and, for persons living in a member state of the European Union, also under the General Data Protection Regulation (Regulation (EU) 2016/679), to the extent that it applies to that processing; those persons exercise the rights under Article 43 in the same manner and at the same address.
 
 (4) The data of a person living in a state to which the system has been opened are collected directly from that person and processed for the same purposes, in the same manner and with the same processors as the data of a person living in the Republic of Serbia. That person exercises the rights under Article 43 in the same manner and at the same address.
 
@@ -172,7 +172,7 @@
 
 ### Article 12 — Listings
 
-(1) A listing contains the advertiser's pseudonym, the title and description of the good or service, the category, the amount, the place (a settlement from the register), photographs the advertiser attaches themselves and, at the advertiser's choice, a telephone number. A listing by a Kolo candidate carries a mark that the advertiser is not in the Kolo.
+(1) A listing contains the advertiser's pseudonym, the title and description of the good or service, the category, the amount, the place (a settlement from the register, or the place and country entered by a person living in a state whose settlements are not in the register), photographs the advertiser attaches themselves and, at the advertiser's choice, a telephone number. A listing by a Kolo candidate carries a mark that the advertiser is not in the Kolo.
 
 (2) A listing is public: it is seen by all visitors of the Platform, including persons who are not signed in, and it is indexed by search engines. The advertiser's telephone number is accessible only to participants.
 
@@ -688,7 +688,7 @@
 
 (3) If you consider that the processing of your data is unlawful, you may lodge a complaint with the Commissioner, Bulevar kralja Aleksandra 15, Belgrade, www.poverenik.rs.
 
-(4) If you live in a state to which the system has been opened by a decision under Article 53 of the Rulebook on the KOLO System, you may also turn to the authority competent for personal data protection in that state; in Bosnia and Herzegovina this is the Personal Data Protection Agency in Bosnia and Herzegovina, www.azlp.ba.
+(4) If you live in a state to which the system has been opened by a decision under Article 53 of the Rulebook on the KOLO System, you may also turn to the authority competent for personal data protection in that state; in Bosnia and Herzegovina this is the Personal Data Protection Agency in Bosnia and Herzegovina, www.azlp.ba. If you live in a member state of the European Union, you may also lodge a complaint with the personal data protection supervisory authority in that state.
 
 ## XI — Security and Impact Assessment
 

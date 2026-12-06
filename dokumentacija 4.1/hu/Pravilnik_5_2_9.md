@@ -718,6 +718,8 @@ A Felső Kolo az Alapítvány külön testülete, amelyet e szabályzat hoz lét
 
 (6) A határozatot az alkalmazás megkezdése előtt közzé kell tenni a platformon.
 
+(7) Határozattal a rendszer megnyitható mindazon államokban élő személyek előtt is, amelyekre vonatkozóan külön határozatot nem hoztak, a rendszer valamennyi ilyen államra nézve azonos részeiben. A (3) bekezdés szerinti jogi elemzés ekkor különösen az Európai Unió személyes adatok védelmére vonatkozó jogszabályaira terjed ki. Az a személy, aki olyan államban él, amelynek települései nem szerepelnek a Platform településjegyzékében, a fiókjában megadja az államot és a helységet.
+
 ## X — A személyes adatok védelme
 
 ### 54. cikk — Álnevesség

@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { greska } from "@/lib/greska-api";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
+import { proveriDeoSistema } from "@/lib/protokol/drzava";
 import { gazdinstvaZaMapu, prijaviGazdinstvo, GazdinstvoGreska } from "@/lib/protokol/gazdinstvo";
 
 /**
@@ -16,6 +17,8 @@ export async function GET() {
 export async function POST(req: Request) {
   const session = await getServerSession(authOptions);
   if (!session) return await greska("Nije prijavljen.", 401);
+  const zatvoreno = await proveriDeoSistema(session.user.id, "GAZDINSTVA");
+  if (zatvoreno) return zatvoreno;
   const body = await req.json().catch(() => null);
   if (!body || typeof body !== "object") return await greska("Neispravan zahtev.", 400);
   try {

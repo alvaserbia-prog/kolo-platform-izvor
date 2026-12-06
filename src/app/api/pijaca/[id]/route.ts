@@ -7,7 +7,7 @@ import { prisma } from "@/lib/prisma";
 import { sacuvajNaR2, obrisiSaR2, r2Konfigurisan } from "@/lib/skladiste";
 import { MAX_PO_SLICI, MAX_SLIKA } from "@/lib/slika-upload";
 import { parsirajCenu } from "@/lib/cena-oglas";
-import { razresiNaselje, PORUKA_MESTO_IZ_SPISKA } from "@/lib/naselje";
+import { razresiMesto, PORUKA_MESTO_IZ_SPISKA } from "@/lib/naselje";
 import { MAX_MESTA_OGLASA, procitajDodatnaMesta } from "@/lib/mesta-pravila";
 import { oglasIspunjavaMinimum, smeDaPostaviOglas, zabeleziDoprinos } from "@/lib/protokol/doprinos-sadrzaju";
 import {
@@ -176,13 +176,13 @@ export async function PATCH(
     // cene ili slika ne padne zbog stare lokacije.
     let mesto: string | null = null;
     if (location) {
-      mesto = location === listing.location ? location : razresiNaselje(location);
+      mesto = location === listing.location ? location : razresiMesto(location);
       if (!mesto) return await greska(PORUKA_MESTO_IZ_SPISKA, 400);
     }
     // Dodatna mesta se menjaju samo kad ih obrazac šalje (oznaka „dodatnaMestaPoslato").
     let dodatnaMesta: string[] | undefined;
     if (fd.has("dodatnaMestaPoslato")) {
-      const d = procitajDodatnaMesta(fd.getAll("dodatnoMesto"), mesto, MAX_MESTA_OGLASA, razresiNaselje);
+      const d = procitajDodatnaMesta(fd.getAll("dodatnoMesto"), mesto, MAX_MESTA_OGLASA, razresiMesto);
       if (!d) return await greska(PORUKA_MESTO_IZ_SPISKA, 400);
       if (!mesto && d.length > 0) return await greska("Prvo izaberi glavno mesto oglasa.", 400);
       dodatnaMesta = d;

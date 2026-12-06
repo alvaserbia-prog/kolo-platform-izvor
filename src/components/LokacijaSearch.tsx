@@ -2,8 +2,13 @@
 
 import { useState, useRef, useEffect } from "react";
 import { useTranslations } from "next-intl";
-import { SVA_NASELJA, normalizujNaselje as normalizuj, razresiNaselje, razresiNaseljeUSrbiji } from "@/lib/naselje";
+import { SVA_NASELJA, MAX_MESTO_VAN_SRBIJE, normalizujNaselje as normalizuj, razresiMestoVanSrbije, razresiNaselje, razresiNaseljeUSrbiji } from "@/lib/naselje";
 import { NASELJA_SRBIJE } from "@/lib/naselja-srbije";
+import { DRZAVE_SVETA } from "@/lib/drzave-sveta";
+import { bezOznakeDrzave, drzavaSaSpiska, mestoVanSrbije } from "@/lib/drzava-pravila";
+
+/** Države za izbor, redom po srpskoj abecedi (naziv se čuva u nazivu mesta, na srpskom). */
+const DRZAVE = [...DRZAVE_SVETA].sort((a, b) => a.localeCompare(b, "sr-Latn"));
 
 interface Props {
   value: string;
@@ -23,6 +28,15 @@ interface Props {
    * otvoreni (pokrovitelj, mesto predaje vaučera). Isti uslov proverava server.
    */
   samoSrbija?: boolean;
+  /**
+   * Kućica „Živim van Srbije” (Pravilnik čl. 53, set 5.2.9): država sa spiska, mesto
+   * slobodnim tekstom, čuva se kao „Minhen (Nemačka)”. Samo za polja koja kažu gde lice
+   * živi ili gde je oglas — server ih razrešava kroz `razresiMesto`. Ostala polja
+   * (gazdinstvo, pokrovitelj, zadruga) traže naselje iz šifarnika.
+   */
+  vanSrbije?: boolean;
+  /** Tekst kućice; podrazumevano „Živim van Srbije”. */
+  oznakaVanSrbije?: string;
 }
 
 /**
@@ -42,7 +56,94 @@ function predlozi(unos: string, samoSrbija: boolean): string[] {
   return [...pocinju, ...sadrze].slice(0, 10);
 }
 
-export default function LokacijaSearch({ value, onChange, placeholder = "npr. Sombor", className = "", id, "aria-describedby": opisano, "aria-invalid": spoljnaGreska, samoSrbija = false }: Props) {
+export default function LokacijaSearch(props: Props) {
+  const { value, vanSrbije = false } = props;
+  const tc = useTranslations("common");
+  const [van, setVan] = useState(() => vanSrbije && drzavaSaSpiska(value) !== null);
+  // Mesto sa naloga ume da stigne posle prvog prikaza (profil ga učitava sa servera).
+  useEffect(() => {
+    if (vanSrbije && drzavaSaSpiska(value) !== null) setVan(true);
+  }, [vanSrbije, value]);
+  if (!vanSrbije) return <IzborNaselja {...props} />;
+  return (
+    <div className={props.className}>
+      {van ? <MestoVanSrbije value={value} onChange={props.onChange} id={props.id} /> : <IzborNaselja {...props} className="" />}
+      <label className="mt-2 flex items-start gap-2 text-sm text-kolo-text">
+        <input
+          type="checkbox"
+          className="mt-0.5 h-4 w-4 accent-kolo-green-600"
+          checked={van}
+          onChange={(e) => {
+            setVan(e.target.checked);
+            props.onChange("");
+          }}
+        />
+        <span>{props.oznakaVanSrbije ?? tc("zivim_van_srbije")}</span>
+      </label>
+      <p className="mt-1 text-xs text-kolo-muted">{van ? tc("van_srbije_napomena") : tc("van_srbije_bih")}</p>
+    </div>
+  );
+}
+
+/** Država sa spiska i mesto slobodnim tekstom; roditelju se šalje gotov zapis ili „”. */
+function MestoVanSrbije({ value, onChange, id }: { value: string; onChange: (v: string) => void; id?: string }) {
+  const tc = useTranslations("common");
+  const pocetnaDrzava = drzavaSaSpiska(value) ?? "";
+  const [drzava, setDrzava] = useState(pocetnaDrzava);
+  const [mesto, setMesto] = useState(pocetnaDrzava ? bezOznakeDrzave(value) : "");
+  const [greska, setGreska] = useState(false);
+
+  function javi(noviMesto: string, novaDrzava: string) {
+    const zapis = noviMesto.trim() && novaDrzava ? razresiMestoVanSrbije(mestoVanSrbije(noviMesto, novaDrzava)) : null;
+    onChange(zapis ?? "");
+    return zapis;
+  }
+
+  return (
+    <div className="grid gap-2 sm:grid-cols-2">
+      <select
+        aria-label={tc("drzava_label")}
+        value={drzava}
+        onChange={(e) => {
+          setDrzava(e.target.value);
+          if (javi(mesto, e.target.value) || !mesto.trim()) setGreska(false);
+        }}
+        className="w-full min-h-11 px-3 py-2.5 rounded-kontrola border border-kolo-border bg-kolo-surface text-base text-kolo-text outline-none focus:border-kolo-green-600"
+      >
+        <option value="">{tc("drzava_izaberi")}</option>
+        {DRZAVE.map((d) => (
+          <option key={d} value={d}>{d}</option>
+        ))}
+      </select>
+      <input
+        id={id}
+        type="text"
+        value={mesto}
+        maxLength={MAX_MESTO_VAN_SRBIJE}
+        aria-label={tc("mesto_van_srbije_label")}
+        placeholder={tc("mesto_van_srbije_primer")}
+        aria-invalid={greska}
+        onChange={(e) => {
+          setMesto(e.target.value);
+          javi(e.target.value, drzava);
+          setGreska(false);
+        }}
+        onBlur={() => setGreska(!!mesto.trim() && !javi(mesto, drzava))}
+        className={`w-full min-h-11 px-4 py-2.5 rounded-kontrola border bg-kolo-surface text-base text-kolo-text outline-none placeholder:text-kolo-muted ${
+          greska ? "border-kolo-danger focus:border-kolo-danger" : "border-kolo-border focus:border-kolo-green-600"
+        }`}
+      />
+      {greska && (
+        <p role="alert" className="sm:col-span-2 text-xs text-kolo-danger">
+          {tc("mesto_van_srbije_greska")}
+        </p>
+      )}
+    </div>
+  );
+}
+
+/** Izbor jednog naselja iz šifarnika (Srbija, BiH). */
+function IzborNaselja({ value, onChange, placeholder = "npr. Sombor", className = "", id, "aria-describedby": opisano, "aria-invalid": spoljnaGreska, samoSrbija = false }: Props) {
   const tc = useTranslations("common");
   const [query, setQuery] = useState(value);
   const [sugestije, setSugestije] = useState<string[]>([]);

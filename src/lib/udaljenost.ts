@@ -8,7 +8,8 @@
 import { NASELJE_OPSTINA, OPSTINA_KOORDINATE } from "./naselja-geo";
 import { NASELJE_KOORDINATE } from "./naselja-koordinate";
 import { NASELJA_BIH_KOORDINATE } from "./naselja-bih";
-import { saOznakomDrzave } from "./drzava-pravila";
+import { NASELJA_KIM_KOORDINATE } from "./naselja-kim";
+import { drzavaMesta, saOznakomDrzave } from "./drzava-pravila";
 import { normalizujNaselje as normalizuj, razresiNaselje } from "./naselje";
 
 export type Koordinate = readonly [number, number];
@@ -34,6 +35,11 @@ const INDEKS: Map<string, Koordinate> = (() => {
     // naseljem u drugoj opštini (prvo upisano važi).
     if (koord && !m.has(kljuc)) m.set(kljuc, koord);
   }
+  // Naselja Kosova i Metohije (deo šifarnika Srbije): generator im ne daje naziv koji
+  // već ima tačku u užoj Srbiji, pa ne pregaze nijedno naselje odozgo.
+  for (const [naselje, koord] of Object.entries(NASELJA_KIM_KOORDINATE)) {
+    m.set(normalizuj(naselje), koord);
+  }
   // Naselja Bosne i Hercegovine: ključ je naziv sa oznakom države („sarajevo (bih)”),
   // pa se istoimeno naselje u Srbiji ne pregazi.
   for (const [naselje, koord] of Object.entries(NASELJA_BIH_KOORDINATE)) {
@@ -48,6 +54,9 @@ const INDEKS: Map<string, Koordinate> = (() => {
 // `razresiNaselje`, pa i takvi oglasi i dalje prikazuju udaljenost.
 export function koordinateZaMesto(naziv: string | null | undefined): Koordinate | null {
   if (!naziv) return null;
+  // Mesto van šifarnika („Minhen (Nemačka)”, set 5.2.9) nema tačku. Bez ovoga bi
+  // „Subotica (Nemačka)” dobila koordinate srpske Subotice preko `razresiNaselje`.
+  if (drzavaMesta(naziv) === "OSTALE") return null;
   const cel = normalizuj(naziv);
   if (INDEKS.has(cel)) return INDEKS.get(cel)!;
   const naselje = razresiNaselje(naziv);

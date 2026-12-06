@@ -2,7 +2,7 @@
 
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useCallback, useEffect } from "react";
-import type { DeoSistema } from "@/lib/drzava-pravila";
+import type { DeoSistema, Drzava } from "@/lib/drzava-pravila";
 
 export interface Notifikacija {
   id: string;
@@ -48,6 +48,8 @@ export interface MeData {
    * otvoren samo delom (Pravilnik čl. 53 st. 4). Za lice koje živi u Srbiji prazno.
    */
   zatvoreniDelovi?: DeoSistema[];
+  /** Država po mestu sa naloga (čl. 53 st. 5): RS, BA ili OSTALE. */
+  drzava?: Drzava;
 }
 
 export const ME_KEY = ["me"] as const;

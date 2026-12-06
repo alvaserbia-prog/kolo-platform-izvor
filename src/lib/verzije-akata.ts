@@ -77,8 +77,10 @@ export const AKT_USLOVI: Akt = {
   // 5.2.3 — statusi: kandidat Kola i gost Kola (odluka vlasnika 01.12.2026).
   // 5.2.8 — čl. 1 st. 4: Platforma je namenjena i licima koja žive u državi kojoj je sistem
   // otvoren odlukom iz čl. 53 Pravilnika, u delovima sistema koje ta odluka odredi.
-  verzija: "5.2.8",
-  fajl: "uslovi_koriscenja_5_2_8.md",
+  // 5.2.9 — čl. 1 st. 4: lice koje živi u državi čija naselja nisu u šifarniku bira
+  // državu sa spiska i upisuje mesto (Pravilnik čl. 53 st. 7, odluka vlasnika 05.12.2026).
+  verzija: "5.2.9",
+  fajl: "uslovi_koriscenja_5_2_9.md",
 };
 
 export const AKT_POLITIKA: Akt = {
@@ -119,8 +121,10 @@ export const AKT_POLITIKA: Akt = {
   // 5.2.5 — čl. 30 st. 6–9: Tim Kola i ugovor o volontiranju (radnja br. 30).
   // 5.2.8 — čl. 4 st. 3–4 i čl. 43 st. 4: lica koja žive u državi kojoj je sistem otvoren
   // (ista obrada, ista prava, obraćanje i organu te države).
-  verzija: "5.2.8",
-  fajl: "politika_5_2_8.md",
+  // 5.2.9 — čl. 4 st. 3, čl. 12 st. 1 i čl. 43 st. 4: država sa spiska i mesto za lice van
+  // šifarnika; za lica u državi članici EU i Opšta uredba o zaštiti podataka.
+  verzija: "5.2.9",
+  fajl: "politika_5_2_9.md",
 };
 
 /**

@@ -34,7 +34,7 @@ export function kljucTelefona(telefon: string | null | undefined, mesto?: string
   if (!telefon) return null;
   let c = telefon.replace(/\D/g, "");
   if (c.startsWith("00")) c = c.slice(2);
-  else if (c.startsWith("0")) c = POZIVNI_BROJ[drzavaMesta(mesto)] + c.slice(1);
+  else if (c.startsWith("0") && POZIVNI_BROJ[drzavaMesta(mesto)]) c = POZIVNI_BROJ[drzavaMesta(mesto)] + c.slice(1);
   return c.length >= 6 ? c : null;
 }
 

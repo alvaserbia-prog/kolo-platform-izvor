@@ -8,7 +8,7 @@ import { MAX_PO_SLICI, MAX_SLIKA, MAX_UKUPNO, ukupnaVelicina } from "@/lib/slika
 import { parsirajCenu } from "@/lib/cena-oglas";
 import { jeKategorija, parsirajKatParam } from "@/lib/kategorije";
 import { emitujNoviOglas } from "@/lib/oglas-dogadjaji";
-import { razresiNaselje, PORUKA_MESTO_IZ_SPISKA } from "@/lib/naselje";
+import { razresiMesto, PORUKA_MESTO_IZ_SPISKA } from "@/lib/naselje";
 import { MAX_MESTA_OGLASA, procitajDodatnaMesta } from "@/lib/mesta-pravila";
 import { smeDaPostaviOglas, zabeleziDoprinos } from "@/lib/protokol/doprinos-sadrzaju";
 import { javiRoditeljimaZaOglas } from "@/lib/protokol/deca";
@@ -134,11 +134,11 @@ export async function POST(req: NextRequest) {
     return await greska("Mesto može imati najviše 80 znakova.", 400);
   // Lokacija oglasa je opciona, ali kad se navede mora biti JEDNO naselje iz
   // šifarnika — po njoj se filtrira Pijaca i računa udaljenost do posmatrača.
-  const mesto = location ? razresiNaselje(location) : null;
+  const mesto = location ? razresiMesto(location) : null;
   if (location && !mesto)
     return await greska(PORUKA_MESTO_IZ_SPISKA, 400);
   // Dodatna mesta (do ukupno MAX_MESTA_OGLASA) — svako iz šifarnika, bez ponavljanja.
-  const dodatnaMesta = procitajDodatnaMesta(formData.getAll("dodatnoMesto"), mesto, MAX_MESTA_OGLASA, razresiNaselje);
+  const dodatnaMesta = procitajDodatnaMesta(formData.getAll("dodatnoMesto"), mesto, MAX_MESTA_OGLASA, razresiMesto);
   if (!dodatnaMesta) return await greska(PORUKA_MESTO_IZ_SPISKA, 400);
   if (!mesto && dodatnaMesta.length > 0) return await greska("Prvo izaberi glavno mesto oglasa.", 400);
   if (phone.length > 40)

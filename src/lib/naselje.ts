@@ -14,7 +14,7 @@
 
 import { NASELJA_SRBIJE } from "./naselja-srbije";
 import { NASELJA_BIH } from "./naselja-bih";
-import { drzavaMesta, saOznakomDrzave } from "./drzava-pravila";
+import { drzavaMesta, drzavaSaSpiska, mestoVanSrbije, saOznakomDrzave } from "./drzava-pravila";
 
 /**
  * Naselja Bosne i Hercegovine u obliku u kome se čuvaju: sa oznakom države u nazivu
@@ -125,6 +125,37 @@ export function razresiNaselje(unos: unknown): string | null {
 export function razresiNaseljeUSrbiji(unos: unknown): string | null {
   const naselje = razresiNaselje(unos);
   return naselje && drzavaMesta(naselje) === "RS" ? naselje : null;
+}
+
+/** Najviše znakova u nazivu mesta van Srbije i BiH (bez države). */
+export const MAX_MESTO_VAN_SRBIJE = 60;
+
+/**
+ * Mesto u državi bez šifarnika naselja (Pravilnik čl. 53, set 5.2.9): „Minhen (Nemačka)”.
+ * Država mora biti sa spiska `DRZAVE_SVETA`; naziv mesta upisuje lice i proverava se
+ * samo oblik — slova, razmak, crtica, tačka i apostrof, od 2 do 60 znakova, bez
+ * zagrada (zagrada nosi državu). Vraća zapis u obliku u kome se čuva, ili `null`.
+ */
+export function razresiMestoVanSrbije(unos: unknown): string | null {
+  if (typeof unos !== "string") return null;
+  const s = unos.trim().replace(/\s+/g, " ");
+  const drzava = drzavaSaSpiska(s);
+  if (!drzava) return null;
+  const mesto = s.slice(0, -` (${drzava})`.length).trim();
+  if (mesto.length < 2 || mesto.length > MAX_MESTO_VAN_SRBIJE) return null;
+  if (!/^[\p{L}][\p{L}\p{M} .'’-]*$/u.test(mesto)) return null;
+  return mestoVanSrbije(mesto, drzava);
+}
+
+/**
+ * Mesto u kome lice živi: naselje iz šifarnika (Srbija, BiH) ili mesto u drugoj državi
+ * („Minhen (Nemačka)”). Samo za polja koja kažu gde lice živi ili gde je oglas —
+ * registracija, profil, spisak za poziv, oglas. Delovi sistema koji van Srbije i BiH
+ * nisu otvoreni (gazdinstvo, pokrovitelj, zadruga) i dalje traže naselje iz šifarnika.
+ * Mesto van Srbije se proverava PRVO: „Subotica (Nemačka)” nije Subotica.
+ */
+export function razresiMesto(unos: unknown): string | null {
+  return razresiMestoVanSrbije(unos) ?? razresiNaselje(unos);
 }
 
 export function jeNaseljeIzSifarnika(unos: unknown): boolean {

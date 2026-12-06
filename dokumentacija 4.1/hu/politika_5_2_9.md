@@ -46,7 +46,7 @@
 
 (2) A felhasználók jogállásait (Kolo-jelölt, Kolo-vendég, Kolo-tag és Kolo-őrző) és a kiskorú felhasználó helyzetét a KOLO rendszerről szóló szabályzat 2., 28. és 52. cikke állapítja meg. A jogállástól függ, mit lát a felhasználó másokról (III. fejezet).
 
-(3) A Platform a Szerb Köztársaságban élő személyek, valamint azon államban élő személyek számára készült, amely előtt a rendszert a KOLO rendszerről szóló szabályzat 53. cikke szerinti határozat megnyitotta, a rendszer azon részeiben, amelyeket ez a határozat meghatároz: a helységet a szerbiai települések és az adott állam településeinek jegyzékéből kell kiválasztani, az adományokat dinárban fogadják, az Alapítvány pedig Szerbiában van bejegyezve. A Platform és az aktusok fordításai a Szerbiában élő nemzeti kisebbségek tagjai és külföldiek, valamint azon államban élő személyek számára léteznek, amely előtt a rendszer megnyílt, nem pedig abból a célból, hogy a többi államban élő személyeknek szolgáltatásokat kínáljanak. Az adatkezelés a ZZPL szerint történik.
+(3) A Platform a Szerb Köztársaságban élő személyek, valamint azon államban élő személyek számára készült, amely előtt a rendszert a KOLO rendszerről szóló szabályzat 53. cikke szerinti határozat megnyitotta, a rendszer azon részeiben, amelyeket ez a határozat meghatároz: a helységet a szerbiai települések és az adott állam településeinek jegyzékéből kell kiválasztani, az a személy pedig, aki olyan államban él, amelynek települései nem szerepelnek a jegyzékben, listáról választja ki az államot, és beírja a helységet; az adományokat dinárban fogadják, az Alapítvány pedig Szerbiában van bejegyezve. A Platform és az aktusok fordításai a Szerbiában élő nemzeti kisebbségek tagjai és külföldiek, valamint azon államban élő személyek számára léteznek, amely előtt a rendszer megnyílt, nem pedig abból a célból, hogy a többi államban élő személyeknek szolgáltatásokat kínáljanak. Az adatkezelés a ZZPL szerint történik, az Európai Unió valamely tagállamában élő személyek esetében pedig az általános adatvédelmi rendelet ((EU) 2016/679 rendelet) szerint is, amennyiben az erre az adatkezelésre alkalmazandó; a 43. cikk szerinti jogaikat ezek a személyek ugyanazon módon és ugyanazon a címen gyakorolják.
 
 (4) Az olyan államban élő személy adatait, amely előtt a rendszer megnyílt, közvetlenül ettől a személytől gyűjtik, és ugyanazon célokból, ugyanazon módon és ugyanazon adatfeldolgozóknál kezelik, mint a Szerb Köztársaságban élő személy adatait. Ez a személy a 43. cikk szerinti jogait ugyanazon módon és ugyanazon a címen gyakorolja.
 
@@ -172,7 +172,7 @@
 
 ### 12. cikk — Hirdetések
 
-(1) A hirdetés tartalmazza a hirdető álnevét, a jószág vagy szolgáltatás címét és leírását, a kategóriát, az összeget, a helységet (a településjegyzékből), a hirdető által maga csatolt fényképeket, valamint a hirdető választása szerint a telefonszámot. A Kolo-jelölt hirdetése jelölést visel arról, hogy a hirdető nincs a Kolóban.
+(1) A hirdetés tartalmazza a hirdető álnevét, a jószág vagy szolgáltatás címét és leírását, a kategóriát, az összeget, a helységet (a településjegyzékből, illetve azt a helységet és államot, amelyet az olyan államban élő személy ír be, amelynek települései nem szerepelnek a jegyzékben), a hirdető által maga csatolt fényképeket, valamint a hirdető választása szerint a telefonszámot. A Kolo-jelölt hirdetése jelölést visel arról, hogy a hirdető nincs a Kolóban.
 
 (2) A hirdetés nyilvános: a Platform minden látogatója látja, ideértve a be nem jelentkezett személyeket is, és a keresőmotorok indexelik. A hirdető telefonszáma kizárólag a résztvevők számára elérhető.
 
@@ -688,7 +688,7 @@
 
 (3) Ha úgy ítéli meg, hogy adatainak kezelése jogszerűtlen, panaszt tehet a Biztosnál, Bulevar kralja Aleksandra 15, Beograd, www.poverenik.rs.
 
-(4) Ha olyan államban él, amely előtt a rendszert a KOLO rendszerről szóló szabályzat 53. cikke szerinti határozat megnyitotta, az adott állam személyes adatok védelméért felelős hatóságához is fordulhat; Bosznia-Hercegovinában ez a Bosznia-Hercegovinai Személyesadat-védelmi Ügynökség, www.azlp.ba.
+(4) Ha olyan államban él, amely előtt a rendszert a KOLO rendszerről szóló szabályzat 53. cikke szerinti határozat megnyitotta, az adott állam személyes adatok védelméért felelős hatóságához is fordulhat; Bosznia-Hercegovinában ez a Bosznia-Hercegovinai Személyesadat-védelmi Ügynökség, www.azlp.ba. Ha az Európai Unió valamely tagállamában él, panaszt az adott állam személyes adatok védelméért felelős felügyeleti hatóságánál is tehet.
 
 ## XI — Biztonság és hatásvizsgálat
 

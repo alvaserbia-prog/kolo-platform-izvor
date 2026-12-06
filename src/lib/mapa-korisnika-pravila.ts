@@ -12,12 +12,13 @@
  */
 import { koordinateZaMesto } from "./udaljenost";
 import { normalizujLokaciju } from "./lokacija-kljuc";
+import { drzavaMesta } from "./drzava-pravila";
 
 export type MestoNaMapi = { kljuc: string; naziv: string; broj: number; lat: number; lng: number };
 
 export function mestaZaMapu(ljudi: { location: string | null; maloletan?: boolean }[]): {
   mesta: MestoNaMapi[];
-  /** Punoletni korisnici čije mesto nije prepoznato u šifarniku (nemaju tačku). */
+  /** Punoletni korisnici čije mesto nije prepoznato u šifarniku (nemaju tačku); mesto van Srbije i BiH se ne broji. */
   bezTacke: number;
 } {
   const po = new Map<string, { broj: number; oblici: Map<string, number> }>();
@@ -38,7 +39,8 @@ export function mestaZaMapu(ljudi: { location: string | null; maloletan?: boolea
     const naziv = [...e.oblici.entries()].sort((a, b) => b[1] - a[1])[0][0];
     const k = koordinateZaMesto(naziv);
     if (!k) {
-      bezTacke += e.broj;
+      // Mesto van Srbije i BiH (set 5.2.9) namerno nema tačku: nije neprepoznato mesto.
+      if (drzavaMesta(naziv) !== "OSTALE") bezTacke += e.broj;
       continue;
     }
     mesta.push({ kljuc, naziv, broj: e.broj, lat: k[0], lng: k[1] });

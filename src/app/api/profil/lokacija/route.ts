@@ -3,7 +3,7 @@ import { greska } from "@/lib/greska-api";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
-import { razresiNaselje, PORUKA_MESTO_IZ_SPISKA } from "@/lib/naselje";
+import { razresiMesto, PORUKA_MESTO_IZ_SPISKA } from "@/lib/naselje";
 import { razlogProtivMesta } from "@/lib/protokol/drzava";
 
 export async function PATCH(req: NextRequest) {
@@ -42,7 +42,7 @@ export async function PATCH(req: NextRequest) {
     if (location === trenutni?.location) {
       mesto = location;
     } else {
-      mesto = razresiNaselje(location);
+      mesto = razresiMesto(location);
       if (!mesto) return await greska(PORUKA_MESTO_IZ_SPISKA, 400);
       // Država u kojoj lice živi čita se iz ovog mesta (Pravilnik čl. 53 st. 5). Nalozi
       // dece van Srbije nisu otvoreni, pa nalog deteta i nalog roditelja sa povezanim

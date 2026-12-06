@@ -716,6 +716,8 @@ Gornje Kolo je posebno telo Fondacije koje se obrazuje ovim pravilnikom, na osno
 
 (6) Odluka se objavljuje na platformi pre početka primene.
 
+(7) Odlukom se sistem može otvoriti i licima koja žive u svim državama za koje posebna odluka nije doneta, u istim delovima sistema za sve te države. Pravna analiza iz stava 3 tada se odnosi naročito na propise Evropske unije o zaštiti podataka o ličnosti. Lice koje živi u državi čija naselja nisu u šifarniku naselja Platforme navodi u svom nalogu državu i mesto.
+
 ## X — Zaštita podataka o ličnosti
 
 ### Član 54 — Pseudonimnost

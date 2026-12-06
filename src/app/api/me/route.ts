@@ -107,5 +107,6 @@ export async function GET() {
     // samo delom (Pravilnik čl. 53 st. 4). Po ovome meni izostavlja stavke, a okvir
     // ispisuje napomenu; radnju odbija server (`proveriDeoSistema`). Za Srbiju prazno.
     zatvoreniDelovi: zatvoreniDelovi(drzavaMesta(user?.location)),
+    drzava: drzavaMesta(user?.location),
   });
 }

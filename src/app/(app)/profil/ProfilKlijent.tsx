@@ -666,7 +666,7 @@ export default function ProfilKlijent({ user, praceneKategorije, maloletan = fal
             <label htmlFor="polje2-profil-3" className="block text-sm text-kolo-muted mb-1.5">{t("mesto")} <span className="text-kolo-muted">({tc("opciono")})</span></label>
             <div className="flex items-center gap-3">
               <div className="flex-1 min-w-0">
-                <LokacijaSearch id="polje2-profil-3" value={location} onChange={setLocation} />
+                <LokacijaSearch vanSrbije id="polje2-profil-3" value={location} onChange={setLocation} />
               </div>
               {renderSwitch("prikaziLokaciju")}
             </div>

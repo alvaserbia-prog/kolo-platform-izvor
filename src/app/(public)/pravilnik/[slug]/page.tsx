@@ -118,9 +118,11 @@ const PRAVILNICI: Record<string, { fajl: string; verzija: string }> = {
   // sredstva), da „POEN nije novac” u svim aktima ima jedno značenje.
   // 5.2.8 — čl. 53: sistem se licima koja žive u drugoj državi otvara odlukom (Faza 1:
   // Upravni odbor, Faza 2: Gornje Kolo), koja određuje delove sistema koji se otvaraju.
+  // 5.2.9 — čl. 53 st. 7: jednom odlukom i licima koja žive u svim ostalim državama, u istim
+  // delovima; lice van šifarnika navodi državu i mesto (odluka vlasnika 05.12.2026).
   "kolo-sistem": {
-    fajl: "Pravilnik_5_2_8.md",
-    verzija: "5.2.8",
+    fajl: "Pravilnik_5_2_9.md",
+    verzija: "5.2.9",
   },
   // 4.4.6 — čl. 12 st. 4 više ne prenosi nadležnost za opšte akte na Gornje Kolo
   // (akt nižeg ranga to ne može po sopstvenom čl. 8 st. 2); nov st. 6.

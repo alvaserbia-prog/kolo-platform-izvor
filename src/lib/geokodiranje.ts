@@ -22,6 +22,8 @@ export type Tacka = { lat: number; lng: number };
  */
 export async function nadjiAdresu(adresa: string, naselje: string): Promise<Tacka | null> {
   const drzava = drzavaMesta(naselje);
+  // Mesto van šifarnika (set 5.2.9) nema tačku: gazdinstvo i pokrovitelj su samo u Srbiji i BiH.
+  if (drzava === "OSTALE") return null;
   const upit = [adresa.trim(), bezOznakeDrzave(naselje.trim())].filter(Boolean).join(", ");
   if (!upit) return null;
   const url = `${NOMINATIM}?format=jsonv2&limit=1&countrycodes=${KOD_DRZAVE[drzava]}&accept-language=sr-Latn&q=${encodeURIComponent(upit)}`;
