@@ -79,8 +79,10 @@ export const AKT_USLOVI: Akt = {
   // otvoren odlukom iz čl. 53 Pravilnika, u delovima sistema koje ta odluka odredi.
   // 5.2.9 — čl. 1 st. 4: lice koje živi u državi čija naselja nisu u šifarniku bira
   // državu sa spiska i upisuje mesto (Pravilnik čl. 53 st. 7, odluka vlasnika 05.12.2026).
-  verzija: "5.2.9",
-  fajl: "uslovi_koriscenja_5_2_9.md",
+  // 5.3.0 — čl. 40 st. 2: brisana tačka o ograničenju i otpisu primljenog od donatora (donacija
+  // unapred ukinuta, odluka vlasnika 06.12.2026).
+  verzija: "5.3.0",
+  fajl: "uslovi_koriscenja_5_3_0.md",
 };
 
 export const AKT_POLITIKA: Akt = {
@@ -123,8 +125,9 @@ export const AKT_POLITIKA: Akt = {
   // (ista obrada, ista prava, obraćanje i organu te države).
   // 5.2.9 — čl. 4 st. 3, čl. 12 st. 1 i čl. 43 st. 4: država sa spiska i mesto za lice van
   // šifarnika; za lica u državi članici EU i Opšta uredba o zaštiti podataka.
-  verzija: "5.2.9",
-  fajl: "politika_5_2_9.md",
+  // 5.3.0 — potvrda o uplati se briše i kada Fondacija utvrdi da donacija nije primljena.
+  verzija: "5.3.0",
+  fajl: "politika_5_3_0.md",
 };
 
 /**

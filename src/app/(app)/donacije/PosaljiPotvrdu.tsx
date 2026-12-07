@@ -4,7 +4,7 @@ import { useState } from "react";
 import { useTranslations } from "next-intl";
 import Dugme from "@/components/ui/Dugme";
 import Obavestenje from "@/components/ui/Obavestenje";
-import { MAX_POTVRDA_BAJTOVA } from "@/lib/donacija-unapred-pravila";
+import { MAX_POTVRDA_BAJTOVA } from "@/lib/potvrda-uplate-pravila";
 
 /**
  * Slanje potvrde o uplati (Pravilnik o pokroviteljstvu i donacijama čl. 6 st. 4, set 5.0.9).
@@ -14,8 +14,7 @@ import { MAX_POTVRDA_BAJTOVA } from "@/lib/donacija-unapred-pravila";
  */
 
 type Ishod =
-  | { stanje: "UNAPRED"; poen: number }
-  | { stanje: "CEKA_FONDACIJU"; razlogBezUnapred: string }
+  | { stanje: "CEKA_FONDACIJU" }
   | { stanje: "ODBIJENA"; razlog: string };
 
 async function pripremi(fajl: File): Promise<Blob> {
@@ -75,10 +74,7 @@ export default function PosaljiPotvrdu({
         setPoruka({ vrsta: "greska", tekst: j.error ?? t("potvrda_greska") });
         return;
       }
-      if (j.stanje === "UNAPRED") {
-        setPoruka({ vrsta: "uspeh", tekst: t("potvrda_unapred", { poen: j.poen }) });
-        onGotovo();
-      } else if (j.stanje === "CEKA_FONDACIJU") {
+      if (j.stanje === "CEKA_FONDACIJU") {
         setPoruka({ vrsta: "info", tekst: t("potvrda_ceka_fondaciju") });
         onGotovo();
       } else {

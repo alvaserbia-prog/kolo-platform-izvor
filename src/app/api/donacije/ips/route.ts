@@ -9,6 +9,7 @@ import {
   ipsAktivno,
   dohvatiIpsConfig,
   pozivNaBrojZaDonaciju,
+  jePozivDonacije,
   sklopiIpsString,
 } from "@/lib/placanje/ips-qr";
 import { PORUKA_DETE_NE_DONIRA } from "@/lib/donacija-pravila";
@@ -38,13 +39,13 @@ export async function GET() {
 
 /**
  * POST — najava donacije (set 5.0.9). Svaka donacija dobija POSEBAN poziv na broj
- * (donacije čl. 4 st. 3): model 97 nad "1" + redni broj zapisa. Vraća podatke za uplatu
+ * (donacije čl. 4 st. 3): model 97 nad "1" + redni broj zapisa, bez nula (06.12.2026). Vraća podatke za uplatu
  * (primalac, račun, iznos, svrha, poziv na broj) i, kad je IPS podešen, IPS string za
  * QR. Bez IPS-a radi nalog za prenos sa računa — isti podaci, bez QR koda.
  * POEN se ovde NE evidentira: donator posle uplate šalje potvrdu (`/api/donacije/potvrda`).
  *
- * 🔴 Najava bez poslate potvrde se ponovo koristi (novi iznos, isti poziv na broj), da se
- * ne gomilaju napušteni zapisi. Najava za koju je potvrda poslata se ne dira.
+ * 🔴 Najava se ne prepisuje i ne ističe (set 5.3.0): postojeća najava bez potvrde vraća 409
+ * sa svojim podacima, a nova nastaje tek kad donator postojeću otkaže (`otkaziId`).
  */
 export async function POST(req: NextRequest) {
   const session = await getServerSession(authOptions);
@@ -57,7 +58,7 @@ export async function POST(req: NextRequest) {
   const cfg = dohvatiIpsConfig();
   const ips = cfg && ipsAktivno() ? cfg : null;
 
-  let body: { iznosRSD?: unknown; javno?: unknown };
+  let body: { iznosRSD?: unknown; javno?: unknown; otkaziId?: unknown };
   try {
     body = await req.json();
   } catch {
@@ -99,39 +100,72 @@ export async function POST(req: NextRequest) {
     );
   }
 
+  // 🔴 Najava se nikad tiho ne prepisuje (set 5.3.0, odluka vlasnika 06.12.2026): donator je
+  // po njoj možda već uplatio. Ako postoji najava bez potvrde o uplati, donator se pita da li
+  // ju je uplatio — tada šalje potvrdu za nju; ako nije, otkazuje je (`otkaziId`) i nova
+  // najava dobija nov poziv na broj. Najava ne ističe.
   const postojeca = await prisma.donationRecord.findFirst({
-    where: { userId: user.id, status: "PENDING", nacinUplate: "IPS", potvrdaPoslataAt: null, potvrdaHash: null },
+    where: { userId: user.id, status: "PENDING", potvrdaPoslataAt: null, potvrdaHash: null },
     orderBy: { createdAt: "desc" },
+    select: { id: true, amountRSD: true, javno: true, createdAt: true, pozivBroj: true, referenceNumber: true },
+  });
+  if (postojeca) {
+    if (body.otkaziId !== postojeca.id) {
+      const iznosPostojece = Number(postojeca.amountRSD);
+      const poziv = jePozivDonacije(postojeca.referenceNumber, postojeca.pozivBroj)
+        ? postojeca.referenceNumber!.replace(/\D/g, "")
+        : pozivNaBrojZaDonaciju(postojeca.pozivBroj);
+      return NextResponse.json(
+        {
+          error: "Imaš najavljenu donaciju za koju još nisi poslao potvrdu o uplati.",
+          postojecaNajava: {
+            ...podaciZaUplatu(ips, max, postojeca.id, iznosPostojece, poziv),
+            javno: postojeca.javno,
+            najavljenoAt: postojeca.createdAt.toISOString(),
+          },
+        },
+        { status: 409 },
+      );
+    }
+    const otkazana = await prisma.donationRecord.updateMany({
+      where: { id: postojeca.id, userId: user.id, status: "PENDING", potvrdaPoslataAt: null },
+      data: { status: "OTKAZANA", ponistenoAt: new Date(), ponistenoById: user.id, ponistenoRazlog: "Otkazao donator pri novoj najavi" },
+    });
+    if (otkazana.count !== 1) return await greska("Najava je u međuvremenu promenjena. Osveži stranicu.", 409);
+  }
+
+  const zapis = await prisma.donationRecord.create({
+    data: {
+      userId: user.id,
+      amountRSD: iznosRSD,
+      cumulativeRSD: 0,
+      level: 0,
+      poenEmitted: 0,
+      javno,
+      status: "PENDING",
+      nacinUplate: "IPS",
+      provajder: "IPS",
+    },
     select: { id: true, pozivBroj: true },
   });
-  const zapis = postojeca
-    ? await prisma.donationRecord.update({
-        where: { id: postojeca.id },
-        data: { amountRSD: iznosRSD, javno, createdAt: new Date() },
-        select: { id: true, pozivBroj: true },
-      })
-    : await prisma.donationRecord.create({
-        data: {
-          userId: user.id,
-          amountRSD: iznosRSD,
-          cumulativeRSD: 0,
-          level: 0,
-          poenEmitted: 0,
-          javno,
-          status: "PENDING",
-          nacinUplate: "IPS",
-          provajder: "IPS",
-        },
-        select: { id: true, pozivBroj: true },
-      });
+  // Svaka najava dobija sopstveni kratak broj (odluka vlasnika 06.12.2026).
   const pozivNaBroj = pozivNaBrojZaDonaciju(zapis.pozivBroj);
   await prisma.donationRecord.update({ where: { id: zapis.id }, data: { referenceNumber: pozivNaBroj } });
 
-  // QR samo dok je iznos u granici instant plaćanja; iznad nje ide nalog za prenos.
-  const ipsString = ips && iznosRSD <= max ? sklopiIpsString({ cfg: ips, iznosRSD, pozivNaBroj }) : null;
+  return NextResponse.json(podaciZaUplatu(ips, max, zapis.id, iznosRSD, pozivNaBroj));
+}
 
-  return NextResponse.json({
-    donationId: zapis.id,
+/** Podaci za uplatu jedne najave; QR samo dok je iznos u granici instant plaćanja. */
+function podaciZaUplatu(
+  ips: ReturnType<typeof dohvatiIpsConfig>,
+  max: number,
+  donationId: string,
+  iznosRSD: number,
+  pozivNaBroj: string,
+) {
+  const ipsString = ips && iznosRSD <= max ? sklopiIpsString({ cfg: ips, iznosRSD, pozivNaBroj }) : null;
+  return {
+    donationId,
     ipsString,
     racun: ips?.racun ?? RACUN_FONDACIJE,
     primalac: ips?.primalac ?? null,
@@ -139,5 +173,5 @@ export async function POST(req: NextRequest) {
     iznosRSD,
     model: "97",
     pozivNaBroj,
-  });
+  };
 }

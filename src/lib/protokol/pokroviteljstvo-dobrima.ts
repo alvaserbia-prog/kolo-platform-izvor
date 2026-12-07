@@ -81,7 +81,6 @@ import type { StipsIzracun } from "@/lib/stips-pravila";
 import { ZAOKRUZIVANJE_STIPS } from "@/lib/stips-bilten-pravila";
 import type { VrstaHrane, Kategorija } from "@/lib/hrana-pravila";
 import { upisSpremanZaPrijavu, funkcijaZaUgovor, naRangListi } from "@/lib/upis-pokrovitelja-pravila";
-import { ograniceno } from "./ogranicenje-primljenog";
 import { rezervisanoZaNabavku } from "./nabavka";
 
 export * from "@/lib/pokroviteljstvo-dobrima-pravila";
@@ -957,7 +956,7 @@ export async function uzmiVaucer(
       aktivnihVaucera: aktivnihDobra + aktivnihLanca,
       aktivnihIzUgovora,
       // Ograničen iznos se ne koristi (donacije čl. 6 st. 7, set 5.0.9).
-      raspolozivo: raspolozivo(w.balance) - nab - (await ograniceno(walletId, tx)),
+      raspolozivo: raspolozivo(w.balance) - nab,
       poenaPoVauceru: poenaPoV,
     });
     if (!provera.ok) throw new VaucerGreska(provera.razlog, 403);

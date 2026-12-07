@@ -163,16 +163,16 @@ enum TransactionType {
   /// t. 8; dokaz stvarnosti čl. 14; registar 2026-10, N4-M3). Korisnik → Protokol;
   /// zapis SME u minus. Nikad `TRANSFER`.
   OTPIS_VISESTRUKI_NALOG
-  /// Poništenje donacije unapred kad Fondacija ne utvrdi prijem (Pravilnik čl. 17 st. 2
-  /// t. 10, donacije čl. 6 st. 6; set 5.0.9). Protivzapis emisije: zapis donatora sme u
+  /// ISTORIJA (donacija unapred ukinuta setom 5.3.0; ne nastaje više). Poništenje donacije
+  /// unapred kad Fondacija ne utvrdi prijem (tadašnji deseti osnov, set 5.0.9). Protivzapis emisije: zapis donatora sme u
   /// minus, Protokolov minus se smanjuje, opticaj opada. Nikad `TRANSFER`.
   PONISTENJE_DONACIJE
-  /// Otpis iznosa primljenog od donatora čija je donacija unapred poništena, primaocu za
-  /// koga Fondacija utvrdi da je znao (Pravilnik čl. 17 st. 2 t. 10, donacije čl. 6 st. 8).
+  /// ISTORIJA (ukinuto setom 5.3.0; ne nastaje više). Otpis iznosa primljenog od donatora
+  /// čija je donacija unapred poništena, primaocu za koga je utvrđeno da je znao.
   /// Sme u minus. Pošten primalac ga nikad ne dobija.
   OTPIS_PRIMLJENOG_DONACIJA
   /// Poništenje doprinosa evidentiranog po javnoj donaciji kada donator zatraži da se ona
-  /// prevede u anonimnu (Pravilnik čl. 17 st. 2 t. 11, donacije čl. 12 st. 1; set 5.1.2).
+  /// prevede u anonimnu (Pravilnik čl. 17 st. 2 t. 10, do seta 5.3.0 t. 11; donacije čl. 12 st. 1; set 5.1.2).
   /// Protivzapis emisije: zapis donatora sme u minus, opticaj opada. Nikad `TRANSFER`.
   PONISTENJE_ANONIMNA_DONACIJA
   /// Prenos negativnog zapisa sa prestalog (pseudonimizovanog) naloga na nov nalog istog
@@ -347,13 +347,19 @@ enum DonationStatus {
   // odluka uz R-01, ne privremeno rešenje.
   NAPLACENO
   CONFIRMED
-  // Donacija unapred (donacije čl. 6 st. 5–6, set 5.0.9): doprinos je evidentiran po
-  // prihvaćenoj potvrdi o uplati, a Fondacija prijem još nije utvrdila. Prelazi u
-  // CONFIRMED utvrđenjem prijema ili u PONISTENO.
+  // ISTORIJA — donacija unapred (set 5.0.9), ukinuta setom 5.3.0 (odluka vlasnika
+  // 06.12.2026). Doprinos je bio evidentiran po potvrdi o uplati, pre utvrđenja prijema.
+  // Novi zapisi ovo stanje ne dobijaju; vrednost ostaje zbog zatečenih redova.
   NA_PROVERI
-  // Donacija unapred čiji prijem Fondacija nije utvrdila: doprinos je poništen
-  // protivzapisom `PONISTENJE_DONACIJE` (Pravilnik čl. 17 st. 2 t. 10). Istorija ostaje.
+  // ISTORIJA — poništena donacija unapred (protivzapis `PONISTENJE_DONACIJE`). Ne nastaje više.
   PONISTENO
+  // Najava koju je donator otkazao pre nego što je poslao potvrdu o uplati (set 5.3.0).
+  // Ništa nije evidentirano; poziv na broj se ne dodeljuje ponovo.
+  OTKAZANA
+  // Fondacija je utvrdila da donacija nije primljena: ni posle tri radna dana od potvrde
+  // o uplati sredstva nisu odobrena (donacije čl. 6 st. 6, set 5.3.0). Ništa nije
+  // evidentirano; ako sredstva kasnije stignu, prijem se i dalje utvrđuje (čl. 6 st. 3).
+  NIJE_PRIMLJENA
 }
 
 enum VrstaDonacije {
@@ -2210,12 +2216,13 @@ model DonationRecord {
 
   // ── Set 5.0.9: uplata sa računa i potvrda o uplati (donacije čl. 4 i 6) ──
   // Redni broj iz koga se gradi POSEBAN poziv na broj za ovu donaciju (čl. 4 st. 3):
-  // model 97 nad "1" + broj dopunjen na 9 cifara (`pozivNaBrojZaDonaciju`). Stari zapisi
-  // nose trajni broj člana u `referenceNumber` i on se ne dira.
+  // model 97 nad "1" + redni broj (`pozivNaBrojZaDonaciju`; do 06.12.2026 dopunjen nulama na
+  // 9 cifara — ti brojevi ostaju u `referenceNumber`). Zapisi pre seta 5.0.9 nose ukinuti
+  // trajni broj člana u `referenceNumber` i on se ne dira.
   pozivBroj             Int                     @unique @default(autoincrement())
-  // Donacija evidentirana unapred (čl. 6 st. 5). Ostaje `true` i posle utvrđenja ili poništenja.
+  // ISTORIJA — donacija unapred (set 5.0.9, ukinuta setom 5.3.0). Novi zapisi ostaju `false`.
   unapred               Boolean                 @default(false)
-  // Trenutak evidentiranja unapred — od njega se broje prepisi donatora za ograničenje (čl. 6 st. 7).
+  // ISTORIJA — trenutak evidentiranja unapred.
   evidentiranoUnapredAt DateTime?
   // Potvrda o uplati (čl. 6 st. 4): trenutak prihvatanja i podaci pročitani iz nje.
   // Sama slika živi u `PotvrdaUplate` i briše se odlukom; ovo ostaje uz zapis.
@@ -2227,11 +2234,13 @@ model DonationRecord {
   potvrdaRacun          String?
   potvrdaPoziv          String?
   potvrdaPlatilac       String?
-  // Poništenje donacije unapred (čl. 6 st. 6).
+  // Kraj najave bez evidentiranja (set 5.3.0): trenutak otkazivanja (`OTKAZANA`, tada je
+  // `ponistenoById` sam donator) ili utvrđenja da donacija nije primljena (`NIJE_PRIMLJENA`,
+  // Fondacija, uz obrazloženje). Do seta 5.3.0: poništenje donacije unapred (istorija).
   ponistenoAt           DateTime?
   ponistenoById         String?
   ponistenoRazlog       String?
-  // Fondacija je pri poništenju utvrdila osnov sumnje da je potvrda lažna ili tuđa (čl. 6 st. 7).
+  // ISTORIJA — osnov sumnje pri poništenju donacije unapred (set 5.0.9).
   sumnjaLaznaPotvrda    Boolean                 @default(false)
   // Javna donacija prevedena u anonimnu na zahtev donatora (donacije čl. 12 st. 1, set 5.1.2):
   // `javno` postaje false, ime se briše, a doprinos se poništava protivzapisom
@@ -2268,6 +2277,8 @@ enum StatusOgranicenja {
   OTPISANO
 }
 
+/// ISTORIJA — ukinuto setom 5.3.0 sa donacijom unapred (odluka vlasnika 06.12.2026); tabela
+/// ostaje zbog zatečenih redova, ali je nijedan izlaz iz zapisa više ne čita i ne nastaje nov red.
 /// Ograničenje iznosa koji je primalac dobio prepisom od donatora čija je donacija unapred
 /// poništena uz osnov sumnje da je potvrda lažna ili tuđa (donacije čl. 6 st. 7–8, Pravilnik
 /// čl. 36 st. 6; set 5.0.9). Iznos ostaje u zapisu, ali se ne može prepisati, iskoristiti u
@@ -2397,9 +2408,12 @@ model PokroviteljPrijava {
   odbijenoRazlog      String?
   createdAt           DateTime                 @default(now())
   updatedAt           DateTime                 @updatedAt
-  // Set 5.0.9 (donacije čl. 20 st. 2): poseban poziv na broj prijave ("2" + broj na 9
-  // cifara, model 97) i potvrda o uplati, kao kod donacije (čl. 6 st. 4).
+  // Set 5.0.9 (donacije čl. 20 st. 2): poseban poziv na broj prijave i potvrda o uplati,
+  // kao kod donacije (čl. 6 st. 4). Od 06.12.2026 broj je kratak ("2" + redni broj, model 97,
+  // `pozivNaBrojZaPrijavu`) i upisuje se u `pozivNaBroj` pri podnošenju; zatečene prijave
+  // (NULL) zadržavaju stari oblik sa nulama (`pozivNaBrojPrijave`). Ne popunjava se naknadno.
   pozivBroj           Int                      @unique @default(autoincrement())
+  pozivNaBroj         String?
   potvrdaPoslataAt    DateTime?
   potvrdaHash         String?                  @unique
   potvrdaIznosRSD     Decimal?                 @db.Decimal(12, 2)

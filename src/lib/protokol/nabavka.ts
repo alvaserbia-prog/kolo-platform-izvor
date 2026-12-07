@@ -47,7 +47,6 @@ import {
   smeTrazitiDodatniDeo,
   krugDodele,
 } from "@/lib/nabavka-pravila";
-import { ograniceno } from "./ogranicenje-primljenog";
 import { raspolozivo } from "./nadoknada";
 import { proveriZbir, snimiZbir } from "./zbir-zapisa";
 
@@ -608,7 +607,7 @@ export async function potvrdiUcesce(userId: string, nabavkaId: string, dan: Date
 
   const w = await prisma.wallet.findUnique({ where: { userId }, select: { id: true, balance: true } });
   // Ograničen iznos se ne koristi za učešće u projektu (donacije čl. 6 st. 7, set 5.0.9).
-  if (!w || w.balance - (await ograniceno(w.id)) < n.poenPoDelu) {
+  if (!w || w.balance < n.poenPoDelu) {
     throw new NabavkaGreska(`Za potvrdu je potrebno ${n.poenPoDelu} POEN.`, 409);
   }
 
@@ -1028,7 +1027,7 @@ export async function dodeliKrugDodatnih(nabavkaId: string, sada = new Date()) {
     for (const z of zahtevi) {
       await tx.$queryRaw`SELECT id FROM "Wallet" WHERE "userId" = ${z.userId} FOR UPDATE`;
       const w = await tx.wallet.findUnique({ where: { userId: z.userId }, select: { id: true, balance: true } });
-      const r = w ? raspolozivo(w.balance) - (await rezervisanoZaNabavku(z.userId, tx)) - (await ograniceno(w.id, tx)) : 0;
+      const r = w ? raspolozivo(w.balance) - (await rezervisanoZaNabavku(z.userId, tx)) : 0;
       ulaz.push({ id: z.id, mesto: mesto.get(z.userId) ?? null, zatrazenoAt: z.zatrazenoAt, raspolozivo: r });
     }
     const k = krugDodele(ulaz, await slobodnihDodatnih(tx, nabavkaId), poenPoDelu);

@@ -734,9 +734,7 @@
     "prvi_oglas_dugme": "Objavi oglas",
     "prepis_nema_raspolozivog": "Prepis još nije moguć: raspoloživo za prepis ti je nula. Dugme „Prepiši POEN“ pojavljuje se kad na zapisu imaš POEN.",
     "ceka_period": "Čeka naredni obračunski period",
-    "ceka_period_opis": "Prijem novčanog pokroviteljstva je utvrđen, odnosno ugovor o pokroviteljstvu dobrima je zaključen. Doprinos se evidentira u narednom obračunskom periodu, posle ponoći.",
-    "ograniceno_naslov": "Privremeno ograničeno",
-    "ograniceno_opis": "Ovaj deo zapisa primio si od donatora čija je donacija unapred poništena. Ostaje na tvom zapisu, ali ga najduže 7 dana, dok Fondacija ne odluči, ne možeš da prepišeš, iskoristiš u nabavci ni upišeš u ZRNO. Na ograničenje možeš da podneseš prigovor sa profila."
+    "ceka_period_opis": "Prijem novčanog pokroviteljstva je utvrđen, odnosno ugovor o pokroviteljstvu dobrima je zaključen. Doprinos se evidentira u narednom obračunskom periodu, posle ponoći."
   },
   "verifikacija": {
     "page_naslov": "Poznanstva",
@@ -1367,15 +1365,13 @@
     "poziv_ne_menjaj": "Ništa ne menjaj u nalogu, a pogotovo ne poziv na broj. Po njemu znamo da je uplata tvoja. Gotovina i platna kartica se ne primaju.",
     "kopiraj_tekst_donacija": "Primalac: KOLO Fondacija\nRačun: {racun}\nIznos: {iznos} RSD\nSvrha: Donacija\nModel: 97\nPoziv na broj: {poziv}",
     "posle_uplate_naslov": "Uplatio sam",
-    "posle_uplate_prva": "Kad banka javi da je plaćanje uspelo, pošalji potvrdu (snimak ekrana ili PDF iz aplikacije banke, odnosno overen nalog). Fondacija proverava da li je uplata stigla, i tada se evidentira doprinos.",
-    "posle_uplate_unapred": "Kad banka javi da je plaćanje uspelo, pošalji potvrdu (snimak ekrana ili PDF iz aplikacije banke, odnosno overen nalog). Ako se podaci sa potvrde poklapaju, doprinos se evidentira odmah, sa oznakom „Na proveri“. Fondacija u roku od 24 časa proverava da li je uplata stigla; ako ne stigne, evidentiranje se poništava.",
+    "posle_uplate_prva": "Kad banka javi da je plaćanje uspelo, pošalji potvrdu (snimak ekrana ili PDF iz aplikacije banke, odnosno overen nalog). Fondacija utvrđuje prijem u roku od 24 časa od kada novac stigne na njen račun, i tada se evidentira doprinos.",
     "posle_uplate_anonimna": "Kad banka javi da je plaćanje uspelo, pošalji potvrdu. Anonimna donacija ne nosi POEN.",
     "potvrda_dugme": "Pošalji potvrdu o uplati",
     "potvrda_citam": "Čitam potvrdu…",
     "potvrda_uputstvo": "Sa potvrde treba da se vide iznos, datum, račun primaoca i poziv na broj. Jedna potvrda važi za jednu uplatu. Lažna ili tuđa potvrda vodi u isključenje.",
     "potvrda_prevelika": "Potvrda je prevelika (najviše 5 MB).",
     "potvrda_greska": "Potvrda trenutno ne može da se obradi. Pokušaj ponovo.",
-    "potvrda_unapred": "Potvrda je prihvaćena. Evidentirano ti je {poen} POEN, sa oznakom „Na proveri“. Fondacija u roku od 24 časa proverava da li je uplata stigla.",
     "potvrda_ceka_fondaciju": "Potvrda je prihvaćena. Doprinos se evidentira kad Fondacija utvrdi da je uplata stigla.",
     "potvrda_odbijena_necitljivo": "Sa potvrde ne mogu da se pročitaju podaci. Pošalji jasniji snimak ili PDF iz aplikacije banke.",
     "potvrda_odbijena_iznos": "Na potvrdi nije iznos ove donacije. Proveri potvrdu i pošalji je ponovo.",
@@ -1386,7 +1382,18 @@
     "status_na_proveri": "Na proveri",
     "status_ponisteno": "Poništeno",
     "status_ceka_fondaciju": "Čeka proveru Fondacije",
-    "status_ceka_uplatu": "Čeka uplatu"
+    "status_ceka_uplatu": "Čeka uplatu",
+    "status_otkazana": "Otkazana",
+    "status_nije_primljena": "Uplata nije stigla",
+    "potvrda_ponovo": "Pošalji potvrdu ponovo",
+    "otkazi_najavu": "Otkaži najavu",
+    "otkazi_potvrda": "Otkazati ovu najavu? Ako si po njoj već uplatio, ne otkazuj je, nego pošalji potvrdu o uplati.",
+    "ceka_fondaciju_opis": "Fondacija utvrđuje prijem u roku od 24 časa od kada novac stigne na njen račun; tada se evidentira doprinos.",
+    "postojeca_naslov": "Imaš najavljenu donaciju",
+    "postojeca_opis": "Najavio si donaciju od {iznos} RSD sa pozivom na broj {poziv} ({datum}) i za nju još nisi poslao potvrdu o uplati. Da li si je uplatio?",
+    "postojeca_jesam": "Jesam, pošalji potvrdu za nju",
+    "postojeca_nisam": "Nisam, otkaži je i napravi novu",
+    "postojeca_nazad": "Nazad"
   },
   "poruke": {
     "naslov": "Poruke",
@@ -1425,11 +1432,11 @@
     "otvoriDokument": "Otvori dokument →",
     "uslovi": {
       "naslov": "Uslovi korišćenja KOLO platforme",
-      "ver": "5.2.9"
+      "ver": "5.3.0"
     },
     "privatnost": {
       "naslov": "Politika privatnosti KOLO platforme",
-      "ver": "5.2.9"
+      "ver": "5.3.0"
     },
     "statut": {
       "naslov": "Statut KOLO Fondacije",
@@ -1437,11 +1444,11 @@
     },
     "dpia": {
       "naslov": "DPIA. Procena uticaja na zaštitu podataka o ličnosti",
-      "ver": "5.2.9"
+      "ver": "5.3.0"
     },
     "radnjeObrade": {
       "naslov": "Registar radnji obrade podataka o ličnosti",
-      "ver": "5.2.9"
+      "ver": "5.3.0"
     },
     "rizici": {
       "naslov": "Izjava o prihvatanju rizika",
@@ -1449,11 +1456,11 @@
     },
     "whitepaper": {
       "naslov": "KOLO Whitepaper",
-      "ver": "5.2.9"
+      "ver": "5.3.0"
     },
     "pravilnik": {
       "naslov": "Pravilnici KOLO sistema",
-      "ver": "5.2.9",
+      "ver": "5.3.0",
       "sviPravilnici": "← Svi pravilnici",
       "pravilnici": "Pravilnici"
     },
@@ -1474,21 +1481,21 @@
       "odluke": "Odluke Fondacije"
     },
     "meta_uslovi_title": "Uslovi korišćenja · KOLO",
-    "meta_uslovi_desc": "Uslovi korišćenja KOLO platforme, verzija 5.2.9",
+    "meta_uslovi_desc": "Uslovi korišćenja KOLO platforme, verzija 5.3.0",
     "meta_privatnost_title": "Politika privatnosti · KOLO",
-    "meta_privatnost_desc": "Politika privatnosti KOLO platforme, verzija 5.2.9",
+    "meta_privatnost_desc": "Politika privatnosti KOLO platforme, verzija 5.3.0",
     "meta_statut_title": "Statut KOLO Fondacije · KOLO",
     "meta_statut_desc": "Statut KOLO Fondacije, verzija 4.1",
     "meta_dpia_title": "DPIA · KOLO",
-    "meta_dpia_desc": "Procena uticaja na zaštitu podataka o ličnosti, verzija 5.2.9",
+    "meta_dpia_desc": "Procena uticaja na zaštitu podataka o ličnosti, verzija 5.3.0",
     "meta_radnje_title": "Registar radnji obrade · KOLO",
-    "meta_radnje_desc": "Registar radnji obrade podataka o ličnosti, verzija 5.2.9",
+    "meta_radnje_desc": "Registar radnji obrade podataka o ličnosti, verzija 5.3.0",
     "meta_rizici_title": "Izjava o prihvatanju rizika · KOLO",
     "meta_rizici_desc": "Izjava o prihvatanju rizika učešća u KOLO sistemu, verzija 5.2.3",
     "meta_whitepaper_title": "Whitepaper · KOLO",
-    "meta_whitepaper_desc": "KOLO Whitepaper, verzija 5.2.9",
+    "meta_whitepaper_desc": "KOLO Whitepaper, verzija 5.3.0",
     "meta_pravilnik_title": "Pravilnici KOLO sistema · KOLO",
-    "meta_pravilnik_desc": "Indeks pravilnika KOLO sistema, verzija 5.2.9",
+    "meta_pravilnik_desc": "Indeks pravilnika KOLO sistema, verzija 5.3.0",
     "rb": {
       "kolo-sistem": {
         "naziv": "Pravilnik o KOLO sistemu",
@@ -3229,6 +3236,19 @@
     "tab_pijaca": "Pijaca",
     "tab_prvi_oglasi": "Prvi oglasi",
     "donacije_nema": "Nema donacija na čekanju.",
+    "donacije_potvrda_poslata": "Potvrda o uplati poslata: {vreme}",
+    "donacije_pogledaj_potvrdu": "Pogledaj potvrdu o uplati",
+    "donacije_bez_potvrde_naslov": "Najave bez potvrde o uplati ({n})",
+    "donacije_bez_potvrde_opis": "Najava ne ističe; otkazuje je donator, a Fondacija uz razlog. Ako je novac po nekoj od ovih najava stigao bez potvrde, utvrdi prijem kao i inače.",
+    "donacije_nije_primljena": "Nije primljeno",
+    "donacije_razlog_placeholder": "Razlog (obavezno; donator ga vidi u obaveštenju)",
+    "donacije_otkazi_najavu": "Otkaži najavu",
+    "donacije_najava_otkazana": "Najava je otkazana; donator je obavešten.",
+    "donacije_odbij_potvrdu": "Odbij potvrdu",
+    "donacije_potvrda_odbijena": "Potvrda je odbijena; najava ponovo čeka uplatu, a donator je obavešten.",
+    "donacije_nije_primljena_obrazlozenje_obavezno": "Obrazloženje je obavezno.",
+    "donacije_nije_primljena_uradjeno": "Utvrđeno je da donacija nije primljena. Donator je obavešten; ako novac stigne kasnije, prijem se i dalje utvrđuje.",
+    "donacije_nije_primljena_od": "„Nije primljeno“ može se utvrditi od {vreme} (tri radna dana od potvrde).",
     "donacije_potvrdi": "Potvrdi",
     "donacije_potvrdjujem": "Potvrđujem...",
     "donacije_potvrdjena_msg": "Potvrđeno · {poen} POEN",
@@ -3483,11 +3503,10 @@
     "pokr_prijave_zatecena": "Zatečena prijava — bez matičnog broja, sedišta i zastupnika; poređenje sa APR-om se ne traži.",
     "donacije_nacin_ips": "IPS QR",
     "donacije_izvod_naslov": "Evidentiraj uplatu iz izvoda",
-    "donacije_izvod_opis": "Unesi poziv na broj sa priliva (model 97), on identifikuje člana. Kontrolne cifre se proveravaju, pa pogrešan prepis ne može da prođe.",
-    "donacije_izvod_pnb_placeholder": "Poziv na broj (npr. 42-15)",
+    "donacije_izvod_opis": "Unesi poziv na broj sa priliva (model 97). On vodi do najavljene donacije, koja se time potvrđuje. Kontrolne cifre se proveravaju, pa pogrešan prepis ne može da prođe. Uplatu bez poziva na broj evidentiraj po pseudonimu.",
+    "donacije_izvod_pnb_placeholder": "Poziv na broj (npr. 5315)",
     "donacije_izvod_iznos_placeholder": "Iznos",
     "donacije_izvod_evidentiraj": "Evidentiraj",
-    "donacije_izvod_anonimna": "Anonimna donacija (bez POENA)",
     "donacije_iznos_korekcija": "Iznos za potvrdu, koriguj prema stvarnom prilivu iz izvoda",
     "tab_obavestenja": "Obaveštenja",
     "obav_upozorenje_naslov": "Samo sistemska obaveštenja",
@@ -4065,20 +4084,6 @@
     "opuo_izuzetak_opis": "UO ga izričito ovlašćuje da potvrđuje i zadatke koje je Fondacija objavila preko njega (čl. 13 st. 4). Zadružni doprinos potvrđuje samo čuvar Kola.",
     "opuo_opozovi": "opozovi",
     "opuo_ovlasti": "Upiši ovlašćenje",
-    "unapred_naslov": "Donacije unapred na proveri ({n})",
-    "unapred_opis": "Doprinos je evidentiran po potvrdi o uplati. Proveri u izvodu da li je uplata stigla, u roku od 24 časa, i vikendom (Pravilnik o pokroviteljstvu i donacijama čl. 6 st. 6).",
-    "unapred_prazno": "Nema donacija unapred koje čekaju proveru.",
-    "unapred_rok": "Rok: {vreme}",
-    "unapred_rok_istekao": "Rok od 24 časa je istekao",
-    "unapred_procitano": "Poziv na broj {poziv} · sa potvrde: platilac {platilac}, datum {datum} · ime u evidenciji: {ime}",
-    "unapred_pogledaj_potvrdu": "Pogledaj potvrdu o uplati",
-    "unapred_utvrdi": "Uplata je stigla",
-    "unapred_ponisti_naslov": "Uplata nije stigla — poništi",
-    "unapred_razlog": "Razlog poništenja (obavezno)",
-    "unapred_sumnja": "Postoji osnov sumnje da je potvrda lažna ili tuđa — ograniči ono što je donator posle evidentiranja prepisao drugima (čl. 6 st. 7). Isključenje donatora izriče se posebno (Uslovi čl. 32 st. 1 t. 9).",
-    "unapred_ponisti": "Poništi donaciju unapred",
-    "unapred_uradjeno": "Urađeno.",
-    "unapred_greska": "Radnja nije uspela.",
     "bez_naloga_naslov": "Donacije pravnih lica bez naloga ({n})",
     "bez_naloga_opis": "Pravno lice, preduzetnik ili gazdinstvo čiji zastupnik nema nalog daje donaciju novca po ugovoru, bez upisa u evidenciju pokrovitelja (donacije čl. 17 st. 4). Unosi se posle utvrđenja prijema; naziv i iznos idu na rang-listu pokrovitelja, u deo novčanog doprinosa, uz oznaku da POEN nije evidentiran (čl. 25 st. 1). POEN se ne evidentira nikome.",
     "bez_naloga_naziv": "Naziv davaoca (kako će stajati na rang-listi)",
@@ -4090,14 +4095,6 @@
     "bez_naloga_prazno": "Nema unetih donacija pravnih lica bez naloga.",
     "bez_naloga_ukloni": "Ukloni (greška u unosu)",
     "bez_naloga_uradjeno": "Urađeno.",
-    "ogranicenja_naslov": "Ograničenja primljenog iznosa ({n})",
-    "ogranicenja_opis": "Iznos koji su primaoci dobili od donatora čija je donacija unapred poništena. Odluči za svakog u roku od 7 dana; posle roka ograničenje prestaje samo (čl. 6 st. 7–8).",
-    "ogranicenje_red": "{pseudonim} je od {donator} primio {primljeno} POEN; ograničeno {iznos}; rok {rok}",
-    "ogranicenje_dete": "maloletni nalog",
-    "ogranicenje_obrazlozenje": "Obrazloženje (obavezno)",
-    "ogranicenje_prestaje": "Nije znao — ograničenje prestaje",
-    "ogranicenje_otpis": "Znao je — otpiši ceo primljeni iznos",
-    "ogranicenje_samo_superadmin": "Odluku o ograničenju donosi superadmin.",
     "pokr_prijave_poziv": "Poziv na broj: 97 {poziv}",
     "priprema_nov_upis": "Nov upis (sa prijavom ili bez nje)",
     "priprema_postojeci_upis": "Samo prijava iz postojećeg upisa",
@@ -4639,6 +4636,12 @@
     "donacija_unapred_tekst": "Evidentirano ti je {iznos} POEN unapred. Fondacija u roku od 24 časa proverava da li je uplata stigla; ako ne stigne, evidentiranje se poništava.",
     "donacija_unapred_utvrdjena_naslov": "Uplata je stigla",
     "donacija_unapred_utvrdjena_tekst": "Fondacija je utvrdila da je tvoja uplata stigla. Donacija je potvrđena.",
+    "donacija_nije_primljena_naslov": "Uplata nije stigla",
+    "donacija_nije_primljena_tekst": "Ni posle tri radna dana od potvrde o uplati {iznos} RSD sredstva nisu stigla na račun Fondacije. Ako je novac ipak poslat, Fondacija će utvrditi prijem čim stigne, a potvrdu možeš da pošalješ ponovo.",
+    "donacija_najava_otkazana_naslov": "Najava donacije je otkazana",
+    "donacija_najava_otkazana_tekst": "Fondacija je otkazala tvoju najavu donacije od {iznos} RSD. Razlog: {razlog} Ako si novac ipak uplatio po tom pozivu na broj, Fondacija će utvrditi prijem čim stigne.",
+    "donacija_potvrda_odbijena_naslov": "Potvrda o uplati nije prihvaćena",
+    "donacija_potvrda_odbijena_tekst": "Fondacija nije prihvatila potvrdu o uplati za donaciju od {iznos} RSD. Razlog: {razlog} Najava i dalje važi: možeš da pošalješ ispravnu potvrdu ili da najavu otkažeš.",
     "donacija_anonimna_naslov": "Donacija je prevedena u anonimnu",
     "donacija_anonimna_tekst": "Po tvom zahtevu donacija je prevedena u anonimnu: ime je uklonjeno iz liste, a poništeno je {iznos} POEN evidentiranih po toj donaciji (Pravilnik o KOLO sistemu čl. 17 st. 2 t. 11). Nivo za naredne donacije je {nivo}.",
     "donacija_anonimna_minus_naslov": "Donacija je prevedena u anonimnu: zapis je u minusu",

@@ -4,8 +4,8 @@ import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { nivoZaKumulativ, tabelaZaPrikaz } from "@/lib/protokol/donacija";
-import { dohvatiIpsConfig, pozivNaBrojZaClana, prikazPozivNaBroj } from "@/lib/placanje/ips-qr";
-import { PRAG_DONACIJE_UNAPRED_RSD } from "@/lib/donacija-unapred-pravila";
+import { dohvatiIpsConfig, jePozivDonacije, prikazPozivNaBroj } from "@/lib/placanje/ips-qr";
+import { smeNijePrimljenoOd } from "@/lib/potvrda-uplate-pravila";
 
 export async function GET() {
   const session = await getServerSession(authOptions);
@@ -21,7 +21,6 @@ export async function GET() {
     where: { id: session.user.id },
     select: {
       memberHash: true,
-      donatorskiBroj: true,
       donations: {
         orderBy: { createdAt: "desc" },
         select: {
@@ -37,10 +36,10 @@ export async function GET() {
           imePovucenoAt: true,
           prevedenaUAnonimnuAt: true,
           createdAt: true,
-          // Set 5.0.9: poseban poziv na broj, potvrda o uplati, donacija unapred.
+          // Set 5.0.9: poseban poziv na broj i potvrda o uplati.
           referenceNumber: true,
+          pozivBroj: true,
           potvrdaPoslataAt: true,
-          unapred: true,
           // Ne salje se ceo tekst ugovora u listu — samo da li postoji, pa
           // ekran zna da li da ponudi link (cl. 5b).
           ugovorTekst: true,
@@ -105,18 +104,15 @@ export async function GET() {
         },
       });
 
-  // Trajni broj za uplate (model 97 nad donatorskim brojem) — isti za IPS QR i
-  // klasičnu uplatnicu. Račun iz IPS konfiguracije kad je podešen (jedan izvor
-  // istine); dok nije, klijent prikazuje placeholder.
+  // Račun iz IPS konfiguracije kad je podešen (jedan izvor istine); dok nije, klijent
+  // prikazuje placeholder. 🔴 Trajni broj člana za uplate je ukinut (odluka vlasnika
+  // 06.12.2026): svaka donacija ima svoj poziv na broj (donacije čl. 4 st. 3).
   const ipsCfg = dohvatiIpsConfig();
-  const pozivNaBroj = prikazPozivNaBroj(pozivNaBrojZaClana(user.donatorskiBroj));
 
   return NextResponse.json({
     trenutniNivo: nivo,
     trenutniKurs: kurs,
     kumulativRSD: totalRSD,
-    donatorskiBroj: user.donatorskiBroj,
-    pozivNaBroj,
     racun: ipsCfg?.racun ?? null,
     donacije: user.donations.map((d) => ({
       id: d.id,
@@ -136,13 +132,15 @@ export async function GET() {
       imaUgovor: d.ugovorTekst !== null,
       createdAt: d.createdAt.toISOString(),
       // Poziv na broj ove donacije (donacije čl. 4 st. 3) — samo zapisi sa posebnim brojem.
-      pozivNaBroj: d.referenceNumber && d.referenceNumber.replace(/\D/g, "").length === 12 ? prikazPozivNaBroj(d.referenceNumber) : null,
+      pozivNaBroj: jePozivDonacije(d.referenceNumber, d.pozivBroj) ? prikazPozivNaBroj(d.referenceNumber!) : null,
       potvrdaPoslata: d.potvrdaPoslataAt !== null,
-      unapred: d.unapred,
+      // Najavu bez potvrde donator sme da otkaže (set 5.3.0); najava ne ističe.
+      smeOtkazati: d.status === "PENDING" && d.potvrdaPoslataAt === null,
+      // Za najavu uz potvrdu: od kada Fondacija sme da utvrdi da donacija nije primljena
+      // (tri radna dana, donacije čl. 6 st. 6) — samo radi objašnjenja na ekranu.
+      nijePrimljenoOd:
+        d.status === "PENDING" && d.potvrdaPoslataAt ? smeNijePrimljenoOd(d.potvrdaPoslataAt).toISOString() : null,
     })),
-    // Da li je donatoru prijem već utvrđen do praga (donacije čl. 6 st. 5) — samo za
-    // objašnjenje na ekranu šta se dešava posle slanja potvrde.
-    unapredOtvoren: totalRSD >= PRAG_DONACIJE_UNAPRED_RSD,
     // Nepotvrđenom članu lista ne stiže prazna nego ZAKLJUČANA — prazan spisak bi
     // rekao da donacija nema, što nije isto.
     listaZakljucana: dete,

@@ -10,7 +10,7 @@ import { useState } from "react";
 import { intlTag } from "@/lib/format";
 import { useTranslations, useLocale } from "next-intl";
 import dynamic from "next/dynamic";
-import { PONUDJENI_IZNOSI_RSD, MIN_DONACIJA_RSD } from "@/lib/donacija-unapred-pravila";
+import { PONUDJENI_IZNOSI_RSD, MIN_DONACIJA_RSD } from "@/lib/potvrda-uplate-pravila";
 import { prikazPozivNaBroj } from "@/lib/placanje/ips-qr";
 import { dogadjaj } from "@/lib/analitika";
 import PosaljiPotvrdu from "./PosaljiPotvrdu";
@@ -29,6 +29,12 @@ interface Najava {
   pozivNaBroj: string;
 }
 
+/** Najava bez potvrde o uplati koju server vraća umesto nove (set 5.3.0). */
+interface PostojecaNajava extends Najava {
+  javno: boolean;
+  najavljenoAt: string;
+}
+
 function formatRacun(racun: string): string {
   const c = racun.replace(/\D/g, "");
   return c.length === 18 ? `${c.slice(0, 3)}-${c.slice(3, 16)}-${c.slice(16)}` : racun;
@@ -40,8 +46,12 @@ function formatRacun(racun: string): string {
  *    pozivom na broj — IPS QR kod ili nalog za prenos sa računa; 3) potvrda o uplati.
  * Kartice nema, a ni uplate gotovinom (čl. 4 st. 1). Uz iznos ne stoji ni nivo ni broj
  * POEN-a (pravilo A — bez podsticaja).
+ *
+ * 🔴 Najava se nikad tiho ne prepisuje (set 5.3.0): ako postoji najava bez potvrde, donator
+ * se pita da li ju je uplatio — ako jeste, šalje potvrdu za nju; ako nije, otkazuje je i
+ * nova dobija nov poziv na broj.
  */
-export default function UplataDonacije({ javno, unapredOtvoren, onPromena }: { javno: boolean; unapredOtvoren: boolean; onPromena: () => void }) {
+export default function UplataDonacije({ javno, onPromena }: { javno: boolean; onPromena: () => void }) {
   const locale = useLocale();
   const t = useTranslations("donacije");
   const [izbor, setIzbor] = useState<number | "drugi" | null>(null);
@@ -51,10 +61,11 @@ export default function UplataDonacije({ javno, unapredOtvoren, onPromena }: { j
   const [najava, setNajava] = useState<Najava | null>(null);
   const [nacin, setNacin] = useState<"ips" | "nalog">("ips");
   const [kopirano, setKopirano] = useState(false);
+  const [postojeca, setPostojeca] = useState<PostojecaNajava | null>(null);
 
   const iznos = izbor === "drugi" ? Math.round(Number(drugi)) : izbor;
 
-  async function nastavi() {
+  async function nastavi(otkaziId?: string) {
     setGreska(null);
     if (!iznos || !Number.isFinite(iznos) || iznos < MIN_DONACIJA_RSD) {
       setGreska(t("min_iznos", { min: MIN_DONACIJA_RSD.toLocaleString(intlTag(locale)) }));
@@ -65,14 +76,19 @@ export default function UplataDonacije({ javno, unapredOtvoren, onPromena }: { j
       const r = await fetch("/api/donacije/ips", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ iznosRSD: iznos, javno }),
+        body: JSON.stringify({ iznosRSD: iznos, javno, ...(otkaziId ? { otkaziId } : {}) }),
       });
       const j = await r.json();
+      if (r.status === 409 && j.postojecaNajava) {
+        setPostojeca(j.postojecaNajava as PostojecaNajava);
+        return;
+      }
       if (!r.ok) {
         setGreska(j.error ?? t("ips_greska"));
         return;
       }
       const n = j as Najava;
+      setPostojeca(null);
       setNajava(n);
       setNacin(n.ipsString ? "ips" : "nalog");
       // Bez iznosa i bez javnosti donacije.
@@ -95,6 +111,38 @@ export default function UplataDonacije({ javno, unapredOtvoren, onPromena }: { j
       setKopirano(true);
       setTimeout(() => setKopirano(false), 2000);
     });
+  }
+
+  if (!najava && postojeca) {
+    return (
+      <Kartica className="space-y-4">
+        <NaslovSekcije nivo={3}>{t("postojeca_naslov")}</NaslovSekcije>
+        <p className="text-sm text-kolo-text">
+          {t("postojeca_opis", {
+            iznos: postojeca.iznosRSD.toLocaleString(intlTag(locale)),
+            poziv: prikazPozivNaBroj(postojeca.pozivNaBroj),
+            datum: new Date(postojeca.najavljenoAt).toLocaleDateString(intlTag(locale), { day: "numeric", month: "long" }),
+          })}
+        </p>
+        <Dugme
+          punaSirina
+          onClick={() => {
+            setNajava(postojeca);
+            setNacin(postojeca.ipsString ? "ips" : "nalog");
+            setPostojeca(null);
+          }}
+        >
+          {t("postojeca_jesam")}
+        </Dugme>
+        <Dugme varijanta="sekundarno" punaSirina disabled={radi} onClick={() => nastavi(postojeca.donationId)}>
+          {t("postojeca_nisam")}
+        </Dugme>
+        <Dugme varijanta="tiho" punaSirina onClick={() => setPostojeca(null)}>
+          {t("postojeca_nazad")}
+        </Dugme>
+        {greska && <Obavestenje vrsta="greska">{greska}</Obavestenje>}
+      </Kartica>
+    );
   }
 
   if (!najava) {
@@ -127,7 +175,7 @@ export default function UplataDonacije({ javno, unapredOtvoren, onPromena }: { j
             <span className="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-kolo-muted">RSD</span>
           </div>
         )}
-        <Dugme punaSirina onClick={nastavi} disabled={radi || izbor === null}>
+        <Dugme punaSirina onClick={() => nastavi()} disabled={radi || izbor === null}>
           {radi ? t("ips_generisem") : t("nastavi")}
         </Dugme>
         {greska && <Obavestenje vrsta="greska">{greska}</Obavestenje>}
@@ -190,7 +238,7 @@ export default function UplataDonacije({ javno, unapredOtvoren, onPromena }: { j
       )}
 
       <div className="space-y-2 border-t border-kolo-border pt-4">
-        <NaslovSekcije nivo={3} opis={javno ? t(unapredOtvoren ? "posle_uplate_unapred" : "posle_uplate_prva") : t("posle_uplate_anonimna")}>
+        <NaslovSekcije nivo={3} opis={javno ? t("posle_uplate_prva") : t("posle_uplate_anonimna")}>
           {t("posle_uplate_naslov")}
         </NaslovSekcije>
         <PosaljiPotvrdu donationId={najava.donationId} onGotovo={onPromena} />

@@ -734,9 +734,7 @@
     "prvi_oglas_dugme": "Hirdetés közzététele",
     "prepis_nema_raspolozivog": "Az átírás még nem lehetséges: az átírható összeged nulla. A „POEN átírása” gomb akkor jelenik meg, amikor van POEN a bejegyzéseden.",
     "ceka_period": "A következő elszámolási időszakra vár",
-    "ceka_period_opis": "A pénzbeli pártfogás beérkezését megállapították, illetve a javakkal és szolgáltatásokkal történő pártfogásról szóló szerződés létrejött. A hozzájárulás a következő elszámolási időszakban, éjfél után kerül nyilvántartásba.",
-    "ograniceno_naslov": "Ideiglenesen korlátozva",
-    "ograniceno_opis": "A bejegyzésednek ezt a részét olyan adományozótól kaptad, akinek előre nyilvántartott adományát törölték. A bejegyzéseden marad, de legfeljebb 7 napig, amíg az Alapítvány nem dönt, nem írhatod át, nem használhatod fel beszerzésben, és nem jegyezheted be ZRNO-ba. A korlátozás ellen a profilodról kifogást nyújthatsz be."
+    "ceka_period_opis": "A pénzbeli pártfogás beérkezését megállapították, illetve a javakkal és szolgáltatásokkal történő pártfogásról szóló szerződés létrejött. A hozzájárulás a következő elszámolási időszakban, éjfél után kerül nyilvántartásba."
   },
   "verifikacija": {
     "page_naslov": "Ismeretségek",
@@ -1367,15 +1365,13 @@
     "poziv_ne_menjaj": "A megbízásban semmit ne változtass, főleg a hivatkozási számot ne. Erről tudjuk, hogy a befizetés a tiéd. Készpénzt és bankkártyát nem fogadunk el.",
     "kopiraj_tekst_donacija": "Kedvezményezett: KOLO Alapítvány\nSzámlaszám: {racun}\nÖsszeg: {iznos} RSD\nFizetés célja: Adomány\nModell: 97\nHivatkozási szám: {poziv}",
     "posle_uplate_naslov": "Befizettem",
-    "posle_uplate_prva": "Amikor a bank jelzi, hogy a fizetés sikerült, küldd el az igazolást (képernyőképet vagy PDF-et a bank alkalmazásából, illetve lepecsételt megbízást). Az Alapítvány ellenőrzi, hogy a befizetés beérkezett-e, és ekkor kerül bejegyzésre a hozzájárulás.",
-    "posle_uplate_unapred": "Amikor a bank jelzi, hogy a fizetés sikerült, küldd el az igazolást (képernyőképet vagy PDF-et a bank alkalmazásából, illetve lepecsételt megbízást). Ha az igazolás adatai egyeznek, a hozzájárulás azonnal bejegyzésre kerül „Ellenőrzés alatt” jelzéssel. Az Alapítvány 24 órán belül ellenőrzi, hogy a befizetés beérkezett-e; ha nem érkezik be, a bejegyzést törlik.",
+    "posle_uplate_prva": "Amikor a bank jelzi, hogy a fizetés sikerült, küldd el az igazolást (képernyőképet vagy PDF-et a bank alkalmazásából, illetve lepecsételt megbízást). Az Alapítvány a pénz számlájára érkezésétől számított 24 órán belül megállapítja a beérkezést, és ekkor kerül bejegyzésre a hozzájárulás.",
     "posle_uplate_anonimna": "Amikor a bank jelzi, hogy a fizetés sikerült, küldd el az igazolást. A névtelen adomány után nem jár POEN.",
     "potvrda_dugme": "Befizetési igazolás küldése",
     "potvrda_citam": "Az igazolás beolvasása…",
     "potvrda_uputstvo": "Az igazoláson látszania kell az összegnek, a dátumnak, a kedvezményezett számlaszámának és a hivatkozási számnak. Egy igazolás egy befizetésre érvényes. A hamis vagy másé igazolás kizáráshoz vezet.",
     "potvrda_prevelika": "Az igazolás túl nagy (legfeljebb 5 MB).",
     "potvrda_greska": "Az igazolást most nem lehet feldolgozni. Próbáld újra.",
-    "potvrda_unapred": "Az igazolást elfogadtuk. {poen} POEN került bejegyzésre neked „Ellenőrzés alatt” jelzéssel. Az Alapítvány 24 órán belül ellenőrzi, hogy a befizetés beérkezett-e.",
     "potvrda_ceka_fondaciju": "Az igazolást elfogadtuk. A hozzájárulás akkor kerül bejegyzésre, amikor az Alapítvány megállapítja, hogy a befizetés beérkezett.",
     "potvrda_odbijena_necitljivo": "Az igazolásról nem olvashatók le az adatok. Küldj élesebb képet vagy PDF-et a bank alkalmazásából.",
     "potvrda_odbijena_iznos": "Az igazoláson nem ennek az adománynak az összege szerepel. Ellenőrizd az igazolást, és küldd el újra.",
@@ -1386,7 +1382,18 @@
     "status_na_proveri": "Ellenőrzés alatt",
     "status_ponisteno": "Törölve",
     "status_ceka_fondaciju": "Az Alapítvány ellenőrzésére vár",
-    "status_ceka_uplatu": "Befizetésre vár"
+    "status_ceka_uplatu": "Befizetésre vár",
+    "status_otkazana": "Visszavonva",
+    "status_nije_primljena": "A befizetés nem érkezett meg",
+    "potvrda_ponovo": "Igazolás újbóli elküldése",
+    "otkazi_najavu": "Bejelentés visszavonása",
+    "otkazi_potvrda": "Visszavonod ezt a bejelentést? Ha már befizetted, ne vond vissza, hanem küldd el a befizetési igazolást.",
+    "ceka_fondaciju_opis": "Az Alapítvány a pénz számlájára érkezésétől számított 24 órán belül állapítja meg a beérkezést; ekkor kerül nyilvántartásba a hozzájárulás.",
+    "postojeca_naslov": "Van bejelentett adományod",
+    "postojeca_opis": "{iznos} RSD adományt jelentettél be {poziv} közleményszámmal ({datum}), és még nem küldtél hozzá befizetési igazolást. Befizetted?",
+    "postojeca_jesam": "Igen, elküldöm hozzá az igazolást",
+    "postojeca_nisam": "Nem, visszavonom és újat készítek",
+    "postojeca_nazad": "Vissza"
   },
   "poruke": {
     "naslov": "Üzenetek",
@@ -1425,11 +1432,11 @@
     "otvoriDokument": "Dokumentum megnyitása →",
     "uslovi": {
       "naslov": "A KOLO platform felhasználási feltételei",
-      "ver": "5.2.9"
+      "ver": "5.3.0"
     },
     "privatnost": {
       "naslov": "A KOLO platform adatvédelmi szabályzata",
-      "ver": "5.2.9"
+      "ver": "5.3.0"
     },
     "statut": {
       "naslov": "A KOLO Alapítvány alapszabálya",
@@ -1437,11 +1444,11 @@
     },
     "dpia": {
       "naslov": "DPIA — Adatvédelmi hatásvizsgálat",
-      "ver": "5.2.9"
+      "ver": "5.3.0"
     },
     "radnjeObrade": {
       "naslov": "Adatkezelési tevékenységek nyilvántartása",
-      "ver": "5.2.9"
+      "ver": "5.3.0"
     },
     "rizici": {
       "naslov": "Kockázatvállalási nyilatkozat",
@@ -1449,11 +1456,11 @@
     },
     "whitepaper": {
       "naslov": "KOLO Whitepaper",
-      "ver": "5.2.9"
+      "ver": "5.3.0"
     },
     "pravilnik": {
       "naslov": "KOLO rendszer szabályzatai",
-      "ver": "5.2.9",
+      "ver": "5.3.0",
       "sviPravilnici": "← Összes szabályzat",
       "pravilnici": "Szabályzatok"
     },
@@ -1474,21 +1481,21 @@
       "odluke": "Az Alapítvány határozatai"
     },
     "meta_uslovi_title": "Felhasználási feltételek · KOLO",
-    "meta_uslovi_desc": "A KOLO platform felhasználási feltételei, 5.2.9-es verzió",
+    "meta_uslovi_desc": "A KOLO platform felhasználási feltételei, 5.3.0-es verzió",
     "meta_privatnost_title": "Adatvédelmi szabályzat · KOLO",
-    "meta_privatnost_desc": "A KOLO platform adatvédelmi szabályzata, 5.2.9-es verzió",
+    "meta_privatnost_desc": "A KOLO platform adatvédelmi szabályzata, 5.3.0-es verzió",
     "meta_statut_title": "A KOLO Alapítvány alapszabálya · KOLO",
     "meta_statut_desc": "A KOLO Alapítvány alapszabálya, 4.1-es verzió",
     "meta_dpia_title": "DPIA · KOLO",
-    "meta_dpia_desc": "Adatvédelmi hatásvizsgálat, 5.2.9-es verzió",
+    "meta_dpia_desc": "Adatvédelmi hatásvizsgálat, 5.3.0-es verzió",
     "meta_radnje_title": "Adatkezelési tevékenységek nyilvántartása · KOLO",
-    "meta_radnje_desc": "Személyes adatok kezelési tevékenységeinek nyilvántartása, 5.2.9-es verzió",
+    "meta_radnje_desc": "Személyes adatok kezelési tevékenységeinek nyilvántartása, 5.3.0-es verzió",
     "meta_rizici_title": "Kockázatvállalási nyilatkozat · KOLO",
     "meta_rizici_desc": "A KOLO rendszerben való részvétel kockázatainak elfogadásáról szóló nyilatkozat, 5.2.3-ös verzió",
     "meta_whitepaper_title": "Whitepaper · KOLO",
-    "meta_whitepaper_desc": "KOLO Whitepaper, 5.2.9-es verzió",
+    "meta_whitepaper_desc": "KOLO Whitepaper, 5.3.0-es verzió",
     "meta_pravilnik_title": "KOLO rendszer szabályzatai · KOLO",
-    "meta_pravilnik_desc": "A KOLO rendszer szabályzatainak indexe, 5.2.9-es verzió",
+    "meta_pravilnik_desc": "A KOLO rendszer szabályzatainak indexe, 5.3.0-es verzió",
     "rb": {
       "kolo-sistem": {
         "naziv": "Szabályzat a KOLO rendszerről",
@@ -3346,6 +3353,12 @@
     "donacija_unapred_tekst": "{iznos} POEN került bejegyzésre neked előre. Az Alapítvány 24 órán belül ellenőrzi, hogy a befizetés beérkezett-e; ha nem érkezik be, a bejegyzést törlik.",
     "donacija_unapred_utvrdjena_naslov": "A befizetés beérkezett",
     "donacija_unapred_utvrdjena_tekst": "Az Alapítvány megállapította, hogy a befizetésed beérkezett. Az adomány megerősítést nyert.",
+    "donacija_nije_primljena_naslov": "A befizetés nem érkezett meg",
+    "donacija_nije_primljena_tekst": "A(z) {iznos} RSD befizetési igazolását követő három munkanap után sem érkezett meg az összeg az Alapítvány számlájára. Ha a pénzt elküldted, az Alapítvány a beérkezéskor megállapítja, az igazolást pedig újra elküldheted.",
+    "donacija_najava_otkazana_naslov": "Az adomány bejelentése törölve",
+    "donacija_najava_otkazana_tekst": "Az Alapítvány törölte a(z) {iznos} RSD összegű adomány bejelentésedet. Indok: {razlog} Ha mégis befizetted ezzel a hivatkozási számmal, az Alapítvány a beérkezéskor megállapítja.",
+    "donacija_potvrda_odbijena_naslov": "A befizetési igazolást nem fogadták el",
+    "donacija_potvrda_odbijena_tekst": "Az Alapítvány nem fogadta el a(z) {iznos} RSD összegű adomány befizetési igazolását. Indok: {razlog} A bejelentés továbbra is érvényes: küldhetsz helyes igazolást, vagy törölheted a bejelentést.",
     "donacija_anonimna_naslov": "Az adományt névtelenné alakították",
     "donacija_anonimna_tekst": "Kérésedre az adományt névtelenné alakították: a név lekerült a listáról, és érvénytelenítették az adomány alapján nyilvántartott {iznos} POEN-t (a KOLO rendszerről szóló szabályzat 17. cikk (2) bekezdés 11. pontja). A következő adományok szintje {nivo}.",
     "donacija_anonimna_minus_naslov": "Az adományt névtelenné alakították: a bejegyzés mínuszban van",

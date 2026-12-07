@@ -416,7 +416,7 @@ Koeficijent raste jer veći ukupan doprinos ima veći značaj za zajednicu: njim
 
 Ime i prezime javnog donatora stoji u listi donacija, uz iznos i datum, bez pseudonima. Anonimna donacija stoji samo iznosom i datumom i po njoj se POEN ne upisuje. Kupovina i prodaja POENA među korisnicima zabranjena je Uslovima korišćenja.
 
-Kad ti je Fondacija već utvrdila prijem javnih donacija od najmanje 1.000 dinara, doprinos po novoj javnoj donaciji evidentira se odmah, čim sajt prihvati potvrdu o uplati, sa oznakom „Na proveri“; tako najviše jednom dnevno. Fondacija u roku od 24 časa proverava da li je uplata stigla. Ako nije, evidentiranje se poništava, i kada tvoj zapis time ode u minus. Lažna ili tuđa potvrda vodi u isključenje, a ono što si posle toga prepisao drugima privremeno se ograničava kod njih dok Fondacija ne odluči.
+Potvrda o uplati sama ništa ne upisuje: ona pomaže da se tvoja uplata pronađe. Fondacija utvrđuje prijem u roku od 24 časa od kada novac stigne na njen račun, svakog dana, i tada se upisuje POEN. Ako ni posle tri radna dana od potvrde novac ne stigne, Fondacija ti javlja da uplata nije primljena; ako stigne kasnije, prijem se i dalje utvrđuje. Najavu po kojoj nisi uplatio možeš da otkažeš. Lažna ili tuđa potvrda vodi u isključenje.
 
 Donacija je nepovratna. Pokriva troškove rada Fondacije, a višak ide u kolektivne nabavke.`,
       },

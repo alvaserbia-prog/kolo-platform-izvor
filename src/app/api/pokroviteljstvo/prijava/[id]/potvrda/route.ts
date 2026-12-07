@@ -2,8 +2,8 @@ import { NextRequest, NextResponse } from "next/server";
 import { greska } from "@/lib/greska-api";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
-import { prihvatiPotvrduPrijave, DonacijaUnapredGreska } from "@/lib/protokol/donacija-unapred";
-import { MAX_POTVRDA_BAJTOVA } from "@/lib/donacija-unapred-pravila";
+import { prihvatiPotvrduPrijave, PotvrdaUplateGreska } from "@/lib/protokol/potvrda-uplate";
+import { MAX_POTVRDA_BAJTOVA } from "@/lib/potvrda-uplate-pravila";
 
 export const maxDuration = 60;
 export const runtime = "nodejs";
@@ -30,7 +30,7 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
     const ishod = await prihvatiPotvrduPrijave(session.user.id, id, { sadrzaj: Buffer.from(await fajl.arrayBuffer()), mime: fajl.type });
     return NextResponse.json(ishod);
   } catch (e) {
-    if (e instanceof DonacijaUnapredGreska) return await greska(e.message, e.status);
+    if (e instanceof PotvrdaUplateGreska) return await greska(e.message, e.status);
     console.error("[potvrda pokroviteljstva] greška", e);
     return await greska("Potvrda trenutno ne može da se obradi. Pokušaj ponovo.", 500);
   }

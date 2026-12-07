@@ -120,9 +120,11 @@ const PRAVILNICI: Record<string, { fajl: string; verzija: string }> = {
   // Upravni odbor, Faza 2: Gornje Kolo), koja određuje delove sistema koji se otvaraju.
   // 5.2.9 — čl. 53 st. 7: jednom odlukom i licima koja žive u svim ostalim državama, u istim
   // delovima; lice van šifarnika navodi državu i mesto (odluka vlasnika 05.12.2026).
+  // 5.3.0 — čl. 17 st. 2: deseti osnov (poništenje donacije unapred) brisan, izuzetaka je
+  // jedanaest; čl. 36: donacija unapred i ograničenje primljenog brisani (odluka vlasnika 06.12.2026).
   "kolo-sistem": {
-    fajl: "Pravilnik_5_2_9.md",
-    verzija: "5.2.9",
+    fajl: "Pravilnik_5_3_0.md",
+    verzija: "5.3.0",
   },
   // 4.4.6 — čl. 12 st. 4 više ne prenosi nadležnost za opšte akte na Gornje Kolo
   // (akt nižeg ranga to ne može po sopstvenom čl. 8 st. 2); nov st. 6.
@@ -202,9 +204,11 @@ const PRAVILNICI: Record<string, { fajl: string; verzija: string }> = {
   // 5.2.6 — čl. 18 st. 1: Fondacija beleži status pokrovitelja u registru; brisan, u likvidaciji
   // ili u stečaju se ne upisuje; čl. 29 st. 6: davalac u prekidu delatnosti — najmanji broj
   // vaučera čija je vrednost bar 10.000 dinara, cena po jedinici do 20.000 dinara.
+  // 5.3.0 — čl. 6: donacija unapred brisana; prijem se utvrđuje u roku od 24 časa od priliva,
+  // a bez priliva tri radna dana posle potvrde o uplati — donacija nije primljena (06.12.2026).
   "pokroviteljstvo-donacije": {
-    fajl: "donacije_5_2_6.md",
-    verzija: "5.2.6",
+    fajl: "donacije_5_3_0.md",
+    verzija: "5.3.0",
   },
   // 4.4.4 — pravna priroda operativnog doprinosa (čl. 27): nema naručioca, nema
   // naknade, rezultat ide u zajedničko dobro pod licencama iz Glave II. Brisan
@@ -279,8 +283,9 @@ const PRAVILNICI: Record<string, { fajl: string; verzija: string }> = {
     // 4.8.4 — D2–D4: obrazloženje zašto se uzrast ne proverava (čl. 3), veza
     // roditelj–dete dostupna učesnicima (čl. 15b), ponovljena prijava ne zaustavlja vezu (čl. 4e).
     // 5.0.9 — čl. 31 st. 1: otpis po poništenju donacije unapred i ograničenje primljenog.
-    fajl: "ucesce_dece_5_2_4.md",
-    verzija: "5.2.4",
+    // 5.3.0 — čl. 31 st. 1: brisan otpis po poništenju donacije unapred i ograničenje primljenog.
+    fajl: "ucesce_dece_5_3_0.md",
+    verzija: "5.3.0",
   },
   // Nov akt uz set 4.4.1 — osnov u čl. 14a i 51a Pravilnika o KOLO sistemu.
   // 4.4.3 — broj POEN-a po delu je parametar odluke o nabavci (čl. 17), a ne izvod

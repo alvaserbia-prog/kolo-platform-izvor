@@ -31,7 +31,6 @@ import { KLASE_TABELE, KLASE_ZAGLAVLJA, KLASE_REDA, klaseTh, klaseTd } from "./t
 import StatKartica from "@/components/ui/StatKartica";
 import Lampica from "@/components/ui/Lampica";
 import type { CekanjeAdmina, CekanjePokrovitelja } from "@/lib/admin-cekanje";
-import DonacijeUnapredRed from "./DonacijeUnapredRed";
 import DonacijeBezNalogaRed from "./DonacijeBezNalogaRed";
 
 // Teški tabovi iz zasebnih fajlova — lazy-load (smanjuje početni admin bundle).
@@ -244,6 +243,10 @@ interface DonacijaItem {
   donatorIme: string | null;
   /** Donator je poslao potvrdu o uplati (set 5.0.9) — admin je vidi uz red. */
   potvrdaPoslata?: boolean;
+  /** Trenutak prihvatanja potvrde o uplati (ISO). */
+  potvrdaPoslataAt?: string | null;
+  /** Od kada Fondacija sme da utvrdi da donacija nije primljena — tri radna dana (set 5.3.0). */
+  nijePrimljenoOd?: string | null;
 }
 
 interface PrigovorItem {
@@ -1560,7 +1563,6 @@ function DonacijeTab({ donacije, onDone, pocetniNacin = "izvod" }: { donacije: D
   // Evidentiranje uplate iz izvoda (bez najave) — po pozivu na broj (model 97).
   const [izvodPnb, setIzvodPnb] = useState("");
   const [izvodIznos, setIzvodIznos] = useState("");
-  const [izvodAnonimna, setIzvodAnonimna] = useState(false);
   const [izvodUplatilac, setIzvodUplatilac] = useState("");
   const [izvodStrani, setIzvodStrani] = useState(false);
   // Uplatilac i oznaka stranog priliva po redu (potvrda najavljene donacije).
@@ -1568,6 +1570,30 @@ function DonacijeTab({ donacije, onDone, pocetniNacin = "izvod" }: { donacije: D
   const [strani, setStrani] = useState<Record<string, boolean>>({});
   const [izvodLoading, setIzvodLoading] = useState(false);
   const [izvodPoruka, setIzvodPoruka] = useState<{ text: string; ok: boolean } | null>(null);
+  // Utvrđenje da donacija nije primljena (donacije čl. 6 st. 6, set 5.3.0) — obrazloženje po redu.
+  const [obrazlozenja, setObrazlozenja] = useState<Record<string, string>>({});
+
+  // Radnje Fondacije nad najavom, sve uz obavezno obrazloženje i obaveštenje donatoru; nijedna
+  // ništa ne upisuje ni ne poništava (set 5.3.0; odluka vlasnika 07.12.2026):
+  // „Nije primljeno” (donacije čl. 6 st. 6, posle tri radna dana od potvrde), „Odbij potvrdu”
+  // (odmah, najava se vraća na čekanje uplate) i „Otkaži najavu” (najava bez potvrde).
+  async function radnjaNadNajavom(d: DonacijaItem, putanja: "nije-primljena" | "odbij-potvrdu" | "otkazi", uspeh: string) {
+    const obrazlozenje = (obrazlozenja[d.id] ?? "").trim();
+    if (obrazlozenje.length < 5) {
+      setPoruke((p) => ({ ...p, [d.id]: { text: t("donacije_nije_primljena_obrazlozenje_obavezno"), ok: false } }));
+      return;
+    }
+    setLoading(d.id);
+    const res = await fetch(`/api/admin/donacija/${d.id}/${putanja}`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ obrazlozenje }),
+    });
+    const data = await res.json().catch(() => ({}));
+    setLoading(null);
+    setPoruke((p) => ({ ...p, [d.id]: { text: res.ok ? uspeh : (data.error ?? t("greska_generalna")), ok: res.ok } }));
+    if (res.ok) setTimeout(onDone, 1200);
+  }
 
   async function potvrdi(d: DonacijaItem, potvrdiDuplikat = false) {
     const iznos = Math.round(Number(iznosi[d.id] ?? d.amountRSD));
@@ -1620,7 +1646,6 @@ function DonacijeTab({ donacije, onDone, pocetniNacin = "izvod" }: { donacije: D
       body: JSON.stringify({
         pozivNaBroj: izvodPnb.trim(),
         amountRSD: iznos,
-        javno: !izvodAnonimna,
         uplatilac: izvodUplatilac.trim(),
         straniPriliv: izvodStrani,
         potvrdiDuplikat,
@@ -1636,7 +1661,7 @@ function DonacijeTab({ donacije, onDone, pocetniNacin = "izvod" }: { donacije: D
       ok: res.ok,
     });
     if (res.ok) {
-      setIzvodPnb(""); setIzvodIznos(""); setIzvodAnonimna(false);
+      setIzvodPnb(""); setIzvodIznos("");
       setIzvodUplatilac(""); setIzvodStrani(false);
       setTimeout(onDone, 1200);
     }
@@ -1647,84 +1672,12 @@ function DonacijeTab({ donacije, onDone, pocetniNacin = "izvod" }: { donacije: D
     : nacin === "IPS" ? t("donacije_nacin_ips")
     : t("donacije_nacin_rucno");
 
-  return (
-    <div className="space-y-3">
-      {/* Donacije unapred i ograničenja (set 5.0.9) — prvo u redu, jer imaju rok od 24 časa. */}
-      <DonacijeUnapredRed />
-      <Segmenti
-        oznaka={t("donacije_nacin")}
-        vrednost={nacin}
-        onPromena={setNacin}
-        opcije={[
-          { vrednost: "izvod", oznaka: t("donacije_nacin_izvod") },
-          { vrednost: "pseudonim", oznaka: t("donacije_nacin_pseudonim") },
-        ]}
-      />
-      {nacin === "pseudonim" ? (
-        <EmisijaTab onSuccess={onDone} />
-      ) : (
-      /* Uplata iz izvoda — poziv na broj identifikuje člana */
-      <div className={klaseKartice()}>
-        <div className="mb-1"><NaslovSekcije nivo={3}>{t("donacije_izvod_naslov")}</NaslovSekcije></div>
-        <p className="text-xs text-kolo-muted mb-3">{t("donacije_izvod_opis")}</p>
-        <form onSubmit={evidentirajIzIzvoda} noValidate className="space-y-3">
-          <div className="flex flex-col sm:flex-row gap-2">
-            <input
-              type="text"
-              value={izvodPnb}
-              onChange={(e) => setIzvodPnb(e.target.value)}
-              placeholder={t("donacije_izvod_pnb_placeholder")} aria-label={t("donacije_izvod_pnb_placeholder")}
-              className="flex-1 px-3 py-2.5 rounded-kontrola border border-kolo-border text-sm font-mono transition-colors bg-kolo-surface outline-none focus:border-kolo-green-700 min-h-10"
-            />
-            <div className="relative sm:w-40">
-              <input
-                type="number"
-                inputMode="numeric"
-                min={1}
-                value={izvodIznos}
-                onChange={(e) => setIzvodIznos(e.target.value)}
-                placeholder={t("donacije_izvod_iznos_placeholder")} aria-label={t("donacije_izvod_iznos_placeholder")}
-                className={KLASE_UNOSA + " pl-3 pr-12"}
-              />
-              <span className="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-kolo-muted">RSD</span>
-            </div>
-            <button type="submit" disabled={izvodLoading}
-              className={klaseDugmeta()}>
-              {izvodLoading ? t("donacije_potvrdjujem") : t("donacije_izvod_evidentiraj")}
-            </button>
-          </div>
-          <div>
-            <input
-              type="text"
-              value={izvodUplatilac}
-              onChange={(e) => setIzvodUplatilac(e.target.value)}
-              placeholder={t("donacije_uplatilac_placeholder")} aria-label={t("donacije_uplatilac_placeholder")}
-              className={KLASE_UNOSA}
-            />
-            <p className="text-xs text-kolo-muted mt-1">{t("donacije_uplatilac_pomoc")}</p>
-          </div>
-          <label className="flex items-center gap-2 text-xs text-kolo-muted cursor-pointer">
-            <input type="checkbox" checked={izvodAnonimna} onChange={(e) => setIzvodAnonimna(e.target.checked)} />
-            {t("donacije_izvod_anonimna")}
-          </label>
-          <label className="flex items-center gap-2 text-xs text-kolo-muted cursor-pointer">
-            <input type="checkbox" checked={izvodStrani} onChange={(e) => setIzvodStrani(e.target.checked)} />
-            {t("donacije_strani_priliv")}
-          </label>
-          {izvodPoruka && <Obavestenje vrsta={izvodPoruka.ok ? "uspeh" : "greska"}>{izvodPoruka.text}</Obavestenje>}
-          {izvodDuplikat && (
-            <button type="button" onClick={(e) => evidentirajIzIzvoda(e, true)} disabled={izvodLoading}
-              className={klaseDugmeta({ varijanta: "opasno", velicina: "sm" })}>
-              {t("donacije_duplikat_ipak")}
-            </button>
-          )}
-        </form>
-      </div>
-      )}
+  const saPotvrdom = donacije.filter((d) => d.potvrdaPoslata || d.status === "NAPLACENO");
+  const bezPotvrde = donacije.filter((d) => !d.potvrdaPoslata && d.status !== "NAPLACENO");
+  const datum = (iso: string) =>
+    new Date(iso).toLocaleString(intlTag(locale), { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" });
 
-      {donacije.length === 0 ? (
-        <div className={klaseKartice({ padding: "nema" })}><PraznoStanje naslov={t("donacije_nema")} /></div>
-      ) : donacije.map((d) => {
+  const kartica = (d: DonacijaItem) => {
         const poruka = poruke[d.id];
         return (
           <div key={d.id} className={`${klaseKartice()} space-y-3`}>
@@ -1741,9 +1694,14 @@ function DonacijeTab({ donacije, onDone, pocetniNacin = "izvod" }: { donacije: D
                 )}
                 {/* Set 5.0.9: donator je poslao potvrdu o uplati — vidi je samo administratorski tim. */}
                 {d.potvrdaPoslata && (
-                  <a href={`/api/admin/donacija/${d.id}/potvrda`} target="_blank" rel="noreferrer" className="mt-1 inline-flex min-h-9 items-center text-xs font-semibold text-kolo-green-700 underline">
-                    {t("unapred_pogledaj_potvrdu")}
-                  </a>
+                  <>
+                    {d.potvrdaPoslataAt && (
+                      <p className="text-xs text-kolo-muted mt-1">{t("donacije_potvrda_poslata", { vreme: datum(d.potvrdaPoslataAt) })}</p>
+                    )}
+                    <a href={`/api/admin/donacija/${d.id}/potvrda`} target="_blank" rel="noreferrer" className="mt-1 inline-flex min-h-9 items-center text-xs font-semibold text-kolo-green-700 underline">
+                      {t("donacije_pogledaj_potvrdu")}
+                    </a>
+                  </>
                 )}
                 <p className="text-xs text-kolo-muted mt-1">{t("donacije_kumulativ", { val: d.cumulativeRSD.toLocaleString(intlTag(locale)) })}</p>
               </div>
@@ -1791,6 +1749,43 @@ function DonacijeTab({ donacije, onDone, pocetniNacin = "izvod" }: { donacije: D
                 {t("donacije_strani_priliv")}
               </label>
             </div>
+            {/* Radnje bez upisa (set 5.3.0; odluka vlasnika 07.12.2026): najava bez potvrde se
+                otkazuje, potvrda se odbija odmah, a „Nije primljeno” tek posle tri radna dana od
+                potvrde bez priliva (donacije čl. 6 st. 6). Obrazloženje je obavezno za svaku. */}
+            {d.status === "PENDING" && (
+              <div className="space-y-2 border-t border-kolo-border pt-3">
+                <input
+                  type="text"
+                  value={obrazlozenja[d.id] ?? ""}
+                  onChange={(e) => setObrazlozenja((p) => ({ ...p, [d.id]: e.target.value }))}
+                  placeholder={t("donacije_razlog_placeholder")} aria-label={t("donacije_razlog_placeholder")}
+                  className={KLASE_UNOSA}
+                />
+                <div className="flex flex-wrap gap-2">
+                  {!d.potvrdaPoslata && (
+                    <button onClick={() => radnjaNadNajavom(d, "otkazi", t("donacije_najava_otkazana"))} disabled={loading === d.id}
+                      className={klaseDugmeta({ varijanta: "sekundarno", velicina: "sm" })}>
+                      {t("donacije_otkazi_najavu")}
+                    </button>
+                  )}
+                  {d.potvrdaPoslata && (
+                    <button onClick={() => radnjaNadNajavom(d, "odbij-potvrdu", t("donacije_potvrda_odbijena"))} disabled={loading === d.id}
+                      className={klaseDugmeta({ varijanta: "sekundarno", velicina: "sm" })}>
+                      {t("donacije_odbij_potvrdu")}
+                    </button>
+                  )}
+                  {d.potvrdaPoslata && d.nijePrimljenoOd && new Date(d.nijePrimljenoOd).getTime() <= Date.now() && (
+                    <button onClick={() => radnjaNadNajavom(d, "nije-primljena", t("donacije_nije_primljena_uradjeno"))} disabled={loading === d.id}
+                      className={klaseDugmeta({ varijanta: "sekundarno", velicina: "sm" })}>
+                      {t("donacije_nije_primljena")}
+                    </button>
+                  )}
+                </div>
+                {d.potvrdaPoslata && d.nijePrimljenoOd && new Date(d.nijePrimljenoOd).getTime() > Date.now() && (
+                  <p className="text-xs text-kolo-muted">{t("donacije_nije_primljena_od", { vreme: datum(d.nijePrimljenoOd) })}</p>
+                )}
+              </div>
+            )}
             {poruka && <Obavestenje vrsta={poruka.ok ? "uspeh" : "greska"}>{poruka.text}</Obavestenje>}
             {duplikati[d.id] && (
               <button onClick={() => potvrdi(d, true)} disabled={loading === d.id}
@@ -1800,7 +1795,91 @@ function DonacijeTab({ donacije, onDone, pocetniNacin = "izvod" }: { donacije: D
             )}
           </div>
         );
-      })}
+  };
+
+  return (
+    <div className="space-y-3">
+      <Segmenti
+        oznaka={t("donacije_nacin")}
+        vrednost={nacin}
+        onPromena={setNacin}
+        opcije={[
+          { vrednost: "izvod", oznaka: t("donacije_nacin_izvod") },
+          { vrednost: "pseudonim", oznaka: t("donacije_nacin_pseudonim") },
+        ]}
+      />
+      {nacin === "pseudonim" ? (
+        <EmisijaTab onSuccess={onDone} />
+      ) : (
+      /* Uplata iz izvoda — poziv na broj vodi do najavljene donacije (javna/anonimna je izbor iz najave) */
+      <div className={klaseKartice()}>
+        <div className="mb-1"><NaslovSekcije nivo={3}>{t("donacije_izvod_naslov")}</NaslovSekcije></div>
+        <p className="text-xs text-kolo-muted mb-3">{t("donacije_izvod_opis")}</p>
+        <form onSubmit={evidentirajIzIzvoda} noValidate className="space-y-3">
+          <div className="flex flex-col sm:flex-row gap-2">
+            <input
+              type="text"
+              value={izvodPnb}
+              onChange={(e) => setIzvodPnb(e.target.value)}
+              placeholder={t("donacije_izvod_pnb_placeholder")} aria-label={t("donacije_izvod_pnb_placeholder")}
+              className="flex-1 px-3 py-2.5 rounded-kontrola border border-kolo-border text-sm font-mono transition-colors bg-kolo-surface outline-none focus:border-kolo-green-700 min-h-10"
+            />
+            <div className="relative sm:w-40">
+              <input
+                type="number"
+                inputMode="numeric"
+                min={1}
+                value={izvodIznos}
+                onChange={(e) => setIzvodIznos(e.target.value)}
+                placeholder={t("donacije_izvod_iznos_placeholder")} aria-label={t("donacije_izvod_iznos_placeholder")}
+                className={KLASE_UNOSA + " pl-3 pr-12"}
+              />
+              <span className="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-kolo-muted">RSD</span>
+            </div>
+            <button type="submit" disabled={izvodLoading}
+              className={klaseDugmeta()}>
+              {izvodLoading ? t("donacije_potvrdjujem") : t("donacije_izvod_evidentiraj")}
+            </button>
+          </div>
+          <div>
+            <input
+              type="text"
+              value={izvodUplatilac}
+              onChange={(e) => setIzvodUplatilac(e.target.value)}
+              placeholder={t("donacije_uplatilac_placeholder")} aria-label={t("donacije_uplatilac_placeholder")}
+              className={KLASE_UNOSA}
+            />
+            <p className="text-xs text-kolo-muted mt-1">{t("donacije_uplatilac_pomoc")}</p>
+          </div>
+          <label className="flex items-center gap-2 text-xs text-kolo-muted cursor-pointer">
+            <input type="checkbox" checked={izvodStrani} onChange={(e) => setIzvodStrani(e.target.checked)} />
+            {t("donacije_strani_priliv")}
+          </label>
+          {izvodPoruka && <Obavestenje vrsta={izvodPoruka.ok ? "uspeh" : "greska"}>{izvodPoruka.text}</Obavestenje>}
+          {izvodDuplikat && (
+            <button type="button" onClick={(e) => evidentirajIzIzvoda(e, true)} disabled={izvodLoading}
+              className={klaseDugmeta({ varijanta: "opasno", velicina: "sm" })}>
+              {t("donacije_duplikat_ipak")}
+            </button>
+          )}
+        </form>
+      </div>
+      )}
+
+      {/* Set 5.3.0: najave uz koje je donator poslao potvrdu idu prve i otvorene; najave bez
+          potvrde ne ističu, pa su skupljene ispod (donator ih sam otkazuje). */}
+      {saPotvrdom.length === 0 ? (
+        <div className={klaseKartice({ padding: "nema" })}><PraznoStanje naslov={t("donacije_nema")} /></div>
+      ) : saPotvrdom.map(kartica)}
+      {bezPotvrde.length > 0 && (
+        <details className={klaseKartice()}>
+          <summary className="cursor-pointer text-sm font-semibold text-kolo-text">
+            {t("donacije_bez_potvrde_naslov", { n: bezPotvrde.length })}
+          </summary>
+          <p className="text-xs text-kolo-muted mt-2">{t("donacije_bez_potvrde_opis")}</p>
+          <div className="space-y-3 mt-3">{bezPotvrde.map(kartica)}</div>
+        </details>
+      )}
     </div>
   );
 }

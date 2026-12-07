@@ -13,6 +13,7 @@ import { brojeviCekanjaAdmina } from "@/lib/admin-cekanje";
 import { brojZakasnelihPoziva } from "@/lib/protokol/zahtev-razgovor";
 import { IZBOR_STATUSA, statusUcesnika, ucitajStatus, type StatusUcesnika } from "@/lib/protokol/status";
 import { dnevniLimitDanas } from "@/lib/protokol/dnevni-limit";
+import { smeNijePrimljenoOd } from "@/lib/potvrda-uplate-pravila";
 
 const SVI_PROGRAMI: ProgramType[] = ["PED", "PODRSKA_MAJKAMA", "PODRSKA_STARIJIMA", "POSEBNA_BRIGA", "SKOLOVANJE"];
 
@@ -183,6 +184,8 @@ export default async function AdminPage({
         createdAt: d.createdAt.toISOString(),
         status: d.status, donatorIme: d.donatorIme,
         potvrdaPoslata: d.potvrdaPoslataAt !== null,
+        potvrdaPoslataAt: d.potvrdaPoslataAt?.toISOString() ?? null,
+        nijePrimljenoOd: d.potvrdaPoslataAt ? smeNijePrimljenoOd(d.potvrdaPoslataAt).toISOString() : null,
       }))}
       otvoreniPrigovori={otvoreniPrigovori.map((p) => ({
         id: p.id, pseudonim: p.user.pseudonim, opis: p.opis, tipOdluke: p.tipOdluke,

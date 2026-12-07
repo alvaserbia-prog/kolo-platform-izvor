@@ -15,7 +15,6 @@ import { smeDaSalje as smePrepisPravilo } from "@/lib/doprinos-pravila";
 import { rezervisanoZaNabavku } from "@/lib/protokol/nabavka";
 import { dohvatiZabelezenGazdinstva } from "@/lib/protokol/gazdinstvo";
 import Stranica from "@/components/ui/Stranica";
-import { ograniceno } from "@/lib/protokol/ogranicenje-primljenog";
 import { ucitajStatus } from "@/lib/protokol/status";
 
 // Naslov kartice pregledača (iza „ — KOLO" iz korenskog šablona); tekst iz prevoda.
@@ -63,11 +62,11 @@ export default async function NovcanikPage({
     // 🔴 Za vaučere nema reda „rezervisano": POEN se poništava pri dodeli (nabavke
     // čl. 33), pa je već van stanja.
   ]);
-  // Set 5.0.9: zabeleženo pokroviteljstvo (čeka naredni obračunski period) i privremeno
-  // ograničen iznos po poništenju donacije unapred — oba zasebni redovi, nikad uz stanje.
+  // Set 5.0.9: zabeleženo pokroviteljstvo (čeka naredni obračunski period) — zaseban red,
+  // nikad uz stanje.
   // Set 5.1.2: i doprinos po zaključenom ugovoru o pokroviteljstvu dobrima (donacije čl. 33).
   // Set 5.1.2: i doprinos po potvrđenom izvršenju partnerstva (donacije čl. 43 st. 1).
-  const [zabelezenPokr, zabelezenDobra, zabelezenPartnerstvo, ogranicenoIznos] = await Promise.all([
+  const [zabelezenPokr, zabelezenDobra, zabelezenPartnerstvo] = await Promise.all([
     prisma.pokroviteljBonusEmisija.aggregate({
       where: { vlasnikId: session.user.id, cekaPeriod: true, transactionId: null },
       _sum: { bonusPoen: true },
@@ -77,7 +76,6 @@ export default async function NovcanikPage({
       _sum: { poenEvidentirano: true },
     }),
     zabelezenoPartnerstvo(session.user.id),
-    wallet ? ograniceno(wallet.id) : Promise.resolve(0),
   ]);
   const zabelezenDoprinos = zabelezenOglas;
   const maloletan = dbUser?.maloletan ?? false;
@@ -128,7 +126,6 @@ export default async function NovcanikPage({
         // Maloletni nalog ne učestvuje u nabavci (nabavke čl. 4), pa reda ni nema.
         rezervisanoNabavka={maloletan ? 0 : rezervisano}
         zabelezenPokroviteljstvo={maloletan ? 0 : (zabelezenPokr._sum.bonusPoen ?? 0) + (zabelezenDobra._sum.poenEvidentirano ?? 0) + zabelezenPartnerstvo}
-        ogranicenoIznos={ogranicenoIznos}
         maloletan={maloletan}
         // Kandidat Kola prepisuje i prima prepis (Uslovi čl. 14 st. 3);
         // da li dugme stoji, odlučuje samo `smeDaSalje`.

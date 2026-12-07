@@ -142,7 +142,7 @@ export default function PokroviteljPrijaveTab({ onDone }: { onDone: () => void }
               {p.pozivNaBroj && <p className="text-xs text-kolo-muted mt-0.5 font-mono">{t("pokr_prijave_poziv", { poziv: p.pozivNaBroj })}</p>}
               {p.potvrdaPoslata && p.status === "POTPISANA" && (
                 <a href={`/api/admin/donacija/${p.id}/potvrda`} target="_blank" rel="noreferrer" className="inline-flex min-h-9 items-center text-xs font-semibold text-kolo-green-700 underline">
-                  {t("unapred_pogledaj_potvrdu")}
+                  {t("donacije_pogledaj_potvrdu")}
                 </a>
               )}
               <AdminLogotip izvor="PRIJAVA" id={p.id} url={p.logoUrl} onUklonjen={() => { void refetch(); onDone(); }} />

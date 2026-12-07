@@ -9,7 +9,6 @@ import { jePonocUSrbiji } from "@/lib/protokol/obracunski-dan";
 import { evidentirajZabelezenoPokroviteljstvo } from "@/lib/protokol/pokrovitelj";
 import { evidentirajZabelezenoPokroviteljstvoDobrima } from "@/lib/protokol/pokroviteljstvo-dobrima";
 import { evidentirajZabelezenoPartnerstvo } from "@/lib/protokol/partnerstvo";
-import { zatvoriIstekla } from "@/lib/protokol/donacija-unapred";
 import { evidentirajZabelezenoLanac } from "@/lib/protokol/lanac";
 import { pokreniNocniNiz, osnovaNiza } from "@/lib/nocni-niz";
 
@@ -92,7 +91,6 @@ async function nocniObracun(datum: Date, opcije: { osnivacki: boolean }) {
           evidentiranoPartnerstvo: await evidentirajZabelezenoPartnerstvo(),
           // Set 5.1.2 (nabavke čl. 51 st. 1): beležen doprinos u lancu proizvodnje i distribucije.
           evidentiranoLanac: await evidentirajZabelezenoLanac(),
-          ogranicenjaPrestala: await zatvoriIstekla(),
         };
       } catch (e) {
         console.error("[CRON] Greška pri zabeleženom pokroviteljstvu:", e);

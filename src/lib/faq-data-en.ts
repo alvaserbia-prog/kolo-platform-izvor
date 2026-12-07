@@ -401,7 +401,7 @@ The coefficient rises because a larger total contribution matters more to the co
 
 The first and last name of a public donor is shown in the list of donations, with the amount and date, without the pseudonym. An anonymous donation is shown only by amount and date, and no POEN is entered for it. Buying and selling POEN between users is prohibited by the Terms of Use.
 
-Once the Foundation has already established receipt of your public donations of at least 1,000 dinars, the contribution for a new public donation is recorded immediately, as soon as the site accepts the payment confirmation, marked “Under review”; this happens at most once a day. Within 24 hours the Foundation checks whether the payment has arrived. If it has not, the recording is cancelled, even when this takes your record below zero. A false or someone else's confirmation leads to exclusion, and what you re-registered to others after that is temporarily restricted with them until the Foundation decides.
+The payment confirmation by itself records nothing: it helps your payment to be found. The Foundation establishes receipt within 24 hours of the money arriving in its account, every day, and POEN is then recorded. If the money has not arrived three working days after the confirmation, the Foundation lets you know that the payment was not received; if it arrives later, receipt is still established. You can cancel an announcement you did not pay. A false or someone else's confirmation leads to exclusion.
 
 A donation is non-refundable. It covers the Foundation's running costs, and any surplus goes to collective procurements.`,
       },

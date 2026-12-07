@@ -734,9 +734,7 @@
     "prvi_oglas_dugme": "Objavi oglas",
     "prepis_nema_raspolozivog": "Prepis još nije moguć: raspoloživo za prepis ti je nula. Gumb „Prepiši POEN“ pojavljuje se kad na zapisu imaš POEN.",
     "ceka_period": "Čeka sljedeće obračunsko razdoblje",
-    "ceka_period_opis": "Primitak novčanog pokroviteljstva je utvrđen, odnosno ugovor o pokroviteljstvu dobrima je sklopljen. Doprinos se evidentira u sljedećem obračunskom razdoblju, nakon ponoći.",
-    "ograniceno_naslov": "Privremeno ograničeno",
-    "ograniceno_opis": "Ovaj dio zapisa primio si od donatora čija je donacija unaprijed poništena. Ostaje na tvom zapisu, ali ga najdulje 7 dana, dok Zaklada ne odluči, ne možeš prepisati, iskoristiti u nabavi ni upisati u ZRNO. Na ograničenje možeš podnijeti prigovor s profila."
+    "ceka_period_opis": "Primitak novčanog pokroviteljstva je utvrđen, odnosno ugovor o pokroviteljstvu dobrima je sklopljen. Doprinos se evidentira u sljedećem obračunskom razdoblju, nakon ponoći."
   },
   "verifikacija": {
     "page_naslov": "Poznanstva",
@@ -1367,15 +1365,13 @@
     "poziv_ne_menjaj": "Ništa ne mijenjaj u nalogu, a pogotovo ne poziv na broj. Po njemu znamo da je uplata tvoja. Gotovina i platna kartica ne primaju se.",
     "kopiraj_tekst_donacija": "Primatelj: KOLO Zaklada\nRačun: {racun}\nIznos: {iznos} RSD\nSvrha: Donacija\nModel: 97\nPoziv na broj: {poziv}",
     "posle_uplate_naslov": "Uplatio sam",
-    "posle_uplate_prva": "Kad banka javi da je plaćanje uspjelo, pošalji potvrdu (snimku zaslona ili PDF iz aplikacije banke, odnosno ovjereni nalog). Zaklada provjerava je li uplata stigla, i tada se evidentira doprinos.",
-    "posle_uplate_unapred": "Kad banka javi da je plaćanje uspjelo, pošalji potvrdu (snimku zaslona ili PDF iz aplikacije banke, odnosno ovjereni nalog). Ako se podaci s potvrde podudaraju, doprinos se evidentira odmah, s oznakom „Na provjeri”. Zaklada u roku od 24 sata provjerava je li uplata stigla; ako ne stigne, evidentiranje se poništava.",
+    "posle_uplate_prva": "Kad banka javi da je plaćanje uspjelo, pošalji potvrdu (snimku zaslona ili PDF iz aplikacije banke, odnosno ovjereni nalog). Zaklada utvrđuje primitak u roku od 24 sata od kada novac stigne na njezin račun, i tada se evidentira doprinos.",
     "posle_uplate_anonimna": "Kad banka javi da je plaćanje uspjelo, pošalji potvrdu. Anonimna donacija ne nosi POEN.",
     "potvrda_dugme": "Pošalji potvrdu o uplati",
     "potvrda_citam": "Čitam potvrdu…",
     "potvrda_uputstvo": "Na potvrdi se trebaju vidjeti iznos, datum, račun primatelja i poziv na broj. Jedna potvrda vrijedi za jednu uplatu. Lažna ili tuđa potvrda vodi u isključenje.",
     "potvrda_prevelika": "Potvrda je prevelika (najviše 5 MB).",
     "potvrda_greska": "Potvrda se trenutačno ne može obraditi. Pokušaj ponovno.",
-    "potvrda_unapred": "Potvrda je prihvaćena. Evidentirano ti je {poen} POEN, s oznakom „Na provjeri”. Zaklada u roku od 24 sata provjerava je li uplata stigla.",
     "potvrda_ceka_fondaciju": "Potvrda je prihvaćena. Doprinos se evidentira kad Zaklada utvrdi da je uplata stigla.",
     "potvrda_odbijena_necitljivo": "S potvrde se ne mogu pročitati podaci. Pošalji jasniju snimku ili PDF iz aplikacije banke.",
     "potvrda_odbijena_iznos": "Na potvrdi nije iznos ove donacije. Provjeri potvrdu i pošalji je ponovno.",
@@ -1386,7 +1382,18 @@
     "status_na_proveri": "Na provjeri",
     "status_ponisteno": "Poništeno",
     "status_ceka_fondaciju": "Čeka provjeru Zaklade",
-    "status_ceka_uplatu": "Čeka uplatu"
+    "status_ceka_uplatu": "Čeka uplatu",
+    "status_otkazana": "Otkazana",
+    "status_nije_primljena": "Uplata nije stigla",
+    "potvrda_ponovo": "Pošalji potvrdu ponovno",
+    "otkazi_najavu": "Otkaži najavu",
+    "otkazi_potvrda": "Otkazati ovu najavu? Ako si po njoj već uplatio, ne otkazuj je, nego pošalji potvrdu o uplati.",
+    "ceka_fondaciju_opis": "Zaklada utvrđuje primitak u roku od 24 sata od trenutka kada novac stigne na njezin račun; tada se evidentira doprinos.",
+    "postojeca_naslov": "Imaš najavljenu donaciju",
+    "postojeca_opis": "Najavio si donaciju od {iznos} RSD s pozivom na broj {poziv} ({datum}) i za nju još nisi poslao potvrdu o uplati. Jesi li je uplatio?",
+    "postojeca_jesam": "Jesam, pošalji potvrdu za nju",
+    "postojeca_nisam": "Nisam, otkaži je i napravi novu",
+    "postojeca_nazad": "Natrag"
   },
   "poruke": {
     "naslov": "Poruke",
@@ -1425,11 +1432,11 @@
     "otvoriDokument": "Otvori dokument →",
     "uslovi": {
       "naslov": "Uvjeti korištenja KOLO platforme",
-      "ver": "5.2.9"
+      "ver": "5.3.0"
     },
     "privatnost": {
       "naslov": "Politika privatnosti KOLO platforme",
-      "ver": "5.2.9"
+      "ver": "5.3.0"
     },
     "statut": {
       "naslov": "Statut KOLO Zaklade",
@@ -1437,11 +1444,11 @@
     },
     "dpia": {
       "naslov": "DPIA. Procjena učinka na zaštitu osobnih podataka",
-      "ver": "5.2.9"
+      "ver": "5.3.0"
     },
     "radnjeObrade": {
       "naslov": "Registar radnji obrade osobnih podataka",
-      "ver": "5.2.9"
+      "ver": "5.3.0"
     },
     "rizici": {
       "naslov": "Izjava o prihvaćanju rizika",
@@ -1449,11 +1456,11 @@
     },
     "whitepaper": {
       "naslov": "KOLO Whitepaper",
-      "ver": "5.2.9"
+      "ver": "5.3.0"
     },
     "pravilnik": {
       "naslov": "Pravilnici KOLO sustava",
-      "ver": "5.2.9",
+      "ver": "5.3.0",
       "sviPravilnici": "← Svi pravilnici",
       "pravilnici": "Pravilnici"
     },
@@ -1474,21 +1481,21 @@
       "odluke": "Odluke Zaklade"
     },
     "meta_uslovi_title": "Uvjeti korištenja · KOLO",
-    "meta_uslovi_desc": "Uvjeti korištenja KOLO platforme, verzija 5.2.9",
+    "meta_uslovi_desc": "Uvjeti korištenja KOLO platforme, verzija 5.3.0",
     "meta_privatnost_title": "Politika privatnosti · KOLO",
-    "meta_privatnost_desc": "Politika privatnosti KOLO platforme, verzija 5.2.9",
+    "meta_privatnost_desc": "Politika privatnosti KOLO platforme, verzija 5.3.0",
     "meta_statut_title": "Statut KOLO Zaklade · KOLO",
     "meta_statut_desc": "Statut KOLO Zaklade, verzija 4.1",
     "meta_dpia_title": "DPIA · KOLO",
-    "meta_dpia_desc": "Procjena učinka na zaštitu osobnih podataka, verzija 5.2.9",
+    "meta_dpia_desc": "Procjena učinka na zaštitu osobnih podataka, verzija 5.3.0",
     "meta_radnje_title": "Registar radnji obrade · KOLO",
-    "meta_radnje_desc": "Registar radnji obrade osobnih podataka, verzija 5.2.9",
+    "meta_radnje_desc": "Registar radnji obrade osobnih podataka, verzija 5.3.0",
     "meta_rizici_title": "Izjava o prihvaćanju rizika · KOLO",
     "meta_rizici_desc": "Izjava o prihvaćanju rizika sudjelovanja u KOLO sustavu, verzija 5.2.3",
     "meta_whitepaper_title": "Whitepaper · KOLO",
-    "meta_whitepaper_desc": "KOLO Whitepaper, verzija 5.2.9",
+    "meta_whitepaper_desc": "KOLO Whitepaper, verzija 5.3.0",
     "meta_pravilnik_title": "Pravilnici KOLO sustava · KOLO",
-    "meta_pravilnik_desc": "Indeks pravilnika KOLO sustava, verzija 5.2.9",
+    "meta_pravilnik_desc": "Indeks pravilnika KOLO sustava, verzija 5.3.0",
     "rb": {
       "kolo-sistem": {
         "naziv": "Pravilnik o KOLO sustavu",
@@ -3346,6 +3353,12 @@
     "donacija_unapred_tekst": "Evidentirano ti je {iznos} POEN unaprijed. Zaklada u roku od 24 sata provjerava je li uplata stigla; ako ne stigne, evidentiranje se poništava.",
     "donacija_unapred_utvrdjena_naslov": "Uplata je stigla",
     "donacija_unapred_utvrdjena_tekst": "Zaklada je utvrdila da je tvoja uplata stigla. Donacija je potvrđena.",
+    "donacija_nije_primljena_naslov": "Uplata nije stigla",
+    "donacija_nije_primljena_tekst": "Ni nakon tri radna dana od potvrde o uplati {iznos} RSD sredstva nisu stigla na račun Zaklade. Ako je novac ipak poslan, Zaklada će utvrditi primitak čim stigne, a potvrdu možeš poslati ponovno.",
+    "donacija_najava_otkazana_naslov": "Najava donacije je otkazana",
+    "donacija_najava_otkazana_tekst": "Zaklada je otkazala tvoju najavu donacije od {iznos} RSD. Razlog: {razlog} Ako si novac ipak uplatio s tim pozivom na broj, Zaklada će utvrditi primitak čim stigne.",
+    "donacija_potvrda_odbijena_naslov": "Potvrda o uplati nije prihvaćena",
+    "donacija_potvrda_odbijena_tekst": "Zaklada nije prihvatila potvrdu o uplati za donaciju od {iznos} RSD. Razlog: {razlog} Najava i dalje vrijedi: možeš poslati ispravnu potvrdu ili otkazati najavu.",
     "donacija_anonimna_naslov": "Donacija je prevedena u anonimnu",
     "donacija_anonimna_tekst": "Na tvoj zahtjev donacija je prevedena u anonimnu: ime je uklonjeno s popisa, a poništeno je {iznos} POEN evidentiranih po toj donaciji (Pravilnik o KOLO sustavu čl. 17 st. 2 t. 11). Razina za sljedeće donacije je {nivo}.",
     "donacija_anonimna_minus_naslov": "Donacija je prevedena u anonimnu: zapis je u minusu",

@@ -37,7 +37,6 @@ import type { Prisma } from "@/generated/prisma/client";
 import { TransactionType, Prisma as PrismaVrednosti } from "@/generated/prisma/client";
 import { emitujPoen } from "./emisija";
 import { raspolozivo } from "./nadoknada";
-import { ograniceno } from "./ogranicenje-primljenog";
 import { rezervisanoZaNabavku } from "./nabavka";
 import { imeNaloga } from "./identitet";
 import { dohvatiFazuStatus } from "./faza-sistema";
@@ -886,7 +885,7 @@ export async function uzmiVaucerLanca(
       pristanakPrikaz: unos.pristanakPrikaz,
       aktivnihUkupno: aktivniDobra + aktivniLanac,
       aktivnihIzPartije: aktivniIzPartije,
-      raspolozivo: raspolozivo(w.balance) - nab - (await ograniceno(walletId, tx)),
+      raspolozivo: raspolozivo(w.balance) - nab,
       poenaPoVauceru: l.poenaPoVauceru,
     });
     if (!provera.ok) throw new LanacGreska(provera.razlog, 403);
@@ -1177,7 +1176,7 @@ export async function preuzmiNepreuzeteDelove(lanacId: string, sada = new Date()
       zabelezeno: zabelezeni.reduce((a, d) => a + d.iznos, 0),
       evidentirano: evidentirano._sum.iznos ?? 0,
       vecOtpisano: vecOtpisano._sum.otpisano ?? 0,
-      raspolozivo: raspolozivo(w.balance) - nab - (await ograniceno(walletId, tx)),
+      raspolozivo: raspolozivo(w.balance) - nab,
       zapisZadruge: !!poslednji.zadrugaId,
     });
     const preuzeti = bezVaucera.slice(0, o.delovaPreuzeto);

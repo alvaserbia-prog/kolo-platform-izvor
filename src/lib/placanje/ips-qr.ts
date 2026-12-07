@@ -4,16 +4,16 @@
  *
  * MODEL:
  *  - Platforma generiše DINAMIČKI IPS QR po svakoj donaciji: račun primaoca
- *    (Fondacija), naziv, tačan iznos i JEDINSTVEN poziv na broj (model 97).
+ *    (Fondacija), naziv, tačan iznos i JEDINSTVEN poziv na broj (model 97,
+ *    kratak oblik: kontrola + vrsta + redni broj, vidi `pozivNaBrojZaDonaciju`).
  *  - Donator skenira QR mobilnom bankom → instant prenos u RSD direktno na
  *    račun Fondacije (bez konverzije na našoj strani, provizija ~0).
  *  - USAGLAŠAVANJE: donator šalje potvrdu o uplati; admin nađe priliv u izvodu po pozivu na
  *    broj i potvrdi PENDING zapis u admin panelu → tek tada se emituje POEN.
  *    🔴 Prijem utvrđuje ČOVEK (donacije čl. 6 st. 3): potvrda traži poređenje
- *    uplatioca iz izvoda sa nalogom. Izuzetak je samo donacija unapred (čl. 6 st. 5,
- *    set 5.0.9, odluka vlasnika): POEN se evidentira po prihvaćenoj potvrdi o uplati,
- *    a Fondacija prijem proverava u roku od 24 časa i poništava ako ne stigne. Odgovor
- *    banke (callback) ni sada ne evidentira ništa — `protokol/donacija-unapred.ts`.
+ *    uplatioca iz izvoda sa nalogom, u roku od 24 časa od priliva (čl. 6 st. 5). Izuzetka
+ *    nema: donacija unapred je ukinuta setom 5.3.0, pa ni potvrda o uplati ni odgovor
+ *    banke (callback) ne evidentiraju ništa — `protokol/potvrda-uplate.ts`.
  *
  * KONFIGURACIJA (unosi se NAKNADNO kroz env, kao i NestPay):
  *  - `IPS_RACUN`          — broj računa Fondacije, 18 cifara BEZ crtica (obavezno)
@@ -34,7 +34,7 @@
  */
 
 /** Donji limit donacije (RSD): najmanja donacija (donacije čl. 3 st. 1, set 5.0.9). */
-export { MIN_DONACIJA_RSD as MIN_IPS_RSD } from "@/lib/donacija-unapred-pravila";
+export { MIN_DONACIJA_RSD as MIN_IPS_RSD } from "@/lib/potvrda-uplate-pravila";
 
 /**
  * Podrazumevani gornji limit po jednoj IPS transakciji (RSD). NBS instant
@@ -113,56 +113,91 @@ export function generisiPozivNaBroj(osnova: string): string {
 }
 
 /**
- * Poziv na broj (bez modela) za člana: 2 kontrolne cifre (model 97) + trajni
- * donatorski broj. Isti za SVE uplate člana — IPS QR i klasična uplatnica —
- * pa se svaki priliv u izvodu odmah uparuje sa članom.
+ * 🔴 Oblik posebnog poziva na broj (donacije čl. 4 st. 3 i čl. 20 st. 2; odluka vlasnika
+ * 06.12.2026): model 97, kontrolne cifre i osnova = VRSTA + REDNI BROJ, bez dopunjavanja
+ * nulama. Vrsta je jedna cifra, jer donacije i prijave broje svaka od 1:
+ *   1 = donacija fizičkog lica (`DonationRecord.pozivBroj`),
+ *   2 = prijava novčanog pokroviteljstva (`PokroviteljPrijava.pozivBroj`).
+ * Npr. 5. donacija → "5315" (kontrola 53, vrsta 1, broj 5); prijava br. 5 → "2325".
+ * Redni broj ne počinje nulom, pa je broj jedinstven i čita se bez razdvajača.
+ *
+ * Stari oblik (set 5.0.9 do 06.12.2026) dopunjavao je broj nulama na 9 cifara
+ * ("781000000005"). Ti brojevi su upisani uz donaciju (`referenceNumber`) i važe dalje;
+ * `rasclaniPoziv` čita oba oblika. Trajni broj člana (model 97 nad
+ * `User.donatorskiBroj`) je UKINUT (odluka vlasnika 06.12.2026): ne prikazuje se,
+ * ne dodeljuje i po njemu se uplata ne evidentira.
  */
-export function pozivNaBrojZaClana(donatorskiBroj: number): string {
-  if (!Number.isInteger(donatorskiBroj) || donatorskiBroj <= 0) {
-    throw new Error("Donatorski broj mora biti pozitivan ceo broj.");
-  }
-  return generisiPozivNaBroj(String(donatorskiBroj));
+export const VRSTA_DONACIJA = "1";
+export const VRSTA_PRIJAVA = "2";
+
+function posebanPoziv(vrsta: string, redniBroj: number, opis: string): string {
+  if (!Number.isSafeInteger(redniBroj) || redniBroj <= 0) throw new Error(`Neispravan redni broj ${opis}.`);
+  return generisiPozivNaBroj(`${vrsta}${redniBroj}`);
 }
 
-/**
- * Poseban poziv na broj ZA SVAKU DONACIJU (donacije čl. 4 st. 3, set 5.0.9): model 97 nad
- * "1" + redni broj zapisa donacije (`DonationRecord.pozivBroj`) dopunjen na 9 cifara.
- * Osnova ima 10 cifara, pa se ne meša sa trajnim donatorskim brojem člana (stari zapisi).
- */
+/** Poseban poziv na broj za donaciju (bez modela): kontrola + "1" + redni broj. */
 export function pozivNaBrojZaDonaciju(pozivBroj: number): string {
-  if (!Number.isInteger(pozivBroj) || pozivBroj <= 0 || pozivBroj >= 1e9) throw new Error("Neispravan redni broj donacije.");
-  return generisiPozivNaBroj(`1${String(pozivBroj).padStart(9, "0")}`);
+  return posebanPoziv(VRSTA_DONACIJA, pozivBroj, "donacije");
 }
 
-/** Poseban poziv na broj prijave novčanog pokroviteljstva (donacije čl. 20 st. 2): "2" + broj. */
+/** Poseban poziv na broj prijave novčanog pokroviteljstva (bez modela): kontrola + "2" + redni broj. */
 export function pozivNaBrojZaPrijavu(pozivBroj: number): string {
-  if (!Number.isInteger(pozivBroj) || pozivBroj <= 0 || pozivBroj >= 1e9) throw new Error("Neispravan redni broj prijave.");
-  return generisiPozivNaBroj(`2${String(pozivBroj).padStart(9, "0")}`);
-}
-
-/** Prikaz poziva na broj za ljude: kontrola-osnova, npr. "42-15". */
-export function prikazPozivNaBroj(pozivNaBroj: string): string {
-  const cifre = pozivNaBroj.replace(/\D/g, "");
-  return cifre.length > 2 ? `${cifre.slice(0, 2)}-${cifre.slice(2)}` : cifre;
+  return posebanPoziv(VRSTA_PRIJAVA, pozivBroj, "prijave");
 }
 
 /**
- * Rasčlanjuje poziv na broj (admin unos / prepis iz izvoda) na donatorski broj.
- * Prihvata razmake i crtice, kao i opcioni prefiks modela "97". Vraća donatorski
- * broj ili null ako kontrolne cifre ne odgovaraju (greška u kucanju) — vodeće
- * nule u osnovi ne smetaju (mod 97 je nad numeričkom vrednošću).
+ * Stari oblik poziva na broj prijave (redni broj dopunjen nulama na 9 cifara). Samo za
+ * prijave koje nemaju upisan broj (`PokroviteljPrijava.pozivNaBroj` je null): njima je
+ * Platforma taj broj već prikazala, pa on ostaje njihov.
  */
-export function rasclaniPozivNaBroj(unos: string): number | null {
+export function pozivNaBrojZaPrijavuStari(pozivBroj: number): string {
+  if (!Number.isInteger(pozivBroj) || pozivBroj <= 0 || pozivBroj >= 1e9) throw new Error("Neispravan redni broj prijave.");
+  return generisiPozivNaBroj(`${VRSTA_PRIJAVA}${String(pozivBroj).padStart(9, "0")}`);
+}
+
+/** Poziv na broj prijave: upisan broj, a za zatečene prijave bez njega stari oblik. */
+export function pozivNaBrojPrijave(p: { pozivNaBroj?: string | null; pozivBroj: number }): string {
+  return p.pozivNaBroj ?? pozivNaBrojZaPrijavuStari(p.pozivBroj);
+}
+
+/** Prikaz poziva na broj: samo cifre, u jednom komadu, kako se kuca u polje banke. */
+export function prikazPozivNaBroj(pozivNaBroj: string): string {
+  return pozivNaBroj.replace(/\D/g, "");
+}
+
+export type RasclanjenPoziv = { vrsta: "DONACIJA" | "PRIJAVA"; redniBroj: number };
+
+/**
+ * Rasčlanjuje poziv na broj (admin unos iz izvoda) na vrstu i redni broj. Prihvata
+ * razmake i crtice, opcioni prefiks modela "97" i oba oblika (kratki i stari sa nulama).
+ * Vraća null ako kontrolne cifre ne odgovaraju (greška u prepisu) ili vrsta nije 1 ni 2.
+ */
+export function rasclaniPoziv(unos: string): RasclanjenPoziv | null {
   const cifre = (unos ?? "").replace(/\D/g, "");
-  const probaj = (s: string): number | null => {
-    if (s.length < 3) return null;
-    if (model97Kontrola(s.slice(2)) !== s.slice(0, 2)) return null;
-    const broj = Number(s.slice(2));
-    return Number.isSafeInteger(broj) && broj > 0 ? broj : null;
+  const probaj = (s: string): RasclanjenPoziv | null => {
+    if (s.length < 4) return null;
+    const osnova = s.slice(2);
+    if (model97Kontrola(osnova) !== s.slice(0, 2)) return null;
+    const vrsta = osnova[0] === VRSTA_DONACIJA ? "DONACIJA" : osnova[0] === VRSTA_PRIJAVA ? "PRIJAVA" : null;
+    const redniBroj = Number(osnova.slice(1));
+    if (!vrsta || !Number.isSafeInteger(redniBroj) || redniBroj <= 0) return null;
+    return { vrsta, redniBroj };
   };
   // Prvo ceo unos kao kontrola+osnova; ako ne prolazi a počinje sa "97",
   // tretiraj taj prefiks kao oznaku modela i probaj ostatak.
   return probaj(cifre) ?? (cifre.startsWith("97") ? probaj(cifre.slice(2)) : null);
+}
+
+/**
+ * Da li je `ref` poseban poziv na broj baš ove donacije (kratki ili stari oblik).
+ * Stari zapisi pre seta 5.0.9 nose trajni broj člana u `referenceNumber` — to nije
+ * poseban broj donacije i ne prikazuje se.
+ */
+export function jePozivDonacije(ref: string | null | undefined, pozivBroj: number): boolean {
+  if (!ref) return false;
+  const cifre = ref.replace(/\D/g, "");
+  if (cifre === pozivNaBrojZaDonaciju(pozivBroj)) return true;
+  return pozivBroj < 1e9 && cifre === generisiPozivNaBroj(`${VRSTA_DONACIJA}${String(pozivBroj).padStart(9, "0")}`);
 }
 
 /**

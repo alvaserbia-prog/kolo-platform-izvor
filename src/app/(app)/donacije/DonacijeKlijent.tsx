@@ -22,12 +22,16 @@ interface Donacija {
   cumulativeRSD: number;
   level: number;
   poenEmitted: number;
-  /** Set 5.0.9: NA_PROVERI = evidentirano unapred, prijem se proverava; PONISTENO = prijem nije utvrđen. */
-  status: "PENDING" | "NAPLACENO" | "CONFIRMED" | "NA_PROVERI" | "PONISTENO";
+  /** Set 5.3.0: OTKAZANA = najavu je donator otkazao; NIJE_PRIMLJENA = Fondacija je utvrdila
+   *  da uplata nije stigla. NA_PROVERI i PONISTENO su zatečeni zapisi ukinute donacije unapred. */
+  status: "PENDING" | "NAPLACENO" | "CONFIRMED" | "NA_PROVERI" | "PONISTENO" | "OTKAZANA" | "NIJE_PRIMLJENA";
   /** Poseban poziv na broj ove donacije (donacije čl. 4 st. 3); null za stare zapise. */
   pozivNaBroj: string | null;
   potvrdaPoslata: boolean;
-  unapred: boolean;
+  /** Najava bez potvrde — donator sme da je otkaže (set 5.3.0). */
+  smeOtkazati: boolean;
+  /** Od kada Fondacija sme da utvrdi da donacija nije primljena (ISO), za najavu uz potvrdu. */
+  nijePrimljenoOd: string | null;
   javno: boolean;
   /** Ime još stoji u listi. */
   imeObjavljeno: boolean;
@@ -65,15 +69,11 @@ interface DonacijeData {
   trenutniNivo: number;
   trenutniKurs: number;
   kumulativRSD: number;
-  donatorskiBroj: number;
-  pozivNaBroj: string; // trajni broj člana za uplate, prikaz "42-15" (model 97)
   racun: string | null; // iz IPS konfiguracije (18 cifara) — null dok se račun ne otvori
   donacije: Donacija[];
   listaZakljucana: boolean;
   listaDonacija: JavnaDonacija[];
   rangTabela: RangRed[];
-  /** Prijem je već utvrđen do praga, pa sledeća javna donacija ide unapred (donacije čl. 6 st. 5). */
-  unapredOtvoren: boolean;
 }
 
 
@@ -104,8 +104,15 @@ export default function DonacijeKlijent() {
 
   // Prevođenje javne donacije u anonimnu (donacije čl. 12, set 5.1.2). Jednosmerno:
   // ime se briše iz zapisa, a doprinos po toj donaciji se poništava, i u minus
-  // (Pravilnik čl. 17 st. 2 t. 11). Pre potvrde ekran kaže tačan broj POEN-a koji se
+  // (Pravilnik čl. 17 st. 2 t. 10). Pre potvrde ekran kaže tačan broj POEN-a koji se
   // poništava i stanje zapisa posle toga — broj daje server (pregled), ne ekran.
+  // Otkazivanje najave za koju nije poslata potvrda (set 5.3.0). Ništa nije evidentirano.
+  async function otkaziNajavu(id: string) {
+    if (!(await potvrdi({ poruka: t("otkazi_potvrda") }))) return;
+    const r = await fetch(`/api/donacije/${id}/otkazi`, { method: "POST" });
+    if (r.ok) osvezi();
+  }
+
   async function prevediUAnonimnu(id: string) {
     setPovlacenje(id);
     setPovlacenjeGreska(null);
@@ -202,7 +209,7 @@ export default function DonacijeKlijent() {
 
       {/* Uplata (set 5.0.9): iznos, pa IPS QR ili nalog za prenos sa računa uz poseban
           poziv na broj, pa potvrda o uplati. Kartice i gotovine nema (donacije čl. 4 st. 1). */}
-      <UplataDonacije javno={javno} unapredOtvoren={data.unapredOtvoren} onPromena={osvezi} />
+      <UplataDonacije javno={javno} onPromena={osvezi} />
 
       {/* Koeficijent dostignutog nivoa — nivo i ukupan iznos su u zaglavlju. */}
       <Kartica className="space-y-2">
@@ -291,7 +298,7 @@ export default function DonacijeKlijent() {
                     className={`text-xs font-semibold px-2 py-0.5 rounded-lg ${
                       d.status === "CONFIRMED"
                         ? "bg-kolo-green-100 text-kolo-green-700"
-                        : d.status === "PONISTENO"
+                        : d.status === "PONISTENO" || d.status === "OTKAZANA" || d.status === "NIJE_PRIMLJENA"
                           ? "bg-kolo-border text-kolo-muted"
                           : "bg-kolo-gold-100 text-kolo-gold-700"
                     }`}
@@ -302,6 +309,10 @@ export default function DonacijeKlijent() {
                         ? t("status_na_proveri")
                         : d.status === "PONISTENO"
                           ? t("status_ponisteno")
+                          : d.status === "OTKAZANA"
+                            ? t("status_otkazana")
+                            : d.status === "NIJE_PRIMLJENA"
+                              ? t("status_nije_primljena")
                           : d.potvrdaPoslata
                             ? t("status_ceka_fondaciju")
                             : t("status_ceka_uplatu")}
@@ -309,10 +320,24 @@ export default function DonacijeKlijent() {
                   {d.pozivNaBroj && d.status === "PENDING" && (
                     <p className="text-xs text-kolo-muted mt-1 font-mono">{d.pozivNaBroj}</p>
                   )}
-                  {d.status === "PENDING" && d.pozivNaBroj && !d.potvrdaPoslata && potvrdaZa !== d.id && (
-                    <button type="button" onClick={() => setPotvrdaZa(d.id)} className="block ml-auto min-h-9 text-xs font-semibold text-kolo-green-700 underline">
-                      {t("potvrda_dugme")}
-                    </button>
+                  {/* Najava koja čeka uplatu: dva prava dugmeta jedno pored drugog (odluka vlasnika
+                      07.12.2026). „Otkaži najavu” nestaje kad je potvrda poslata — tada odlučuje Fondacija. */}
+                  {potvrdaZa !== d.id && ((((d.status === "PENDING" && !d.potvrdaPoslata) || d.status === "NIJE_PRIMLJENA") && d.pozivNaBroj) || d.smeOtkazati) && (
+                    <div className="mt-2 flex flex-wrap justify-end gap-2">
+                      {((d.status === "PENDING" && !d.potvrdaPoslata) || d.status === "NIJE_PRIMLJENA") && d.pozivNaBroj && (
+                        <Dugme velicina="sm" onClick={() => setPotvrdaZa(d.id)}>
+                          {d.status === "NIJE_PRIMLJENA" ? t("potvrda_ponovo") : t("potvrda_dugme")}
+                        </Dugme>
+                      )}
+                      {d.smeOtkazati && (
+                        <Dugme velicina="sm" varijanta="sekundarno" onClick={() => otkaziNajavu(d.id)}>
+                          {t("otkazi_najavu")}
+                        </Dugme>
+                      )}
+                    </div>
+                  )}
+                  {d.status === "PENDING" && d.potvrdaPoslata && (
+                    <p className="text-xs text-kolo-muted mt-1 max-w-56">{t("ceka_fondaciju_opis")}</p>
                   )}
                   {potvrdaZa === d.id && (
                     <div className="mt-2 w-56 text-left">

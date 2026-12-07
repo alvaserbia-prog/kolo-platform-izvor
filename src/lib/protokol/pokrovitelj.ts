@@ -13,6 +13,7 @@ import { MINIMUM_PRIJAVE_POKROVITELJSTVA as MINIMUM_PRIJAVE } from "@/lib/donaci
 import { FONDACIJA } from "@/lib/donacija-ugovor";
 import { obavesti } from "@/lib/notifikacije";
 import { rangListaBezNaloga } from "./donacija-bez-naloga";
+import { pozivNaBrojZaPrijavu } from "@/lib/placanje/ips-qr";
 
 // Koeficijentni model, pragovi i minimum prijave žive u `donacija-pravila.ts`
 // (bez Prisme, jer ih uvozi i ekran u pretraživaču). Ovde se re-eksportuju, pa
@@ -214,17 +215,26 @@ export async function podnesiNovcanuPrijavu(userId: string, upisId: string, vred
   const vrstaDonacije: VrstaDonacije = "NOVAC";
   const ugovorTekst = generisiUgovorTekst({ ...podaci, vrstaDonacije, vrednostRsd });
 
-  return prisma.pokroviteljPrijava.create({
-    data: {
-      podnosilacId: userId,
-      upisId: upis.id,
-      ...podaci,
-      vrstaDonacije,
-      vrednostRsd,
-      logoUrl: upis.logoUrl,
-      ugovorTekst,
-    },
-    select: { id: true },
+  // Poseban poziv na broj (čl. 20 st. 2) gradi se iz rednog broja, koji daje baza, pa se
+  // upisuje odmah posle, u istoj transakciji.
+  return prisma.$transaction(async (tx) => {
+    const prijava = await tx.pokroviteljPrijava.create({
+      data: {
+        podnosilacId: userId,
+        upisId: upis.id,
+        ...podaci,
+        vrstaDonacije,
+        vrednostRsd,
+        logoUrl: upis.logoUrl,
+        ugovorTekst,
+      },
+      select: { id: true, pozivBroj: true },
+    });
+    await tx.pokroviteljPrijava.update({
+      where: { id: prijava.id },
+      data: { pozivNaBroj: pozivNaBrojZaPrijavu(prijava.pozivBroj) },
+    });
+    return { id: prijava.id };
   });
 }
 

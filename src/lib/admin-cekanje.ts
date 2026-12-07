@@ -55,7 +55,11 @@ export async function brojeviCekanjaAdmina(jeSuperadmin: boolean): Promise<Cekan
     nadzor, predmeti, prijaveRoditeljstva,
   ] = await Promise.all([
     // NAPLACENO (kartica prošla, POEN čeka ljudsku potvrdu) je isti red čekanja (M-4a).
-    prisma.donationRecord.count({ where: { status: { in: ["PENDING", "NAPLACENO"] } } }),
+    // Set 5.3.0: najava bez potvrde o uplati ne čeka Fondaciju (ne ističe, donator je otkazuje),
+    // pa se broje samo najave uz koje je potvrda poslata — njima teče rok od 24 časa od priliva.
+    prisma.donationRecord.count({
+      where: { OR: [{ status: "PENDING", potvrdaPoslataAt: { not: null } }, { status: "NAPLACENO" }] },
+    }),
     prisma.programEnrollment.count({ where: { status: "PENDING" } }),
     prisma.oglasPrijava.count({ where: { status: "PENDING" } }),
     prisma.oglasEvidencija.count({ where: { status: "PENDING" } }),

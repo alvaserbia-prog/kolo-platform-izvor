@@ -8,8 +8,7 @@ import { gdePseudonim } from "@/lib/pseudonim";
 import { logAdminAkcija } from "@/lib/audit";
 import { obavesti } from "@/lib/notifikacije";
 import { jeAdmin } from "@/lib/dozvole";
-import { rasclaniPozivNaBroj } from "@/lib/placanje/ips-qr";
-import { utvrdiPrijemUnapred, DonacijaUnapredGreska } from "@/lib/protokol/donacija-unapred";
+import { jePozivDonacije, rasclaniPoziv } from "@/lib/placanje/ips-qr";
 
 // POST — potvrdi ili ručno evidentiraj donaciju
 /**
@@ -35,14 +34,15 @@ export async function POST(req: NextRequest) {
   }
 
   const body = await req.json();
-  const { pseudonim, pozivNaBroj, amountRSD, donationId } = body;
+  const { pseudonim, pozivNaBroj, amountRSD } = body;
+  let donationId: string | undefined = body.donationId;
   // Anonimna donacija (javno=false) ne nosi POEN. Default je javna.
   const javnoBody = body.javno !== false;
 
   // Uplatilac iz izvoda (Pravilnik o pokroviteljstvu i donacijama, čl. 6 i Glava
   // V). OBAVEZAN je na oba ručna puta: doprinos se evidentira isključivo
-  // korisniku čijim je sredstvima uplata izvršena, a poziv na broj je trajan broj
-  // člana — bilo ko sa bilo kog računa može da uplati na njega. Bez ovog polja
+  // korisniku čijim je sredstvima uplata izvršena, a bilo ko sa bilo kog računa
+  // može da uplati na tuđi poziv na broj. Bez ovog polja
   // se uplatilac i donator nigde ne porede, pa se treće lice evidentira kao
   // donator. Provera je ljudska (čovek gleda izvod); polje je trag da je urađena.
   const uplatilac = typeof body.uplatilac === "string" ? body.uplatilac.trim() : "";
@@ -65,6 +65,29 @@ export async function POST(req: NextRequest) {
     return await greska("Iznos mora biti pozitivan broj.", 400);
   }
 
+  // Unos iz izvoda po pozivu na broj (donacije čl. 4 st. 3): broj vodi do najavljene
+  // donacije, koja se potvrđuje istim putem kao iz liste najavljenih — nikad kao nova
+  // (dvostruki zapis). 🔴 Trajni broj člana je ukinut (odluka vlasnika 06.12.2026): po
+  // pozivu na broj se ne traži član i ne pravi nov zapis. Uplata bez broja koji vodi do
+  // najave evidentira se po pseudonimu, posle poređenja uplatioca (čl. 4 st. 3, čl. 6 st. 3).
+  if (!donationId && pozivNaBroj) {
+    const r = rasclaniPoziv(String(pozivNaBroj));
+    if (!r) {
+      return await greska("Poziv na broj nije ispravan (kontrolne cifre se ne poklapaju — proverite prepis iz izvoda).", 400);
+    }
+    if (r.vrsta === "PRIJAVA") {
+      return await greska(`Ovaj poziv na broj pripada prijavi novčanog pokroviteljstva br. ${r.redniBroj}. Prijem se potvrđuje u tabu Pokrovitelji.`, 409);
+    }
+    const najava = await prisma.donationRecord.findUnique({
+      where: { pozivBroj: r.redniBroj },
+      select: { id: true, referenceNumber: true, pozivBroj: true },
+    });
+    if (!najava || !jePozivDonacije(najava.referenceNumber, najava.pozivBroj)) {
+      return await greska("Nijedna najavljena donacija nema ovaj poziv na broj. Uplatu evidentirajte po pseudonimu, posle poređenja uplatioca.", 404);
+    }
+    donationId = najava.id;
+  }
+
   if (donationId) {
     // Potvrdi postojeći PENDING zapis
     const donation = await prisma.donationRecord.findUnique({
@@ -73,18 +96,13 @@ export async function POST(req: NextRequest) {
     });
     if (!donation) return await greska("Donacija nije pronađena.", 404);
     if (donation.status === "CONFIRMED") return await greska("Donacija je već potvrđena.", 400);
-    if (donation.status === "PONISTENO") return await greska("Donacija je poništena.", 400);
-    // Donacija unapred (donacije čl. 6 st. 6, set 5.0.9): POEN je već evidentiran, pa se
-    // samo utvrđuje prijem — ugovor, uplatilac, evidencija identiteta. Bez nove emisije.
-    if (donation.status === "NA_PROVERI") {
-      try {
-        await utvrdiPrijemUnapred(session.user.id, donation.id, uplatilac);
-        return NextResponse.json({ ok: true, poenEmitted: donation.poenEmitted, unapred: true });
-      } catch (e) {
-        if (e instanceof DonacijaUnapredGreska) return await greska(e.message, e.status);
-        throw e;
-      }
+    // Zatečeni zapisi ukinute donacije unapred (set 5.0.9) — POEN je po njima već evidentiran
+    // ili poništen, pa se ovim putem ne potvrđuju (set 5.3.0, odluka vlasnika 06.12.2026).
+    if (donation.status === "PONISTENO" || donation.status === "NA_PROVERI") {
+      return await greska("Zatečen zapis ukinute donacije unapred — ne potvrđuje se ovim putem.", 409);
     }
+    // OTKAZANA i NIJE_PRIMLJENA se potvrđuju kao i najava: ako novac ipak stigne, prijem se
+    // utvrđuje (donacije čl. 6 st. 6, set 5.3.0) — ništa po njima nije bilo evidentirano.
     // NAPLACENO = kartična uplata je prošla kroz banku, ali POEN još nije
     // evidentiran (mera M-4a). Potvrđuje se istim putem kao najavljena uplata.
 
@@ -140,41 +158,16 @@ export async function POST(req: NextRequest) {
     }
   }
 
-  // Ručno evidentiranje uplate iz izvoda — po pozivu na broj (model 97 nad
-  // donatorskim brojem; primarni put) ili po pseudonimu (rezerva, npr. uplata
-  // bez poziva na broj).
-  if (!pseudonim && !pozivNaBroj) {
+  // Ručno evidentiranje uplate iz izvoda po pseudonimu (npr. uplata bez poziva na broj,
+  // posle poređenja uplatioca sa nalogom).
+  if (!pseudonim) {
     return await greska("Poziv na broj, pseudonim ili donationId je obavezan.", 400);
   }
 
-  // Poseban poziv na broj donacije (set 5.0.9, donacije čl. 4 st. 3): uplata pripada
-  // najavljenoj donaciji, pa se potvrđuje u redu iznad, ne kao nova (dvostruki zapis).
-  if (pozivNaBroj) {
-    let cif = String(pozivNaBroj).replace(/\D/g, "");
-    if (cif.length === 14 && cif.startsWith("97")) cif = cif.slice(2);
-    if (cif.length === 12) {
-      const najava = await prisma.donationRecord.findFirst({ where: { referenceNumber: cif }, select: { status: true } });
-      if (najava)
-        return await greska(`Ovaj poziv na broj pripada najavljenoj donaciji (stanje: ${najava.status}). Potvrdi je u listi najavljenih, odnosno u redu „Na proveri".`, 409);
-    }
-  }
-
-  let user;
-  if (pozivNaBroj) {
-    const donatorskiBroj = rasclaniPozivNaBroj(String(pozivNaBroj));
-    if (donatorskiBroj === null) {
-      return await greska("Poziv na broj nije ispravan (kontrolne cifre se ne poklapaju — proverite prepis iz izvoda).", 400);
-    }
-    user = await prisma.user.findUnique({
-      where: { donatorskiBroj },
-      include: { podaci: { select: { punoIme: true } } },
-    });
-  } else {
-    user = await prisma.user.findFirst({
-      where: gdePseudonim(pseudonim),
-      include: { podaci: { select: { punoIme: true } } },
-    });
-  }
+  const user = await prisma.user.findFirst({
+    where: gdePseudonim(pseudonim),
+    include: { podaci: { select: { punoIme: true } } },
+  });
   if (!user) return await greska("Korisnik nije pronađen.", 404);
 
   if (javnoBody && !user.podaci?.punoIme?.trim()) {

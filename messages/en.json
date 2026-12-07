@@ -734,9 +734,7 @@
     "prvi_oglas_dugme": "Post listing",
     "prepis_nema_raspolozivog": "Re-registering isn't possible yet: what you have available to re-register is zero. The “Re-register POEN” button appears once you have POEN in your record.",
     "ceka_period": "Waiting for the next accounting period",
-    "ceka_period_opis": "Receipt of the monetary sponsorship has been established, or the agreement on sponsorship in goods and services has been concluded. The contribution is recorded in the next accounting period, after midnight.",
-    "ograniceno_naslov": "Temporarily restricted",
-    "ograniceno_opis": "You received this part of your record from a donor whose advance donation was cancelled. It stays in your record, but for at most 7 days, until the Foundation decides, you cannot re-register it, use it in a procurement or enter it into ZRNO. You can file a complaint about the restriction from your profile."
+    "ceka_period_opis": "Receipt of the monetary sponsorship has been established, or the agreement on sponsorship in goods and services has been concluded. The contribution is recorded in the next accounting period, after midnight."
   },
   "verifikacija": {
     "page_naslov": "Acquaintances",
@@ -1367,15 +1365,13 @@
     "poziv_ne_menjaj": "Do not change anything in the order, and especially not the reference number. That is how we know the payment is yours. Cash and payment cards are not accepted.",
     "kopiraj_tekst_donacija": "Recipient: KOLO Fondacija\nAccount: {racun}\nAmount: {iznos} RSD\nPurpose: Donation\nModel: 97\nReference number: {poziv}",
     "posle_uplate_naslov": "I have paid",
-    "posle_uplate_prva": "When your bank reports that the payment succeeded, send the confirmation (a screenshot or a PDF from your banking app, or a stamped order). The Foundation checks whether the payment has arrived, and the contribution is then recorded.",
-    "posle_uplate_unapred": "When your bank reports that the payment succeeded, send the confirmation (a screenshot or a PDF from your banking app, or a stamped order). If the details on the confirmation match, the contribution is recorded immediately, marked “Under review”. Within 24 hours the Foundation checks whether the payment has arrived; if it does not arrive, the recording is cancelled.",
+    "posle_uplate_prva": "When your bank reports that the payment succeeded, send the confirmation (a screenshot or a PDF from your banking app, or a stamped order). The Foundation establishes receipt within 24 hours of the money arriving in its account, and the contribution is then recorded.",
     "posle_uplate_anonimna": "When your bank reports that the payment succeeded, send the confirmation. An anonymous donation carries no POEN.",
     "potvrda_dugme": "Send payment confirmation",
     "potvrda_citam": "Reading the confirmation…",
     "potvrda_uputstvo": "The confirmation must show the amount, the date, the recipient's account and the reference number. One confirmation is valid for one payment. A false or someone else's confirmation leads to exclusion.",
     "potvrda_prevelika": "The confirmation is too large (at most 5 MB).",
     "potvrda_greska": "The confirmation cannot be processed right now. Try again.",
-    "potvrda_unapred": "The confirmation has been accepted. {poen} POEN has been recorded for you, marked “Under review”. Within 24 hours the Foundation checks whether the payment has arrived.",
     "potvrda_ceka_fondaciju": "The confirmation has been accepted. The contribution is recorded when the Foundation establishes that the payment has arrived.",
     "potvrda_odbijena_necitljivo": "The details on the confirmation cannot be read. Send a clearer screenshot or a PDF from your banking app.",
     "potvrda_odbijena_iznos": "The confirmation does not show the amount of this donation. Check the confirmation and send it again.",
@@ -1386,7 +1382,18 @@
     "status_na_proveri": "Under review",
     "status_ponisteno": "Cancelled",
     "status_ceka_fondaciju": "Awaiting the Foundation's check",
-    "status_ceka_uplatu": "Awaiting payment"
+    "status_ceka_uplatu": "Awaiting payment",
+    "status_otkazana": "Cancelled",
+    "status_nije_primljena": "Payment did not arrive",
+    "potvrda_ponovo": "Send the confirmation again",
+    "otkazi_najavu": "Cancel the announcement",
+    "otkazi_potvrda": "Cancel this announcement? If you have already paid under it, don't cancel it; send the payment confirmation instead.",
+    "ceka_fondaciju_opis": "The Foundation establishes receipt within 24 hours of the money reaching its account; the contribution is recorded then.",
+    "postojeca_naslov": "You have an announced donation",
+    "postojeca_opis": "You announced a donation of {iznos} RSD with reference number {poziv} ({datum}) and have not yet sent a payment confirmation for it. Have you paid it?",
+    "postojeca_jesam": "Yes, send the confirmation for it",
+    "postojeca_nisam": "No, cancel it and make a new one",
+    "postojeca_nazad": "Back"
   },
   "poruke": {
     "naslov": "Messages",
@@ -1425,11 +1432,11 @@
     "otvoriDokument": "Open document →",
     "uslovi": {
       "naslov": "Terms of Use of the KOLO Platform",
-      "ver": "5.2.9"
+      "ver": "5.3.0"
     },
     "privatnost": {
       "naslov": "Privacy Policy of the KOLO Platform",
-      "ver": "5.2.9"
+      "ver": "5.3.0"
     },
     "statut": {
       "naslov": "Statute of the KOLO Foundation",
@@ -1437,11 +1444,11 @@
     },
     "dpia": {
       "naslov": "Data Protection Impact Assessment (DPIA)",
-      "ver": "5.2.9"
+      "ver": "5.3.0"
     },
     "radnjeObrade": {
       "naslov": "Records of Processing Activities of Personal Data",
-      "ver": "5.2.9"
+      "ver": "5.3.0"
     },
     "rizici": {
       "naslov": "Risk Acceptance Statement",
@@ -1449,11 +1456,11 @@
     },
     "whitepaper": {
       "naslov": "KOLO Whitepaper",
-      "ver": "5.2.9"
+      "ver": "5.3.0"
     },
     "pravilnik": {
       "naslov": "KOLO System Rulebooks",
-      "ver": "5.2.9",
+      "ver": "5.3.0",
       "sviPravilnici": "← All rulebooks",
       "pravilnici": "Rulebooks"
     },
@@ -1474,21 +1481,21 @@
       "odluke": "Foundation decisions"
     },
     "meta_uslovi_title": "Terms of Use · KOLO",
-    "meta_uslovi_desc": "Terms of Use of the KOLO Platform, version 5.2.9",
+    "meta_uslovi_desc": "Terms of Use of the KOLO Platform, version 5.3.0",
     "meta_privatnost_title": "Privacy Policy · KOLO",
-    "meta_privatnost_desc": "Privacy Policy of the KOLO Platform, version 5.2.9",
+    "meta_privatnost_desc": "Privacy Policy of the KOLO Platform, version 5.3.0",
     "meta_statut_title": "Statute of the KOLO Foundation · KOLO",
     "meta_statut_desc": "Statute of the KOLO Foundation, version 4.1",
     "meta_dpia_title": "DPIA · KOLO",
-    "meta_dpia_desc": "Data Protection Impact Assessment, version 5.2.9",
+    "meta_dpia_desc": "Data Protection Impact Assessment, version 5.3.0",
     "meta_radnje_title": "Records of Processing Activities · KOLO",
-    "meta_radnje_desc": "Records of Processing Activities of Personal Data, version 5.2.9",
+    "meta_radnje_desc": "Records of Processing Activities of Personal Data, version 5.3.0",
     "meta_rizici_title": "Risk Acceptance Statement · KOLO",
     "meta_rizici_desc": "Risk acceptance statement for participation in the KOLO system, version 5.2.3",
     "meta_whitepaper_title": "Whitepaper · KOLO",
-    "meta_whitepaper_desc": "KOLO Whitepaper, version 5.2.9",
+    "meta_whitepaper_desc": "KOLO Whitepaper, version 5.3.0",
     "meta_pravilnik_title": "KOLO System Rulebooks · KOLO",
-    "meta_pravilnik_desc": "Index of KOLO system rulebooks, version 5.2.9",
+    "meta_pravilnik_desc": "Index of KOLO system rulebooks, version 5.3.0",
     "rb": {
       "kolo-sistem": {
         "naziv": "Rulebook on the KOLO System",
@@ -3346,6 +3353,12 @@
     "donacija_unapred_tekst": "{iznos} POEN has been recorded for you in advance. Within 24 hours the Foundation checks whether the payment has arrived; if it does not arrive, the recording is cancelled.",
     "donacija_unapred_utvrdjena_naslov": "The payment has arrived",
     "donacija_unapred_utvrdjena_tekst": "The Foundation has established that your payment has arrived. The donation is confirmed.",
+    "donacija_nije_primljena_naslov": "The payment did not arrive",
+    "donacija_nije_primljena_tekst": "Three working days after the payment confirmation for {iznos} RSD, the funds have not reached the Foundation's account. If the money was sent, the Foundation will establish receipt as soon as it arrives, and you can send the confirmation again.",
+    "donacija_najava_otkazana_naslov": "Donation announcement cancelled",
+    "donacija_najava_otkazana_tekst": "The Foundation has cancelled your announced donation of {iznos} RSD. Reason: {razlog} If you did pay with that reference number, the Foundation will establish receipt as soon as the money arrives.",
+    "donacija_potvrda_odbijena_naslov": "Payment confirmation not accepted",
+    "donacija_potvrda_odbijena_tekst": "The Foundation did not accept the payment confirmation for your donation of {iznos} RSD. Reason: {razlog} The announcement is still valid: you can send a correct confirmation or cancel the announcement.",
     "donacija_anonimna_naslov": "The donation has been converted to anonymous",
     "donacija_anonimna_tekst": "At your request, the donation has been converted to anonymous: your name has been removed from the list, and {iznos} POEN recorded for that donation has been cancelled (Rulebook on the KOLO System, Art. 17 para. 2 item 11). The tier for further donations is {nivo}.",
     "donacija_anonimna_minus_naslov": "The donation has been converted to anonymous: your record is in the minus",

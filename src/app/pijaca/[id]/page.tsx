@@ -9,7 +9,6 @@ import OglasDetalj from "../../(app)/pijaca/[id]/OglasDetalj";
 import { pocetakDana } from "@/lib/potvrde-dnevno-pravila";
 import { smeDaSalje } from "@/lib/doprinos-pravila";
 import { jeNadoknada, raspolozivo } from "@/lib/protokol/nadoknada";
-import { ograniceno } from "@/lib/protokol/ogranicenje-primljenog";
 import {
   IZBOR_UCESNIKA,
   smeDaPrepise,
@@ -160,7 +159,7 @@ export default async function OglasPage({ params }: { params: Promise<{ id: stri
     if (!ja?.wallet) return false;
     if (!posmatrac.maloletan && !prodavac.maloletan && !smeDaSalje(ja.tipKorisnika)) return false;
     if (jeNadoknada(ja.wallet.balance)) return false;
-    return raspolozivo(ja.wallet.balance) - (await ograniceno(ja.wallet.id)) > 0;
+    return raspolozivo(ja.wallet.balance) > 0;
   })();
 
   return (

@@ -411,7 +411,7 @@ Az együttható azért nő, mert a nagyobb összesített hozzájárulás nagyobb
 
 A nyilvános adományozó vezeték- és utóneve az adományok listájában szerepel az összeggel és a dátummal, álnév nélkül. A névtelen adomány csak összeggel és dátummal jelenik meg, és utána nem jár POEN. A POEN felhasználók közötti adásvételét a Felhasználási feltételek tiltják.
 
-Ha az Alapítvány már megállapította nálad legalább 1000 dinárnyi nyilvános adomány beérkezését, az új nyilvános adomány utáni hozzájárulás azonnal bejegyzésre kerül, amint az oldal elfogadja a befizetési igazolást, „Ellenőrzés alatt” jelzéssel; így legfeljebb naponta egyszer. Az Alapítvány 24 órán belül ellenőrzi, hogy a befizetés beérkezett-e. Ha nem, a bejegyzést törlik, akkor is, ha a bejegyzésed ezzel mínuszba kerül. A hamis vagy másé igazolás kizáráshoz vezet, és amit ezután másoknak átírtál, az náluk ideiglenesen korlátozva lesz, amíg az Alapítvány nem dönt.
+A befizetési igazolás önmagában semmit sem jegyez be: abban segít, hogy a befizetésed megtalálható legyen. Az Alapítvány a pénz számlájára érkezésétől számított 24 órán belül, minden nap megállapítja a beérkezést, és ekkor kerül bejegyzésre a POEN. Ha a pénz az igazolás után három munkanappal sem érkezik meg, az Alapítvány értesít, hogy a befizetés nem érkezett meg; ha később érkezik meg, a beérkezést ettől még megállapítják. A bejelentést, amely alapján nem fizettél, lemondhatod. A hamis vagy másé igazolás kizáráshoz vezet.
 
 Az adomány visszafordíthatatlan. Az Alapítvány működési költségeit fedezi, a többlet pedig közösségi beszerzésekre megy.`,
       },

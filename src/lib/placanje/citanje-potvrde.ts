@@ -10,7 +10,7 @@ import { createHash } from "node:crypto";
  *   🟡 Jezički podaci za prepoznavanje (`eng`, `srp`) preuzimaju se pri prvom pozivu sa
  *   javnog CDN-a i keširaju u `/tmp`; to je preuzimanje rečnika, slika se nikome ne šalje.
  *
- * Šta je pročitano poredi `uporediPotvrdu()` iz `donacija-unapred-pravila.ts`.
+ * Šta je pročitano poredi `uporediPotvrdu()` iz `potvrda-uplate-pravila.ts`.
  */
 
 /** Ćirilica → latinica, da se ime sa potvrde na ćirilici poklopi sa imenom u evidenciji. */
