@@ -735,7 +735,7 @@
     "prvi_oglas_dugme": "Hirdetés közzététele",
     "prepis_nema_raspolozivog": "Az átírás még nem lehetséges: az átírható összeged nulla. A „POEN átírása” gomb akkor jelenik meg, amikor van POEN a bejegyzéseden.",
     "ceka_period": "A következő elszámolási időszakra vár",
-    "ceka_period_opis": "A pénzbeli pártfogás beérkezését megállapították, illetve a javakkal és szolgáltatásokkal történő pártfogásról szóló szerződés létrejött. A hozzájárulás a következő elszámolási időszakban, éjfél után kerül nyilvántartásba."
+    "ceka_period_opis": "Az adomány vagy a pénzbeli pártfogás beérkezését megállapították, illetve a javakkal és szolgáltatásokkal történő pártfogásról szóló szerződés létrejött. A hozzájárulás a következő elszámolási időszakban, éjfél után kerül nyilvántartásba, mindenkinél ugyanúgy."
   },
   "verifikacija": {
     "page_naslov": "Ismeretségek",
@@ -883,6 +883,8 @@
     "puno_ime": "Teljes név",
     "puno_ime_placeholder": "pl. Kiss János",
     "puno_ime_placeholder_dete": "pl. Anna",
+    "ime_potvrdjeno": "név megerősítve",
+    "ime_potvrdjeno_opis": "A nevet dokumentum erősítette meg (a befizetés bankszámlakivonata vagy a pártfogók nyilvántartása). Csak az Alapítványon keresztül, új dokumentummal módosítható. A jelölés csak tájékoztatás, és nem változtat a státuszodon.",
     "opis_zanimanje": "Leírás / foglalkozás",
     "opis_placeholder": "pl. Ács, programozó, tanuló...",
     "opis_placeholder_dete": "pl. szeretem a focit és a rajzolást",
@@ -1433,11 +1435,11 @@
     "otvoriDokument": "Dokumentum megnyitása →",
     "uslovi": {
       "naslov": "A KOLO platform felhasználási feltételei",
-      "ver": "5.3.0"
+      "ver": "5.3.2"
     },
     "privatnost": {
       "naslov": "A KOLO platform adatvédelmi szabályzata",
-      "ver": "5.3.1"
+      "ver": "5.3.2"
     },
     "statut": {
       "naslov": "A KOLO Alapítvány alapszabálya",
@@ -1445,23 +1447,23 @@
     },
     "dpia": {
       "naslov": "DPIA — Adatvédelmi hatásvizsgálat",
-      "ver": "5.3.1"
+      "ver": "5.3.2"
     },
     "radnjeObrade": {
       "naslov": "Adatkezelési tevékenységek nyilvántartása",
-      "ver": "5.3.1"
+      "ver": "5.3.2"
     },
     "rizici": {
       "naslov": "Kockázatvállalási nyilatkozat",
-      "ver": "5.2.3"
+      "ver": "5.3.2"
     },
     "whitepaper": {
       "naslov": "KOLO Whitepaper",
-      "ver": "5.3.0"
+      "ver": "5.3.2"
     },
     "pravilnik": {
       "naslov": "KOLO rendszer szabályzatai",
-      "ver": "5.3.0",
+      "ver": "5.3.2",
       "sviPravilnici": "← Összes szabályzat",
       "pravilnici": "Szabályzatok"
     },
@@ -1482,21 +1484,21 @@
       "odluke": "Az Alapítvány határozatai"
     },
     "meta_uslovi_title": "Felhasználási feltételek · KOLO",
-    "meta_uslovi_desc": "A KOLO platform felhasználási feltételei, 5.3.0-es verzió",
+    "meta_uslovi_desc": "A KOLO platform felhasználási feltételei, 5.3.2-es verzió",
     "meta_privatnost_title": "Adatvédelmi szabályzat · KOLO",
-    "meta_privatnost_desc": "A KOLO platform adatvédelmi szabályzata, 5.3.1-es verzió",
+    "meta_privatnost_desc": "A KOLO platform adatvédelmi szabályzata, 5.3.2-es verzió",
     "meta_statut_title": "A KOLO Alapítvány alapszabálya · KOLO",
     "meta_statut_desc": "A KOLO Alapítvány alapszabálya, 4.1-es verzió",
     "meta_dpia_title": "DPIA · KOLO",
-    "meta_dpia_desc": "Adatvédelmi hatásvizsgálat, 5.3.1-es verzió",
+    "meta_dpia_desc": "Adatvédelmi hatásvizsgálat, 5.3.2-es verzió",
     "meta_radnje_title": "Adatkezelési tevékenységek nyilvántartása · KOLO",
-    "meta_radnje_desc": "Személyes adatok kezelési tevékenységeinek nyilvántartása, 5.3.1-es verzió",
+    "meta_radnje_desc": "Személyes adatok kezelési tevékenységeinek nyilvántartása, 5.3.2-es verzió",
     "meta_rizici_title": "Kockázatvállalási nyilatkozat · KOLO",
-    "meta_rizici_desc": "A KOLO rendszerben való részvétel kockázatainak elfogadásáról szóló nyilatkozat, 5.2.3-ös verzió",
+    "meta_rizici_desc": "A KOLO rendszerben való részvétel kockázatainak elfogadásáról szóló nyilatkozat, 5.3.2-es verzió",
     "meta_whitepaper_title": "Whitepaper · KOLO",
-    "meta_whitepaper_desc": "KOLO Whitepaper, 5.3.0-es verzió",
+    "meta_whitepaper_desc": "KOLO Whitepaper, 5.3.2-es verzió",
     "meta_pravilnik_title": "KOLO rendszer szabályzatai · KOLO",
-    "meta_pravilnik_desc": "A KOLO rendszer szabályzatainak indexe, 5.3.0-es verzió",
+    "meta_pravilnik_desc": "A KOLO rendszer szabályzatainak indexe, 5.3.2-es verzió",
     "rb": {
       "kolo-sistem": {
         "naziv": "Szabályzat a KOLO rendszerről",
@@ -1645,7 +1647,7 @@
     "primer_most": "Az elején nem ismerték egymást. Most ugyanabban a körben vannak.",
     "primer_napomena_bold": "A POEN nem pénz.",
     "primer_napomena_1": "Feljegyzés arról, ki mit adott a közösségnek.",
-    "primer_napomena_2": "A POEN-ben kifejezett összeget az javasolja, aki a hirdetést feladja, és a két fél állapodik meg róla. Az Alapítvány nem tesz közzé és nem ajánl semmilyen arányt, amely szerint a POEN dinárra, vagy a dinár POEN-re váltható lenne. Az adományozó hozzájárulása nyilvános szabályzat szerint, egyirányúan és az Alapítvánnyal szembeni bármiféle követelés nélkül kerül nyilvántartásba. A POEN nem vásárolható meg dinárért, és nem váltható dinárra.",
+    "primer_napomena_2": "A POEN-ben kifejezett összeget az javasolja, aki a hirdetést feladja, és a két fél állapodik meg róla. Amikor az Alapítvány hozzájárulást rögzít, azt dinárban méri: 1 dinár 1 POEN, ahol van együttható, ott annak megfelelően megnövelve. Fordítva nem érvényes: a POEN nem váltható át dinárra.",
     "kako_funkcionise_naslov": "Hogyan működik, röviden",
     "kako_funkcionise_link_postupak": "A teljes folyamat, lépésről lépésre",
     "kako_funkcionise_korak_1_naslov": "Regisztrálsz",
@@ -2434,7 +2436,7 @@
     "potpisi": "Aláírás",
     "forma_minimum": "A pártfogás legkisebb összege {iznos} RSD.",
     "forma_minimum_napomena": "A pártfogás legkisebb összege {iznos} RSD. A pártfogás pénzadomány.",
-    "forma_zastupnik_napomena": "Az Alapítvány a bejegyzés jóváhagyásakor összevetette a nevet, a törzsszámot és a képviselőt a nyilvántartással. A bejegyzésben szereplő vezeték- és utónevet a beérkezés megerősítésekor a fiókod mellé bejegyzi a személyazonossági nyilvántartásba (a KOLO rendszerről szóló szabályzat 31. cikke). Ezt a nevet más tagok nem látják, és a rangsorban nem jelenik meg.",
+    "forma_zastupnik_napomena": "Az Alapítvány a bejegyzés jóváhagyásakor összevetette a nevet, a törzsszámot és a képviselőt a nyilvántartással. A bejegyzésben szereplő vezeték- és utónév a beérkezés megerősítésekor „név megerősítve” jelöléssel kerül a profilodra (a KOLO rendszerről szóló szabályzat 31. cikke). Mások csak akkor látják, ha bekapcsolod a név megjelenítését a profilodon, a rangsorban pedig nem tesszük közzé.",
     "dobra_naslov": "Pártfogás javakkal és szolgáltatásokkal",
     "dobra_fali": "Még hiányzik valami: leírás (legalább 10 karakter), érték, az árlista fényképe, az átadás helye és címe, valamint az alábbi nyilatkozatok.",
     "dobra_opis": "A pártfogó vállalja, hogy ellenszolgáltatás nélkül átadja a javakat, illetve nyújtja a szolgáltatásokat azoknak, akik átveszik az utalványt. Az Alapítvány a javakat nem veszi át és nem birtokolja: az utalvány birtokosa közvetlenül a pártfogótól kapja meg azokat.",
@@ -2571,8 +2573,8 @@
     "upis_izjava_ovlascenja_organ": "Kijelentem, hogy a pártfogó illetékes szerve (közgyűlés, igazgatóság vagy az alapszabály szerinti más szerv) felhatalmazott a bejegyzésre és arra, hogy a pártfogó nevében adományozási szerződéseket kössek.",
     "upis_potvrda_evidentiranja": "Tudomásul veszem, hogy az általam benyújtott kérelmek alapján járó hozzájárulás a bejegyzésemben kerül nyilvántartásba, hogy az Alapítvány azt nem osztja fel a pártfogó tulajdonosai között, és hogy ha nem én vagyok az egyedüli tulajdonos, köteles vagyok a tulajdonosokat tájékoztatni a szerződésekről és a nyilvántartott hozzájárulásról.",
     "upis_potvrda_evidentiranja_organi": "Tudomásul veszem, hogy az általam benyújtott jelentkezések alapján a hozzájárulás az én nyilvántartásomban kerül rögzítésre, hogy az Alapítvány azt nem osztja szét a pártfogó tagjai vagy szervei között, és hogy köteles vagyok a pártfogó illetékes szerveit és tagjait tájékoztatni a szerződésekről és a rögzített hozzájárulásról.",
-    "upis_napomena_firma": "Az Alapítvány a nevet, a cégjegyzékszámot és a képviselőt összeveti a gazdasági szereplők nyilvántartásával. A vezeték- és utónevedet az adomány beérkezésének megerősítésekor jegyezzük be a személyazonossági nyilvántartásba; más felhasználók nem látják.",
-    "upis_napomena_gazdinstvo": "A gazdaságot kizárólag a vezetője jegyzi be. Az Alapítvány alapos ok esetén igazolást kérhet a gazdaság nyilvántartásba vételéről. A vezető neve az adomány beérkezésének megerősítésekor kerül be a személyazonossági nyilvántartásba.",
+    "upis_napomena_firma": "Az Alapítvány a nevet, a cégjegyzékszámot és a képviselőt összeveti a gazdasági szereplők nyilvántartásával. A vezeték- és utónevedet az adomány beérkezésének megerősítésekor „név megerősítve” jelöléssel jegyezzük be a profilodra; mások csak akkor látják, ha bekapcsolod a név megjelenítését a profilodon.",
+    "upis_napomena_gazdinstvo": "A gazdaságot kizárólag a vezetője jegyzi be. Az Alapítvány igazolást kérhet a gazdaság nyilvántartásba vételéről, ha erre oka van. A vezető neve az adomány beérkezésének megerősítésekor „név megerősítve” jelöléssel kerül a profiljára.",
     "upis_pravilnik_link": "A pártfogásról és adományokról szóló szabályzat",
     "upis_privatnost_link": "Adatvédelmi irányelvek",
     "upis_posalji": "Pártfogó bejegyzése",
@@ -3075,7 +3077,7 @@
     "potvrdjeni_bez_razmene_naslov": "Akit megerősítettél, még nem cserélt",
     "potvrdjeni_bez_razmene_tekst": "{pseudonim} tagnak a megerősítésed után {dana} nappal sincs egyetlen cseréje sem. Ha ismered, keresd meg, és segíts neki elindulni.",
     "donacija_potvrdjena_naslov": "Adomány megerősítve!",
-    "donacija_potvrdjena_tekst": "Az adományodat megerősítettük. {poen} POEN rögzítve neked.",
+    "donacija_potvrdjena_tekst": "Az adományodat megerősítettük. Feljegyeztünk neked {poen} POEN hozzájárulást, amely éjfél után, a következő elszámolási időszakban kerül nyilvántartásba.",
     "donacija_potvrdjena_anonimna_naslov": "Adomány megerősítve!",
     "donacija_potvrdjena_anonimna_tekst": "Az adományodat megerősítettük.",
     "krug_odobren_naslov": "A(z) „{krug}” kör jóváhagyva!",
@@ -3380,6 +3382,8 @@
     "ogranicenje_prestalo_tekst": "A(z) {iznos} POEN korlátozása megszűnt. Semmit nem vontak el tőled.",
     "pokroviteljstvo_evidentirano_naslov": "A pártfogás utáni hozzájárulást bejegyeztük",
     "pokroviteljstvo_evidentirano_tekst": "A pártfogás feljegyzett hozzájárulása a most kezdődött elszámolási időszakban bejegyzésre került: {bonus} POEN.",
+    "donacija_evidentirana_naslov": "Az adomány utáni hozzájárulást bejegyeztük",
+    "donacija_evidentirana_tekst": "Az adomány feljegyzett hozzájárulása a most kezdődött elszámolási időszakban bejegyzésre került: {iznos} POEN.",
     "partnerstvo_prihvaceno_naslov": "A partnerség bejelentését elfogadták — a szerződés létrejött",
     "partnerstvo_prihvaceno_tekst": "Az Alapítvány elfogadta a(z) „{opis}” partnerségi bejelentést. A szerződés létrejött; a teljesített részt a pártfogó oldalán jelented be.",
     "partnerstvo_odbijeno_naslov": "A partnerség bejelentését elutasították",
@@ -4386,14 +4390,14 @@
     "k_period": "Átvételi időszak",
     "k_dopunski": "Pótlólagos határidő (át nem vett részek)",
     "k_obrazlozenje": "A részenkénti POEN mennyiségét a beszerzési döntés határozta meg: {obrazlozenje}",
-    "paritet_napomena": "A részenkénti POEN mennyiségét a beszerzést elindító döntés határozza meg; ez nem a jószág ára, és nem abból vezetik le. A POEN nem jut el a szállítóhoz: az árut az Alapítvány dinárért vásárolja, a POEN-t pedig a felhasznált részvétel nyilvántartásaként törlik.",
+    "paritet_napomena": "A részenkénti POEN mennyiségét a beszerzést elindító döntés határozza meg: kerek szám, amely közel áll a rész kiskereskedelmi árához a beszerzés helyén. A POEN nem jut el a szállítóhoz: az árut az Alapítvány dinárért vásárolja, a POEN-t pedig a felhasznált részvétel nyilvántartásaként törlik.",
     "ponude": "Begyűjtött ajánlatok",
     "ponude_opis": "Mind közzétételre kerül, a ki nem választottak is.",
     "preuzeli": "Átvették",
     "preuzeli_napomena": "Az álnév és a sorban elfoglalt hely jelenik meg. A bejegyzésben lévő POEN mennyiségét nem tesszük közzé.",
     "broj_prijava": "Jelentkezők: {broj}",
     "dinarska_naslov": "A beszerzés dinárban kifejezett oldala",
-    "dinarska_opis": "Az Alapítvány eszközeivel való rendelkezésről szóló jelentés része. A kalkulációtól elkülönítve áll, mert a részenkénti POEN mennyisége nem a jószág ára, és nem abból vezetik le.",
+    "dinarska_opis": "Az Alapítvány eszközeivel való rendelkezésről szóló jelentés része: mennyibe került a beszerzés dinárban. A kalkulációtól elkülönítve áll.",
     "dinarska_upucivanje": "E beszerzés dináros oldalát (a beérkezett ajánlatok, a szállító, a beszerzési ár és a kifizetett összeg) a kalkulációtól elkülönítve, az Alapítvány eszközeinek felhasználásáról szóló jelentésben teszik közzé.",
     "dinarska_link": "Az Alapítvány jelentése",
     "izvestaj_naslov": "Projektek: dináros oldal",
@@ -4608,7 +4612,7 @@
     "kod_dugme": "Kódod megmutatása",
     "ime_prezime": "Vezeték- és utónév",
     "ime_prezime_opis": "Az a Kolo-tag látja, aki felhív, a profilodon pedig csak akkor látszik, ha bekapcsolod.",
-    "ime_prezime_upisano": "Már szerepel a fiókodnál. Ha hibás, a profilodon a „Rólam szóló pontatlan adat helyesbítése” kifogással javítható.",
+    "ime_prezime_upisano": "Megerősítve a fiókodnál. Csak az Alapítványon keresztül, új dokumentummal módosítható: a profilodon a „Rólam szóló pontatlan adat helyesbítése” kifogással.",
     "greska_ime": "Írd be a vezeték- és utónevedet.",
     "greska_mesto": "Válassz települést a listáról.",
     "greska_opis": "Írd le röviden, mit kínálsz vagy keresel.",
@@ -4675,12 +4679,10 @@
     "rok_prosao": "A határidő lejárt: {datum}",
     "zakasnelih_n": "{n, plural, one {# kérés vár} other {# kérés vár}} a határidőnél tovább. Ezek a kérések a lista elején vannak.",
     "prikazi_sve": "Összes megjelenítése ({n})",
-    "izjava_potrebna": "Előbb jelöld be a fenti nyilatkozatot, aztán nyisd meg a nevet és a számot.",
     "oznaka_isti_telefon": "Ugyanez a telefonszám már egy másik fióknál szerepel.",
     "oznaka_isto_ime": "Ugyanez a vezeték- és utónév már egy másik fióknál szerepel — település: {mesta}.",
     "oznaka_mesto_nepoznato": "nincs megadva",
-    "oznaka_objasnjenje": "Ez nem tiltás: a számon a háztartás tagjai is osztoznak, a néven pedig a névrokonok. Kérdezz rá a beszélgetésben. Ha azt gyanítod, hogy ugyanannak a személynek egy másik fiókjáról van szó, ne vezesd be a Kolóba, és jelezd az Alapítványnak.",
-    "izjava_poverljivosti": "A nevet és a számot csak erre a beszélgetésre használom, nem őrzöm meg sem a telefonkönyvemben, sem máshol, és senkinek nem adom tovább."
+    "oznaka_objasnjenje": "Ez nem tiltás: a számon a háztartás tagjai is osztoznak, a néven pedig a névrokonok. Kérdezz rá a beszélgetésben. Ha azt gyanítod, hogy ugyanannak a személynek egy másik fiókjáról van szó, ne vezesd be a Kolóba, és jelezd az Alapítványnak."
   },
   "podrziPage": {
     "meta_title": "A KOLO támogatása",
@@ -4799,7 +4801,7 @@
     "javnost_red": "gazdaság: {davalac}, létesítmények: {objekti}, tömeg: {masa}, utalványok: {vaucera}, {poen} POEN utalványonként, átvett részek: {preuzeto}",
     "rad_link": "Gazdaságok és létesítmények: nyilvános felhívás és munkafelület",
     "mesto_preuzimanja": "Átvétel: {mesto}",
-    "tacka_ponistenje": "A felvételkor a bejegyzésedben érvénytelenítésre kerül az utalványonkénti POEN-szám. Az utalványonkénti POEN-szám nem az élelmiszer ára: a gazdaság és a létesítmény hozzájárulásából van levezetve, az érvénytelenített POEN-t pedig senki nem kapja meg.",
+    "tacka_ponistenje": "A felvételkor a bejegyzésedben érvénytelenítésre kerül az utalványonkénti POEN-szám. Ez a gazdaság és a létesítmény hozzájárulásából van levezetve, az érvénytelenített POEN-t pedig senki nem kapja meg.",
     "tacka_rok": "Az élelmiszert attól a naptól számított 15 napon belül veszed át, amikor átvehetővé vált, ha pedig az utalványt később veszed fel, a felvételtől számított 15 napon belül. A határidőben fel nem használt utalvány megszűnik, az érvénytelenítést pedig nem helyesbítik.",
     "tacka_najvise_dva": "Egyszerre legfeljebb két fel nem használt utalványod lehet, beleértve a javakkal és szolgáltatásokkal történő pártfogásból származó utalványokat is, ugyanabból a tételből pedig egy.",
     "izjava_nepovezan": "Kijelentem, hogy ebben a tételben nem vagyok a gazdaság vezetője, a létesítmény nevében eljáró személy, illetve partner.",

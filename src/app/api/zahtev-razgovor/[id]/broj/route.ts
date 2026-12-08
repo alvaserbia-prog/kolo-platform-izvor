@@ -6,8 +6,7 @@
  *          telefona, a poziv se zaključava za ostale na `BROJ_OTVOREN_MINUTA`
  *          (jedan član Kola drži najviše jedan otvoren poziv). Fondacija beleži ko
  *          je podatke otvorio (`ZapisOtvaranjaPoziva`, u istoj transakciji).
- *          Pre prvog otvaranja telo nosi `{ poverljivost: true }` — izjavu o
- *          poverljivosti (čl. 10 st. 3; S2-M1); bez nje odgovor je 428.
+ *          Izjava o poverljivosti pre otvaranja je ukinuta (set 5.3.2, O3).
  * DELETE — zatvara poziv pre isteka. Zapis otvaranja ostaje.
  *
  * 🔴 Ime i broj ne idu u audit log ni obaveštenje — samo u ovaj odgovor.
@@ -18,13 +17,12 @@ import { authOptions } from "@/lib/auth";
 import { greska } from "@/lib/greska-api";
 import { otvoriPoziv, zatvoriPoziv, ZahtevGreska } from "@/lib/protokol/zahtev-razgovor";
 
-export async function POST(req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
+export async function POST(_req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
   const session = await getServerSession(authOptions);
   if (!session) return await greska("Nije prijavljen.", 401);
   const { id } = await params;
-  const body = await req.json().catch(() => ({}));
   try {
-    return NextResponse.json(await otvoriPoziv(session.user.id, id, body?.poverljivost === true), {
+    return NextResponse.json(await otvoriPoziv(session.user.id, id), {
       headers: { "Cache-Control": "no-store" },
     });
   } catch (e) {

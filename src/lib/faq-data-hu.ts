@@ -271,7 +271,7 @@ A POEN csak a Protokollban létezik. A bejegyzést a Protokoll vezeti, és nem v
 
 A POEN nem pénz. Nem fizetőeszköz, nem elektronikus pénz, nem digitális vagyon, nem pénzügyi eszköz, és nem az Alapítvány feléd fennálló tartozása. A rendszeren kívül nincs értéke: nem váltható dinárra, nem adható tovább, és az Alapítvány nem vásárolja vissza.
 
-Van-e akkor pénzben kifejezett értéke? Árfolyam nincs, és az Alapítvány semmilyen POEN–dinár arányt nem tesz közzé. A hirdetésben az összeget te magad határozod meg. A legtöbben abból indulnak ki, amennyit az adott áruért vagy szolgáltatásért amúgy is tudnak — ez a te becslésed, arra a hirdetésre érvényes, a másik felet nem kötelezi, és nem árfolyam. Az Alapítvány ezt a számítást nem végzi el helyetted: nem vesz nyilvántartásba hozzájárulást annak alapján, nem határoz meg annak alapján szabályzati összeget, a POEN semmilyen értékét nem szavatolja, és nem váltja vissza.`,
+Van-e akkor pénzben kifejezett értéke? A hirdetésben az összeget te magad határozod meg, ahogy akarod. A legtöbben abból az árból indulnak ki, amelyet az adott áruért vagy szolgáltatásért amúgy is ismernek; ez arra a hirdetésre érvényes, és a másik felet nem kötelezi. Az Alapítvány csak akkor mér dinárban, amikor hozzájárulást rögzít (adomány, pártfogás), és amikor meghatározza, hány POEN-t érvénytelenítenek a saját utalványáért vagy egy beszerzési részért: 1 dinár 1 POEN, ahol van együttható, ott annak megfelelően megnövelve. Fordítva nem érvényes: a POEN nem váltható át dinárra, az Alapítvány nem vásárolja vissza, és nem szavatolja az értékét.`,
       },
       {
         id: 2,
@@ -309,7 +309,7 @@ Mire nem képes a ZRNO. Nem váltható pénzre, nem írható át másik tagra, n
         pitanje: `Mi a helyzet az adóval és a nyugtaadással?`,
         odgovor: `Az Alapítvány nem számol el helyetted adót, és nem állít ki a nevedben adóügyi nyugtát. A POEN nem pénz és nem törvényes fizetőeszköz, a POEN átírása pedig nem pénzforgalmi művelet a pénzforgalmi szolgáltatásokra vonatkozó szabályok értelmében.
 
-A POEN nem pénzbeli jövedelem. Nem kerül kifizetésre, nem váltható dinárra, és nem hagyhatja el a Protokollt. Az Alapítvány nem tesz közzé POEN–dinár arányt; ha az emberek a megállapodáskor dinárban kifejezett árhoz hasonlítják, az az ő becslésük, nem ár és nem árfolyam — a POEN-nek nincs piaca, amelyen a rendszeren kívüli érték kialakulna.
+A POEN nem pénzbeli jövedelem. Nem kerül kifizetésre, nem váltható át dinárra, és nem hagyhatja el a Protokollt. A cserében az összeget az emberek maguk határozzák meg. A POEN-nek nincs piaca, amelyen a rendszeren kívüli érték kialakulna.
 
 De a KOLO nem szünteti meg a meglévő kötelezettségeidet. Ha alkalmanként továbbadod a feleslegedet vagy segítesz valakinek, semmi nem változik. Ha áruk értékesítéséből vagy szolgáltatásnyújtásból élsz, ugyanazok a szabályok érvényesek, mint a rendszeren kívül — függetlenül attól, hogy a megállapodás POEN-ben van-e rögzítve.
 
@@ -468,7 +468,7 @@ A nyilvántartásba vétel megnyitja a gazdaság előtt az utat az állami támo
         pitanje: `Hogyan lehet bejelenteni a gazdaságot, és mennyibe kerül?`,
         odgovor: `A bejelentés ingyenes, és a személyes fiókról történik: Gazdaságok → Gazdaság bejelentése.
 
-A bejelentésbe beírod a gazdaság nevét, a BPG-t vagy azt a jelölést, hogy a gazdaság nincs bejegyezve, a helységet, a címet és a pontot a térképen, a szerepedet (gazda vagy tag), annak leírását, hogy mit és hogyan termeltek, valamint a gazda telefonszámát, illetve a sajátodat, ha a gazdának nincs fiókja. Nyilatkozol arról, hogy az adatok pontosak. Ha a fiókodhoz még nincs bejegyezve vezeték- és utónév, a bejelentés kéri; ez a fiókodhoz tartozó személyazonossági nyilvántartásba kerül, és másoknak nem jelenik meg.
+A bejelentésbe beírod a gazdaság nevét, a BPG-t vagy azt a jelölést, hogy a gazdaság nincs bejegyezve, a helységet, a címet és a pontot a térképen, a szerepedet (gazda vagy tag), annak leírását, hogy mit és hogyan termeltek, valamint a gazda telefonszámát, illetve a sajátodat, ha a gazdának nincs fiókja. Nyilatkozol arról, hogy az adatok pontosak. Ha a profilodon még nincs beírva vezeték- és utónév, a bejelentés kéri; ez a profilodra kerül, nem a gazdasághoz, és másoknak csak akkor jelenik meg, ha bekapcsolod a név megjelenítését.
 
 Ezután legalább három élelmiszer- vagy mezőgazdasági termék-hirdetést adsz fel a gazdaság nevében, és ha a gazdaságnak lehetnek tagjai, meghívod a gazdaság azon tagjait, akiket személyesen ismersz. Amikor minden kész, a bejelentést átnézésre elküldöd az Alapítványnak.
 
@@ -548,7 +548,7 @@ Mindkét esetben a szövetkezetet először a szövetkezetekről szóló törvé
         pitanje: `Ki lehet szövetkezeti tag?`,
         odgovor: `Szövetkezeti tag kizárólag résztvevő lehet, Kolo-tag vagy Kolo-vendég, akit a szövetkezet a saját szabályai szerint felvett a tagjai közé. Kiskorú fiók nem kapcsolható szövetkezethez, és egy személy csak egy szövetkezetben lehet szövetkezeti tag.
 
-A szövetkezet a vezeték- és utónevedet és az álnevedet csak akkor adja át az Alapítványnak, ha ehhez hozzájárultál. A vezeték- és utónév a személyazonossági nyilvántartásba kerül, és a többi felhasználónak nem jelenik meg.
+A szövetkezet a vezeték- és utónevedet és az álnevedet csak akkor adja át az Alapítványnak, ha ehhez hozzájárultál. A vezeték- és utónév a profilodra kerül; másoknak csak akkor jelenik meg, ha bekapcsolod a név megjelenítését a profilodon.
 
 A szövetkezeti tagnak megvan minden joga, amely a Kolóban megilleti, és ezen felül a szövetkezetén belüli jogai: részvétel az elosztásban, a szövetkezeti hozzájárulásban, valamint a szövetkezet felszereléseinek és földjének használatában. A szövetkezeti tagság semmilyen további jogosultságot nem ad a rendszerben.`,
       },
@@ -930,7 +930,7 @@ Az adomány azért nem rejtett POEN-vásárlás, mert ez két jogilag független
 
 Az adományból nem keletkezik követelésed — sem az a jog, hogy az Alapítványtól POEN rögzítését követeld, sem az, hogy visszakérd a pénzt. A POEN rögzítése nem ellenszolgáltatás az adományért: a két aktus között nincs szerződés, sem olyan megállapodás, amely szerint egy elvégzett dologért meghatározott mennyiségű POEN-t kapnál.
 
-Az Alapítvány nem tesz közzé POEN–dinár arányt; a hirdetésben az összeget az határozza meg, aki a hirdetést feladja. Az Alapítvány a POEN semmilyen értékét nem szavatolja, és a POEN-t nem váltja pénzre.`,
+A hirdetésben az összeget az határozza meg, aki a hirdetést feladja. Az Alapítvány a POEN semmilyen értékét nem szavatolja, és a POEN-t nem váltja át pénzre.`,
       },
       {
         id: 98,
@@ -1099,7 +1099,7 @@ A Piacon lévő hirdetést (leírás, POEN-mennyiség, település, álnév) bá
         pitanje: `Használhatom a rendszert név és telefonszám nélkül? Mit veszítek?`,
         odgovor: `Igen, használhatod. Regisztrációkor csak az álnév (az általad választott név), az e-mail-cím és a jelszó kötelező, semmi más.
 
-A valódi név és a telefonszám nem feltétele sem a Kolóba való belépésnek, sem a rendszer funkcióihoz való hozzáférésnek. Ha kéred, hogy valaki felhívjon, a telefonszámot magad adod meg, és csak az a Kolo-tag látja, aki megnyitja az adataidat, a vezeték- és utónévvel együtt, ha be van jegyezve. Vezeték- és utónevet csak négy dologhoz kérnek: gazdasághoz, nyilvános adományhoz, szövetkezeti tagsághoz és pártfogási bejelentéshez. Ekkor a személyazonossági nyilvántartásba kerül, az álneved mellé, és a többi felhasználónak nem jelenik meg.
+A valódi név és a telefonszám nem feltétele sem a Kolóba való belépésnek, sem a rendszer funkcióihoz való hozzáférésnek. Ha kéred, hogy valaki felhívjon, a telefonszámot magad adod meg, és csak az a Kolo-tag látja, aki megnyitja az adataidat, a vezeték- és utónévvel együtt, ha be van jegyezve. Vezeték- és utónevet csak öt dologhoz kérnek: gazdasághoz, nyilvános adományhoz, szövetkezeti tagsághoz, pártfogási bejelentéshez és a visszahívási listához. A profilodra kerül, és másoknak csak akkor jelenik meg, ha bekapcsolod a név megjelenítését.
 
 Mit veszítesz, ha nem adod meg őket? Gyakorlatilag csak a könnyebb kapcsolattartást: a Piacon ezek nélkül az adatok nélkül nehezebben érnek el, és nehezebben egyeztetitek a személyes cserét.
 
@@ -1116,7 +1116,7 @@ A tranzakcióidat álnév alatt vezetik, nem a neveden. Az összegek, az időpon
 
 Mégis több dolog véd.
 
-A neved egyetlen POEN-bejegyzésben sem szerepel. A vezeték- és utónevet az Alapítvány csak egy külön személyazonossági nyilvántartásban vezeti, és csak akkor, ha gazdaságot jelentesz be vagy csatlakozol hozzá, ha nyilvánosan adományozol, ha szövetkezeti taggá válsz, vagy ha az Alapítvány megerősíti a pártfogást, amelyet cég képviselőjeként vagy egyéni vállalkozóként jelentettél be. Ezt a nyilvántartást az adminisztrációs csapat látja, a többi felhasználó nem; az egyetlen kivétel az a Kolo-tag, aki megnyitja az adataidat, ha kérted, hogy valaki felhívjon, és ő is csak addig, amíg a hívás nyitva van. A fiókod megszüntetésekor törlődik. Személyi számot (JMBG) és a személyi igazolvány adatait sehol sem jegyzik be. Hogy a nevedet és a telefonszámodat megmutatod-e másoknak (csak a résztvevőknek), magad döntöd el, és a felfedést bármikor visszavonhatod.
+A neved egyetlen POEN-bejegyzésben sem szerepel. A vezeték- és utónevet magad írod be a profilodra; csak akkor kötelező, ha gazdaságot jelentesz be vagy csatlakozol hozzá, ha nyilvánosan adományozol, ha szövetkezeti taggá válsz, ha pártfogást jelentesz be, és ha kéred, hogy valaki felhívjon. A név „név megerősítve” jelölést kap, amikor az Alapítvány összeveti a befizetés bankszámlakivonatával vagy a pártfogók nyilvántartásával; ez a jelölés csak tájékoztatás. A többi felhasználó csak akkor látja a nevet, ha bekapcsolod a név megjelenítését a profilodon, a Kolo-jelöltek akkor sem; látja az a Kolo-tag is, aki megnyitja az adataidat, ha kérted, hogy valaki felhívjon, de csak addig, amíg a hívás nyitva van. A fiókod megszüntetésekor törlődik. Személyi számot (JMBG) és a személyi igazolvány adatait sehol sem jegyzik be. Hogy a nevedet és a telefonszámodat megmutatod-e másoknak (csak a résztvevőknek), magad döntöd el, és a felfedést bármikor visszavonhatod.
 
 A láthatóság fokozatos: a nem regisztráltak csak összesített számokat látnak, az egyes tranzakciókat álnevekkel pedig csak a résztvevők látják. Az e-mail-cím, a technikai naplók és a megerősítések hálózata soha nem nyilvános.
 
@@ -1151,7 +1151,7 @@ A jogaid (betekintés, helyesbítés, törlés, hordozhatóság és panasz a Biz
 
 Törlés előtt kezdeményezheted a POEN-nyilvántartás frissítését egy másik felhasználó javára. A státusz megszűnésekor minden ZRNO-t a Protokoll javára leírnak (ez a leírás nem indít POEN-bejegyzést), a megmaradt POEN-t pedig megsemmisítik, és visszakerül a Protokollhoz.
 
-A személyes adataidat törlik (e-mail-cím, önkéntesen megadott adatok, a személyazonossági nyilvántartásban szereplő vezeték- és utónév, hirdetések), az álnevet pedig semleges jelölés váltja fel; a tranzakciók numerikus előzményei a rendszer matematikai helyessége érdekében megmaradnak. Ez álnevesítés, nem anonimizálás: az Alapítvány megőrzi a fiók belső azonosítóját, így a megőrzött bejegyzések továbbra is személyes adatnak minősülnek.
+A személyes adataidat törlik (e-mail-cím, önkéntesen megadott adatok, vezeték- és utónév, hirdetések), az álnevet pedig semleges jelölés váltja fel; a tranzakciók numerikus előzményei a rendszer matematikai helyessége érdekében megmaradnak. Ez álnevesítés, nem anonimizálás: az Alapítvány megőrzi a fiók belső azonosítóját, így a megőrzött bejegyzések továbbra is személyes adatnak minősülnek.
 
 A nyílt licencek alatt közzétett hozzájárulások (kód, tartalom) tartós attribúciót őriznek meg.`,
       },

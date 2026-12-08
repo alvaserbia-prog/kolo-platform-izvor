@@ -62,7 +62,7 @@ export async function GET() {
             pristupioAt: true,
             izjavaTekst: true,
             userId: true,
-            user: { select: { pseudonim: true, ...IZBOR_STATUSA, identitet: { select: { imePrezime: true } } } },
+            user: { select: { pseudonim: true, ...IZBOR_STATUSA, podaci: { select: { punoIme: true } } } },
             doprinos: { select: { iznos: true, status: true, redniBroj: true } },
           },
         },
@@ -80,7 +80,7 @@ export async function GET() {
         uloga: true,
         pristupioAt: true,
         izjavaTekst: true,
-        user: { select: { pseudonim: true, ...IZBOR_STATUSA, identitet: { select: { imePrezime: true } } } },
+        user: { select: { pseudonim: true, ...IZBOR_STATUSA, podaci: { select: { punoIme: true } } } },
         gazdinstvo: { select: { id: true, naziv: true, naselje: true } },
       },
     }),
@@ -95,10 +95,12 @@ export async function GET() {
     indeksStvarnosti: number;
     potvrdjenAt: Date | null;
     tipKorisnika: string;
-    identitet: { imePrezime: string } | null;
+    podaci: { punoIme: string | null } | null;
   }) => {
     const status = statusUcesnika(u);
-    return { pseudonim: u.pseudonim, identitet: u.identitet, status, uKolu: pristupanjeSmeOdobriti(status) };
+    // Ime sa profila (set 5.3.2, O5); oblik odgovora ostaje `identitet` zbog ekrana.
+    const ime = u.podaci?.punoIme?.trim();
+    return { pseudonim: u.pseudonim, identitet: ime ? { imePrezime: ime } : null, status, uKolu: pristupanjeSmeOdobriti(status) };
   };
 
   const gazdinstva = await Promise.all(

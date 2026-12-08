@@ -1,4 +1,5 @@
 import { prisma } from "@/lib/prisma";
+import { obavesti } from "@/lib/notifikacije";
 import { TransactionType, DonationStatus } from "@/generated/prisma/client";
 import { upisiIdentitet, procitajImePrezime, istoIme } from "./identitet";
 import { emitujPoen } from "./emisija";
@@ -56,7 +57,7 @@ export async function evidentirajDonaciju(
      * sredstvima uplata izvršena — ovo polje je trag da je to provereno.
      */
     uplatilac?: string | null;
-    /** Uplata sa računa otvorenog u inostranstvu (čl. 38 t. 4). */
+    /** Uplata sa računa otvorenog u inostranstvu (čl. 38 t. 3). */
     straniPriliv?: boolean;
     /**
      * Uplatilac ne stoji uz drugi nalog (mera C-1). Uplata evidentirana „uprkos
@@ -149,6 +150,7 @@ export async function evidentirajDonaciju(
         uplatilac,
         uplatilacKljuc,
         straniPriliv: options.straniPriliv ?? false,
+        cekaPeriod: poen > 0,
         ugovorTekst,
         status: DonationStatus.CONFIRMED,
         confirmedAt: new Date(),
@@ -171,6 +173,7 @@ export async function evidentirajDonaciju(
         uplatilac,
         uplatilacKljuc,
         straniPriliv: options?.straniPriliv ?? false,
+        cekaPeriod: poen > 0,
         ugovorTekst,
         status: DonationStatus.CONFIRMED,
         confirmedAt: new Date(),
@@ -179,55 +182,22 @@ export async function evidentirajDonaciju(
     });
   }
 
-  if (poen > 0) {
-    // 🔴 IME UPLATIOCA NE IDE U OPIS TRANSAKCIJE (R-03, mera M-3b).
-    //
-    // Do ovog seta je opis glasio „… — uplatilac: Petar Petrović", uz obrazloženje
-    // iz R-19 da je ime ionako u listi donacija. To obrazloženje je palo sa merom
-    // M-3a: lista donacija se sužava na redovne članove, a zapis transakcije ide
-    // SVAKOM prijavljenom nalogu, uključujući nepotvrđene, kojima je pseudonim
-    // strane maskiran (`/api/javno/feed`). Ime i prezime u opisu identifikuje
-    // jače nego pseudonim koji je sakriven — opis je time postao širi kanal od
-    // onoga na koji je pristanak dat (Uslovi čl. 16).
-    //
-    // Uplatilac ostaje na `DonationRecord.uplatilac` — tamo mu je mesto po čl. 6 i 38 t. 2
-    // (AML trag iz R-19), i vidi ga samo Fondacija.
-    await emitujPoen(
-      user.wallet.id,
-      poen,
-      TransactionType.EMISIJA_DONACIJA,
-      `Evidentiran doprinos po donaciji: ${poen.toLocaleString("sr-RS")} POEN`,
-      { kljuc: "transakcije.donacija", parametri: { iznos: poen } }
-    );
+  // 🔴 Set 5.3.2 (odluka vlasnika O8; Pravilnik čl. 36 st. 3, donacije čl. 6 st. 5):
+  // doprinos se ovde samo BELEŽI (`cekaPeriod`), a POEN evidentira noćni obračun u
+  // narednom obračunskom periodu — `evidentirajZabelezeneDonacije` ispod. Tada ide i
+  // POEN po potvrdi (`probajEvidentiratiPotvrde`).
 
-    // Javna donacija je jedan od četiri traga učešća koji otključavaju POEN po potvrdi
-    // (dokaz stvarnosti čl. 19). 🔴 Stoji UNUTAR `if (poen > 0)`, pa anonimna donacija
-    // ne otključava ništa — i to je namerno: POEN za potvrdu je javan zapis u knjizi,
-    // pa bi se pojavio a na Pijaci ne bi osvanuo nijedan nov oglas, i posmatrač bi
-    // zaključio da je čovek donirao. To je tačno ono što anonimna donacija krije
-    // (čl. 7). Anoniman donator otključava nekim od druga tri puta.
-    //
-    // Ne baca: donacija je već evidentirana i ne sme da padne zbog ovog kanala.
-    await probajEvidentiratiPotvrde(userId);
-  }
-
-  // Evidencija identiteta (Pravilnik čl. 31, set 4.7.3): javna donacija upisuje ime
-  // donatora uz nalog, ako ga nalog još nema. Upisano ime se ne prepisuje — drugo ime
-  // uplatioca (npr. zajednički račun) ostaje samo na zapisu donacije. Isti uslov
-  // `javno` kao gore: anonimna donacija ne upisuje ništa. Za maloletni nalog se
-  // evidencija identiteta ne vodi (čl. 31 st. 7). Ne baca — donacija je već
-  // evidentirana.
-  //
-  // 🔴 Upisuje se samo PROVERENO ime (set 4.7.7): ime sa profila (`donatorIme`) korisnik
-  // sam unosi, a proverava ga tek uplatilac iz izvoda. Ako se ne poklapaju — ili izvoda
-  // nema — ne upisuje se ništa: netačno ime bi postalo „jedino ime" naloga i kasnije
-  // blokiralo gazdinstvo ili zadrugu, a ime uplatioca može biti tuđe (zajednički račun).
+  // Ime na profilu (Pravilnik čl. 31 st. 2; set 5.3.2, O5): kad se ime sa profila
+  // (`donatorIme`) poklapa sa uplatiocem na izvodu, dobija oznaku „ime potvrđeno“
+  // (dokument: izvod). Ako se ne poklapaju — ili izvoda nema — ništa se ne menja: ime
+  // uplatioca može biti tuđe (zajednički račun). Anonimna donacija i maloletni nalog
+  // ne upisuju ništa. Ne baca — donacija je već zabeležena.
   const izvod = options?.uplatilac?.trim() || null;
   if (javno && !user.maloletan && izvod && istoIme(donatorIme, izvod)) {
     const ime = procitajImePrezime(donatorIme);
     if (ime.ok) {
       await upisiIdentitet(userId, ime.imePrezime, "DONACIJA").catch((e) =>
-        console.error("[donacija] upis u evidenciju identiteta nije uspeo", { userId, e }),
+        console.error("[donacija] potvrda imena nije uspela", { userId, e }),
       );
     }
   }
@@ -251,6 +221,61 @@ export async function evidentirajDonaciju(
   }
 
   return { poenEmitted: poen, noviNivo, noviKumulativ, kurs, zapisId };
+}
+
+/**
+ * Noćni obračun (Pravilnik čl. 36 st. 3, donacije čl. 6 st. 5; set 5.3.2, O8): zabeležen
+ * doprinos po javnoj donaciji čiji je prijem utvrđen pre početka ovog obračunskog perioda
+ * evidentira se sada, isto kao novčano pokroviteljstvo. Emisija ide jedna po jedna, van
+ * transakcije (pravilo 8); red se preuzima uslovnim upisom, pa dva prolaza ne emituju
+ * dvaput, a donacija prevedena u anonimnu pre ponoći (`cekaPeriod` ugašen) se preskače.
+ *
+ * 🔴 IME UPLATIOCA NE IDE U OPIS TRANSAKCIJE (R-03, mera M-3b): ostaje na
+ * `DonationRecord.uplatilac`, koji vidi samo Fondacija.
+ */
+export async function evidentirajZabelezeneDonacije(doTrenutka: Date = new Date()): Promise<number> {
+  const redovi = await prisma.donationRecord.findMany({
+    where: { cekaPeriod: true, poenTxId: null, status: DonationStatus.CONFIRMED, javno: true, confirmedAt: { lt: doTrenutka } },
+    select: { id: true, userId: true, poenEmitted: true },
+    orderBy: { confirmedAt: "asc" },
+  });
+  let evidentirano = 0;
+  for (const r of redovi) {
+    const preuzet = await prisma.donationRecord.updateMany({
+      where: { id: r.id, cekaPeriod: true, poenTxId: null, javno: true },
+      data: { cekaPeriod: false },
+    });
+    if (preuzet.count !== 1) continue;
+    const w = await prisma.wallet.findUnique({ where: { userId: r.userId }, select: { id: true } });
+    if (!w || r.poenEmitted <= 0) continue;
+    try {
+      const { transaction } = await emitujPoen(
+        w.id,
+        r.poenEmitted,
+        TransactionType.EMISIJA_DONACIJA,
+        `Evidentiran doprinos po donaciji: ${r.poenEmitted.toLocaleString("sr-RS")} POEN`,
+        { kljuc: "transakcije.donacija", parametri: { iznos: r.poenEmitted } },
+      );
+      await prisma.donationRecord.update({ where: { id: r.id }, data: { poenTxId: transaction.id } });
+      evidentirano++;
+    } catch (e) {
+      console.error("[donacija] evidentiranje zabeleženog nije uspelo", { id: r.id, e });
+      await prisma.donationRecord.updateMany({ where: { id: r.id, javno: true }, data: { cekaPeriod: true } });
+      continue;
+    }
+    await obavesti(r.userId, {
+      tip: "donacija_evidentirana",
+      kljuc: "notifikacije.donacija_evidentirana",
+      parametri: { iznos: r.poenEmitted },
+      naslov: "Doprinos po donaciji je evidentiran",
+      tekst: `Zabeležen doprinos po donaciji evidentiran je u obračunskom periodu koji je počeo: ${r.poenEmitted.toLocaleString("sr-RS")} POEN.`,
+      link: "/novcanik",
+    }).catch(() => {});
+    // Javna donacija je jedan od tragova učešća koji otključavaju POEN po potvrdi
+    // (dokaz stvarnosti čl. 19); anonimna ne nosi POEN pa ne otključava ništa. Ne baca.
+    await probajEvidentiratiPotvrde(r.userId);
+  }
+  return evidentirano;
 }
 
 /**

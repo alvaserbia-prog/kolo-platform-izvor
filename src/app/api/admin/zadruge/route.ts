@@ -45,7 +45,7 @@ export async function GET() {
           select: {
             id: true,
             imePrezime: true,
-            user: { select: { id: true, pseudonim: true, telefon: true, verified: true, identitet: { select: { imePrezime: true } } } },
+            user: { select: { id: true, pseudonim: true, telefon: true, verified: true, podaci: { select: { punoIme: true } } } },
             joinedAt: true,
           },
         },
@@ -105,8 +105,8 @@ export async function GET() {
         clanstvoId: m.id,
         userId: m.user.id,
         pseudonim: m.user.pseudonim,
-        // Evidencija identiteta (set 4.7.3); zatečeni zadrugari nose ime na članstvu.
-        imePrezime: m.user.identitet?.imePrezime ?? m.imePrezime,
+        // Ime na profilu (set 5.3.2, O5); zatečeni zadrugari nose ime na članstvu.
+        imePrezime: m.user.podaci?.punoIme ?? m.imePrezime,
         // Broj sa profila — zadruzi treba za rad sa zadrugarima (odluka vlasnika, U2).
         telefon: m.user.telefon,
         // Čl. 6 st. 1 — dok nije učesnik, svojstvo zadrugara miruje.

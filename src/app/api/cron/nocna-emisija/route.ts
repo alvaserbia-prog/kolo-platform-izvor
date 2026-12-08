@@ -7,6 +7,7 @@ import { zapisiDnevniSnimak } from "@/lib/protokol/pokazatelji";
 import { proveriIEvidentirajKorak } from "@/lib/protokol/osnivacki";
 import { jePonocUSrbiji } from "@/lib/protokol/obracunski-dan";
 import { evidentirajZabelezenoPokroviteljstvo } from "@/lib/protokol/pokrovitelj";
+import { evidentirajZabelezeneDonacije } from "@/lib/protokol/donacija";
 import { evidentirajZabelezenoPokroviteljstvoDobrima } from "@/lib/protokol/pokroviteljstvo-dobrima";
 import { evidentirajZabelezenoPartnerstvo } from "@/lib/protokol/partnerstvo";
 import { evidentirajZabelezenoLanac } from "@/lib/protokol/lanac";
@@ -91,6 +92,8 @@ async function nocniObracun(datum: Date, opcije: { osnivacki: boolean }) {
           evidentiranoPartnerstvo: await evidentirajZabelezenoPartnerstvo(),
           // Set 5.1.2 (nabavke čl. 51 st. 1): beležen doprinos u lancu proizvodnje i distribucije.
           evidentiranoLanac: await evidentirajZabelezenoLanac(),
+          // Set 5.3.2 (odluka vlasnika O8, Pravilnik čl. 36 st. 3): i lična donacija.
+          evidentiranoDonacije: await evidentirajZabelezeneDonacije(),
         };
       } catch (e) {
         console.error("[CRON] Greška pri zabeleženom pokroviteljstvu:", e);

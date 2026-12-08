@@ -235,11 +235,11 @@ export async function dodajZadrugara(
         409,
       );
     }
-    // Ime ide u evidenciju identiteta (Pravilnik čl. 31, set 4.7.3), ne više na članstvo:
+    // Ime ide na profil (Pravilnik čl. 31; set 5.3.2, O5), ne na članstvo:
     // jedan nalog, jedno ime. `KrugClanstvo.imePrezime` nose samo zatečeni redovi.
     if ((await upisiIdentitet(korisnik.id, imePrezime, "ZADRUGA", tx)) === "RAZLIKUJE_SE") {
       throw new ZadrugaGreska(
-        "Uz ovaj nalog je u evidenciji identiteta upisano drugo ime i prezime. Proverite podatke sa zadrugom.",
+        "Uz ovaj nalog je potvrđeno drugo ime i prezime. Proverite podatke sa zadrugom.",
         409,
       );
     }

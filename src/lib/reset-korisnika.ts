@@ -296,8 +296,6 @@ export async function resetujNalogNaPrviDan(userId: string): Promise<ResetRezult
   prebroj(await prisma.politikaPrihvatanje.deleteMany({ where: { userId } }));
   prebroj(await prisma.pravilnikPrihvatanje.deleteMany({ where: { userId } }));
   prebroj(await prisma.userPodaci.deleteMany({ where: { userId } }));
-  // Nov nalog nema upisano ime (evidencija identiteta, Pravilnik čl. 31).
-  prebroj(await prisma.identitetNaloga.deleteMany({ where: { userId } }));
   // Spisak za poziv (dokaz stvarnosti čl. 8, set 4.8.2): nov nalog nije na
   // spisku, pa ni zapisa o tome ko je njegove podatke otvarao nema. Zapisi u
   // kojima je OVAJ nalog otvarao tuđe podatke pripadaju pozvanima i ostaju.

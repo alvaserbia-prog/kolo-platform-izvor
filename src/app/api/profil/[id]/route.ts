@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { straneVidiKandidat } from "@/lib/razmena-brojac-pravila";
 import { greska } from "@/lib/greska-api";
 import { getLocale } from "next-intl/server";
 import { opisTransakcije } from "@/lib/prevod-servera";
@@ -187,11 +188,12 @@ export async function GET(
   const suzen = !punPristup && !jeVlasnik;
   const transakcijeIzlaz = punPristup
     ? transakcijeSlice
-    : transakcijeSlice.map((t) => ({
-        ...t,
-        fromWallet: { user: null },
-        toWallet: { user: null },
-      }));
+    : transakcijeSlice.map((t) =>
+        // Set 5.3.2 (O4): uz zapis razmene kandidat vidi pseudonime strana.
+        straneVidiKandidat(t.type, !!t.fromWallet?.user, !!t.toWallet?.user)
+          ? t
+          : { ...t, fromWallet: { user: null }, toWallet: { user: null } },
+      );
 
   // Oznake verifikatora — vidljive ISKLJUČIVO UO Fondacije (admin), nikad drugim
   // korisnicima (dopuna 3.9.1, Pravilnik o dokazu stvarnosti čl. 31). Admin vidi:

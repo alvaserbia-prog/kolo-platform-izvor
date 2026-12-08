@@ -22,7 +22,7 @@ function porukaDonacije(poen: number) {
   return poen > 0
     ? {
         kljuc: "notifikacije.donacija_potvrdjena",
-        tekst: `Tvoja donacija je potvrđena. Evidentirano ti je ${poen.toLocaleString("sr-RS")} POEN.`,
+        tekst: `Tvoja donacija je potvrđena. Zabeležen ti je doprinos od ${poen.toLocaleString("sr-RS")} POEN, koji se evidentira posle ponoći, u narednom obračunskom periodu.`,
       }
     : { kljuc: "notifikacije.donacija_potvrdjena_anonimna", tekst: "Tvoja donacija je potvrđena." };
 }

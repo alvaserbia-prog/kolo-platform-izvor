@@ -123,8 +123,12 @@ const PRAVILNICI: Record<string, { fajl: string; verzija: string }> = {
   // 5.3.0 — čl. 17 st. 2: deseti osnov (poništenje donacije unapred) brisan, izuzetaka je
   // jedanaest; čl. 36: donacija unapred i ograničenje primljenog brisani (odluka vlasnika 06.12.2026).
   "kolo-sistem": {
-    fajl: "Pravilnik_5_3_0.md",
-    verzija: "5.3.0",
+    // 5.3.2 — čl. 16 st. 4 t. 4 i st. 5: dinar je mera Fondacije u jednom smeru (O1); čl. 31: ime
+    // i prezime na profilu, oznaka „ime potvrđeno“ (O5); čl. 56 st. 2: kandidat vidi pseudonime uz
+    // razmene (O4); čl. 19 i 36 st. 3: POEN po donaciji u narednom obračunskom periodu (O8).
+    // Odluke vlasnika 08.12.2026.
+    fajl: "Pravilnik_5_3_2.md",
+    verzija: "5.3.2",
   },
   // 4.4.6 — čl. 12 st. 4 više ne prenosi nadležnost za opšte akte na Gornje Kolo
   // (akt nižeg ranga to ne može po sopstvenom čl. 8 st. 2); nov st. 6.
@@ -159,8 +163,10 @@ const PRAVILNICI: Record<string, { fajl: string; verzija: string }> = {
   // 5.2.8 — čl. 12 st. 4: razgovorom telefonom smatra se i poziv preko aplikacije za
   // komunikaciju na broj telefona sa spiska.
   "dokaz-stvarnosti": {
-    fajl: "dokaz_stvarnosti_5_2_8.md",
-    verzija: "5.2.8",
+    // 5.3.2 — spisak za poziv: bez izjave o poverljivosti, zapis ko je otvorio poziv ostaje (O3);
+    // ime i prezime na profilu (O5). Odluke vlasnika 08.12.2026.
+    fajl: "dokaz_stvarnosti_5_3_2.md",
+    verzija: "5.3.2",
   },
   // 4.4.3 — obrazloženje koeficijenta evidencije (čl. 4) i definicija koeficijenta
   // bez jedinične formulacije „po jednom dinaru" (čl. 2).
@@ -207,8 +213,11 @@ const PRAVILNICI: Record<string, { fajl: string; verzija: string }> = {
   // 5.3.0 — čl. 6: donacija unapred brisana; prijem se utvrđuje u roku od 24 časa od priliva,
   // a bez priliva tri radna dana posle potvrde o uplati — donacija nije primljena (06.12.2026).
   "pokroviteljstvo-donacije": {
-    fajl: "donacije_5_3_0.md",
-    verzija: "5.3.0",
+    // 5.3.2 — POEN po donaciji i novčanom pokroviteljstvu u narednom obračunskom periodu (O8);
+    // poređenje imena sa uplatiocem i registrom daje oznaku „ime potvrđeno“ (O5); vidljivost
+    // pokrovitelja otvoreno (O9); čl. 37 samo „direktor prati“ (O10). Odluke vlasnika 08.12.2026.
+    fajl: "donacije_5_3_2.md",
+    verzija: "5.3.2",
   },
   // 4.4.4 — pravna priroda operativnog doprinosa (čl. 27): nema naručioca, nema
   // naknade, rezultat ide u zajedničko dobro pod licencama iz Glave II. Brisan
@@ -232,8 +241,9 @@ const PRAVILNICI: Record<string, { fajl: string; verzija: string }> = {
   "osnivacki": {
   // 4.5.9 — čl. 4 (R-02): osnivački rad nije naručen posao ni ugovor o delu.
   // Jedini kanal koji sam sebe u aktu naziva radom, pa mu je odbrana bila nužna.
-    fajl: "osnivacki_5_2_4.md",
-    verzija: "5.2.4",
+    // 5.3.2 — osnivački udeo 24% rečen otvoreno (O7). Odluke vlasnika 08.12.2026.
+    fajl: "osnivacki_5_3_2.md",
+    verzija: "5.3.2",
   },
   // 4.4.6 — statutarni osnov (čl. 2), dinamičan sastav bez imenovanja (čl. 4),
   // sprovođenje odluke aktom UO (čl. 17), izmenu pravilnika donosi UO (čl. 23).
@@ -312,8 +322,10 @@ const PRAVILNICI: Record<string, { fajl: string; verzija: string }> = {
     // 5.2.1 — čl. 4 st. 2, 29 st. 1, 30, 32 st. 2 i 33: vaučer uzima i kandidat Kola.
     // 5.3.1 — čl. 33 st. 1–2: pristanak na prikaz zapisa o poništenju uz pseudonim ukinut;
     // zapis se prikazuje kao svaki drugi, korisnik se obaveštava pre uzimanja.
-    fajl: "projekti_nabavke_5_3_1.md",
-    verzija: "5.3.1",
+    // 5.3.2 — broj POEN-a po delu je okrugao broj blizak maloprodajnoj ceni (O1); vaučer po
+    // dinarskoj vrednosti, dinari se uz njega ne prikazuju (O2). Odluke vlasnika 08.12.2026.
+    fajl: "projekti_nabavke_5_3_2.md",
+    verzija: "5.3.2",
   },
   // Nov akt uz set 4.7.0 — osnov u čl. 56 Pravilnika o KOLO sistemu. Krug i
   // zadruga su isti kolektivni oblik; zapis, pragovi rasta (svaki jednom), osnovi
@@ -330,8 +342,9 @@ const PRAVILNICI: Record<string, { fajl: string; verzija: string }> = {
   // 5.0.2 — čl. 2 t. 5 (korisnik usluga), 11 st. 5, 12 st. 4: zadruga u programu raspodele hrane.
   // 5.0.5 — čl. 11 st. 1 t. 6 i st. 6: ustupanje zemljišta, opreme ili mehanizacije zadruzi na korišćenje.
   "zadruge": {
-    fajl: "zadruge_5_1_2.md",
-    verzija: "5.1.2",
+    // 5.3.2 — ime zadrugara na profilu (O5). Odluke vlasnika 08.12.2026.
+    fajl: "zadruge_5_3_2.md",
+    verzija: "5.3.2",
   },
   // Nov akt uz set 4.7.2 — osnov u čl. 40c Pravilnika o KOLO sistemu. Gazdinstvo
   // nije korisnik ni kolektivni oblik; prijava, članovi (samo punoletni), oglasi u
@@ -351,8 +364,9 @@ const PRAVILNICI: Record<string, { fajl: string; verzija: string }> = {
   "gazdinstva": {
   // 5.0.4 — čl. 17 st. 4 i čl. 20 st. 1: netačni podaci na osnovu kojih je utvrđeno poreklo.
     // 4.8.4 — U5: isključenje zbog lažne izjave samo za onog ko je lagao ili znao (čl. 12 st. 3).
-    fajl: "gazdinstva_5_2_4.md",
-    verzija: "5.2.4",
+    // 5.3.2 — ime člana na profilu (O5). Odluke vlasnika 08.12.2026.
+    fajl: "gazdinstva_5_3_2.md",
+    verzija: "5.3.2",
   },
 };
 

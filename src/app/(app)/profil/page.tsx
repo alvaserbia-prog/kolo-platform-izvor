@@ -79,6 +79,7 @@ export default async function ProfilPage() {
         location: user.location ?? null,
         telefon: user.telefon ?? null,
         punoIme: user.podaci?.punoIme ?? null,
+        imePotvrdjeno: !!user.podaci?.imePotvrdjenoAt,
         opis: user.podaci?.opis ?? null,
         avatar: user.avatar ?? null,
         prikaziLokaciju: user.podaci?.prikaziLokaciju ?? true,

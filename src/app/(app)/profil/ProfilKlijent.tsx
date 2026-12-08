@@ -41,6 +41,8 @@ interface ProfilProps {
     location: string | null;
     telefon: string | null;
     punoIme: string | null;
+    /** Oznaka „ime potvrđeno“ (Pravilnik čl. 31 st. 2; set 5.3.2, O5) — samo informacija. */
+    imePotvrdjeno?: boolean;
     opis: string | null;
     avatar: string | null;
     prikaziLokaciju: boolean;
@@ -604,7 +606,7 @@ export default function ProfilKlijent({ user, praceneKategorije, maloletan = fal
             {user.punoIme && (
               <div className="flex justify-between">
                 <dt className="text-kolo-muted">{t("ime_prezime_label")}</dt>
-                <dd className="text-kolo-muted">{user.punoIme}</dd>
+                <dd className="text-kolo-muted">{user.punoIme}{user.imePotvrdjeno ? ` · ${t("ime_potvrdjeno")}` : ""}</dd>
               </div>
             )}
             {user.location && (
@@ -641,10 +643,12 @@ export default function ProfilKlijent({ user, praceneKategorije, maloletan = fal
                 onChange={(e) => setPunoIme(e.target.value)}
                 placeholder={t(maloletan ? "puno_ime_placeholder_dete" : "puno_ime_placeholder")}
                 maxLength={100}
-                className={KLASE_UNOSA + " flex-1 min-w-0"}
+                readOnly={user.imePotvrdjeno}
+                className={KLASE_UNOSA + " flex-1 min-w-0" + (user.imePotvrdjeno ? " bg-kolo-bg text-kolo-muted" : "")}
               />
               {renderSwitch("prikaziPunoIme")}
             </div>
+            {user.imePotvrdjeno && <p className="text-xs text-kolo-muted mt-1">{t("ime_potvrdjeno_opis")}</p>}
           </div>
           {/* Opis / zanimanje */}
           <div>

@@ -210,10 +210,10 @@ export async function GET() {
       },
       orderBy: { joinedAt: "desc" },
     }),
-    // Registar radnji obrade br. 21 — evidencija identiteta ulazi u izvoz.
-    prisma.identitetNaloga.findUnique({
+    // Registar radnji obrade br. 21 — ime i oznaka „ime potvrđeno“ ulaze u izvoz.
+    prisma.userPodaci.findUnique({
       where: { userId },
-      select: { imePrezime: true, izvor: true, upisanAt: true, updatedAt: true },
+      select: { punoIme: true, imePotvrdjenoAt: true, imePotvrdjenoIzvor: true },
     }),
     // Registar radnji obrade br. 20 — podaci o gazdinstvu i članstvu ulaze u izvoz.
     prisma.clanGazdinstva.findMany({
@@ -457,7 +457,7 @@ export async function GET() {
       })),
       potvrdjeniVauceri,
     },
-    evidencijaIdentiteta: identitet,
+    imeIPrezime: identitet,
     preporuke: {
       date: preporukeDate.map((p) => ({ pseudonim: p.za.pseudonim, datum: p.createdAt })),
       brojPrimljenih: preporukaPrimljeno,

@@ -12,7 +12,7 @@ import { BEZ_DECE } from "@/lib/protokol/deca";
 import { dnevniPregledPrograma, labelPrograma } from "@/lib/protokol/programi";
 import { uslovZapisaProtokola, opisZapisaProtokola, VEZA_PROGRAMA } from "@/lib/protokol/program-prikaz";
 import { USLOV_AKTIVNO_DETE } from "@/lib/protokol/skole";
-import { USLOV_RAZMENE, jeRazmenaVaucerom } from "@/lib/razmena-brojac-pravila";
+import { USLOV_RAZMENE, jeRazmenaVaucerom, straneVidiKandidat } from "@/lib/razmena-brojac-pravila";
 import { idZapisaRazmenaVaucerom, razmeneVaucerom } from "@/lib/protokol/razmene-vaucerom";
 import { dnevniLimitDanas } from "@/lib/protokol/dnevni-limit";
 import { USLOV_CLANA_U_SPISKU } from "@/lib/clanovi-spisak";
@@ -378,16 +378,19 @@ export default async function SistemPage({
   const locale = await getLocale();
   // Union, jer isti mapper služi oba spiska: zapisi Protokola nose vezu do prijave
   // na program, prepisi (`TRANSFER`) je po prirodi ne mogu imati.
-  // 🔴 Strane zapisa (pseudonim i id) dobija samo verifikovan posmatrač; korisniku
-  // van Kola i detetu idu `null` — iznos i vreme bez strana (Pravilnik čl. 56), isto
-  // kao `/api/pocetna/liste`. Protokol nije osoba i njegovo ime ostaje.
-  const strana = (w: { user: { id: string; pseudonim: string } | null } | null) =>
+  // 🔴 Strane zapisa (pseudonim i id) dobija verifikovan posmatrač, a kandidat Kola
+  // samo uz zapis razmene (Pravilnik čl. 56 st. 2; set 5.3.2, O4); inače `null` —
+  // iznos i vreme bez strana, isto kao `/api/pocetna/liste`. Protokol nije osoba i
+  // njegovo ime ostaje.
+  const strana = (w: { user: { id: string; pseudonim: string } | null } | null, razmena: boolean) =>
     !w?.user
       ? { pseudonim: "Protokol" as string | null, id: null as string | null }
-      : verified
+      : verified || razmena
         ? { pseudonim: w.user.pseudonim as string | null, id: w.user.id as string | null }
         : { pseudonim: null, id: null };
-  const zaPrikaz = (t: (typeof protokolZapisi)[number] | (typeof razmeneZapisi)[number]) => ({
+  const zaPrikaz = (t: (typeof protokolZapisi)[number] | (typeof razmeneZapisi)[number]) => {
+    const razmena = straneVidiKandidat(t.type, !!t.fromWallet?.user, !!t.toWallet?.user);
+    return {
     id: t.id,
     amount: t.amount,
     type: t.type,
@@ -395,11 +398,12 @@ export default async function SistemPage({
     // verifikovanog posmatrača — u zapisu i dalje stoji opšta oznaka.
     description: opisZapisaProtokola(locale, t, verified),
     createdAt: t.createdAt.toISOString(),
-    fromPseudonim: strana(t.fromWallet).pseudonim,
-    fromId: strana(t.fromWallet).id,
-    toPseudonim: strana(t.toWallet).pseudonim,
-    toId: strana(t.toWallet).id,
-  });
+    fromPseudonim: strana(t.fromWallet, razmena).pseudonim,
+    fromId: strana(t.fromWallet, razmena).id,
+    toPseudonim: strana(t.toWallet, razmena).pseudonim,
+    toId: strana(t.toWallet, razmena).id,
+    };
+  };
 
   const protokolTx = protokolZapisi.map(zaPrikaz);
   // Kod uzetog vaučera druga strana je vaučer, ne Protokol (`vaucer`).

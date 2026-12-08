@@ -275,7 +275,7 @@ POEN postoji samo u Protokolu. Zapis se vodi na Protokolu i ne može se izneti i
 
 POEN nije novac. Nije sredstvo plaćanja, nije elektronski novac, nije digitalna imovina, nije finansijski instrument i ne predstavlja dug Fondacije prema tebi. Nema vrednost van sistema: ne menja se za dinare, ne preprodaje se i Fondacija ga ne otkupljuje.
 
-Ima li onda vrednost u dinarima? Nema kurs, i Fondacija nijedan odnos POENA prema dinaru ne objavljuje. Iznos u oglasu određuješ ti sam. Većina ljudi se pri tome snađe tako što pođe od cene koju za to dobro ionako zna — to je tvoja procena, važi za taj oglas, drugu stranu ne obavezuje i nije kurs. Fondacija taj račun ne radi umesto tebe: ne evidentira po njemu doprinos, ne određuje po njemu nijedan iznos iz pravilnika, ne garantuje nikakvu vrednost POENA i ne otkupljuje ga.`,
+Ima li onda vrednost u dinarima? Iznos u oglasu određuješ ti sam, kako hoćeš. Većina ljudi pođe od cene koju za to dobro ionako zna; to važi za taj oglas i drugu stranu ne obavezuje. Fondacija meri u dinarima samo kad beleži doprinos (donacija, pokroviteljstvo) i kad određuje koliko POENA se poništava za njen vaučer ili deo nabavke: 1 dinar je 1 POEN, uvećan po koeficijentu gde on postoji. Obrnuto ne važi: POEN se ne pretvara u dinare, Fondacija ga ne otkupljuje i ne garantuje mu vrednost.`,
       },
       {
         id: 2,
@@ -313,7 +313,7 @@ Kako daje glas. Samo čuvar Kola upisano ZRNO aktivira (zaključava), i tek akti
         pitanje: `Kakav je odnos prema porezu i fiskalizaciji?`,
         odgovor: `Fondacija ti ne obračunava porez i ne izdaje fiskalne račune u tvoje ime. POEN nije novac ni zakonsko sredstvo plaćanja, a prepis POENA nije platna transakcija u smislu propisa o platnim uslugama.
 
-POEN nije prihod u novcu. Ne isplaćuje se, ne menja se za dinare i ne može izaći iz Protokola. Fondacija ne objavljuje odnos POENA prema dinaru; ako ga ljudi pri dogovoru porede sa dinarskom cenom, to je njihova procena, a ne cena ni kurs. POEN nema tržište na kome bi se utvrđivala vrednost van sistema.
+POEN nije prihod u novcu. Ne isplaćuje se, ne pretvara se u dinare i ne može izaći iz Protokola. Iznos u razmeni ljudi određuju sami. POEN nema tržište na kome bi se utvrđivala vrednost van sistema.
 
 Ali KOLO ti ne ukida obaveze koje već imaš. Ako povremeno daš viškove ili nekome pomogneš, ništa se ne menja. Ako od prodaje robe ili pružanja usluga živiš, važe isti propisi kao i van sistema, bez obzira na to da li se dogovor beleži u POENIMA.
 
@@ -474,7 +474,7 @@ Upis u registar gazdinstvu otvara put ka državnim podsticajima, sajmovima i pro
         pitanje: `Kako se prijavljuje gazdinstvo i koliko košta?`,
         odgovor: `Prijava je besplatna i radi se sa ličnog naloga: Gazdinstva → Prijavi gazdinstvo.
 
-U prijavu upisuješ naziv gazdinstva, BPG ili oznaku da gazdinstvo nije registrovano, mesto, adresu i tačku na mapi, svoju ulogu (nosilac ili član), opis onoga što proizvodite i kako, i broj telefona nosioca, odnosno svoj kad nosilac nema nalog. Daješ izjavu da su podaci tačni. Ako uz tvoj nalog još nije upisano ime i prezime, prijava ga traži; ono ide u evidenciju identiteta uz tvoj nalog i ne prikazuje se drugima.
+U prijavu upisuješ naziv gazdinstva, BPG ili oznaku da gazdinstvo nije registrovano, mesto, adresu i tačku na mapi, svoju ulogu (nosilac ili član), opis onoga što proizvodite i kako, i broj telefona nosioca, odnosno svoj kad nosilac nema nalog. Daješ izjavu da su podaci tačni. Ako na tvom profilu još nije upisano ime i prezime, prijava ga traži; ono ide na tvoj profil, ne na gazdinstvo, i drugima se prikazuje samo ako uključiš prikaz imena.
 
 Zatim postavljaš najmanje tri oglasa hrane ili poljoprivrednih proizvoda u ime gazdinstva i, ako gazdinstvo može da ima članove, pozivaš članove gazdinstva koje lično znaš. Kad je sve spremno, prijavu šalješ Fondaciji na pregled.
 
@@ -554,7 +554,7 @@ U oba slučaja zadruga se najpre upisuje u registar po Zakonu o zadrugama, a sa 
         pitanje: `Ko može da bude zadrugar?`,
         odgovor: `Zadrugar može biti isključivo učesnik, član Kola ili gost Kola, koga je zadruga primila u članstvo po svojim pravilima. Maloletni nalog se ne povezuje sa zadrugom, a jedno lice može biti zadrugar samo u jednoj zadruzi.
 
-Zadruga Fondaciji dostavlja tvoje ime i prezime i pseudonim, samo ako si na to pristao. Ime i prezime se upisuje u evidenciju identiteta i ne prikazuje se drugim korisnicima.
+Zadruga Fondaciji dostavlja tvoje ime i prezime i pseudonim, samo ako si na to pristao. Ime i prezime se upisuje na tvoj profil; drugima se prikazuje samo ako uključiš prikaz imena na profilu.
 
 Zadrugar ima sva prava koja ima u Kolu, a uz njih prava u okviru svoje zadruge: učešće u raspodeli, u zadružnom doprinosu i u korišćenju opreme i zemljišta zadruge. Svojstvo zadrugara ne daje nijedno dodatno ovlašćenje u sistemu.`,
       },
@@ -937,7 +937,7 @@ Donacija nije skrivena kupovina POENA zato što su to dva pravno nezavisna akta.
 
 Iz donacije ne nastaje tvoje potraživanje, ni pravo da od Fondacije tražiš upis POENA, ni pravo da tražiš novac nazad. Upis POENA nije protivusluga za donaciju: između ta dva akta ne postoji ugovor, ni dogovor po kome bi za urađeno dobio određen broj POENA.
 
-Fondacija ne objavljuje odnos POENA prema dinaru; iznos u oglasu određuje onaj ko oglas postavlja. Fondacija nikakvu vrednost POENA ne garantuje i ne menja POEN za novac.`,
+Iznos u oglasu određuje onaj ko oglas postavlja. Fondacija nikakvu vrednost POENA ne garantuje i ne pretvara POEN u novac.`,
       },
       {
         id: 98,
@@ -1106,7 +1106,7 @@ Oglas na Pijaci (opis, iznos u POENIMA, mesto, pseudonim) vidi svako. Kontakt i 
         pitanje: `Mogu li koristiti sistem bez imena i telefona? Šta gubim?`,
         odgovor: `Da, možeš. Pri registraciji obavezni su samo pseudonim (ime koje sam biraš), imejl i lozinka, ništa više.
 
-Pravo ime i broj telefona nisu uslov za ulazak u Kolo, niti uslov za pristup funkcijama sistema. Ako tražiš da te neko nazove, broj telefona ostavljaš sam, i vidi ga samo član Kola koji otvori tvoje podatke, uz ime i prezime ako je upisano. Ime i prezime traži se samo za četiri stvari: gazdinstvo, javnu donaciju, svojstvo zadrugara i prijavu pokroviteljstva. Tada se upisuje u evidenciju identiteta, uz tvoj pseudonim, i ne prikazuje se drugim korisnicima.
+Pravo ime i broj telefona nisu uslov za ulazak u Kolo, niti uslov za pristup funkcijama sistema. Ako tražiš da te neko nazove, broj telefona ostavljaš sam, i vidi ga samo član Kola koji otvori tvoje podatke, uz ime i prezime ako je upisano. Ime i prezime traži se samo za pet stvari: gazdinstvo, javnu donaciju, svojstvo zadrugara, prijavu pokroviteljstva i spisak za poziv. Upisuje se na tvoj profil, a drugima se prikazuje samo ako uključiš prikaz imena.
 
 Šta gubiš ako ih ne daš? Praktično samo lakši kontakt: na Pijaci te drugi bez tih podataka teže kontaktiraju i teže dogovarate razmenu uživo.
 
@@ -1123,7 +1123,7 @@ Tvoje transakcije vode se pod pseudonimom, ne pod tvojim imenom. Ali kombinacija
 
 Ipak te štiti nekoliko stvari.
 
-Tvoje ime ne stoji ni u jednom zapisu POENA. Ime i prezime Fondacija vodi samo u zasebnoj evidenciji identiteta, i to samo kad prijaviš gazdinstvo ili mu pristupiš, kad javno doniraš, kad postaneš zadrugar ili kad Fondacija potvrdi pokroviteljstvo koje si prijavio kao zastupnik firme ili preduzetnik. Tu evidenciju vidi administratorski tim, a drugi korisnici ne; jedini izuzetak je član Kola koji otvori tvoje podatke kad si tražio da te neko nazove, i to samo dok je poziv otvoren. Briše se kad ugasiš nalog. JMBG i podaci iz lične karte ne upisuju se nigde. Da li ćeš ime i telefon pokazati drugima (samo učesnicima) biraš sam, a otkrivanje možeš povući u svakom trenutku.
+Tvoje ime ne stoji ni u jednom zapisu POENA. Ime i prezime upisuješ sam na profil; obavezno je samo kad prijaviš gazdinstvo ili mu pristupiš, kad javno doniraš, kad postaneš zadrugar, kad prijaviš pokroviteljstvo i kad tražiš da te neko nazove. Ime dobija oznaku „ime potvrđeno“ kad ga Fondacija uporedi sa izvodom uplate ili sa registrom pokrovitelja; ta oznaka je samo informacija. Drugi korisnici ime vide samo ako uključiš prikaz imena na profilu, a kandidati Kola ni tada; vidi ga i član Kola koji otvori tvoje podatke kad si tražio da te neko nazove, samo dok je poziv otvoren. Briše se kad ugasiš nalog. JMBG i podaci iz lične karte ne upisuju se nigde. Da li ćeš ime i telefon pokazati drugima (samo učesnicima) biraš sam, a otkrivanje možeš povući u svakom trenutku.
 
 Vidljivost je gradirana: neregistrovani vide samo zbirne brojeve, a pojedinačne transakcije sa pseudonimima vide tek učesnici. Imejl, tehnički logovi i mreža potvrda nikada nisu javni.
 
@@ -1158,7 +1158,7 @@ Tvoja prava (uvid, ispravka, brisanje, prenosivost i pritužba Povereniku) ostaj
 
 Pre brisanja možeš inicirati ažuriranje evidencije POENA u korist drugog korisnika. Pri prestanku statusa sva ZRNA se otpisuju Protokolu (taj otpis ne pokreće upis POENA) a POEN koji ostane poništava se i vraća Protokolu.
 
-Tvoji lični podaci se brišu (imejl, dobrovoljno uneti podaci, ime i prezime iz evidencije identiteta, oglasi), a pseudonim se zamenjuje neutralnom oznakom; numerička istorija transakcija ostaje, radi matematičke ispravnosti sistema. To je pseudonimizacija, a ne anonimizacija: Fondacija zadržava interni identifikator naloga, pa zadržani zapisi i dalje jesu podaci o ličnosti.
+Tvoji lični podaci se brišu (imejl, dobrovoljno uneti podaci, ime i prezime, oglasi), a pseudonim se zamenjuje neutralnom oznakom; numerička istorija transakcija ostaje, radi matematičke ispravnosti sistema. To je pseudonimizacija, a ne anonimizacija: Fondacija zadržava interni identifikator naloga, pa zadržani zapisi i dalje jesu podaci o ličnosti.
 
 Doprinosi objavljeni pod otvorenim licencama (kod, sadržaj) zadržavaju trajnu atribuciju.`,
       },

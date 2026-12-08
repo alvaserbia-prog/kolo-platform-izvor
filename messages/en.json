@@ -735,7 +735,7 @@
     "prvi_oglas_dugme": "Post listing",
     "prepis_nema_raspolozivog": "Re-registering isn't possible yet: what you have available to re-register is zero. The “Re-register POEN” button appears once you have POEN in your record.",
     "ceka_period": "Waiting for the next accounting period",
-    "ceka_period_opis": "Receipt of the monetary sponsorship has been established, or the agreement on sponsorship in goods and services has been concluded. The contribution is recorded in the next accounting period, after midnight."
+    "ceka_period_opis": "Receipt of the donation or monetary sponsorship has been established, or the agreement on sponsorship in goods and services has been concluded. The contribution is recorded in the next accounting period, after midnight, the same for everyone."
   },
   "verifikacija": {
     "page_naslov": "Acquaintances",
@@ -883,6 +883,8 @@
     "puno_ime": "Full name",
     "puno_ime_placeholder": "e.g. John Smith",
     "puno_ime_placeholder_dete": "e.g. Anna",
+    "ime_potvrdjeno": "name confirmed",
+    "ime_potvrdjeno_opis": "The name has been confirmed by a document (the bank statement of the payment or the sponsor register). It can be changed only through the Foundation, with a new document. The mark is information only and does not change your status.",
     "opis_zanimanje": "Description / occupation",
     "opis_placeholder": "e.g. Carpenter, programmer, student...",
     "opis_placeholder_dete": "e.g. I like football and drawing",
@@ -1433,11 +1435,11 @@
     "otvoriDokument": "Open document →",
     "uslovi": {
       "naslov": "Terms of Use of the KOLO Platform",
-      "ver": "5.3.0"
+      "ver": "5.3.2"
     },
     "privatnost": {
       "naslov": "Privacy Policy of the KOLO Platform",
-      "ver": "5.3.1"
+      "ver": "5.3.2"
     },
     "statut": {
       "naslov": "Statute of the KOLO Foundation",
@@ -1445,23 +1447,23 @@
     },
     "dpia": {
       "naslov": "Data Protection Impact Assessment (DPIA)",
-      "ver": "5.3.1"
+      "ver": "5.3.2"
     },
     "radnjeObrade": {
       "naslov": "Records of Processing Activities of Personal Data",
-      "ver": "5.3.1"
+      "ver": "5.3.2"
     },
     "rizici": {
       "naslov": "Risk Acceptance Statement",
-      "ver": "5.2.3"
+      "ver": "5.3.2"
     },
     "whitepaper": {
       "naslov": "KOLO Whitepaper",
-      "ver": "5.3.0"
+      "ver": "5.3.2"
     },
     "pravilnik": {
       "naslov": "KOLO System Rulebooks",
-      "ver": "5.3.0",
+      "ver": "5.3.2",
       "sviPravilnici": "← All rulebooks",
       "pravilnici": "Rulebooks"
     },
@@ -1482,21 +1484,21 @@
       "odluke": "Foundation decisions"
     },
     "meta_uslovi_title": "Terms of Use · KOLO",
-    "meta_uslovi_desc": "Terms of Use of the KOLO Platform, version 5.3.0",
+    "meta_uslovi_desc": "Terms of Use of the KOLO Platform, version 5.3.2",
     "meta_privatnost_title": "Privacy Policy · KOLO",
-    "meta_privatnost_desc": "Privacy Policy of the KOLO Platform, version 5.3.1",
+    "meta_privatnost_desc": "Privacy Policy of the KOLO Platform, version 5.3.2",
     "meta_statut_title": "Statute of the KOLO Foundation · KOLO",
     "meta_statut_desc": "Statute of the KOLO Foundation, version 4.1",
     "meta_dpia_title": "DPIA · KOLO",
-    "meta_dpia_desc": "Data Protection Impact Assessment, version 5.3.1",
+    "meta_dpia_desc": "Data Protection Impact Assessment, version 5.3.2",
     "meta_radnje_title": "Records of Processing Activities · KOLO",
-    "meta_radnje_desc": "Records of Processing Activities of Personal Data, version 5.3.1",
+    "meta_radnje_desc": "Records of Processing Activities of Personal Data, version 5.3.2",
     "meta_rizici_title": "Risk Acceptance Statement · KOLO",
-    "meta_rizici_desc": "Risk acceptance statement for participation in the KOLO system, version 5.2.3",
+    "meta_rizici_desc": "Risk acceptance statement for participation in the KOLO system, version 5.3.2",
     "meta_whitepaper_title": "Whitepaper · KOLO",
-    "meta_whitepaper_desc": "KOLO Whitepaper, version 5.3.0",
+    "meta_whitepaper_desc": "KOLO Whitepaper, version 5.3.2",
     "meta_pravilnik_title": "KOLO System Rulebooks · KOLO",
-    "meta_pravilnik_desc": "Index of KOLO system rulebooks, version 5.3.0",
+    "meta_pravilnik_desc": "Index of KOLO system rulebooks, version 5.3.2",
     "rb": {
       "kolo-sistem": {
         "naziv": "Rulebook on the KOLO System",
@@ -1645,7 +1647,7 @@
     "primer_most": "At the start they did not know one another. Now they are in the same circle.",
     "primer_napomena_bold": "POEN is not money.",
     "primer_napomena_1": "It is a record of what each person has given to the community.",
-    "primer_napomena_2": "The amount in POEN is proposed by whoever posts the listing and agreed between the two sides. The Foundation publishes no ratio by which POEN would be exchanged for dinars, or dinars for POEN, and recommends none. A donor's contribution is recorded under a public rulebook, one-way and without any claim against the Foundation. POEN is not bought for dinars and is not exchanged for dinars.",
+    "primer_napomena_2": "The amount in POEN is proposed by whoever posts the listing and agreed between the two sides. When the Foundation records a contribution, it measures it in dinars: 1 dinar is 1 POEN, increased by the coefficient where one exists. The reverse does not apply: POEN is not converted into dinars.",
     "kako_funkcionise_naslov": "How it works, in short",
     "kako_funkcionise_link_postupak": "The whole process, step by step",
     "kako_funkcionise_korak_1_naslov": "You register",
@@ -2434,7 +2436,7 @@
     "potpisi": "Sign",
     "forma_minimum": "The minimum sponsorship amount is {iznos} RSD.",
     "forma_minimum_napomena": "The minimum sponsorship amount is {iznos} RSD. Sponsorship is a donation of money.",
-    "forma_zastupnik_napomena": "The Foundation compared the name, registration number and representative with the register when approving the entry. The name and surname from the entry are entered next to your account in the identity register (Article 31 of the Rulebook on the KOLO System) upon confirmation of receipt. Other members do not see that name and it is not published in the ranking list.",
+    "forma_zastupnik_napomena": "The Foundation compared the name, registration number and representative with the register when approving the entry. The name and surname from the entry are entered on your profile with the mark “name confirmed” (Article 31 of the Rulebook on the KOLO System) upon confirmation of receipt. Others see it only if you turn on name display on your profile, and it is not published in the ranking list.",
     "dobra_naslov": "Sponsorship in goods and services",
     "dobra_fali": "Something is still missing: description (at least 10 characters), value, photo of the price list, place and address of handover, and the statements below.",
     "dobra_opis": "The sponsor undertakes to hand over goods, or provide services, free of charge to the persons who take a voucher. The Foundation does not receive or possess the goods: the voucher holder receives them directly from the sponsor.",
@@ -2571,8 +2573,8 @@
     "upis_izjava_ovlascenja_organ": "I declare that the competent body of the sponsor (assembly, management board or another body under the statute) has authorised me to make the entry and to conclude donation contracts on behalf of the sponsor.",
     "upis_potvrda_evidentiranja": "I understand that the contribution for the applications I submit is recorded in my record, that the Foundation does not distribute it among the sponsor's owners, and that, if I am not the sole owner, I must inform the owners about the agreements and the recorded contribution.",
     "upis_potvrda_evidentiranja_organi": "I am aware that the contribution under the applications I submit is recorded in my record, that the Foundation does not distribute it to the members or bodies of the sponsor, and that I am obliged to inform the competent bodies and members of the sponsor about the contracts and the recorded contribution.",
-    "upis_napomena_firma": "The Foundation compares the name, registration number and representative with the business register. Your first and last name are entered in the identity record when receipt of the donation is confirmed; other users do not see it.",
-    "upis_napomena_gazdinstvo": "A farm is entered exclusively by its holder. The Foundation may request confirmation of the farm's entry in the register when there is a reason to do so. The holder's name is entered in the identity register upon confirmation of receipt of the donation.",
+    "upis_napomena_firma": "The Foundation compares the name, registration number and representative with the business register. Your first and last name are entered on your profile with the mark “name confirmed” when receipt of the donation is confirmed; others see it only if you turn on name display on your profile.",
+    "upis_napomena_gazdinstvo": "A farm is entered exclusively by its holder. The Foundation may request confirmation of the farm's entry in the register when there is a reason to do so. The holder's name is entered on their profile with the mark “name confirmed” upon confirmation of receipt of the donation.",
     "upis_pravilnik_link": "Rulebook on Sponsorship and Donations",
     "upis_privatnost_link": "Privacy Policy",
     "upis_posalji": "Enter sponsor",
@@ -3075,7 +3077,7 @@
     "potvrdjeni_bez_razmene_naslov": "The person you confirmed hasn't exchanged yet",
     "potvrdjeni_bez_razmene_tekst": "{pseudonim} has no exchange even {dana} days after your confirmation. If you know them, get in touch and help them get started.",
     "donacija_potvrdjena_naslov": "Donation confirmed!",
-    "donacija_potvrdjena_tekst": "Your donation has been confirmed. {poen} POEN recorded for you.",
+    "donacija_potvrdjena_tekst": "Your donation has been confirmed. A contribution of {poen} POEN has been noted for you; it is recorded after midnight, in the next accounting period.",
     "donacija_potvrdjena_anonimna_naslov": "Donation confirmed!",
     "donacija_potvrdjena_anonimna_tekst": "Your donation has been confirmed.",
     "krug_odobren_naslov": "Circle “{krug}” approved!",
@@ -3380,6 +3382,8 @@
     "ogranicenje_prestalo_tekst": "The restriction on {iznos} POEN has ended. Nothing has been taken from you.",
     "pokroviteljstvo_evidentirano_naslov": "Sponsorship contribution recorded",
     "pokroviteljstvo_evidentirano_tekst": "The noted sponsorship contribution has been recorded in the accounting period that has just begun: {bonus} POEN.",
+    "donacija_evidentirana_naslov": "Donation contribution recorded",
+    "donacija_evidentirana_tekst": "The noted donation contribution has been recorded in the accounting period that has just begun: {iznos} POEN.",
     "partnerstvo_prihvaceno_naslov": "Partnership application accepted — agreement concluded",
     "partnerstvo_prihvaceno_tekst": "The Foundation has accepted the partnership application “{opis}”. The agreement has been concluded; you report performed parts on the sponsor page.",
     "partnerstvo_odbijeno_naslov": "Partnership application rejected",
@@ -4386,14 +4390,14 @@
     "k_period": "Collection period",
     "k_dopunski": "Supplementary period (uncollected shares)",
     "k_obrazlozenje": "The number of POEN per share was set by the procurement decision: {obrazlozenje}",
-    "paritet_napomena": "The number of POEN per share is set by the decision that starts the procurement; it is not the price of the good and is not derived from it. POEN does not go to the supplier: the Foundation buys the goods with dinars, and POEN is cancelled as a record of participation used.",
+    "paritet_napomena": "The number of POEN per share is set by the decision that starts the procurement: a round number close to the retail price of the share where the procurement takes place. POEN does not go to the supplier: the Foundation buys the goods with dinars, and POEN is cancelled as a record of participation used.",
     "ponude": "Collected offers",
     "ponude_opis": "All are published, including those not selected.",
     "preuzeli": "Collected by",
     "preuzeli_napomena": "The pseudonym and place in the queue are shown. The number of POEN in the entry is not published.",
     "broj_prijava": "Applicants: {broj}",
     "dinarska_naslov": "The dinar side of the procurement",
-    "dinarska_opis": "Part of the report on the use of the Foundation's funds. It stands apart from the calculation because the number of POEN per share is not the price of the good and is not derived from it.",
+    "dinarska_opis": "Part of the report on the use of the Foundation's funds: how much the procurement cost in dinars. It stands apart from the calculation.",
     "dinarska_upucivanje": "The dinar side of this procurement (the offers collected, the supplier, the purchase price and the amount paid) is published separately from the calculation, in the report on the use of the Foundation's funds.",
     "dinarska_link": "Foundation report",
     "izvestaj_naslov": "Projects: the dinar side",
@@ -4608,7 +4612,7 @@
     "kod_dugme": "Show your code",
     "ime_prezime": "First and last name",
     "ime_prezime_opis": "The Kolo member who calls you sees it; on your profile it shows only if you turn that on.",
-    "ime_prezime_upisano": "Already entered with your account. If it is wrong, it is corrected through the “Correction of inaccurate data about me” objection on your profile.",
+    "ime_prezime_upisano": "Confirmed with your account. It can be changed only through the Foundation, with a new document: through the “Correction of inaccurate data about me” objection on your profile.",
     "greska_ime": "Enter your first and last name.",
     "greska_mesto": "Choose a place from the list.",
     "greska_opis": "Write briefly what you offer or are looking for.",
@@ -4675,12 +4679,10 @@
     "rok_prosao": "The deadline passed on {datum}",
     "zakasnelih_n": "{n, plural, one {# request has} other {# requests have}} been waiting past the deadline. Those requests are at the top of the list.",
     "prikazi_sve": "Show all ({n})",
-    "izjava_potrebna": "First tick the statement above, then open the name and number.",
     "oznaka_isti_telefon": "The same phone number is already listed with another account.",
     "oznaka_isto_ime": "The same first and last name is already listed with another account — place: {mesta}.",
     "oznaka_mesto_nepoznato": "not entered",
-    "oznaka_objasnjenje": "This is not a ban: household members share a number, and namesakes share a name. Ask during the conversation. If you suspect it is another account of the same person, do not bring them into the Kolo and let the Foundation know.",
-    "izjava_poverljivosti": "I use the name and number only for this conversation, I do not keep them in my contacts or anywhere else, and I do not pass them on to anyone."
+    "oznaka_objasnjenje": "This is not a ban: household members share a number, and namesakes share a name. Ask during the conversation. If you suspect it is another account of the same person, do not bring them into the Kolo and let the Foundation know."
   },
   "podrziPage": {
     "meta_title": "Support KOLO",
@@ -4799,7 +4801,7 @@
     "javnost_red": "farm {davalac}, facilities {objekti}, weight {masa}, vouchers {vaucera}, {poen} POEN per voucher, portions collected {preuzeto}",
     "rad_link": "Farms and facilities: public call and work screen",
     "mesto_preuzimanja": "Collection: {mesto}",
-    "tacka_ponistenje": "When you take the voucher, the number of POEN per voucher is cancelled in your record. The number of POEN per voucher is not the price of the food: it is derived from the contribution of the farm and the facility, and no one receives the cancelled POEN.",
+    "tacka_ponistenje": "When you take the voucher, the number of POEN per voucher is cancelled in your record. It is derived from the contribution of the farm and the facility, and no one receives the cancelled POEN.",
     "tacka_rok": "You collect the food within 15 days of the day it is ready, or, if you take the voucher later, within 15 days of taking it. A voucher you do not use in time ends, and the cancellation is not corrected.",
     "tacka_najvise_dva": "You can hold at most two unused vouchers at the same time, counting vouchers from sponsorship in goods and services, and one from the same batch.",
     "izjava_nepovezan": "I declare that I am not the farm holder, a person acting on behalf of the facility, or a partner in this batch.",

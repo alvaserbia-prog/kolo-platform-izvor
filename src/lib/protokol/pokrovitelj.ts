@@ -1,7 +1,7 @@
 import { prisma } from "@/lib/prisma";
 import { emitujPoen } from "./emisija";
 import { probajEvidentiratiPotvrde } from "./potvrda-poen";
-import { imeNaloga, ishodUpisa, upisiIdentitet, PORUKA_DRUGO_IME } from "./identitet";
+import { potvrdjenoIme, ishodUpisa, upisiIdentitet, PORUKA_DRUGO_IME } from "./identitet";
 import { ponudiSpisak, pokroviteljstvoVodiNaSpisak } from "./zahtev-razgovor";
 import { VrstaDonacije } from "@/generated/prisma/client";
 import { poenZaPokroviteljstvo } from "@/lib/donacija-pravila";
@@ -198,7 +198,7 @@ export async function podnesiNovcanuPrijavu(userId: string, upisId: string, vred
   // Jedan nalog, jedno ime (Pravilnik čl. 31 st. 3): ime iz upisa mora biti ime
   // uz ovaj nalog, ako je upisano. Upis u evidenciju identiteta ide pri potvrdi prijema.
   const zastupnikImePrezime = upis.imePrezime!;
-  if (ishodUpisa(await imeNaloga(userId), zastupnikImePrezime) === "RAZLIKUJE_SE")
+  if (ishodUpisa(await potvrdjenoIme(userId), zastupnikImePrezime) === "RAZLIKUJE_SE")
     throw new PrijavaPokroviteljstvaGreska(PORUKA_DRUGO_IME, 409);
 
   const gazdinstvo = upis.vrsta === "GAZDINSTVO";
@@ -348,7 +348,7 @@ export async function potvrdiPrijavu(prijavaId: string, adminId: string, aprUpor
       throw new Error("Pre potvrde uporedi naziv, matični broj i zastupnika sa podacima APR-a.");
     // Jedan nalog, jedno ime (Pravilnik čl. 31 st. 3) — proverava se PRE evidentiranja,
     // da doprinos ne ode u zapis naloga uz koji stoji drugo ime.
-    if (ishodUpisa(await imeNaloga(prijava.podnosilacId), zastupnik) === "RAZLIKUJE_SE")
+    if (ishodUpisa(await potvrdjenoIme(prijava.podnosilacId), zastupnik) === "RAZLIKUJE_SE")
       throw new Error(PORUKA_DRUGO_IME);
   }
 

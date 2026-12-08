@@ -30,7 +30,7 @@ import type { Prisma } from "@/generated/prisma/client";
 import { TransactionType, Prisma as PrismaVrednosti } from "@/generated/prisma/client";
 import { emitujPoen } from "./emisija";
 import { probajEvidentiratiPotvrde } from "./potvrda-poen";
-import { imeNaloga, ishodUpisa, upisiIdentitet, PORUKA_DRUGO_IME } from "./identitet";
+import { potvrdjenoIme, ishodUpisa, upisiIdentitet, PORUKA_DRUGO_IME } from "./identitet";
 import { raspolozivo } from "./nadoknada";
 import { obavesti } from "@/lib/notifikacije";
 import { logAdminAkcija } from "@/lib/audit";
@@ -258,7 +258,7 @@ export async function podnesiPrijavu(
 
   // Jedan nalog, jedno ime (Pravilnik čl. 31 st. 3).
   const imePrezime = upis.imePrezime!;
-  if (ishodUpisa(await imeNaloga(userId), imePrezime) === "RAZLIKUJE_SE")
+  if (ishodUpisa(await potvrdjenoIme(userId), imePrezime) === "RAZLIKUJE_SE")
     throw new VaucerGreska(PORUKA_DRUGO_IME, 409);
 
   const kvota = smeNoviUgovor({
@@ -400,7 +400,7 @@ export async function prihvatiPrijavu(
   if (u.status !== "NA_PREGLEDU") throw new VaucerGreska("Prijava je već obrađena.", 409);
   if (!u.odnosPremaDavaocu || !u.kontaktEmail || !u.kontaktTelefon)
     throw new VaucerGreska("Prijava nema odnos podnosioca prema davaocu ili kontakt davaoca — odbij je uz obrazloženje.", 409);
-  if (ishodUpisa(await imeNaloga(u.podnosilacId), u.zastupnikImePrezime) === "RAZLIKUJE_SE")
+  if (ishodUpisa(await potvrdjenoIme(u.podnosilacId), u.zastupnikImePrezime) === "RAZLIKUJE_SE")
     throw new VaucerGreska(PORUKA_DRUGO_IME, 409);
 
   const sada = new Date();
@@ -651,7 +651,7 @@ export async function potpisiUgovorDobra(
 
   const podnosilacProvera = await prisma.user.findUnique({ where: { id: userId }, select: { maloletan: true } });
   if (!podnosilacProvera || podnosilacProvera.maloletan) throw new VaucerGreska("Ugovor ne može potpisati ovaj nalog.", 403);
-  if (ishodUpisa(await imeNaloga(userId), u.zastupnikImePrezime) === "RAZLIKUJE_SE")
+  if (ishodUpisa(await potvrdjenoIme(userId), u.zastupnikImePrezime) === "RAZLIKUJE_SE")
     throw new VaucerGreska(PORUKA_DRUGO_IME, 409);
 
   // Set 5.0.5 (donacije čl. 31–32): podnosilac potpisuje ugovor pri podnošenju prijave,
@@ -696,7 +696,7 @@ async function realizujUgovorDobra(
   });
   if (!podnosilac || podnosilac.maloletan || !podnosilac.wallet)
     throw new VaucerGreska("Ugovor ne može potpisati ovaj nalog.", 403);
-  if (ishodUpisa(await imeNaloga(userId), u.zastupnikImePrezime) === "RAZLIKUJE_SE")
+  if (ishodUpisa(await potvrdjenoIme(userId), u.zastupnikImePrezime) === "RAZLIKUJE_SE")
     throw new VaucerGreska(PORUKA_DRUGO_IME, 409);
 
   // Koeficijent evidencije pokroviteljstva je 1,00 (čl. 22 i 33 st. 2, set 5.0.0, izmena 28.10.2026) —

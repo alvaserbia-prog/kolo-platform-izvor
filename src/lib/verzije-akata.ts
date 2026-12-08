@@ -81,8 +81,11 @@ export const AKT_USLOVI: Akt = {
   // državu sa spiska i upisuje mesto (Pravilnik čl. 53 st. 7, odluka vlasnika 05.12.2026).
   // 5.3.0 — čl. 40 st. 2: brisana tačka o ograničenju i otpisu primljenog od donatora (donacija
   // unapred ukinuta, odluka vlasnika 06.12.2026).
-  verzija: "5.3.0",
-  fajl: "uslovi_koriscenja_5_3_0.md",
+  // 5.3.2 — dinar kao mera Fondacije u jednom smeru (O1); kandidat vidi pseudonime uz razmene
+  // (O4); ime i prezime na profilu (O5); pristanak: verzija i trenutak (O6). Odluke vlasnika
+  // 08.12.2026.
+  verzija: "5.3.2",
+  fajl: "uslovi_koriscenja_5_3_2.md",
 };
 
 export const AKT_POLITIKA: Akt = {
@@ -128,8 +131,11 @@ export const AKT_POLITIKA: Akt = {
   // 5.3.0 — potvrda o uplati se briše i kada Fondacija utvrdi da donacija nije primljena.
   // 5.3.1 — čl. 29 st. 1, 3 i 5: pristanak na prikaz uz vaučer ukinut; zapis o poništenju
   // prikazuje se kao svaki zapis, osnov je ugovor (odluka vlasnika 07.12.2026).
-  verzija: "5.3.1",
-  fajl: "politika_5_3_1.md",
+  // 5.3.2 — bez izjave pre poziva (O3); kandidat vidi pseudonime uz razmene (O4); čl. 24: ime i
+  // prezime na profilu, oznaka „ime potvrđeno“ (O5); pristanak: verzija i trenutak, pun tekst
+  // samo u programima podrške (O6). Odluke vlasnika 08.12.2026.
+  verzija: "5.3.2",
+  fajl: "politika_5_3_2.md",
 };
 
 /**
@@ -148,8 +154,10 @@ export const AKT_RIZICI: Akt = {
   // 5.1.5 — čl. 4 st. 2 i 4, čl. 5 st. 1, čl. 18 t. 2: ZRNO je zapis po definiciji iz
   // Pravilnika čl. 2 t. 7, ne „obračunska jedinica” ni „evidencija položaja”.
   // 5.2.3 — statusi: kandidat Kola i gost Kola (odluka vlasnika 01.12.2026).
-  verzija: "5.2.3",
-  fajl: "rizici_5_2_3.md",
+  // 5.3.2 — dinar kao mera u jednom smeru (O1); osnivački udeo 24% (O7); bez rečenice o
+  // dobrovoljnim merama (O10). Odluke vlasnika 08.12.2026.
+  verzija: "5.3.2",
+  fajl: "rizici_5_3_2.md",
 };
 
 /**

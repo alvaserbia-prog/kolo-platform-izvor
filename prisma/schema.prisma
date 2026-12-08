@@ -699,7 +699,6 @@ model User {
   doprinosSadrzaju                 DoprinosSadrzaju?
   doprinosiGazdinstva              DoprinosGazdinstva[]
   clanstvaGazdinstva               ClanGazdinstva[]               @relation("ClanGazdinstva")
-  identitet                        IdentitetNaloga?
   doprinosiRazmeni                 DoprinosRazmeni[]
   praceneKategorije                FollowedCategory[]
   krugClanstva                     KrugClanstvo[]
@@ -1155,11 +1154,24 @@ model EmailPotvrda {
   @@index([expiresAt])
 }
 
+/// Dokument sa kojim je ime upoređeno (Pravilnik čl. 31 st. 2): izvod računa
+/// Fondacije (uplatilac) ili registar u kome je pokrovitelj upisan.
+enum PotvrdaImena {
+  IZVOD
+  REGISTAR
+}
+
 model UserPodaci {
   id        String   @id @default(uuid())
   userId    String   @unique
   user      User     @relation(fields: [userId], references: [id])
+  /// Ime i prezime (Pravilnik čl. 31; set 5.3.2, O5): jedno polje, upisuje ga sam
+  /// korisnik. Oznaka „ime potvrđeno“ je samo informacija (ne menja status).
   punoIme   String?
+  /// Kada je Fondacija uporedila ime sa dokumentom i utvrdila poklapanje.
+  imePotvrdjenoAt    DateTime?
+  /// Sa kojim je dokumentom ime upoređeno.
+  imePotvrdjenoIzvor PotvrdaImena?
   opis      String?
   updatedAt DateTime @updatedAt
 
@@ -2179,6 +2191,14 @@ model DonationRecord {
   // briše, a `imePovucenoAt` beleži trenutak — donacija ostaje u listi iznosom
   // i datumom (pseudonim se u listi ne prikazuje).
   donatorIme String?
+
+  // Set 5.3.2 (odluka vlasnika O8; Pravilnik čl. 36 st. 3, donacije čl. 6 st. 5):
+  // utvrđenjem prijema doprinos se BELEŽI (`cekaPeriod`), a Protokol ga evidentira u
+  // narednom obračunskom periodu (noćni obračun, `evidentirajZabelezeneDonacije`), da
+  // svi dobiju POEN u istom trenutku. `poenTxId` je zapis te emisije. Zatečeni redovi
+  // ostaju `false`/`null` (pravilo 11): njihov POEN je već evidentiran.
+  cekaPeriod Boolean @default(false)
+  poenTxId   String?
 
   // Trenutak kada je ime uklonjeno iz liste (povlačenje ili gašenje naloga).
   // Null = ime nikad nije povučeno (ili anonimna/istorijska donacija).
@@ -4474,34 +4494,6 @@ model UpitIzjaveGazdinstva {
 
   @@index([status, rokDo])
   @@index([gazdinstvoId])
-}
-
-// ─── Evidencija identiteta (Pravilnik čl. 31, set 4.7.3) ────────────────────
-// Zasebna evidencija od evidencije doprinosa: veza pseudonim → ime i prezime.
-// Upisuje se iz tri izvora (gazdinstvo, javna donacija, zadruga), jedno ime po
-// nalogu. 🔴 Ne prikazuje se drugim korisnicima i ne ulazi u zapise POEN-a; čitaju
-// je samo administratorski tim, izvoz podataka i brisanje naloga. Briše se gašenjem
-// naloga. JMBG ni podaci iz isprava se ne upisuju. Upis samo kroz
-// `src/lib/protokol/identitet.ts`. Brana: `__tests__/identitet-izvor.test.ts`.
-
-enum IzvorIdentiteta {
-  GAZDINSTVO
-  DONACIJA
-  ZADRUGA
-  POKROVITELJSTVO
-  /// Ulazak na spisak za poziv (Pravilnik čl. 31 st. 2, set 4.8.4; N4-M2).
-  SPISAK_ZA_POZIV
-}
-
-model IdentitetNaloga {
-  id         String          @id @default(uuid())
-  userId     String          @unique
-  user       User            @relation(fields: [userId], references: [id], onDelete: Cascade)
-  imePrezime String
-  /// Izvor iz koga je ime prvi put upisano.
-  izvor      IzvorIdentiteta
-  upisanAt   DateTime        @default(now())
-  updatedAt  DateTime        @updatedAt
 }
 
 /// Utvrđenje višestrukog naloga istog lica (Pravilnik o dokazu stvarnosti čl. 14,

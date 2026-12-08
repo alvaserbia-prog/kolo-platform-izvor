@@ -260,7 +260,7 @@ POEN exists only in the Protocol. The record is kept by the Protocol and cannot 
 
 POEN is not money. It is not a means of payment, not electronic money, not digital assets, not a financial instrument, and it is not a debt the Foundation owes you. It has no value outside the system: it is not exchanged for money, it is not resold, and the Foundation does not buy it back.
 
-So does it have a value in money? There is no exchange rate, and the Foundation publishes no ratio of POEN to the dinar. You set the amount in your listing yourself. Most people find their bearings by starting from the price they already know for that good or service — that is your own estimate, it holds for that listing, it binds no one else, and it is not a rate. The Foundation does not do that calculation for you: it records no contribution by it, determines no amount from the rulebooks by it, guarantees no value of POEN and does not redeem it.`,
+So does it have a value in money? You set the amount in your listing yourself, as you wish. Most people start from the price they already know for that good or service; that holds for that listing and binds no one else. The Foundation measures in dinars only when it records a contribution (a donation, a sponsorship) and when it determines how many POEN are cancelled for its voucher or procurement share: 1 dinar is 1 POEN, increased by the coefficient where one exists. The reverse does not apply: POEN is not converted into dinars, and the Foundation does not redeem it and guarantees it no value.`,
       },
       {
         id: 2,
@@ -298,7 +298,7 @@ What ZRNO cannot do. It is not converted into money, it is not re-registered to 
         pitanje: `What about taxes and fiscal receipts?`,
         odgovor: `The Foundation does not calculate tax for you and does not issue fiscal receipts in your name. POEN is neither money nor legal tender, and re-registering POEN is not a payment transaction within the meaning of payment services regulations.
 
-POEN is not income in money. It is not paid out, it is not exchanged for dinars, and it cannot leave the Protocol. The Foundation publishes no ratio of POEN to the dinar; if people compare it with a price in dinars when agreeing, that is their own estimate, not a price and not a rate — POEN has no market on which a value outside the system could be established.
+POEN is not income in money. It is not paid out, it is not converted into dinars, and it cannot leave the Protocol. People set the amount in an exchange themselves. POEN has no market on which a value outside the system could be established.
 
 But KOLO does not cancel obligations you already have. If you occasionally pass on a surplus or help someone out, nothing changes. If you make your living selling goods or providing services, the same regulations apply as outside the system — regardless of whether the arrangement is recorded in POEN.
 
@@ -459,7 +459,7 @@ Entry in the register opens the way for a farm to government subsidies, fairs an
         pitanje: `How is a farm registered and how much does it cost?`,
         odgovor: `Registration is free and is done from your personal account: Farms → Register a farm.
 
-In the registration you enter the name of the farm, the BPG or an indication that the farm is not registered, the town, the address and a point on the map, your role (holder or member), a description of what you produce and how, and the holder's phone number, or your own when the holder has no account. You give a declaration that the data are accurate. If no name and surname has yet been entered with your account, the registration asks for it; it goes into the identity register alongside your account and is not shown to others.
+In the registration you enter the name of the farm, the BPG or an indication that the farm is not registered, the town, the address and a point on the map, your role (holder or member), a description of what you produce and how, and the holder's phone number, or your own when the holder has no account. You give a declaration that the data are accurate. If no name and surname has yet been entered on your profile, the registration asks for it; it goes on your profile, not on the farm, and is shown to others only if you turn on name display.
 
 Then you post at least three listings of food or agricultural products on behalf of the farm and, if the farm can have members, invite the farm members you know personally. When everything is ready, you send the registration to the Foundation for review.
 
@@ -539,7 +539,7 @@ In both cases the cooperative is first entered in the register under the Law on 
         pitanje: `Who can be a cooperative member?`,
         odgovor: `Only a participant — a Kolo member or a Kolo guest — whom the cooperative has admitted to membership under its own rules can be a cooperative member. A minor's account is not linked to a cooperative, and one person can be a member of only one cooperative.
 
-The cooperative gives the Foundation your first and last name and pseudonym, only if you have agreed to it. Your name is entered in the identity register and is not shown to other users.
+The cooperative gives the Foundation your first and last name and pseudonym, only if you have agreed to it. Your name is entered on your profile; it is shown to others only if you turn on name display on your profile.
 
 A cooperative member has all the rights they have in the Kolo and, in addition, rights within their cooperative: taking part in distribution, in cooperative contribution and in the use of the cooperative's equipment and land. Being a cooperative member gives no additional authority in the system.`,
       },
@@ -922,7 +922,7 @@ A donation is not a hidden purchase of POEN because these are two legally indepe
 
 No claim of yours arises from the donation — neither a right to demand that the Foundation record POEN for you, nor a right to demand your money back. The recording of POEN is not a consideration for the donation: there is no contract between the two acts, nor any arrangement under which you would receive a set number of POEN for something done.
 
-The Foundation publishes no ratio of POEN to the dinar; the amount in a listing is set by whoever posts the listing. The Foundation guarantees no value of POEN and does not exchange POEN for money.`,
+The amount in a listing is set by whoever posts the listing. The Foundation guarantees no value of POEN and does not convert POEN into money.`,
       },
       {
         id: 98,
@@ -1091,7 +1091,7 @@ A listing on the Marketplace (description, amount in POEN, place, pseudonym) is 
         pitanje: `Can I use the system without a name and a phone number? What do I lose?`,
         odgovor: `Yes, you can. At registration only a pseudonym (a name you choose yourself), an email and a password are required — nothing more.
 
-Your real name and phone number are not a condition for entering the Kolo, nor a condition for access to the functions of the system. If you ask for someone to call you, you leave your phone number yourself, and it is seen only by the Kolo member who opens your details, together with your name and surname if recorded. Your name and surname are asked for only for four things: a farm, a public donation, becoming a cooperative member and a sponsorship application. They are then entered in the identity register, next to your pseudonym, and are not shown to other users.
+Your real name and phone number are not a condition for entering the Kolo, nor a condition for access to the functions of the system. If you ask for someone to call you, you leave your phone number yourself, and it is seen only by the Kolo member who opens your details, together with your name and surname if recorded. Your name and surname are asked for only for five things: a farm, a public donation, becoming a cooperative member, a sponsorship application and the call list. They are entered on your profile, and are shown to others only if you turn on name display.
 
 What do you lose by not giving them? In practice only easier contact: on the Marketplace others find it harder to reach you without them and harder to arrange an exchange in person.
 
@@ -1108,7 +1108,7 @@ Your transactions are kept under a pseudonym, not under your name. But the combi
 
 Several things do protect you, though.
 
-Your name does not appear in any POEN record. The Foundation keeps your name and surname only in a separate identity register, and only when you register a farm or join one, when you donate publicly, when you become a cooperative member or when the Foundation confirms a sponsorship you applied for as the representative of a company or as a sole trader. That register is seen by the administrator team, and not by other users; the only exception is the Kolo member who opens your details when you have asked for someone to call you, and only while the call is open. It is deleted when you close your account. Your personal identification number (JMBG) and the data from your ID card are not recorded anywhere. Whether you show your name and phone number to others (participants only) is your own choice, and you can withdraw the disclosure at any moment.
+Your name does not appear in any POEN record. You enter your name and surname on your profile yourself; it is mandatory only when you register a farm or join one, when you donate publicly, when you become a cooperative member, when you apply for a sponsorship and when you ask for someone to call you. The name gets the mark “name confirmed” when the Foundation compares it with the bank statement of the payment or with the sponsor register; that mark is information only. Other users see your name only if you turn on name display on your profile, and Kolo candidates not even then; it is also seen by the Kolo member who opens your details when you have asked for someone to call you, only while the call is open. It is deleted when you close your account. Your personal identification number (JMBG) and the data from your ID card are not recorded anywhere. Whether you show your name and phone number to others (participants only) is your own choice, and you can withdraw the disclosure at any moment.
 
 Visibility is graduated: those who are not registered see only aggregate figures, while individual transactions with pseudonyms are seen only by participants. Email addresses, technical logs and the network of confirmations are never public.
 
@@ -1143,7 +1143,7 @@ Your rights — access, rectification, erasure, portability and complaint to the
 
 Before deleting, you can initiate an update of the POEN record in favour of another user. On the cessation of status all ZRNO is written off to the Protocol — that write-off triggers no recording of POEN — and any POEN left over is annulled and returned to the Protocol.
 
-Your personal data is deleted (email, voluntarily entered data, name and surname from the identity record, listings) and your pseudonym is replaced by a neutral marker; the numerical history of transactions remains, for the mathematical soundness of the system. This is pseudonymisation, not anonymisation: the Foundation keeps the account's internal identifier, so the retained records are still personal data.
+Your personal data is deleted (email, voluntarily entered data, name and surname, listings) and your pseudonym is replaced by a neutral marker; the numerical history of transactions remains, for the mathematical soundness of the system. This is pseudonymisation, not anonymisation: the Foundation keeps the account's internal identifier, so the retained records are still personal data.
 
 Contributions published under open licences (code, content) keep their permanent attribution.`,
       },

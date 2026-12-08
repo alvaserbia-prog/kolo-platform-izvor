@@ -27,8 +27,8 @@ type Greske = Partial<Record<keyof Podaci | "pristanak", string>>;
  * 🔴 Obaveštenje pre ulaska (čl. 9 st. 1): ko zove i da vidi ime i broj kaže naslov
  * kućice; oznaka iz čl. 13 st. 2 i rečenica protiv prevare stoje u punom tekstu
  * pristanka, koji se otvara uz kućicu (odluka vlasnika 29.11.2026: vidljiva poruka je
- * sklonjena). Server snima BAŠ taj tekst (`PRISTANAK_ZAHTEVA` = `kontakt.pristanak`;
- * pravilo 11; brana `p8-tekstovi-sajta-izvor.test.ts`). Pristanak se traži uz svako
+ * sklonjena). Server beleži šta je prihvaćeno i verziju Politike, ne prikazan tekst
+ * (set 5.3.2, O6; `zapisPristankaZahteva`). Pristanak se traži uz svako
  * slanje, i uz izmenu.
  *
  * Ime i prezime, mesto i broj telefona su obavezni za svaki osnov (set 4.8.4,

@@ -66,7 +66,8 @@ export default async function NovcanikPage({
   // nikad uz stanje.
   // Set 5.1.2: i doprinos po zaključenom ugovoru o pokroviteljstvu dobrima (donacije čl. 33).
   // Set 5.1.2: i doprinos po potvrđenom izvršenju partnerstva (donacije čl. 43 st. 1).
-  const [zabelezenPokr, zabelezenDobra, zabelezenPartnerstvo] = await Promise.all([
+  // Set 5.3.2 (O8): i lična donacija do noćnog obračuna.
+  const [zabelezenPokr, zabelezenDobra, zabelezenPartnerstvo, zabelezenDonacija] = await Promise.all([
     prisma.pokroviteljBonusEmisija.aggregate({
       where: { vlasnikId: session.user.id, cekaPeriod: true, transactionId: null },
       _sum: { bonusPoen: true },
@@ -76,6 +77,10 @@ export default async function NovcanikPage({
       _sum: { poenEvidentirano: true },
     }),
     zabelezenoPartnerstvo(session.user.id),
+    prisma.donationRecord.aggregate({
+      where: { userId: session.user.id, cekaPeriod: true, poenTxId: null, javno: true },
+      _sum: { poenEmitted: true },
+    }),
   ]);
   const zabelezenDoprinos = zabelezenOglas;
   const maloletan = dbUser?.maloletan ?? false;
@@ -125,7 +130,7 @@ export default async function NovcanikPage({
         cekamPotvrdjene={maloletan ? [] : zabelezenePotvrde.cekamPotvrdjene}
         // Maloletni nalog ne učestvuje u nabavci (nabavke čl. 4), pa reda ni nema.
         rezervisanoNabavka={maloletan ? 0 : rezervisano}
-        zabelezenPokroviteljstvo={maloletan ? 0 : (zabelezenPokr._sum.bonusPoen ?? 0) + (zabelezenDobra._sum.poenEvidentirano ?? 0) + zabelezenPartnerstvo}
+        zabelezenPokroviteljstvo={maloletan ? 0 : (zabelezenPokr._sum.bonusPoen ?? 0) + (zabelezenDobra._sum.poenEvidentirano ?? 0) + zabelezenPartnerstvo + (zabelezenDonacija._sum.poenEmitted ?? 0)}
         maloletan={maloletan}
         // Kandidat Kola prepisuje i prima prepis (Uslovi čl. 14 st. 3);
         // da li dugme stoji, odlučuje samo `smeDaSalje`.

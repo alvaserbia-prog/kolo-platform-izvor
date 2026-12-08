@@ -30,7 +30,7 @@ import { obavesti } from "@/lib/notifikacije";
 import { logAdminAkcija } from "@/lib/audit";
 import { posaljiAdminAlert } from "@/lib/adminAlert";
 import { gdePseudonim } from "@/lib/pseudonim";
-import { imeNaloga, ishodUpisa, PORUKA_DRUGO_IME } from "./identitet";
+import { potvrdjenoIme, ishodUpisa, PORUKA_DRUGO_IME } from "./identitet";
 import {
   procitajUpis,
   trebaIzjavaOvlascenjaUpisa,
@@ -159,7 +159,7 @@ export async function pripremiPokroviteljstvo(
     if (d.vrsta === "FIRMA" && !ulaz.aprUporedjeno)
       throw new PripremaGreska("Potvrdi da su naziv, matični broj i zastupnik upoređeni sa registrom (APR).");
     if (await vecUpisan(d)) throw new PripremaGreska(PORUKA_VEC_UPISAN, 409);
-    if (ishodUpisa(await imeNaloga(korisnik.id), d.imePrezime) === "RAZLIKUJE_SE")
+    if (ishodUpisa(await potvrdjenoIme(korisnik.id), d.imePrezime) === "RAZLIKUJE_SE")
       throw new PripremaGreska(PORUKA_DRUGO_IME, 409);
     naziv = d.naziv;
     odnosPremaDavaocu = d.odnosPremaDavaocu;

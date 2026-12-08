@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import Link from "next/link";
 import { BROJ_OTVOREN_MINUTA } from "@/lib/nov-clan-pravila";
@@ -65,13 +65,6 @@ export default function SpisakZaPoziv() {
   const [sada, setSada] = useState(() => Date.now());
   const [sumnja, setSumnja] = useState<Record<string, boolean>>({});
   const [zabelezeno, setZabelezeno] = useState<Record<string, boolean>>({});
-  // Izjava o poverljivosti pre prvog otvaranja (dokaz stvarnosti čl. 10 st. 3; S2-M1).
-  const [poverljivostData, setPoverljivostData] = useState(true);
-  const [izjava, setIzjava] = useState(false);
-  // Klik na „Otvori ime i broj" bez izjave ne gasi dugme, nego vodi do kućice
-  // (odluka vlasnika 05.12.2026: dugme se ne gasi zbog nepotpunog obrasca).
-  const [traziIzjavu, setTraziIzjavu] = useState(false);
-  const izjavaRef = useRef<HTMLInputElement>(null);
   // Prvih nekoliko zahteva, ostali iza „Prikaži sve" (odluka vlasnika 05.12.2026):
   // spisak od 40 i više zahteva gurao je „Poznajemo se" hiljadama piksela niže.
   const [sviVidljivi, setSviVidljivi] = useState(false);
@@ -89,7 +82,6 @@ export default function SpisakZaPoziv() {
     }
     const lista: Red[] = d.zahtevi ?? [];
     setRedovi(lista);
-    setPoverljivostData(d.poverljivostData !== false);
     // Ime i broj se čuvaju samo za pozive koji su posmatraču i dalje otvoreni.
     setOtvoreno((pre) => {
       const ostaje: Record<string, Otvoreno> = {};
@@ -124,19 +116,11 @@ export default function SpisakZaPoziv() {
   }, [otvoreno]);
 
   async function otvori(id: string) {
-    if (!poverljivostData && !izjava) {
-      setTraziIzjavu(true);
-      izjavaRef.current?.scrollIntoView({ block: "center", behavior: "smooth" });
-      izjavaRef.current?.focus();
-      return;
-    }
     setRadi(id);
     setGreska(null);
     const r = await fetch(`/api/zahtev-razgovor/${id}/broj`, {
       method: "POST",
       cache: "no-store",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ poverljivost: izjava }),
     });
     setRadi(null);
     if (!r.ok) {
@@ -145,7 +129,6 @@ export default function SpisakZaPoziv() {
       return;
     }
     const o: Otvoreno = await r.json();
-    setPoverljivostData(true);
     setOtvoreno((pre) => ({ ...pre, [id]: o }));
     setSada(Date.now());
     await ucitaj();
@@ -191,25 +174,6 @@ export default function SpisakZaPoziv() {
     <Kartica id="zahtevi" className="space-y-3 scroll-mt-20">
       <NaslovSekcije opis={t("opis_clan_kola", { minuta: BROJ_OTVOREN_MINUTA })}>{t("naslov")}</NaslovSekcije>
       {greska && <Obavestenje vrsta="greska">{greska}</Obavestenje>}
-      {!poverljivostData && redovi.length > 0 && (
-        <div className="space-y-1">
-          <label
-            className={`flex items-start gap-2 rounded-kontrola bg-kolo-bg p-3 text-sm text-kolo-text cursor-pointer ${
-              traziIzjavu && !izjava ? "ring-2 ring-kolo-gold-600" : ""
-            }`}
-          >
-            <input
-              ref={izjavaRef}
-              type="checkbox"
-              checked={izjava}
-              onChange={(e) => { setIzjava(e.target.checked); if (e.target.checked) setTraziIzjavu(false); }}
-              className="mt-0.5 h-4 w-4 accent-kolo-green-700"
-            />
-            <span>{t("izjava_poverljivosti")}</span>
-          </label>
-          {traziIzjavu && !izjava && <p className="text-xs font-medium text-kolo-gold-700">{t("izjava_potrebna")}</p>}
-        </div>
-      )}
       {/* Jedno upozorenje za ceo spisak; uz zahtev samo sitna oznaka roka. */}
       {redovi.some((z) => z.zakasnio) && (
         <Obavestenje vrsta="upozorenje">{t("zakasnelih_n", { n: redovi.filter((z) => z.zakasnio).length })}</Obavestenje>

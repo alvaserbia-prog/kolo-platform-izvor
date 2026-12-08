@@ -32,6 +32,16 @@
  * serverske stranice koje same pišu upit.
  */
 
+/**
+ * Kandidat Kola uz zapis razmene vidi pseudonime strana, bez stanja zapisa (Pravilnik
+ * čl. 56 st. 2; set 5.3.2, odluka vlasnika O4). Zapis razmene je prepis (`TRANSFER`)
+ * između dva korisnička zapisa; zapisi Protokola i ostali tipovi ostaju mu bez strana.
+ * Zapis u kome je strana dete ne stiže ni do ovog pitanja (`BEZ_DECE` u upitu).
+ */
+export function straneVidiKandidat(type: string, odKorisnika: boolean, kaKorisniku: boolean): boolean {
+  return type === "TRANSFER" && odKorisnika && kaKorisniku;
+}
+
 /** Najmanji prepis koji brojač razmena prihvata kao razmenu. */
 export const MIN_POEN_RAZMENE = 100;
 

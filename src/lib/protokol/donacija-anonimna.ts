@@ -72,7 +72,7 @@ export type PregledPrevoda = {
  * i da li će zapis postati negativan.
  */
 export async function pregledPrevodaUAnonimnu(userId: string, donationId: string): Promise<PregledPrevoda> {
-  const d = await prisma.donationRecord.findFirst({ where: uslovPrevoda(userId, donationId), select: { poenEmitted: true } });
+  const d = await prisma.donationRecord.findFirst({ where: uslovPrevoda(userId, donationId), select: { poenEmitted: true, cekaPeriod: true } });
   if (!d) throw new AnonimnaDonacijaGreska("Donacija nije pronađena ili nije javna.", 404);
   const [w, preostale] = await Promise.all([
     prisma.wallet.findUnique({ where: { userId }, select: { balance: true } }),
@@ -81,7 +81,8 @@ export async function pregledPrevodaUAnonimnu(userId: string, donationId: string
       _sum: { amountRSD: true },
     }),
   ]);
-  const ponistava = Math.max(0, d.poenEmitted);
+  // Zabeležen, a još neevidentiran doprinos (set 5.3.2, O8) ne ulazi u stanje, pa se ni ne poništava.
+  const ponistava = d.cekaPeriod ? 0 : Math.max(0, d.poenEmitted);
   return {
     ponistava,
     stanjePosle: (w?.balance ?? 0) - ponistava,
@@ -99,17 +100,18 @@ export async function prevediUAnonimnu(userId: string, donationId: string): Prom
   const sada = new Date();
 
   const { ponistava, stanjePosle } = await prisma.$transaction(async (tx) => {
-    const d = await tx.donationRecord.findFirst({ where: uslovPrevoda(userId, donationId), select: { id: true, poenEmitted: true } });
+    const d = await tx.donationRecord.findFirst({ where: uslovPrevoda(userId, donationId), select: { id: true, poenEmitted: true, cekaPeriod: true } });
     if (!d) throw new AnonimnaDonacijaGreska("Donacija nije pronađena ili nije javna.", 404);
 
     // Uslov u samom upisu: dva istovremena zahteva ne poništavaju dvaput.
     const r = await tx.donationRecord.updateMany({
       where: uslovPrevoda(userId, donationId),
-      data: { javno: false, donatorIme: null, imePovucenoAt: sada, prevedenaUAnonimnuAt: sada },
+      // Gašenjem `cekaPeriod` noćni obračun zabeležen doprinos više ne evidentira (set 5.3.2, O8).
+      data: { javno: false, donatorIme: null, imePovucenoAt: sada, prevedenaUAnonimnuAt: sada, cekaPeriod: false },
     });
     if (r.count !== 1) throw new AnonimnaDonacijaGreska("Donacija je u međuvremenu obrađena.", 409);
 
-    const iznos = Math.max(0, d.poenEmitted);
+    const iznos = d.cekaPeriod ? 0 : Math.max(0, d.poenEmitted);
     if (iznos > 0) {
       const pre = await razlikaStanjaIIstorije(tx, wallet.id);
       // Par ide ceo: donator −X, Protokol +X. Zapis donatora sme u minus (čl. 17 st. 2 t. 11).

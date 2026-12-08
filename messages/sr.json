@@ -735,7 +735,7 @@
     "prvi_oglas_dugme": "Objavi oglas",
     "prepis_nema_raspolozivog": "Prepis još nije moguć: raspoloživo za prepis ti je nula. Dugme „Prepiši POEN“ pojavljuje se kad na zapisu imaš POEN.",
     "ceka_period": "Čeka naredni obračunski period",
-    "ceka_period_opis": "Prijem novčanog pokroviteljstva je utvrđen, odnosno ugovor o pokroviteljstvu dobrima je zaključen. Doprinos se evidentira u narednom obračunskom periodu, posle ponoći."
+    "ceka_period_opis": "Prijem donacije ili novčanog pokroviteljstva je utvrđen, odnosno ugovor o pokroviteljstvu dobrima je zaključen. Doprinos se evidentira u narednom obračunskom periodu, posle ponoći, isto za sve."
   },
   "verifikacija": {
     "page_naslov": "Poznanstva",
@@ -883,6 +883,8 @@
     "puno_ime": "Puno ime",
     "puno_ime_placeholder": "npr. Marko Marković",
     "puno_ime_placeholder_dete": "npr. Ana",
+    "ime_potvrdjeno": "ime potvrđeno",
+    "ime_potvrdjeno_opis": "Ime je potvrđeno dokumentom (izvod uplate ili registar pokrovitelja). Menja se samo preko Fondacije, uz nov dokument. Oznaka je samo informacija i ne menja tvoj status.",
     "opis_zanimanje": "Opis / zanimanje",
     "opis_placeholder": "npr. Stolar, programer, učenik...",
     "opis_placeholder_dete": "npr. volim fudbal i crtanje",
@@ -1433,11 +1435,11 @@
     "otvoriDokument": "Otvori dokument →",
     "uslovi": {
       "naslov": "Uslovi korišćenja KOLO platforme",
-      "ver": "5.3.0"
+      "ver": "5.3.2"
     },
     "privatnost": {
       "naslov": "Politika privatnosti KOLO platforme",
-      "ver": "5.3.1"
+      "ver": "5.3.2"
     },
     "statut": {
       "naslov": "Statut KOLO Fondacije",
@@ -1445,23 +1447,23 @@
     },
     "dpia": {
       "naslov": "DPIA. Procena uticaja na zaštitu podataka o ličnosti",
-      "ver": "5.3.1"
+      "ver": "5.3.2"
     },
     "radnjeObrade": {
       "naslov": "Registar radnji obrade podataka o ličnosti",
-      "ver": "5.3.1"
+      "ver": "5.3.2"
     },
     "rizici": {
       "naslov": "Izjava o prihvatanju rizika",
-      "ver": "5.2.3"
+      "ver": "5.3.2"
     },
     "whitepaper": {
       "naslov": "KOLO Whitepaper",
-      "ver": "5.3.0"
+      "ver": "5.3.2"
     },
     "pravilnik": {
       "naslov": "Pravilnici KOLO sistema",
-      "ver": "5.3.0",
+      "ver": "5.3.2",
       "sviPravilnici": "← Svi pravilnici",
       "pravilnici": "Pravilnici"
     },
@@ -1482,21 +1484,21 @@
       "odluke": "Odluke Fondacije"
     },
     "meta_uslovi_title": "Uslovi korišćenja · KOLO",
-    "meta_uslovi_desc": "Uslovi korišćenja KOLO platforme, verzija 5.3.0",
+    "meta_uslovi_desc": "Uslovi korišćenja KOLO platforme, verzija 5.3.2",
     "meta_privatnost_title": "Politika privatnosti · KOLO",
-    "meta_privatnost_desc": "Politika privatnosti KOLO platforme, verzija 5.3.1",
+    "meta_privatnost_desc": "Politika privatnosti KOLO platforme, verzija 5.3.2",
     "meta_statut_title": "Statut KOLO Fondacije · KOLO",
     "meta_statut_desc": "Statut KOLO Fondacije, verzija 4.1",
     "meta_dpia_title": "DPIA · KOLO",
-    "meta_dpia_desc": "Procena uticaja na zaštitu podataka o ličnosti, verzija 5.3.1",
+    "meta_dpia_desc": "Procena uticaja na zaštitu podataka o ličnosti, verzija 5.3.2",
     "meta_radnje_title": "Registar radnji obrade · KOLO",
-    "meta_radnje_desc": "Registar radnji obrade podataka o ličnosti, verzija 5.3.1",
+    "meta_radnje_desc": "Registar radnji obrade podataka o ličnosti, verzija 5.3.2",
     "meta_rizici_title": "Izjava o prihvatanju rizika · KOLO",
-    "meta_rizici_desc": "Izjava o prihvatanju rizika učešća u KOLO sistemu, verzija 5.2.3",
+    "meta_rizici_desc": "Izjava o prihvatanju rizika učešća u KOLO sistemu, verzija 5.3.2",
     "meta_whitepaper_title": "Whitepaper · KOLO",
-    "meta_whitepaper_desc": "KOLO Whitepaper, verzija 5.3.0",
+    "meta_whitepaper_desc": "KOLO Whitepaper, verzija 5.3.2",
     "meta_pravilnik_title": "Pravilnici KOLO sistema · KOLO",
-    "meta_pravilnik_desc": "Indeks pravilnika KOLO sistema, verzija 5.3.0",
+    "meta_pravilnik_desc": "Indeks pravilnika KOLO sistema, verzija 5.3.2",
     "rb": {
       "kolo-sistem": {
         "naziv": "Pravilnik o KOLO sistemu",
@@ -1647,7 +1649,7 @@
     "primer_most": "Na početku se nisu poznavali. Sad su u istom krugu.",
     "primer_napomena_bold": "POEN nije novac.",
     "primer_napomena_1": "To je zapis o tome šta je ko dao zajednici.",
-    "primer_napomena_2": "Iznos u POENIMA predlaže onaj ko postavlja oglas, a dogovaraju ga dve strane. Fondacija ne objavljuje i ne preporučuje nijedan odnos po kome bi se POEN menjao za dinare, niti dinari za POEN. Doprinos donatora evidentira se po javnom pravilniku, jednosmerno i bez ikakvog potraživanja prema Fondaciji. POEN se ne kupuje za dinare i ne menja za dinare.",
+    "primer_napomena_2": "Iznos u POENIMA predlaže onaj ko postavlja oglas, a dogovaraju ga dve strane. Kad Fondacija beleži doprinos, meri ga u dinarima: 1 dinar je 1 POEN, uvećan po koeficijentu gde on postoji. Obrnuto ne važi: POEN se ne pretvara u dinare.",
     "kako_funkcionise_naslov": "Kako funkcioniše, ukratko",
     "kako_funkcionise_link_postupak": "Ceo postupak, korak po korak",
     "kako_funkcionise_korak_1_naslov": "Registruješ se",
@@ -2436,7 +2438,7 @@
     "potpisi": "Potpiši",
     "forma_minimum": "Najmanji iznos pokroviteljstva je {iznos} RSD.",
     "forma_minimum_napomena": "Najmanji iznos pokroviteljstva je {iznos} RSD. Pokroviteljstvo je donacija novca.",
-    "forma_zastupnik_napomena": "Fondacija je naziv, matični broj i zastupnika uporedila sa registrom pri odobrenju upisa. Ime i prezime iz upisa upisuje se uz tvoj nalog u evidenciju identiteta (član 31 Pravilnika o KOLO sistemu) pri potvrdi prijema. To ime ne vide drugi članovi i ne objavljuje se na rang-listi.",
+    "forma_zastupnik_napomena": "Fondacija je naziv, matični broj i zastupnika uporedila sa registrom pri odobrenju upisa. Ime i prezime iz upisa upisuje se na tvoj profil sa oznakom „ime potvrđeno“ (član 31 Pravilnika o KOLO sistemu) pri potvrdi prijema. Drugi ga vide samo ako uključiš prikaz imena na profilu, a na rang-listi se ne objavljuje.",
     "dobra_naslov": "Pokroviteljstvo dobrima",
     "dobra_fali": "Još nešto nedostaje: opis (najmanje 10 znakova), vrednost, fotografija cenovnika, mesto i adresa predaje i izjave ispod.",
     "dobra_opis": "Pokrovitelj se obavezuje da bez naknade preda robu, odnosno pruži usluge licima koja uzmu vaučer. Fondacija dobra ne prima i ne poseduje: imalac vaučera ih prima neposredno od pokrovitelja.",
@@ -2573,8 +2575,8 @@
     "upis_izjava_ovlascenja_organ": "Izjavljujem da me je nadležni organ pokrovitelja (skupština, upravni odbor ili drugi organ po statutu) ovlastio da izvršim upis i u ime pokrovitelja zaključujem ugovore o donaciji.",
     "upis_potvrda_evidentiranja": "Upoznat sam da se doprinos po prijavama koje podnesem evidentira u mom zapisu, da ga Fondacija ne raspoređuje na vlasnike pokrovitelja i da sam, ako nisam jedini vlasnik, dužan da vlasnike obavestim o ugovorima i o evidentiranom doprinosu.",
     "upis_potvrda_evidentiranja_organi": "Upoznat sam da se doprinos po prijavama koje podnesem evidentira u mom zapisu, da ga Fondacija ne raspoređuje na članove ni organe pokrovitelja i da sam dužan da nadležne organe i članove pokrovitelja obavestim o ugovorima i o evidentiranom doprinosu.",
-    "upis_napomena_firma": "Fondacija naziv, matični broj i zastupnika upoređuje sa registrom privrednih subjekata. Tvoje ime i prezime upisuje se u evidenciju identiteta pri potvrdi prijema donacije; ne vide ga drugi korisnici.",
-    "upis_napomena_gazdinstvo": "Gazdinstvo upisuje isključivo nosilac. Fondacija može zatražiti potvrdu o upisu gazdinstva u registar kada za to postoji razlog. Ime nosioca upisuje se u evidenciju identiteta pri potvrdi prijema donacije.",
+    "upis_napomena_firma": "Fondacija naziv, matični broj i zastupnika upoređuje sa registrom privrednih subjekata. Tvoje ime i prezime upisuje se na tvoj profil sa oznakom „ime potvrđeno“ pri potvrdi prijema donacije; drugi ga vide samo ako uključiš prikaz imena na profilu.",
+    "upis_napomena_gazdinstvo": "Gazdinstvo upisuje isključivo nosilac. Fondacija može zatražiti potvrdu o upisu gazdinstva u registar kada za to postoji razlog. Ime nosioca upisuje se na njegov profil sa oznakom „ime potvrđeno“ pri potvrdi prijema donacije.",
     "upis_pravilnik_link": "Pravilnik o pokroviteljstvu i donacijama",
     "upis_privatnost_link": "Politika privatnosti",
     "upis_posalji": "Upiši pokrovitelja",
@@ -4358,7 +4360,7 @@
     "potvrdjeni_bez_razmene_naslov": "Onaj koga si potvrdio još nije razmenjivao",
     "potvrdjeni_bez_razmene_tekst": "{pseudonim} ni {dana} dana posle tvoje potvrde nema nijednu razmenu. Ako ga poznaješ, javi mu se i pomozi mu da počne.",
     "donacija_potvrdjena_naslov": "Donacija potvrđena!",
-    "donacija_potvrdjena_tekst": "Tvoja donacija je potvrđena. Evidentirano ti je {poen} POEN.",
+    "donacija_potvrdjena_tekst": "Tvoja donacija je potvrđena. Zabeležen ti je doprinos od {poen} POEN, koji se evidentira posle ponoći, u narednom obračunskom periodu.",
     "donacija_potvrdjena_anonimna_naslov": "Donacija potvrđena!",
     "donacija_potvrdjena_anonimna_tekst": "Tvoja donacija je potvrđena.",
     "krug_odobren_naslov": "Krug „{krug}“ je odobren!",
@@ -4663,6 +4665,8 @@
     "ogranicenje_prestalo_tekst": "Ograničenje {iznos} POEN je prestalo. Ništa ti nije oduzeto.",
     "pokroviteljstvo_evidentirano_naslov": "Doprinos pokroviteljstva je evidentiran",
     "pokroviteljstvo_evidentirano_tekst": "Zabeležen doprinos pokroviteljstva evidentiran je u obračunskom periodu koji je počeo: {bonus} POEN.",
+    "donacija_evidentirana_naslov": "Doprinos po donaciji je evidentiran",
+    "donacija_evidentirana_tekst": "Zabeležen doprinos po donaciji evidentiran je u obračunskom periodu koji je počeo: {iznos} POEN.",
     "partnerstvo_prihvaceno_naslov": "Prijava partnerstva prihvaćena — ugovor zaključen",
     "partnerstvo_prihvaceno_tekst": "Fondacija je prihvatila prijavu partnerstva „{opis}“. Ugovor je zaključen; izvršen deo prijavljuješ na stranici pokrovitelja.",
     "partnerstvo_odbijeno_naslov": "Prijava partnerstva odbijena",
@@ -5669,14 +5673,14 @@
     "k_period": "Period preuzimanja",
     "k_dopunski": "Dopunski rok (nepreuzeti delovi)",
     "k_obrazlozenje": "Broj POENA po delu utvrdila je odluka o nabavci: {obrazlozenje}",
-    "paritet_napomena": "Broj POENA po delu utvrđuje odluka kojom se nabavka pokreće; to nije cena dobra i ne izvodi se iz nje. POEN ne ide dobavljaču: robu Fondacija kupuje dinarima, a POEN se poništava kao zapis o iskorišćenom učešću.",
+    "paritet_napomena": "Broj POENA po delu utvrđuje odluka kojom se nabavka pokreće: okrugao broj blizak maloprodajnoj ceni dela u mestu nabavke. POEN ne ide dobavljaču: robu Fondacija kupuje dinarima, a POEN se poništava kao zapis o iskorišćenom učešću.",
     "ponude": "Prikupljene ponude",
     "ponude_opis": "Objavljuju se sve, i one koje nisu izabrane.",
     "preuzeli": "Preuzeli",
     "preuzeli_napomena": "Prikazuju se pseudonim i mesto u redu. Broj POENA u zapisu se ne objavljuje.",
     "broj_prijava": "Prijavljenih: {broj}",
     "dinarska_naslov": "Dinarska strana nabavke",
-    "dinarska_opis": "Deo izveštaja o raspolaganju sredstvima Fondacije. Stoji odvojeno od kalkulacije zato što broj POENA po delu nije cena dobra i ne izvodi se iz nje.",
+    "dinarska_opis": "Deo izveštaja o raspolaganju sredstvima Fondacije: koliko je nabavka koštala u dinarima. Stoji odvojeno od kalkulacije.",
     "dinarska_upucivanje": "Dinarska strana ove nabavke (prikupljene ponude, dobavljač, nabavna cena i plaćen iznos) objavljuje se odvojeno od kalkulacije, u izveštaju o raspolaganju sredstvima Fondacije.",
     "dinarska_link": "Izveštaj Fondacije",
     "izvestaj_naslov": "Projekti: dinarska strana",
@@ -5891,7 +5895,7 @@
     "kod_dugme": "Pokaži svoj kod",
     "ime_prezime": "Ime i prezime",
     "ime_prezime_opis": "Vidi ga član Kola koji te zove, a na profilu samo ako to uključiš.",
-    "ime_prezime_upisano": "Već upisano uz tvoj nalog. Ako je pogrešno, ispravlja se prigovorom „Ispravka netačnog podatka o meni“ sa profila.",
+    "ime_prezime_upisano": "Potvrđeno uz tvoj nalog. Menja se samo preko Fondacije, uz nov dokument: prigovorom „Ispravka netačnog podatka o meni“ sa profila.",
     "greska_ime": "Upiši ime i prezime.",
     "greska_mesto": "Izaberi mesto iz spiska.",
     "greska_opis": "Napiši ukratko šta nudiš ili tražiš.",
@@ -5958,12 +5962,10 @@
     "rok_prosao": "Rok je prošao {datum}",
     "zakasnelih_n": "{n, plural, one {# zahtev čeka} few {# zahteva čekaju} other {# zahteva čeka}} duže od roka. Ti zahtevi su na vrhu spiska.",
     "prikazi_sve": "Prikaži sve ({n})",
-    "izjava_potrebna": "Prvo označi izjavu iznad, pa otvori ime i broj.",
     "oznaka_isti_telefon": "Isti broj telefona već stoji uz drugi nalog.",
     "oznaka_isto_ime": "Isto ime i prezime već stoji uz drugi nalog — mesto: {mesta}.",
     "oznaka_mesto_nepoznato": "nije upisano",
-    "oznaka_objasnjenje": "Ovo nije zabrana: broj dele i ukućani, a ime i imenjaci. Pitaj u razgovoru. Ako posumnjaš da je reč o drugom nalogu istog lica, ne uvodi ga u Kolo i javi Fondaciji.",
-    "izjava_poverljivosti": "Ime i broj koristim samo za ovaj razgovor, ne čuvam ih ni u imeniku ni drugde i nikome ih ne prosleđujem."
+    "oznaka_objasnjenje": "Ovo nije zabrana: broj dele i ukućani, a ime i imenjaci. Pitaj u razgovoru. Ako posumnjaš da je reč o drugom nalogu istog lica, ne uvodi ga u Kolo i javi Fondaciji."
   },
   "podrziPage": {
     "meta_title": "Podrži KOLO",
@@ -6082,7 +6084,7 @@
     "javnost_red": "gazdinstvo {davalac}, objekti {objekti}, masa {masa}, vaučera {vaucera}, {poen} POEN po vaučeru, preuzeto delova {preuzeto}",
     "rad_link": "Gazdinstva i objekti: javni poziv i radni ekran",
     "mesto_preuzimanja": "Preuzimanje: {mesto}",
-    "tacka_ponistenje": "Pri uzimanju se u tvom zapisu poništava broj POEN-a po vaučeru. Broj POEN-a po vaučeru nije cena hrane: izveden je iz doprinosa gazdinstva i objekta, a poništeni POEN ne prima niko.",
+    "tacka_ponistenje": "Pri uzimanju se u tvom zapisu poništava broj POEN-a po vaučeru. Izveden je iz doprinosa gazdinstva i objekta, a poništeni POEN ne prima niko.",
     "tacka_rok": "Hranu preuzimaš u roku od 15 dana od dana kada je spremna, a ako vaučer uzmeš kasnije, u roku od 15 dana od uzimanja. Vaučer koji ne iskoristiš u roku prestaje, a poništenje se ne ispravlja.",
     "tacka_najvise_dva": "Istovremeno možeš imati najviše dva neiskorišćena vaučera, računajući i vaučere iz pokroviteljstva dobrima, a iz iste partije jedan.",
     "izjava_nepovezan": "Izjavljujem da nisam nosilac gazdinstva, lice koje deluje u ime objekta, odnosno partner u ovoj partiji.",

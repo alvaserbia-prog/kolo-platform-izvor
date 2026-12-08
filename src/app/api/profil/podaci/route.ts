@@ -3,6 +3,7 @@ import { greska } from "@/lib/greska-api";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
+import { istoIme } from "@/lib/identitet-pravila";
 
 const TOGGLE_FIELDS = [
   "prikaziLokaciju",
@@ -28,6 +29,18 @@ export async function PATCH(req: NextRequest) {
   }
   if (opis !== null && opis.length > 200) {
     return await greska("Opis je predugačak (max 200 znakova).", 400);
+  }
+
+  // Potvrđeno ime menja se samo preko Fondacije, uz nov dokument (Pravilnik čl. 31
+  // st. 3; set 5.3.2, O5). Nepotvrđeno korisnik menja sam.
+  if (punoIme !== null) {
+    const sada = await prisma.userPodaci.findUnique({
+      where: { userId: session.user.id },
+      select: { punoIme: true, imePotvrdjenoAt: true },
+    });
+    if (sada?.imePotvrdjenoAt && !istoIme(sada.punoIme, punoIme)) {
+      return await greska("Potvrđeno ime menja se samo preko Fondacije, uz nov dokument.", 409);
+    }
   }
 
   const toggleUpdate: Record<string, boolean> = {};

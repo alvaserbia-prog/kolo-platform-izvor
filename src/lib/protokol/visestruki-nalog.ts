@@ -55,16 +55,16 @@ async function drugiNalozi(osimId: string): Promise<(DrugiNalog & { id: string; 
       deaktiviranAt: null,
       status: { not: "EXCLUDED" },
       maloletan: false,
-      OR: [{ telefon: { not: null } }, { identitet: { isNot: null } }],
+      OR: [{ telefon: { not: null } }, { podaci: { is: { punoIme: { not: null } } } }],
     },
-    select: { id: true, pseudonim: true, telefon: true, location: true, identitet: { select: { imePrezime: true } } },
+    select: { id: true, pseudonim: true, telefon: true, location: true, podaci: { select: { punoIme: true } } },
   });
   return nalozi.map((n) => ({
     id: n.id,
     pseudonim: n.pseudonim,
     telefon: n.telefon,
     mesto: n.location,
-    imePrezime: n.identitet?.imePrezime ?? null,
+    imePrezime: n.podaci?.punoIme ?? null,
   }));
 }
 
@@ -75,11 +75,11 @@ async function drugiNalozi(osimId: string): Promise<(DrugiNalog & { id: string; 
 export async function oznakeZaNalog(userId: string): Promise<OznakeDuplikata> {
   const u = await prisma.user.findUnique({
     where: { id: userId },
-    select: { telefon: true, location: true, identitet: { select: { imePrezime: true } } },
+    select: { telefon: true, location: true, podaci: { select: { punoIme: true } } },
   });
   if (!u) return { istiTelefon: false, istoImeMesta: [] };
   return oznakeDuplikata(
-    { telefon: u.telefon, imePrezime: u.identitet?.imePrezime ?? null, mesto: u.location },
+    { telefon: u.telefon, imePrezime: u.podaci?.punoIme ?? null, mesto: u.location },
     await drugiNalozi(userId),
   );
 }

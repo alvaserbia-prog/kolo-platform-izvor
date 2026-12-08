@@ -5,11 +5,13 @@ import { prisma } from "@/lib/prisma";
 import { dnevniPregledPrograma } from "@/lib/protokol/programi";
 import { uslovZapisaProtokola, opisZapisaProtokola, VEZA_PROGRAMA } from "@/lib/protokol/program-prikaz";
 import { BEZ_DECE } from "@/lib/protokol/deca";
+import { straneVidiKandidat } from "@/lib/razmena-brojac-pravila";
 
 /**
  * GET /api/javno/feed — gradirana vidljivost (Politika privatnosti čl. 11 st. 4):
  *  - gost (neprijavljen): samo agregat (ukupan broj), BEZ pojedinačnih transakcija
- *  - prijavljen neverifikovan: iznosi/vreme/tip, ali strane su MASKIRANE (bez pseudonima)
+ *  - prijavljen neverifikovan (kandidat Kola): iznosi/vreme/tip; pseudonimi strana
+ *    samo uz zapise razmena (Pravilnik čl. 56 st. 2; set 5.3.2, O4), ostalo MASKIRANO
  *  - verifikovan (indeks ≥ 10%): pun feed sa pseudonimima strana
  */
 export async function GET(req: NextRequest) {
@@ -74,11 +76,12 @@ export async function GET(req: NextRequest) {
     },
   });
 
-  // Pseudonim korisnika vidljiv je samo verifikovanima; neverifikovanom se strana
-  // koja je korisnik prikazuje kao neutralno „Korisnik" (Krug/Protokol nisu pseudonimi).
-  function walletLabel(w: { user?: { pseudonim: string } | null; krug?: { name: string } | null } | null) {
+  // Pseudonim korisnika vidi verifikovan posmatrač, a kandidat Kola samo uz zapis
+  // razmene; inače se strana koja je korisnik prikazuje kao neutralno „Korisnik"
+  // (Krug/Protokol nisu pseudonimi).
+  function walletLabel(w: { user?: { pseudonim: string } | null; krug?: { name: string } | null } | null, razmena: boolean) {
     if (!w) return "Protokol";
-    if (w.user) return verifikovan ? w.user.pseudonim : "Korisnik";
+    if (w.user) return verifikovan || razmena ? w.user.pseudonim : "Korisnik";
     if (w.krug) return `[${w.krug.name}]`;
     return "Protokol";
   }
@@ -88,10 +91,12 @@ export async function GET(req: NextRequest) {
     nivo: verifikovan ? "verifikovan" : "neverifikovan",
     // Socijalni programi: dnevni zbir po programu umesto pojedinačnih redova.
     programi: await dnevniPregledPrograma(),
-    transakcije: transakcije.map((t) => ({
+    transakcije: transakcije.map((t) => {
+      const razmena = straneVidiKandidat(t.type, !!t.fromWallet?.user, !!t.toWallet?.user);
+      return {
       id: t.id,
-      from: walletLabel(t.fromWallet),
-      to: walletLabel(t.toWallet),
+      from: walletLabel(t.fromWallet, razmena),
+      to: walletLabel(t.toWallet, razmena),
       amount: t.amount,
       type: t.type,
       // Opis ide uz zapise Protokola, ne uz ažuriranja evidencije između korisnika.
@@ -105,6 +110,7 @@ export async function GET(req: NextRequest) {
       // verifikovanog — u samom zapisu stoji opšta oznaka „Socijalni program".
       description: t.fromWallet?.user ? null : opisZapisaProtokola(null, t, verifikovan),
       createdAt: t.createdAt.toISOString(),
-    })),
+      };
+    }),
   });
 }

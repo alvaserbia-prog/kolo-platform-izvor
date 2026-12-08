@@ -39,6 +39,7 @@
 import { after } from "next/server";
 import sr from "../../../messages/sr.json";
 import { prisma } from "@/lib/prisma";
+import { AKT_POLITIKA } from "@/lib/verzije-akata";
 import {
   DonationStatus,
   GazdinstvoStatus,
@@ -91,20 +92,14 @@ export class ZahtevGreska extends Error {
 }
 
 /**
- * Tekst obaveštenja i pristanka koji se snima uz upis na spisak (ne generiše se
- * ponovo pri čitanju — CLAUDE.md pravilo 11). 🔴 Snima se BAŠ tekst koji čovek vidi u
- * obrascu (`kontakt.pristanak` iz srpskog originala; odluka vlasnika 29.11.2026), pa se
- * prikazani i snimljeni tekst ne mogu razići. Tekst imenuje ko zove, šta vidi uz oznaku
- * iz čl. 13 st. 2, rečenicu protiv prevare, da se beleži ko je podatke otvorio i kada se
- * šta briše (dokaz stvarnosti čl. 9, 10 st. 4 i 12 st. 3). Brana
- * `p8-tekstovi-sajta-izvor.test.ts`.
+ * Zapis pristanka na spisak za poziv (Politika privatnosti čl. 16 st. 3; set 5.3.2,
+ * odluka vlasnika O6): šta je prihvaćeno i verzija Politike privatnosti. Prikazan
+ * tekst (`kontakt.pristanak`) se ne snima; vreme nosi `createdAt` zahteva.
  */
-export const PRISTANAK_ZAHTEVA: string = sr.kontakt.pristanak;
-
-/**
- * Tekst pristanka za zahtev radi potvrde (čl. 8 st. 4, 16 st. 2): zove čuvar Kola.
- */
-export const PRISTANAK_ZAHTEVA_POTVRDA: string = sr.kontakt.pristanak_potvrda;
+export function zapisPristankaZahteva(osnov: string): string {
+  const sta = osnov === "POTVRDA" ? "Razgovor radi potvrde" : "Spisak za poziv";
+  return `${sta}: pristanak, Politika privatnosti ${AKT_POLITIKA.verzija}`;
+}
 
 /**
  * Uslov „član Kola koji sme da vidi spisak i otvori poziv" (tabela dozvola
@@ -200,17 +195,17 @@ export async function mojZahtev(userId: string) {
 }
 
 /**
- * Podaci za obrazac (set 4.8.4, N4-M2): upisano ime iz evidencije identiteta (ne
- * menja se — jedan nalog, jedno ime), mesto i broj sa profila.
+ * Podaci za obrazac (set 4.8.4, N4-M2): ime, mesto i broj sa profila. Potvrđeno ime
+ * se ovde ne menja (jedan nalog, jedno ime; set 5.3.2, O5).
  */
 export async function podaciZaSpisak(userId: string) {
   const u = await prisma.user.findUnique({
     where: { id: userId },
-    select: { location: true, telefon: true, identitet: { select: { imePrezime: true } }, podaci: { select: { punoIme: true } } },
+    select: { location: true, telefon: true, podaci: { select: { punoIme: true, imePotvrdjenoAt: true } } },
   });
   return {
-    imePrezime: u?.identitet?.imePrezime ?? u?.podaci?.punoIme ?? "",
-    imeUpisano: !!u?.identitet,
+    imePrezime: u?.podaci?.punoIme ?? "",
+    imeUpisano: !!u?.podaci?.imePotvrdjenoAt && !!u?.podaci?.punoIme,
     mesto: u?.location ?? "",
     telefon: u?.telefon ?? "",
   };
@@ -328,7 +323,8 @@ export async function posaljiZahtev(userId: string, unos: Omit<UnosZahteva, "mes
     opis: unos.opis.trim() || null,
     dostupnost: unos.dostupnost.trim() || null,
     telefon: unos.telefon.trim(),
-    pristanakTekst: osnov === "POTVRDA" ? PRISTANAK_ZAHTEVA_POTVRDA : PRISTANAK_ZAHTEVA,
+    // Set 5.3.2 (O6): beleži se šta je prihvaćeno i verzija Politike, ne prikazan tekst.
+    pristanakTekst: zapisPristankaZahteva(osnov),
   };
   const postojao = await prisma.zahtevZaRazgovor.findUnique({ where: { userId }, select: { id: true } });
   await prisma.zahtevZaRazgovor.upsert({
@@ -636,31 +632,17 @@ async function ocistiIstekla(sada: Date) {
  * Vraća ime i prezime iz evidencije identiteta SAMO kad je upisano (za korisnika
  * bez upisanog imena otvara se samo broj), broj telefona i rok.
  */
-/** Da li je član Kola već dao izjavu o poverljivosti (dokaz stvarnosti čl. 10 st. 3; S2-M1). */
-export async function dataPoverljivostPoziva(userId: string): Promise<boolean> {
-  const u = await prisma.user.findUnique({ where: { id: userId }, select: { poverljivostPozivaAt: true } });
-  return u?.poverljivostPozivaAt != null;
-}
-
 /**
- * Otvaranje poziva. 🔴 Pre PRVOG otvaranja član Kola jednom izjavljuje da ime i
- * broj koristi samo za taj razgovor, da ih ne beleži i ne prosleđuje (dokaz
- * stvarnosti čl. 10 st. 3; registar 2026-10, S2-M1) — bez izjave se ništa ne otvara.
- * Beleži se samo trenutak izjave (`User.poverljivostPozivaAt`), u istoj
- * transakciji sa otvaranjem.
+ * Otvaranje poziva. Izjava o poverljivosti pre prvog otvaranja je ukinuta (set 5.3.2,
+ * odluka vlasnika O3): član Kola ime i broj koristi samo za taj razgovor (dokaz
+ * stvarnosti čl. 10 st. 3), a zapis ko je poziv otvorio ostaje (st. 4).
+ * `User.poverljivostPozivaAt` se više ne upisuje; zatečene vrednosti ostaju kao istorija.
  */
-export async function otvoriPoziv(posmatracId: string, zahtevId: string, poverljivost = false) {
+export async function otvoriPoziv(posmatracId: string, zahtevId: string) {
   const posmatrac = await proveriClanaKola(posmatracId);
   const sada = new Date();
   await ocistiIstekla(sada);
   return prisma.$transaction(async (tx) => {
-    const ja = await tx.user.findUniqueOrThrow({ where: { id: posmatracId }, select: { poverljivostPozivaAt: true } });
-    if (ja.poverljivostPozivaAt == null) {
-      if (poverljivost !== true)
-        throw new ZahtevGreska("Pre prvog otvaranja imena i broja potvrdi izjavu o poverljivosti.", 428);
-      await tx.user.update({ where: { id: posmatracId }, data: { poverljivostPozivaAt: sada } });
-    }
-
     const drugi = await tx.zahtevZaRazgovor.findFirst({
       where: { otvorioId: posmatracId, otvorenDo: { gt: sada }, id: { not: zahtevId } },
       select: { id: true },
@@ -692,12 +674,12 @@ export async function otvoriPoziv(posmatracId: string, zahtevId: string, poverlj
       where: { id: zahtevId },
       select: { telefon: true, otvorenDo: true },
     });
-    const identitet = await tx.identitetNaloga.findUnique({
+    const podaci = await tx.userPodaci.findUnique({
       where: { userId: z.userId },
-      select: { imePrezime: true },
+      select: { punoIme: true },
     });
     return {
-      imePrezime: identitet?.imePrezime ?? null,
+      imePrezime: podaci?.punoIme ?? null,
       telefon: posle.telefon,
       otvorenDo: posle.otvorenDo!.toISOString(),
       pozvaniId: z.userId,

@@ -107,9 +107,9 @@ export default async function GazdinstvoPage({ params, searchParams }: Props) {
   const javniClanovi = g.clanovi.filter((c) => c.status === (odobreno ? "ODOBREN" : "PRISTUPIO") || c.status === "ODOBREN");
   const jeClan = moje?.status === "PRISTUPIO" || moje?.status === "ODOBREN";
   const brojValidnih = jeClan || admin ? await brojOglasaUzPrijavu(g.id) : 0;
-  // Samo da li ime postoji — samo ime se ovde ne čita (evidencija identiteta, Pravilnik čl. 31).
+  // Samo da li ime postoji — samo ime se ovde ne čita (ime na profilu, Pravilnik čl. 31).
   const imaIme = moje
-    ? (await prisma.identitetNaloga.count({ where: { userId: moje.userId } })) > 0
+    ? (await prisma.userPodaci.count({ where: { userId: moje.userId, punoIme: { not: null } } })) > 0
     : false;
 
   // Prava i obaveze člana (set 4.8.2) — sve se izvodi na serveru.

@@ -5,7 +5,7 @@ import { sesija } from "@/lib/sesija";
 import { prisma } from "@/lib/prisma";
 import { nivoZaKumulativ } from "@/lib/protokol/donacija";
 import { BEZ_DECE } from "@/lib/protokol/deca";
-import { USLOV_RAZMENE, jeRazmenaVaucerom } from "@/lib/razmena-brojac-pravila";
+import { USLOV_RAZMENE, jeRazmenaVaucerom, straneVidiKandidat } from "@/lib/razmena-brojac-pravila";
 import { idZapisaRazmenaVaucerom } from "@/lib/protokol/razmene-vaucerom";
 import { uslovZapisaProtokola, opisZapisaProtokola, VEZA_PROGRAMA } from "@/lib/protokol/program-prikaz";
 
@@ -123,19 +123,21 @@ export async function GET(req: Request) {
 
   /**
    * Strana u zapisu. Zapis Protokola nema korisnika i njegovo ime se NE krije —
-   * bez njega bi red glasio „— → —". Korisnik se novom članu ne imenuje.
+   * bez njega bi red glasio „— → —". Kandidatu Kola korisnik se imenuje samo uz
+   * zapis razmene (Pravilnik čl. 56 st. 2; set 5.3.2, O4).
    */
-  const strana = (korisnik: { id: string; pseudonim: string } | null | undefined) => {
+  const strana = (korisnik: { id: string; pseudonim: string } | null | undefined, razmena: boolean) => {
     if (!korisnik) return { id: null, pseudonim: "Protokol" };
-    if (!verified) return { id: null, pseudonim: null };
+    if (!verified && !razmena) return { id: null, pseudonim: null };
     return { id: korisnik.id, pseudonim: korisnik.pseudonim };
   };
 
   const locale = await getLocale();
   return NextResponse.json({
     stavke: zapisi.map((t) => {
-      const od = strana(t.fromWallet?.user);
-      const ka = strana(t.toWallet?.user);
+      const razmena = straneVidiKandidat(t.type, !!t.fromWallet?.user, !!t.toWallet?.user);
+      const od = strana(t.fromWallet?.user, razmena);
+      const ka = strana(t.toWallet?.user, razmena);
       return {
         id: t.id,
         amount: t.amount,

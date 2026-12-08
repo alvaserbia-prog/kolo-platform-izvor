@@ -20,7 +20,7 @@ import { prisma } from "@/lib/prisma";
 import { TransactionType } from "@/generated/prisma/client";
 import { emitujPoen } from "./emisija";
 import { probajEvidentiratiPotvrde } from "./potvrda-poen";
-import { imeNaloga, ishodUpisa, upisiIdentitet, PORUKA_DRUGO_IME } from "./identitet";
+import { potvrdjenoIme, ishodUpisa, upisiIdentitet, PORUKA_DRUGO_IME } from "./identitet";
 import { obavesti } from "@/lib/notifikacije";
 import { logAdminAkcija } from "@/lib/audit";
 import { gdePseudonim } from "@/lib/pseudonim";
@@ -86,7 +86,7 @@ export async function podnesiPrijavuPartnerstva(
 
   // Jedan nalog, jedno ime (Pravilnik čl. 31 st. 3).
   const imePrezime = upis.imePrezime!;
-  if (ishodUpisa(await imeNaloga(userId), imePrezime) === "RAZLIKUJE_SE")
+  if (ishodUpisa(await potvrdjenoIme(userId), imePrezime) === "RAZLIKUJE_SE")
     throw new PartnerstvoGreska(PORUKA_DRUGO_IME, 409);
 
   const firma = upis.vrsta === "FIRMA";
@@ -286,7 +286,7 @@ export async function prihvatiPartnerstvo(id: string, adminId: string, p: { izja
   if (u.upis.status !== "ODOBREN" || u.upis.obrisanAt)
     throw new PartnerstvoGreska("Upis pokrovitelja nije odobren — prvo odobri upis.", 409);
   if (u._count.dokazi === 0) throw new PartnerstvoGreska("Uz prijavu nije priložena fotografija cenovnika.", 409);
-  if (ishodUpisa(await imeNaloga(u.podnosilacId), u.zastupnikImePrezime) === "RAZLIKUJE_SE")
+  if (ishodUpisa(await potvrdjenoIme(u.podnosilacId), u.zastupnikImePrezime) === "RAZLIKUJE_SE")
     throw new PartnerstvoGreska(PORUKA_DRUGO_IME, 409);
 
   const sada = new Date();

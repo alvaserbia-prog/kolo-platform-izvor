@@ -10,7 +10,7 @@ export const MAX_CENA = 1_000_000_000;
 
 /**
  * Granica je tehnička granica zapisa, ne ocena iznosa: platforma iznose ne utvrđuje
- * i ne kontroliše (Uslovi čl. 21 st. 6), pa poruka kaže samo granicu (pravni čitač,
+ * i ne kontroliše (Uslovi čl. 21 st. 4), pa poruka kaže samo granicu (pravni čitač,
  * 29.11.2026; ranija poruka je ocenjivala iznos).
  */
 export const MAX_CENA_TEKST = String(MAX_CENA).replace(/\B(?=(\d{3})+(?!\d))/g, ".");

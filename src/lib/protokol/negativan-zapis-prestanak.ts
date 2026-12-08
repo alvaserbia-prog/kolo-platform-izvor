@@ -7,7 +7,7 @@
  *  1. `sacuvajNegativanZapisPriPrestanku` — u TRANSAKCIJI izlaza (istupanje u
  *     `DELETE /api/profil`, isključenje u `iskljuciKorisnika`), PRE brisanja podataka:
  *     kad je zapis negativan, uz interni id i pseudonim čuvaju se iznos, datum
- *     prestanka, ime i prezime iz evidencije identiteta i mesto i broj sa profila.
+ *     prestanka, ime i prezime sa profila i mesto i broj sa profila.
  *     Negativan zapis i dalje ostaje uz pseudonimizovanu istoriju (čl. 33 st. 2).
  *  2. `nalaziNegativnihZapisa` — poređenje sa nalozima otvorenim posle prestanka, za
  *     superadmina (Admin → Potvrde). 🔴 Ništa ne blokira; nalaz nije odluka.
@@ -59,7 +59,7 @@ export async function sacuvajNegativanZapisPriPrestanku(tx: Tx, userId: string, 
       telefon: true,
       location: true,
       wallet: { select: { balance: true } },
-      identitet: { select: { imePrezime: true } },
+      podaci: { select: { punoIme: true } },
     },
   });
   if (!u) return false;
@@ -72,7 +72,7 @@ export async function sacuvajNegativanZapisPriPrestanku(tx: Tx, userId: string, 
     osnov,
     prestanakAt,
     istice: istekCuvanja(prestanakAt),
-    imePrezime: u.identitet?.imePrezime ?? null,
+    imePrezime: u.podaci?.punoIme ?? null,
     mesto: u.location ?? null,
     telefon: u.telefon ?? null,
   };
@@ -110,9 +110,9 @@ export async function nalaziNegativnihZapisa(sada: Date = new Date()): Promise<N
       status: { not: "EXCLUDED" },
       maloletan: false,
       createdAt: { gte: najraniji },
-      OR: [{ telefon: { not: null } }, { identitet: { isNot: null } }],
+      OR: [{ telefon: { not: null } }, { podaci: { is: { punoIme: { not: null } } } }],
     },
-    select: { id: true, pseudonim: true, createdAt: true, telefon: true, location: true, identitet: { select: { imePrezime: true } } },
+    select: { id: true, pseudonim: true, createdAt: true, telefon: true, location: true, podaci: { select: { punoIme: true } } },
   });
   const p = poklapanja(
     redovi,
@@ -121,7 +121,7 @@ export async function nalaziNegativnihZapisa(sada: Date = new Date()): Promise<N
       createdAt: n.createdAt,
       telefon: n.telefon,
       mesto: n.location,
-      imePrezime: n.identitet?.imePrezime ?? null,
+      imePrezime: n.podaci?.punoIme ?? null,
     })),
     sada,
   );

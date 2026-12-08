@@ -265,17 +265,19 @@ export async function oznaciRazgovor(adminId: string, gazdinstvoId: string) {
 }
 
 /**
- * Ime člana za evidenciju identiteta. Ako nalog već ima upisano ime, unos nije
- * potreban; ako je unet, mora biti isto ime (jedan nalog, jedno ime).
+ * Ime člana (Pravilnik čl. 31; set 5.3.2, O5). Ako je ime na profilu već upisano,
+ * unos nije potreban; unos menja nepotvrđeno ime, a od potvrđenog ne sme da se
+ * razlikuje (jedan nalog, jedno ime).
  */
 async function imeClana(userId: string, unos: unknown): Promise<string | null> {
-  const upisano = await prisma.identitetNaloga.findUnique({ where: { userId }, select: { imePrezime: true } });
+  const p = await prisma.userPodaci.findUnique({ where: { userId }, select: { punoIme: true, imePotvrdjenoAt: true } });
+  const upisano = p?.punoIme?.trim() || null;
   const prazno = unos === undefined || unos === null || (typeof unos === "string" && !unos.trim());
   if (upisano && prazno) return null;
   const r = procitajImePrezime(unos);
   if (!r.ok) throw new GazdinstvoGreska(r.razlog);
-  if (ishodUpisa(upisano?.imePrezime, r.imePrezime) === "RAZLIKUJE_SE") throw new GazdinstvoGreska(PORUKA_DRUGO_IME, 409);
-  return upisano ? null : r.imePrezime;
+  if (ishodUpisa(p?.imePotvrdjenoAt ? upisano : null, r.imePrezime) === "RAZLIKUJE_SE") throw new GazdinstvoGreska(PORUKA_DRUGO_IME, 409);
+  return r.imePrezime;
 }
 
 function procitajPrijavu(p: PodaciPrijave) {
@@ -830,9 +832,9 @@ export async function upisiImeClana(userId: string, gazdinstvoId: string, imePre
 async function bezImena(clanIds: string[]): Promise<string[]> {
   const clanovi = await prisma.clanGazdinstva.findMany({
     where: { id: { in: clanIds } },
-    select: { user: { select: { pseudonim: true, identitet: { select: { id: true } } } } },
+    select: { user: { select: { pseudonim: true, podaci: { select: { punoIme: true } } } } },
   });
-  return clanovi.filter((c) => !c.user.identitet).map((c) => c.user.pseudonim);
+  return clanovi.filter((c) => !c.user.podaci?.punoIme?.trim()).map((c) => c.user.pseudonim);
 }
 
 /**
