@@ -168,7 +168,7 @@ Punoletni korisnik može imati status kandidata Kola, gosta Kola, člana Kola il
 
 (1) Za prvi oglas kojim nudi dobro i koji ispunjava sadržinski minimum korisniku se evidentira doprinos pod uslovima iz člana 38 Pravilnika. Oglas se objavljuje odmah, a doprinos se evidentira kada Fondacija odobri oglas; to važi za svakog korisnika, bez obzira na to da li je u Kolu.
 
-(2) Fondacija odlučuje o odobrenju u razumnom roku, proverom da oglas ispunjava sadržinski minimum, da predstavlja stvarnu ponudu dobra i da ne nudi zabranjeno dobro (član 23). Oglas kojim se nudi zabranjeno dobro Fondacija ne odobrava, nego ga uklanja uz navođenje razloga.
+(2) Fondacija odlučuje o odobrenju u razumnom roku, proverom da oglas ispunjava sadržinski minimum, da predstavlja stvarnu ponudu dobra, da ne nudi zabranjeno dobro (član 23) i da se njime ne nudi alkoholno piće (član 22 stav 5). Da li ponuđač ispunjava posebne propise Fondacija pri odobrenju ne ocenjuje (član 22 stav 4). Oglas kojim se nudi zabranjeno dobro Fondacija ne odobrava, nego ga uklanja uz navođenje razloga. Oglas kojim se nudi alkoholno piće Fondacija ne odobrava, a oglas ostaje objavljen (stav 3).
 
 (3) Ako doprinos ne bude odobren, korisnik se obaveštava uz navođenje razloga; oglas se time ne uklanja, a doprinos se ponovo razmatra povodom dopunjenog ili novog oglasa istog korisnika.
 
@@ -178,7 +178,7 @@ Punoletni korisnik može imati status kandidata Kola, gosta Kola, člana Kola il
 
 (1) Punoletni korisnik može prijaviti gazdinstvo, pod uslovima Pravilnika o gazdinstvima. Prijava je besplatna.
 
-(2) Oglas koji član postavi u ime odobrenog gazdinstva nosi oznaku DOMAĆE. Oznaka označava samo da je oglas postavljen u ime gazdinstva koje je pristupilo sistemu. Fondacija ne proverava i ne jemči poreklo, kvalitet ni bezbednost ponuđenog dobra; za njih odgovara korisnik koji je oglas postavio.
+(2) Oglas koji član postavi u ime odobrenog gazdinstva nosi oznaku DOMAĆE. Oznaka označava samo da je oglas postavljen u ime gazdinstva koje je pristupilo sistemu. Fondacija ne proverava i ne jemči poreklo, kvalitet ni bezbednost ponuđenog dobra; za njih odgovara korisnik koji je oglas postavio. Oglas kojim se nudi alkoholno piće oznaku DOMAĆE ne nosi (član 22 stav 5).
 
 ### Član 21 — Određivanje iznosa u oglasu
 
@@ -190,13 +190,27 @@ Punoletni korisnik može imati status kandidata Kola, gosta Kola, člana Kola il
 
 (4) Korisnici slobodno određuju iznos za dobra koja nude. Platforma iznose ne utvrđuje, ne ograničava i ne kontroliše.
 
-### Član 22 — Pravila objavljivanja
+### Član 22 — Pravila objavljivanja i dobra posebnog režima
 
 (1) Korisnik koji objavljuje ponudu ili zahtev dužan je da pruži tačan i jasan opis dobra, iznos u POEN-ima po kome je zaista spreman da razmeni i sve uslove relevantne za razmenu.
 
 (2) Korisnik ne sme da objavljuje sadržaj koji je lažan, obmanjujuć ili koji pogrešno predstavlja prirodu, kvalitet ili količinu dobra.
 
 (3) Korisnik koji nudi dobro odgovara za ispunjenje propisa koji se na to dobro odnose, uključujući propise o registraciji delatnosti, o proizvodnji i prometu, o bezbednosti hrane i poreske propise. Ti propisi važe i kada se razmena dogovara posredstvom Platforme. Evidentiranje POEN-a povodom razmene ne određuje i ne menja poresku, računovodstvenu ni drugu javnopravnu kvalifikaciju posla između korisnika. Korisnik koji dobro nudi u okviru delatnosti zbog koje je dužan da izda račun, fiskalni račun ili drugu ispravu dužan je da je izda nezavisno od toga da li je razmena evidentirana u POEN-ima. Fondacija ispunjenost tih uslova ne proverava, ne potvrđuje i po njoj ne odgovara.
+
+(4) Dobro čiji je promet dozvoljen, ali posebnim propisima uslovljen ili ograničen (u daljem tekstu: dobro posebnog režima), kao što je alkoholno piće, nije zabranjeno dobro iz člana 23. Korisnik koji ga nudi dužan je da ispuni uslove koje ti propisi postavljaju za njegovu proizvodnju, promet i oglašavanje, uključujući upis u propisane registre, deklarisanje, akcizne markice i zabranu davanja maloletnim licima. Fondacija pri objavi i pri odobrenju oglasa ne proverava da li ponuđač te uslove ispunjava.
+
+(5) Alkoholno piće, u smislu ovih Uslova, je rakija, vino, pivo, liker i svako drugo piće koje se proizvodi ili nudi kao alkoholno piće, bez obzira na to ko ga je proizveo i u kojoj se količini nudi. Oglas kojim se nudi alkoholno piće Fondacija, kada to utvrdi, označava kao takav i o tome obaveštava korisnika; oznaka ne menja sadržaj oglasa. Oglas kojim se nudi alkoholno piće objavljuje se kao i svaki drugi oglas, ali se povodom njega ne evidentira doprinos za prvi oglas (član 19), ne računa se u oglase uz prijavu gazdinstva i ne nosi oznaku DOMAĆE (član 20). Zakon kojim se uređuje oglašavanje ograničava oglašavanje alkoholnih pića, a za pića sa 20% i više alkohola dozvoljava ga samo u slučajevima koje izričito predviđa; za oglas i za njegovu usklađenost sa tim zakonom odgovara korisnik koji ga je postavio.
+
+(6) Da li ponuđač dobra posebnog režima ispunjava posebne propise ceni nadležni organ, a ne Fondacija. Zbog povrede posebnih propisa Fondacija oglas kojim se nudi takvo dobro uklanja samo:
+
+1) na zahtev nadležnog organa;
+
+2) kada iz samog oglasa očigledno proizlazi povreda propisa, naročito kada se dobro nudi maloletnim licima;
+
+3) kada je dobro u oglasu prikazano pod drugim imenom ili prikriveno (stav 2).
+
+(7) Prijava oglasa kojom se tvrdi samo da ponuđač nije upisan u propisani registar, odnosno da ne ispunjava posebne propise, nije osnov za uklanjanje oglasa; Fondacija podnosioca prijave upućuje na nadležni organ. Uklanjanje oglasa iz drugih razloga utvrđenih ovim Uslovima time se ne isključuje.
 
 ### Član 23 — Zabranjena dobra
 
@@ -206,9 +220,7 @@ Punoletni korisnik može imati status kandidata Kola, gosta Kola, člana Kola il
 
 (3) Zabranjeno je da maloletni korisnik nudi ili pribavlja dobra čije je davanje maloletnim licima zakonom zabranjeno ili ograničeno, naročito alkoholna pića, duvanske i srodne proizvode, uključujući elektronske cigarete i tečnosti za njih, energetska pića, lekove i dodatke ishrani, pirotehnička sredstva i oštre predmete. Zabrana važi bez obzira na saglasnost roditelja i bez obzira na to da li je razmena dogovorena putem oglasa na Platformi ili na drugi način.
 
-(4) Kod dobara čiji je promet dozvoljen ali posebnim propisima ograničen, korisnik koji ih nudi dužan je da poštuje ta ograničenja, uključujući zabranu davanja maloletnim licima i ograničenja oglašavanja.
-
-(5) Lista zabranjenih kategorija nije konačna. Fondacija može ukloniti objavu za koju utvrdi da krši zakon, ove Uslove ili Pravilnik i obaveštava korisnika o uklanjanju uz navođenje razloga.
+(4) Lista zabranjenih kategorija nije konačna. Fondacija može ukloniti objavu za koju utvrdi da krši zakon, ove Uslove ili Pravilnik i obaveštava korisnika o uklanjanju uz navođenje razloga; za dobra posebnog režima važi član 22 stav 6.
 
 ### Član 24 — Izvršenje razmene
 

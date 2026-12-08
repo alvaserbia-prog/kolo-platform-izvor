@@ -947,14 +947,29 @@ Mint minden itt, ez is a rendszer jogi felépítése, nem szabályozói megerős
       },
       {
         id: 48,
-        pitanje: `Rendszeresen eladom a feleslegemet (méz, pálinka, befőttek), vagy kézműves szolgáltatást nyújtok — kell-e számla, áfa vagy bejegyzett tevékenység? Ki viseli az adót?`,
-        odgovor: `A KOLO nem számol el helyetted adót, és nem állít ki a nevedben adóügyi nyugtát, de nem is szünteti meg azokat a kötelezettségeidet, amelyek az általános szabályok szerint már fennállnak.
+        pitanje: `Rendszeresen eladom a feleslegemet (méz, pálinka, befőtt), vagy kézműves szolgáltatást nyújtok — kell-e nyugta, ÁFA vagy bejegyzett tevékenység? Ki viseli az adót?`,
+        odgovor: `A KOLO nem számol helyetted adót és nem állít ki nyugtát a nevedben, de a jogszabályok szerinti egyetlen kötelezettségedet sem szünteti meg.
 
-A javak és szolgáltatások felhasználók közötti cseréje nem klasszikus adásvételként épül fel, a POEN átírása pedig nem pénzbeli fizetés a pénzforgalmi szolgáltatásokra vonatkozó szabályok értelmében — a POEN a hozzájárulás nyilvántartása, nem pénz. Ezért a Protokoll frissíti a POEN-nyilvántartást, de nem vezeti az adókönyveidet és nem állít ki számlát.
+A POEN cseréhez kapcsolódó nyilvántartása nem változtat az ügylet adójogi vagy más közjogi természetén (Felhasználási feltételek, 22. cikk): az általad kínált árukra és szolgáltatásokra ugyanazok a jogszabályok vonatkoznak, mint a platformon kívül. Ha bejegyzett vagy, és egyébként számlát vagy fiskális nyugtát állítasz ki, akkor akkor is kiállítod, ha a cserét POEN-ben tartják nyilván. A Protokoll csak a POEN nyilvántartását vezeti, nem az adókönyveidet.
 
-Ez azonban nem jelenti azt, hogy mentesülnél a szabályok alól. Ha az árut vagy a szolgáltatást rendszeresen és tevékenységre emlékeztető mértékben nyújtod, ugyanúgy vonatkoznak rád az általános szabályok, mint a platformon kívül. Egyes javakra — például az alkoholtartalmú italokra vagy az élelmiszerre — külön előállítási és forgalmazási szabályok is vonatkoznak, és azok itt is érvényesek.
+Egyes javakra külön jogszabályok is vonatkoznak az előállításról, a forgalmazásról és a reklámozásról, különösen az alkoholos italokra. Ezek itt is érvényesek, mennyiségtől függetlenül. A pálinkáról és a borról külön kérdés szól.
 
-Az Alapítvány nem ad adótanácsot, és nem részese a cserédnek: a teljesítésért, a minőségért és a kockázatért te és a másik fél feleltek a kötelmi jog általános szabályai szerint, az adókötelezettségeidet pedig te viseled.`,
+Az Alapítvány nem ad adótanácsot, és nem fél a cserédben: a teljesítésért, a minőségért és a kockázatért te és a másik fél feleltek a kötelmi jog általános szabályai szerint, az adókötelezettségeidet pedig te viseled.`,
+      },
+      {
+        id: 123,
+        pitanje: `Kínálhatok-e a Piacon házi pálinkát (rakiját) vagy bort?`,
+        odgovor: `A pálinka és a bor nincs megtiltva a Piacon, de a KOLO egyetlen rájuk vonatkozó jogszabályt sem változtat meg. A POEN nyilvántartása nem változtat az ügylet természetén: az alkoholos italokra ugyanazok az előállításra, forgalmazásra, jövedéki adóra és reklámozásra vonatkozó jogszabályok érvényesek, mint a platformon kívül.
+
+Aki bor, illetve pálinka és más szeszes italok előállítójaként be van jegyezve, ugyanúgy kínálja őket, mint bárhol máshol: eredeti csomagolásban, címkével és jövedéki zárjeggyel, nyugtával, ha egyébként kiállítja.
+
+A saját szükségletre előállított pálinka és bor forgalmazását a hatályos jogszabályok nem teszik lehetővé, kis mennyiségben sem, és a törvény itt nem határoz meg literben kifejezett határt. Amit a saját háztartásodnak állítasz elő, az a te dolgod, másoknak felkínálni viszont már forgalmazás.
+
+A reklámozási törvény külön korlátozza az alkoholos italok reklámozását. A bor és a 20%-nál kevesebb alkoholt tartalmazó italok az interneten is reklámozhatók, az előírt figyelmeztetésekkel. A pálinka és más, legalább 20% alkoholt tartalmazó italok reklámozását a törvény csak kivételesen engedi meg, és egy más weboldalán, így a Piacon közzétett hirdetés valószínűleg nem tartozik e kivételek közé. A hirdetésért az felel, aki közzéteszi.
+
+Az alkoholos italt kínáló hirdetés ugyanúgy jelenik meg, mint bármely más. Ha az Alapítvány megállapítja, hogy a hirdetés alkoholos italt kínál, megjelöli, és erről értesít. Az ilyen hirdetés nem jár első hirdetésért járó hozzájárulással, nem számít bele a gazdaság hirdetéseibe, és nem viseli a DOMAĆE jelölést: az Alapítvány számára csak a közzététel helye. Az Alapítvány nem ellenőrzi, hogy a kínáló be van-e jegyezve, és ezért nem felel; azért, amit kínál, a kínáló felel. Kiskorú felhasználók alkoholos italt nem kínálnak és nem szereznek be.
+
+Saját ügyedben fordulj az Adóhivatalhoz, illetve a mezőgazdaságért felelős minisztériumhoz.`,
       },
       {
         id: 49,

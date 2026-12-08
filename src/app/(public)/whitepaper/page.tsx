@@ -18,7 +18,7 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function WhitepaperPage() {
   const locale = await getLocale();
   const t = await getTranslations("pravne");
-  const sadrzaj = await ucitajPravniDokument("whitepaper_5_3_2.md", locale);
+  const sadrzaj = await ucitajPravniDokument("whitepaper_5_3_3.md", locale);
 
   return (
     <div className="max-w-uska pb-16">

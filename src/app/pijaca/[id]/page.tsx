@@ -185,7 +185,7 @@ export default async function OglasPage({ params }: { params: Promise<{ id: stri
         sellerPseudonim: vidiPseudonim ? listing.seller.pseudonim : null,
         sellerVerified: listing.seller.verified,
         sellerMaloletan: listing.seller.maloletan,
-        domace: jeDomace({ sellerId: listing.sellerId, gazdinstvo: listing.gazdinstvo })
+        domace: jeDomace({ sellerId: listing.sellerId, alkoholnoPice: listing.alkoholnoPice, gazdinstvo: listing.gazdinstvo })
           ? { gazdinstvoId: listing.gazdinstvo!.id, naziv: listing.gazdinstvo!.naziv }
           : null,
         isMine: listing.seller.id === session?.user?.id,

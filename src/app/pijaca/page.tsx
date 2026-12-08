@@ -86,6 +86,7 @@ export default async function PijacaPage({
       cenaTip: true, price: true, cenaDo: true,
       category: true, images: true, location: true, dodatnaMesta: true, createdAt: true,
       sellerId: true,
+      alkoholnoPice: true,
       seller: { select: { pseudonim: true, verified: true, maloletan: true } },
       gazdinstvo: GAZDINSTVO_ZA_OZNAKU,
     },

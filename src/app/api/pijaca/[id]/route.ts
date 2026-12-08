@@ -309,6 +309,8 @@ export async function PATCH(
       category: listing.category,
       location: mesto,
       images: [...zadrzaneSlike, ...noveSlike],
+      // Oznaku stavlja samo Fondacija (Uslovi čl. 22 st. 5); izmena oglasa je ne skida.
+      alkoholnoPice: listing.alkoholnoPice,
     });
     // Dopunjen oglas može da ispuni i uslov doprinosa gazdinstva (Pravilnik o gazdinstvima čl. 16). Ne baca.
     await probajEvidentiratiGazdinstvo(session.user.id);

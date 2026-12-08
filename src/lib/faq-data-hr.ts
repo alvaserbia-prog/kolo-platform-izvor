@@ -939,14 +939,29 @@ Kao i sve ovdje, ovo je pravna konstrukcija sustava, a ne potvrda regulatora, ri
       },
       {
         id: 48,
-        pitanje: `Redovito prodajem viškove (med, rakija, zimnica) ili pružam obrtničke usluge, treba li mi račun, PDV ili registrirana djelatnost? Tko snosi porez?`,
-        odgovor: `KOLO ti ne obračunava porez i ne izdaje fiskalne račune u tvoje ime, ali ti ne ukida obveze koje već imaš po općim propisima.
+        pitanje: `Redovito prodajem viškove (med, rakija, zimnica) ili pružam obrtničke usluge — trebam li račun, PDV ili registriranu djelatnost? Tko snosi porez?`,
+        odgovor: `KOLO ti ne obračunava porez i ne izdaje račune u tvoje ime, ali ti ne ukida nijednu obvezu koju imaš prema propisima.
 
-Razmjena dobara među korisnicima nije postavljena kao klasična prodaja, a prijenos POEN-a nije plaćanje novcem u smislu propisa o platnim uslugama. POEN je evidencija doprinosa, ne novac. Zato Protokol ažurira evidenciju POEN-a, ali ne vodi tvoje porezne knjige niti izdaje račune.
+Evidentiranje POENA povodom razmjene ne mijenja poreznu ni drugu javnopravnu prirodu posla (Uvjeti korištenja, čl. 22): za robu i usluge koje nudiš vrijede isti propisi kao i izvan platforme. Ako si registriran i inače izdaješ račun ili fiskalni račun, izdaješ ga i kada je razmjena evidentirana u POENIMA. Protokol vodi samo evidenciju POENA, ne tvoje porezne knjige.
 
-To, međutim, ne znači da si oslobođen propisa. Ako robu ili uslugu pružaš redovito i u opsegu koji nalikuje djelatnosti, na tebe se primjenjuju opći propisi kao i izvan platforme. Za pojedina dobra (poput alkoholnih pića ili hrane) postoje i posebni propisi o proizvodnji i prometu, i oni vrijede i ovdje.
+Za neka dobra postoje i posebni propisi o proizvodnji, prometu i oglašavanju, naročito za alkoholna pića. Oni vrijede i ovdje, bez obzira na količinu. O rakiji i vinu postoji posebno pitanje.
 
-Fondacija ne pruža porezni savjet i nije strana u tvojoj razmjeni: za ispunjenje, kvalitetu i rizik odgovarate ti i druga strana po općim pravilima obveznog prava, a svoje porezne obveze snosiš ti.`,
+Zaklada ne pruža porezni savjet i nije strana u tvojoj razmjeni: za ispunjenje, kvalitetu i rizik odgovarate ti i druga strana prema općim pravilima obveznog prava, a svoje porezne obveze snosiš ti.`,
+      },
+      {
+        id: 123,
+        pitanje: `Smijem li na Pijaci nuditi domaću rakiju ili vino?`,
+        odgovor: `Rakija i vino na Pijaci nisu zabranjeni, ali KOLO ne mijenja nijedan propis koji se na njih odnosi. Evidentiranje POENA ne mijenja prirodu posla: za alkoholna pića vrijede isti propisi o proizvodnji, prometu, trošarini i oglašavanju kao i izvan platforme.
+
+Tko je upisan kao proizvođač vina, odnosno rakije i drugih jakih alkoholnih pića, nudi ih kao i bilo gdje drugdje: u originalnom pakiranju, s deklaracijom i trošarinskom markicom, uz račun kad ga inače izdaje.
+
+Za rakiju i vino proizvedene za vlastite potrebe važeći propisi ne predviđaju promet, ni u malim količinama, i zakon tu ne određuje granicu u litrama. Ono što proizvedeš za svoju kuću tvoja je stvar, a ponuda drugima je promet.
+
+Zakon o oglašavanju posebno ograničava oglašavanje alkoholnih pića. Vino i druga pića s manje od 20% alkohola smiju se oglašavati i na internetu, uz propisana upozorenja. Za rakiju i druga pića s 20% i više alkohola zakon oglašavanje dopušta samo iznimno, a oglas na tuđoj internetskoj stranici, pa i na Pijaci, vjerojatno nije među tim iznimkama. Za oglas odgovara onaj tko ga postavi.
+
+Oglas kojim nudiš alkoholno piće objavljuje se kao svaki drugi. Kad Zaklada utvrdi da se oglasom nudi alkoholno piće, označi ga i o tome te obavijesti. Takav oglas ne nosi doprinos za prvi oglas, ne računa se u oglase gospodarstva i ne nosi oznaku DOMAĆE: Zaklada je za njega samo mjesto objave. Ona ne provjerava je li ponuđač registriran i za to ne odgovara; za ono što nudi odgovara onaj tko nudi. Maloljetni korisnici alkoholna pića ne nude i ne pribavljaju.
+
+Za svoj slučaj obrati se Poreznoj upravi, odnosno ministarstvu nadležnom za poljoprivredu.`,
       },
       {
         id: 49,

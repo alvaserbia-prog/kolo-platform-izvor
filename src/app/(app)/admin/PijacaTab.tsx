@@ -46,6 +46,8 @@ interface Oglas {
   category: string;
   location: string | null;
   status: string;
+  tip: string;
+  alkoholnoPice: boolean;
   slika: string | null;
   createdAt: string;
   uklonjenAt: string | null;
@@ -145,6 +147,22 @@ export default function PijacaTab() {
     }
   }
 
+  // Oznaka alkoholnog pića (Uslovi čl. 22 st. 5): stavlja je samo Fondacija. Oglas ostaje i ne
+  // menja se; korisnik dobija obaveštenje o posebnim propisima (odluka vlasnika 08.12.2026).
+  async function oznaciAlkohol(id: string) {
+    if (!(await potvrdi({ poruka: t("alkohol_potvrda"), dugme: t("alkohol_oznaci") }))) return;
+    setRadiId(id);
+    setGreska("");
+    try {
+      const res = await fetch(`/api/admin/pijaca/${id}/alkoholno-pice`, { method: "POST" });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) setGreska(data.error ?? t("alkohol_greska"));
+      else await ucitaj();
+    } finally {
+      setRadiId(null);
+    }
+  }
+
   async function odbaciPrijavu(prijavaId: string) {
     setRadiId(prijavaId);
     setGreska("");
@@ -164,8 +182,10 @@ export default function PijacaTab() {
       <Obavestenje vrsta="info">
         Fondacija nije obavezna da unapred pregleda sadržaj (Uslovi čl. 29 st. 2), ali može ukloniti
         oglas koji krši Uslove, Pravilnik ili zakon — uz obavezno obaveštenje korisniku sa razlogom
-        (čl. 23 st. 5, čl. 29 st. 2). Oglas se ne prepravlja: vlasnik dobija razlog i sam ispravlja.
+        (čl. 23 st. 4, čl. 29 st. 2). Oglas se ne prepravlja: vlasnik dobija razlog i sam ispravlja.
       </Obavestenje>
+      {/* Set 5.3.3: dobra posebnog režima se uklanjaju samo po osnovima iz Uslova čl. 22 st. 6. */}
+      <p className="text-xs text-kolo-muted">{t("prijava_posebni_rezim")}</p>
 
       <div className="flex flex-wrap items-center gap-2">
         <Segmenti
@@ -322,6 +342,19 @@ export default function PijacaTab() {
                 >
                   Ukloni oglas
                 </button>
+              )}
+              {o.status !== "UKLONJEN" && o.tip === "PONUDA" && (
+                o.alkoholnoPice ? (
+                  <p className="text-xs text-kolo-muted">{t("alkohol_oznacen")}</p>
+                ) : (
+                  <button
+                    onClick={() => oznaciAlkohol(o.id)}
+                    disabled={radiId === o.id}
+                    className={klaseDugmeta({ varijanta: "sekundarno", velicina: "sm" })}
+                  >
+                    {t("alkohol_oznaci")}
+                  </button>
+                )
               )}
             </div>
           ))}

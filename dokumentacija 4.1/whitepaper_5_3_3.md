@@ -352,7 +352,7 @@ Za potvrđeno izvršenje Protokol evidentira unapred objavljen predloženi POEN,
 
 ## Prvi oglas
 
-Prvi oglas kojim korisnik nudi dobro, ako ispunjava sadržinski minimum i predstavlja stvarnu ponudu, nosi doprinos jednom po licu, i za kandidata Kola. Oglas se objavljuje odmah, a doprinos se evidentira kad ga Fondacija odobri. Kanal postoji zato što je prvi oglas prvi korak korisnika na platformi: njime pokazuje dobru nameru da svoje lične kapacitete (robu, usluge ili znanje) otvori prema zajednici.
+Prvi oglas kojim korisnik nudi dobro, ako ispunjava sadržinski minimum i predstavlja stvarnu ponudu, nosi doprinos jednom po licu, i za kandidata Kola. Oglas se objavljuje odmah, a doprinos se evidentira kad ga Fondacija odobri. Oglas kojim se nudi alkoholno piće objavljuje se kao i svaki drugi, ali doprinos ne nosi: Fondacija je za takav oglas samo mesto objave, a za propise o proizvodnji, prometu, akcizi i oglašavanju odgovara onaj ko nudi. Kanal postoji zato što je prvi oglas prvi korak korisnika na platformi: njime pokazuje dobru nameru da svoje lične kapacitete (robu, usluge ili znanje) otvori prema zajednici.
 
 ## Gazdinstva
 
@@ -362,7 +362,7 @@ Gazdinstvo nije korisnik i nema zapis u Protokolu. Doprinos se beleži članovim
 
 Gazdinstvo i zadruga nisu ista stvar: gazdinstvo je porodica koja proizvodi, a zadruga zajednica mesta. Za učešće gazdinstva zadruga nije potrebna, a član gazdinstva može biti i zadrugar.
 
-Oglasi u ime odobrenog gazdinstva nose oznaku DOMAĆE, koja se izvodi, ne dodeljuje: označava samo da je oglas postavljen u ime gazdinstva koje je pristupilo sistemu, a Fondacija ne jemči poreklo, kvalitet ni bezbednost dobra.
+Oglasi u ime odobrenog gazdinstva nose oznaku DOMAĆE, koja se izvodi, ne dodeljuje: označava samo da je oglas postavljen u ime gazdinstva koje je pristupilo sistemu, a Fondacija ne jemči poreklo, kvalitet ni bezbednost dobra. Oglas kojim se nudi alkoholno piće oznaku ne nosi i ne računa se u oglase uz prijavu gazdinstva.
 
 ## Zadruge
 

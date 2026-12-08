@@ -77,6 +77,7 @@ export async function GET(req: NextRequest) {
       cenaTip: true, price: true, cenaDo: true,
       category: true, images: true, location: true, dodatnaMesta: true, createdAt: true,
       sellerId: true,
+      alkoholnoPice: true,
       seller: { select: { pseudonim: true, verified: true, maloletan: true } },
       gazdinstvo: GAZDINSTVO_ZA_OZNAKU,
     },
@@ -94,7 +95,7 @@ export async function GET(req: NextRequest) {
       seller: smeVidetiPseudonimOglasivaca(posmatrac, l.sellerId, prijatelji)
         ? l.seller
         : { ...l.seller, pseudonim: null },
-      domace: jeDomace({ sellerId: l.sellerId, gazdinstvo }),
+      domace: jeDomace({ sellerId: l.sellerId, alkoholnoPice: l.alkoholnoPice, gazdinstvo }),
     })),
   });
 }
@@ -218,6 +219,9 @@ export async function POST(req: NextRequest) {
     category,
     location: mesto,
     images: imageFiles.map((_, i) => String(i)),
+    // Nov oglas nikad nije označen: oznaku alkoholnog pića stavlja samo Fondacija, posle
+    // objave (Uslovi čl. 22 st. 5; odluka vlasnika 08.12.2026).
+    alkoholnoPice: false,
   };
   const smem = smeDaPostaviOglas({
     verifikovan: punaPravaObjave,

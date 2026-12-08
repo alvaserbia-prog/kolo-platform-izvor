@@ -66,7 +66,7 @@ E szabályzatban:
 
 6) a bejelentő nyilatkozatát arról, hogy az adatok valósak, hogy a gazdaság létezik, és azt állítja elő, amit megjelöltek, valamint hogy azért, amit kínál, maga felel, az arra vonatkozó jogszabályok szerint;
 
-7) legalább három, a gazdaság nevében közzétett hirdetést, amelyekkel élelmiszert vagy mezőgazdasági terméket kínálnak;
+7) legalább három, a gazdaság nevében közzétett hirdetést, amelyekkel élelmiszert vagy mezőgazdasági terméket kínálnak, az alkoholos ital kivételével;
 
 8) a bejelentő családi és utónevét;
 
@@ -82,7 +82,7 @@ E szabályzatban:
 
 (1) A bejelentéshez csatolt hirdetéseknek meg kell felelniük a Felhasználási feltételekben megállapított tartalmi minimumnak. A hirdetés lehet idényjellegű vagy előzetes foglalásra szóló.
 
-(2) A hirdetések azonnal közzétételre kerülnek, a bejelentő hirdetéseiként, és rájuk a KOLO rendszerről szóló szabályzat 38. cikke vonatkozik. A DOMAĆE jelölést akkor kapják meg, amikor a gazdaságot jóváhagyják.
+(2) A hirdetések azonnal közzétételre kerülnek, a bejelentő hirdetéseiként, és rájuk a KOLO rendszerről szóló szabályzat 38. cikke vonatkozik. A DOMAĆE jelölést akkor kapják meg, amikor a gazdaságot jóváhagyják, kivéve az alkoholos italt kínáló hirdetést (18. cikk (2) bekezdés).
 
 (3) A hirdetésben szereplő összeget az határozza meg, aki a hirdetést közzéteszi.
 
@@ -90,7 +90,7 @@ E szabályzatban:
 
 ### 7. cikk — Átvizsgálás és jóváhagyás
 
-(1) Az Alapítvány a bejelentést az addig csatlakozott tagokkal és a hirdetésekkel együtt vizsgálja át, és ellenőrzi, hogy a bejelentés teljes-e, hogy a nyilatkozatot megtették-e, hogy a hirdetések élelmiszer vagy mezőgazdasági termékek valós kínálatát jelentik-e, és hogy nem kínálnak-e tiltott jószágot (a Felhasználási feltételek 23. cikke). A tiltott jószágot kínáló hirdetést az Alapítvány az indok megjelölésével eltávolítja, és nem számítja bele az 5. cikk (1) bekezdésének 7. pontja szerinti hirdetésekbe.
+(1) Az Alapítvány a bejelentést az addig csatlakozott tagokkal és a hirdetésekkel együtt vizsgálja át, és ellenőrzi, hogy a bejelentés teljes-e, hogy a nyilatkozatot megtették-e, hogy a hirdetések élelmiszer vagy mezőgazdasági termékek valós kínálatát jelentik-e, és hogy nem kínálnak-e tiltott jószágot (a Felhasználási feltételek 23. cikke). A tiltott jószágot kínáló hirdetést az Alapítvány az indok megjelölésével eltávolítja, és nem számítja bele az 5. cikk (1) bekezdésének 7. pontja szerinti hirdetésekbe. Az a hirdetés, amellyel alkoholos italt kínálnak, a Felhasználási feltételek értelmében, közzétéve marad, de nem számít bele ezekbe a hirdetésekbe. Azt, hogy az ajánlattevő megfelel-e a felkínált jószágra vonatkozó külön jogszabályoknak, az Alapítvány nem ítéli meg (a Felhasználási feltételek 22. cikkének (4) bekezdése).
 
 (2) Ha a bejelentés nem teljes, az Alapítvány azt visszaküldi a bejelentőnek, megjelölve, mit kell kiegészíteni.
 
@@ -176,7 +176,7 @@ A gazdaság minden olyan tagja, aki Kolo-tag, egyenlő módon kezeli a gazdaság
 
 (1) A feljegyzett hozzájárulás a tag bejegyzésében, valamennyi tag esetében egyformán, akkor kerül nyilvántartásba, amikor mindkét feltétel teljesül:
 
-1) a tag közzétett olyan hirdetést, amellyel jószágot vagy szolgáltatást kínál, és amely megfelel a tartalmi minimumnak, akár a gazdaság nevében, akár személyes hirdetésként; a feltételt a csatlakozás előtt közzétett hirdetés is teljesíti, akkor is, ha már nincs közzétéve, kivéve a Felhasználási feltételek megsértése miatt eltávolított hirdetést;
+1) a tag közzétett olyan hirdetést, amellyel jószágot vagy szolgáltatást kínál, az alkoholos ital kivételével, és amely megfelel a tartalmi minimumnak, akár a gazdaság nevében, akár személyes hirdetésként; a feltételt a csatlakozás előtt közzétett hirdetés is teljesíti, akkor is, ha már nincs közzétéve, kivéve a Felhasználási feltételek megsértése miatt eltávolított hirdetést;
 
 2) a tag a Kolóban van.
 
@@ -198,7 +198,7 @@ A gazdaság minden olyan tagja, aki Kolo-tag, egyenlő módon kezeli a gazdaság
 
 (1) A gazdaság tagja a hirdetés közzétételekor választja meg, hogy azt a gazdaság nevében vagy személyes hirdetésként teszi-e közzé.
 
-(2) A jóváhagyott gazdaság nevében közzétett hirdetés a DOMAĆE jelölést viseli (a Felhasználási feltételek 20. cikke), és a gazdaság profiljára vezet. A jelölést addig viseli, amíg a gazdaság jóváhagyott, és amíg az, aki a hirdetést közzétette, a gazdaság tagja.
+(2) A jóváhagyott gazdaság nevében közzétett hirdetés a DOMAĆE jelölést viseli (a Felhasználási feltételek 20. cikke), és a gazdaság profiljára vezet. A jelölést addig viseli, amíg a gazdaság jóváhagyott, és amíg az, aki a hirdetést közzétette, a gazdaság tagja. Az a hirdetés, amellyel alkoholos italt kínálnak, a Felhasználási feltételek értelmében, nem viseli a DOMAĆE jelölést.
 
 (3) A gazdaság nevében közzétett hirdetés alapján lebonyolított csere miatti POEN-nyilvántartás-frissítés annak a tagnak a bejegyzésében történik, aki a hirdetést közzétette.
 

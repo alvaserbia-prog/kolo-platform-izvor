@@ -66,7 +66,7 @@ U ovom pravilniku:
 
 6) izjavu podnositelja da su podatci točni, da gospodarstvo postoji i proizvodi ono što je navedeno i da za ono što nudi odgovara sam, po propisima koji se na to primjenjuju;
 
-7) najmanje tri oglasa kojima se nudi hrana ili poljoprivredni proizvod, postavljena u ime gospodarstva;
+7) najmanje tri oglasa kojima se nudi hrana ili poljoprivredni proizvod, osim alkoholnog pića, postavljena u ime gospodarstva;
 
 8) ime i prezime podnositelja;
 
@@ -82,7 +82,7 @@ U ovom pravilniku:
 
 (1) Oglasi uz prijavu moraju ispuniti sadržajni minimum utvrđen Uvjetima korištenja. Oglas može biti sezonski ili za rezervaciju unaprijed.
 
-(2) Oglasi se objavljuju odmah, kao oglasi podnositelja, i povodom njih vrijedi članak 38. Pravilnika o KOLO sustavu. Oznaku DOMAĆE dobivaju kada gospodarstvo bude odobreno.
+(2) Oglasi se objavljuju odmah, kao oglasi podnositelja, i povodom njih vrijedi članak 38. Pravilnika o KOLO sustavu. Oznaku DOMAĆE dobivaju kada gospodarstvo bude odobreno, osim oglasa kojim se nudi alkoholno piće (članak 18. stavak 2.).
 
 (3) Iznos u oglasu određuje onaj tko oglas postavlja.
 
@@ -90,7 +90,7 @@ U ovom pravilniku:
 
 ### Članak 7. — Pregled i odobrenje
 
-(1) Zaklada pregledava prijavu zajedno s članovima koji su do tada pristupili i s oglasima te provjerava da je prijava potpuna, da je izjava dana, da oglasi predstavljaju stvarnu ponudu hrane ili poljoprivrednih proizvoda i da ne nude zabranjeno dobro (članak 23. Uvjeta korištenja). Oglas kojim se nudi zabranjeno dobro Zaklada uklanja uz navođenje razloga i ne računa ga u oglase iz članka 5. stavka 1. točke 7.
+(1) Zaklada pregledava prijavu zajedno s članovima koji su do tada pristupili i s oglasima te provjerava da je prijava potpuna, da je izjava dana, da oglasi predstavljaju stvarnu ponudu hrane ili poljoprivrednih proizvoda i da ne nude zabranjeno dobro (članak 23. Uvjeta korištenja). Oglas kojim se nudi zabranjeno dobro Zaklada uklanja uz navođenje razloga i ne računa ga u oglase iz članka 5. stavka 1. točke 7. Oglas kojim se nudi alkoholno piće, u smislu Uvjeta korištenja, ostaje objavljen, ali se ne računa u te oglase. Ispunjava li ponuditelj posebne propise za ponuđeno dobro Zaklada ne ocjenjuje (članak 22. stavak 4. Uvjeta korištenja).
 
 (2) Ako prijava nije potpuna, Zaklada je vraća podnositelju uz navođenje što treba dopuniti.
 
@@ -176,7 +176,7 @@ Svi članovi gospodarstva koji su članovi Kola jednako upravljaju gospodarstvom
 
 (1) Zabilježeni doprinos evidentira se u zapisu člana, za sve članove podjednako, kada su ispunjena oba uvjeta:
 
-1) član je objavio oglas kojim nudi dobro i koji ispunjava sadržajni minimum, u ime gospodarstva ili osobni; uvjet ispunjava i oglas objavljen prije pristupanja, i kada više nije objavljen, osim oglasa uklonjenog zbog povrede Uvjeta korištenja;
+1) član je objavio oglas kojim nudi dobro, osim alkoholnog pića, i koji ispunjava sadržajni minimum, u ime gospodarstva ili osobni; uvjet ispunjava i oglas objavljen prije pristupanja, i kada više nije objavljen, osim oglasa uklonjenog zbog povrede Uvjeta korištenja;
 
 2) član je u Kolu.
 
@@ -198,7 +198,7 @@ Svi članovi gospodarstva koji su članovi Kola jednako upravljaju gospodarstvom
 
 (1) Član gospodarstva pri postavljanju oglasa bira postavlja li ga u ime gospodarstva ili kao osobni oglas.
 
-(2) Oglas postavljen u ime odobrenog gospodarstva nosi oznaku DOMAĆE (članak 20. Uvjeta korištenja) i vodi na profil gospodarstva. Oznaku nosi dok je gospodarstvo odobreno i dok je onaj tko je oglas postavio član gospodarstva.
+(2) Oglas postavljen u ime odobrenog gospodarstva nosi oznaku DOMAĆE (članak 20. Uvjeta korištenja) i vodi na profil gospodarstva. Oznaku nosi dok je gospodarstvo odobreno i dok je onaj tko je oglas postavio član gospodarstva. Oglas kojim se nudi alkoholno piće, u smislu Uvjeta korištenja, oznaku DOMAĆE ne nosi.
 
 (3) Ažuriranje evidencije POEN-a povodom razmjene po oglasu u ime gospodarstva vrši se u zapisu člana koji je oglas postavio.
 

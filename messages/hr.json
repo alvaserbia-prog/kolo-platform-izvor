@@ -1435,7 +1435,7 @@
     "otvoriDokument": "Otvori dokument →",
     "uslovi": {
       "naslov": "Uvjeti korištenja KOLO platforme",
-      "ver": "5.3.2"
+      "ver": "5.3.3"
     },
     "privatnost": {
       "naslov": "Politika privatnosti KOLO platforme",
@@ -1459,11 +1459,11 @@
     },
     "whitepaper": {
       "naslov": "KOLO Whitepaper",
-      "ver": "5.3.2"
+      "ver": "5.3.3"
     },
     "pravilnik": {
       "naslov": "Pravilnici KOLO sustava",
-      "ver": "5.3.2",
+      "ver": "5.3.3",
       "sviPravilnici": "← Svi pravilnici",
       "pravilnici": "Pravilnici"
     },
@@ -1484,7 +1484,7 @@
       "odluke": "Odluke Zaklade"
     },
     "meta_uslovi_title": "Uvjeti korištenja · KOLO",
-    "meta_uslovi_desc": "Uvjeti korištenja KOLO platforme, verzija 5.3.2",
+    "meta_uslovi_desc": "Uvjeti korištenja KOLO platforme, verzija 5.3.3",
     "meta_privatnost_title": "Politika privatnosti · KOLO",
     "meta_privatnost_desc": "Politika privatnosti KOLO platforme, verzija 5.3.2",
     "meta_statut_title": "Statut KOLO Zaklade · KOLO",
@@ -1496,9 +1496,9 @@
     "meta_rizici_title": "Izjava o prihvaćanju rizika · KOLO",
     "meta_rizici_desc": "Izjava o prihvaćanju rizika sudjelovanja u KOLO sustavu, verzija 5.3.2",
     "meta_whitepaper_title": "Whitepaper · KOLO",
-    "meta_whitepaper_desc": "KOLO Whitepaper, verzija 5.3.2",
+    "meta_whitepaper_desc": "KOLO Whitepaper, verzija 5.3.3",
     "meta_pravilnik_title": "Pravilnici KOLO sustava · KOLO",
-    "meta_pravilnik_desc": "Indeks pravilnika KOLO sustava, verzija 5.3.2",
+    "meta_pravilnik_desc": "Indeks pravilnika KOLO sustava, verzija 5.3.3",
     "rb": {
       "kolo-sistem": {
         "naziv": "Pravilnik o KOLO sustavu",
@@ -2445,7 +2445,7 @@
     "dobra_vrsta_usluga": "Usluga",
     "dobra_opis_label": "Točan opis dobra",
     "dobra_opis_primer": "npr. šišanje, muško; ili kruh bijeli, 500 g",
-    "dobra_iskljuceno": "Vaučer ne može biti za duhan i e-cigarete, jaka alkoholna pića, lijekove, novac ni bonove i kartice koji se mogu zamijeniti za novac, kao ni za ono što je zabranjeno i na Pijaci (Pravilnik o pokroviteljstvu i donacijama čl. 30).",
+    "dobra_iskljuceno": "Vaučer ne može biti za duhan i e-cigarete, alkoholna pića, lijekove, novac ni bonove i kartice koji se mogu zamijeniti za novac, kao ni za ono što je zabranjeno i na Pijaci (Pravilnik o pokroviteljstvu i donacijama čl. 30).",
     "dobra_broj_label": "Broj vaučera",
     "dobra_cena_label": "Cijena po jedinici koju primjenjuješ u prometu (RSD)",
     "dobra_mesto_label": "Mjesto predaje, odnosno pružanja",
@@ -3124,6 +3124,8 @@
     "doprinos_sadrzaju_tekst": "Za oglas kojim nudiš dobro evidentiran ti je doprinos sadržaju platforme, {iznos} POEN (Pravilnik čl. 38).",
     "doprinos_na_cekanju_naslov": "Prvi oglas čeka odobrenje",
     "doprinos_na_cekanju_tekst": "Korisnik „{pseudonim}“ objavio je prvi oglas. Doprinos za prvi oglas čeka odobrenje u kartici Prvi oglasi.",
+    "oglas_alkoholno_pice_naslov": "Oglas alkoholnog pića: posebni propisi",
+    "oglas_alkoholno_pice_tekst": "Zaklada je tvoj oglas označila kao ponudu alkoholnog pića. Za proizvodnju, promet i oglašavanje alkoholnih pića vrijede posebni propisi: upis proizvođača u registar, trošarina i trošarinska markica, deklaracija i ograničenje oglašavanja. Ako ih ne ispunjavaš, izlažeš se riziku prema tim propisima i za to odgovaraš sam. Zaklada ne provjerava ispunjavaš li ih i u to ne ulazi. Oglas ostaje na Pijaci, ali ne nosi doprinos za prvi oglas, ne računa se u oglase gospodarstva i ne nosi oznaku DOMAĆE.",
     "doprinos_odbijen_naslov": "Doprinos za prvi oglas nije odobren",
     "doprinos_odbijen_tekst": "Doprinos sadržaju platforme za tvoj oglas nije odobren. Razlog: {razlog} Oglas ostaje na Pijaci. Kad ga dopuniš ili objaviš bolji, doprinos se ponovno razmatra.",
     "nadoknada_naslov": "Nastala je naknada na tvom zapisu",

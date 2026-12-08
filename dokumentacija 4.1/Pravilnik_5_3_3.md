@@ -552,11 +552,11 @@ Obračunski period traje 24 časa, od ponoći do ponoći po vremenu u Srbiji. Na
 
 ### Član 38 — Doprinos prvim oglasom
 
-(1) Korisniku se evidentira doprinos od 1.000 POEN-a za prvi oglas kojim nudi dobro, a koji ispunjava sadržinski minimum utvrđen Uslovima korišćenja. Ovaj doprinos evidentira se najviše jednom po korisniku, nezavisno od broja objavljenih oglasa, bez obzira na to da li je korisnik u Kolu.
+(1) Korisniku se evidentira doprinos od 1.000 POEN-a za prvi oglas kojim nudi dobro, a koji ispunjava sadržinski minimum utvrđen Uslovima korišćenja. Ovaj doprinos evidentira se najviše jednom po korisniku, nezavisno od broja objavljenih oglasa, bez obzira na to da li je korisnik u Kolu. Za oglas kojim se nudi alkoholno piće, u smislu Uslova korišćenja, doprinos se ne evidentira; oglas ostaje objavljen, a doprinos se razmatra povodom drugog oglasa istog korisnika.
 
 (2) Oglas se objavljuje odmah; doprinos se u trenutku objave beleži, a evidentira se u Protokolu kada Fondacija odobri oglas. Bez odobrenja Fondacije doprinos se ne evidentira; potvrda ili uvođenje korisnika u Kolo i prepis u njegovu korist nisu osnov za evidentiranje.
 
-(3) Odobrenjem Fondacija utvrđuje da je uslov ispunjen (da oglas ispunjava sadržinski minimum i da predstavlja stvarnu ponudu) i ne odlučuje o tome da li će korisniku evidentirati doprinos. Odobren oglas je ujedno jedan od oblika doprinosa po kojima se upisuje POEN evidentiran za potvrdu, odnosno uvođenje u Kolo (Pravilnik o dokazu stvarnosti).
+(3) Odobrenjem Fondacija utvrđuje da je uslov ispunjen (da oglas ispunjava sadržinski minimum, da predstavlja stvarnu ponudu i da se njime ne nudi alkoholno piće) i ne odlučuje o tome da li će korisniku evidentirati doprinos. Odobren oglas je ujedno jedan od oblika doprinosa po kojima se upisuje POEN evidentiran za potvrdu, odnosno uvođenje u Kolo (Pravilnik o dokazu stvarnosti).
 
 (4) Ako oglas bude uklonjen zbog povrede Uslova korišćenja pre nego što doprinos bude evidentiran, zabeleženi doprinos se poništava. Već evidentiran doprinos se uklanjanjem oglasa ne poništava.
 

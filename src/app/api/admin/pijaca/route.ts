@@ -50,6 +50,7 @@ export async function GET(req: NextRequest) {
       select: {
         id: true, title: true, description: true, category: true, location: true,
         status: true, images: true, createdAt: true,
+        tip: true, alkoholnoPice: true,
         uklonjenAt: true, uklonjenRazlog: true,
         seller: { select: { id: true, pseudonim: true } },
         prijave: {
@@ -74,6 +75,8 @@ export async function GET(req: NextRequest) {
       category: o.category,
       location: o.location,
       status: o.status,
+      tip: o.tip,
+      alkoholnoPice: o.alkoholnoPice,
       slika: o.images[0] ?? null,
       createdAt: o.createdAt.toISOString(),
       uklonjenAt: o.uklonjenAt?.toISOString() ?? null,

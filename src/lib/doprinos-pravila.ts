@@ -58,6 +58,31 @@ export function oglasIspunjavaMinimum(oglas: OglasMinimum): Provera {
   return { ok: true };
 }
 
+/** Polja oglasa od kojih zavisi doprinos za prvi oglas: minimum i alkoholno piće. */
+export type OglasZaDoprinos = OglasMinimum & { alkoholnoPice: boolean };
+
+/**
+ * Nosi li oglas doprinos za prvi oglas (Pravilnik čl. 38 st. 1; Uslovi čl. 19 i 22 st. 5).
+ *
+ * 🔴 Oglas kojim se nudi alkoholno piće objavljuje se kao svaki drugi, ali doprinos ne
+ * nosi (set 5.3.2, odluka vlasnika 08.12.2026): Fondacija je za takav oglas samo mesto
+ * objave i ne evidentira POEN povodom ponude čiji promet uslovljavaju posebni propisi
+ * koje ona ne proverava. Kanal pri tome ostaje SLOBODAN — doprinos se razmatra
+ * povodom drugog oglasa istog korisnika. 🔴 Polje je obavezno u tipu: pozivalac koji
+ * ga zaboravi ne sme tiho da dobije doprinos za oglas alkohola.
+ */
+export function oglasNosiDoprinos(oglas: OglasZaDoprinos): Provera {
+  const minimum = oglasIspunjavaMinimum(oglas);
+  if (!minimum.ok) return minimum;
+  if (oglas.alkoholnoPice)
+    return {
+      ok: false,
+      razlog: "Oglas kojim se nudi alkoholno piće ne nosi doprinos za prvi oglas.",
+      status: 400,
+    };
+  return { ok: true };
+}
+
 /**
  * Sme li korisnik da objavi ovaj oglas.
  *

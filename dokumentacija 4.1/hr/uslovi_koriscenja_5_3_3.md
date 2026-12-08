@@ -170,7 +170,7 @@ Punoljetni korisnik može imati status kandidata Kola, gosta Kola, člana Kola i
 
 (1) Za prvi oglas kojim nudi dobro i koji ispunjava sadržajni minimum korisniku se evidentira doprinos pod uvjetima iz članka 38. Pravilnika. Oglas se objavljuje odmah, a doprinos se evidentira kada Zaklada odobri oglas; to vrijedi za svakog korisnika, bez obzira na to je li u Kolu.
 
-(2) Zaklada odlučuje o odobrenju u razumnom roku, provjerom ispunjava li oglas sadržajni minimum, predstavlja li stvarnu ponudu dobra i ne nudi li zabranjeno dobro (članak 23.). Oglas kojim se nudi zabranjeno dobro Zaklada ne odobrava, nego ga uklanja uz navođenje razloga.
+(2) Zaklada odlučuje o odobrenju u razumnom roku, provjerom ispunjava li oglas sadržajni minimum, predstavlja li stvarnu ponudu dobra, ne nudi li zabranjeno dobro (članak 23.) i ne nudi li se njime alkoholno piće (članak 22. stavak 5.). Ispunjava li ponuditelj posebne propise Zaklada pri odobrenju ne ocjenjuje (članak 22. stavak 4.). Oglas kojim se nudi zabranjeno dobro Zaklada ne odobrava, nego ga uklanja uz navođenje razloga. Oglas kojim se nudi alkoholno piće Zaklada ne odobrava, a oglas ostaje objavljen (stavak 3.).
 
 (3) Ako doprinos ne bude odobren, korisnik se obavještava uz navođenje razloga; oglas se time ne uklanja, a doprinos se ponovno razmatra povodom dopunjenog ili novog oglasa istog korisnika.
 
@@ -180,7 +180,7 @@ Punoljetni korisnik može imati status kandidata Kola, gosta Kola, člana Kola i
 
 (1) Punoljetni korisnik može prijaviti gospodarstvo, pod uvjetima Pravilnika o gospodarstvima. Prijava je besplatna.
 
-(2) Oglas koji član postavi u ime odobrenog gospodarstva nosi oznaku DOMAĆE. Oznaka označava samo da je oglas postavljen u ime gospodarstva koje je pristupilo sustavu. Zaklada ne provjerava i ne jamči podrijetlo, kvalitetu ni sigurnost ponuđenog dobra; za njih odgovara korisnik koji je oglas postavio.
+(2) Oglas koji član postavi u ime odobrenog gospodarstva nosi oznaku DOMAĆE. Oznaka označava samo da je oglas postavljen u ime gospodarstva koje je pristupilo sustavu. Zaklada ne provjerava i ne jamči podrijetlo, kvalitetu ni sigurnost ponuđenog dobra; za njih odgovara korisnik koji je oglas postavio. Oglas kojim se nudi alkoholno piće oznaku DOMAĆE ne nosi (članak 22. stavak 5.).
 
 ### Članak 21. — Određivanje iznosa u oglasu
 
@@ -192,13 +192,27 @@ Punoljetni korisnik može imati status kandidata Kola, gosta Kola, člana Kola i
 
 (4) Korisnici slobodno određuju iznos za dobra koja nude. Platforma iznose ne utvrđuje, ne ograničava i ne kontrolira.
 
-### Članak 22. — Pravila objavljivanja
+### Članak 22. — Pravila objavljivanja i dobra posebnog režima
 
 (1) Korisnik koji objavljuje ponudu ili zahtjev dužan je pružiti točan i jasan opis dobra, iznos u POEN-ima po kojem je zaista spreman razmijeniti i sve uvjete relevantne za razmjenu.
 
 (2) Korisnik ne smije objavljivati sadržaj koji je lažan, obmanjujuć ili koji pogrešno predstavlja prirodu, kvalitetu ili količinu dobra.
 
 (3) Korisnik koji nudi dobro odgovara za ispunjenje propisa koji se na to dobro odnose, uključujući propise o registraciji djelatnosti, o proizvodnji i prometu, o sigurnosti hrane i porezne propise. Ti propisi vrijede i kada se razmjena dogovara posredstvom Platforme. Evidentiranje POEN-a povodom razmjene ne određuje i ne mijenja poreznu, računovodstvenu ni drugu javnopravnu kvalifikaciju posla između korisnika. Korisnik koji dobro nudi u okviru djelatnosti zbog koje je dužan izdati račun, fiskalizirani račun ili drugu ispravu dužan ju je izdati neovisno o tome je li razmjena evidentirana u POEN-ima. Zaklada ispunjenost tih uvjeta ne provjerava, ne potvrđuje i za nju ne odgovara.
+
+(4) Dobro čiji je promet dopušten, ali posebnim propisima uvjetovan ili ograničen (u daljnjem tekstu: dobro posebnog režima), kao što je alkoholno piće, nije zabranjeno dobro iz članka 23. Korisnik koji ga nudi dužan je ispuniti uvjete koje ti propisi postavljaju za njegovu proizvodnju, promet i oglašavanje, uključujući upis u propisane registre, deklariranje, trošarinske markice i zabranu davanja maloljetnim osobama. Zaklada pri objavi i pri odobrenju oglasa ne provjerava ispunjava li ponuditelj te uvjete.
+
+(5) Alkoholno piće, u smislu ovih Uvjeta, jest rakija, vino, pivo, liker i svako drugo piće koje se proizvodi ili nudi kao alkoholno piće, bez obzira na to tko ga je proizveo i u kojoj se količini nudi. Oglas kojim se nudi alkoholno piće Zaklada, kada to utvrdi, označava kao takav i o tome obavještava korisnika; oznaka ne mijenja sadržaj oglasa. Oglas kojim se nudi alkoholno piće objavljuje se kao i svaki drugi oglas, ali se povodom njega ne evidentira doprinos za prvi oglas (članak 19.), ne računa se u oglase uz prijavu gospodarstva i ne nosi oznaku DOMAĆE (članak 20.). Zakon kojim se uređuje oglašavanje ograničava oglašavanje alkoholnih pića, a za pića s 20% i više alkohola dopušta ga samo u slučajevima koje izričito predviđa; za oglas i za njegovu usklađenost s tim zakonom odgovara korisnik koji ga je postavio.
+
+(6) Ispunjava li ponuditelj dobra posebnog režima posebne propise ocjenjuje nadležno tijelo, a ne Zaklada. Zbog povrede posebnih propisa Zaklada oglas kojim se nudi takvo dobro uklanja samo:
+
+1) na zahtjev nadležnog tijela;
+
+2) kada iz samog oglasa očito proizlazi povreda propisa, osobito kada se dobro nudi maloljetnim osobama;
+
+3) kada je dobro u oglasu prikazano pod drugim imenom ili prikriveno (stavak 2.).
+
+(7) Prijava oglasa kojom se tvrdi samo da ponuditelj nije upisan u propisani registar, odnosno da ne ispunjava posebne propise, nije osnova za uklanjanje oglasa; Zaklada podnositelja prijave upućuje na nadležno tijelo. Uklanjanje oglasa iz drugih razloga utvrđenih ovim Uvjetima time se ne isključuje.
 
 ### Članak 23. — Zabranjena dobra
 
@@ -208,9 +222,7 @@ Punoljetni korisnik može imati status kandidata Kola, gosta Kola, člana Kola i
 
 (3) Zabranjeno je da maloljetni korisnik nudi ili pribavlja dobra čije je davanje maloljetnim osobama zakonom zabranjeno ili ograničeno, osobito alkoholna pića, duhanske i srodne proizvode, uključujući elektroničke cigarete i tekućine za njih, energetska pića, lijekove i dodatke prehrani, pirotehnička sredstva i oštre predmete. Zabrana vrijedi bez obzira na privolu roditelja i bez obzira na to je li razmjena dogovorena putem oglasa na Platformi ili na drugi način.
 
-(4) Kod dobara čiji je promet dopušten, ali posebnim propisima ograničen, korisnik koji ih nudi dužan je poštovati ta ograničenja, uključujući zabranu davanja maloljetnim osobama i ograničenja oglašavanja.
-
-(5) Popis zabranjenih kategorija nije konačan. Zaklada može ukloniti objavu za koju utvrdi da krši zakon, ove Uvjete ili Pravilnik i obavještava korisnika o uklanjanju uz navođenje razloga.
+(4) Popis zabranjenih kategorija nije konačan. Zaklada može ukloniti objavu za koju utvrdi da krši zakon, ove Uvjete ili Pravilnik i obavještava korisnika o uklanjanju uz navođenje razloga; za dobra posebnog režima vrijedi članak 22. stavak 6.
 
 ### Članak 24. — Izvršenje razmjene
 

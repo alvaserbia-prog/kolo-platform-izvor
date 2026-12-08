@@ -84,8 +84,10 @@ export const AKT_USLOVI: Akt = {
   // 5.3.2 — dinar kao mera Fondacije u jednom smeru (O1); kandidat vidi pseudonime uz razmene
   // (O4); ime i prezime na profilu (O5); pristanak: verzija i trenutak (O6). Odluke vlasnika
   // 08.12.2026.
-  verzija: "5.3.2",
-  fajl: "uslovi_koriscenja_5_3_2.md",
+  // 5.3.3 — čl. 19, 20, 22 i 23: dobra posebnog režima, alkoholno piće bez doprinosa za prvi
+  // oglas i bez oznake DOMAĆE, uski osnovi uklanjanja (odluka vlasnika 08.12.2026).
+  verzija: "5.3.3",
+  fajl: "uslovi_koriscenja_5_3_3.md",
 };
 
 export const AKT_POLITIKA: Akt = {

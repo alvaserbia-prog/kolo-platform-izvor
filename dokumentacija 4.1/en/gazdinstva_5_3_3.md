@@ -66,7 +66,7 @@ In this Rulebook:
 
 6) the applicant's declaration that the data are accurate, that the farm exists and produces what has been stated, and that they are personally responsible for what they offer, under the rules that apply to it;
 
-7) at least three listings offering food or an agricultural product, posted on behalf of the farm;
+7) at least three listings offering food or an agricultural product, other than an alcoholic beverage, posted on behalf of the farm;
 
 8) the first and last name of the applicant;
 
@@ -82,7 +82,7 @@ In this Rulebook:
 
 (1) The listings accompanying the registration must meet the content minimum established by the Terms of Use. A listing may be seasonal or for advance reservation.
 
-(2) The listings are published immediately, as listings of the applicant, and Article 38 of the Rulebook on the KOLO System applies in respect of them. They receive the DOMAĆE mark when the farm is approved.
+(2) The listings are published immediately, as listings of the applicant, and Article 38 of the Rulebook on the KOLO System applies in respect of them. They receive the DOMAĆE mark when the farm is approved, except for a listing offering an alcoholic beverage (Article 18 paragraph 2).
 
 (3) The amount stated in the listing is determined by the person who posts the listing.
 
@@ -90,7 +90,7 @@ In this Rulebook:
 
 ### Article 7 — Review and approval
 
-(1) The Foundation reviews the registration together with the members who have joined by that time and with the listings, and checks that the registration is complete, that the declaration has been given, that the listings represent a genuine offer of food or agricultural products and that they do not offer a prohibited good (Article 23 of the Terms of Use). The Foundation removes a listing offering a prohibited good, stating the reason, and does not count it among the listings under Article 5 paragraph 1 point 7.
+(1) The Foundation reviews the registration together with the members who have joined by that time and with the listings, and checks that the registration is complete, that the declaration has been given, that the listings represent a genuine offer of food or agricultural products and that they do not offer a prohibited good (Article 23 of the Terms of Use). The Foundation removes a listing offering a prohibited good, stating the reason, and does not count it among the listings under Article 5 paragraph 1 point 7. A listing offering an alcoholic beverage, within the meaning of the Terms of Use, remains published, but is not counted among those listings. The Foundation does not assess whether the offeror complies with special regulations for the good offered (Article 22 paragraph 4 of the Terms of Use).
 
 (2) If the registration is not complete, the Foundation returns it to the applicant, stating what needs to be supplemented.
 
@@ -176,7 +176,7 @@ All farm members who are Kolo members manage the farm on the platform equally: e
 
 (1) The noted contribution is recorded in the member's record, equally for all members, when both conditions are met:
 
-1) the member has published a listing in which they offer a good or a service and which meets the content minimum, on behalf of the farm or a personal one; the condition is also met by a listing published before joining, and also when it is no longer published, except for a listing removed because of a breach of the Terms of Use;
+1) the member has published a listing in which they offer a good or a service, other than an alcoholic beverage, and which meets the content minimum, on behalf of the farm or a personal one; the condition is also met by a listing published before joining, and also when it is no longer published, except for a listing removed because of a breach of the Terms of Use;
 
 2) the member is in the Kolo.
 
@@ -198,7 +198,7 @@ All farm members who are Kolo members manage the farm on the platform equally: e
 
 (1) When posting a listing, a farm member chooses whether to post it on behalf of the farm or as a personal listing.
 
-(2) A listing posted on behalf of an approved farm carries the DOMAĆE mark (Article 20 of the Terms of Use) and leads to the farm's profile. It carries the mark as long as the farm is approved and as long as the person who posted the listing is a farm member.
+(2) A listing posted on behalf of an approved farm carries the DOMAĆE mark (Article 20 of the Terms of Use) and leads to the farm's profile. It carries the mark as long as the farm is approved and as long as the person who posted the listing is a farm member. A listing offering an alcoholic beverage, within the meaning of the Terms of Use, does not carry the DOMAĆE mark.
 
 (3) The update of the POEN ledger on account of an exchange under a listing on behalf of a farm is made in the record of the member who posted the listing.
 

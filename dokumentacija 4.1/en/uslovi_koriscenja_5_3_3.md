@@ -170,7 +170,7 @@ An adult user may hold the status of a Kolo candidate, a Kolo guest, a Kolo memb
 
 (1) For the first listing in which they offer a good or a service and which meets the content minimum, a contribution is recorded for the user under the conditions set out in Article 38 of the Rulebook. The listing is published immediately, while the contribution is recorded when the Foundation approves the listing; this applies to every user, regardless of whether they are in the Kolo.
 
-(2) The Foundation decides on approval within a reasonable period, by checking that the listing meets the content minimum, that it represents a genuine offer of a good or a service, and that it does not offer a prohibited good or service (Article 23). The Foundation does not approve a listing offering a prohibited good or service, but removes it, stating the reason.
+(2) The Foundation decides on approval within a reasonable period, by checking that the listing meets the content minimum, that it represents a genuine offer of a good or a service, that it does not offer a prohibited good or service (Article 23) and that it does not offer an alcoholic beverage (Article 22 paragraph 5). The Foundation does not assess, when approving, whether the offeror complies with special regulations (Article 22 paragraph 4). The Foundation does not approve a listing offering a prohibited good or service, but removes it, stating the reason. The Foundation does not approve a listing offering an alcoholic beverage, and the listing remains published (paragraph 3).
 
 (3) If the contribution is not approved, the user is notified with a statement of reasons; the listing is not thereby removed, and the contribution is considered again on account of a supplemented or new listing of the same user.
 
@@ -180,7 +180,7 @@ An adult user may hold the status of a Kolo candidate, a Kolo guest, a Kolo memb
 
 (1) An adult user may register a farm, under the conditions of the Rulebook on Farms. Registration is free of charge.
 
-(2) A listing that a member posts on behalf of an approved farm carries the DOMAĆE mark. The mark indicates only that the listing has been posted on behalf of a farm that has joined the system. The Foundation does not check or guarantee the origin, quality, or safety of the good offered; the user who posted the listing is responsible for them.
+(2) A listing that a member posts on behalf of an approved farm carries the DOMAĆE mark. The mark indicates only that the listing has been posted on behalf of a farm that has joined the system. The Foundation does not check or guarantee the origin, quality, or safety of the good offered; the user who posted the listing is responsible for them. A listing offering an alcoholic beverage does not carry the DOMAĆE mark (Article 22 paragraph 5).
 
 ### Article 21 — Determining the amount in a listing
 
@@ -192,13 +192,27 @@ An adult user may hold the status of a Kolo candidate, a Kolo guest, a Kolo memb
 
 (4) Users freely determine the amount for the goods and services they offer. The Platform does not establish, limit, or control amounts.
 
-### Article 22 — Posting rules
+### Article 22 — Posting rules and goods under a special regime
 
 (1) A user who posts an offer or request must provide an accurate and clear description of the good or service, the amount in POEN at which they are genuinely prepared to exchange, and all terms relevant to the exchange.
 
 (2) The user may not post content that is false, misleading, or that misrepresents the nature, quality, or quantity of the good or service.
 
 (3) A user who offers a good or a service is responsible for complying with the regulations that apply to that good or service, including regulations on business registration, on production and trade, on food safety, and tax regulations. Those regulations apply also where the exchange is arranged through the Platform. Recording POEN on account of an exchange neither determines nor changes the tax, accounting, or other public-law qualification of the transaction between users. A user who offers a good or a service within an activity on account of which they are obliged to issue an invoice, a fiscal receipt, or another document is obliged to issue it regardless of whether the exchange has been recorded in POEN. The Foundation does not check or confirm compliance with those requirements and bears no liability for it.
+
+(4) A good or a service whose trade is permitted, but conditioned or restricted by special regulations (hereinafter: a good under a special regime), such as an alcoholic beverage, is not a prohibited good or service under Article 23. A user who offers it is obliged to meet the requirements that those regulations set for its production, trade and advertising, including entry in the prescribed registers, labelling, excise stamps and the prohibition of provision to minors. The Foundation does not check, when a listing is posted or approved, whether the offeror meets those requirements.
+
+(5) An alcoholic beverage, within the meaning of these Terms, is rakija, wine, beer, liqueur and any other beverage that is produced or offered as an alcoholic beverage, regardless of who produced it and in what quantity it is offered. When the Foundation establishes that a listing offers an alcoholic beverage, it marks the listing as such and notifies the user; the mark does not change the content of the listing. A listing offering an alcoholic beverage is published like any other listing, but no contribution for a first listing is recorded on account of it (Article 19), it is not counted among the listings accompanying a farm registration, and it does not carry the DOMAĆE mark (Article 20). The law governing advertising restricts the advertising of alcoholic beverages, and for beverages with 20% alcohol or more permits it only in the cases it expressly provides for; the user who posted the listing is responsible for the listing and for its compliance with that law.
+
+(6) Whether the offeror of a good under a special regime complies with special regulations is assessed by the competent authority, not by the Foundation. The Foundation removes a listing offering such a good on account of a breach of special regulations only:
+
+1) at the request of the competent authority;
+
+2) where a breach of regulations is evident from the listing itself, in particular where the good is offered to minors;
+
+3) where the good is presented in the listing under another name or is disguised (paragraph 2).
+
+(7) A listing report claiming only that the offeror is not entered in the prescribed register, or that they do not comply with special regulations, is not grounds for removing the listing; the Foundation refers the person reporting to the competent authority. This does not exclude the removal of a listing for other reasons established by these Terms.
 
 ### Article 23 — Prohibited goods and services
 
@@ -208,9 +222,7 @@ An adult user may hold the status of a Kolo candidate, a Kolo guest, a Kolo memb
 
 (3) A minor user is prohibited from offering or acquiring goods whose provision to minors is prohibited or restricted by law, in particular alcoholic beverages, tobacco and related products, including electronic cigarettes and liquids for them, energy drinks, medicines and food supplements, pyrotechnic articles, and sharp objects. The prohibition applies regardless of parental consent and regardless of whether the exchange was arranged through a listing on the Platform or in another way.
 
-(4) For goods whose trade is permitted but restricted by special regulations, a user offering them is obliged to observe those restrictions, including the prohibition of provision to minors and restrictions on advertising.
-
-(5) The list of prohibited categories is not exhaustive. The Foundation may remove a publication that it determines to be in breach of the law, these Terms, or the Rulebook, and notifies the user of the removal, stating the reason.
+(4) The list of prohibited categories is not exhaustive. The Foundation may remove a publication that it determines to be in breach of the law, these Terms, or the Rulebook, and notifies the user of the removal, stating the reason; for goods under a special regime, Article 22 paragraph 6 applies.
 
 ### Article 24 — Execution of an exchange
 

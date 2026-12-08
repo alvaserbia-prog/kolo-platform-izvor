@@ -170,7 +170,7 @@ A nagykorú felhasználó jogállása lehet Kolo-jelölt, Kolo-vendég, Kolo-tag
 
 (1) Az első olyan hirdetésért, amellyel javat vagy szolgáltatást kínál, és amely megfelel a tartalmi minimumnak, a felhasználó hozzájárulását a Szabályzat 38. cikkében foglalt feltételek szerint nyilvántartásba veszik. A hirdetés azonnal megjelenik, a hozzájárulás pedig akkor kerül nyilvántartásba, amikor az Alapítvány jóváhagyja a hirdetést; ez minden felhasználóra vonatkozik, függetlenül attól, hogy a Kolóban van-e.
 
-(2) Az Alapítvány a jóváhagyásról ésszerű határidőn belül dönt, annak ellenőrzésével, hogy a hirdetés megfelel-e a tartalmi minimumnak, valódi áru- vagy szolgáltatásajánlatot jelent-e, és nem kínál-e tiltott javat vagy szolgáltatást (23. cikk). A tiltott javat vagy szolgáltatást kínáló hirdetést az Alapítvány nem hagyja jóvá, hanem az indok megjelölésével eltávolítja.
+(2) Az Alapítvány a jóváhagyásról ésszerű határidőn belül dönt, annak ellenőrzésével, hogy a hirdetés megfelel-e a tartalmi minimumnak, valódi áru- vagy szolgáltatásajánlatot jelent-e, nem kínál-e tiltott javat vagy szolgáltatást (23. cikk), és nem kínálnak-e vele alkoholos italt (22. cikk (5) bekezdés). Azt, hogy az ajánlattevő megfelel-e a külön jogszabályoknak, az Alapítvány a jóváhagyáskor nem vizsgálja (22. cikk (4) bekezdés). A tiltott javat vagy szolgáltatást kínáló hirdetést az Alapítvány nem hagyja jóvá, hanem az indok megjelölésével eltávolítja. Az alkoholos italt kínáló hirdetést az Alapítvány nem hagyja jóvá, a hirdetés azonban közzétéve marad ((3) bekezdés).
 
 (3) Ha a hozzájárulást nem hagyják jóvá, a felhasználót az indok megjelölésével értesítik; a hirdetést ezzel nem távolítják el, a hozzájárulást pedig ugyanazon felhasználó kiegészített vagy új hirdetése kapcsán ismét megvizsgálják.
 
@@ -180,7 +180,7 @@ A nagykorú felhasználó jogállása lehet Kolo-jelölt, Kolo-vendég, Kolo-tag
 
 (1) Nagykorú felhasználó a gazdaságokról szóló szabályzatban foglalt feltételek szerint bejelenthet gazdaságot. A bejelentés ingyenes.
 
-(2) Az a hirdetés, amelyet a tag a jóváhagyott gazdaság nevében tesz közzé, a DOMAĆE jelölést viseli. A jelölés csupán azt jelzi, hogy a hirdetést a rendszerhez csatlakozott gazdaság nevében tették közzé. Az Alapítvány nem ellenőrzi és nem szavatolja a felkínált jószág eredetét, minőségét és biztonságosságát; ezekért a hirdetést közzétevő felhasználó felel.
+(2) Az a hirdetés, amelyet a tag a jóváhagyott gazdaság nevében tesz közzé, a DOMAĆE jelölést viseli. A jelölés csupán azt jelzi, hogy a hirdetést a rendszerhez csatlakozott gazdaság nevében tették közzé. Az Alapítvány nem ellenőrzi és nem szavatolja a felkínált jószág eredetét, minőségét és biztonságosságát; ezekért a hirdetést közzétevő felhasználó felel. Az alkoholos italt kínáló hirdetés nem viseli a DOMAĆE jelölést (22. cikk (5) bekezdés).
 
 ### 21. cikk — Az összeg meghatározása a hirdetésben
 
@@ -192,13 +192,27 @@ A nagykorú felhasználó jogállása lehet Kolo-jelölt, Kolo-vendég, Kolo-tag
 
 (4) A felhasználók szabadon határozzák meg az általuk kínált javakért és szolgáltatásokért járó összeget. A Platform az összegeket nem határozza meg, nem korlátozza és nem ellenőrzi.
 
-### 22. cikk — A közzététel szabályai
+### 22. cikk — A közzététel szabályai és a külön szabályozás alá eső javak
 
 (1) Az a felhasználó, aki ajánlatot vagy keresletet tesz közzé, köteles a jószág vagy szolgáltatás pontos és világos leírását, a POEN-ben kifejezett azon összeget, amelyért ténylegesen kész cserélni, és a csere szempontjából lényeges valamennyi feltételt megadni.
 
 (2) A felhasználó nem tehet közzé olyan tartalmat, amely hamis, megtévesztő, vagy amely a jószág vagy szolgáltatás jellegét, minőségét vagy mennyiségét tévesen mutatja be.
 
 (3) Az a felhasználó, aki javat vagy szolgáltatást kínál, felel az arra a javra vagy szolgáltatásra vonatkozó jogszabályok betartásáért, ideértve a tevékenység bejegyzésére, az előállításra és forgalmazásra, az élelmiszer-biztonságra vonatkozó és az adójogszabályokat. Ezek a jogszabályok akkor is érvényesek, ha a cserét a Platformon keresztül egyeztetik. A POEN csere alkalmából történő nyilvántartásba vétele nem határozza meg és nem változtatja meg a felhasználók közötti ügylet adójogi, számviteli vagy egyéb közjogi minősítését. Az a felhasználó, aki javat vagy szolgáltatást olyan tevékenység keretében kínál, amely miatt számla, nyugta vagy más bizonylat kiállítására köteles, azt attól függetlenül köteles kiállítani, hogy a cserét POEN-ben nyilvántartásba vették-e. Az Alapítvány e feltételek teljesülését nem ellenőrzi, nem igazolja, és azért nem felel.
+
+(4) Az a jószág, amelynek forgalma megengedett, de azt külön jogszabályok feltételekhez kötik vagy korlátozzák (a továbbiakban: külön szabályozás alá eső jószág), így például az alkoholos ital, nem tartozik a 23. cikk szerinti tiltott javak és szolgáltatások közé. Az azt kínáló felhasználó köteles teljesíteni azokat a feltételeket, amelyeket ezek a jogszabályok az előállítására, forgalmazására és reklámozására előírnak, ideértve az előírt nyilvántartásokba való bejegyzést, a termékjelölést, a jövedéki zárjegyeket és a kiskorúak részére történő átadás tilalmát. Az Alapítvány a hirdetés közzétételekor és jóváhagyásakor nem ellenőrzi, hogy az ajánlattevő e feltételeket teljesíti-e.
+
+(5) A jelen Feltételek értelmében alkoholos ital a pálinka, a bor, a sör, a likőr és minden más ital, amelyet alkoholos italként állítanak elő vagy kínálnak, függetlenül attól, hogy ki állította elő, és milyen mennyiségben kínálják. Ha az Alapítvány megállapítja, hogy a hirdetés alkoholos italt kínál, a hirdetést ekként megjelöli, és erről értesíti a felhasználót; a jelölés a hirdetés tartalmát nem változtatja meg. Az alkoholos italt kínáló hirdetés ugyanúgy közzétételre kerül, mint bármely más hirdetés, de arra tekintettel nem kerül nyilvántartásba az első hirdetésért járó hozzájárulás (19. cikk), nem számít bele a gazdaság bejelentéséhez csatolt hirdetésekbe, és nem viseli a DOMAĆE jelölést (20. cikk). A reklámozást szabályozó törvény korlátozza az alkoholos italok reklámozását, a 20% vagy annál magasabb alkoholtartalmú italok esetében pedig csak az általa kifejezetten előírt esetekben engedi meg; a hirdetésért és annak e törvénnyel való összhangjáért az azt közzétevő felhasználó felel.
+
+(6) Azt, hogy a külön szabályozás alá eső jószág ajánlattevője megfelel-e a külön jogszabályoknak, az illetékes hatóság ítéli meg, nem az Alapítvány. A külön jogszabályok megsértése miatt az Alapítvány az ilyen jószágot kínáló hirdetést csak akkor távolítja el, ha:
+
+1) azt az illetékes hatóság kéri;
+
+2) magából a hirdetésből nyilvánvalóan kitűnik a jogszabálysértés, különösen, ha a jószágot kiskorúaknak kínálják;
+
+3) a jószágot a hirdetésben más néven vagy leplezve mutatják be ((2) bekezdés).
+
+(7) Az a hirdetésbejelentés, amely csupán azt állítja, hogy az ajánlattevő nem szerepel az előírt nyilvántartásban, illetve nem felel meg a külön jogszabályoknak, nem ad alapot a hirdetés eltávolítására; az Alapítvány a bejelentőt az illetékes hatósághoz irányítja. Ez nem zárja ki a hirdetésnek a jelen Feltételekben megállapított más okokból történő eltávolítását.
 
 ### 23. cikk — Tiltott javak és szolgáltatások
 
@@ -208,9 +222,7 @@ A nagykorú felhasználó jogállása lehet Kolo-jelölt, Kolo-vendég, Kolo-tag
 
 (3) Tilos, hogy a kiskorú felhasználó olyan javakat kínáljon vagy szerezzen be, amelyek kiskorúak részére történő átadását jogszabály tiltja vagy korlátozza, különösen alkoholtartalmú italokat, dohánytermékeket és hasonló termékeket, ideértve az elektronikus cigarettát és a hozzá való folyadékokat, energiaitalokat, gyógyszereket és étrend-kiegészítőket, pirotechnikai termékeket és éles tárgyakat. A tilalom a szülői hozzájárulástól függetlenül érvényes, és attól függetlenül is, hogy a cserét a Platformon közzétett hirdetés útján vagy más módon egyeztették.
 
-(4) Olyan javak esetében, amelyek forgalma megengedett, de külön jogszabályok korlátozzák, az azokat kínáló felhasználó köteles e korlátozásokat betartani, ideértve a kiskorúak részére történő átadás tilalmát és a reklámozás korlátozásait.
-
-(5) A tiltott kategóriák felsorolása nem kimerítő. Az Alapítvány eltávolíthatja azt a bejegyzést, amelyről megállapítja, hogy sérti a jogszabályt, a jelen Feltételeket vagy a Szabályzatot, és az eltávolításról az indok megjelölésével értesíti a felhasználót.
+(4) A tiltott kategóriák felsorolása nem kimerítő. Az Alapítvány eltávolíthatja azt a bejegyzést, amelyről megállapítja, hogy sérti a jogszabályt, a jelen Feltételeket vagy a Szabályzatot, és az eltávolításról az indok megjelölésével értesíti a felhasználót; a külön szabályozás alá eső javakra a 22. cikk (6) bekezdése az irányadó.
 
 ### 24. cikk — A csere teljesítése
 

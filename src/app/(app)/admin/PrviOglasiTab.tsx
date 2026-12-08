@@ -112,6 +112,24 @@ export default function PrviOglasiTab({ onDone }: { onDone?: () => void }) {
     }
   }
 
+  /** Oglasom se nudi alkoholno piće: oglas ostaje, doprinos se ne evidentira (Uslovi čl. 19 st. 2). */
+  async function oznaciAlkohol(oglasId: string, doprinosId: string) {
+    if (!(await potvrdi({ poruka: ta("alkohol_potvrda"), dugme: ta("alkohol_oznaci") }))) return;
+    setRadiId(doprinosId);
+    setGreska("");
+    try {
+      const res = await fetch(`/api/admin/pijaca/${oglasId}/alkoholno-pice`, { method: "POST" });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) setGreska(data.error ?? ta("alkohol_greska"));
+      else {
+        await ucitaj();
+        onDone?.();
+      }
+    } finally {
+      setRadiId(null);
+    }
+  }
+
   async function odbij(id: string) {
     if (!razlog.trim()) {
       setGreska("Razlog je obavezan — šalje se korisniku.");
@@ -291,6 +309,15 @@ export default function PrviOglasiTab({ onDone }: { onDone?: () => void }) {
                       >
                         Odbij
                       </button>
+                      {s.oglas && (
+                        <button
+                          onClick={() => void oznaciAlkohol(s.oglas!.id, s.id)}
+                          disabled={radiId === s.id}
+                          className={klaseDugmeta({ varijanta: "sekundarno", velicina: "sm" })}
+                        >
+                          {ta("alkohol_oznaci")}
+                        </button>
+                      )}
                       {s.oglas && (
                         <Link
                           href={izAdmina(`/pijaca/${s.oglas.id}`)}

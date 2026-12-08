@@ -354,7 +354,7 @@ A megerősített végrehajtásért a Protokoll az előre közzétett, a napi kor
 
 ## Első hirdetés
 
-Az első hirdetés, amellyel a felhasználó jószágot vagy szolgáltatást kínál, ha megfelel a tartalmi minimumnak és valódi ajánlatot jelent, személyenként egyszer hoz hozzájárulást, a Kolo-jelölt számára is. A hirdetés azonnal megjelenik, a hozzájárulást pedig akkor veszik nyilvántartásba, amikor az Alapítvány jóváhagyja. A csatorna azért létezik, mert az első hirdetés a felhasználó első lépése a platformon: ezzel mutatja meg jó szándékát, hogy személyes képességeit (árut, szolgáltatásokat vagy tudást) megnyissa a közösség felé.
+Az első hirdetés, amellyel a felhasználó jószágot vagy szolgáltatást kínál, ha megfelel a tartalmi minimumnak és valódi ajánlatot jelent, személyenként egyszer hoz hozzájárulást, a Kolo-jelölt számára is. A hirdetés azonnal megjelenik, a hozzájárulást pedig akkor veszik nyilvántartásba, amikor az Alapítvány jóváhagyja. Az alkoholos italt kínáló hirdetés ugyanúgy megjelenik, mint bármely más, de hozzájárulást nem hoz: az Alapítvány az ilyen hirdetés számára csupán a közzététel helye, az előállításra, a forgalmazásra, a jövedéki adóra és a reklámozásra vonatkozó jogszabályokért pedig az felel, aki kínálja. A csatorna azért létezik, mert az első hirdetés a felhasználó első lépése a platformon: ezzel mutatja meg jó szándékát, hogy személyes képességeit (árut, szolgáltatásokat vagy tudást) megnyissa a közösség felé.
 
 ## Gazdaságok
 
@@ -364,7 +364,7 @@ A gazdaság nem felhasználó, és nincs bejegyzése a Protokollban. A hozzájá
 
 A gazdaság és a szövetkezet nem ugyanaz: a gazdaság termelő család, a szövetkezet pedig a település közössége. A gazdaság részvételéhez nincs szükség szövetkezetre, a gazdaság tagja pedig szövetkezeti tag is lehet.
 
-A jóváhagyott gazdaság nevében feladott hirdetések DOMAĆE jelölést viselnek, amelyet levezetnek, nem odaítélnek: csak azt jelzi, hogy a hirdetést a rendszerhez csatlakozott gazdaság nevében adták fel, az Alapítvány pedig nem vállal kezességet a jószág eredetéért, minőségéért és biztonságosságáért.
+A jóváhagyott gazdaság nevében feladott hirdetések DOMAĆE jelölést viselnek, amelyet levezetnek, nem odaítélnek: csak azt jelzi, hogy a hirdetést a rendszerhez csatlakozott gazdaság nevében adták fel, az Alapítvány pedig nem vállal kezességet a jószág eredetéért, minőségéért és biztonságosságáért. Az alkoholos italt kínáló hirdetés nem viseli a jelölést, és nem számít bele a gazdaság bejelentéséhez csatolt hirdetésekbe.
 
 ## Szövetkezetek
 

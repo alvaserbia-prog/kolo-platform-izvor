@@ -354,7 +354,7 @@ Za potvrđeno izvršenje Protokol evidentira unaprijed objavljen predloženi POE
 
 ## Prvi oglas
 
-Prvi oglas kojim korisnik nudi dobro, ako ispunjava sadržajni minimum i predstavlja stvarnu ponudu, nosi doprinos jednom po osobi, i za kandidata Kola. Oglas se objavljuje odmah, a doprinos se evidentira kad ga Zaklada odobri. Kanal postoji zato što je prvi oglas prvi korak korisnika na platformi: njime pokazuje dobru namjeru da svoje osobne kapacitete (robu, usluge ili znanje) otvori prema zajednici.
+Prvi oglas kojim korisnik nudi dobro, ako ispunjava sadržajni minimum i predstavlja stvarnu ponudu, nosi doprinos jednom po osobi, i za kandidata Kola. Oglas se objavljuje odmah, a doprinos se evidentira kad ga Zaklada odobri. Oglas kojim se nudi alkoholno piće objavljuje se kao i svaki drugi, ali doprinos ne nosi: Zaklada je za takav oglas samo mjesto objave, a za propise o proizvodnji, prometu, trošarini i oglašavanju odgovara onaj tko nudi. Kanal postoji zato što je prvi oglas prvi korak korisnika na platformi: njime pokazuje dobru namjeru da svoje osobne kapacitete (robu, usluge ili znanje) otvori prema zajednici.
 
 ## Gospodarstva
 
@@ -364,7 +364,7 @@ Gospodarstvo nije korisnik i nema zapis u Protokolu. Doprinos se bilježi člano
 
 Gospodarstvo i zadruga nisu ista stvar: gospodarstvo je obitelj koja proizvodi, a zadruga zajednica mjesta. Za sudjelovanje gospodarstva zadruga nije potrebna, a član gospodarstva može biti i zadrugar.
 
-Oglasi u ime odobrenog gospodarstva nose oznaku DOMAĆE, koja se izvodi, ne dodjeljuje: označava samo da je oglas postavljen u ime gospodarstva koje je pristupilo sustavu, a Zaklada ne jamči podrijetlo, kvalitetu ni sigurnost dobra.
+Oglasi u ime odobrenog gospodarstva nose oznaku DOMAĆE, koja se izvodi, ne dodjeljuje: označava samo da je oglas postavljen u ime gospodarstva koje je pristupilo sustavu, a Zaklada ne jamči podrijetlo, kvalitetu ni sigurnost dobra. Oglas kojim se nudi alkoholno piće oznaku ne nosi i ne računa se u oglase uz prijavu gospodarstva.
 
 ## Zadruge
 

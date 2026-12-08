@@ -1435,7 +1435,7 @@
     "otvoriDokument": "Otvori dokument →",
     "uslovi": {
       "naslov": "Uslovi korišćenja KOLO platforme",
-      "ver": "5.3.2"
+      "ver": "5.3.3"
     },
     "privatnost": {
       "naslov": "Politika privatnosti KOLO platforme",
@@ -1459,11 +1459,11 @@
     },
     "whitepaper": {
       "naslov": "KOLO Whitepaper",
-      "ver": "5.3.2"
+      "ver": "5.3.3"
     },
     "pravilnik": {
       "naslov": "Pravilnici KOLO sistema",
-      "ver": "5.3.2",
+      "ver": "5.3.3",
       "sviPravilnici": "← Svi pravilnici",
       "pravilnici": "Pravilnici"
     },
@@ -1484,7 +1484,7 @@
       "odluke": "Odluke Fondacije"
     },
     "meta_uslovi_title": "Uslovi korišćenja · KOLO",
-    "meta_uslovi_desc": "Uslovi korišćenja KOLO platforme, verzija 5.3.2",
+    "meta_uslovi_desc": "Uslovi korišćenja KOLO platforme, verzija 5.3.3",
     "meta_privatnost_title": "Politika privatnosti · KOLO",
     "meta_privatnost_desc": "Politika privatnosti KOLO platforme, verzija 5.3.2",
     "meta_statut_title": "Statut KOLO Fondacije · KOLO",
@@ -1496,9 +1496,9 @@
     "meta_rizici_title": "Izjava o prihvatanju rizika · KOLO",
     "meta_rizici_desc": "Izjava o prihvatanju rizika učešća u KOLO sistemu, verzija 5.3.2",
     "meta_whitepaper_title": "Whitepaper · KOLO",
-    "meta_whitepaper_desc": "KOLO Whitepaper, verzija 5.3.2",
+    "meta_whitepaper_desc": "KOLO Whitepaper, verzija 5.3.3",
     "meta_pravilnik_title": "Pravilnici KOLO sistema · KOLO",
-    "meta_pravilnik_desc": "Indeks pravilnika KOLO sistema, verzija 5.3.2",
+    "meta_pravilnik_desc": "Indeks pravilnika KOLO sistema, verzija 5.3.3",
     "rb": {
       "kolo-sistem": {
         "naziv": "Pravilnik o KOLO sistemu",
@@ -2447,7 +2447,7 @@
     "dobra_vrsta_usluga": "Usluga",
     "dobra_opis_label": "Tačan opis dobra",
     "dobra_opis_primer": "npr. šišanje, muško; ili hleb beli, 500 g",
-    "dobra_iskljuceno": "Vaučer ne može biti za duvan i e-cigarete, jaka alkoholna pića, lekove, novac ni bonove i kartice koji se mogu zameniti za novac, kao ni za ono što je zabranjeno i na Pijaci (Pravilnik o pokroviteljstvu i donacijama čl. 30).",
+    "dobra_iskljuceno": "Vaučer ne može biti za duvan i e-cigarete, alkoholna pića, lekove, novac ni bonove i kartice koji se mogu zameniti za novac, kao ni za ono što je zabranjeno i na Pijaci (Pravilnik o pokroviteljstvu i donacijama čl. 30).",
     "dobra_broj_label": "Broj vaučera",
     "dobra_cena_label": "Cena po jedinici koju primenjuješ u prometu (RSD)",
     "dobra_mesto_label": "Mesto predaje, odnosno pružanja",
@@ -4000,7 +4000,12 @@
     "negativan_isto_mesto": "isto mesto",
     "negativan_prenesi": "Utvrdi isto lice i prenesi na {novi}",
     "negativan_prenesi_prompt": "Utvrđuješ da je „{novi}“ nalog istog lica kao prestali nalog „{prestali}“. Negativan zapis ({poen} POEN) prenosi se na „{novi}“ i zapis tog naloga sme u minus (Pravilnik čl. 17 st. 2 t. 12); lice se obaveštava, a sačuvani podaci se brišu. Na odluku je dozvoljen prigovor u roku od 15 dana. Obrazloženje (saopštava se licu):",
-    "zabranjeno_dobro_podsetnik": "Pri odobrenju proveri i da oglas ne nudi zabranjeno dobro (Uslovi čl. 23). Takav oglas se ne odobrava, nego uklanja u tabu Pijaca, uz razlog.",
+    "zabranjeno_dobro_podsetnik": "Pri odobrenju proveri i da oglas ne nudi zabranjeno dobro (Uslovi čl. 23). Takav oglas se ne odobrava, nego uklanja u tabu Pijaca, uz razlog. Oglas kojim se nudi alkoholno piće (rakija, vino, pivo, liker) se ne uklanja i ne menja: označi ga dugmetom „Alkoholno piće“ — ostaje na Pijaci, ali ne nosi doprinos za prvi oglas, ne računa se u tri oglasa gazdinstva i ne nosi DOMAĆE, a korisnik dobija obaveštenje o posebnim propisima (Uslovi čl. 22 st. 5). Da li je ponuđač registrovan ne proveravaš. Oglas maloletnog korisnika kojim se nudi alkoholno piće se ne označava, nego uklanja (Uslovi čl. 23 st. 3).",
+    "alkohol_oznaci": "Alkoholno piće",
+    "alkohol_oznacen": "alkoholno piće, ne računa se",
+    "alkohol_potvrda": "Označiti da se ovim oglasom nudi alkoholno piće? Oglas ostaje na Pijaci i ne menja se, zabeležen doprinos za prvi oglas se briše, a korisnik dobija obaveštenje o posebnim propisima i o tome da rizik po njima snosi sam. Doprinos se razmatra povodom njegovog drugog oglasa.",
+    "alkohol_greska": "Označavanje nije uspelo.",
+    "prijava_posebni_rezim": "Dobro posebnog režima (na primer alkoholno piće) nije zabranjeno dobro. Takav oglas uklanjaš samo: na zahtev nadležnog organa, kad iz samog oglasa očigledno proizlazi povreda propisa (na primer, nudi se maloletnima) ili kad je dobro prikazano pod drugim imenom (Uslovi čl. 22 st. 6). Prijava koja tvrdi samo da ponuđač nije registrovan nije osnov za uklanjanje: podnosioca uputi na nadležni organ (čl. 22 st. 7).",
     "novi_oglas_procena_obima_label": "Procena obima rada",
     "novi_oglas_procena_obima_placeholder": "Šta sve zadatak obuhvata i koliko posla traži — opisno, ne sati × iznos",
     "novi_oglas_opis_celine_label": "Šta je jedna celina",
@@ -4407,6 +4412,8 @@
     "doprinos_sadrzaju_tekst": "Za oglas kojim nudiš dobro evidentiran ti je doprinos sadržaju platforme, {iznos} POEN (Pravilnik čl. 38).",
     "doprinos_na_cekanju_naslov": "Prvi oglas čeka odobrenje",
     "doprinos_na_cekanju_tekst": "Korisnik „{pseudonim}“ objavio je prvi oglas. Doprinos za prvi oglas čeka odobrenje u tabu Prvi oglasi.",
+    "oglas_alkoholno_pice_naslov": "Oglas alkoholnog pića: posebni propisi",
+    "oglas_alkoholno_pice_tekst": "Fondacija je tvoj oglas označila kao ponudu alkoholnog pića. Za proizvodnju, promet i oglašavanje alkoholnih pića važe posebni propisi: upis proizvođača u registar, akciza i akcizna markica, deklaracija i ograničenje oglašavanja. Ako ih ne ispunjavaš, izlažeš se riziku po tim propisima i za to odgovaraš sam. Fondacija ne proverava da li ih ispunjavaš i u to ne ulazi. Oglas ostaje na Pijaci, ali ne nosi doprinos za prvi oglas, ne računa se u oglase gazdinstva i ne nosi oznaku DOMAĆE.",
     "doprinos_odbijen_naslov": "Doprinos za prvi oglas nije odobren",
     "doprinos_odbijen_tekst": "Doprinos sadržaju platforme za tvoj oglas nije odobren. Razlog: {razlog} Oglas ostaje na Pijaci. Kad ga dopuniš ili objaviš bolji, doprinos se ponovo razmatra.",
     "nadoknada_naslov": "Nastala je nadoknada na tvom zapisu",

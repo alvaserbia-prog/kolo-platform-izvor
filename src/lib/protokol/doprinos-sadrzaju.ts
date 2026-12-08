@@ -46,7 +46,7 @@ import { logAdminAkcija } from "@/lib/audit";
 import { obavesti } from "@/lib/notifikacije";
 import { posaljiAdminAlert } from "@/lib/adminAlert";
 import { DoprinosOkidac, DoprinosStatus, TransactionType } from "@/generated/prisma/client";
-import { IZNOS, oglasIspunjavaMinimum, type OglasMinimum } from "@/lib/doprinos-pravila";
+import { IZNOS, oglasNosiDoprinos, type OglasZaDoprinos } from "@/lib/doprinos-pravila";
 import { probajEvidentiratiPotvrde } from "./potvrda-poen";
 
 // Čista pravila (iznos, sadržinski minimum, ko sme da objavi/pošalje) žive u
@@ -80,10 +80,12 @@ export * from "@/lib/doprinos-pravila";
  */
 export async function zabeleziDoprinos(
   userId: string,
-  oglas: OglasMinimum & { id: string },
+  oglas: OglasZaDoprinos & { id: string },
 ): Promise<boolean> {
   if (oglas.tip !== "PONUDA") return false;
-  if (!oglasIspunjavaMinimum(oglas).ok) return false;
+  // Minimum i alkoholno piće (Uslovi čl. 22 st. 5, set 5.3.3): oglas alkohola se ne
+  // beleži, pa kanal ostaje slobodan za drugi oglas istog korisnika.
+  if (!oglasNosiDoprinos(oglas).ok) return false;
 
   // 🔴 Pravilnik o učešću dece, čl. 33 st. 1: kanali doprinosa sadržaju i doprinosa razmeni se na
   // maloletne korisnike NE primenjuju. Bez ovoga bi prvi oglas svakog deteta emitovao
@@ -183,11 +185,18 @@ export async function odobriDoprinos(
 ): Promise<{ ok: boolean; greska?: string }> {
   const d = await prisma.doprinosSadrzaju.findUnique({
     where: { id: doprinosId },
-    select: { userId: true, status: true },
+    select: { userId: true, status: true, oglas: { select: { alkoholnoPice: true } } },
   });
   if (!d) return { ok: false, greska: "Doprinos ne postoji." };
   if (d.status !== DoprinosStatus.ZABELEZEN)
     return { ok: false, greska: "Doprinos više ne čeka odobrenje." };
+  // 🔴 Uslovi čl. 19 st. 2 (set 5.3.3): oglas kojim se nudi alkoholno piće Fondacija ne
+  // odobrava — oglas ostaje objavljen, a doprinos se razmatra povodom drugog oglasa.
+  if (d.oglas?.alkoholnoPice)
+    return {
+      ok: false,
+      greska: "Oglasom se nudi alkoholno piće — doprinos za prvi oglas se ne evidentira (Uslovi čl. 22 st. 5).",
+    };
 
   const uspeh = await probajEvidentirati(d.userId, DoprinosOkidac.ODOBRENJE, adminId);
   if (!uspeh) return { ok: false, greska: "Evidentiranje nije uspelo — pokušaj ponovo." };
@@ -243,6 +252,87 @@ export async function odbijDoprinos(
   } catch (e) {
     // Odbijanje je već upisano; neuspelo javljanje ga ne poništava.
     console.error("[doprinos-sadrzaju] obaveštenje o odbijanju nije poslato", { doprinosId, e });
+  }
+  return { ok: true };
+}
+
+/**
+ * Oglas je označen kao ponuda alkoholnog pića (Uslovi čl. 22 st. 5, set 5.3.3) — označava
+ * ga SAMO Fondacija, pri pregledu. Zabeležen doprinos povodom
+ * tog oglasa se BRIŠE, kao pri odbijanju: oglas ostaje objavljen, a kanal ostaje
+ * slobodan, pa se doprinos razmatra povodom drugog oglasa istog korisnika (Uslovi
+ * čl. 19 st. 2–3; Pravilnik čl. 38 st. 1). 🔴 Evidentiran doprinos se NE dira —
+ * istorija se ne prepravlja (pravilo 6), pa ni zatečeni doprinosi za oglase rakije.
+ *
+ * Vraća `userId` čiji je zabeleženi doprinos obrisan, ili `null`. Ne javlja ništa —
+ * obaveštenje šalje `oznaciAlkoholnoPiceOdFondacije`.
+ */
+export async function oslobodiZaAlkoholnoPice(oglasId: string): Promise<string | null> {
+  const d = await prisma.doprinosSadrzaju.findFirst({
+    where: { oglasId, status: DoprinosStatus.ZABELEZEN },
+    select: { id: true, userId: true },
+  });
+  if (!d) return null;
+  const obrisano = await prisma.doprinosSadrzaju.deleteMany({
+    where: { id: d.id, status: DoprinosStatus.ZABELEZEN },
+  });
+  return obrisano.count === 1 ? d.userId : null;
+}
+
+/**
+ * Fondacija označava oglas kao ponudu alkoholnog pića (Uslovi čl. 19 st. 2 i čl. 22 st. 5;
+ * gazdinstva čl. 7 st. 1; odluka vlasnika 08.12.2026: oglašivač samo postavlja oglas, bez
+ * kućice, a oznaku stavlja Fondacija kad otkrije da se nudi alkoholno piće). Oglas OSTAJE
+ * objavljen i njegov sadržaj se ne menja — to nije uklanjanje ni prepravka; oznaka je
+ * interni zapis o tome ŠTA se nudi: ne evidentira se doprinos za prvi oglas, oglas se ne
+ * računa u tri oglasa gazdinstva i ne nosi DOMAĆE. Zabeležen doprinos za taj oglas se
+ * briše (kanal slobodan).
+ *
+ * Oglašivač UVEK dobija obaveštenje o posebnim propisima: ako ih ne ispunjava, rizik je
+ * njegov, a Fondacija ih ne proverava i u to ne ulazi. 🔴 Fondacija oznakom ne ocenjuje da
+ * li ponuđač propise ispunjava — oznaka nije ni dozvola ni optužba.
+ *
+ * Oglas maloletnog korisnika se ne označava: alkoholno piće maloletnik ne nudi (Uslovi
+ * čl. 23 st. 3), pa se takav oglas uklanja kroz moderaciju.
+ */
+export async function oznaciAlkoholnoPiceOdFondacije(
+  oglasId: string,
+  adminId: string,
+): Promise<{ ok: boolean; greska?: string }> {
+  const oglas = await prisma.marketplaceListing.findUnique({
+    where: { id: oglasId },
+    select: { alkoholnoPice: true, tip: true, sellerId: true, seller: { select: { maloletan: true } } },
+  });
+  if (!oglas) return { ok: false, greska: "Oglas nije pronađen." };
+  if (oglas.tip !== "PONUDA") return { ok: false, greska: "Označava se samo ponuda." };
+  if (oglas.alkoholnoPice) return { ok: false, greska: "Oglas je već označen kao alkoholno piće." };
+  if (oglas.seller.maloletan)
+    return {
+      ok: false,
+      greska: "Maloletni korisnik ne nudi alkoholna pića (Uslovi korišćenja, čl. 23) — oglas se uklanja.",
+    };
+
+  await prisma.marketplaceListing.update({ where: { id: oglasId }, data: { alkoholnoPice: true } });
+  const oslobodjen = await oslobodiZaAlkoholnoPice(oglasId);
+  await logAdminAkcija(adminId, "OGLAS_ALKOHOLNO_PICE", oglasId, oslobodjen ? "zabeležen doprinos obrisan" : "");
+
+  try {
+    await obavesti(oglas.sellerId, {
+      tip: "oglas_alkoholno_pice",
+      kljuc: "notifikacije.oglas_alkoholno_pice",
+      parametri: {},
+      naslov: "Oglas alkoholnog pića: posebni propisi",
+      tekst:
+        "Fondacija je tvoj oglas označila kao ponudu alkoholnog pića. Za proizvodnju, promet i " +
+        "oglašavanje alkoholnih pića važe posebni propisi: upis proizvođača u registar, akciza i " +
+        "akcizna markica, deklaracija i ograničenje oglašavanja. Ako ih ne ispunjavaš, izlažeš se " +
+        "riziku po tim propisima i za to odgovaraš sam. Fondacija ne proverava da li ih ispunjavaš i " +
+        "u to ne ulazi. Oglas ostaje na Pijaci, ali ne nosi doprinos za prvi oglas, ne računa se u " +
+        "oglase gazdinstva i ne nosi oznaku DOMAĆE.",
+      link: "/cesto-postavljena-pitanja#porezi-legalnost",
+    });
+  } catch (e) {
+    console.error("[doprinos-sadrzaju] obaveštenje o oglasu alkoholnog pića nije poslato", { oglasId, e });
   }
   return { ok: true };
 }
@@ -321,9 +411,11 @@ export async function probajEvidentirati(
   try {
     const zabelezen = await prisma.doprinosSadrzaju.findFirst({
       where: { userId, status: DoprinosStatus.ZABELEZEN },
-      select: { id: true, iznos: true },
+      select: { id: true, iznos: true, oglas: { select: { alkoholnoPice: true } } },
     });
     if (!zabelezen) return false;
+    // 🔴 Nijedan okidač ne evidentira doprinos za oglas alkoholnog pića (set 5.3.3).
+    if (zabelezen.oglas?.alkoholnoPice) return false;
 
     const wallet = await prisma.wallet.findUnique({
       where: { userId },
@@ -448,7 +540,7 @@ export type RevizijaDoprinosa = {
  * vidi šta fali, pa se tek onda pokreće ispravka.
  *
  * Uslov „kvalifikovan oglas" se NE prepisuje u SQL nego se svaki oglas propušta
- * kroz `oglasIspunjavaMinimum` — istu funkciju po kojoj se doprinos i beleži. Da
+ * kroz `oglasNosiDoprinos` — istu funkciju po kojoj se doprinos i beleži. Da
  * je uslov napisan dvaput, revizija bi mogla da pokaže da je sve u redu upravo
  * zato što ponavlja istu grešku kao i beleženje.
  *
@@ -467,6 +559,7 @@ export async function revidirajDoprinose(): Promise<RevizijaDoprinosa> {
         category: true,
         location: true,
         images: true,
+        alkoholnoPice: true,
         seller: { select: { pseudonim: true } },
       },
     }),
@@ -489,13 +582,14 @@ export async function revidirajDoprinose(): Promise<RevizijaDoprinosa> {
   const paoNaMinimumu = new Map<string, { oglasId: string; pseudonim: string; razlog: string }>();
   for (const o of oglasi) {
     if (prviKvalifikovan.has(o.sellerId)) continue;
-    const provera = oglasIspunjavaMinimum({
+    const provera = oglasNosiDoprinos({
       tip: "PONUDA",
       title: o.title,
       description: o.description,
       category: o.category,
       location: o.location,
       images: o.images,
+      alkoholnoPice: o.alkoholnoPice,
     });
     if (provera.ok) {
       prviKvalifikovan.set(o.sellerId, { oglasId: o.id, pseudonim: o.seller.pseudonim });

@@ -68,7 +68,7 @@ export async function GET() {
         },
         oglasi: {
           where: { status: "ACTIVE", uklonjenAt: null },
-          select: { id: true, title: true, category: true, tip: true, seller: { select: { pseudonim: true } } },
+          select: { id: true, title: true, category: true, tip: true, alkoholnoPice: true, seller: { select: { pseudonim: true } } },
         },
       },
     }),

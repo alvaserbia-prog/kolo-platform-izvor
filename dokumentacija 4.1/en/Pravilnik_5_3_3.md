@@ -554,11 +554,11 @@ The accounting period lasts 24 hours, from midnight to midnight, Serbian time. A
 
 ### Article 38 — Contribution for a first listing
 
-(1) A user has a contribution of 1,000 POEN recorded for the first listing in which they offer a good or a service and which meets the content minimum established by the Terms of Use. This contribution is recorded at most once per user, regardless of the number of listings posted, and regardless of whether the user is in the Kolo.
+(1) A user has a contribution of 1,000 POEN recorded for the first listing in which they offer a good or a service and which meets the content minimum established by the Terms of Use. This contribution is recorded at most once per user, regardless of the number of listings posted, and regardless of whether the user is in the Kolo. For a listing offering an alcoholic beverage, within the meaning of the Terms of Use, no contribution is recorded; the listing remains published, and the contribution is considered on account of another listing of the same user.
 
 (2) The listing is published immediately; the contribution is noted at the moment of posting and is recorded in the Protocol when the Foundation approves the listing. Without the Foundation's approval the contribution is not recorded; a confirmation or introduction of the user into the Kolo and a re-registration in their favour are not grounds for recording.
 
-(3) By approving, the Foundation establishes that the condition is met (that the listing meets the content minimum and represents a genuine offer) and does not decide whether a contribution will be recorded for the user. An approved listing is at the same time one of the forms of contribution upon which the POEN recorded for a confirmation, or an introduction into the Kolo, is entered (Rulebook on Proof of Reality).
+(3) By approving, the Foundation establishes that the condition is met (that the listing meets the content minimum, that it represents a genuine offer and that it does not offer an alcoholic beverage) and does not decide whether a contribution will be recorded for the user. An approved listing is at the same time one of the forms of contribution upon which the POEN recorded for a confirmation, or an introduction into the Kolo, is entered (Rulebook on Proof of Reality).
 
 (4) If the listing is removed for a breach of the Terms of Use before the contribution has been recorded, the noted contribution is annulled. A contribution already recorded is not annulled by the removal of the listing.
 

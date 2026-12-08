@@ -554,11 +554,11 @@ Obračunsko razdoblje traje 24 sata, od ponoći do ponoći po vremenu u Srbiji. 
 
 ### Članak 38. — Doprinos prvim oglasom
 
-(1) Korisniku se evidentira doprinos od 1.000 POEN-a za prvi oglas kojim nudi dobro, a koji ispunjava sadržajni minimum utvrđen Uvjetima korištenja. Ovaj se doprinos evidentira najviše jednom po korisniku, neovisno o broju objavljenih oglasa, bez obzira na to je li korisnik u Kolu.
+(1) Korisniku se evidentira doprinos od 1.000 POEN-a za prvi oglas kojim nudi dobro, a koji ispunjava sadržajni minimum utvrđen Uvjetima korištenja. Ovaj se doprinos evidentira najviše jednom po korisniku, neovisno o broju objavljenih oglasa, bez obzira na to je li korisnik u Kolu. Za oglas kojim se nudi alkoholno piće, u smislu Uvjeta korištenja, doprinos se ne evidentira; oglas ostaje objavljen, a doprinos se razmatra povodom drugog oglasa istog korisnika.
 
 (2) Oglas se objavljuje odmah; doprinos se u trenutku objave bilježi, a evidentira se u Protokolu kada Zaklada odobri oglas. Bez odobrenja Zaklade doprinos se ne evidentira; potvrda ili uvođenje korisnika u Kolo i prepis u njegovu korist nisu osnova za evidentiranje.
 
-(3) Odobrenjem Zaklada utvrđuje da je uvjet ispunjen (da oglas ispunjava sadržajni minimum i da predstavlja stvarnu ponudu) i ne odlučuje o tome hoće li korisniku evidentirati doprinos. Odobren oglas ujedno je jedan od oblika doprinosa po kojima se upisuje POEN evidentiran za potvrdu, odnosno uvođenje u Kolo (Pravilnik o dokazu stvarnosti).
+(3) Odobrenjem Zaklada utvrđuje da je uvjet ispunjen (da oglas ispunjava sadržajni minimum, da predstavlja stvarnu ponudu i da se njime ne nudi alkoholno piće) i ne odlučuje o tome hoće li korisniku evidentirati doprinos. Odobren oglas ujedno je jedan od oblika doprinosa po kojima se upisuje POEN evidentiran za potvrdu, odnosno uvođenje u Kolo (Pravilnik o dokazu stvarnosti).
 
 (4) Ako oglas bude uklonjen zbog povrede Uvjeta korištenja prije nego što doprinos bude evidentiran, zabilježeni doprinos se poništava. Već evidentiran doprinos ne poništava se uklanjanjem oglasa.
 

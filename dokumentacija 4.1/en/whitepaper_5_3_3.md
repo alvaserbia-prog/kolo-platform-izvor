@@ -354,7 +354,7 @@ For a confirmed completion, the Protocol records the proposed POEN posted in adv
 
 ## First listing
 
-The first listing by which a user offers a good or a service, if it meets the content minimum and represents a genuine offer, carries a contribution once per person, also for a Kolo candidate. The listing is published immediately, and the contribution is recorded when the Foundation approves it. The channel exists because the first listing is the user's first step on the platform: by it they show good intention to open their personal capacities (goods, services or knowledge) to the community.
+The first listing by which a user offers a good or a service, if it meets the content minimum and represents a genuine offer, carries a contribution once per person, also for a Kolo candidate. The listing is published immediately, and the contribution is recorded when the Foundation approves it. A listing offering an alcoholic beverage is published like any other, but carries no contribution: for such a listing the Foundation is only the place of publication, and whoever offers it is responsible for the regulations on production, trade, excise and advertising. The channel exists because the first listing is the user's first step on the platform: by it they show good intention to open their personal capacities (goods, services or knowledge) to the community.
 
 ## Farms
 
@@ -364,7 +364,7 @@ A farm is not a user and has no record in the Protocol. The contribution is note
 
 A farm and a cooperative are not the same thing: a farm is a family that produces, and a cooperative is the community of a place. A cooperative is not needed for a farm to participate, and a farm member may also be a cooperative member.
 
-Listings on behalf of an approved farm carry the DOMAĆE mark, which is derived, not assigned: it indicates only that the listing was posted on behalf of a farm that has joined the system, and the Foundation does not guarantee the origin, quality or safety of the good.
+Listings on behalf of an approved farm carry the DOMAĆE mark, which is derived, not assigned: it indicates only that the listing was posted on behalf of a farm that has joined the system, and the Foundation does not guarantee the origin, quality or safety of the good. A listing offering an alcoholic beverage does not carry the mark and is not counted among the listings accompanying a farm registration.
 
 ## Cooperatives
 

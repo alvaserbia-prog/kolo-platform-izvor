@@ -1435,7 +1435,7 @@
     "otvoriDokument": "Dokumentum megnyitása →",
     "uslovi": {
       "naslov": "A KOLO platform felhasználási feltételei",
-      "ver": "5.3.2"
+      "ver": "5.3.3"
     },
     "privatnost": {
       "naslov": "A KOLO platform adatvédelmi szabályzata",
@@ -1459,11 +1459,11 @@
     },
     "whitepaper": {
       "naslov": "KOLO Whitepaper",
-      "ver": "5.3.2"
+      "ver": "5.3.3"
     },
     "pravilnik": {
       "naslov": "KOLO rendszer szabályzatai",
-      "ver": "5.3.2",
+      "ver": "5.3.3",
       "sviPravilnici": "← Összes szabályzat",
       "pravilnici": "Szabályzatok"
     },
@@ -1484,7 +1484,7 @@
       "odluke": "Az Alapítvány határozatai"
     },
     "meta_uslovi_title": "Felhasználási feltételek · KOLO",
-    "meta_uslovi_desc": "A KOLO platform felhasználási feltételei, 5.3.2-es verzió",
+    "meta_uslovi_desc": "A KOLO platform felhasználási feltételei, 5.3.3-es verzió",
     "meta_privatnost_title": "Adatvédelmi szabályzat · KOLO",
     "meta_privatnost_desc": "A KOLO platform adatvédelmi szabályzata, 5.3.2-es verzió",
     "meta_statut_title": "A KOLO Alapítvány alapszabálya · KOLO",
@@ -1496,9 +1496,9 @@
     "meta_rizici_title": "Kockázatvállalási nyilatkozat · KOLO",
     "meta_rizici_desc": "A KOLO rendszerben való részvétel kockázatainak elfogadásáról szóló nyilatkozat, 5.3.2-es verzió",
     "meta_whitepaper_title": "Whitepaper · KOLO",
-    "meta_whitepaper_desc": "KOLO Whitepaper, 5.3.2-es verzió",
+    "meta_whitepaper_desc": "KOLO Whitepaper, 5.3.3-es verzió",
     "meta_pravilnik_title": "KOLO rendszer szabályzatai · KOLO",
-    "meta_pravilnik_desc": "A KOLO rendszer szabályzatainak indexe, 5.3.2-es verzió",
+    "meta_pravilnik_desc": "A KOLO rendszer szabályzatainak indexe, 5.3.3-es verzió",
     "rb": {
       "kolo-sistem": {
         "naziv": "Szabályzat a KOLO rendszerről",
@@ -2445,7 +2445,7 @@
     "dobra_vrsta_usluga": "Szolgáltatás",
     "dobra_opis_label": "A jószág, illetve a szolgáltatás pontos leírása",
     "dobra_opis_primer": "pl. hajvágás, férfi; vagy fehér kenyér, 500 g",
-    "dobra_iskljuceno": "Az utalvány nem szólhat dohányra és e-cigarettára, tömény szeszes italra, gyógyszerre, pénzre, sem pénzre váltható kuponokra és kártyákra, sem arra, ami a Piacon is tilos (Szabályzat a pártfogásról és adományokról, 30. cikk).",
+    "dobra_iskljuceno": "Az utalvány nem szólhat dohányra és e-cigarettára, alkoholos italra, gyógyszerre, pénzre, sem pénzre váltható kuponokra és kártyákra, sem arra, ami a Piacon is tilos (Szabályzat a pártfogásról és adományokról, 30. cikk).",
     "dobra_broj_label": "Utalványok száma",
     "dobra_cena_label": "A forgalomban általad alkalmazott egységár (RSD)",
     "dobra_mesto_label": "Az átadás, illetve a nyújtás helye",
@@ -3124,6 +3124,8 @@
     "doprinos_sadrzaju_tekst": "A jószágot vagy szolgáltatást kínáló hirdetésedért rögzítettük a platform tartalmához való hozzájárulásodat — {iznos} POEN (Szabályzat 38. cikk).",
     "doprinos_na_cekanju_naslov": "Egy első hirdetés jóváhagyásra vár",
     "doprinos_na_cekanju_tekst": "„{pseudonim}” felhasználó feladta első hirdetését. Az első hirdetésért járó hozzájárulás jóváhagyásra vár az Első hirdetések lapon.",
+    "oglas_alkoholno_pice_naslov": "Alkoholos ital hirdetése: külön jogszabályok",
+    "oglas_alkoholno_pice_tekst": "Az Alapítvány a hirdetésedet alkoholos ital ajánlataként jelölte meg. Az alkoholos italok előállítására, forgalmazására és reklámozására külön jogszabályok vonatkoznak: az előállító nyilvántartásba vétele, jövedéki adó és jövedéki zárjegy, címkézés és a reklámozás korlátozása. Ha ezeknek nem felelsz meg, e jogszabályok szerint kockázatot vállalsz, és ezért egyedül te felelsz. Az Alapítvány nem ellenőrzi, hogy megfelelsz-e nekik, és ebbe nem bocsátkozik. A hirdetés a Piacon marad, de nem jár első hirdetésért járó hozzájárulással, nem számít bele a gazdaság hirdetéseibe, és nem viseli a DOMAĆE jelölést.",
     "doprinos_odbijen_naslov": "Az első hirdetésedhez tartozó hozzájárulást nem hagyták jóvá",
     "doprinos_odbijen_tekst": "A hirdetésedhez tartozó, platform tartalmához való hozzájárulást nem hagyták jóvá. Indok: {razlog} A hirdetés a Piacon marad. Ha kiegészíted vagy jobbat teszel közzé, a hozzájárulást újra elbírálják.",
     "nadoknada_naslov": "Megtérítés keletkezett a bejegyzéseden",

@@ -127,8 +127,10 @@ const PRAVILNICI: Record<string, { fajl: string; verzija: string }> = {
     // i prezime na profilu, oznaka „ime potvrđeno“ (O5); čl. 56 st. 2: kandidat vidi pseudonime uz
     // razmene (O4); čl. 19 i 36 st. 3: POEN po donaciji u narednom obračunskom periodu (O8).
     // Odluke vlasnika 08.12.2026.
-    fajl: "Pravilnik_5_3_2.md",
-    verzija: "5.3.2",
+    // 5.3.3 — čl. 38 st. 1 i 3: za oglas kojim se nudi alkoholno piće doprinos za prvi oglas se
+    // ne evidentira; oglas ostaje objavljen (odluka vlasnika 08.12.2026).
+    fajl: "Pravilnik_5_3_3.md",
+    verzija: "5.3.3",
   },
   // 4.4.6 — čl. 12 st. 4 više ne prenosi nadležnost za opšte akte na Gornje Kolo
   // (akt nižeg ranga to ne može po sopstvenom čl. 8 st. 2); nov st. 6.
@@ -365,8 +367,10 @@ const PRAVILNICI: Record<string, { fajl: string; verzija: string }> = {
   // 5.0.4 — čl. 17 st. 4 i čl. 20 st. 1: netačni podaci na osnovu kojih je utvrđeno poreklo.
     // 4.8.4 — U5: isključenje zbog lažne izjave samo za onog ko je lagao ili znao (čl. 12 st. 3).
     // 5.3.2 — ime člana na profilu (O5). Odluke vlasnika 08.12.2026.
-    fajl: "gazdinstva_5_3_2.md",
-    verzija: "5.3.2",
+    // 5.3.3 — čl. 5 st. 1 t. 7, čl. 6, 7, 16 i 18: oglas alkoholnog pića se ne računa u tri
+    // oglasa, ne ispunjava uslov za doprinos i ne nosi DOMAĆE (odluka vlasnika 08.12.2026).
+    fajl: "gazdinstva_5_3_3.md",
+    verzija: "5.3.3",
   },
 };
 

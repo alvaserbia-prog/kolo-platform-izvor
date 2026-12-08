@@ -64,7 +64,7 @@ U ovom pravilniku:
 
 6) izjavu podnosioca da su podaci tačni, da gazdinstvo postoji i proizvodi ono što je navedeno i da za ono što nudi odgovara sam, po propisima koji se na to primenjuju;
 
-7) najmanje tri oglasa kojima se nudi hrana ili poljoprivredni proizvod, postavljena u ime gazdinstva;
+7) najmanje tri oglasa kojima se nudi hrana ili poljoprivredni proizvod, osim alkoholnog pića, postavljena u ime gazdinstva;
 
 8) ime i prezime podnosioca;
 
@@ -80,7 +80,7 @@ U ovom pravilniku:
 
 (1) Oglasi uz prijavu moraju ispuniti sadržinski minimum utvrđen Uslovima korišćenja. Oglas može biti sezonski ili za rezervaciju unapred.
 
-(2) Oglasi se objavljuju odmah, kao oglasi podnosioca, i povodom njih važi član 38 Pravilnika o KOLO sistemu. Oznaku DOMAĆE dobijaju kada gazdinstvo bude odobreno.
+(2) Oglasi se objavljuju odmah, kao oglasi podnosioca, i povodom njih važi član 38 Pravilnika o KOLO sistemu. Oznaku DOMAĆE dobijaju kada gazdinstvo bude odobreno, osim oglasa kojim se nudi alkoholno piće (član 18 stav 2).
 
 (3) Iznos u oglasu određuje onaj ko oglas postavlja.
 
@@ -88,7 +88,7 @@ U ovom pravilniku:
 
 ### Član 7 — Pregled i odobrenje
 
-(1) Fondacija pregleda prijavu zajedno sa članovima koji su do tada pristupili i sa oglasima, i proverava da je prijava potpuna, da je izjava data, da oglasi predstavljaju stvarnu ponudu hrane ili poljoprivrednih proizvoda i da ne nude zabranjeno dobro (član 23 Uslova korišćenja). Oglas kojim se nudi zabranjeno dobro Fondacija uklanja uz navođenje razloga i ne računa ga u oglase iz člana 5 stav 1 tačka 7.
+(1) Fondacija pregleda prijavu zajedno sa članovima koji su do tada pristupili i sa oglasima, i proverava da je prijava potpuna, da je izjava data, da oglasi predstavljaju stvarnu ponudu hrane ili poljoprivrednih proizvoda i da ne nude zabranjeno dobro (član 23 Uslova korišćenja). Oglas kojim se nudi zabranjeno dobro Fondacija uklanja uz navođenje razloga i ne računa ga u oglase iz člana 5 stav 1 tačka 7. Oglas kojim se nudi alkoholno piće, u smislu Uslova korišćenja, ostaje objavljen, ali se ne računa u te oglase. Da li ponuđač ispunjava posebne propise za ponuđeno dobro Fondacija ne ocenjuje (član 22 stav 4 Uslova korišćenja).
 
 (2) Ako prijava nije potpuna, Fondacija je vraća podnosiocu uz navođenje šta treba dopuniti.
 
@@ -174,7 +174,7 @@ Svi članovi gazdinstva koji su članovi Kola jednako upravljaju gazdinstvom na 
 
 (1) Zabeležen doprinos evidentira se u zapisu člana, za sve članove podjednako, kada su ispunjena oba uslova:
 
-1) član je objavio oglas kojim nudi dobro i koji ispunjava sadržinski minimum, u ime gazdinstva ili lični; uslov ispunjava i oglas objavljen pre pristupanja, i kada više nije objavljen, osim oglasa uklonjenog zbog povrede Uslova korišćenja;
+1) član je objavio oglas kojim nudi dobro, osim alkoholnog pića, i koji ispunjava sadržinski minimum, u ime gazdinstva ili lični; uslov ispunjava i oglas objavljen pre pristupanja, i kada više nije objavljen, osim oglasa uklonjenog zbog povrede Uslova korišćenja;
 
 2) član je u Kolu.
 
@@ -196,7 +196,7 @@ Svi članovi gazdinstva koji su članovi Kola jednako upravljaju gazdinstvom na 
 
 (1) Član gazdinstva pri postavljanju oglasa bira da li ga postavlja u ime gazdinstva ili kao lični oglas.
 
-(2) Oglas postavljen u ime odobrenog gazdinstva nosi oznaku DOMAĆE (član 20 Uslova korišćenja) i vodi na profil gazdinstva. Oznaku nosi dok je gazdinstvo odobreno i dok je onaj ko je oglas postavio član gazdinstva.
+(2) Oglas postavljen u ime odobrenog gazdinstva nosi oznaku DOMAĆE (član 20 Uslova korišćenja) i vodi na profil gazdinstva. Oznaku nosi dok je gazdinstvo odobreno i dok je onaj ko je oglas postavio član gazdinstva. Oglas kojim se nudi alkoholno piće, u smislu Uslova korišćenja, oznaku DOMAĆE ne nosi.
 
 (3) Ažuriranje evidencije POEN-a povodom razmene po oglasu u ime gazdinstva vrši se u zapisu člana koji je oglas postavio.
 

@@ -18,7 +18,7 @@ import { obavesti } from "@/lib/notifikacije";
 import { posaljiAdminAlert } from "@/lib/adminAlert";
 import { logAdminAkcija } from "@/lib/audit";
 import { gdePseudonim } from "@/lib/pseudonim";
-import { oglasIspunjavaMinimum } from "@/lib/doprinos-pravila";
+import { oglasNosiDoprinos } from "@/lib/doprinos-pravila";
 import { ispravanTelefon } from "@/lib/nov-clan-pravila";
 import { upisiIdentitet, procitajImePrezime, ishodUpisa, PORUKA_DRUGO_IME } from "./identitet";
 import { smeObrisatiUpis } from "@/lib/upis-pokrovitelja-pravila";
@@ -550,6 +550,10 @@ export async function oznaciPoredjenje(adminId: string, gazdinstvoId: string) {
 /**
  * Oglasi koji ispunjavaju uslov čl. 5 st. 1 t. 7 i čl. 6: ponuda u ime gazdinstva,
  * sadržinski minimum, nije uklonjen, oglašivač je član.
+ *
+ * 🔴 Oglas kojim se nudi alkoholno piće ostaje objavljen, ali se ne računa u tri oglasa
+ * (gazdinstva čl. 5 st. 1 t. 7 i čl. 7 st. 1, set 5.3.2) — `oglasNosiDoprinos` je isto
+ * pravilo po kome oglas alkohola ne nosi doprinos za prvi oglas.
  */
 export async function brojOglasaUzPrijavu(gazdinstvoId: string): Promise<number> {
   const oglasi = await prisma.marketplaceListing.findMany({
@@ -560,9 +564,9 @@ export async function brojOglasaUzPrijavu(gazdinstvoId: string): Promise<number>
       uklonjenAt: null,
       seller: { clanstvaGazdinstva: { some: { gazdinstvoId, status: { in: AKTIVNO_CLANSTVO } } } },
     },
-    select: { tip: true, title: true, description: true, category: true, location: true, images: true },
+    select: { tip: true, title: true, description: true, category: true, location: true, images: true, alkoholnoPice: true },
   });
-  return oglasi.filter((o) => oglasIspunjavaMinimum(o).ok).length;
+  return oglasi.filter((o) => oglasNosiDoprinos(o).ok).length;
 }
 
 async function najaviAdminima(naslov: string, tekst: string, link: string, kljuc: string, parametri: Record<string, string>) {
@@ -1604,10 +1608,11 @@ async function imaObjavljenOglas(userId: string): Promise<boolean> {
   if (prvi?.status === DoprinosStatus.EVIDENTIRAN) return true;
   const oglasi = await prisma.marketplaceListing.findMany({
     where: { sellerId: userId, tip: "PONUDA", uklonjenAt: null, status: { not: "UKLONJEN" } },
-    select: { tip: true, title: true, description: true, category: true, location: true, images: true },
+    select: { tip: true, title: true, description: true, category: true, location: true, images: true, alkoholnoPice: true },
     take: 20,
   });
-  return oglasi.some((o) => oglasIspunjavaMinimum(o).ok);
+  // Oglas alkoholnog pića ne ispunjava uslov (gazdinstva čl. 16 st. 1 t. 1, set 5.3.3).
+  return oglasi.some((o) => oglasNosiDoprinos(o).ok);
 }
 
 /**

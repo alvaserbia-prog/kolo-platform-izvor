@@ -955,13 +955,28 @@ Kao i sve ovde, ovo je pravna konstrukcija sistema, a ne potvrda regulatora, riz
       {
         id: 48,
         pitanje: `Redovno prodajem viškove (med, rakija, zimnica) ili pružam zanatske usluge, treba li mi račun, PDV ili registrovana delatnost? Ko snosi porez?`,
-        odgovor: `KOLO ti ne obračunava porez i ne izdaje fiskalne račune u tvoje ime, ali ti ne ukida obaveze koje već imaš po opštim propisima.
+        odgovor: `KOLO ti ne obračunava porez i ne izdaje račune u tvoje ime, ali ti ne ukida nijednu obavezu koju imaš po propisima.
 
-Razmena dobara među korisnicima nije postavljena kao klasična prodaja, a prenos POENA nije plaćanje novcem u smislu propisa o platnim uslugama. POEN je evidencija doprinosa, ne novac. Zato Protokol ažurira evidenciju POENA, ali ne vodi tvoje poreske knjige niti izdaje račune.
+Evidentiranje POENA povodom razmene ne menja poresku ni drugu javnopravnu prirodu posla (Uslovi korišćenja, čl. 22): za robu i usluge koje nudiš važe isti propisi kao i van platforme. Ako si registrovan i inače izdaješ račun ili fiskalni račun, izdaješ ga i kada je razmena evidentirana u POENIMA. Protokol vodi samo evidenciju POENA, ne tvoje poreske knjige.
 
-To, međutim, ne znači da si oslobođen propisa. Ako robu ili uslugu pružaš redovno i u obimu koji liči na delatnost, na tebe se primenjuju opšti propisi kao i van platforme. Za pojedina dobra (poput alkoholnih pića ili hrane) postoje i posebni propisi o proizvodnji i prometu, i oni važe i ovde.
+Za neka dobra postoje i posebni propisi o proizvodnji, prometu i oglašavanju, naročito za alkoholna pića. Oni važe i ovde, bez obzira na količinu. O rakiji i vinu postoji posebno pitanje.
 
 Fondacija ne pruža poreski savet i nije strana u tvojoj razmeni: za ispunjenje, kvalitet i rizik odgovarate ti i druga strana po opštim pravilima obligacionog prava, a svoje poreske obaveze snosiš ti.`,
+      },
+      {
+        id: 123,
+        pitanje: `Smem li na Pijaci da nudim domaću rakiju ili vino?`,
+        odgovor: `Rakija i vino na Pijaci nisu zabranjeni, ali KOLO ne menja nijedan propis koji se na njih odnosi. Evidentiranje POENA ne menja prirodu posla: za alkoholna pića važe isti propisi o proizvodnji, prometu, akcizi i oglašavanju kao i van platforme.
+
+Ko je upisan kao proizvođač vina, odnosno rakije i drugih jakih alkoholnih pića, nudi ih kao i bilo gde drugo: u originalnom pakovanju, sa deklaracijom i akciznom markicom, uz račun kad ga inače izdaje.
+
+Za rakiju i vino proizvedene za sopstvene potrebe važeći propisi ne predviđaju promet, ni u malim količinama, i zakon tu ne određuje granicu u litrima. Ono što proizvedeš za svoju kuću je tvoja stvar, a ponuda drugima je promet.
+
+Zakon o oglašavanju posebno ograničava oglašavanje alkoholnih pića. Vino i druga pića sa manje od 20% alkohola smeju se oglašavati i na internetu, uz propisana upozorenja. Za rakiju i druga pića sa 20% i više alkohola zakon oglašavanje dozvoljava samo izuzetno, i oglas na tuđoj internet stranici, pa i na Pijaci, verovatno nije među tim izuzecima. Za oglas odgovara onaj ko ga postavi.
+
+Oglas kojim nudiš alkoholno piće objavljuje se kao svaki drugi. Kad Fondacija utvrdi da se oglasom nudi alkoholno piće, označi ga i o tome te obavesti. Takav oglas ne nosi doprinos za prvi oglas, ne računa se u oglase gazdinstva i ne nosi oznaku DOMAĆE: Fondacija je za njega samo mesto objave. Ona ne proverava da li je ponuđač registrovan i za to ne odgovara; za ono što nudi odgovara onaj ko nudi. Maloletni korisnici alkoholna pića ne nude i ne pribavljaju.
+
+Za svoj slučaj obrati se Poreskoj upravi, odnosno ministarstvu nadležnom za poljoprivredu.`,
       },
       {
         id: 49,

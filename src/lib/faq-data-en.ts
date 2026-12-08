@@ -940,13 +940,28 @@ As with everything here, this is the system's legal construction, not a regulato
       {
         id: 48,
         pitanje: `I regularly sell surpluses (honey, brandy, preserves) or provide craft services — do I need a receipt, VAT or a registered business? Who bears the tax?`,
-        odgovor: `KOLO does not calculate tax for you and does not issue fiscal receipts in your name, but neither does it remove the obligations you already have under the general regulations.
+        odgovor: `KOLO does not calculate tax for you and does not issue receipts in your name, but it does not remove any obligation you have under the regulations either.
 
-The exchange of goods and services between users is not set up as an ordinary sale, and the transfer of POEN is not a payment in money within the meaning of payment services regulations — POEN is a record of contribution, not money. So the Protocol updates the POEN record, but it does not keep your tax books and does not issue invoices.
+Recording POEN in connection with an exchange does not change the tax or other public-law nature of the transaction (Terms of Use, Art. 22): the same regulations apply to the goods and services you offer as outside the platform. If you are registered and normally issue an invoice or fiscal receipt, you issue it also when the exchange is recorded in POEN. The Protocol keeps only the POEN record, not your tax books.
 
-That, however, does not mean you are exempt from the regulations. If you provide goods or a service regularly and on a scale resembling a business, the general regulations apply to you just as they do outside the platform. For certain goods — such as alcoholic drinks or food — there are also special regulations on production and trade, and those apply here too.
+For some goods there are also special regulations on production, trade and advertising, especially for alcoholic drinks. They apply here too, regardless of quantity. There is a separate question about brandy and wine.
 
 The Foundation does not provide tax advice and is not a party to your exchange: for performance, quality and risk you and the other side are answerable under the general rules of the law of obligations, and your tax obligations are yours to bear.`,
+      },
+      {
+        id: 123,
+        pitanje: `May I offer homemade rakija (fruit brandy) or wine on the Marketplace?`,
+        odgovor: `Rakija and wine are not prohibited on the Marketplace, but KOLO does not change any regulation that applies to them. Recording POEN does not change the nature of the transaction: the same regulations on production, trade, excise duty and advertising apply to alcoholic drinks as outside the platform.
+
+Whoever is registered as a producer of wine, or of rakija and other spirit drinks, offers them as anywhere else: in the original packaging, with a declaration and an excise stamp, with a receipt where they normally issue one.
+
+For rakija and wine produced for one's own needs, the regulations in force do not provide for trade, not even in small quantities, and the law sets no limit in litres. What you produce for your household is your own business; offering it to others is trade.
+
+The Law on Advertising specifically restricts the advertising of alcoholic drinks. Wine and other drinks with less than 20% alcohol may be advertised on the internet too, with the prescribed warnings. For rakija and other drinks with 20% alcohol or more, the law allows advertising only exceptionally, and a listing on someone else's website, including the Marketplace, is probably not among those exceptions. The person who posts the listing is responsible for it.
+
+A listing offering an alcoholic drink is published like any other. When the Foundation establishes that a listing offers an alcoholic drink, it marks the listing and lets you know. Such a listing carries no first-listing contribution, does not count among the farm's listings and does not carry the DOMAĆE mark: for it the Foundation is only the place of publication. The Foundation does not check whether the seller is registered and is not responsible for it; whoever offers something is responsible for what they offer. Underage users neither offer nor obtain alcoholic drinks.
+
+For your own case, contact the Tax Administration or the ministry responsible for agriculture.`,
       },
       {
         id: 49,

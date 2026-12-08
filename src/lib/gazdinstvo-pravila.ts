@@ -95,8 +95,11 @@ export function smeSeEvidentirati(u: UslovEvidentiranja): boolean {
  */
 export function jeDomace(oglas: {
   sellerId: string;
+  /** Oglas alkoholnog pića oznaku ne nosi (Uslovi čl. 20 st. 2, gazdinstva čl. 18 st. 2; set 5.3.3). */
+  alkoholnoPice: boolean;
   gazdinstvo: { status: string; clanovi: { userId: string }[] } | null;
 }): boolean {
+  if (oglas.alkoholnoPice) return false;
   const g = oglas.gazdinstvo;
   if (!g || g.status !== "ODOBRENO") return false;
   return g.clanovi.some((c) => c.userId === oglas.sellerId);

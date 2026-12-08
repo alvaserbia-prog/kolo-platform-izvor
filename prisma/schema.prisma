@@ -1387,7 +1387,7 @@ model MarketplaceListing {
   // isti posetilac se broji jednom dnevno (guard je u pretraživaču). Vidi ga
   // SAMO oglašivač — povratna informacija da oglas nije otišao u prazno.
   pregledi       Int           @default(0)
-  // Uklanjanje od strane Fondacije (Uslovi čl. 23 st. 5 i čl. 29 st. 2). Razlog je
+  // Uklanjanje od strane Fondacije (Uslovi čl. 23 st. 4, čl. 22 st. 6 i čl. 29 st. 2). Razlog je
   // obavezan jer se korisniku mora saopštiti — nije opcioni komentar za internu upotrebu.
   uklonjenAt     DateTime?
   uklonjenRazlog String?
@@ -1405,6 +1405,13 @@ model MarketplaceListing {
   /// oglašivač i dalje njegov član, pa ne može da preživi poništenje ni istupanje.
   gazdinstvoId String?
   gazdinstvo   Gazdinstvo? @relation(fields: [gazdinstvoId], references: [id], onDelete: SetNull)
+
+  /// Oglasom se nudi alkoholno piće (Uslovi čl. 22 st. 5, set 5.3.2). Označava ga
+  /// oglašivač pri objavi ili izmeni, a Fondacija pri pregledu. Oglas se objavljuje kao
+  /// svaki drugi, ali ne nosi doprinos za prvi oglas (Pravilnik čl. 38 st. 1), ne računa
+  /// se u tri oglasa gazdinstva i ne nosi DOMAĆE (gazdinstva čl. 5–7, 16, 18). 🔴 Nije
+  /// zabranjeno dobro i nije uslov registracije: Fondacija ne proverava ponuđača.
+  alkoholnoPice Boolean @default(false)
 
   @@index([status, category, createdAt])
   @@index([status, tip, createdAt])

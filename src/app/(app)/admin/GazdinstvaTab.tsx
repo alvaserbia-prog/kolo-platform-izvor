@@ -52,7 +52,7 @@ type Gazdinstvo = {
   clanovi: Clan[];
   /** Istupili članovi — i njih pogađa poništenje zbog lažne izjave (čl. 20 st. 2). */
   istupili?: { userId: string; pseudonim: string }[];
-  oglasi: { id: string; title: string; category: string; tip: string; seller: { pseudonim: string } }[];
+  oglasi: { id: string; title: string; category: string; tip: string; alkoholnoPice: boolean; seller: { pseudonim: string } }[];
   vazecihOglasa: number;
 };
 type Pristupanje = {
@@ -282,6 +282,21 @@ export default function GazdinstvaTab({ jeSuperadmin, onDone }: { jeSuperadmin: 
                   {o.title}
                 </a>{" "}
                 · {o.category} · {o.seller.pseudonim}
+                {/* Oglas alkoholnog pića se ne računa u tri oglasa (gazdinstva čl. 7 st. 1, set 5.3.3). */}
+                {o.alkoholnoPice ? (
+                  <span className="ml-1 text-kolo-muted">· {t("alkohol_oznacen")}</span>
+                ) : (
+                  o.tip === "PONUDA" && (
+                    <button
+                      type="button"
+                      className="ml-2 underline text-kolo-muted"
+                      disabled={radi}
+                      onClick={() => posalji(`/api/admin/pijaca/${o.id}/alkoholno-pice`)}
+                    >
+                      {t("alkohol_oznaci")}
+                    </button>
+                  )
+                )}
               </li>
             ))}
           </ul>

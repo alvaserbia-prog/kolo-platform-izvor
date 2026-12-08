@@ -91,6 +91,9 @@ export default async function GazdinstvoPage({ params, searchParams }: Props) {
       status: "ACTIVE",
       tip: "PONUDA",
       uklonjenAt: null,
+      // Oglas alkoholnog pića ostaje na Pijaci, ali se ne vezuje za gazdinstvo: ne nosi
+      // DOMAĆE i ne vodi na profil (gazdinstva čl. 18 st. 2, set 5.3.2).
+      alkoholnoPice: false,
       seller: {
         AND: [
           usloviVidljivostiOglasa(posmatrac),
