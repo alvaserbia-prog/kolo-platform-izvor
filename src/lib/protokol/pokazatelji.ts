@@ -13,6 +13,7 @@ import { prisma } from "@/lib/prisma";
 import { USLOV_CLANA_U_SPISKU } from "@/lib/clanovi-spisak";
 import { USLOVI_STATUSA } from "@/lib/admin-clanovi";
 import { USLOV_RAZMENE } from "@/lib/razmena-brojac-pravila";
+import { razmeneVaucerom } from "./razmene-vaucerom";
 import { glasackaMoc, smeAktiviratiZrno } from "@/lib/gornje-kolo-pravila";
 import { IZBOR_STATUSA, statusUcesnika } from "./status";
 import { beogradskiDan, danObracuna, prethodniDan } from "./obracunski-dan";
@@ -33,7 +34,7 @@ const PONUDA = { status: "ACTIVE" as const, tip: "PONUDA" as const };
 
 /** Zbirni brojevi u ovom trenutku. Isto brojanje kao upit u `docs/merenje-stanja.md`. */
 export async function izmeriStanje(): Promise<SirovoStanje> {
-  const [korisnici, ucesnici, ponude, ponudeHrane, saPonudom, razmene, protokol, glasovi] = await Promise.all([
+  const [korisnici, ucesnici, ponude, ponudeHrane, saPonudom, razmene, vauceri, protokol, glasovi] = await Promise.all([
     prisma.user.count({ where: ZIV_PUNOLETAN }),
     // U Kolu: gost Kola, član Kola, čuvar Kola, osnivač (`USLOVI_STATUSA` nosi `maloletan: false`).
     prisma.user.count({ where: { AND: [USLOV_CLANA_U_SPISKU, USLOVI_STATUSA.verifikovan] } }),
@@ -58,6 +59,8 @@ export async function izmeriStanje(): Promise<SirovoStanje> {
       _count: { _all: true },
       _sum: { amount: true },
     }),
+    // Preuzimanje vaučera je takođe razmena (odluka vlasnika 07.12.2026); imalac živ i punoletan.
+    razmeneVaucerom(),
     prisma.wallet.findUnique({ where: { id: PROTOKOL_WALLET_ID }, select: { balance: true } }),
     glasoviPerioda(),
   ]);
@@ -77,8 +80,8 @@ export async function izmeriStanje(): Promise<SirovoStanje> {
     ponudeHrane,
     ponudjaciGazdinstva: gazdinstva.size,
     ponudjaciPojedinci: pojedinci,
-    razmene: razmene._count._all,
-    razmenjeniPoen: razmene._sum.amount ?? 0,
+    razmene: razmene._count._all + vauceri.broj,
+    razmenjeniPoen: (razmene._sum.amount ?? 0) + vauceri.poen,
     opticaj: Math.abs(protokol?.balance ?? 0),
     ...glasovi,
   };

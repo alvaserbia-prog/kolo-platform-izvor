@@ -16,6 +16,7 @@ import {
   ClanoviSekcija,
   ProtokolLista,
   TransakcijeSekcija,
+  DrugaStranaRazmene,
   Ucesnik,
   type Clan,
   type Transakcija,
@@ -1042,7 +1043,7 @@ function IznosSekcija({
                 </span>
                 <Ucesnik id={tx.fromId} pseudonim={tx.fromPseudonim} verified={verified} />
                 <span className="text-kolo-muted text-center">→</span>
-                <Ucesnik id={tx.toId} pseudonim={tx.toPseudonim} verified={verified} />
+                <DrugaStranaRazmene tx={tx} verified={verified} />
                 <span className="font-semibold text-kolo-text text-right">
                   {tx.amount.toLocaleString(intlTag(locale))}
                 </span>
@@ -1053,7 +1054,7 @@ function IznosSekcija({
                   <div className="min-w-0 flex-1 flex items-center gap-1.5 text-sm">
                     <Ucesnik id={tx.fromId} pseudonim={tx.fromPseudonim} verified={verified} />
                     <span className="text-kolo-muted shrink-0">→</span>
-                    <Ucesnik id={tx.toId} pseudonim={tx.toPseudonim} verified={verified} />
+                    <DrugaStranaRazmene tx={tx} verified={verified} />
                   </div>
                   <span className="font-bold text-kolo-text shrink-0 text-sm">{tx.amount.toLocaleString(intlTag(locale))}</span>
                 </div>

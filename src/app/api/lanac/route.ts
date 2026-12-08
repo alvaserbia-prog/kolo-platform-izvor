@@ -10,7 +10,6 @@ import {
   mojiVauceriLanca,
   mojRadULancu,
   uzmiVaucerLanca,
-  povuciPristanakLanca,
   prijaviNaPoziv,
   povuciPrijavu,
   prihvatiUgovor,
@@ -32,7 +31,8 @@ import {
  * POST /api/lanac          → { radnja, ... }
  *
  * 🔴 Uz broj POEN-a po vaučeru ruta NIKAD ne vraća dinarsku vrednost (čl. 43 st. 2, čl. 47).
- * Tekstovi izjava i pristanka sklapaju se OVDE, iz ključa iz kog ih ekran prikazuje, na jeziku
+ * Pristanak na prikaz zapisa o poništenju uz pseudonim se ne traži (shodno čl. 33 st. 2, set 5.3.1).
+ * Tekstovi izjava sklapaju se OVDE, iz ključa iz kog ih ekran prikazuje, na jeziku
  * prikaza — tekst koji pošalje pretraživač ne bi ništa dokazivao.
  */
 export async function GET(req: NextRequest) {
@@ -60,17 +60,9 @@ export async function POST(req: NextRequest) {
         // Pravilnik čl. 53 st. 4: vaučeri licima van Srbije nisu otvoreni.
         const zatvoreno = await proveriDeoSistema(ja, "VAUCERI");
         if (zatvoreno) return zatvoreno;
-        const r = await uzmiVaucerLanca(
-          ja,
-          id,
-          { izjavaNepovezan: b.izjavaNepovezan === true, pristanakPrikaz: b.pristanakPrikaz === true },
-          prevedi(jezik, "lanac.pristanak_prikaz"),
-        );
+        const r = await uzmiVaucerLanca(ja, id, { izjavaNepovezan: b.izjavaNepovezan === true });
         return NextResponse.json({ ok: true, poen: r.poen }, { status: 201 });
       }
-      case "povuci-pristanak":
-        await povuciPristanakLanca(ja, id);
-        return NextResponse.json({ ok: true });
       case "prijava": {
         const uloga = b.uloga === "OBJEKAT" ? "OBJEKAT" : b.uloga === "GAZDINSTVO" ? "GAZDINSTVO" : null;
         if (!uloga) return await greska("Izaberi da li prijavljuješ gazdinstvo ili objekat.", 400);

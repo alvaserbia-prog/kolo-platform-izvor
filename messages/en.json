@@ -576,8 +576,9 @@
     "nivo_label": "Level",
     "ranglista_pokrovitelja": "Sponsor rankings",
     "ukupno_prometa": "POEN exchanged",
-    "poen_izmedju_clanova": "POEN between users",
+    "poen_izmedju_clanova": "POEN in exchanges and for vouchers",
     "poslednjih_transfera": "Last {count} exchanges",
+    "razmena_vaucer": "voucher taken",
     "ukupno_poen": "total {iznos} POEN",
     "lok_zadruge_u_mestu": "Cooperatives in this place",
     "lok_zadrugara": "{n} cooperative members",
@@ -1436,7 +1437,7 @@
     },
     "privatnost": {
       "naslov": "Privacy Policy of the KOLO Platform",
-      "ver": "5.3.0"
+      "ver": "5.3.1"
     },
     "statut": {
       "naslov": "Statute of the KOLO Foundation",
@@ -1444,11 +1445,11 @@
     },
     "dpia": {
       "naslov": "Data Protection Impact Assessment (DPIA)",
-      "ver": "5.3.0"
+      "ver": "5.3.1"
     },
     "radnjeObrade": {
       "naslov": "Records of Processing Activities of Personal Data",
-      "ver": "5.3.0"
+      "ver": "5.3.1"
     },
     "rizici": {
       "naslov": "Risk Acceptance Statement",
@@ -1483,13 +1484,13 @@
     "meta_uslovi_title": "Terms of Use · KOLO",
     "meta_uslovi_desc": "Terms of Use of the KOLO Platform, version 5.3.0",
     "meta_privatnost_title": "Privacy Policy · KOLO",
-    "meta_privatnost_desc": "Privacy Policy of the KOLO Platform, version 5.3.0",
+    "meta_privatnost_desc": "Privacy Policy of the KOLO Platform, version 5.3.1",
     "meta_statut_title": "Statute of the KOLO Foundation · KOLO",
     "meta_statut_desc": "Statute of the KOLO Foundation, version 4.1",
     "meta_dpia_title": "DPIA · KOLO",
-    "meta_dpia_desc": "Data Protection Impact Assessment, version 5.3.0",
+    "meta_dpia_desc": "Data Protection Impact Assessment, version 5.3.1",
     "meta_radnje_title": "Records of Processing Activities · KOLO",
-    "meta_radnje_desc": "Records of Processing Activities of Personal Data, version 5.3.0",
+    "meta_radnje_desc": "Records of Processing Activities of Personal Data, version 5.3.1",
     "meta_rizici_title": "Risk Acceptance Statement · KOLO",
     "meta_rizici_desc": "Risk acceptance statement for participation in the KOLO system, version 5.2.3",
     "meta_whitepaper_title": "Whitepaper · KOLO",
@@ -4440,6 +4441,7 @@
     "poen_po_vauceru_n": "{n, plural, one {# POEN} other {# POEN}}",
     "vazi_do": "Valid until {datum}",
     "izjava_nepovezan": "I declare that I am not an owner, representative or applicant of this sponsor, nor related to them by kinship, marriage, cohabitation or a shared household.",
+    "prikaz_obavestenje": "Taking a voucher is shown in the records with your pseudonym, like any transfer: “{zapis}”. The sponsor sees your pseudonym when checking the voucher.",
     "izjava_nepovezan_naslov": "I am not connected with this sponsor",
     "moji_naslov": "My vouchers",
     "moji_prazno": "Vouchers you take will appear here, with a QR code.",
@@ -4496,14 +4498,7 @@
     "zaposleni_opozvan": "The authorisation has been revoked.",
     "dostupni_prazno": "No vouchers right now.",
     "preostalo": "remaining: {broj}",
-    "pristanak_prikaz": "I expressly consent to the record of the cancellation of POEN, with the description of the good or service and the sponsor's name, being shown with my pseudonym in the contribution ledger available to other participants, and to the sponsor, or the participant they have designated to confirm vouchers, seeing my pseudonym when checking the voucher. I am aware that such a display may reveal information about me, including health information when the voucher relates to such a service. I can withdraw consent at any time, in the My vouchers section.",
-    "pristanak_prikaz_naslov": "I agree that others in the Kolo and the sponsor see my pseudonym with this voucher (it may also reveal something about my health)",
-    "pristanak_primer": "Next to your pseudonym the record will read: “{zapis}”. Other participants see it, and the sponsor sees your pseudonym when checking the voucher.",
     "prikazi_tekst": "Show full text",
-    "pristanak_povuci": "Withdraw consent to showing the description",
-    "pristanak_povuci_potvrda": "Withdraw consent? The description of the good or service and the sponsor's name are removed from the description of the cancellation record and are no longer shown to others. The cancellation record remains, and the POEN is not restored.",
-    "pristanak_povucen": "Consent to showing the description was withdrawn on {datum}. The cancellation record no longer carries a description or the sponsor's name.",
-    "pristanak_povucen_poruka": "Consent has been withdrawn.",
     "uzet": "The voucher is yours. Show the QR code at the sponsor.",
     "status_vazi": "Valid",
     "imalac": "Holder:",
@@ -4568,7 +4563,7 @@
     "detalj_mesta": "Where the goods are handed over or the service is provided",
     "tacka_ponistenje": "The number of POEN for the voucher is cancelled in your record as soon as you take it.",
     "tacka_najvise_dva": "You can hold at most two unused vouchers at a time, and at most one from the same agreement. Once you use it, you can take the next one.",
-    "uzmi_zakljucano": "Tick both boxes to take the voucher."
+    "uzmi_zakljucano": "Tick the declaration to take the voucher."
   },
   "kontakt": {
     "fali_pristanak": "Tick that you agree.",
@@ -4800,8 +4795,6 @@
     "status_NEPREUZET": "Not collected",
     "spremno_rok": "The food is ready. Collect it by {datum}.",
     "nije_spremno": "The food is not ready yet; we will let you know.",
-    "pristanak_povucen": "Consent has been withdrawn. The description has been deleted from the cancellation record, and the record remains.",
-    "povuci_pristanak": "Withdraw consent to display",
     "javnost_naslov": "Published batches",
     "javnost_red": "farm {davalac}, facilities {objekti}, weight {masa}, vouchers {vaucera}, {poen} POEN per voucher, portions collected {preuzeto}",
     "rad_link": "Farms and facilities: public call and work screen",
@@ -4810,7 +4803,7 @@
     "tacka_rok": "You collect the food within 15 days of the day it is ready, or, if you take the voucher later, within 15 days of taking it. A voucher you do not use in time ends, and the cancellation is not corrected.",
     "tacka_najvise_dva": "You can hold at most two unused vouchers at the same time, counting vouchers from sponsorship in goods and services, and one from the same batch.",
     "izjava_nepovezan": "I declare that I am not the farm holder, a person acting on behalf of the facility, or a partner in this batch.",
-    "pristanak_prikaz": "I give my explicit consent for the cancellation record, with the name of the batch, to be shown next to my pseudonym in the contribution record, and I am aware that such a display may reveal information about me. I can withdraw consent at any time.",
+    "prikaz_obavestenje": "Taking a voucher is shown in the records with your pseudonym, like any transfer, with the name of the batch.",
     "uzet": "The voucher has been taken.",
     "uzmi_vaucer": "Take voucher",
     "rad_naslov": "Food distribution programme",

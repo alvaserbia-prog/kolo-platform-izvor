@@ -12,7 +12,8 @@ import { BEZ_DECE } from "@/lib/protokol/deca";
 import { dnevniPregledPrograma, labelPrograma } from "@/lib/protokol/programi";
 import { uslovZapisaProtokola, opisZapisaProtokola, VEZA_PROGRAMA } from "@/lib/protokol/program-prikaz";
 import { USLOV_AKTIVNO_DETE } from "@/lib/protokol/skole";
-import { USLOV_RAZMENE } from "@/lib/razmena-brojac-pravila";
+import { USLOV_RAZMENE, jeRazmenaVaucerom } from "@/lib/razmena-brojac-pravila";
+import { idZapisaRazmenaVaucerom, razmeneVaucerom } from "@/lib/protokol/razmene-vaucerom";
 import { dnevniLimitDanas } from "@/lib/protokol/dnevni-limit";
 import { USLOV_CLANA_U_SPISKU } from "@/lib/clanovi-spisak";
 import { zadrugeZaPrikaz } from "@/lib/protokol/zadruga";
@@ -60,6 +61,9 @@ export default async function SistemPage({
 
   const verified = !!session?.user.verified;
 
+  // Uzeti vaučeri ulaze u spisak razmena uz prepise (odluka vlasnika 07.12.2026).
+  const vaucerZapisi = gost ? [] : await idZapisaRazmenaVaucerom(100);
+
   const danas = new Date();
   danas.setHours(0, 0, 0, 0);
 
@@ -87,6 +91,8 @@ export default async function SistemPage({
     korisnika,
     prikaz,
     mesta,
+    vauceriUkupno,
+    vauceriDanas,
   ] = await Promise.all([
     prisma.wallet.findUnique({
       where: { id: "banka-singleton" },
@@ -138,13 +144,13 @@ export default async function SistemPage({
         toWallet: { include: { user: { select: { id: true, pseudonim: true } } } },
       },
     }),
-    // „Ukupno razmena" → isključivo prepisi između korisnika (TRANSFER), i to
-    // oni od najmanje `MIN_POEN_RAZMENE`. Spisak ide kroz isti uslov kao brojač
-    // iznad njega — inače bi ispod kartice stajali redovi koje kartica ne broji.
+    // Spisak razmena → prepisi između korisnika (TRANSFER), i to oni od najmanje
+    // `MIN_POEN_RAZMENE`, kroz isti uslov kao prepisi u brojaču iznad njega, i uzeti
+    // vaučeri (zapis o poništenju, uz pseudonim imaoca; odluka vlasnika 07.12.2026)
+    // po istom uslovu kao `razmeneVaucerom` niže.
     gost ? Promise.resolve([]) : prisma.transaction.findMany({
       where: {
-        ...USLOV_RAZMENE,
-        ...ZIVE_STRANE,
+        OR: [{ ...USLOV_RAZMENE, ...ZIVE_STRANE }, { id: { in: vaucerZapisi } }],
         AND: [
           { OR: [{ fromWalletId: null }, { fromWallet: { is: BEZ_DECE } }] },
           { toWallet: { is: BEZ_DECE } },
@@ -157,9 +163,9 @@ export default async function SistemPage({
         toWallet: { include: { user: { select: { id: true, pseudonim: true } } } },
       },
     }),
-    // Kartica „Ukupno razmena" broji samo prenose između korisnika (TRANSFER),
-    // ne i evidentiranje Protokola (EMISIJA_*, UPIS/OTPIS_ZRNO), i ne prepise
-    // ispod praga iz `razmena-brojac-pravila.ts`.
+    // Kartica „Razmene" broji prenose između korisnika (TRANSFER), ne i
+    // evidentiranje Protokola (EMISIJA_*, UPIS/OTPIS_ZRNO), i ne prepise ispod praga
+    // iz `razmena-brojac-pravila.ts`; preuzeti vaučeri se dodaju na kraju upita.
     prisma.transaction.count({ where: { ...USLOV_RAZMENE, ...ZIVE_STRANE } }),
     // 🔴 Spisak učesnika (pseudonim, stanje, donacije) čita se SAMO za verifikovanog
     // posmatrača (Pravilnik čl. 56). Korisniku van Kola i detetu ide samo ono što
@@ -274,6 +280,11 @@ export default async function SistemPage({
           where: USLOV_CLANA_U_SPISKU,
           select: { verified: true, maloletan: true, location: true },
         }),
+    // Preuzimanje vaučera je takođe razmena (odluka vlasnika 07.12.2026): ulazi u
+    // kartice „Razmene" i „Razmenjeno POENA", od početka i danas, a u spisku razmena stoji
+    // uz pseudonim imaoca kao svaki zapis (nabavke čl. 33 st. 2, set 5.3.1).
+    razmeneVaucerom(),
+    razmeneVaucerom(danas),
   ]);
 
   // Pokazatelji zajednice (raspored kartica od 24.10.2026). Broji se samo živo
@@ -339,8 +350,8 @@ export default async function SistemPage({
 
   const ukupnoDonacija = ukupnoDonacijaRaw;
   const danasDonacija = danasDonacijaRaw;
-  const ukupanIznosTx = ukupanIznosTxRaw._sum.amount ?? 0;
-  const danasIznosTx = danasIznosTxRaw._sum.amount ?? 0;
+  const ukupanIznosTx = (ukupanIznosTxRaw._sum.amount ?? 0) + vauceriUkupno.poen;
+  const danasIznosTx = (danasIznosTxRaw._sum.amount ?? 0) + vauceriDanas.poen;
   const donacije = donacijeLista.map((d) => ({
     id: d.id,
     // Anonimna donacija: iznos ulazi u zbir, lice ne izlazi nigde. Povučeno ime
@@ -391,7 +402,8 @@ export default async function SistemPage({
   });
 
   const protokolTx = protokolZapisi.map(zaPrikaz);
-  const razmene = razmeneZapisi.map(zaPrikaz);
+  // Kod uzetog vaučera druga strana je vaučer, ne Protokol (`vaucer`).
+  const razmene = razmeneZapisi.map((t) => ({ ...zaPrikaz(t), vaucer: jeRazmenaVaucerom(t.type) }));
 
   // Bez spiska (korisnik van Kola, dete): samo mesto i potvrđenost, a
   // identifikator je redni broj, ne id naloga — kao gost na `/zadruge`.
@@ -447,11 +459,11 @@ export default async function SistemPage({
       aktivneDece={aktivneDece}
       korisnika={korisnika}
       status={prikaz?.status ?? null}
-      ukupnoTransakcija={ukupnoTransakcija}
+      ukupnoTransakcija={ukupnoTransakcija + vauceriUkupno.broj}
       danasEmitovano={danasEmitovano}
       danasLimit={danasLimit}
       danasKorisnika={danasKorisnika}
-      danasTransakcija={danasTransakcija}
+      danasTransakcija={danasTransakcija + vauceriDanas.broj}
       ukupnoVerifikacija={ukupnoVerifikacija}
       danasVerifikacija={danasVerifikacija}
       racunFondacije={saldoFondacije.saldo}

@@ -58,7 +58,7 @@ Registar sadrži dvadeset devet aktivnih radnji obrade (br. 1–30; radnja br. 1
 | Br. 19 | Zadrugari i osoba koja djeluje u ime zadruge | Privola; za zadružnog administratora ugovor |
 | Br. 20 | Gospodarstva i karta domaćih proizvođača | Ugovor |
 | Br. 21 | Evidencija identiteta | Ugovor; legitimni interes |
-| Br. 22 | Vaučeri iz pokroviteljstva dobrima | Ugovor; za prikaz privola, odnosno izričita privola |
+| Br. 22 | Vaučeri iz pokroviteljstva dobrima | Ugovor |
 | Br. 23 | Preporuke | Ugovor |
 | Br. 24 | Popis za poziv i sprječavanje višestrukih računa | Privola; legitimni interes |
 | Br. 25 | Glasovanje i delegiranje u Gornjem Kolu (od Faze 2) | Ugovor; za glas člana Upravnog odbora legitimni interes |
@@ -82,7 +82,7 @@ Gospodarstvo (br. 20) prikazuje se na karti zato što je ponuda domaće hrane vi
 
 Evidencija identiteta (br. 21) služi načelu jedna osoba, jedan račun, koje lanac poznanstava sam ne može provjeriti: verifikator ne zna koliko računa osoba ima. Ime se zato upisuje samo ondje gdje ga sustav po prirodi stvari dobiva ili gdje je provjerljivo: kod javne donacije (banka je identificirala uplatitelja), zadrugara (zadruga ga poznaje), gospodarstva (ime upisuje sam član, uz izjavu o točnosti), pokroviteljstva (ime zastupnika uspoređuje se s registrom gospodarskih subjekata) i popisa za poziv (ime upisuje sam korisnik). Blaža alternativa (da se ime ne vodi uz račun) ne ostvaruje svrhu, jer se ista osoba s dva računa tada ne može prepoznati.
 
-Vaučeri (br. 22) obrađuju samo ono što raspodjela traži; prikaz zapisa o poništenju uz pseudonim počiva na privoli danoj pri uzimanju, a korisnik koji prikaz ne želi vaučer ne uzima. Preporuke (br. 23) obrađuju samo par tko je koga preporučio i kada, što je najmanje što omogućuje pravilo jedne preporuke po paru i povlačenje.
+Vaučeri (br. 22) obrađuju samo ono što raspodjela traži; zapis o poništenju prikazuje se uz pseudonim kao i svaki drugi zapis evidencije, korisnik se o tome obavještava prije uzimanja, a korisnik koji prikaz ne želi vaučer ne uzima. Preporuke (br. 23) obrađuju samo par tko je koga preporučio i kada, što je najmanje što omogućuje pravilo jedne preporuke po paru i povlačenje.
 
 Kolektivna nabava (br. 16) obrađuje samo naziv dobra u prijedlogu i podatke o redoslijedu i preuzimanju; broj POEN-a očitava se iz evidencije, a ne prikuplja iznova. Osim verifikacije kriteriji sudjelovanja ne postavljaju se, da se ne bi prikupljali podaci o djelatnosti i prilikama korisnika.
 
@@ -141,7 +141,7 @@ Rizik se ocjenjuje kao umnožak vjerojatnosti i ozbiljnosti, svake na ljestvici 
 | R19 — Povezivanje imena i pseudonima zadrugara i pristup zadružnog administratora | 2 | 2 | 4 | Ime zadrugara povezano je s pseudonimom, a zadružni administrator vidi ime i broj zadrugara svoje zadruge. Vjerojatnost je niska jer se podatak dostavlja samo uz privolu i ne prikazuje drugima, a zadružni administrator radi samo u svojoj zadruzi; ozbiljnost je niska jer svojstvo zadrugara ne daje ovlast. Mjere: točka 5.14. |
 | R20 — Javna točna lokacija kućanstva povezana s pseudonimima članova | 2 | 3 | 6 | Točka na karti pokazuje ulicu i dio naselja; kod gospodarstva izvan registra to je u pravilu kućna lokacija, a naziv može sadržavati prezime. Mjere: točka 5.15. |
 | R21 — Centralizirana veza pseudonima i imena (evidencija identiteta) | 2 | 3 | 6 | Za upisanu osobu može se utvrditi tko stoji iza cijele evidencije njezina računa; neovlašten pristup bazi ili panelu izložio bi tu vezu za sve upisane. Vjerojatnost je niska jer ime ne izlazi u prikaze drugim korisnicima, osim u slučajevima iz točke 5.16; ozbiljnost je srednja jer veza otkriva cijelu evidenciju računa. Mjere: točka 5.16. |
-| R22 — Prikaz opisa vaučera uz pseudonim u evidenciji i davatelju | 2 | 3 | 6 | Zapis o poništenju nosi opis dobra i naziv davatelja uz pseudonim; kod zdravstvene ili slične usluge prikaz otkriva podatak o zdravlju. Vjerojatnost je niska: prikaz jest pravilo, ali se provodi samo uz privolu danu pri uzimanju, a podatak o zdravlju otkriva samo vaučer za zdravstvenu ili sličnu uslugu; ozbiljnost je srednja jer se prikazuju samo vrsta usluge i davatelj. Mjere: točka 5.17. |
+| R22 — Prikaz opisa vaučera uz pseudonim u evidenciji i davatelju | 3 | 3 | 9 | Zapis o poništenju nosi opis dobra i naziv davatelja uz pseudonim; kod zdravstvene ili slične usluge prikaz otkriva da je imatelj uzeo takvu uslugu. Vjerojatnost je srednja: prikaz je pravilo evidencije za svaki vaučer i ne ovisi o privoli, ali podatak o zdravlju otkriva samo vaučer za zdravstvenu ili sličnu uslugu; ozbiljnost je srednja jer se prikazuju samo vrsta usluge i davatelj, uz pseudonim, nikad uz ime. Rizik je na gornjoj granici srednje razine i Zaklada ga prihvaća. Mjere: točka 5.17. |
 | R23 — Broj preporuka shvaćen kao ocjena osobe | 2 | 2 | 4 | Mali broj preporuka može se shvatiti kao nepovoljan sud, a par tko je koga preporučio otkriva vezu dviju osoba. Mjere: točka 5.18. |
 | R24 — Zlouporaba imena i broja telefona s popisa za poziv | 2 | 3 | 6 | Ime i broj korisnika s popisa postaju dostupni članovima Kola, jednom po jednom; član Kola time saznaje tko stoji iza pseudonima i može podatke zloupotrijebiti (neželjeni pozivi, prijevara, otkrivanje identiteta trećima), a uzastopnim otvaranjem prikupiti više podataka. Usporedba s drugim računima može pogrešno označiti imenjaka ili ukućanina. Ozbiljnost je srednja jer ime uz broj nije posebna kategorija podataka; vjerojatnost je niska jer se bilježi tko je podatke otvorio, popis ne vide gosti Kola, podaci se otvaraju klikom dok je poziv otvoren, a usporedba ništa ne blokira. Mjere: točka 5.19. |
 | R25 — Maloljetna osoba predstavljena kao punoljetna u prostoru odraslih | 2 | 3 | 6 | Korisnik piše u Pričaonici i javlja se oglašivačima; dob se ne provjerava, pa maloljetna osoba koja se predstavi kao punoljetna ulazi u razgovore s punoljetnima bez zaštita za maloljetne. Mjere: točka 5.19. |
@@ -248,7 +248,7 @@ Zatvoren krug slučajeva upisa (članak 31. Pravilnika o KOLO sustavu); prošire
 
 ## 5.17. Mjere za vaučere
 
-Privola prije uzimanja, uz izričito upozorenje da prikaz može otkriti podatke o imatelju, i o zdravlju; bez privole vaučer se ne uzima, a uzimanje je dobrovoljno. Prikaz ide uz pseudonim, nikad uz ime. Zapis vide samo oni kojima je evidencija dostupna. Vaučere potvrđuju samo osobe koje je davatelj odredio. Vaučer je imenski i neprenosiv. Povlačenjem privole opis dobra i naziv davatelja brišu se iz opisa zapisa o poništenju, a zapis ostaje. Fotografiju cjenika vidi samo administratorski tim.
+Obavijest prije uzimanja da se zapis o poništenju, s opisom dobra i nazivom davatelja, prikazuje uz pseudonim i da prikaz može otkriti podatke o imatelju, i o zdravlju; uzimanje je dobrovoljno. Prikaz ide uz pseudonim, nikad uz ime. Zapis vide samo oni kojima je evidencija dostupna. Vaučere potvrđuju samo osobe koje je davatelj odredio. Vaučer je imenski i neprenosiv. Opis dobra i naziv davatelja izbrisani povlačenjem privole koja se ranije tražila ne vraćaju se u zapis. Fotografiju cjenika vidi samo administratorski tim.
 
 Program raspodjele hrane obrađuje se u okviru radnji br. 6, 20 i 22, bez novih kategorija podataka: ugovor s gospodarstvom nosi podatke koje već nosi pokroviteljstvo nositelja gospodarstva (ime i prezime nositelja, naziv i broj gospodarstva), zapisnik o primopredaji nosi oznake životinja i masu, a objekt ne dobiva podatke o imateljima vaučera osim pseudonima pri preuzimanju. Otpis po preuzimanju nepreuzetih dijelova (deveta osnova negativnog zapisa) pogađa samo osobu koja je za uslugu na partiji, odnosno kao posljednji partner u lancu proizvodnje i distribucije po tom lancu, dobila doprinos i ograničen je tim doprinosom; ta osoba dobiva vlastitu obavijest.
 
@@ -290,7 +290,7 @@ Sustav se osobama koje žive u drugoj državi otvara odlukom iz članka 53. Prav
 
 ## 5.26. Rezidualni rizik
 
-Nakon primjene mjera rezidualni rizik je prihvatljiv. Najviši su rizici na srednjoj razini: R1, R2, R8, R11, R13, R16, R20, R21, R22, R24 i R25; R11 je na gornjoj granici te razine. Rizici se dalje umanjuju nadzorom, testiranjem i ažuriranjem mjera.
+Nakon primjene mjera rezidualni rizik je prihvatljiv. Najviši su rizici na srednjoj razini: R1, R2, R8, R11, R13, R16, R20, R21, R22, R24 i R25; R11 i R22 su na gornjoj granici te razine. Rizici se dalje umanjuju nadzorom, testiranjem i ažuriranjem mjera.
 
 ## 6. Prava osoba
 

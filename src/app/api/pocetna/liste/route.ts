@@ -5,7 +5,8 @@ import { sesija } from "@/lib/sesija";
 import { prisma } from "@/lib/prisma";
 import { nivoZaKumulativ } from "@/lib/protokol/donacija";
 import { BEZ_DECE } from "@/lib/protokol/deca";
-import { USLOV_RAZMENE } from "@/lib/razmena-brojac-pravila";
+import { USLOV_RAZMENE, jeRazmenaVaucerom } from "@/lib/razmena-brojac-pravila";
+import { idZapisaRazmenaVaucerom } from "@/lib/protokol/razmene-vaucerom";
 import { uslovZapisaProtokola, opisZapisaProtokola, VEZA_PROGRAMA } from "@/lib/protokol/program-prikaz";
 
 /**
@@ -96,7 +97,11 @@ export async function GET(req: Request) {
   const zapisi = await prisma.transaction.findMany({
     where:
       sekcija === "razmene"
-        ? { ...USLOV_RAZMENE, AND: bezDece }
+        ? {
+            // Prepisi i uzeti vaučeri (odluka vlasnika 07.12.2026), isto kao `/sistem`.
+            OR: [{ ...USLOV_RAZMENE }, { id: { in: await idZapisaRazmenaVaucerom(KOLIKO_ZAPISA) } }],
+            AND: bezDece,
+          }
         : {
             // Zapisi Protokola = sve što nije prepis između korisnika.
             // 🔴 Zapis socijalnog programa ulazi samo verifikovanom posmatraču
@@ -142,6 +147,7 @@ export async function GET(req: Request) {
         fromId: od.id,
         toPseudonim: ka.pseudonim,
         toId: ka.id,
+        vaucer: sekcija === "razmene" && jeRazmenaVaucerom(t.type),
       };
     }),
   });

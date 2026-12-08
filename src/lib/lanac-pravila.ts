@@ -204,7 +204,8 @@ export type IshodProvere = { ok: true } | { ok: false; razlog: string };
  *  - punoletni korisnik sa aktivnim nalogom (čl. 43 st. 3) — potvrda stvarnosti se NE traži
  *    (Uslovi čl. 14 st. 4: kandidat Kola učestvuje u programu raspodele hrane);
  *  - nije karika te partije, odnosno lanca (shodno čl. 33 st. 1 i donacije čl. 36);
- *  - dao je izjavu i pristanak na prikaz zapisa uz pseudonim (shodno čl. 33 st. 1);
+ *  - dao je izjavu (shodno čl. 33 st. 1); pristanak na prikaz zapisa uz pseudonim se ne traži
+ *    (shodno čl. 33 st. 2, set 5.3.1);
  *  - nema već dva neiskorišćena vaučera, računajući i vaučere pokroviteljstva dobrima;
  *  - nema već neiskorišćen vaučer iz iste partije;
  *  - ima dovoljno raspoloživih POEN-a — zapis ne ide u minus.
@@ -215,7 +216,6 @@ export function smeUzetiVaucerLanca(u: {
   deaktiviranAt: Date | null;
   jeKarika: boolean;
   izjavaNepovezan: boolean;
-  pristanakPrikaz: boolean;
   aktivnihUkupno: number;
   aktivnihIzPartije: number;
   raspolozivo: number;
@@ -225,7 +225,6 @@ export function smeUzetiVaucerLanca(u: {
   if (u.deaktiviranAt || u.status !== "ACTIVE") return { ok: false, razlog: "Vaučer uzima korisnik sa aktivnim nalogom." };
   if (u.jeKarika) return { ok: false, razlog: "Ko učestvuje u partiji ne uzima njene vaučere." };
   if (!u.izjavaNepovezan) return { ok: false, razlog: "Potrebna je izjava da ne učestvuješ u ovoj partiji." };
-  if (!u.pristanakPrikaz) return { ok: false, razlog: "Bez pristanka na prikaz zapisa uz pseudonim vaučer se ne može uzeti." };
   if (u.aktivnihUkupno >= MAX_AKTIVNIH_VAUCERA_UKUPNO)
     return { ok: false, razlog: "Istovremeno možeš imati najviše dva neiskorišćena vaučera." };
   if (u.aktivnihIzPartije >= MAX_AKTIVNIH_IZ_PARTIJE)

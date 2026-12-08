@@ -159,7 +159,7 @@ async function upisiPar(
     toWalletId: string;
     iznos: number;
     type: TransactionType;
-    /** `null` samo kad imalac vaučera nije dao, odnosno povukao je pristanak na prikaz opisa. */
+    /** `null` samo kad je imalac vaučera povukao pristanak na prikaz opisa, dok se pristanak tražio (do seta 5.3.1). */
     description: string | null;
     opisKljuc: string | null;
     opisParametri?: Record<string, string | number>;
@@ -890,25 +890,24 @@ async function posaljiPrimerakUgovora(p: {
  *  1. zapis korisnika se zaključava (`FOR UPDATE`), pa dva istovremena uzimanja
  *     istog korisnika ne mogu oba da prođu proveru „najviše dva" ni proveru POEN-a;
  *  2. uslovi se proveravaju nad zaključanim stanjem (`smeUzetiVaucer`): korisnik
- *     iz čl. 4 nabavki, nije podnosilac, izjava i PRISTANAK dati, najviše dva
+ *     iz čl. 4 nabavki, nije podnosilac, izjava data, najviše dva
  *     neiskorišćena vaučera i najviše jedan iz istog ugovora, dovoljno raspoloživih POEN-a (stanje − rezervacije
  *     nabavke) — zapis ne ide u minus;
  *  3. slobodan vaučer se uzima uz `FOR UPDATE SKIP LOCKED` i uslovnim upisom
  *     (`status: "SLOBODAN"`), pa dva korisnika ne mogu uzeti isti vaučer;
  *  4. u zapisu korisnika se poništava broj POEN-a po vaučeru sopstvenim tipom
  *     `PONISTENJE_VAUCER`, u korist Protokola, sa opisom dobra odnosno usluge i
- *     nazivom davaoca (na taj prikaz uz pseudonim korisnik je dao pristanak);
- *  5. uz vaučer se snimaju izjava i pristanak — trenutak i tekst.
+ *     nazivom davaoca — zapis se prikazuje uz pseudonim kao svaki drugi (čl. 33 st. 2);
+ *     🔴 pristanak se za to ne traži (set 5.3.1, odluka vlasnika 07.12.2026);
+ *  5. uz vaučer se snima trenutak izjave. `pristanakPrikazAt`/`pristanakPrikazTekst`/
+ *     `pristanakPovucenAt` nose samo zatečeni redovi i ne upisuju se više.
  */
 export async function uzmiVaucer(
   userId: string,
   ugovorId: string,
-  unos: { izjavaNepovezan: boolean; pristanakPrikaz: boolean },
-  pristanakTekst: string,
+  unos: { izjavaNepovezan: boolean },
 ) {
   if (!unos.izjavaNepovezan) throw new VaucerGreska("Potrebna je izjava da nisi povezano lice sa davaocem.", 403);
-  if (!unos.pristanakPrikaz || !pristanakTekst.trim())
-    throw new VaucerGreska("Bez pristanka na prikaz zapisa uz pseudonim vaučer se ne može uzeti.", 403);
 
   const sada = new Date();
   const ishod = await prisma.$transaction(async (tx) => {
@@ -952,7 +951,6 @@ export async function uzmiVaucer(
       // Ni korisnik koji vodi upis ne uzima vaučere svog pokrovitelja (čl. 36).
       podnosilacId: u.upis?.vlasnikUserId === userId ? userId : u.podnosilacId,
       izjavaNepovezan: unos.izjavaNepovezan,
-      pristanakPrikaz: unos.pristanakPrikaz,
       aktivnihVaucera: aktivnihDobra + aktivnihLanca,
       aktivnihIzUgovora,
       // Ograničen iznos se ne koristi (donacije čl. 6 st. 7, set 5.0.9).
@@ -974,7 +972,7 @@ export async function uzmiVaucer(
       where: { id: vaucerId, status: "SLOBODAN", imalacId: null },
       data: {
         status: "DODELJEN", imalacId: userId, dodeljenAt: sada, ponisteno: poenaPoV,
-        izjavaNepovezanAt: sada, pristanakPrikazAt: sada, pristanakPrikazTekst: pristanakTekst,
+        izjavaNepovezanAt: sada,
       },
     });
     if (r.count !== 1) throw new VaucerGreska("Vaučer je u međuvremenu uzet. Pokušaj ponovo.", 409);
@@ -1005,51 +1003,6 @@ export async function uzmiVaucer(
     console.error("[vaucer] obaveštenje o uzimanju nije poslato", userId, e);
   }
   return ishod;
-}
-
-// ─── Povlačenje pristanka na prikaz (nabavke čl. 33 st. 2) ───────────────────
-
-/**
- * Imalac povlači pristanak na prikaz zapisa o poništenju uz pseudonim (nabavke
- * čl. 33 st. 2; Politika čl. 29 st. 3). Povlači se u svakom trenutku, za svaki
- * vaučer posebno, bez obzira na stanje vaučera.
- *
- * 🔴 Briše se SAMO opis (opis dobra i naziv davaoca) iz opisa zapisa
- * o poništenju i iz ispravke tog poništenja — `description`, `opisKljuc`,
- * `opisParametri`, isto kao pri prestanku statusa (Pravilnik čl. 55 st. 2). ZAPIS
- * OSTAJE: iznos, strane, vreme i vrsta se ne menjaju, nema protivzapisa ni povraćaja.
- * Trenutak i snimljen tekst pristanka ostaju kao dokaz zakonitosti prikaza pre
- * povlačenja. Ispravka koja nastane posle povlačenja (raskid) ne upisuje opis.
- * Brana: `vaucer-pristanak-izvor.test.ts`.
- */
-export async function povuciPristanakPrikaza(userId: string, vaucerId: string) {
-  const sada = new Date();
-  await prisma.$transaction(async (tx) => {
-    const v = await tx.vaucer.findUnique({
-      where: { id: vaucerId },
-      select: { imalacId: true, pristanakPrikazAt: true, pristanakPovucenAt: true, ponistenjeTxId: true, ispravkaTxId: true },
-    });
-    if (!v || v.imalacId !== userId) throw new VaucerGreska("Vaučer nije pronađen.", 404);
-    if (!v.pristanakPrikazAt) throw new VaucerGreska("Za ovaj vaučer pristanak nije dat.", 409);
-    if (v.pristanakPovucenAt) throw new VaucerGreska("Pristanak je već povučen.", 409);
-
-    const r = await tx.vaucer.updateMany({
-      where: { id: vaucerId, imalacId: userId, pristanakPovucenAt: null },
-      data: { pristanakPovucenAt: sada },
-    });
-    if (r.count !== 1) throw new VaucerGreska("Pristanak je već povučen.", 409);
-
-    const zapisi = [v.ponistenjeTxId, v.ispravkaTxId].filter((x): x is string => !!x);
-    if (zapisi.length > 0)
-      await tx.transaction.updateMany({
-        where: {
-          id: { in: zapisi },
-          type: { in: [TransactionType.PONISTENJE_VAUCER, TransactionType.ISPRAVKA_VAUCER] },
-        },
-        data: { description: null, opisKljuc: null, opisParametri: PrismaVrednosti.DbNull },
-      });
-  });
-  return { povucenAt: sada.toISOString() };
 }
 
 // ─── Davalac: provera koda i realizacija (nabavke čl. 34) ───────────────────
@@ -1522,7 +1475,7 @@ export async function raskiniUgovorDobra(
           toWalletId: w.id,
           iznos: v.ponisteno,
           type: TransactionType.ISPRAVKA_VAUCER,
-          // Imalac koji je povukao pristanak na prikaz (nabavke čl. 33 st. 2) ne dobija opis
+          // Imalac koji je povukao pristanak na prikaz dok se tražio (do seta 5.3.1) ne dobija opis
           // dobra ni u ispravci — zapis ostaje, opis ne.
           ...(v.pristanakPovucenAt
             ? { description: null, opisKljuc: null }

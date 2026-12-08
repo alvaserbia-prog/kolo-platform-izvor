@@ -302,9 +302,9 @@ Projekt koji nije kolektivna nabava, raspodjela vaučera ni potpora zadruzi po �
 
 ### Članak 33. — Uzimanje vaučera
 
-(1) Korisnik uzima vaučer na Platformi. Pri uzimanju izjavljuje da nije osoba iz članka 36. Pravilnika o pokroviteljstvu i donacijama i daje izričitu privolu da se zapis o poništenju, s opisom dobra i nazivom davatelja, prikazuje uz njegov pseudonim u evidenciji doprinosa (članak 56. Pravilnika o KOLO sustavu), uz izjavu da je svjestan da takav prikaz može otkriti podatke o njemu, uključujući i podatke o zdravlju kada se vaučer odnosi na takvu uslugu. Bez izjave i privole vaučer se ne može uzeti.
+(1) Korisnik uzima vaučer na Platformi. Pri uzimanju izjavljuje da nije osoba iz članka 36. Pravilnika o pokroviteljstvu i donacijama. Bez izjave vaučer se ne može uzeti.
 
-(2) Korisnik privolu za prikaz može povući u svakom trenutku. Povlačenjem privole opis dobra i naziv davatelja brišu se iz opisa zapisa o poništenju i više se ne prikazuju drugim korisnicima; zapis o poništenju ostaje (članak 55. stavak 2. Pravilnika o KOLO sustavu).
+(2) Zapis o poništenju, s opisom dobra i nazivom davatelja, prikazuje se uz pseudonim korisnika u evidenciji doprinosa (članak 56. Pravilnika o KOLO sustavu), kao i svaki drugi zapis, i za prikaz se ne traži posebna privola. Korisnik se prije uzimanja obavještava o prikazu; uzimanje vaučera je dobrovoljno.
 
 (3) Vaučer glasi na račun korisnika koji ga je uzeo, vodi se pod njegovim pseudonimom i ne prenosi se.
 

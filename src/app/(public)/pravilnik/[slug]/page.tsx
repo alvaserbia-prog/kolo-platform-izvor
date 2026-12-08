@@ -310,8 +310,10 @@ const PRAVILNICI: Record<string, { fajl: string; verzija: string }> = {
     // 5.1.4 — nepreuzeti delovi: čl. 26 (dopunski rok od 3 dana, dodatni delovi po redu),
     // čl. 18, 23, 24; čl. 46 st. 1 (objekat preuzima); čl. 52 st. 3–6 (poslednji partner u lancu).
     // 5.2.1 — čl. 4 st. 2, 29 st. 1, 30, 32 st. 2 i 33: vaučer uzima i kandidat Kola.
-    fajl: "projekti_nabavke_5_2_3.md",
-    verzija: "5.2.3",
+    // 5.3.1 — čl. 33 st. 1–2: pristanak na prikaz zapisa o poništenju uz pseudonim ukinut;
+    // zapis se prikazuje kao svaki drugi, korisnik se obaveštava pre uzimanja.
+    fajl: "projekti_nabavke_5_3_1.md",
+    verzija: "5.3.1",
   },
   // Nov akt uz set 4.7.0 — osnov u čl. 56 Pravilnika o KOLO sistemu. Krug i
   // zadruga su isti kolektivni oblik; zapis, pragovi rasta (svaki jednom), osnovi

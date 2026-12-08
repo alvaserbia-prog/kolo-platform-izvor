@@ -302,9 +302,9 @@ Az a projekt, amely nem kollektív beszerzés, nem utalványelosztás és nem a 
 
 ### 33. cikk — Az utalvány átvétele
 
-(1) A felhasználó az utalványt a Platformon veszi át. Az átvételkor kijelenti, hogy nem a pártfogásról és adományokról szóló szabályzat 36. cikke szerinti személy, és kifejezett hozzájárulását adja ahhoz, hogy az érvénytelenítésről szóló bejegyzés az áru, illetve a szolgáltatás leírásával és a juttató nevével az álneve mellett jelenjen meg a hozzájárulási nyilvántartásban (a KOLO rendszerről szóló szabályzat 56. cikke), azzal a nyilatkozattal együtt, hogy tudatában van annak, hogy az ilyen megjelenítés róla szóló adatokat fedhet fel, ideértve az egészségi állapotra vonatkozó adatokat is, ha az utalvány ilyen szolgáltatásra vonatkozik. Nyilatkozat és hozzájárulás nélkül az utalvány nem vehető át.
+(1) A felhasználó az utalványt a Platformon veszi át. Az átvételkor kijelenti, hogy nem a pártfogásról és adományokról szóló szabályzat 36. cikke szerinti személy. Nyilatkozat nélkül az utalvány nem vehető át.
 
-(2) A felhasználó a megjelenítéshez adott hozzájárulását bármikor visszavonhatja. A hozzájárulás visszavonásával az áru, illetve a szolgáltatás leírása és a juttató neve törlésre kerül az érvénytelenítésről szóló bejegyzés leírásából, és többé nem jelenik meg más felhasználók számára; az érvénytelenítésről szóló bejegyzés megmarad (a KOLO rendszerről szóló szabályzat 55. cikkének (2) bekezdése).
+(2) Az érvénytelenítésről szóló bejegyzés az áru, illetve a szolgáltatás leírásával és a juttató nevével a felhasználó álneve mellett jelenik meg a hozzájárulási nyilvántartásban (a KOLO rendszerről szóló szabályzat 56. cikke), mint bármely más bejegyzés, és a megjelenítéshez külön hozzájárulást nem kérnek. A felhasználót az átvétel előtt tájékoztatják a megjelenítésről; az utalvány átvétele önkéntes.
 
 (3) Az utalvány annak a felhasználónak a fiókjára szól, aki átvette, az álneve alatt kerül nyilvántartásra, és nem ruházható át.
 

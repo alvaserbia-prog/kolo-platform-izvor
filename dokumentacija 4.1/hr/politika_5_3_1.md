@@ -462,15 +462,15 @@
 
 ### Članak 29. — Vaučeri
 
-(1) U raspodjeli vaučera iz pokroviteljstva dobrima (Glava VII. Pravilnika o projektima i kolektivnim nabavama) obrađujemo: izjavu da niste osoba povezana s davateljem, privolu iz stavka 3., vaučer i njegov kod, vrijeme uzimanja, broj POEN-a poništen pri uzimanju, vrijeme iskorištenja i tko ga je potvrdio, kao i prigovor povodom vaučera.
+(1) U raspodjeli vaučera iz pokroviteljstva dobrima (Glava VII. Pravilnika o projektima i kolektivnim nabavama) obrađujemo: izjavu da niste osoba povezana s davateljem, vaučer i njegov kod, vrijeme uzimanja, broj POEN-a poništen pri uzimanju, vrijeme iskorištenja i tko ga je potvrdio, kao i prigovor povodom vaučera.
 
 (2) Davatelj i sudionici koje je odredio da u njegovo ime potvrđuju vaučere pri provjeri vide opis vaučera, rok valjanosti i Vaš pseudonim; iskorišten vaučer bilježi se kod davatelja uz Vaš pseudonim. Ako Vas davatelj odredi da u njegovo ime potvrđujete vaučere, obrađuje se podatak o toj ovlasti (tko Vas je odredio, kada i kada je ovlast opozvana) i o vaučerima koje ste potvrdili.
 
-(3) Zapis o poništenju, s opisom dobra i nazivom davatelja, prikazuje se uz Vaš pseudonim u evidenciji doprinosa dostupnoj sudionicima, uz izričitu privolu koju dajete pri uzimanju vaučera, jer takav prikaz može otkriti podatke o Vama, uključujući i podatke o zdravlju. Bez privole vaučer se ne može uzeti; uzimanje vaučera je dobrovoljno. Povlačenjem privole opis dobra i naziv davatelja brišu se iz opisa zapisa o poništenju, a zapis ostaje u evidenciji doprinosa (članak 33. stavak 2. Pravilnika o projektima i kolektivnim nabavama); povlačenje ne utječe na zakonitost prikaza prije povlačenja.
+(3) Zapis o poništenju, s opisom dobra i nazivom davatelja, prikazuje se uz Vaš pseudonim u evidenciji doprinosa dostupnoj sudionicima, kao i svaki drugi zapis (članak 33. stavak 2. Pravilnika o projektima i kolektivnim nabavama). Takav prikaz može otkriti podatke o Vama, uključujući i to da ste koristili uslugu iz koje se može zaključiti nešto o zdravlju; o tome se obavještavate prije uzimanja, a uzimanje vaučera je dobrovoljno. Ako ste privolu za prikaz, koja se ranije tražila, povukli, opis dobra i naziv davatelja ostaju izbrisani iz zapisa.
 
 (4) Svrha obrade: provedba raspodjele i zaštita prava imatelja vaučera prema davatelju.
 
-(5) Pravna osnova: izvršenje ugovora (članak 12. stavak 1. točka 2. ZZPL-a); za prikaz iz stavka 3. i za uvid davatelja i osobe koju je odredio u Vaš pseudonim (stavak 2.): privola koju dajete pri uzimanju vaučera (članak 12. stavak 1. točka 1. ZZPL-a), odnosno izričita privola kada prikaz može otkriti podatke o zdravlju (članak 17. stavak 2. točka 1. ZZPL-a).
+(5) Pravna osnova: izvršenje ugovora (članak 12. stavak 1. točka 2. ZZPL-a), uključujući prikaz iz stavka 3. i uvid davatelja i osobe koju je odredio u Vaš pseudonim (stavak 2.).
 
 (6) Podaci iz ovog članka čuvaju se 10 godina od isteka roka valjanosti vaučera, uz računovodstvenu dokumentaciju; zapis o poništenju ostaje u evidenciji doprinosa.
 

@@ -37,6 +37,11 @@ export interface Transakcija {
   fromId: string | null;
   toPseudonim: string | null;
   toId: string | null;
+  /**
+   * Samo u spisku razmena: red je uzet vaučer (odluka vlasnika 07.12.2026), pa druga
+   * strana nije lice nego vaučer — vidi `DrugaStranaRazmene`.
+   */
+  vaucer?: boolean;
 }
 
 export interface Clan {
@@ -101,6 +106,25 @@ export function Ucesnik({
       <Pseudonim>{pseudonim}</Pseudonim>
     </Link>
   );
+}
+
+/**
+ * Druga strana u spisku razmena. Kod prepisa je to primalac; kod uzetog vaučera
+ * POEN se poništava u korist Protokola, ali je razmena sa davaocem dobra, pa red
+ * kaže „uzet vaučer“ (opis i davalac stoje u opisu zapisa, dok ih pristanak drži).
+ */
+export function DrugaStranaRazmene({
+  tx,
+  verified,
+  className = "",
+}: {
+  tx: Transakcija;
+  verified: boolean;
+  className?: string;
+}) {
+  const t = useTranslations("sistem");
+  if (tx.vaucer) return <span className={`text-kolo-muted truncate ${className}`}>{t("razmena_vaucer")}</span>;
+  return <Ucesnik id={tx.toId} pseudonim={tx.toPseudonim} verified={verified} className={className} />;
 }
 
 // ── Zapisi Protokola ──────────────────────────────────────────────────────────
@@ -360,10 +384,11 @@ export function ClanoviSekcija({
   );
 }
 
-// ── Razmene (prepisi između korisnika) ────────────────────────────────────────
+// ── Razmene (prepisi između korisnika i uzeti vaučeri) ────────────────────────
 
 /**
- * Sekcija kartice „Ukupno razmena" — ISKLJUČIVO prepisi između korisnika.
+ * Sekcija kartice „Razmene" — prepisi između korisnika i uzeti vaučeri (od
+ * 07.12.2026), isto što kartica broji.
  *
  * Filter (sve | Protokol | između članova) je uklonjen: kartica iznad broji samo
  * prepise, pa je spisak koji uz nju ume da prikaže i zapise Protokola govorio
@@ -424,7 +449,7 @@ export function TransakcijeSekcija({
                 <span className="text-base font-bold text-kolo-muted text-center leading-none">→</span>
                 {/* Primalac */}
                 <div className="min-w-0">
-                  <Ucesnik id={tx.toId} pseudonim={tx.toPseudonim} verified={verified} className="text-base block" />
+                  <DrugaStranaRazmene tx={tx} verified={verified} className="text-base block" />
                 </div>
                 {/* Iznos */}
                 <span className="text-base font-bold text-kolo-text text-right">
@@ -437,7 +462,7 @@ export function TransakcijeSekcija({
                   <div className="min-w-0 flex-1 flex items-center gap-1.5 text-sm">
                     <Ucesnik id={tx.fromId} pseudonim={tx.fromPseudonim} verified={verified} />
                     <span className="text-kolo-muted shrink-0">→</span>
-                    <Ucesnik id={tx.toId} pseudonim={tx.toPseudonim} verified={verified} />
+                    <DrugaStranaRazmene tx={tx} verified={verified} />
                   </div>
                   <span className="font-bold text-kolo-text shrink-0 text-sm">{tx.amount.toLocaleString(intlTag(locale))}</span>
                 </div>

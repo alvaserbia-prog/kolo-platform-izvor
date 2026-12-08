@@ -302,9 +302,9 @@ A project that is not a collective procurement, an allocation of vouchers or sup
 
 ### Article 33 — Taking a voucher
 
-(1) A user takes a voucher on the Platform. When taking it, the user declares that they are not a person under Article 36 of the Rulebook on Sponsorship and Donations and gives express consent for the record of the annulment, with the description of the good or service and the name of the giver, to be displayed alongside their pseudonym in the contribution ledger (Article 56 of the Rulebook on the KOLO System), with a statement that they are aware that such display may reveal data about them, including data concerning health where the voucher relates to such a service. Without the statement and consent, the voucher cannot be taken.
+(1) A user takes a voucher on the Platform. When taking it, the user declares that they are not a person under Article 36 of the Rulebook on Sponsorship and Donations. Without the statement, the voucher cannot be taken.
 
-(2) The user may withdraw consent to the display at any time. Upon withdrawal of consent, the description of the good or service and the name of the giver are deleted from the description of the annulment record and are no longer displayed to other users; the annulment record remains (Article 55 paragraph 2 of the Rulebook on the KOLO System).
+(2) The record of the annulment, with the description of the good or service and the name of the giver, is displayed alongside the user's pseudonym in the contribution ledger (Article 56 of the Rulebook on the KOLO System), like any other record, and no separate consent is required for the display. The user is informed of the display before taking the voucher; taking a voucher is voluntary.
 
 (3) The voucher is issued to the account of the user who took it, is kept under their pseudonym and is not transferable.
 

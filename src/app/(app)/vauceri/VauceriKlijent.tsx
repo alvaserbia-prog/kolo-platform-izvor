@@ -32,21 +32,21 @@ const QRCodeSVG = dynamic(() => import("qrcode.react").then((m) => m.QRCodeSVG),
  * Vaučeri iz pokroviteljstva dobrima (nabavke Glava VII).
  *
  * Vaučeri su dostupni od izdavanja; reda i roka za prijavu nema — vaučer uzima
- * korisnik koji ga prvi zatraži (čl. 32). Za uzimanje su obavezne izjava o
- * nepovezanosti i pristanak na prikaz zapisa uz pseudonim (čl. 33 st. 1).
+ * korisnik koji ga prvi zatraži (čl. 32). Za uzimanje je obavezna izjava o
+ * nepovezanosti (čl. 33 st. 1); zapis o poništenju se prikazuje uz pseudonim kao svaki
+ * drugi, bez pristanka (čl. 33 st. 2, set 5.3.1) — ekran o tome samo obaveštava.
  *
  * Izgled (02.11.2026, po flajeru za firme i gazdinstva): vaučer je vodoravan tiket —
  * levo traka sa ikonom (bira je Platforma po opisu, `vaucer-ikona-pravila.ts`;
  * fotografiju pokrovitelj ne šalje), desno naziv pokrovitelja, opis, mesto i broj
- * POEN-a. Klik otvara fioku sa detaljem, izjavom, pristankom i dugmetom.
+ * POEN-a. Klik otvara fioku sa detaljem, izjavom, obaveštenjem o prikazu i dugmetom.
  *
  * 🔴 Na ovom ekranu se uz broj POEN-a NIKAD ne prikazuje dinarska vrednost (cena,
  * vrednost ugovora) — nabavke čl. 31, R-01. Vaučer pokazuje samo: opis,
  * naziv pokrovitelja (uz logotip, ako ga je priložio — donacije čl. 26 st. 2;
  * logotip nikad nije link), mesto i adresu, broj preostalih, rok i broj POEN-a. Brana:
  * `vaucer-izvor.test.ts`. 🔴 Dugme je „Uzmi vaučer" (nabavke čl. 33: vaučer se UZIMA, dobro
- * se PREDAJE), nikad „kupi" ni „plati". Pristanak na prikaz opisa se povlači u „Moji
- * vaučeri" (čl. 33 st. 2): opis i naziv pokrovitelja brišu se iz opisa zapisa, zapis ostaje.
+ * se PREDAJE), nikad „kupi" ni „plati".
  * Poredak je isti za sve pokrovitelje (po vremenu izdavanja, odnosno po udaljenosti) —
  * nijedan pokrovitelj se ne ističe (donacije čl. 26 st. 4).
  *
@@ -84,9 +84,6 @@ type MojVaucer = {
   mestaPrikaz: string[];
   vaziDo: string | null;
   poen: number;
-  /** Pristanak na prikaz opisa uz pseudonim (nabavke čl. 33 st. 1) i njegovo povlačenje (st. 2). */
-  pristanakDat: boolean;
-  pristanakPovucenAt: string | null;
 };
 
 /** „Blizu mene" — vaučeri sa bar jednim mestom predaje do ove udaljenosti. */
@@ -101,12 +98,11 @@ export default function VauceriKlijent({ mojaLokacija = null }: { mojaLokacija?:
   const t = useTranslations("vauceri");
   const tz = useTranslations("transakcije");
   const locale = useLocale();
-  const { dijalog, potvrdi } = useDijalog();
+  const { dijalog } = useDijalog();
   const [dostupni, setDostupni] = useState<Dostupan[]>([]);
   const [vauceri, setVauceri] = useState<MojVaucer[]>([]);
   const [ucitava, setUcitava] = useState(true);
   const [izjave, setIzjave] = useState<Record<string, boolean>>({});
-  const [pristanci, setPristanci] = useState<Record<string, boolean>>({});
   const [radi, setRadi] = useState<string | null>(null);
   const [poruka, setPoruka] = useState<{ tekst: string; ok: boolean } | null>(null);
   const [izabran, setIzabran] = useState<string | null>(null);
@@ -175,28 +171,16 @@ export default function VauceriKlijent({ mojaLokacija = null }: { mojaLokacija?:
     const r = await fetch(`/api/vauceri/ugovor/${id}/uzmi`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ izjavaNepovezan: izjave[id] === true, pristanakPrikaz: pristanci[id] === true }),
+      body: JSON.stringify({ izjavaNepovezan: izjave[id] === true }),
     });
     const d = await r.json().catch(() => ({}));
     setRadi(null);
     setPoruka(r.ok ? { tekst: t("uzet"), ok: true } : { tekst: d.error ?? t("greska"), ok: false });
     if (r.ok) {
       setIzjave((s) => ({ ...s, [id]: false }));
-      setPristanci((s) => ({ ...s, [id]: false }));
       setIzabran(null);
       setPogled("MOJI");
     }
-    await ucitaj();
-  }
-
-  async function povuciPristanak(id: string) {
-    if (!(await potvrdi({ poruka: t("pristanak_povuci_potvrda"), dugme: t("pristanak_povuci"), opasno: true }))) return;
-    setPoruka(null);
-    setRadi(id);
-    const r = await fetch(`/api/vauceri/${id}/povuci-pristanak`, { method: "POST" });
-    const d = await r.json().catch(() => ({}));
-    setRadi(null);
-    setPoruka(r.ok ? { tekst: t("pristanak_povucen_poruka"), ok: true } : { tekst: d.error ?? t("greska"), ok: false });
     await ucitaj();
   }
 
@@ -344,20 +328,6 @@ export default function VauceriKlijent({ mojaLokacija = null }: { mojaLokacija?:
                       />
                     </div>
                     <div className="flex flex-wrap items-center gap-x-4 gap-y-1 px-1">
-                      {v.pristanakPovucenAt ? (
-                        <p className="text-xs text-kolo-muted">{t("pristanak_povucen", { datum: datum(v.pristanakPovucenAt) })}</p>
-                      ) : (
-                        v.pristanakDat && (
-                          <button
-                            type="button"
-                            onClick={() => povuciPristanak(v.id)}
-                            disabled={radi === v.id}
-                            className="min-h-10 text-xs font-medium text-kolo-muted underline disabled:opacity-50"
-                          >
-                            {t("pristanak_povuci")}
-                          </button>
-                        )
-                      )}
                       {(v.status === "DODELJEN" || v.status === "ISKORISCEN" || v.status === "ISTEKAO") && (
                         <Link
                           href={`/profil?prigovor=VAUCER&predmet=${v.id}`}
@@ -429,23 +399,19 @@ export default function VauceriKlijent({ mojaLokacija = null }: { mojaLokacija?:
               onOznaci={(v) => setIzjave((s) => ({ ...s, [r.id]: v }))}
               otvoriLabela={t("prikazi_tekst")}
             />
-            <SklopivaIzjava
-              naslov={t("pristanak_prikaz_naslov")}
-              tekst={t("pristanak_prikaz")}
-              primer={t("pristanak_primer", { zapis: tz("vaucer_uzet", { opis: r.opis, davalac: r.davalac }) })}
-              oznaceno={pristanci[r.id] === true}
-              onOznaci={(v) => setPristanci((s) => ({ ...s, [r.id]: v }))}
-              otvoriLabela={t("prikazi_tekst")}
-            />
+            {/* Set 5.3.1: pristanka nema — samo obaveštenje o prikazu (čl. 33 st. 2). */}
+            <p className="text-xs text-kolo-muted">
+              {t("prikaz_obavestenje", { zapis: tz("vaucer_uzet", { opis: r.opis, davalac: r.davalac }) })}
+            </p>
             <Dugme
               velicina="lg"
               punaSirina
               onClick={() => uzmi(r.id)}
-              disabled={radi === r.id || izjave[r.id] !== true || pristanci[r.id] !== true}
+              disabled={radi === r.id || izjave[r.id] !== true}
             >
               {t("preuzmi_vaucer")}
             </Dugme>
-            {(izjave[r.id] !== true || pristanci[r.id] !== true) && (
+            {izjave[r.id] !== true && (
               <p className="text-center text-xs text-kolo-muted">{t("uzmi_zakljucano")}</p>
             )}
           </div>

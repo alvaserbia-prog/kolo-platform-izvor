@@ -62,9 +62,10 @@ export type SirovoStanje = {
   ponudjaciGazdinstva: number;
   /** Korisnici sa ponudom koji nisu članovi takvog gazdinstva. */
   ponudjaciPojedinci: number;
-  /** Razmene od početka (`USLOV_RAZMENE`, obe strane žive i punoletne). */
+  /** Razmene od početka: prepisi (`USLOV_RAZMENE`, obe strane žive i punoletne) i
+   *  preuzeti vaučeri (`USLOV_RAZMENE_VAUCEROM`, imalac živ i punoletan; od 07.12.2026). */
   razmene: number;
-  /** Zbir POEN-a u tim razmenama. */
+  /** Zbir POEN-a u tim razmenama (kod vaučera: POEN poništen pri preuzimanju). */
   razmenjeniPoen: number;
   /** Ukupan broj POEN-a u evidenciji. */
   opticaj: number;

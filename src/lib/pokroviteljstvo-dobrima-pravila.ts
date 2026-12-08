@@ -482,8 +482,9 @@ export function vaziDoOd(izdato: Date, meseci: number = ROK_VAZENJA_MESECI): Dat
  *    stvarnosti iz čl. 4 nabavki za vaučere više ne važi);
  *  - nije podnosilac prijave tog davaoca (donacije čl. 36; povezanost se ne može
  *    proveriti iz evidencije, pa se uz to traži izričita izjava);
- *  - dao je izjavu o nepovezanosti I pristanak na prikaz zapisa o poništenju uz
- *    pseudonim (čl. 33 st. 1) — bez njih se vaučer ne može uzeti;
+ *  - dao je izjavu o nepovezanosti (čl. 33 st. 1) — bez nje se vaučer ne može uzeti.
+ *    🔴 Pristanak na prikaz zapisa o poništenju uz pseudonim se NE traži (set 5.3.1,
+ *    odluka vlasnika 07.12.2026): zapis se prikazuje kao svaki drugi (čl. 33 st. 2);
  *  - nema već dva uzeta, a neiskorišćena vaučera (čl. 30 st. 2);
  *  - nema već uzet, a neiskorišćen vaučer iz ISTOG ugovora (čl. 30 st. 3);
  *  - ima dovoljno raspoloživih POEN-a (čl. 33 st. 4) — zapis ne ide u minus.
@@ -494,7 +495,6 @@ export function smeUzetiVaucer(u: UcesnikProvera & {
   userId: string;
   podnosilacId: string;
   izjavaNepovezan: boolean;
-  pristanakPrikaz: boolean;
   aktivnihVaucera: number;
   aktivnihIzUgovora: number;
   raspolozivo: number;
@@ -506,8 +506,6 @@ export function smeUzetiVaucer(u: UcesnikProvera & {
     return { ok: false, razlog: "Vaučer uzimaju punoletni korisnici sa aktivnim nalogom." };
   if (!u.izjavaNepovezan)
     return { ok: false, razlog: "Potrebna je izjava da nisi povezano lice sa davaocem." };
-  if (!u.pristanakPrikaz)
-    return { ok: false, razlog: "Bez pristanka na prikaz zapisa uz pseudonim vaučer se ne može uzeti." };
   if (u.aktivnihVaucera >= MAX_AKTIVNIH_VAUCERA_PO_CLANU)
     return { ok: false, razlog: "Istovremeno možeš imati najviše dva neiskorišćena vaučera." };
   if (u.aktivnihIzUgovora >= MAX_AKTIVNIH_IZ_UGOVORA)

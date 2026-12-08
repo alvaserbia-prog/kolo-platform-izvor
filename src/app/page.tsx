@@ -13,6 +13,7 @@ import KomeKartice from "@/components/KomeKartice";
 import DrustveneMreze from "@/components/DrustveneMreze";
 import { prisma } from "@/lib/prisma";
 import { USLOV_RAZMENE } from "@/lib/razmena-brojac-pravila";
+import { razmeneVaucerom } from "@/lib/protokol/razmene-vaucerom";
 import { usloviVidljivostiOglasa } from "@/lib/protokol/deca";
 import { USLOV_CLANA_U_SPISKU } from "@/lib/clanovi-spisak";
 import { getTranslations, getLocale } from "next-intl/server";
@@ -98,8 +99,8 @@ async function getPijacaPreview() {
 // Naslovnu vidi samo gost (prijavljeni se preusmeravaju na /dashboard). Po
 // gradiranoj vidljivosti (Politika čl. 11 st. 4), gost vidi SAMO agregate — ne
 // pojedinačne transakcije ni pseudonime. Četiri pokazatelja: verifikovani
-// članovi (poverenje), transakcije među članovima (samo tip TRANSFER — bez
-// emisija Protokola, i bez prepisa ispod praga iz `USLOV_RAZMENE`), aktivni
+// članovi (poverenje), razmene (prepisi tipa TRANSFER — bez emisija Protokola, i
+// bez prepisa ispod praga iz `USLOV_RAZMENE` — i preuzeti vaučeri), aktivni
 // oglasi (pregled oglasa je ionako javan, Uslovi čl. 17 st. 2)
 // i ukupno evidentiranih POEN-a. Opticaj se računa kao zbir pozitivnih
 // stanja (pod zero-sum jednako apsolutnoj vrednosti minusa Protokola) — bez
@@ -109,7 +110,7 @@ async function getPijacaPreview() {
 // što ga ima.
 async function getAgregati() {
   try {
-    const [brojClanova, brojTransfera, brojOglasa, opticajAgg] = await Promise.all([
+    const [brojClanova, brojTransfera, vauceri, brojOglasa, opticajAgg] = await Promise.all([
       // 🔴 Samo živo stanje (CLAUDE.md, pravilo 19; `docs/merenje-stanja.md`):
       // aktivan nalog, a razmena samo kad su obe strane aktivni nalozi. Goli
       // `verified: true` je brojao i ugašene i isključene naloge.
@@ -121,6 +122,8 @@ async function getAgregati() {
           toWallet: { user: USLOV_CLANA_U_SPISKU },
         },
       }),
+      // Preuzimanje vaučera je takođe razmena (odluka vlasnika 07.12.2026).
+      razmeneVaucerom(),
       // 🔴 Isti uslov kao spisak na Pijaci za gosta (`src/app/pijaca/page.tsx`).
       // Goli `status: "ACTIVE"` je brojao i oglase koje Pijaca ne prikazuje (oglas
       // deteta, nalog deteta bez roditelja), pa je naslovna pokazivala više oglasa
@@ -130,7 +133,7 @@ async function getAgregati() {
     ]);
     return {
       brojClanova,
-      brojTransfera,
+      brojTransfera: brojTransfera + vauceri.broj,
       brojOglasa,
       opticaj: Number(opticajAgg._sum.balance ?? 0),
     };

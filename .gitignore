@@ -60,3 +60,9 @@ scripts/backups/*.dump
 
 # gotovi videi se ne guraju u git (odluka vlasnika, 13.10.2026; video/README.md)
 video/*/out/*.mp4
+# snimak vlasnika (kolo-seljak-snimak): delovi, međufajlovi i gotovi videi se ne guraju
+video/kolo-seljak-snimak/hq/
+video/kolo-seljak-snimak/edit/
+video/kolo-seljak-snimak/out-hq/
+video/kolo-seljak-snimak/public/*.mp4
+video/kolo-seljak-snimak/out/

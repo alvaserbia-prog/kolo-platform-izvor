@@ -47,7 +47,6 @@ type Moj = {
   mesto: string;
   spremno: boolean;
   rok: string | null;
-  pristanakPovucen: boolean;
 };
 
 export default function VauceriPrograma() {
@@ -57,7 +56,6 @@ export default function VauceriPrograma() {
   const [moji, setMoji] = useState<Moj[]>([]);
   const [izabrana, setIzabrana] = useState<Partija | null>(null);
   const [izjava, setIzjava] = useState(false);
-  const [pristanak, setPristanak] = useState(false);
   const [radi, setRadi] = useState(false);
   const [poruka, setPoruka] = useState<{ vrsta: "uspeh" | "greska"; tekst: string } | null>(null);
 
@@ -85,7 +83,6 @@ export default function VauceriPrograma() {
       setPoruka({ vrsta: "uspeh", tekst: uspeh });
       setIzabrana(null);
       setIzjava(false);
-      setPristanak(false);
       await ucitaj();
     } finally {
       setRadi(false);
@@ -132,11 +129,6 @@ export default function VauceriPrograma() {
                   {v.kod && <p className="font-mono text-lg tracking-widest text-kolo-green-700">{v.kod.slice(0, 5)}-{v.kod.slice(5)}</p>}
                 </>
               )}
-              {!v.pristanakPovucen && (
-                <Dugme velicina="sm" varijanta="tiho" disabled={radi} onClick={() => posalji({ radnja: "povuci-pristanak", id: v.id }, t("pristanak_povucen"))}>
-                  {t("povuci_pristanak")}
-                </Dugme>
-              )}
             </Kartica>
           ))}
         </div>
@@ -181,15 +173,13 @@ export default function VauceriPrograma() {
               <input type="checkbox" className="mt-1 size-5" checked={izjava} onChange={(e) => setIzjava(e.target.checked)} />
               <span>{t("izjava_nepovezan")}</span>
             </label>
-            <label className="flex items-start gap-2">
-              <input type="checkbox" className="mt-1 size-5" checked={pristanak} onChange={(e) => setPristanak(e.target.checked)} />
-              <span>{t("pristanak_prikaz")}</span>
-            </label>
+            {/* Set 5.3.1: pristanka nema — samo obaveštenje o prikazu (shodno čl. 33 st. 2). */}
+            <p className="text-xs text-kolo-muted">{t("prikaz_obavestenje")}</p>
             <Dugme
               velicina="lg"
               punaSirina
-              disabled={radi || !izjava || !pristanak}
-              onClick={() => posalji({ radnja: "uzmi", id: izabrana.id, izjavaNepovezan: izjava, pristanakPrikaz: pristanak }, t("uzet"))}
+              disabled={radi || !izjava}
+              onClick={() => posalji({ radnja: "uzmi", id: izabrana.id, izjavaNepovezan: izjava }, t("uzet"))}
             >
               {t("uzmi_vaucer")}
             </Dugme>

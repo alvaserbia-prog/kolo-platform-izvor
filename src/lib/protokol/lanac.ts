@@ -850,15 +850,14 @@ async function izdajVaucere(lanacId: string) {
  * uslovi se proveravaju nad zaključanim stanjem (najviše dva neiskorišćena — računajući i
  * vaučere pokroviteljstva dobrima — i jedan iz partije; dovoljno raspoloživih POEN-a, bez minusa),
  * slobodan vaučer se uzima uz `SKIP LOCKED`, a broj POEN-a po vaučeru poništava se sopstvenim
- * tipom `PONISTENJE_VAUCER_LANAC` u korist Protokola.
+ * tipom `PONISTENJE_VAUCER_LANAC` u korist Protokola. Zapis se prikazuje uz pseudonim kao svaki
+ * drugi; pristanak se za to ne traži (shodno čl. 33 st. 2, set 5.3.1).
  */
 export async function uzmiVaucerLanca(
   userId: string,
   lanacId: string,
-  unos: { izjavaNepovezan: boolean; pristanakPrikaz: boolean },
-  pristanakTekst: string,
+  unos: { izjavaNepovezan: boolean },
 ) {
-  if (!unos.pristanakPrikaz || !pristanakTekst.trim()) throw new LanacGreska("Bez pristanka na prikaz zapisa uz pseudonim vaučer se ne može uzeti.", 403);
   const sada = new Date();
   const ishod = await prisma.$transaction(async (tx) => {
     const korisnik = await tx.user.findUnique({
@@ -882,7 +881,6 @@ export async function uzmiVaucerLanca(
       ...korisnik,
       jeKarika: jeKarika > 0,
       izjavaNepovezan: unos.izjavaNepovezan,
-      pristanakPrikaz: unos.pristanakPrikaz,
       aktivnihUkupno: aktivniDobra + aktivniLanac,
       aktivnihIzPartije: aktivniIzPartije,
       raspolozivo: raspolozivo(w.balance) - nab,
@@ -901,7 +899,7 @@ export async function uzmiVaucerLanca(
       where: { id: vaucerId, status: "SLOBODAN", imalacId: null },
       data: {
         status: "DODELJEN", imalacId: userId, dodeljenAt: sada, ponisteno: l.poenaPoVauceru,
-        izjavaNepovezanAt: sada, pristanakPrikazAt: sada, pristanakPrikazTekst: pristanakTekst,
+        izjavaNepovezanAt: sada,
       },
     });
     if (r.count !== 1) throw new LanacGreska("Vaučer je u međuvremenu uzet. Pokušaj ponovo.", 409);
@@ -926,24 +924,6 @@ export async function uzmiVaucerLanca(
     link: "/vauceri",
   });
   return ishod;
-}
-
-/** Shodno čl. 33 st. 2: povlačenjem pristanka opis se briše iz zapisa o poništenju; zapis ostaje. */
-export async function povuciPristanakLanca(userId: string, vaucerId: string) {
-  const v = await prisma.lanacVaucer.findUnique({ where: { id: vaucerId }, select: { imalacId: true, ponistenjeTxId: true, ispravkaTxId: true, pristanakPovucenAt: true } });
-  if (!v || v.imalacId !== userId) throw new LanacGreska("Vaučer nije pronađen.", 404);
-  if (v.pristanakPovucenAt) throw new LanacGreska("Pristanak je već povučen.", 409);
-  await prisma.$transaction(async (tx) => {
-    const r = await tx.lanacVaucer.updateMany({ where: { id: vaucerId, imalacId: userId, pristanakPovucenAt: null }, data: { pristanakPovucenAt: new Date() } });
-    if (r.count !== 1) throw new LanacGreska("Pristanak je već povučen.", 409);
-    // Vaučer prenet sa neispravne partije deli zapis o poništenju sa prethodnim — briše se isti opis.
-    const ids = [v.ponistenjeTxId, v.ispravkaTxId].filter((x): x is string => !!x);
-    if (ids.length)
-      await tx.transaction.updateMany({
-        where: { id: { in: ids }, type: { in: [TransactionType.PONISTENJE_VAUCER_LANAC, TransactionType.ISPRAVKA_VAUCER_LANAC] } },
-        data: { description: null, opisKljuc: null, opisParametri: PrismaVrednosti.DbNull },
-      });
-  });
 }
 
 // ─── Spremno, preuzimanje, istek (čl. 44) ────────────────────────────────────
@@ -1379,7 +1359,7 @@ export async function mojiVauceriLanca(userId: string) {
     orderBy: { dodeljenAt: "desc" },
     take: 50,
     select: {
-      id: true, kod: true, status: true, ponisteno: true, dodeljenAt: true, pristanakPovucenAt: true,
+      id: true, kod: true, status: true, ponisteno: true, dodeljenAt: true,
       lanac: { select: { naziv: true, kolicinaPoVauceru: true, spremnoAt: true, karike: { where: { uloga: "POSLEDNJI" }, select: { naziv: true, mestoPredaje: true, adresaPredaje: true } } } },
     },
   });
@@ -1397,7 +1377,6 @@ export async function mojiVauceriLanca(userId: string) {
       mesto: p ? (p.adresaPredaje ? `${p.mestoPredaje}, ${p.adresaPredaje}` : p.mestoPredaje) : "",
       spremno: !!x.lanac.spremnoAt,
       rok: rok?.toISOString() ?? null,
-      pristanakPovucen: !!x.pristanakPovucenAt,
     };
   });
 }

@@ -4,8 +4,8 @@ import { useState } from "react";
 
 /**
  * Izjava, odnosno pristanak sklopljen u jedan red: kućica se štiklira odmah, a pun
- * tekst se otvara vezom „Prikaži ceo tekst" odmah ispod rečenice. Tekst je isti onaj koji server snima uz pristanak
- * (`vauceri.pristanak_prikaz`) — ovde se samo sklapa, ne skraćuje.
+ * tekst se otvara vezom „Prikaži ceo tekst" odmah ispod rečenice. Tekst je isti onaj koji
+ * server snima uz izjavu — ovde se samo sklapa, ne skraćuje.
  * Koriste je Vaučeri i prijava gazdinstva (odluka vlasnika 28.11.2026).
  */
 export default function SklopivaIzjava({

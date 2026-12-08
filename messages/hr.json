@@ -576,8 +576,9 @@
     "nivo_label": "Razina",
     "ranglista_pokrovitelja": "Rang-lista pokrovitelja",
     "ukupno_prometa": "Razmijenjeno POEN-a",
-    "poen_izmedju_clanova": "POEN između korisnika",
+    "poen_izmedju_clanova": "POEN u razmjenama i za vaučere",
     "poslednjih_transfera": "Posljednjih {count} razmjena",
+    "razmena_vaucer": "uzet vaučer",
     "ukupno_poen": "ukupno {iznos} POENA",
     "lok_zadruge_u_mestu": "Zadruge u ovom mjestu",
     "lok_zadrugara": "{n} zadrugara",
@@ -1436,7 +1437,7 @@
     },
     "privatnost": {
       "naslov": "Politika privatnosti KOLO platforme",
-      "ver": "5.3.0"
+      "ver": "5.3.1"
     },
     "statut": {
       "naslov": "Statut KOLO Zaklade",
@@ -1444,11 +1445,11 @@
     },
     "dpia": {
       "naslov": "DPIA. Procjena učinka na zaštitu osobnih podataka",
-      "ver": "5.3.0"
+      "ver": "5.3.1"
     },
     "radnjeObrade": {
       "naslov": "Registar radnji obrade osobnih podataka",
-      "ver": "5.3.0"
+      "ver": "5.3.1"
     },
     "rizici": {
       "naslov": "Izjava o prihvaćanju rizika",
@@ -1483,13 +1484,13 @@
     "meta_uslovi_title": "Uvjeti korištenja · KOLO",
     "meta_uslovi_desc": "Uvjeti korištenja KOLO platforme, verzija 5.3.0",
     "meta_privatnost_title": "Politika privatnosti · KOLO",
-    "meta_privatnost_desc": "Politika privatnosti KOLO platforme, verzija 5.3.0",
+    "meta_privatnost_desc": "Politika privatnosti KOLO platforme, verzija 5.3.1",
     "meta_statut_title": "Statut KOLO Zaklade · KOLO",
     "meta_statut_desc": "Statut KOLO Zaklade, verzija 4.1",
     "meta_dpia_title": "DPIA · KOLO",
-    "meta_dpia_desc": "Procjena učinka na zaštitu osobnih podataka, verzija 5.3.0",
+    "meta_dpia_desc": "Procjena učinka na zaštitu osobnih podataka, verzija 5.3.1",
     "meta_radnje_title": "Registar radnji obrade · KOLO",
-    "meta_radnje_desc": "Registar radnji obrade osobnih podataka, verzija 5.3.0",
+    "meta_radnje_desc": "Registar radnji obrade osobnih podataka, verzija 5.3.1",
     "meta_rizici_title": "Izjava o prihvaćanju rizika · KOLO",
     "meta_rizici_desc": "Izjava o prihvaćanju rizika sudjelovanja u KOLO sustavu, verzija 5.2.3",
     "meta_whitepaper_title": "Whitepaper · KOLO",
@@ -4440,6 +4441,7 @@
     "poen_po_vauceru_n": "{n, plural, one {# POEN} few {# POENA} other {# POENA}}",
     "vazi_do": "Vrijedi do {datum}",
     "izjava_nepovezan": "Izjavljujem da nisam vlasnik, zastupnik ni podnositelj prijave ovog pokrovitelja, niti sam s njima povezan srodstvom, brakom, izvanbračnom zajednicom ili zajedničkim kućanstvom.",
+    "prikaz_obavestenje": "Uzimanje vaučera vidi se u evidenciji uz tvoj pseudonim, kao svaki prepis: „{zapis}“. Pokrovitelj vidi tvoj pseudonim kad provjerava vaučer.",
     "izjava_nepovezan_naslov": "Nisam povezan s ovim pokroviteljem",
     "moji_naslov": "Moji vaučeri",
     "moji_prazno": "Ovdje će stajati vaučeri koje uzmeš, s QR kodom.",
@@ -4496,14 +4498,7 @@
     "zaposleni_opozvan": "Ovlast je opozvana.",
     "dostupni_prazno": "Trenutno nema vaučera.",
     "preostalo": "preostalo: {broj}",
-    "pristanak_prikaz": "Izričito pristajem da se zapis o poništenju POENA, s opisom dobra i nazivom pokrovitelja, prikazuje uz moj pseudonim u evidenciji doprinosa koja je dostupna drugim sudionicima, i da pokrovitelj, odnosno sudionik kojeg je on odredio da potvrđuje vaučere, pri provjeri vaučera vidi moj pseudonim. Svjestan sam da takav prikaz može otkriti podatke o meni, uključujući i podatke o zdravlju kada se vaučer odnosi na takvu uslugu. Privolu mogu povući u svakom trenutku, u odjeljku Moji vaučeri.",
-    "pristanak_prikaz_naslov": "Pristajem da drugi u Kolu i pokrovitelj vide moj pseudonim uz ovaj vaučer (to može otkriti i nešto o mom zdravlju)",
-    "pristanak_primer": "Uz tvoj pseudonim u evidenciji pisat će: „{zapis}”. To vide drugi sudionici, a pokrovitelj vidi tvoj pseudonim kad provjerava vaučer.",
     "prikazi_tekst": "Prikaži cijeli tekst",
-    "pristanak_povuci": "Povuci privolu za prikaz opisa",
-    "pristanak_povuci_potvrda": "Povući privolu? Opis dobra i naziv pokrovitelja brišu se iz opisa zapisa o poništenju i više se ne prikazuju drugima. Zapis o poništenju ostaje, a POEN se ne vraća.",
-    "pristanak_povucen": "Privola za prikaz opisa povučena je {datum}. Uz zapis o poništenju više nema opisa ni naziva pokrovitelja.",
-    "pristanak_povucen_poruka": "Privola je povučena.",
     "uzet": "Vaučer je tvoj. Pokaži QR kod kod pokrovitelja.",
     "status_vazi": "Vrijedi",
     "imalac": "Imatelj:",
@@ -4568,7 +4563,7 @@
     "detalj_mesta": "Gdje se dobro predaje, odnosno usluga pruža",
     "tacka_ponistenje": "Broj POEN-a za vaučer poništava se u tvom zapisu čim ga uzmeš.",
     "tacka_najvise_dva": "Istodobno možeš imati najviše dva neiskorištena vaučera, a iz istog ugovora najviše jedan. Kad ga iskoristiš, možeš uzeti sljedeći.",
-    "uzmi_zakljucano": "Označi oba polja da bi uzeo vaučer."
+    "uzmi_zakljucano": "Označi izjavu da bi uzeo vaučer."
   },
   "kontakt": {
     "fali_pristanak": "Označi da pristaješ.",
@@ -4800,8 +4795,6 @@
     "status_NEPREUZET": "Nepreuzet",
     "spremno_rok": "Hrana je spremna. Preuzmi je do {datum}.",
     "nije_spremno": "Hrana još nije spremna; obavijestit ćemo te.",
-    "pristanak_povucen": "Privola je povučena. Opis je obrisan iz zapisa o poništenju, a zapis ostaje.",
-    "povuci_pristanak": "Povuci privolu za prikaz",
     "javnost_naslov": "Objavljene partije",
     "javnost_red": "gospodarstvo {davalac}, objekti {objekti}, masa {masa}, vaučera {vaucera}, {poen} POEN po vaučeru, preuzeto dijelova {preuzeto}",
     "rad_link": "Gospodarstva i objekti: javni poziv i radni zaslon",
@@ -4810,7 +4803,7 @@
     "tacka_rok": "Hranu preuzimaš u roku od 15 dana od dana kada je spremna, a ako vaučer uzmeš kasnije, u roku od 15 dana od uzimanja. Vaučer koji ne iskoristiš u roku prestaje, a poništenje se ne ispravlja.",
     "tacka_najvise_dva": "Istodobno možeš imati najviše dva neiskorištena vaučera, računajući i vaučere iz pokroviteljstva dobrima, a iz iste partije jedan.",
     "izjava_nepovezan": "Izjavljujem da nisam nositelj gospodarstva, osoba koja djeluje u ime objekta, odnosno partner u ovoj partiji.",
-    "pristanak_prikaz": "Dajem izričitu privolu da se zapis o poništenju, s nazivom partije, prikazuje uz moj pseudonim u evidenciji doprinosa, i svjestan sam da takav prikaz može otkriti podatke o meni. Privolu mogu povući u svakom trenutku.",
+    "prikaz_obavestenje": "Uzimanje vaučera vidi se u evidenciji uz tvoj pseudonim, kao svaki prepis, s nazivom partije.",
     "uzet": "Vaučer je uzet.",
     "uzmi_vaucer": "Uzmi vaučer",
     "rad_naslov": "Program raspodjele hrane",

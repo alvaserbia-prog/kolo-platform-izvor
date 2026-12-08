@@ -126,8 +126,10 @@ export const AKT_POLITIKA: Akt = {
   // 5.2.9 — čl. 4 st. 3, čl. 12 st. 1 i čl. 43 st. 4: država sa spiska i mesto za lice van
   // šifarnika; za lica u državi članici EU i Opšta uredba o zaštiti podataka.
   // 5.3.0 — potvrda o uplati se briše i kada Fondacija utvrdi da donacija nije primljena.
-  verzija: "5.3.0",
-  fajl: "politika_5_3_0.md",
+  // 5.3.1 — čl. 29 st. 1, 3 i 5: pristanak na prikaz uz vaučer ukinut; zapis o poništenju
+  // prikazuje se kao svaki zapis, osnov je ugovor (odluka vlasnika 07.12.2026).
+  verzija: "5.3.1",
+  fajl: "politika_5_3_1.md",
 };
 
 /**

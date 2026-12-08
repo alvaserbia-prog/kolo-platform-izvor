@@ -48,7 +48,7 @@ export async function GET() {
       orderBy: { dodeljenAt: "desc" },
       take: 50,
       select: {
-        id: true, kod: true, status: true, ponisteno: true, pristanakPrikazAt: true, pristanakPovucenAt: true,
+        id: true, kod: true, status: true, ponisteno: true,
         ugovor: {
           select: {
             opis: true, naziv: true, logoUrl: true, vrsta: true, mesto: true, adresaPredaje: true, vaziDo: true, poenaPoVauceru: true,
@@ -94,9 +94,6 @@ export async function GET() {
       vaziDo: v.ugovor.vaziDo?.toISOString() ?? null,
       // Broj POEN-a poništen pri uzimanju (nabavke čl. 33 st. 4) — snimak sa vaučera.
       poen: v.ponisteno || (v.ugovor.poenaPoVauceru ?? 0),
-      // Pristanak na prikaz opisa uz pseudonim i njegovo povlačenje (nabavke čl. 33 st. 1–2).
-      pristanakDat: v.pristanakPrikazAt !== null,
-      pristanakPovucenAt: v.pristanakPovucenAt?.toISOString() ?? null,
     })),
   });
 }
