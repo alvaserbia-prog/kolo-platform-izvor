@@ -12,6 +12,7 @@ import { evidentirajZabelezenoPokroviteljstvoDobrima } from "@/lib/protokol/pokr
 import { evidentirajZabelezenoPartnerstvo } from "@/lib/protokol/partnerstvo";
 import { evidentirajZabelezenoLanac } from "@/lib/protokol/lanac";
 import { pokreniNocniNiz, osnovaNiza } from "@/lib/nocni-niz";
+import { jednakaTajna } from "@/lib/cron-auth";
 
 // GET /api/cron/nocna-emisija — Vercel Cron (Authorization: Bearer), zakazan u
 // 22:00 i 23:00 UTC (drugi termin kroz /api/cron/nocna-emisija/zima). Radi samo
@@ -19,7 +20,7 @@ import { pokreniNocniNiz, osnovaNiza } from "@/lib/nocni-niz";
 export async function GET(req: NextRequest) {
   const authHeader = req.headers.get("authorization");
   const secret = authHeader?.startsWith("Bearer ") ? authHeader.slice(7) : null;
-  if (!process.env.CRON_SECRET || secret !== process.env.CRON_SECRET) {
+  if (!jednakaTajna(secret, process.env.CRON_SECRET)) {
     return await greska("Neautorizovano.", 401);
   }
   const datum = new Date();
@@ -42,7 +43,7 @@ export async function GET(req: NextRequest) {
 // dostignute korake.
 export async function POST(req: NextRequest) {
   const secret = req.headers.get("x-cron-secret");
-  if (!process.env.CRON_SECRET || secret !== process.env.CRON_SECRET) {
+  if (!jednakaTajna(secret, process.env.CRON_SECRET)) {
     return await greska("Neautorizovano.", 401);
   }
   return await nocniObracun(new Date(), { osnivacki: false });
@@ -88,7 +89,7 @@ async function nocniObracun(datum: Date, opcije: { osnivacki: boolean }) {
           evidentirano: await evidentirajZabelezenoPokroviteljstvo(),
           // Set 5.1.2 (donacije čl. 33 st. 1): i pokroviteljstvo dobrima.
           evidentiranoDobra: await evidentirajZabelezenoPokroviteljstvoDobrima(),
-          // Set 5.1.2 (donacije čl. 43 st. 1, Pravilnik čl. 37 st. 5): i potvrđeno izvršenje partnerstva.
+          // Set 5.1.2 (donacije čl. 40 st. 1, Pravilnik čl. 37 st. 5): i potvrđeno izvršenje partnerstva.
           evidentiranoPartnerstvo: await evidentirajZabelezenoPartnerstvo(),
           // Set 5.1.2 (nabavke čl. 51 st. 1): beležen doprinos u lancu proizvodnje i distribucije.
           evidentiranoLanac: await evidentirajZabelezenoLanac(),

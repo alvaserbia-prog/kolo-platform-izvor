@@ -219,7 +219,7 @@ Ha a Piacon keresztül tevékenységet folytatsz, az általános szabályok szer
         pitanje: `Hogyan határozzam meg a mennyiséget a hirdetésben?`,
         odgovor: `Javaid és szolgáltatásaid POEN-mennyiségét magad határozod meg, szabadon. A platform nem állapítja meg, nem korlátozza és nem ellenőrzi, és senki sem értékeli helyetted az árudat — te tudod a legjobban, mit kínálsz, és mennyit ér.
 
-Hivatalos arány nincs, és az Alapítvány nem is tesz közzé ilyet. Sok felhasználó abból az árból indul ki, amelyet az adott áruért vagy szolgáltatásért amúgy is ismer dinárban — ez a saját becslésed, a te hirdetésedre vonatkozik, és nem köti a másik felet. Az Alapítvány nem szavatolja a POEN értékét, és nem vásárolja vissza.
+Amikor az Alapítvány hozzájárulást rögzít (adományt, utalványokra szánt árut), 1 dinárt 1 POEN-nek számít, ahol van együttható, annak megfelelően megnövelve. Ez az ő mértéke a hozzájárulásra; téged a hirdetésedben nem köt. Sok felhasználó abból az árból indul ki, amennyibe az adott áru vagy szolgáltatás dinárban kerül, ez a saját becslésed, és a te hirdetésedre vonatkozik. A POEN nem váltható át dinárra: az Alapítvány nem adja el és nem vásárolja vissza.
 
 Amit elvárunk, az a tisztesség: az áru vagy szolgáltatás pontos és világos leírása, valós mennyiség és valós POEN-összeg, valamint a csere minden feltétele. Nem megengedett a hamis vagy megtévesztő tartalom, amely tévesen mutatja be a kínált dolog jellegét, minőségét vagy mennyiségét.
 

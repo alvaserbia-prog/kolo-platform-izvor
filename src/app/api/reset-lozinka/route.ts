@@ -3,12 +3,13 @@ import { greska } from "@/lib/greska-api";
 import bcrypt from "bcryptjs";
 import { prisma } from "@/lib/prisma";
 import { verifikujResetToken } from "@/lib/passwordReset";
-import { rateLimit, klijentIP } from "@/lib/rate-limit";
+import { klijentIP } from "@/lib/rate-limit";
+import { rateLimitDeljen } from "@/lib/rate-limit-deljen";
 
 export async function POST(req: NextRequest) {
   try {
     // Anti brute-force tokena: najviše 20 pokušaja po IP-u u 15 min.
-    const rl = rateLimit(`reset-primeni:${klijentIP(req)}`, 20, 15 * 60 * 1000);
+    const rl = await rateLimitDeljen(`reset-primeni:${klijentIP(req)}`, 20, 15 * 60 * 1000);
     if (!rl.ok) {
       return await greska("Previše pokušaja. Pokušajte kasnije.", 429);
     }
@@ -23,6 +24,9 @@ export async function POST(req: NextRequest) {
     }
     if (novaLozinka.length < 8) {
       return await greska("Lozinka mora imati najmanje 8 znakova.", 400);
+    }
+    if (novaLozinka.length > 200) {
+      return await greska("Lozinka mora imati između 8 i 200 znakova.", 400);
     }
 
     const verified = await verifikujResetToken(token);

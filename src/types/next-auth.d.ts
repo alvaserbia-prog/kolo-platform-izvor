@@ -42,6 +42,7 @@ declare module "next-auth" {
     needsRegistration?: boolean;
     oauthProvider?: string;
     oauthId?: string;
+    lozinkaOtisak?: string;
   }
 }
 
@@ -57,6 +58,8 @@ declare module "next-auth/jwt" {
     oauthPending?: boolean;
     // Vreme (ms) poslednjeg osvežavanja statusa iz baze — throttle u jwt callbacku
     osvezenoAt?: number;
+    // Otisak heša lozinke (`otisak-lozinke.ts`); promena lozinke gasi sesiju
+    lozinkaOtisak?: string;
     // Podaci nedovršene OAuth registracije
     pendingEmail?: string;
     pendingProvider?: string;

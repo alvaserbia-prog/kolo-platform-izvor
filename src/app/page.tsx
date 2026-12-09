@@ -195,7 +195,7 @@ export default async function Home() {
     { ikona: "pocetak", naslov: t("kome_6_naslov"), opis: t("kome_6_opis") },
     // Preduzetnici i lokalne firme (vlasnik, 24.10.2026) umesto „Ljudi koji drže do
     // svog kraja": firma ulazi kao pokrovitelj, upisom sa stranice Firme. Tekst ne
-    // obećava promociju ni korist (donacije čl. 26 st. 3, R-17).
+    // obećava promociju ni korist (donacije čl. 26).
     { ikona: "firma", naslov: t("kome_firme_naslov"), opis: t("kome_firme_opis"), link: { href: "/firme", label: t("kome_firma_link") } },
   ];
 

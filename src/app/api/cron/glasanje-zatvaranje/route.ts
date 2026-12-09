@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { greska } from "@/lib/greska-api";
 import { zatvoriIstekleIObjaviIshod } from "@/lib/protokol/glasanje";
+import { jednakaTajna } from "@/lib/cron-auth";
 
 /**
  * GET /api/cron/glasanje-zatvaranje
@@ -27,7 +28,7 @@ export async function GET(req: NextRequest) {
   const authHeader = req.headers.get("authorization");
   const bearerSecret = authHeader?.startsWith("Bearer ") ? authHeader.slice(7) : null;
   const secret = bearerSecret ?? req.headers.get("x-cron-secret");
-  if (!process.env.CRON_SECRET || secret !== process.env.CRON_SECRET) {
+  if (!jednakaTajna(secret, process.env.CRON_SECRET)) {
     return await greska("Neautorizovano.", 401);
   }
 

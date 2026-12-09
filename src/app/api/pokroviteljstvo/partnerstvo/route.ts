@@ -15,7 +15,7 @@ import {
 /**
  * GET  /api/pokroviteljstvo/partnerstvo?upisId= — partnerstva upisa koji vodi prijavljeni
  *      korisnik, sa izvršenjima. 🔴 Uz vrednost (dinari) se ne vraća broj POEN-a.
- * POST /api/pokroviteljstvo/partnerstvo — prijava partnerstva (donacije čl. 41) iz ODOBRENOG
+ * POST /api/pokroviteljstvo/partnerstvo — prijava partnerstva (donacije čl. 38) iz ODOBRENOG
  *      upisa, multipart: `upisId`, opis, jedinica mere, cena po jedinici, obim, rok izvršenja,
  *      obrada podataka, izjava podnosioca + `cenovnik` (fotografija cenovnika, obavezna).
  *      Podaci o partneru se ovde NE primaju — snimak su upisa.

@@ -1,13 +1,13 @@
 /**
  * Partnerstvo — servisne funkcije (Prisma).
  *
- * Osnov: Pravilnik o pokroviteljstvu i donacijama Glava VI (čl. 40–45); Pravilnik o KOLO
+ * Osnov: Pravilnik o pokroviteljstvu i donacijama Glava V (čl. 37–42); Pravilnik o KOLO
  * sistemu čl. 19 st. 1 t. 4 i st. 2, čl. 37 st. 5; set 5.1.2.
  *
- * Tok: prijava iz odobrenog upisa pokrovitelja (čl. 41 st. 1–2: opis, jedinica mere, obim,
+ * Tok: prijava iz odobrenog upisa pokrovitelja (čl. 38 st. 1–2: opis, jedinica mere, obim,
  * rok, cena iz cenovnika i fotografija cenovnika) → direktor prihvata ili obrazloženo odbija
- * (čl. 41 st. 3); prihvatanjem nastaje ugovor sa SNIMLJENIM tekstom (čl. 42) → zastupnik
- * prijavljuje izvršen deo → direktor ili lice koje on ovlasti potvrđuje (čl. 43 st. 1–2):
+ * (čl. 38 st. 3); prihvatanjem nastaje ugovor sa SNIMLJENIM tekstom (čl. 39) → zastupnik
+ * prijavljuje izvršen deo → direktor ili lice koje on ovlasti potvrđuje (čl. 40 st. 1–2):
  * doprinos se BELEŽI → noćni obračun narednog perioda ga EVIDENTIRA podnosiocu prijave
  * (`EMISIJA_PARTNERSTVO`) → prestanak: zabeleženo se poništava (bez transakcije), a
  * evidentirano ostaje — partnerstvo nije osnov negativnog zapisa (Pravilnik čl. 17 st. 2).
@@ -57,10 +57,10 @@ export type DokazPartnerstvaUlaz = { nazivFajla: string; contentType: string; sa
 
 const LINK_UPISA = (upisId: string) => `/postani-pokrovitelj/${upisId}?tab=partnerstvo`;
 
-// ─── Prijava (čl. 41) ────────────────────────────────────────────────────────
+// ─── Prijava (čl. 38) ────────────────────────────────────────────────────────
 
 /**
- * Prijava partnerstva iz ODOBRENOG upisa koji vodi podnosilac (čl. 41 st. 1), pod uslovima
+ * Prijava partnerstva iz ODOBRENOG upisa koji vodi podnosilac (čl. 38 st. 1), pod uslovima
  * iz čl. 28 st. 1. Podaci o partneru su SNIMAK upisa.
  */
 export async function podnesiPrijavuPartnerstva(
@@ -183,11 +183,11 @@ export async function partnerstvaUpisa(userId: string, upisId: string) {
   }));
 }
 
-// ─── Odluka direktora (čl. 41 st. 3, čl. 42, čl. 45) ─────────────────────────
+// ─── Odluka direktora (čl. 38 st. 3, čl. 39, čl. 42) ─────────────────────────
 
 /**
  * Troškovi Fondacije i nabavke u kojima se pominje naziv ili matični broj partnera
- * (čl. 45 st. 1). Samo upozorenje direktoru — izjavu da partner nije plaćeni dobavljač
+ * (čl. 42 st. 1). Samo upozorenje direktoru — izjavu da partner nije plaćeni dobavljač
  * za istu vrstu usluge daje on pri prihvatanju.
  */
 async function placeneStavke() {
@@ -269,14 +269,14 @@ export async function listaPartnerstavaZaAdmina() {
 }
 
 /**
- * Prihvatanje prijave (čl. 41 st. 3, čl. 42): samo direktor (superadmin — proverava ruta).
+ * Prihvatanje prijave (čl. 38 st. 3, čl. 39): samo direktor (superadmin — proverava ruta).
  * Fondacija proverava da je fotografija cenovnika priložena; cenu ne procenjuje, ne upoređuje
- * i ne određuje (čl. 42 st. 2). Direktor izjavljuje da partner nije dobavljač kome Fondacija
- * za istu vrstu usluge plaća (čl. 45 st. 1). Prihvatanjem se ugovor generiše i SNIMA.
+ * i ne određuje (čl. 39 st. 2). Direktor izjavljuje da partner nije dobavljač kome Fondacija
+ * za istu vrstu usluge plaća (čl. 42 st. 1). Prihvatanjem se ugovor generiše i SNIMA.
  */
 export async function prihvatiPartnerstvo(id: string, adminId: string, p: { izjavaNijeDobavljac: boolean }) {
   if (!p.izjavaNijeDobavljac)
-    throw new PartnerstvoGreska("Potvrdi da partner nije dobavljač kome Fondacija za istu vrstu usluge plaća (čl. 45 st. 1).");
+    throw new PartnerstvoGreska("Potvrdi da partner nije dobavljač kome Fondacija za istu vrstu usluge plaća (čl. 42 st. 1).");
   const u = await prisma.partnerstvo.findUnique({
     where: { id },
     include: { _count: { select: { dokazi: true } }, upis: { select: { status: true, obrisanAt: true } } },
@@ -337,7 +337,7 @@ export async function prihvatiPartnerstvo(id: string, adminId: string, p: { izja
   return { kontrolniBroj };
 }
 
-/** Odbijanje (čl. 41 st. 3): samo direktor, obrazloženo. */
+/** Odbijanje (čl. 38 st. 3): samo direktor, obrazloženo. */
 export async function odbijPartnerstvo(id: string, adminId: string, razlog: string) {
   const r0 = razlog.trim();
   if (r0.length < 5) throw new PartnerstvoGreska("Obrazloženje je obavezno.");
@@ -359,7 +359,7 @@ export async function odbijPartnerstvo(id: string, adminId: string, razlog: stri
   });
 }
 
-/** Ugovor o obradi zaključen (čl. 42 st. 3) — uslov prve potvrde kad partner obrađuje podatke. */
+/** Ugovor o obradi zaključen (čl. 39 st. 3) — uslov prve potvrde kad partner obrađuje podatke. */
 export async function zabeleziUgovorOObradi(id: string, adminId: string) {
   const r = await prisma.partnerstvo.updateMany({
     where: { id, obradaPodataka: true, dpaZabelezenAt: null, status: { in: ["NA_PREGLEDU", "PRIHVACENO"] } },
@@ -370,7 +370,7 @@ export async function zabeleziUgovorOObradi(id: string, adminId: string) {
 }
 
 /**
- * Lica povezana sa partnerom (čl. 43 st. 2): ko vodi (ili je vodio) upis istog MB, odnosno
+ * Lica povezana sa partnerom (čl. 40 st. 2): ko vodi (ili je vodio) upis istog MB, odnosno
  * BPG, ko je podneo prijavu partnerstva ili pokroviteljstva tog partnera, i zaposleni koje
  * je partner odredio.
  */
@@ -402,7 +402,7 @@ async function povezanaLica(p: { upisId: string; maticniBroj: string | null; bpg
 }
 
 /**
- * Direktor ovlašćuje lice koje potvrđuje izvršenje (čl. 43 st. 1) — po pseudonimu; `null`
+ * Direktor ovlašćuje lice koje potvrđuje izvršenje (čl. 40 st. 1) — po pseudonimu; `null`
  * opoziva. Ovlašćeno lice ne sme biti podnosilac ni lice povezano sa partnerom.
  */
 export async function odrediOvlascenoLice(id: string, adminId: string, pseudonimUnos: string | null) {
@@ -438,7 +438,7 @@ export async function odrediOvlascenoLice(id: string, adminId: string, pseudonim
   return nalog.id;
 }
 
-// ─── Izvršenje (čl. 43) ──────────────────────────────────────────────────────
+// ─── Izvršenje (čl. 40) ──────────────────────────────────────────────────────
 
 /** Zastupnik (lice koje vodi upis) prijavljuje izvršen deo. */
 export async function prijaviIzvrsenje(userId: string, partnerstvoId: string, p: { obim: number; opis: string }) {
@@ -491,7 +491,7 @@ async function izvrsenjeZaOdluku(izvrsenjeId: string, potvrdilacId: string, jeSu
 }
 
 /**
- * Potvrda izvršenog dela (čl. 43 st. 1–2): doprinos u visini vrednosti izvršenog dela sa
+ * Potvrda izvršenog dela (čl. 40 st. 1–2): doprinos u visini vrednosti izvršenog dela sa
  * koeficijentom 1,00 se BELEŽI (`poen` je snimak). Evidentira ga noćni obračun narednog
  * obračunskog perioda (`evidentirajZabelezenoPartnerstvo`). Ovde nema emisije.
  */
@@ -544,7 +544,7 @@ export async function odbijIzvrsenje(izvrsenjeId: string, potvrdilacId: string, 
   });
 }
 
-/** Izvršenja koja čekaju potvrdu lica koje je direktor ovlastio (čl. 43 st. 1). */
+/** Izvršenja koja čekaju potvrdu lica koje je direktor ovlastio (čl. 40 st. 1). */
 export async function izvrsenjaZaOvlascenog(userId: string) {
   const redovi = await prisma.izvrsenjePartnerstva.findMany({
     where: { status: "PRIJAVLJENO", partnerstvo: { ovlascenoLiceId: userId, status: "PRIHVACENO" } },
@@ -607,7 +607,7 @@ export async function prestaniPartnerstvo(id: string, adminId: string, razlog: s
   return { ponisteno };
 }
 
-// ─── Noćni obračun (čl. 43 st. 1, st. 3; Pravilnik čl. 37 st. 5) ─────────────
+// ─── Noćni obračun (čl. 40 st. 1, st. 3; Pravilnik čl. 37 st. 5) ─────────────
 
 /**
  * Zabeležen doprinos po potvrđenom izvršenju pre početka ovog obračunskog perioda evidentira
@@ -672,7 +672,7 @@ export async function evidentirajZabelezenoPartnerstvo(doTrenutka: Date = new Da
       tekst: `Zabeležen doprinos po partnerstvu evidentiran je u obračunskom periodu koji je počeo: ${poen.toLocaleString("sr-RS")} POEN.`,
       link: "/novcanik",
     }).catch(() => {});
-    // Partnerstvo je oblik pokroviteljstva (čl. 40 st. 1) — trag učešća. Ne baca.
+    // Partnerstvo je oblik pokroviteljstva (čl. 37 st. 1) — trag učešća. Ne baca.
     await probajEvidentiratiPotvrde(podnosilacId);
   }
   return evidentirano;
@@ -687,10 +687,10 @@ export async function zabelezenoPartnerstvo(userId: string): Promise<number> {
   return a._sum.poen ?? 0;
 }
 
-// ─── Spisak partnera (čl. 44 st. 2) ──────────────────────────────────────────
+// ─── Spisak partnera (čl. 41 st. 2) ──────────────────────────────────────────
 
 /**
- * Javni spisak partnera: samo naziv i logotip (čl. 44 st. 2) — bez vrednosti, POEN-a, MB,
+ * Javni spisak partnera: samo naziv i logotip (čl. 41 st. 2) — bez vrednosti, POEN-a, MB,
  * PIB-a, BPG-a, podnosioca i kontakta. Partner sa bar jednim prihvaćenim partnerstvom;
  * uklonjen sa rang-liste upis se ne prikazuje.
  */

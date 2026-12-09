@@ -32,7 +32,8 @@ export async function POST(req: NextRequest) {
 
   const body = await req.json();
   const poenIznos = Number(body.poenIznos);
-  if (!poenIznos || poenIznos <= 0)
+  // POEN je ceo broj (pravilo 7) — decimalan iznos bi pao na koloni INTEGER.
+  if (!Number.isInteger(poenIznos) || poenIznos <= 0)
     return await greska("Unesite pozitivan iznos POEN.", 400);
 
   // Najviše 1% evidentiranih POEN-a po obračunskom periodu (čl. 22 st. 4)

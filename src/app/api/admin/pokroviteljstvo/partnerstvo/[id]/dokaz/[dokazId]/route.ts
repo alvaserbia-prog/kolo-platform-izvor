@@ -7,7 +7,7 @@ import { jeAdmin } from "@/lib/dozvole";
 
 /**
  * GET /api/admin/pokroviteljstvo/partnerstvo/[id]/dokaz/[dokazId] — fotografija cenovnika uz
- * prijavu partnerstva (donacije čl. 41 st. 2). 🔴 Vidi je SAMO administratorski tim; čuva se u
+ * prijavu partnerstva (donacije čl. 38 st. 2). 🔴 Vidi je SAMO administratorski tim; čuva se u
  * bazi i izlazi isključivo kroz ovu rutu, bez keširanja.
  */
 export async function GET(_req: NextRequest, { params }: { params: Promise<{ id: string; dokazId: string }> }) {

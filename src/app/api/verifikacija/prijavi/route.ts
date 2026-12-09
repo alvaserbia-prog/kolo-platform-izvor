@@ -15,7 +15,7 @@ import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { posaljiAdminAlert } from "@/lib/adminAlert";
-import { rateLimit } from "@/lib/rate-limit";
+import { rateLimitDeljen } from "@/lib/rate-limit-deljen";
 
 const MAX_RAZLOG = 500;
 
@@ -23,7 +23,7 @@ export async function POST(req: NextRequest) {
   const session = await getServerSession(authOptions);
   if (!session) return await greska("Nije prijavljen.", 401);
 
-  const rl = rateLimit(`prijava-verifikacije:${session.user.id}`, 5, 60 * 60_000);
+  const rl = await rateLimitDeljen(`prijava-verifikacije:${session.user.id}`, 5, 60 * 60_000);
   if (!rl.ok) {
     return await greska("Previše prijava. Pokušaj kasnije.", 429);
   }

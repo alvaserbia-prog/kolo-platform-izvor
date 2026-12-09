@@ -302,7 +302,7 @@ export async function obrisiUpis(id: string, userId: string, ukloniSaRangListe: 
       where: { upisId: id, status: { in: ["NA_PREGLEDU", "CEKA_POTPIS"] } },
       data: { status: "ODBIJEN", odbijenoRazlog: "Upis pokrovitelja je obrisan.", potpisKodHash: null, potpisKodIstice: null },
     });
-    // Set 5.1.2: prijava partnerstva koja čeka odluku (donacije čl. 41) — prihvaćeno partnerstvo traje.
+    // Set 5.1.2: prijava partnerstva koja čeka odluku (donacije čl. 38) — prihvaćeno partnerstvo traje.
     await tx.partnerstvo.updateMany({
       where: { upisId: id, status: "NA_PREGLEDU" },
       data: { status: "ODBIJENO", odbijenoRazlog: "Upis pokrovitelja je obrisan." },

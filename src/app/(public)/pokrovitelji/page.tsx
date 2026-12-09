@@ -28,7 +28,7 @@ export default async function PokroviteljiPage() {
   // st. 1): novčani doprinos i vrednost pokroviteljstva dobrima. U oba
   // dela samo naziv (uz logotip, ako ga je pokrovitelj priložio — čl. 26 st. 2) i
   // iznos u dinarima — 🔴 broj POEN-a, adresa, MB, PIB i BPG se ne objavljuju
-  // (čl. 25), a logotip nije link (čl. 26 st. 3).
+  // (čl. 25), a logotip nije link (odluka vlasnika 09.12.2026).
   // Obrisan upis ostaje na rang-listi; uklanja se samo na zahtev (čl. 18 st. 4).
   // Spisak partnera (čl. 44 st. 2, set 5.1.2): samo naziv i logotip — bez vrednosti i bez POEN-a.
   const [pokrovitelji, dobra, partneri] = await Promise.all([javnaRangListaNovca(), javnaRangListaDobara(), javniSpisakPartnera()]);

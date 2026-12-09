@@ -208,7 +208,7 @@ If you carry on a business through the Marketplace, your tax and fiscal obligati
         pitanje: `How do I set the amount in a listing?`,
         odgovor: `You set the amount in POEN for your goods and services yourself, freely. The platform does not set, limit or control it, and nobody values your goods for you — you know best what you offer and what it's worth.
 
-There is no official ratio and the Foundation does not publish one. Many users start from the price they already know for that good or service in dinars — that is your own estimate, it applies to your listing and does not bind the other party. The Foundation does not guarantee the value of POEN and does not buy it back.
+When the Foundation records a contribution (a donation, goods for vouchers), it counts 1 dinar as 1 POEN, increased by a coefficient where one exists. That is its measure for contributions; it does not bind you in your listing. Many users start from the price that good or service has in dinars, and that is your own estimate and applies to your listing. POEN is not converted into dinars: the Foundation does not sell it or buy it back.
 
 What is required is honesty: an accurate and clear description of the good or service, a realistic quantity and a realistic amount in POEN, and all the terms of the exchange. False or misleading content that misrepresents the nature, quality or quantity of what you offer is not allowed.
 

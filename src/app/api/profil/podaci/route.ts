@@ -31,9 +31,20 @@ export async function PATCH(req: NextRequest) {
     return await greska("Opis je predugačak (max 200 znakova).", 400);
   }
 
+  // 🔴 Za maloletnog korisnika ime i prezime se ne vodi (Pravilnik čl. 31 st. 7,
+  // Politika čl. 24 st. 10) — ni kad ga dete samo unese na profilu.
+  const nalog = await prisma.user.findUnique({
+    where: { id: session.user.id },
+    select: { maloletan: true },
+  });
+  const maloletan = nalog?.maloletan === true;
+  if (maloletan && punoIme) {
+    return await greska("Za maloletnog korisnika ime i prezime se ne vodi.", 403);
+  }
+
   // Potvrđeno ime menja se samo preko Fondacije, uz nov dokument (Pravilnik čl. 31
   // st. 3; set 5.3.2, O5). Nepotvrđeno korisnik menja sam.
-  if (punoIme !== null) {
+  if (punoIme !== null && !maloletan) {
     const sada = await prisma.userPodaci.findUnique({
       where: { userId: session.user.id },
       select: { punoIme: true, imePotvrdjenoAt: true },
@@ -50,16 +61,18 @@ export async function PATCH(req: NextRequest) {
     }
   }
 
+  // Maloletnom nalogu se ime ne upisuje; ako je ostalo od ranije, briše se.
+  const ime = maloletan ? { punoIme: null } : punoIme === null ? {} : { punoIme: punoIme === "" ? null : punoIme };
   await prisma.userPodaci.upsert({
     where: { userId: session.user.id },
     update: {
-      punoIme: punoIme === "" ? null : punoIme,
+      ...ime,
       opis: opis === "" ? null : opis,
       ...toggleUpdate,
     },
     create: {
       userId: session.user.id,
-      punoIme: punoIme === "" ? null : punoIme,
+      ...ime,
       opis: opis === "" ? null : opis,
     },
   });

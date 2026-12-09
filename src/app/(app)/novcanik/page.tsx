@@ -65,7 +65,7 @@ export default async function NovcanikPage({
   // Set 5.0.9: zabeleženo pokroviteljstvo (čeka naredni obračunski period) — zaseban red,
   // nikad uz stanje.
   // Set 5.1.2: i doprinos po zaključenom ugovoru o pokroviteljstvu dobrima (donacije čl. 33).
-  // Set 5.1.2: i doprinos po potvrđenom izvršenju partnerstva (donacije čl. 43 st. 1).
+  // Set 5.1.2: i doprinos po potvrđenom izvršenju partnerstva (donacije čl. 40 st. 1).
   // Set 5.3.2 (O8): i lična donacija do noćnog obračuna.
   const [zabelezenPokr, zabelezenDobra, zabelezenPartnerstvo, zabelezenDonacija] = await Promise.all([
     prisma.pokroviteljBonusEmisija.aggregate({

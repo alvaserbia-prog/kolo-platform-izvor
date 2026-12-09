@@ -3,7 +3,7 @@ import { greska } from "@/lib/greska-api";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
-import { rateLimit } from "@/lib/rate-limit";
+import { rateLimitDeljen } from "@/lib/rate-limit-deljen";
 import { DecaGreska, prijaviRoditeljstvo } from "@/lib/protokol/deca";
 import { razresiKorisnikaIzAdrese } from "@/lib/pseudonim";
 
@@ -25,7 +25,7 @@ export async function POST(req: NextRequest, ctx: { params: Promise<{ id: string
   if (!session) return await greska("Nije prijavljen.", 401);
   const { id: adresa } = await ctx.params;
 
-  const rl = rateLimit(`prijava-roditeljstva:${session.user.id}`, 5, 24 * 60 * 60 * 1000);
+  const rl = await rateLimitDeljen(`prijava-roditeljstva:${session.user.id}`, 5, 24 * 60 * 60 * 1000);
   if (!rl.ok) return await greska("Previše prijava u kratkom roku. Pokušaj ponovo sutra.", 429);
 
   let body: { roditeljId?: unknown; opis?: unknown };

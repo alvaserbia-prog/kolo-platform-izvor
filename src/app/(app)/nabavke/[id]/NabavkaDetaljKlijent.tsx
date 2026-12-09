@@ -41,6 +41,9 @@ type Detalj = {
   brojDelova: number | null;
   velicinaDela: number | null;
   poenPoDelu: number | null;
+  /** Izabrani dobavljač i ukupan dinarski trošak (čl. 37 st. 2) — `null` dok dobavljač nije izabran. */
+  dobavljac: string | null;
+  ukupanTrosakRSD: number | null;
   ukupnoPoena: number | null;
   mestoPreuzimanja: string | null;
   preuzimanjeOd: string | null;
@@ -55,6 +58,7 @@ type Detalj = {
 };
 
 const poen = (n: number | null) => (n === null ? "—" : n.toLocaleString("sr-RS"));
+const rsd = (n: number | null) => (n === null ? "—" : `${n.toLocaleString("sr-RS", { maximumFractionDigits: 2 })} RSD`);
 // Datumi se ispisuju po srpskom vremenu — obračunski dan, isti kao na serveru.
 const dan = (s: string | null) => (s ? new Date(s).toLocaleDateString("sr-RS", { timeZone: "Europe/Belgrade" }) : "—");
 
@@ -67,10 +71,9 @@ function daniPerioda(od: string | null, doD: string | null): string[] {
 /**
  * Kartica jedne nabavke: cela kalkulacija (nabavke čl. 18) i sopstveno mesto u postupku.
  *
- * 🔴 Dinarska strana (ponude, dobavljač, nabavna cena, sredstva, plaćen iznos) NIJE
- * na ovoj kartici (čl. 18 st. 2): objavljuje se u izveštaju o raspolaganju sredstvima
- * Fondacije, odvojeno (čl. 37 st. 2; `/sistem?sekcija=fondacija`). Ovde stoji samo
- * upućivanje. Odbijena mera: dinarski trošak se ne vraća uz broj POEN-a po delu.
+ * Izabrani dobavljač i ukupan dinarski trošak stoje na kartici čim je dobavljač izabran
+ * (čl. 18 st. 2, čl. 37 st. 2; set 5.3.4). Sve ponude i nabavna cena po jedinici su u
+ * izveštaju o raspolaganju sredstvima Fondacije (`/sistem?sekcija=fondacija`).
  */
 export default function NabavkaDetaljKlijent({ id }: { id: string }) {
   const t = useTranslations("nabavke");
@@ -250,12 +253,6 @@ export default function NabavkaDetaljKlijent({ id }: { id: string }) {
       </Kartica>
 
       {/* ── Kalkulacija (čl. 18 st. 1) ────────────────────────────────────── */}
-      {/* 🔴 R-02, mera M-11: dinarska strana je IZVUČENA iz ove tabele. Do 4.5.9 su
-          `k_poen_po_delu` i `k_placeno` stajali jedan ispod drugog, pa se odnos
-          POEN-a prema dinaru dobijao deljenjem — jedino preostalo mesto na kome je
-          Fondacija sama objavljivala kurs, posle svega što je R-01 uklonio. Oba
-          podatka ostaju javna (čl. 37), samo više nisu u istom dokumentu.
-          NE VRAĆATI dinarske redove u ovu tabelu. */}
       {n.poenPoDelu !== null && (
         <Kartica as="section">
           <NaslovSekcije>{t("kalkulacija")}</NaslovSekcije>
@@ -285,14 +282,32 @@ export default function NabavkaDetaljKlijent({ id }: { id: string }) {
         </Kartica>
       )}
 
-      {/* ── Dinarska strana: samo upućivanje (čl. 18 st. 2, čl. 37 st. 2) ──── */}
+      {/* ── Dinarska strana (čl. 18 st. 2, čl. 37 st. 2; set 5.3.4) ───────── */}
       {n.poenPoDelu !== null && (
-        <p className="text-sm text-kolo-muted">
-          {t("dinarska_upucivanje")}{" "}
-          <Link href="/sistem?sekcija=fondacija" className="font-medium text-kolo-green-700 hover:underline">
-            {t("dinarska_link")}
-          </Link>
-        </p>
+        <Kartica as="section">
+          <NaslovSekcije>{t("dinarska_naslov")}</NaslovSekcije>
+          {n.dobavljac ? (
+            <dl className="mt-3 divide-y divide-kolo-border text-sm">
+              {[
+                [t("dinarska_dobavljac"), n.dobavljac],
+                [t("dinarska_ukupno"), rsd(n.ukupanTrosakRSD)],
+              ].map(([k, v]) => (
+                <div key={k} className="flex justify-between gap-3 py-1.5">
+                  <dt className="text-kolo-muted">{k}</dt>
+                  <dd className="text-right font-medium">{v}</dd>
+                </div>
+              ))}
+            </dl>
+          ) : (
+            <p className="mt-3 text-sm text-kolo-muted">{t("dinarska_ceka")}</p>
+          )}
+          <p className="mt-3 text-xs text-kolo-muted">
+            {t("dinarska_upucivanje")}{" "}
+            <Link href="/sistem?sekcija=fondacija" className="font-medium text-kolo-green-700 hover:underline">
+              {t("dinarska_link")}
+            </Link>
+          </p>
+        </Kartica>
       )}
 
       {/* ── Ko je preuzeo (čl. 37 st. 3) ──────────────────────────────────── */}

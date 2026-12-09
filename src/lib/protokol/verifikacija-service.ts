@@ -119,7 +119,8 @@ export async function generisiTokenZaVerifikaciju(korisnikId: string) {
   // Retry pri kolizijama (vrlo retke — 32 bajta hex ima 2^256 prostor)
   for (let pokusaj = 0; pokusaj < 5; pokusaj++) {
     const token = crypto.randomBytes(32).toString("hex");
-    const brojCifara = String(Math.floor(100000 + Math.random() * 900000));
+    // `crypto.randomInt`, ne `Math.random`: kod je tajna kojom se ulazi u lanac.
+    const brojCifara = String(crypto.randomInt(100000, 1000000));
     try {
       const expiresAt = new Date(Date.now() + TOKEN_VAZI_SEKUNDI * 1000);
       const zapis = await prisma.verifikacijaToken.create({

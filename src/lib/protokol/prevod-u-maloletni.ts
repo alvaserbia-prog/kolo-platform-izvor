@@ -116,6 +116,7 @@ import { beogradskiDan } from "@/lib/protokol/obracunski-dan";
 import { poljaPozivaZaRoditeljskiUlaz } from "@/lib/protokol/deca-poziv";
 import { preracunajStatusNaloga } from "@/lib/protokol/status";
 import { istupi } from "@/lib/protokol/gazdinstvo";
+import { obrisiIdentitet } from "@/lib/protokol/identitet";
 import {
   type Provera,
   uzrast,
@@ -543,6 +544,8 @@ export async function prevediUMaloletni(
   await prisma.$transaction(async (tx) => {
     // Maloletni korisnik ne daje i ne prima preporuke (dokaz stvarnosti čl. 20 st. 1).
     await obrisiPreporuke(userId, tx);
+    // Za maloletnog korisnika ime i prezime se ne vodi (Pravilnik čl. 31 st. 7).
+    await obrisiIdentitet(userId, tx);
     await tx.user.update({
       where: { id: userId },
       data: {

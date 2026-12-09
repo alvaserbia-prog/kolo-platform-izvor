@@ -11,12 +11,39 @@
  *   RESEND_FROM         — pošiljalac (npr. "KOLO <noreply@ekolo.rs>"), opcionalno
  */
 
+/**
+ * Tekst upozorenja često nosi ono što je korisnik ukucao (adresa, pseudonim,
+ * naziv oglasa), pa se pre slanja prečišćava: u mejlu kao HTML (inače bi
+ * neprijavljen posetilac kroz „Zaboravljena lozinka" ubacio link u poruku koja
+ * stiže sa adrese Fondacije), a na Telegramu kao Markdown (znak `_` ili `*` iz
+ * podataka je obarao celu poruku).
+ */
+export function escHtml(s: string): string {
+  return s
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+export function escMarkdown(s: string): string {
+  return s.replace(/([_*`\[])/g, "\\$1");
+}
+
+/** `marko@gmail.com` → `m***@gmail.com` — dovoljno da se slučaj prepozna, bez pune adrese. */
+export function skratiEmail(email: string): string {
+  const at = email.lastIndexOf("@");
+  if (at < 1) return "***";
+  return `${email[0]}***${email.slice(at)}`;
+}
+
 async function posaljiTelegram(naslov: string, tekst: string): Promise<void> {
   const BOT_TOKEN = process.env.TELEGRAM_BOT_TOKEN;
   const CHAT_ID = process.env.TELEGRAM_CHAT_ID;
   if (!BOT_TOKEN || !CHAT_ID) return;
 
-  const poruka = `🔔 *${naslov}*\n\n${tekst}`;
+  const poruka = `🔔 *${escMarkdown(naslov)}*\n\n${escMarkdown(tekst)}`;
 
   const res = await fetch(
     `https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`,
@@ -45,12 +72,12 @@ async function posaljiEmail(naslov: string, tekst: string): Promise<void> {
 
   const redovi = tekst
     .split("\n")
-    .map((r) => `<tr><td style="padding:4px 0;color:#374151;">${r}</td></tr>`)
+    .map((r) => `<tr><td style="padding:4px 0;color:#374151;">${escHtml(r)}</td></tr>`)
     .join("");
 
   const html = `
     <div style="font-family:sans-serif;max-width:480px;margin:0 auto;padding:24px;">
-      <h2 style="margin:0 0 16px;font-size:18px;color:#111827;">${naslov}</h2>
+      <h2 style="margin:0 0 16px;font-size:18px;color:#111827;">${escHtml(naslov)}</h2>
       <table style="width:100%;border-collapse:collapse;">
         ${redovi}
       </table>
@@ -69,7 +96,7 @@ async function posaljiEmail(naslov: string, tekst: string): Promise<void> {
     body: JSON.stringify({
       from: RESEND_FROM,
       to: ADMIN_EMAIL,
-      subject: `[KOLO] ${naslov}`,
+      subject: `[KOLO] ${naslov.replace(/[\r\n]+/g, " ")}`,
       html,
     }),
   });

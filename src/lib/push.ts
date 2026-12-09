@@ -1,6 +1,7 @@
 import { after } from "next/server";
 import webpush from "web-push";
 import { prisma } from "./prisma";
+import { jePushServis } from "@/lib/push-servis";
 
 /**
  * Web Push slanje (browser Push API + VAPID).
@@ -71,7 +72,9 @@ export async function posaljiPush(userId: string, payload: PushPayload): Promise
   try {
     if (!konfigurisi()) return;
 
-    const pretplate = await prisma.pushPretplata.findMany({ where: { userId } });
+    // Pretplata upisana pre provere adrese (`push-servis.ts`) ne dobija poziv.
+    const pretplate = (await prisma.pushPretplata.findMany({ where: { userId } }))
+      .filter((p) => jePushServis(p.endpoint));
     if (pretplate.length === 0) return;
 
     const body = JSON.stringify({

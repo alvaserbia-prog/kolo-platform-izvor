@@ -13,7 +13,7 @@
 
 import { prisma } from "@/lib/prisma";
 import { beogradskiDan } from "@/lib/protokol/obracunski-dan";
-import { pocetakObracunskogDana } from "@/lib/nabavka-pravila";
+import { pocetakObracunskogDana, ukupanDinarskiTrosak } from "@/lib/nabavka-pravila";
 import { granicePrethodnogMeseca } from "./obracunski-dan";
 
 
@@ -232,8 +232,7 @@ export async function dohvatiDinarskuStranuProjekata(): Promise<{
         jedinicaMere: n.jedinicaMere,
         nabavnaCenaRSD: nabavna,
         brojJedinica: n.brojJedinica,
-        ukupanTrosakRSD:
-          nabavna != null && n.brojJedinica != null ? Math.round(n.brojJedinica * nabavna * 100) / 100 : null,
+        ukupanTrosakRSD: ukupanDinarskiTrosak(n.brojJedinica, nabavna),
         gornjaGranicaRSD: broj(n.iznosNabavke),
         saldoRSD: broj(n.saldoSnimak),
         rezervaRSD: broj(n.rezervaSnimak),

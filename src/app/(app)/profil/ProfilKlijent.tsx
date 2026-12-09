@@ -372,7 +372,8 @@ export default function ProfilKlijent({ user, praceneKategorije, maloletan = fal
         fetch("/api/profil/podaci", {
           method: "PATCH",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ punoIme, opis }),
+          // Za maloletnog korisnika ime i prezime se ne vodi (Pravilnik čl. 31 st. 7).
+          body: JSON.stringify(maloletan ? { opis } : { punoIme, opis }),
         }),
         fetch("/api/profil/lokacija", {
           method: "PATCH",
@@ -633,7 +634,8 @@ export default function ProfilKlijent({ user, praceneKategorije, maloletan = fal
       <Kartica padding="lg">
         <div className="mb-5"><NaslovSekcije opis={t("vidljivost_opis")}>{t("vidljivost_naslov")}</NaslovSekcije></div>
         <form onSubmit={sacuvajSve} className="space-y-4">
-          {/* Puno ime */}
+          {/* Puno ime — maloletnom nalogu se ne nudi: ime se za njega ne vodi (Pravilnik čl. 31 st. 7) */}
+          {!maloletan && (
           <div>
             <label htmlFor="polje2-profil-1" className="block text-sm text-kolo-muted mb-1.5">{t("puno_ime")} <span className="text-kolo-muted">({tc("opciono")})</span></label>
             <div className="flex items-center gap-3">
@@ -641,7 +643,7 @@ export default function ProfilKlijent({ user, praceneKategorije, maloletan = fal
                 type="text"
                 value={punoIme}
                 onChange={(e) => setPunoIme(e.target.value)}
-                placeholder={t(maloletan ? "puno_ime_placeholder_dete" : "puno_ime_placeholder")}
+                placeholder={t("puno_ime_placeholder")}
                 maxLength={100}
                 readOnly={user.imePotvrdjeno}
                 className={KLASE_UNOSA + " flex-1 min-w-0" + (user.imePotvrdjeno ? " bg-kolo-bg text-kolo-muted" : "")}
@@ -650,6 +652,7 @@ export default function ProfilKlijent({ user, praceneKategorije, maloletan = fal
             </div>
             {user.imePotvrdjeno && <p className="text-xs text-kolo-muted mt-1">{t("ime_potvrdjeno_opis")}</p>}
           </div>
+          )}
           {/* Opis / zanimanje */}
           <div>
             <label htmlFor="polje2-profil-2" className="block text-sm text-kolo-muted mb-1.5">{t("opis_zanimanje")} <span className="text-kolo-muted">({tc("opciono")})</span></label>

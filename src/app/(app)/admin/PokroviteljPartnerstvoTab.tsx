@@ -51,12 +51,12 @@ type Partnerstvo = {
 };
 
 /**
- * Admin → Pokrovitelji → Partnerstvo (Pravilnik o pokroviteljstvu i donacijama Glava VI).
+ * Admin → Pokrovitelji → Partnerstvo (Pravilnik o pokroviteljstvu i donacijama Glava V).
  *
  * Prijave, ugovori, ugovor o obradi, ovlašćeno lice, potvrde izvršenja i prestanak. 🔴 Odluke
  * donosi samo direktor (superadmin); admin vidi spisak. Fondacija proverava da je fotografija
  * cenovnika priložena, cenu ne procenjuje (čl. 42 st. 2). Upozorenje o istom dobavljaču je
- * pomoć (čl. 45 st. 1): direktor izjavu daje pri prihvatanju. Broj POEN-a se ovde ne prikazuje (uz dinare).
+ * pomoć (čl. 42 st. 1): direktor izjavu daje pri prihvatanju. Broj POEN-a se ovde ne prikazuje (uz dinare).
  */
 export default function PokroviteljPartnerstvoTab({ onDone, superadmin }: { onDone?: () => void; superadmin: boolean }) {
   const t = useTranslations("admin");

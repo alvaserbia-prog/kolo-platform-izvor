@@ -11,8 +11,8 @@ import Polje, { KLASE_UNOSA } from "@/components/ui/Polje";
 import { useDijalog } from "@/components/ui/Dijalog";
 
 /**
- * Partnerstva pokrovitelja (tab „Partnerstvo", donacije Glava VI): prijave, snimljen ugovor,
- * izvršenja i prijava izvršenog dela (čl. 43).
+ * Partnerstva pokrovitelja (tab „Partnerstvo", donacije Glava V): prijave, snimljen ugovor,
+ * izvršenja i prijava izvršenog dela (čl. 40).
  *
  * 🔴 Uz vrednost (dinari) se ne prikazuje broj POEN-a — zabeležen i evidentiran doprinos je
  * na ekranu POEN, kod podnosioca prijave.

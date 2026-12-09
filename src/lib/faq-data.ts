@@ -223,7 +223,7 @@ Ako kroz Pijacu obavljaš delatnost, tvoje poreske i fiskalne obaveze po opštim
         pitanje: `Kako da odredim iznos u oglasu?`,
         odgovor: `Iznos u POENIMA za svoja dobra određuješ sam, slobodno. Platforma ga ne utvrđuje, ne ograničava i ne kontroliše, niti iko vrednuje tvoju robu umesto tebe, ti najbolje znaš šta nudiš i koliko vredi.
 
-Zvaničnog odnosa nema i Fondacija ga ne objavljuje. Mnogi korisnici polaze od cene koju to dobro ionako znaju u dinarima — to je tvoja procena, važi za tvoj oglas i ne obavezuje drugu stranu. Fondacija ne garantuje vrednost POENA niti ga otkupljuje.
+Kad Fondacija beleži doprinos (donaciju, robu za vaučere), računa 1 dinar kao 1 POEN, uvećan po koeficijentu gde on postoji. To je njena mera za doprinos; tebe u oglasu ne obavezuje. Mnogi korisnici polaze od cene koju to dobro ima u dinarima, a to je tvoja procena i važi za tvoj oglas. POEN se ne pretvara u dinare: Fondacija ga ne prodaje i ne otkupljuje.
 
 Ono što se traži jeste poštenje: tačan i jasan opis dobra, realna količina i realan iznos u POENIMA, i svi uslovi razmene. Nije dozvoljen lažan ili obmanjujuć sadržaj koji pogrešno predstavlja prirodu, kvalitet ili količinu onoga što nudiš.
 

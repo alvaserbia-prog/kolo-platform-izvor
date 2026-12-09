@@ -3,6 +3,7 @@ import { greska } from "@/lib/greska-api";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
+import { jePushServis } from "@/lib/push-servis";
 
 // POST — sačuvaj (ili osveži) Web Push pretplatu trenutnog korisnika.
 // Telo: { subscription: PushSubscriptionJSON, userAgent?: string }
@@ -21,7 +22,11 @@ export async function POST(req: NextRequest) {
   const endpoint = sub?.endpoint;
   const p256dh = sub?.keys?.p256dh;
   const auth = sub?.keys?.auth;
-  if (!endpoint || !p256dh || !auth) {
+  if (
+    typeof endpoint !== "string" || typeof p256dh !== "string" || typeof auth !== "string" ||
+    !endpoint || !p256dh || !auth || p256dh.length > 200 || auth.length > 100 ||
+    !jePushServis(endpoint)
+  ) {
     return await greska("Nepotpuna pretplata.", 400);
   }
 

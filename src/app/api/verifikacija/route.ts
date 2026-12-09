@@ -24,6 +24,7 @@ import {
 } from "@/lib/protokol/verifikacija-service";
 import { obavesti } from "@/lib/notifikacije";
 import { rateLimit } from "@/lib/rate-limit";
+import { iscrpljenDeljen, rateLimitDeljen } from "@/lib/rate-limit-deljen";
 
 export async function POST(req: NextRequest) {
   const session = await getServerSession(authOptions);
@@ -35,6 +36,19 @@ export async function POST(req: NextRequest) {
   const rl = rateLimit(`verifikacija:${session.user.id}`, 10, 60_000);
   if (!rl.ok) {
     return await greska(`Previše pokušaja. Sačekaj ${rl.retryAfterSec}s.`, 429);
+  }
+
+  // Trajna kočnica pogađanja: kod od šest cifara važi 24 sata i traži se među
+  // SVIM živim kodovima, a brojač iznad živi u memoriji jedne instance. Zato se
+  // promašaji (nepostojeći kod) broje i u bazi — 20 na dan po verifikatoru.
+  // Ispravan kod se ne broji, pa čuvar koji na skupu potvrđuje mnogo ljudi ne
+  // udara u granicu.
+  const PROMASAJI = `verifikacija-promasaj:${session.user.id}`;
+  const PROMASAJI_LIMIT = 20;
+  const PROMASAJI_PROZOR = 24 * 60 * 60 * 1000;
+  const promasaji = await iscrpljenDeljen(PROMASAJI, PROMASAJI_LIMIT);
+  if (!promasaji.ok) {
+    return await greska(`Previše pokušaja. Sačekaj ${promasaji.retryAfterSec}s.`, 429);
   }
 
   let body: { token?: string; potvrdaPoznavanja?: boolean; oznaka?: string; nacin?: string };
@@ -115,6 +129,8 @@ export async function POST(req: NextRequest) {
     });
   } catch (e) {
     if (e instanceof VerifikacijaGreska) {
+      // 404 = kod ne postoji (promašaj); ostale greške ne znače pogađanje.
+      if (e.statusCode === 404) await rateLimitDeljen(PROMASAJI, PROMASAJI_LIMIT, PROMASAJI_PROZOR);
       return await greska(e.message, e.statusCode);
     }
     console.error("[POST /api/verifikacija]", e);

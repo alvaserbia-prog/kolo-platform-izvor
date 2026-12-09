@@ -311,7 +311,7 @@ export async function predloziObjekte(gazdinstvoPrijavaId: string) {
 
 /**
  * Fondacija otvara partiju: gazdinstvo i objekat iz prihvaćenih prijava, opis, broj vaučera na
- * jednake količine i STIPS kategorija. Platforma generiše i snima ugovor o donaciji (čl. 40) i
+ * jednake količine i STIPS kategorija. Platforma generiše i snima ugovor o donaciji (čl. 37) i
  * ugovor o usluzi objekta (čl. 42); Fondacija pri zaključenju utvrđuje poreklo (donacije čl. 22
  * st. 5) — koeficijent hrane se snima uz partiju i obe karike.
  */
@@ -646,7 +646,7 @@ export async function prijaviIzvrsenje(userId: string, karikaId: string) {
 }
 
 /**
- * Fondacija utvrđuje izvršenje usluge karike (čl. 42 st. 3; čl. 51 st. 1; donacije čl. 43 st. 2:
+ * Fondacija utvrđuje izvršenje usluge karike (čl. 42 st. 3; čl. 51 st. 1; donacije čl. 40 st. 2:
  * ne utvrđuje lice koje je i samo karika).
  *  - Program: Protokol ODMAH evidentira doprinos objekta = cenovnik × obim iz zapisnika ×
  *    koeficijent hrane.

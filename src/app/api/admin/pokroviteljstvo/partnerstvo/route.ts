@@ -6,7 +6,7 @@ import { jeAdmin } from "@/lib/dozvole";
 import { listaPartnerstavaZaAdmina } from "@/lib/protokol/partnerstvo";
 
 // GET /api/admin/pokroviteljstvo/partnerstvo — prijave partnerstva i partnerstva u izvršenju
-// (donacije čl. 41–45), uz upozorenja o istom dobavljaču (čl. 45 st. 1). Odluke donosi samo
+// (donacije čl. 38–42), uz upozorenja o istom dobavljaču (čl. 42 st. 1). Odluke donosi samo
 // superadmin (direktor), u ruti `[id]`.
 export async function GET() {
   const session = await getServerSession(authOptions);

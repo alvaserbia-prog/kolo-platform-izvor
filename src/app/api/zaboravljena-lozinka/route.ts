@@ -2,24 +2,26 @@ import { NextRequest, NextResponse } from "next/server";
 import { greska } from "@/lib/greska-api";
 import { prisma } from "@/lib/prisma";
 import { kreirajResetToken, posaljiResetEmail } from "@/lib/passwordReset";
-import { posaljiAdminAlert } from "@/lib/adminAlert";
-import { rateLimit, klijentIP } from "@/lib/rate-limit";
+import { posaljiAdminAlert, skratiEmail } from "@/lib/adminAlert";
+import { normalizujEmail, validanEmail } from "@/lib/validacija";
+import { klijentIP } from "@/lib/rate-limit";
+import { rateLimitDeljen } from "@/lib/rate-limit-deljen";
 
 export async function POST(req: NextRequest) {
   try {
     // Anti-flood: najviše 5 zahteva za reset po IP-u u 15 min (sprečava spam mejlova).
-    const rl = rateLimit(`reset-zahtev:${klijentIP(req)}`, 5, 15 * 60 * 1000);
+    const rl = await rateLimitDeljen(`reset-zahtev:${klijentIP(req)}`, 5, 15 * 60 * 1000);
     if (!rl.ok) {
       return NextResponse.json({ ok: true }); // tih odgovor (ne otkrivamo throttling)
     }
 
-    const { email } = await req.json();
+    const { email } = await req.json().catch(() => ({}));
 
-    if (!email || typeof email !== "string" || !email.includes("@")) {
+    if (!validanEmail(email)) {
       return await greska("Unesite ispravnu email adresu.", 400);
     }
 
-    const trazeniEmail = email.trim().toLowerCase();
+    const trazeniEmail = normalizujEmail(email);
     const user = await prisma.user.findUnique({ where: { email: trazeniEmail } });
 
     // Iz bezbednosnih razloga uvek vraćamo isti odgovor — ne otkrivamo da li email postoji.
@@ -38,7 +40,7 @@ export async function POST(req: NextRequest) {
       // Debug alert — javlja zašto email NIJE poslat (nalog ne postoji ili nije aktivan)
       void posaljiAdminAlert(
         "Reset lozinke — nalog NIJE pronađen",
-        `Trazeni email: ${trazeniEmail}\nNalog postoji: ${!!user}\nStatus: ${user?.status ?? "n/a"}`
+        `Trazeni email: ${skratiEmail(trazeniEmail)}\nNalog postoji: ${!!user}\nStatus: ${user?.status ?? "n/a"}`
       );
     }
 

@@ -71,7 +71,7 @@ export default function UpisProfil({
   naListiZabrane: boolean;
   novac: KodNespremnosti | null;
   dobra: KodNespremnosti | null;
-  /** Set 5.1.2 — prijava partnerstva (donacije čl. 41 st. 1). */
+  /** Set 5.1.2 — prijava partnerstva (donacije čl. 38 st. 1). */
   partnerstvo: KodNespremnosti | null;
 }) {
   const t = useTranslations("postaniPokrovitelj");

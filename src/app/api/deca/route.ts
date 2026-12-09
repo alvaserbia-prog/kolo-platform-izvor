@@ -7,7 +7,8 @@ import { prisma } from "@/lib/prisma";
 import bcrypt from "bcryptjs";
 import { validanPseudonim, PSEUDONIM_PRAVILO } from "@/lib/validacija";
 import { porukaZauzeca, proveriZauzece } from "@/lib/pseudonim";
-import { rateLimit, klijentIP } from "@/lib/rate-limit";
+import { klijentIP } from "@/lib/rate-limit";
+import { rateLimitDeljen } from "@/lib/rate-limit-deljen";
 import { DecaGreska, dohvatiDecu, otvoriNalogDeteta } from "@/lib/protokol/deca";
 
 /** Isti generator kao pri registraciji — hash je javni identifikator naloga. */
@@ -42,7 +43,7 @@ export async function POST(req: NextRequest) {
 
   // Otvaranje je dostupno i nepotvrđenom nalogu (čl. 7 st. 1), pa ograničenje drži
   // da se dečji nalozi ne otvaraju na veliko.
-  const rl = rateLimit(`deca:${session.user.id}:${klijentIP(req)}`, 5, 24 * 60 * 60 * 1000);
+  const rl = await rateLimitDeljen(`deca:${session.user.id}:${klijentIP(req)}`, 5, 24 * 60 * 60 * 1000);
   if (!rl.ok) {
     return await greska(
       "U kratkom roku je otvoreno više dečjih naloga. Otvara se najviše pet dnevno. Pokušaj ponovo sutra.",

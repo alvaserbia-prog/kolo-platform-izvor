@@ -296,7 +296,7 @@ export function upisSpremanZaPrijavu(
   u: UpisZaPrijavu,
   p: {
     userId: string;
-    /** Set 5.1.2: partnerstvo (donacije čl. 41 st. 1) — pod uslovima iz čl. 28 st. 1, kao dobra. */
+    /** Set 5.1.2: partnerstvo (donacije čl. 38 st. 1) — pod uslovima iz čl. 28 st. 1, kao dobra. */
     vrstaPrijave: "NOVAC" | "DOBRA" | "PARTNERSTVO";
     naListiZabrane: boolean;
     /** Da li je podnosilac učesnik (u Kolu). Izostavljeno = ne proverava se ovde. */

@@ -36,7 +36,8 @@ export async function GET(req: NextRequest) {
     });
   }
 
-  const offset = Number(req.nextUrl.searchParams.get("offset") ?? "0");
+  const sirovOffset = Number(req.nextUrl.searchParams.get("offset") ?? "0");
+  const offset = Number.isInteger(sirovOffset) && sirovOffset > 0 ? Math.min(sirovOffset, 100_000) : 0;
   const take = 50;
 
   // Transakcije u kojima je bilo koja strana maloletna se NE prikazuju — ni

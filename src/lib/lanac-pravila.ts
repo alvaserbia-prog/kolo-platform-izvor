@@ -693,7 +693,7 @@ export function generisiUgovorDonacijeTekst(p: {
   ].filter((r, i) => r !== "" || i > 1).join("\n");
 }
 
-/** Ugovor o usluzi objekta (nabavke čl. 42), odnosno o partnerstvu u lancu (čl. 50; donacije čl. 42). */
+/** Ugovor o usluzi objekta (nabavke čl. 42), odnosno o partnerstvu u lancu (čl. 50; donacije čl. 39). */
 export function generisiUgovorUslugeTekst(p: {
   vrsta: VrstaLanca;
   datum: Date;

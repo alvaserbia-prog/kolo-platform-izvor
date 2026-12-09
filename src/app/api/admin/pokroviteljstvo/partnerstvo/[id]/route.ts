@@ -14,7 +14,7 @@ import {
 
 /**
  * POST /api/admin/pokroviteljstvo/partnerstvo/[id] — odluke direktora o partnerstvu
- * (donacije čl. 41 st. 3, čl. 42, čl. 43 st. 1, čl. 45). 🔴 Samo superadmin.
+ * (donacije čl. 38 st. 3, čl. 39, čl. 40 st. 1, čl. 42). 🔴 Samo superadmin.
  *   { radnja: "prihvati", izjavaNijeDobavljac: true }
  *   { radnja: "odbij", razlog }
  *   { radnja: "ugovor-o-obradi" }

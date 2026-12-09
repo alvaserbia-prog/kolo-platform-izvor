@@ -48,7 +48,7 @@ const QRCodeSVG = dynamic(() => import("qrcode.react").then((m) => m.QRCodeSVG),
  * `vaucer-izvor.test.ts`. 🔴 Dugme je „Uzmi vaučer" (nabavke čl. 33: vaučer se UZIMA, dobro
  * se PREDAJE), nikad „kupi" ni „plati".
  * Poredak je isti za sve pokrovitelje (po vremenu izdavanja, odnosno po udaljenosti) —
- * nijedan pokrovitelj se ne ističe (donacije čl. 26 st. 4).
+ * nijedan pokrovitelj se ne ističe (donacije čl. 26 st. 3).
  *
  * `?upis=<id>` (veza „Vaučeri" sa kartice pokrovitelja na mapi) prikazuje samo
  * ponudu tog pokrovitelja, uz vezu ka celoj ponudi.

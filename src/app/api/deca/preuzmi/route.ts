@@ -3,7 +3,8 @@ import { greska } from "@/lib/greska-api";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
 import { proveriDeoSistema } from "@/lib/protokol/drzava";
-import { rateLimit, klijentIP } from "@/lib/rate-limit";
+import { klijentIP } from "@/lib/rate-limit";
+import { rateLimitDeljen } from "@/lib/rate-limit-deljen";
 import { DecaGreska } from "@/lib/protokol/deca";
 import { parsirajDatumRodjenja, poziviZaEmail, preuzmiKodom } from "@/lib/protokol/deca-poziv";
 import { prisma } from "@/lib/prisma";
@@ -39,7 +40,7 @@ export async function POST(req: NextRequest) {
   if (zatvoreno) return zatvoreno;
 
   // Šest cifara je mali prostor — bez ograničenja bi se pogađao redom.
-  const rl = rateLimit(`deca-preuzmi:${session.user.id}:${klijentIP(req)}`, 10, 60 * 60 * 1000);
+  const rl = await rateLimitDeljen(`deca-preuzmi:${session.user.id}:${klijentIP(req)}`, 10, 60 * 60 * 1000);
   if (!rl.ok) return await greska("Previše pokušaja. Pokušaj kasnije.", 429);
 
   let body: { pseudonim?: unknown; kod?: unknown; datumRodjenja?: unknown };

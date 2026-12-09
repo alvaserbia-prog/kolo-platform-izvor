@@ -136,8 +136,10 @@ export const AKT_POLITIKA: Akt = {
   // 5.3.2 — bez izjave pre poziva (O3); kandidat vidi pseudonime uz razmene (O4); čl. 24: ime i
   // prezime na profilu, oznaka „ime potvrđeno“ (O5); pristanak: verzija i trenutak, pun tekst
   // samo u programima podrške (O6). Odluke vlasnika 08.12.2026.
-  verzija: "5.3.2",
-  fajl: "politika_5_3_2.md",
+  // 5.3.4 — čl. 22 st. 4: partnerstvo je Glava V Pravilnika o pokroviteljstvu i donacijama
+  // (prenumeracija posle brisanja glave o pranju novca, odluka vlasnika 09.12.2026).
+  verzija: "5.3.4",
+  fajl: "politika_5_3_4.md",
 };
 
 /**
@@ -158,8 +160,10 @@ export const AKT_RIZICI: Akt = {
   // 5.2.3 — statusi: kandidat Kola i gost Kola (odluka vlasnika 01.12.2026).
   // 5.3.2 — dinar kao mera u jednom smeru (O1); osnivački udeo 24% (O7); bez rečenice o
   // dobrovoljnim merama (O10). Odluke vlasnika 08.12.2026.
-  verzija: "5.3.2",
-  fajl: "rizici_5_3_2.md",
+  // 5.3.4 — čl. 17 st. 3 (mere o pranju novca iz Pravilnika o pokroviteljstvu) brisan sa
+  // glavom koju je pominjao (odluka vlasnika 09.12.2026).
+  verzija: "5.3.4",
+  fajl: "rizici_5_3_4.md",
 };
 
 /**

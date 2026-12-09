@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { greska } from "@/lib/greska-api";
 import { prisma } from "@/lib/prisma";
 import { posaljiAdminAlert } from "@/lib/adminAlert";
+import { jednakaTajna } from "@/lib/cron-auth";
 
 // GET /api/cron/zero-sum — dnevna provera zero-sum invarijante (zbir svih balansa
 // = 0). Do seta 4.8.0 je ovde išla i resinhronizacija keša zabranjene zone;
@@ -11,7 +12,7 @@ export async function GET(req: NextRequest) {
   const authHeader = req.headers.get("authorization");
   const bearerSecret = authHeader?.startsWith("Bearer ") ? authHeader.slice(7) : null;
   const secret = bearerSecret ?? req.headers.get("x-cron-secret");
-  if (!process.env.CRON_SECRET || secret !== process.env.CRON_SECRET) {
+  if (!jednakaTajna(secret, process.env.CRON_SECRET)) {
     return await greska("Neautorizovano.", 401);
   }
 

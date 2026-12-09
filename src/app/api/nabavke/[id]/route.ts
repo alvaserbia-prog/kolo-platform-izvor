@@ -3,19 +3,18 @@ import { greska } from "@/lib/greska-api";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
-import { stanjeDopunskogRoka } from "@/lib/protokol/nabavka";
+import { stanjeDopunskogRoka, ukupanDinarskiTrosak } from "@/lib/protokol/nabavka";
 
 /**
  * GET /api/nabavke/[id]
  *
  * Kartica nabavke sa kalkulacijom (nabavke čl. 18) i stanjem sopstvene prijave.
  *
- * 🔴 Dinarska strana (ponude sa iznosima i ponuđačima, izabrani dobavljač, nabavna
- * cena, sredstva, gornja granica, plaćen iznos) NE ide uz kalkulaciju (čl. 18 st. 2):
- * objavljuje se u celini u izveštaju o raspolaganju sredstvima Fondacije, odvojeno
- * (čl. 37 st. 2; `GET /api/javno/fondacija/projekti`). Uz broj POEN-a po delu bi se
- * deljenjem čitao odnos POEN-a prema dinaru (R-01). Odbijena mera: dinarski trošak
- * se ne vraća u tabelu sa brojem POEN-a po delu. Brana: `nabavka-dinarska-strana-izvor.test.ts`.
+ * Izabrani dobavljač i ukupan dinarski trošak idu uz nabavku čim je dobavljač izabran
+ * (čl. 18 st. 2 i čl. 37 st. 2; set 5.3.4, odluka vlasnika 09.12.2026). Cela dinarska
+ * strana (sve ponude, nabavna cena po jedinici, gornja granica, plaćen iznos) je u
+ * izveštaju o raspolaganju sredstvima Fondacije (`GET /api/javno/fondacija/projekti`).
+ * Brana: `nabavka-dinarska-strana-izvor.test.ts`.
  *
  * 🔴 Spisak preuzimalaca (pseudonim i mesto u redu) dobijaju SAMO učesnici (čl. 37
  * st. 3; Pravilnik čl. 56) — kandidat Kola i dete dobijaju samo broj.
@@ -71,6 +70,8 @@ export async function GET(_req: Request, { params }: { params: Promise<{ id: str
     brojDelova: n.brojDelova,
     velicinaDela: n.velicinaDela,
     poenPoDelu: n.poenPoDelu,
+    dobavljac: n.dobavljac ?? null,
+    ukupanTrosakRSD: n.dobavljac ? ukupanDinarskiTrosak(n.brojJedinica, n.nabavnaCena == null ? null : Number(n.nabavnaCena)) : null,
     ukupnoPoena: n.poenPoDelu && n.brojDelova ? n.poenPoDelu * n.brojDelova : null,
     mestoPreuzimanja: n.mestoPreuzimanja,
     preuzimanjeOd: n.preuzimanjeOd?.toISOString() ?? null,

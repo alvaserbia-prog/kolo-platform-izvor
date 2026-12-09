@@ -22,7 +22,7 @@ export interface CekanjePokrovitelja {
   prijave: number;
   /** Prijava pokroviteljstva dobrima čeka pregled (donacije čl. 29 st. 2). */
   dobra: number;
-  /** Prijava partnerstva čeka odluku direktora, odnosno izvršenje čeka potvrdu (donacije čl. 41, 43). */
+  /** Prijava partnerstva čeka odluku direktora, odnosno izvršenje čeka potvrdu (donacije čl. 38, 40). */
   partnerstvo: number;
 }
 

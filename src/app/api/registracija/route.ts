@@ -6,7 +6,8 @@ import { WalletType } from "@/generated/prisma/client";
 import { normalizujEmail, validanEmail, validanPseudonim, PSEUDONIM_PRAVILO } from "@/lib/validacija";
 import { razresiMesto, PORUKA_MESTO_IZ_SPISKA } from "@/lib/naselje";
 import { poljaPseudonima, porukaZauzeca, proveriZauzece } from "@/lib/pseudonim";
-import { rateLimit, klijentIP } from "@/lib/rate-limit";
+import { klijentIP } from "@/lib/rate-limit";
+import { rateLimitDeljen } from "@/lib/rate-limit-deljen";
 import { obavestiAdmineNoviKorisnik } from "@/lib/notifikacije";
 import { posaljiAdminAlert } from "@/lib/adminAlert";
 import { getLocale } from "next-intl/server";
@@ -35,7 +36,7 @@ export async function POST(req: NextRequest) {
     }
 
     // Rate-limit: najviše 10 registracija po IP-u na sat (anti-spam).
-    const rl = rateLimit(`registracija:${klijentIP(req)}`, 10, 60 * 60 * 1000);
+    const rl = await rateLimitDeljen(`registracija:${klijentIP(req)}`, 10, 60 * 60 * 1000);
     if (!rl.ok) {
       return await greska("Previše pokušaja. Pokušajte kasnije.", 429);
     }

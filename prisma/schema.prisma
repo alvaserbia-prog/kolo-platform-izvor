@@ -181,7 +181,7 @@ enum TransactionType {
   /// (dovodi ga na nulu) i isti iznos u minus na novom. Protokol se ne dira, ukupan broj
   /// POEN-a se ne menja. Nikad `TRANSFER`.
   PRENOS_NEGATIVNOG_ZAPISA
-  /// Partnerstvo (Pravilnik o pokroviteljstvu i donacijama Glava VI, čl. 43; Pravilnik o KOLO
+  /// Partnerstvo (Pravilnik o pokroviteljstvu i donacijama Glava V, čl. 40; Pravilnik o KOLO
   /// sistemu čl. 19 st. 1 t. 4 i čl. 37 st. 5; set 5.1.2). Doprinos u visini vrednosti
   /// izvršenog dela usluge partnera Fondaciji, sa koeficijentom 1,00, evidentiran u narednom
   /// obračunskom periodu u zapisu podnosioca prijave. Sopstveni tip: brojači ne smeju da
@@ -1128,6 +1128,18 @@ model PasswordResetToken {
 
   @@index([userId])
   @@index([expiresAt])
+}
+
+/// Brojač pokušaja deljen među svim instancama servera (`rate-limit-deljen.ts`).
+/// Brojač u memoriji važi samo za jednu instancu, pa na Vercelu ne drži pogađanje
+/// lozinke ni koda za potvrdu. Red je ključ (npr. `login:<nalog>:<ip>`), broj u
+/// tekućem prozoru i kraj prozora; istekli redovi se brišu usput.
+model OgranicenjePokusaja {
+  kljuc  String   @id
+  broj   Int
+  istice DateTime
+
+  @@index([istice])
 }
 
 /// Potvrda imejl adrese koju maloletni korisnik sam upiše (Pravilnik o učešću dece,
@@ -2865,7 +2877,7 @@ model UpisPokrovitelja {
   @@index([pib])
 }
 
-/// Stanje partnerstva (Pravilnik o pokroviteljstvu i donacijama čl. 41–43).
+/// Stanje partnerstva (Pravilnik o pokroviteljstvu i donacijama čl. 38–40).
 enum PartnerstvoStatus {
   /// Prijava čeka odluku direktora (čl. 41 st. 3).
   NA_PREGLEDU
@@ -2891,7 +2903,7 @@ enum IzvrsenjePartnerstvaStatus {
   PONISTENO
 }
 
-/// Partnerstvo (Pravilnik o pokroviteljstvu i donacijama Glava VI, čl. 40–45; set 5.1.2):
+/// Partnerstvo (Pravilnik o pokroviteljstvu i donacijama Glava V, čl. 37–42; set 5.1.2):
 /// partner (pravno lice, preduzetnik ili nosilac registrovanog gazdinstva) Fondaciji bez
 /// naknade pruža uslugu ili ustupa prostor, opremu ili druga sredstva na korišćenje.
 /// Prijavu podnosi lice koje vodi upis (čl. 41 st. 1); podaci o partneru su SNIMAK upisa.

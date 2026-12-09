@@ -2765,7 +2765,7 @@ function AdminPokroviteljiTab({
       {subTab === "upisi" && <PokroviteljUpisiTab onDone={onDone} />}
       {subTab === "prijave" && <PokroviteljPrijaveTab onDone={onDone} />}
       {subTab === "dobra" && <PokroviteljstvoDobraTab onDone={onDone} superadmin={superadmin} />}
-      {/* Partnerstvo (donacije Glava VI, set 5.1.2) — odluke samo direktor. */}
+      {/* Partnerstvo (donacije Glava V, set 5.1.2) — odluke samo direktor. */}
       {subTab === "partnerstvo" && <PokroviteljPartnerstvoTab onDone={onDone} superadmin={superadmin} />}
       {/* Priprema upisa i prijave od strane Fondacije (donacije čl. 16 st. 6, set 5.1.2). */}
       {subTab === "priprema" && superadmin && <PokroviteljPripremaTab onDone={onDone} />}

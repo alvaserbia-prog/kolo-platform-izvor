@@ -530,3 +530,13 @@ export function utvrdiIzbor(mogucnosti: MogucnostIzbora[]): MogucnostIzbora | nu
     return a.unetAt.getTime() - b.unetAt.getTime();
   })[0];
 }
+
+/**
+ * Ukupan dinarski trošak nabavke: broj jedinica × nabavna cena izabranog dobavljača
+ * (nabavke čl. 37 st. 2). `null` dok dobavljač nije izabran. Isti broj stoji na kartici
+ * nabavke (čl. 18 st. 2, set 5.3.4) i u izveštaju o raspolaganju sredstvima.
+ */
+export function ukupanDinarskiTrosak(brojJedinica: number | null, nabavnaCenaRSD: number | null): number | null {
+  if (brojJedinica == null || nabavnaCenaRSD == null) return null;
+  return Math.round(brojJedinica * nabavnaCenaRSD * 100) / 100;
+}

@@ -5,7 +5,7 @@ import { authOptions } from "@/lib/auth";
 import { procitajIzvrsenje, prijaviIzvrsenje, odgovorNaGreskuPartnerstva } from "@/lib/protokol/partnerstvo";
 
 // POST /api/pokroviteljstvo/partnerstvo/[id]/izvrsenje — lice koje vodi upis prijavljuje
-// izvršen deo partnerstva (donacije čl. 43): obim u jedinicama iz ugovora i opis.
+// izvršen deo partnerstva (donacije čl. 40): obim u jedinicama iz ugovora i opis.
 export async function POST(req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
   const session = await getServerSession(authOptions);
   if (!session) return await greska("Nije prijavljen.", 401);

@@ -53,7 +53,7 @@ export const TIP_PO_USLOVU: Record<UslovPotvrde, TransactionType> = {
  * emisije, da se brojači ne mešaju sa novcem — ali je isti trag učešća.
  */
 export const DODATNI_TIPOVI_PO_USLOVU: Partial<Record<UslovPotvrde, TransactionType[]>> = {
-  // Set 5.1.2: partnerstvo je oblik pokroviteljstva (donacije čl. 40 st. 1).
+  // Set 5.1.2: partnerstvo je oblik pokroviteljstva (donacije čl. 37 st. 1).
   POKROVITELJSTVO: [TransactionType.EMISIJA_POKROVITELJ_DOBRA, TransactionType.EMISIJA_PARTNERSTVO],
 };
 

@@ -902,7 +902,7 @@ export type StavkaRangListeDobara = { naziv: string; logoUrl: string | null; vre
  *
  * 🔴 Izlaz nosi SAMO naziv, logotip i iznos u dinarima — nikad broj POEN-a, matični
  * broj, PIB, BPG, adresu ni podnosioca (čl. 25 st. 2), ni vezu ka internet
- * stranici (čl. 26 st. 3).
+ * stranici (logotip ostaje bez veze ka sajtu pokrovitelja, odluka vlasnika 09.12.2026).
  */
 export function rangListaDobara(
   ugovori: { vrstaDavaoca: VrstaDavaoca; maticniBroj: string | null; bpg: string | null; naziv: string; logoUrl?: string | null; vrednostRsd: number; potpisanoAt: Date | null }[],

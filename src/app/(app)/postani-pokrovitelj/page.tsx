@@ -37,7 +37,7 @@ export default async function PokroviteljstvoPage() {
 
   const [upisi, davaoci, pripreme, izvrsenjaZaPotvrdu] = await Promise.all([
     mojiUpisi(session.user.id), davaociZaposlenog(session.user.id), pripremeKorisnika(session.user.id),
-    // Set 5.1.2 — izvršenja partnerstva koja potvrđuje lice koje je direktor ovlastio (donacije čl. 43 st. 1).
+    // Set 5.1.2 — izvršenja partnerstva koja potvrđuje lice koje je direktor ovlastio (donacije čl. 40 st. 1).
     izvrsenjaZaOvlascenog(session.user.id),
   ]);
   const zivi = upisi.filter((u) => !u.obrisanAt);

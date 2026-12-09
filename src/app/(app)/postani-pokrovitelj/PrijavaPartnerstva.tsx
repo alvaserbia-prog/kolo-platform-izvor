@@ -12,7 +12,7 @@ import Obavestenje from "@/components/ui/Obavestenje";
 import Polje, { KLASE_UNOSA } from "@/components/ui/Polje";
 
 /**
- * Prijava partnerstva (Pravilnik o pokroviteljstvu i donacijama čl. 41) iz ODOBRENOG upisa:
+ * Prijava partnerstva (Pravilnik o pokroviteljstvu i donacijama čl. 38) iz ODOBRENOG upisa:
  * opis usluge, odnosno ustupanja, jedinica mere, predviđeni obim, rok izvršenja, cena po
  * jedinici iz cenovnika, fotografija cenovnika i da li partner obrađuje podatke korisnika.
  * Podaci o partneru su u upisu.

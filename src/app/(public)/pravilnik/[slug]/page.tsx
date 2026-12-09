@@ -218,8 +218,11 @@ const PRAVILNICI: Record<string, { fajl: string; verzija: string }> = {
     // 5.3.2 — POEN po donaciji i novčanom pokroviteljstvu u narednom obračunskom periodu (O8);
     // poređenje imena sa uplatiocem i registrom daje oznaku „ime potvrđeno“ (O5); vidljivost
     // pokrovitelja otvoreno (O9); čl. 37 samo „direktor prati“ (O10). Odluke vlasnika 08.12.2026.
-    fajl: "donacije_5_3_2.md",
-    verzija: "5.3.2",
+    // 5.3.4 — Glava V (pranje novca) brisana: provera uplatioca i oznaka uplate iz inostranstva u
+    // čl. 6 st. 3, čuvanje dokumentacije u čl. 21 st. 3; čl. 26 bez „ništa drugo“ i bez st. 3 o
+    // logotipu; Partnerstvo je Glava V (čl. 37–42). Odluke vlasnika 09.12.2026.
+    fajl: "donacije_5_3_4.md",
+    verzija: "5.3.4",
   },
   // 4.4.4 — pravna priroda operativnog doprinosa (čl. 27): nema naručioca, nema
   // naknade, rezultat ide u zajedničko dobro pod licencama iz Glave II. Brisan
@@ -326,8 +329,10 @@ const PRAVILNICI: Record<string, { fajl: string; verzija: string }> = {
     // zapis se prikazuje kao svaki drugi, korisnik se obaveštava pre uzimanja.
     // 5.3.2 — broj POEN-a po delu je okrugao broj blizak maloprodajnoj ceni (O1); vaučer po
     // dinarskoj vrednosti, dinari se uz njega ne prikazuju (O2). Odluke vlasnika 08.12.2026.
-    fajl: "projekti_nabavke_5_3_2.md",
-    verzija: "5.3.2",
+    // 5.3.4 — čl. 18 st. 2 i čl. 37 st. 2: izabrani dobavljač i ukupan dinarski trošak
+    // objavljuju se uz nabavku čim je dobavljač izabran (odluka vlasnika 09.12.2026).
+    fajl: "projekti_nabavke_5_3_4.md",
+    verzija: "5.3.4",
   },
   // Nov akt uz set 4.7.0 — osnov u čl. 56 Pravilnika o KOLO sistemu. Krug i
   // zadruga su isti kolektivni oblik; zapis, pragovi rasta (svaki jednom), osnovi
@@ -345,8 +350,10 @@ const PRAVILNICI: Record<string, { fajl: string; verzija: string }> = {
   // 5.0.5 — čl. 11 st. 1 t. 6 i st. 6: ustupanje zemljišta, opreme ili mehanizacije zadruzi na korišćenje.
   "zadruge": {
     // 5.3.2 — ime zadrugara na profilu (O5). Odluke vlasnika 08.12.2026.
-    fajl: "zadruge_5_3_2.md",
-    verzija: "5.3.2",
+    // 5.3.4 — čl. 11 st. 6, 14 st. 2, 16 st. 2: bez „ne objavljuje“ — zapisi zadruge su
+    // vidljivi učesnicima (čl. 21 st. 1; odluka vlasnika 09.12.2026).
+    fajl: "zadruge_5_3_4.md",
+    verzija: "5.3.4",
   },
   // Nov akt uz set 4.7.2 — osnov u čl. 40c Pravilnika o KOLO sistemu. Gazdinstvo
   // nije korisnik ni kolektivni oblik; prijava, članovi (samo punoletni), oglasi u

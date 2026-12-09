@@ -6,7 +6,7 @@ import { jeSuperadmin } from "@/lib/dozvole";
 import { potvrdiIzvrsenje, odbijIzvrsenje, odgovorNaGreskuPartnerstva } from "@/lib/protokol/partnerstvo";
 
 // POST /api/pokroviteljstvo/partnerstvo/izvrsenje/[id] — direktor ili lice koje on ovlasti
-// potvrđuje ili odbija izvršen deo (donacije čl. 43 st. 1–2). `{ odluka: "potvrdi" }` ili
+// potvrđuje ili odbija izvršen deo (donacije čl. 40 st. 1–2). `{ odluka: "potvrdi" }` ili
 // `{ odluka: "odbij", razlog }`. Servis proverava ovlašćenje i povezanost sa partnerom.
 export async function POST(req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
   const session = await getServerSession(authOptions);

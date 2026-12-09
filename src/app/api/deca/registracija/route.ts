@@ -4,7 +4,8 @@ import bcrypt from "bcryptjs";
 import { prisma } from "@/lib/prisma";
 import { PSEUDONIM_PRAVILO, validanEmail, validanPseudonim } from "@/lib/validacija";
 import { porukaZauzeca, proveriZauzece } from "@/lib/pseudonim";
-import { rateLimit, klijentIP } from "@/lib/rate-limit";
+import { klijentIP } from "@/lib/rate-limit";
+import { rateLimitDeljen } from "@/lib/rate-limit-deljen";
 import { DecaGreska } from "@/lib/protokol/deca";
 import { registrujDete } from "@/lib/protokol/deca-poziv";
 
@@ -30,7 +31,7 @@ function generisiMemberHash(): string {
 export async function POST(req: NextRequest) {
   // Nalog na čekanju je najjeftiniji nalog u sistemu — nema imejl koji bi se
   // proveravao. Zato je ograničenje po IP-u strože nego za redovnu registraciju.
-  const rl = rateLimit(`deca-reg:${klijentIP(req)}`, 3, 60 * 60 * 1000);
+  const rl = await rateLimitDeljen(`deca-reg:${klijentIP(req)}`, 3, 60 * 60 * 1000);
   if (!rl.ok) return await greska("Previše pokušaja. Pokušaj kasnije.", 429);
 
   let body: { pseudonim?: unknown; lozinka?: unknown; roditeljEmail?: unknown };

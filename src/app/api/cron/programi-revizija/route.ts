@@ -6,6 +6,7 @@ import { posaljiAdminAlert } from "@/lib/adminAlert";
 import { labelPrograma, razlogObustaveProgram } from "@/lib/protokol/programi";
 import { okoncajPrijavu } from "@/lib/protokol/program-prijava";
 import { ProgramType } from "@/generated/prisma/client";
+import { jednakaTajna } from "@/lib/cron-auth";
 
 /**
  * POST /api/cron/programi-revizija
@@ -33,7 +34,7 @@ export async function GET(req: NextRequest) {
   const authHeader = req.headers.get("authorization");
   const bearerSecret = authHeader?.startsWith("Bearer ") ? authHeader.slice(7) : null;
   const secret = bearerSecret ?? req.headers.get("x-cron-secret");
-  if (!process.env.CRON_SECRET || secret !== process.env.CRON_SECRET) {
+  if (!jednakaTajna(secret, process.env.CRON_SECRET)) {
     return await greska("Neautorizovano.", 401);
   }
 

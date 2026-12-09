@@ -1,7 +1,7 @@
 /**
  * Partnerstvo — ČISTA pravila (bez Prisme).
  *
- * Osnov: Pravilnik o pokroviteljstvu i donacijama Glava VI (čl. 40–45); Pravilnik o KOLO
+ * Osnov: Pravilnik o pokroviteljstvu i donacijama Glava V (čl. 37–42); Pravilnik o KOLO
  * sistemu čl. 19 st. 1 t. 4 i st. 2, čl. 37 st. 5; set 5.1.2.
  *
  * Zaseban fajl jer ova pravila čita i obrazac u pretraživaču. Servisni sloj
@@ -9,15 +9,15 @@
  *
  * ─── Brane koje se mogu izgubiti bez vidljivog kvara ─────────────────────────
  *
- * 🔴 Koeficijent evidencije partnerstva je 1,00 (čl. 43 st. 1), bez kape (čl. 42 st. 2:
+ * 🔴 Koeficijent evidencije partnerstva je 1,00 (čl. 40 st. 1), bez kape (čl. 39 st. 2:
  * „vrednost ugovora o partnerstvu nije ograničena") i van zajedničkog dnevnog limita
- * (čl. 43 st. 3). Doprinos = `Math.round(obim × cena po jedinici × 1,00)` — POEN je ceo broj.
+ * (čl. 40 st. 3). Doprinos = `Math.round(obim × cena po jedinici × 1,00)` — POEN je ceo broj.
  *
- * 🔴 Ugovor NE sadrži broj POEN-a ni koeficijent (čl. 42 st. 1 → čl. 31 st. 3); sadrži izjavu
+ * 🔴 Ugovor NE sadrži broj POEN-a ni koeficijent (čl. 39 st. 1 → čl. 31 st. 3); sadrži izjavu
  * da se doprinos ne određuje ugovorom, da nije protivčinidba i da na njega niko nema
- * potraživanje, i da Fondacija nema obavezu promocije partnera (čl. 44 st. 2).
+ * potraživanje, i da Fondacija nema obavezu promocije partnera (čl. 41 st. 2).
  *
- * 🔴 Izvršenje ne potvrđuje podnosilac prijave ni lice povezano sa partnerom (čl. 43 st. 2).
+ * 🔴 Izvršenje ne potvrđuje podnosilac prijave ni lice povezano sa partnerom (čl. 40 st. 2).
  *
  * 🔴 Partnerstvo NIJE osnov negativnog zapisa (Pravilnik čl. 17 st. 2 je iscrpan): po
  * prestanku se zabeleženo poništava, a evidentirano ostaje.
@@ -46,13 +46,13 @@ export const MAX_CENA = 100_000_000;
 
 const naDveDecimale = (n: number) => Math.round(n * 100) / 100;
 
-/** Vrednost partnerstva (čl. 42 st. 2): obim × cena po jedinici, u dinarima. Nije ograničena. */
+/** Vrednost partnerstva (čl. 39 st. 2): obim × cena po jedinici, u dinarima. Nije ograničena. */
 export function vrednostPartnerstva(obim: number, cenaPoJedinici: number): number {
   return naDveDecimale(obim * cenaPoJedinici);
 }
 
 /**
- * Doprinos koji se BELEŽI potvrdom izvršenog dela (čl. 43 st. 1): vrednost izvršenog dela
+ * Doprinos koji se BELEŽI potvrdom izvršenog dela (čl. 40 st. 1): vrednost izvršenog dela
  * sa koeficijentom 1,00, zaokružena na ceo broj (pravilo 7: `Math.round`). Bez kape.
  */
 export function poenZaIzvrsenje(obim: number, cenaPoJedinici: number): number {
@@ -60,7 +60,7 @@ export function poenZaIzvrsenje(obim: number, cenaPoJedinici: number): number {
   return Math.round(obim * cenaPoJedinici * KOEFICIJENT_PARTNERSTVA);
 }
 
-// ─── Prijava (čl. 41 st. 2) ──────────────────────────────────────────────────
+// ─── Prijava (čl. 38 st. 2) ──────────────────────────────────────────────────
 
 export type PredmetPartnerstva = {
   opis: string;
@@ -127,7 +127,7 @@ export function procitajPrijavuPartnerstva(
   };
 }
 
-// ─── Izvršenje (čl. 43) ──────────────────────────────────────────────────────
+// ─── Izvršenje (čl. 40) ──────────────────────────────────────────────────────
 
 export function procitajIzvrsenje(
   b: Record<string, unknown>,
@@ -144,7 +144,7 @@ export function procitajIzvrsenje(
 /**
  * Sme li se prijaviti izvršen deo: partnerstvo je prihvaćeno, a zbir prijavljenih i
  * potvrđenih izvršenja sa ovim ne prelazi ugovoreni obim — za neizvršeni deo doprinos se
- * ne beleži, a deo preko ugovora nije predmet ugovora (čl. 42 st. 1, čl. 43 st. 1).
+ * ne beleži, a deo preko ugovora nije predmet ugovora (čl. 39 st. 1, čl. 40 st. 1).
  */
 export function smePrijavitiIzvrsenje(p: {
   status: string;
@@ -163,7 +163,7 @@ export function smePrijavitiIzvrsenje(p: {
 }
 
 /**
- * Lice povezano sa partnerom (čl. 43 st. 2): ko vodi upis tog partnera (i raniji, obrisan
+ * Lice povezano sa partnerom (čl. 40 st. 2): ko vodi upis tog partnera (i raniji, obrisan
  * upis istog MB, odnosno BPG), ko je podneo prijavu partnerstva ili pokroviteljstva tog
  * partnera, i zaposleni koga je partner odredio.
  */
@@ -175,10 +175,10 @@ export function jePovezanoLice(
 }
 
 /**
- * Ko sme da potvrdi izvršen deo (čl. 43 st. 1–2): direktor (superadmin) ili lice koje on
+ * Ko sme da potvrdi izvršen deo (čl. 40 st. 1–2): direktor (superadmin) ili lice koje on
  * ovlasti; nikad podnosilac prijave, onaj ko je izvršenje prijavio, ni lice povezano sa
  * partnerom. Kad partner obrađuje podatke korisnika, ugovor o obradi mora biti zabeležen
- * pre prve potvrde (čl. 42 st. 3).
+ * pre prve potvrde (čl. 39 st. 3).
  */
 export function smePotvrditiIzvrsenje(p: {
   potvrdilacId: string;
@@ -204,7 +204,7 @@ export function smePotvrditiIzvrsenje(p: {
   return { ok: true };
 }
 
-// ─── Partner kao dobavljač (čl. 45) ──────────────────────────────────────────
+// ─── Partner kao dobavljač (čl. 42) ──────────────────────────────────────────
 
 const normalizuj = (s: string) =>
   s
@@ -214,7 +214,7 @@ const normalizuj = (s: string) =>
     .trim();
 
 /**
- * Upozorenje uz čl. 45 st. 1: troškovi Fondacije i nabavke u kojima se pominje naziv ili
+ * Upozorenje uz čl. 42 st. 1: troškovi Fondacije i nabavke u kojima se pominje naziv ili
  * matični broj partnera. Fondacija za dobavljača ne vodi matični broj, pa je ovo samo
  * pomoć direktoru — odluku da partner nije plaćeni dobavljač za istu vrstu usluge daje
  * direktor izjavom pri prihvatanju.
@@ -233,13 +233,13 @@ export function poklapanjaSaDobavljacem(
     .map((s) => s.id);
 }
 
-// ─── Ugovor (čl. 42) ─────────────────────────────────────────────────────────
+// ─── Ugovor (čl. 39) ─────────────────────────────────────────────────────────
 
 /**
- * Tekst ugovora o partnerstvu (čl. 42 st. 1). Generiše se jednom, pri prihvatanju prijave, i
+ * Tekst ugovora o partnerstvu (čl. 39 st. 1). Generiše se jednom, pri prihvatanju prijave, i
  * SNIMA — ne generiše se ponovo pri čitanju (pravilo 11).
  *
- * 🔴 Ugovor NE sadrži broj POEN-a ni koeficijent evidencije (čl. 42 st. 1 → čl. 31 st. 3).
+ * 🔴 Ugovor NE sadrži broj POEN-a ni koeficijent evidencije (čl. 39 st. 1 → čl. 31 st. 3).
  */
 export function generisiUgovorPartnerstvaTekst(p: {
   vrstaDavaoca: "FIRMA" | "GAZDINSTVO";

@@ -1,7 +1,7 @@
 import { randomBytes, createHash } from "crypto";
 import { prevedi } from "./prevod-servera";
 import { prisma } from "@/lib/prisma";
-import { posaljiAdminAlert } from "@/lib/adminAlert";
+import { posaljiAdminAlert, skratiEmail } from "@/lib/adminAlert";
 import { bazniUrl, emailLayout, posaljiEmailRaw } from "@/lib/email";
 
 const TOKEN_BYTES = 32;
@@ -70,7 +70,7 @@ export async function posaljiResetEmail(
   if (!poslat) {
     void posaljiAdminAlert(
       "Reset lozinke — Resend greška",
-      `Email: ${email}\nTip: ${imaLozinku ? "reset" : "postavljanje"}\nDetalji u logu funkcije.`
+      `Email: ${skratiEmail(email)}\nTip: ${imaLozinku ? "reset" : "postavljanje"}\nDetalji u logu funkcije.`
     );
     throw new Error("Email nije poslat");
   }
@@ -78,7 +78,7 @@ export async function posaljiResetEmail(
   // Uspešno poslat — admin alert za debugging
   void posaljiAdminAlert(
     "Reset lozinke — email poslat",
-    `Za: ${email}\nTip: ${imaLozinku ? "reset" : "postavljanje"}\nLink važi 1h.`
+    `Za: ${skratiEmail(email)}\nTip: ${imaLozinku ? "reset" : "postavljanje"}\nLink važi 1h.`
   );
 }
 

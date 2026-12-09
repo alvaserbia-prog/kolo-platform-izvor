@@ -30,7 +30,7 @@ export default async function UpisPokroviteljaPage({ params }: { params: Promise
   const ucesnik = !!ja?.verified;
   const novac = upisSpremanZaPrijavu(u, { userId: session.user.id, vrstaPrijave: "NOVAC", naListiZabrane });
   const dobra = upisSpremanZaPrijavu(u, { userId: session.user.id, vrstaPrijave: "DOBRA", naListiZabrane, ucesnik });
-  // Set 5.1.2 — partnerstvo (donacije čl. 41 st. 1): pod uslovima iz čl. 28 st. 1; lista zabrane ga ne zatvara.
+  // Set 5.1.2 — partnerstvo (donacije čl. 38 st. 1): pod uslovima iz čl. 28 st. 1; lista zabrane ga ne zatvara.
   const partnerstvo = upisSpremanZaPrijavu(u, { userId: session.user.id, vrstaPrijave: "PARTNERSTVO", naListiZabrane, ucesnik });
   // Zašto dugme nije dostupno — kod, a tekst bira ekran iz `messages/`.
   const kod = (vrsta: "NOVAC" | "DOBRA" | "PARTNERSTVO") =>

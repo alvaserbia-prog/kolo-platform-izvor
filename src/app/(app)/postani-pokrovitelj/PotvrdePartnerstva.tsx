@@ -21,9 +21,9 @@ export type IzvrsenjeZaPotvrdu = {
 };
 
 /**
- * Izvršenja partnerstva koja čekaju potvrdu lica koje je direktor ovlastio (donacije čl. 43
+ * Izvršenja partnerstva koja čekaju potvrdu lica koje je direktor ovlastio (donacije čl. 40
  * st. 1). Server proverava ovlašćenje i da potvrđivač nije podnosilac ni lice povezano sa
- * partnerom (čl. 43 st. 2).
+ * partnerom (čl. 40 st. 2).
  */
 export default function PotvrdePartnerstva({ izvrsenja }: { izvrsenja: IzvrsenjeZaPotvrdu[] }) {
   const t = useTranslations("postaniPokrovitelj");

@@ -358,7 +358,7 @@ export async function GET() {
       },
       orderBy: { createdAt: "desc" },
     }),
-    // Partnerstvo (donacije Glava VI, set 5.1.2) — prijava sa snimkom upisa, izjave, snimljen
+    // Partnerstvo (donacije Glava V, set 5.1.2) — prijava sa snimkom upisa, izjave, snimljen
     // tekst ugovora, izvršenja i zabeležen/evidentiran doprinos po njima. Fotografija cenovnika
     // se ne izvozi: to je cenovnik partnera, ne podatak podnosioca.
     prisma.partnerstvo.findMany({

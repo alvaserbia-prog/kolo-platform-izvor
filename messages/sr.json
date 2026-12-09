@@ -882,7 +882,6 @@
     "status_ceka": "Korisnik",
     "puno_ime": "Puno ime",
     "puno_ime_placeholder": "npr. Marko Marković",
-    "puno_ime_placeholder_dete": "npr. Ana",
     "ime_potvrdjeno": "ime potvrđeno",
     "ime_potvrdjeno_opis": "Ime je potvrđeno dokumentom (izvod uplate ili registar pokrovitelja). Menja se samo preko Fondacije, uz nov dokument. Oznaka je samo informacija i ne menja tvoj status.",
     "opis_zanimanje": "Opis / zanimanje",
@@ -1088,7 +1087,7 @@
     "opis": "ZRNO je zapis koji upisuješ POENOM i ne prodaje se. Iz aktivnog ZRNA proizlazi glas.",
     "zakazana_promena": "Zakazano: → <ime>{pseudonim}</ime>, stupa na snagu u ponoć",
     "zakazan_opoziv": "Glas ti se vraća u ponoć",
-    "koeficijent_objasnjenje": "Odnos ukupnog broja POENA i ZRNA raspoloživih za upis, pokazuje koliko ti je POENA potrebno za jedno ZRNO. Nije cena i ne izražava vrednost.",
+    "koeficijent_objasnjenje": "Pokazuje koliko ti je POENA potrebno za jedno ZRNO: odnos ukupnog broja POENA i broja ZRNA raspoloživih za upis.",
     "greska_delegiranje": "Glas nije prenet. Pokušaj ponovo.",
     "glas_naslov": "Glas u Gornjem Kolu",
     "upis_max": "Najviše {max} POENA po obračunskom periodu ({procenat}% tvog zapisa).",
@@ -1439,7 +1438,7 @@
     },
     "privatnost": {
       "naslov": "Politika privatnosti KOLO platforme",
-      "ver": "5.3.2"
+      "ver": "5.3.4"
     },
     "statut": {
       "naslov": "Statut KOLO Fondacije",
@@ -1451,15 +1450,15 @@
     },
     "radnjeObrade": {
       "naslov": "Registar radnji obrade podataka o ličnosti",
-      "ver": "5.3.2"
+      "ver": "5.3.4"
     },
     "rizici": {
       "naslov": "Izjava o prihvatanju rizika",
-      "ver": "5.3.2"
+      "ver": "5.3.4"
     },
     "whitepaper": {
       "naslov": "KOLO Whitepaper",
-      "ver": "5.3.3"
+      "ver": "5.3.4"
     },
     "pravilnik": {
       "naslov": "Pravilnici KOLO sistema",
@@ -1486,17 +1485,17 @@
     "meta_uslovi_title": "Uslovi korišćenja · KOLO",
     "meta_uslovi_desc": "Uslovi korišćenja KOLO platforme, verzija 5.3.3",
     "meta_privatnost_title": "Politika privatnosti · KOLO",
-    "meta_privatnost_desc": "Politika privatnosti KOLO platforme, verzija 5.3.2",
+    "meta_privatnost_desc": "Politika privatnosti KOLO platforme, verzija 5.3.4",
     "meta_statut_title": "Statut KOLO Fondacije · KOLO",
     "meta_statut_desc": "Statut KOLO Fondacije, verzija 4.1",
     "meta_dpia_title": "DPIA · KOLO",
     "meta_dpia_desc": "Procena uticaja na zaštitu podataka o ličnosti, verzija 5.3.2",
     "meta_radnje_title": "Registar radnji obrade · KOLO",
-    "meta_radnje_desc": "Registar radnji obrade podataka o ličnosti, verzija 5.3.2",
+    "meta_radnje_desc": "Registar radnji obrade podataka o ličnosti, verzija 5.3.4",
     "meta_rizici_title": "Izjava o prihvatanju rizika · KOLO",
-    "meta_rizici_desc": "Izjava o prihvatanju rizika učešća u KOLO sistemu, verzija 5.3.2",
+    "meta_rizici_desc": "Izjava o prihvatanju rizika učešća u KOLO sistemu, verzija 5.3.4",
     "meta_whitepaper_title": "Whitepaper · KOLO",
-    "meta_whitepaper_desc": "KOLO Whitepaper, verzija 5.3.3",
+    "meta_whitepaper_desc": "KOLO Whitepaper, verzija 5.3.4",
     "meta_pravilnik_title": "Pravilnici KOLO sistema · KOLO",
     "meta_pravilnik_desc": "Indeks pravilnika KOLO sistema, verzija 5.3.3",
     "rb": {
@@ -1901,8 +1900,8 @@
     "zasto4_tekst": "Glasačka moć je celobrojni kvadratni koren broja aktivnih ZRNA (čl. 44), pa raste mnogo sporije od broja ZRNA: ko ima sto ZRNA, ima deset glasova, ne sto.",
     "zasto5_naslov": "Nema nasleđivanja ni prava na imovinu",
     "zasto5_tekst": "Zapisi POENA i ZRNA ne prenose se i ne nasleđuju kao imovinska prava (čl. 12) i ne predstavljaju potraživanje prema Fondaciji.",
-    "zasto6_naslov": "Koeficijent nije kurs",
-    "zasto6_tekst": "Obračunski koeficijent je odnos ukupnog broja evidentiranih POENA i broja ZRNA raspoloživih za upis. Izračunava ga Protokol automatski i bez diskrecije. Nije cena, nije kurs i nije indeks performansi, i ne izražava vrednost ZRNA ni POENA izvan sistema (čl. 25). Koeficijent jednako zavisi od sopstvenog i od tuđeg doprinosa i može da raste i da pada; razlika pri otpisu ZRNA postoji samo u POENIMA, koji se ne konvertuju u novac (čl. 25 i 27).",
+    "zasto6_naslov": "Obračunski koeficijent",
+    "zasto6_tekst": "Obračunski koeficijent je odnos ukupnog broja evidentiranih POENA i broja ZRNA raspoloživih za upis. Protokol ga izračunava sam, bez ičije odluke. Zavisi podjednako od tvog i od tuđeg doprinosa, pa može da raste i da pada. Kad otpišeš ZRNO, dobijaš POENE po koeficijentu tog dana (čl. 23 i 25).",
     "propisi_naslov": "Zašto ne potpada pod te propise",
     "propisi_uvod": "Kvalifikacija ne počiva na izjavi nego na tome da POEN i ZRNO ne ispunjavaju zakonske definicije. Ispod je provera po svakom propisu.",
     "zdi_naslov": "Zakon o digitalnoj imovini",
@@ -4155,8 +4154,8 @@
     "partnerstvo_dpa_ceka": "Partner obrađuje podatke korisnika — ugovor o obradi nije zabeležen; izvršenje se do tada ne potvrđuje.",
     "partnerstvo_dpa_zabelezi": "Zabeleži ugovor o obradi",
     "partnerstvo_razlog": "Obrazloženje:",
-    "partnerstvo_dobavljac_upozorenje": "Naziv ili matični broj partnera pojavljuje se među plaćenim troškovima (čl. 45)",
-    "partnerstvo_izjava_dobavljac": "Partner nije dobavljač kome Fondacija za istu vrstu usluge plaća (čl. 45 st. 1).",
+    "partnerstvo_dobavljac_upozorenje": "Naziv ili matični broj partnera pojavljuje se među plaćenim troškovima (čl. 42)",
+    "partnerstvo_izjava_dobavljac": "Partner nije dobavljač kome Fondacija za istu vrstu usluge plaća (čl. 42 st. 1).",
     "partnerstvo_prihvati": "Prihvati i zaključi ugovor",
     "partnerstvo_odbij": "Odbij",
     "partnerstvo_odbij_poruka": "Obrazloženje odbijanja prijave partnerstva „{naziv}“:",
@@ -4828,6 +4827,7 @@
   },
   "greske": {
     "osnivac_se_ne_prijavljuje_za_izvrsenje_zadatka_dok_se_kanal_osnivackog_doprinosa": "Osnivač se ne prijavljuje za izvršenje zadatka dok se kanal osnivačkog doprinosa ne zatvori (čl. 9 st. 4).",
+    "za_maloletnog_korisnika_ime_i_prezime_se_ne_vodi": "Za maloletnog korisnika ime i prezime se ne vodi.",
     "za_ovu_celinu_prijavljuju_se_samo_zadrugari_zadruge_koja_ju_je_objavila_cl_9_st_": "Za ovu celinu prijavljuju se samo zadrugari zadruge koja ju je objavila (čl. 9 st. 3).",
     "uslov_samo_zadrugari_ove_zadruge_mora_biti_obrazlozen_cl_9_st_3": "Uslov „samo zadrugari ove zadruge” mora biti obrazložen (čl. 9 st. 3).",
     "izvrsenje_celine_zadruge_potvrdjuju_zadrugari_te_zadruge_i_lice_koje_zadruga_ovl": "Izvršenje celine zadruge potvrđuju zadrugari te zadruge i lice koje zadruga ovlasti (čl. 23 st. 5).",
@@ -5687,8 +5687,11 @@
     "preuzeli_napomena": "Prikazuju se pseudonim i mesto u redu. Broj POENA u zapisu se ne objavljuje.",
     "broj_prijava": "Prijavljenih: {broj}",
     "dinarska_naslov": "Dinarska strana nabavke",
-    "dinarska_opis": "Deo izveštaja o raspolaganju sredstvima Fondacije: koliko je nabavka koštala u dinarima. Stoji odvojeno od kalkulacije.",
-    "dinarska_upucivanje": "Dinarska strana ove nabavke (prikupljene ponude, dobavljač, nabavna cena i plaćen iznos) objavljuje se odvojeno od kalkulacije, u izveštaju o raspolaganju sredstvima Fondacije.",
+    "dinarska_opis": "Deo izveštaja o raspolaganju sredstvima Fondacije: koliko je nabavka koštala u dinarima, sa svim prikupljenim ponudama.",
+    "dinarska_upucivanje": "Sve prikupljene ponude i nabavna cena po jedinici objavljuju se u izveštaju o raspolaganju sredstvima Fondacije.",
+    "dinarska_dobavljac": "Izabrani dobavljač",
+    "dinarska_ukupno": "Ukupan dinarski trošak",
+    "dinarska_ceka": "Dobavljač još nije izabran. Kad bude izabran, ovde će stajati ko je dobavljač i koliko nabavka košta u dinarima.",
     "dinarska_link": "Izveštaj Fondacije",
     "izvestaj_naslov": "Projekti: dinarska strana",
     "izvestaj_godisnji": "U {godina}. godini na projekte je utrošeno {iznos}, a sprovedenih nabavki je {nabavki}. Ugovora o pokroviteljstvu dobrima zaključeno je {ugovora}, ukupne vrednosti {vrednost}; iskorišćenih vaučera je {vaucera}.",

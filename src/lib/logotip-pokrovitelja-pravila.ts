@@ -8,7 +8,7 @@
  * prijavi, kad saradnja počinje. Nije obavezan.
  *
  * 🔴 Uz logotip se ne objavljuje ništa drugo: ni veza ka internet stranici, ni
- * slogan, ni opis (čl. 26 st. 3 — pokrovitelj ne stiče pravo na upućivanje na svoju
+ * slogan, ni opis (odluka vlasnika 09.12.2026: logotip bez veze ka sajtu; ranije i akt: pokrovitelj ne stiče pravo na upućivanje na svoju
  * internet stranicu ni na bilo koju promotivnu činidbu). Zato logotip nikad nije
  * link. Brana: `__tests__/logotip-pokrovitelja-izvor.test.ts`.
  *

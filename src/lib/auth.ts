@@ -7,7 +7,9 @@ import { WalletType } from "@/generated/prisma/client";
 import { FUNKCIONALNI_PRAG_INDEKSA } from "@/lib/protokol/dokaz-stvarnosti";
 import { normalizujEmail } from "@/lib/validacija";
 import { potvrdjenIzPolja } from "@/lib/status-ucesnika-pravila";
-import { rateLimit, klijentIP } from "@/lib/rate-limit";
+import { klijentIP } from "@/lib/rate-limit";
+import { rateLimitDeljen } from "@/lib/rate-limit-deljen";
+import { otisakLozinke } from "@/lib/otisak-lozinke";
 
 /**
  * K5: `session.user.verified` se izvodi iz oba uslova (`verified` i indeks ≥ 10),
@@ -121,9 +123,9 @@ export const authOptions: NextAuthOptions = {
           },
         });
         const PROZOR = 15 * 60 * 1000;
-        if (!rateLimit(`login:${kljuc}:${ip}`, 10, PROZOR).ok) return null;
-        if (!rateLimit(`login-ip:${ip}`, 30, PROZOR).ok) return null;
-        if (!rateLimit(`login-nalog:${kljuc}`, 100, PROZOR).ok) return null;
+        if (!(await rateLimitDeljen(`login:${kljuc}:${ip}`, 10, PROZOR)).ok) return null;
+        if (!(await rateLimitDeljen(`login-ip:${ip}`, 30, PROZOR)).ok) return null;
+        if (!(await rateLimitDeljen(`login-nalog:${kljuc}`, 100, PROZOR)).ok) return null;
 
         const user = jeImejl
           ? await prisma.user.findUnique({ where: { email: kljuc } })
@@ -145,12 +147,13 @@ export const authOptions: NextAuthOptions = {
           potvrdjen: jePotvrdjenNalog(user),
           oauthPending: user.oauthPending,
           maloletan: user.maloletan,
+          lozinkaOtisak: otisakLozinke(user.passwordHash),
         };
       },
     }),
   ],
   callbacks: {
-    async signIn({ user, account }) {
+    async signIn({ user, account, profile }) {
       // Credentials — provera je u authorize()
       if (account?.provider === "credentials") return true;
 
@@ -161,17 +164,44 @@ export const authOptions: NextAuthOptions = {
       const provider = account!.provider;
       const oauthId = account!.providerAccountId;
 
+      // Google javlja da li je adresu potvrdio. Nepotvrđena adresa ne dokazuje
+      // vlasništvo, pa se njom ne ulazi ni u postojeći ni u nov nalog.
+      if ((profile as { email_verified?: boolean } | undefined)?.email_verified === false) {
+        return false;
+      }
+
       const existing = await prisma.user.findUnique({ where: { email } });
 
       if (existing) {
-        // Nalog postoji — samo ažuriraj oauthProvider/oauthId ako nisu postavljeni
-        if (!existing.oauthProvider) {
-          await prisma.user.update({
-            where: { id: existing.id },
-            data: { oauthProvider: provider, oauthId },
-          });
-        }
         if (existing.status !== "ACTIVE") return false;
+
+        // 🔴 Preuzimanje naloga unapred: registracija ne traži potvrdu adrese, pa
+        // bilo ko može da otvori nalog sa TUĐOM adresom i svojom lozinkom. Kad
+        // pravi vlasnik adrese uđe preko Google-a, ulazi u taj isti red — a
+        // lozinka onoga ko ga je otvorio bi i dalje radila. Google prijava je
+        // dokaz vlasništva nad adresom: adresa se upisuje kao potvrđena, a
+        // lozinka postavljena pre potvrde se briše (nije dokazano da je vlasnikova;
+        // vlasnik je vraća kroz „Zaboravljena lozinka"). Promena heša menja otisak
+        // lozinke, pa se i sesije otvorene tom lozinkom gase (`otisak-lozinke.ts`).
+        const izmene: {
+          oauthProvider?: string;
+          oauthId?: string;
+          emailPotvrdjenAt?: Date;
+          passwordHash?: null;
+        } = {};
+        if (!existing.oauthProvider) {
+          izmene.oauthProvider = provider;
+          izmene.oauthId = oauthId;
+        }
+        if (!existing.emailPotvrdjenAt) {
+          izmene.emailPotvrdjenAt = new Date();
+          if (existing.passwordHash) izmene.passwordHash = null;
+        }
+        if (Object.keys(izmene).length > 0) {
+          await prisma.user.update({ where: { id: existing.id }, data: izmene });
+        }
+        const passwordHash =
+          izmene.passwordHash === null ? null : existing.passwordHash;
         user.id = existing.id;
         user.pseudonim = existing.pseudonim;
         user.tipKorisnika = existing.tipKorisnika;
@@ -180,6 +210,7 @@ export const authOptions: NextAuthOptions = {
         user.potvrdjen = jePotvrdjenNalog(existing);
         user.oauthPending = existing.oauthPending;
         user.maloletan = existing.maloletan;
+        user.lozinkaOtisak = otisakLozinke(passwordHash);
         return true;
       }
 
@@ -216,6 +247,7 @@ export const authOptions: NextAuthOptions = {
           token.potvrdjen = user.potvrdjen ?? false;
           token.oauthPending = user.oauthPending ?? false;
           token.maloletan = user.maloletan;
+          token.lozinkaOtisak = user.lozinkaOtisak;
           token.osvezenoAt = Date.now(); // sveže iz authorize() — preskoči odmah refetch
         }
       } else if (trigger === "update" && (session as { userId?: string } | undefined)?.userId) {
@@ -223,10 +255,11 @@ export const authOptions: NextAuthOptions = {
         const noviId = (session as { userId: string }).userId;
         const dbUser = await prisma.user.findUnique({
           where: { id: noviId },
-          select: { verified: true, indeksStvarnosti: true, potvrdjenAt: true, jeOsnivac: true, oauthPending: true, tipKorisnika: true, admin: true, pseudonim: true, maloletan: true },
+          select: { verified: true, indeksStvarnosti: true, potvrdjenAt: true, jeOsnivac: true, oauthPending: true, tipKorisnika: true, admin: true, pseudonim: true, maloletan: true, passwordHash: true },
         });
         if (dbUser) {
           token.id = noviId;
+          token.lozinkaOtisak = otisakLozinke(dbUser.passwordHash);
           token.pseudonim = dbUser.pseudonim;
           token.tipKorisnika = dbUser.tipKorisnika;
           token.admin = dbUser.admin;
@@ -260,15 +293,24 @@ export const authOptions: NextAuthOptions = {
           try {
             const dbUser = await prisma.user.findUnique({
               where: { id: token.id as string },
-              select: { verified: true, indeksStvarnosti: true, potvrdjenAt: true, jeOsnivac: true, oauthPending: true, tipKorisnika: true, admin: true, pseudonim: true, status: true, maloletan: true },
+              select: { verified: true, indeksStvarnosti: true, potvrdjenAt: true, jeOsnivac: true, oauthPending: true, tipKorisnika: true, admin: true, pseudonim: true, status: true, maloletan: true, passwordHash: true },
             });
+            const otisak = dbUser ? otisakLozinke(dbUser.passwordHash) : undefined;
             if (dbUser && dbUser.status !== "ACTIVE") {
               // Suspenzija/isključenje (Uslovi čl. 31, 32) ranije je blokiralo samo
               // NOVO prijavljivanje (`authorize`), pa je već prijavljen korisnik
               // nastavljao da radi — i da postavlja oglase — dok mu JWT ne istekne.
               // Poništenje `id` ovde vraća null sesiju → čista odjava.
               token.id = undefined;
+            } else if (dbUser && token.lozinkaOtisak !== undefined && token.lozinkaOtisak !== otisak) {
+              // Lozinka je promenjena posle izdavanja ove sesije (promena na drugom
+              // uređaju, reset preko mejla, Google povezivanje) — sesija se gasi.
+              // Sesija na kojoj je lozinka promenjena dobija nov otisak u samoj ruti.
+              token.id = undefined;
             } else if (dbUser) {
+              // Token izdat pre ovog polja nema otisak: dobija trenutni, pa ga
+              // svaka naredna promena lozinke gasi.
+              token.lozinkaOtisak = otisak;
               token.admin = dbUser.admin;
               // K5: pun pristup zavisi od indeksa ≥ 10%, ne samo od `verified`.
               token.verified = imaPunPristup(dbUser.verified, dbUser.indeksStvarnosti);
