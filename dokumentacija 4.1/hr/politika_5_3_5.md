@@ -118,11 +118,11 @@
 
 (1) Radi sigurnosti Platforme, na razini infrastrukture bilježe se IP adresa, podaci o uređaju i pregledniku i vrijeme pristupa.
 
-(2) Za prijavljenog korisnika Platforma u dnevnik aktivnosti bilježi koje je stranice otvorio i kada. Za posjetitelja koji nije prijavljen dnevnik aktivnosti se ne vodi. Dnevnik aktivnosti dostupan je samo superadministratoru Zaklade.
+(2) Za prijavljenog korisnika Platforma u dnevnik aktivnosti bilježi koje je stranice otvorio i kada. Za posjetitelja koji nije prijavljen dnevnik aktivnosti se ne vodi. Dnevnik aktivnosti dostupan je samo superadministratoru Zaklade. Korisnicima koji Vaš profil vide u punom opsegu prikazuje se samo približno vrijeme Vašeg posljednjeg posjeta Platformi (na primjer „danas“, „prije 3 dana“, „prije 2 tjedna“), kako bi članovi Kola znali tko je aktivan; točno vrijeme i otvorene stranice ne prikazuju se, a za maloljetnog korisnika ne prikazuje se ništa.
 
 (3) Radnje administratorskog tima nad podacima korisnika bilježe se u revizijskom dnevniku: tko je radnju izvršio, kada i koju. Revizijski dnevnik dostupan je samo administratorskom timu Zaklade.
 
-(4) Svrha obrade: sigurnost Platforme, sprječavanje zlouporaba, otkrivanje neovlaštenog pristupa i tehnička podrška.
+(4) Svrha obrade: sigurnost Platforme, sprječavanje zlouporaba, otkrivanje neovlaštenog pristupa, tehnička podrška i prikaz približnog vremena posljednjeg posjeta na profilu.
 
 (5) Pravna osnova: legitimni interes Zaklade (članak 12. stavak 1. točka 6. ZZPL-a). Na ovu obradu imate pravo prigovora (članak 43.).
 
@@ -266,13 +266,13 @@
 
 ### Članak 18. — Preporuke
 
-(1) Član Kola, odnosno osnivač, može preporučiti drugog punoljetnog korisnika (članak 20. Pravilnika o dokazu stvarnosti). Obrađujemo tko je koga preporučio i kada; preporuka ne sadrži tekst, ocjenu ni obrazloženje.
+(1) Član Kola, odnosno osnivač, može preporučiti drugog punoljetnog korisnika (članak 20. Pravilnika o dokazu stvarnosti). Obrađujemo tko je koga preporučio, kada i tekst preporuke, ako ga je onaj tko preporučuje napisao (najviše 200 znakova); preporuka ne sadrži ocjenu.
 
-(2) Na profilu se prikazuje samo broj primljenih preporuka. Tko Vas je preporučio ne prikazuje se nikome, ni Vama. Koga ste preporučili vidite samo Vi, na profilu tog korisnika, kako biste preporuku mogli povući.
+(2) Na Vašem profilu prikazuju se broj primljenih preporuka i, za svaku, pseudonim onoga tko ju je dao, njezin tekst i datum. Preporuke vidite Vi i korisnici koji Vaš profil vide u punom opsegu; kandidat Kola vidi samo broj. Preporuka koju ste dali vidi se na isti način na profilu onoga koga ste preporučili, uz Vaš pseudonim; tekst možete izmijeniti, a preporuku povući.
 
 (3) Preporuka ne utječe na Vaš status, pristup funkcijama ni prikaz oglasa, i na temelju nje ne donosi se nikakva odluka o Vama.
 
-(4) Svrha obrade: prikaz broja preporuka i sprječavanje da isti korisnik istog korisnika preporuči više puta. Pravna osnova: izvršenje ugovora (članak 12. stavak 1. točka 2. ZZPL-a).
+(4) Svrha obrade: prikaz preporuka na profilu i sprječavanje da isti korisnik istog korisnika preporuči više puta. Pravna osnova: izvršenje ugovora (članak 12. stavak 1. točka 2. ZZPL-a).
 
 (5) Preporuka se čuva dok je onaj tko ju je dao ne povuče i briše se prestankom statusa onoga tko ju je dao, odnosno onoga tko ju je primio.
 

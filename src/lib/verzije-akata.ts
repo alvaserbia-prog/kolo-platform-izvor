@@ -138,8 +138,10 @@ export const AKT_POLITIKA: Akt = {
   // samo u programima podrške (O6). Odluke vlasnika 08.12.2026.
   // 5.3.4 — čl. 22 st. 4: partnerstvo je Glava V Pravilnika o pokroviteljstvu i donacijama
   // (prenumeracija posle brisanja glave o pranju novca, odluka vlasnika 09.12.2026).
-  verzija: "5.3.4",
-  fajl: "politika_5_3_4.md",
+  // 5.3.5 — čl. 18: preporuka sa tekstom do 200 znakova, prikazuje se sa pseudonimom autora
+  // (odluka vlasnika 09.12.2026).
+  verzija: "5.3.5",
+  fajl: "politika_5_3_5.md",
 };
 
 /**

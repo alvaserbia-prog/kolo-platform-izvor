@@ -986,7 +986,7 @@
     "greska_ucitavanja": "Error loading.",
     "profil_nije_pronadjen": "Profile not found.",
     "pristup_samo_verifikovani": "This profile is not available to you.",
-    "clan_od": "On the platform since",
+    "clan_od": "User since",
     "upisi_poen": "Re-register POEN",
     "posalji_poruku": "Send message",
     "poruka_samo_sa_oglasa": "Until someone brings you into the Kolo, you start a conversation from a listing's page.",
@@ -1052,7 +1052,7 @@
     "prigovor_tip_vaucer": "Non-performance of a voucher obligation",
     "prigovor_predmet_vaucer": "{opis} ({davalac}), valid until {datum}",
     "preporuke": "Recommendations",
-    "preporuka_daj": "I recommend them",
+    "preporuka_daj": "Recommend",
     "preporuka_povuci": "Withdraw recommendation",
     "preporuka_greska": "The recommendation was not saved. Please try again.",
     "prigovor_tip_roditeljstvo": "Decision on a report that someone is not the child's parent",
@@ -1067,7 +1067,32 @@
     "trx_vaucer_programa": "Programme voucher",
     "trx_ispravka_vaucera_programa": "Ledger correction, programme voucher",
     "trx_otpis_nepreuzeto": "Write-off upon taking over uncollected portions",
-    "podesavanja_oznaka": "Settings"
+    "podesavanja_oznaka": "Settings",
+    "preporuka_izmeni": "My recommendation",
+    "preporuka_tekst_oznaka": "Recommendation text",
+    "preporuka_tekst_placeholder": "Text (optional)",
+    "preporuka_vidljivost": "Shown on this profile, with your pseudonym.",
+    "preporuka_izmenjena": "edited",
+    "preporuka_prikazi_sve": "Show all ({n})",
+    "slika_uvecaj": "Enlarge picture",
+    "opis_vise": "Show more",
+    "opis_manje": "Show less",
+    "knjiga_otvori": "Open",
+    "knjiga_zatvori": "Close",
+    "oglasi_svi": "See all listings by this user ({n})",
+    "pozovi": "Call",
+    "pozovi_telefon": "Call by phone",
+    "pozovi_napomena": "If Viber or WhatsApp does not open, the app is not installed on this device.",
+    "razmena_nema": "No exchanges yet",
+    "nivo_donacije": "Level {n}",
+    "razmene_oznaka": "Exchanges",
+    "poslednja_poseta_oznaka": "Last visit",
+    "vreme_danas": "today",
+    "vreme_juce": "yesterday",
+    "vreme_dana": "{n} days ago",
+    "vreme_nedelja": "{n, plural, one {# week ago} other {# weeks ago}}",
+    "vreme_meseci": "{n, plural, one {# month ago} other {# months ago}}",
+    "vreme_godina": "more than a year ago"
   },
   "zrno": {
     "naslov": "ZRNO",
@@ -1438,7 +1463,7 @@
     },
     "privatnost": {
       "naslov": "Privacy Policy of the KOLO Platform",
-      "ver": "5.3.4"
+      "ver": "5.3.5"
     },
     "statut": {
       "naslov": "Statute of the KOLO Foundation",
@@ -1446,11 +1471,11 @@
     },
     "dpia": {
       "naslov": "Data Protection Impact Assessment (DPIA)",
-      "ver": "5.3.2"
+      "ver": "5.3.5"
     },
     "radnjeObrade": {
       "naslov": "Records of Processing Activities of Personal Data",
-      "ver": "5.3.4"
+      "ver": "5.3.5"
     },
     "rizici": {
       "naslov": "Risk Acceptance Statement",
@@ -1458,7 +1483,7 @@
     },
     "whitepaper": {
       "naslov": "KOLO Whitepaper",
-      "ver": "5.3.4"
+      "ver": "5.3.5"
     },
     "pravilnik": {
       "naslov": "KOLO System Rulebooks",
@@ -1485,17 +1510,17 @@
     "meta_uslovi_title": "Terms of Use · KOLO",
     "meta_uslovi_desc": "Terms of Use of the KOLO Platform, version 5.3.3",
     "meta_privatnost_title": "Privacy Policy · KOLO",
-    "meta_privatnost_desc": "Privacy Policy of the KOLO Platform, version 5.3.4",
+    "meta_privatnost_desc": "Privacy Policy of the KOLO Platform, version 5.3.5",
     "meta_statut_title": "Statute of the KOLO Foundation · KOLO",
     "meta_statut_desc": "Statute of the KOLO Foundation, version 4.1",
     "meta_dpia_title": "DPIA · KOLO",
-    "meta_dpia_desc": "Data Protection Impact Assessment, version 5.3.2",
+    "meta_dpia_desc": "Data Protection Impact Assessment, version 5.3.5",
     "meta_radnje_title": "Records of Processing Activities · KOLO",
-    "meta_radnje_desc": "Records of Processing Activities of Personal Data, version 5.3.4",
+    "meta_radnje_desc": "Records of Processing Activities of Personal Data, version 5.3.5",
     "meta_rizici_title": "Risk Acceptance Statement · KOLO",
     "meta_rizici_desc": "Risk acceptance statement for participation in the KOLO system, version 5.3.4",
     "meta_whitepaper_title": "Whitepaper · KOLO",
-    "meta_whitepaper_desc": "KOLO Whitepaper, version 5.3.4",
+    "meta_whitepaper_desc": "KOLO Whitepaper, version 5.3.5",
     "meta_pravilnik_title": "KOLO System Rulebooks · KOLO",
     "meta_pravilnik_desc": "Index of KOLO system rulebooks, version 5.3.3",
     "rb": {
@@ -2355,7 +2380,13 @@
     "cena_jedinica": "POEN",
     "naslov_mozda_trazis": "If you're looking for something, choose “Looking for” above.",
     "kategorije_dugme": "Categories",
-    "u_tvom_mestu": "in your place"
+    "u_tvom_mestu": "in your place",
+    "nema_ucitanih_naslov": "None of the loaded listings match",
+    "nema_ucitanih_opis": "There are more listings on the Marketplace. Press “Show more”.",
+    "pokazi_jos": "Show more",
+    "pokazi_jos_ucitava": "Loading…",
+    "pokazi_jos_greska": "The listings did not load. Try again.",
+    "filter_oglasivac": "Listings by <pseudonim></pseudonim>"
   },
   "pocetna": {
     "chat_ukloni_razlog": "Reason for removal (the author of the message will see it):",

@@ -986,7 +986,7 @@
     "greska_ucitavanja": "Greška pri učitavanju.",
     "profil_nije_pronadjen": "Profil nije pronađen.",
     "pristup_samo_verifikovani": "Ovaj profil ti nije dostupan.",
-    "clan_od": "Na platformi od",
+    "clan_od": "Korisnik od",
     "upisi_poen": "Prepiši POEN",
     "posalji_poruku": "Pošalji poruku",
     "poruka_samo_sa_oglasa": "Dok te nitko ne uvede u Kolo, razgovor pokrećeš sa stranice oglasa.",
@@ -1052,7 +1052,7 @@
     "prigovor_tip_vaucer": "Neizvršenje obveze iz vaučera",
     "prigovor_predmet_vaucer": "{opis} ({davalac}), vrijedi do {datum}",
     "preporuke": "Preporuke",
-    "preporuka_daj": "Preporučujem ga",
+    "preporuka_daj": "Preporuči",
     "preporuka_povuci": "Povuci preporuku",
     "preporuka_greska": "Preporuka nije spremljena. Pokušaj ponovno.",
     "prigovor_tip_roditeljstvo": "Odluka po prijavi da netko nije roditelj djeteta",
@@ -1067,7 +1067,32 @@
     "trx_vaucer_programa": "Vaučer programa",
     "trx_ispravka_vaucera_programa": "Ispravak evidencije, vaučer programa",
     "trx_otpis_nepreuzeto": "Otpis po preuzimanju nepreuzetih dijelova",
-    "podesavanja_oznaka": "Postavke"
+    "podesavanja_oznaka": "Postavke",
+    "preporuka_izmeni": "Moja preporuka",
+    "preporuka_tekst_oznaka": "Tekst preporuke",
+    "preporuka_tekst_placeholder": "Tekst (neobavezno)",
+    "preporuka_vidljivost": "Vidi se na ovom profilu, uz tvoj pseudonim.",
+    "preporuka_izmenjena": "izmijenjeno",
+    "preporuka_prikazi_sve": "Prikaži sve ({n})",
+    "slika_uvecaj": "Povećaj sliku",
+    "opis_vise": "Prikaži više",
+    "opis_manje": "Prikaži manje",
+    "knjiga_otvori": "Otvori",
+    "knjiga_zatvori": "Zatvori",
+    "oglasi_svi": "Pogledaj sve oglase ovog korisnika ({n})",
+    "pozovi": "Nazovi",
+    "pozovi_telefon": "Nazovi telefonom",
+    "pozovi_napomena": "Ako se Viber ili WhatsApp ne otvori, aplikacija nije instalirana na ovom uređaju.",
+    "razmena_nema": "Još nema razmjena",
+    "nivo_donacije": "Razina {n}",
+    "razmene_oznaka": "Razmjene",
+    "poslednja_poseta_oznaka": "Posljednji posjet",
+    "vreme_danas": "danas",
+    "vreme_juce": "jučer",
+    "vreme_dana": "prije {n} dana",
+    "vreme_nedelja": "{n, plural, one {prije # tjedan} few {prije # tjedna} other {prije # tjedana}}",
+    "vreme_meseci": "{n, plural, one {prije # mjesec} few {prije # mjeseca} other {prije # mjeseci}}",
+    "vreme_godina": "prije više od godinu dana"
   },
   "zrno": {
     "naslov": "ZRNO",
@@ -1438,7 +1463,7 @@
     },
     "privatnost": {
       "naslov": "Politika privatnosti KOLO platforme",
-      "ver": "5.3.4"
+      "ver": "5.3.5"
     },
     "statut": {
       "naslov": "Statut KOLO Zaklade",
@@ -1446,11 +1471,11 @@
     },
     "dpia": {
       "naslov": "DPIA. Procjena učinka na zaštitu osobnih podataka",
-      "ver": "5.3.2"
+      "ver": "5.3.5"
     },
     "radnjeObrade": {
       "naslov": "Registar radnji obrade osobnih podataka",
-      "ver": "5.3.4"
+      "ver": "5.3.5"
     },
     "rizici": {
       "naslov": "Izjava o prihvaćanju rizika",
@@ -1458,7 +1483,7 @@
     },
     "whitepaper": {
       "naslov": "KOLO Whitepaper",
-      "ver": "5.3.4"
+      "ver": "5.3.5"
     },
     "pravilnik": {
       "naslov": "Pravilnici KOLO sustava",
@@ -1485,17 +1510,17 @@
     "meta_uslovi_title": "Uvjeti korištenja · KOLO",
     "meta_uslovi_desc": "Uvjeti korištenja KOLO platforme, verzija 5.3.3",
     "meta_privatnost_title": "Politika privatnosti · KOLO",
-    "meta_privatnost_desc": "Politika privatnosti KOLO platforme, verzija 5.3.4",
+    "meta_privatnost_desc": "Politika privatnosti KOLO platforme, verzija 5.3.5",
     "meta_statut_title": "Statut KOLO Zaklade · KOLO",
     "meta_statut_desc": "Statut KOLO Zaklade, verzija 4.1",
     "meta_dpia_title": "DPIA · KOLO",
-    "meta_dpia_desc": "Procjena učinka na zaštitu osobnih podataka, verzija 5.3.2",
+    "meta_dpia_desc": "Procjena učinka na zaštitu osobnih podataka, verzija 5.3.5",
     "meta_radnje_title": "Registar radnji obrade · KOLO",
-    "meta_radnje_desc": "Registar radnji obrade osobnih podataka, verzija 5.3.4",
+    "meta_radnje_desc": "Registar radnji obrade osobnih podataka, verzija 5.3.5",
     "meta_rizici_title": "Izjava o prihvaćanju rizika · KOLO",
     "meta_rizici_desc": "Izjava o prihvaćanju rizika sudjelovanja u KOLO sustavu, verzija 5.3.4",
     "meta_whitepaper_title": "Whitepaper · KOLO",
-    "meta_whitepaper_desc": "KOLO Whitepaper, verzija 5.3.4",
+    "meta_whitepaper_desc": "KOLO Whitepaper, verzija 5.3.5",
     "meta_pravilnik_title": "Pravilnici KOLO sustava · KOLO",
     "meta_pravilnik_desc": "Indeks pravilnika KOLO sustava, verzija 5.3.3",
     "rb": {
@@ -2355,7 +2380,13 @@
     "u_tvom_mestu": "u tvom mjestu",
     "filteri": "Filteri",
     "fali_naslov": "Upiši naslov oglasa (najmanje 3 slova).",
-    "fali_kategorija": "Odaberi kategoriju oglasa."
+    "fali_kategorija": "Odaberi kategoriju oglasa.",
+    "nema_ucitanih_naslov": "Među učitanim oglasima nema ovakvih",
+    "nema_ucitanih_opis": "Na Pijaci ima još oglasa. Pritisni „Prikaži još”.",
+    "pokazi_jos": "Prikaži još",
+    "pokazi_jos_ucitava": "Učitavam…",
+    "pokazi_jos_greska": "Oglasi se nisu učitali. Pokušaj ponovno.",
+    "filter_oglasivac": "Oglasi korisnika <pseudonim></pseudonim>"
   },
   "pocetna": {
     "chat_ukloni_razlog": "Razlog uklanjanja (vidi ga autor poruke):",

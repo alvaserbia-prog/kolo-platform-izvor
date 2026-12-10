@@ -167,8 +167,10 @@ const PRAVILNICI: Record<string, { fajl: string; verzija: string }> = {
   "dokaz-stvarnosti": {
     // 5.3.2 — spisak za poziv: bez izjave o poverljivosti, zapis ko je otvorio poziv ostaje (O3);
     // ime i prezime na profilu (O5). Odluke vlasnika 08.12.2026.
-    fajl: "dokaz_stvarnosti_5_3_2.md",
-    verzija: "5.3.2",
+    // 5.3.5 — čl. 20: preporuka sa tekstom do 200 znakova, na profilu sa pseudonimom autora;
+    // tekst menja i preporuku povlači samo autor (odluka vlasnika 09.12.2026).
+    fajl: "dokaz_stvarnosti_5_3_5.md",
+    verzija: "5.3.5",
   },
   // 4.4.3 — obrazloženje koeficijenta evidencije (čl. 4) i definicija koeficijenta
   // bez jedinične formulacije „po jednom dinaru" (čl. 2).

@@ -102,15 +102,15 @@ A „Címzettek / adatfeldolgozók” és a „Harmadik országba történő tov
 
 **7. sz. adatkezelési tevékenység — Technikai adatok, naplók és látogatottságmérés**
 
-| **Az adatkezelés célja** | A platform biztonsága, a visszaélések megelőzése, a jogosulatlan hozzáférés felderítése, technikai támogatás és látogatottságmérés. |
+| **Az adatkezelés célja** | A platform biztonsága, a visszaélések megelőzése, a jogosulatlan hozzáférés felderítése, technikai támogatás, látogatottságmérés és az utolsó látogatás hozzávetőleges idejének megjelenítése a profilon. |
 | --- | --- |
 | **Az érintettek kategóriái** | Felhasználók és látogatók. |
 | **Az adatok kategóriái** | IP-cím, eszköz- és böngészőadatok, a hozzáférés ideje; a bejelentkezett felhasználók tevékenységi naplója (melyik oldalt nyitották meg és mikor); az adminisztratív cselekmények auditnaplója (ki végezte a cselekményt, melyik bejegyzésen és mikor); látogatottsági adatok. |
 | **Jogalap** | Jogos érdek (a ZZPL 12. cikk (1) bekezdés 6. pontja); a Google Analytics tekintetében: a látogató hozzájárulása (a ZZPL 12. cikk (1) bekezdés 1. pontja). |
-| **Címzettek / adatfeldolgozók** | Infrastruktúra; sütik nélküli mérés: Vercel Inc.; Google Analytics: Google Ireland Limited, illetve Google LLC. A naplókat csak az adminisztrátori csoport látja; a tevékenységi naplót csak a szuperadminisztrátor. |
+| **Címzettek / adatfeldolgozók** | Infrastruktúra; sütik nélküli mérés: Vercel Inc.; Google Analytics: Google Ireland Limited, illetve Google LLC. A naplókat csak az adminisztrátori csoport látja; a tevékenységi naplót csak a szuperadminisztrátor. Az utolsó látogatás hozzávetőleges idejét azok a felhasználók látják, akik a profilt teljes terjedelemben látják. |
 | **Harmadik országba történő továbbítás** | Google LLC, csak hozzájárulás alapján. |
 | **Megőrzési idő** | Technikai naplók, tevékenységi napló és auditnapló: 12 hónap; a tevékenységi napló a fiók megszüntetésével is törlődik. Látogatottsági adatok a Google-nél: 14 hónap. |
-| **Védelmi intézkedések** | A mérési süti hozzájárulás előtt nem kerül elhelyezésre; a Google az oldalak címét és a használati eseményeket álnév, fiókazonosító, összegek és programmegnevezés nélkül kapja meg, az adminisztrátori panel oldalai pedig kivételt képeznek; a sütik nélküli mérés nem követi a látogatót a webhelyek között; kiskorú fiók esetében események nem kerülnek elküldésre; a családi és utónév és a telefonszám nem kerül az auditnaplóba. |
+| **Védelmi intézkedések** | A mérési süti hozzájárulás előtt nem kerül elhelyezésre; a Google az oldalak címét és a használati eseményeket álnév, fiókazonosító, összegek és programmegnevezés nélkül kapja meg, az adminisztrátori panel oldalai pedig kivételt képeznek; a sütik nélküli mérés nem követi a látogatót a webhelyek között; kiskorú fiók esetében események nem kerülnek elküldésre; a családi és utónév és a telefonszám nem kerül az auditnaplóba; a profilon csak az utolsó látogatás hozzávetőleges ideje jelenik meg (napok, hetek, hónapok), soha nem a pontos idő vagy a megnyitott oldalak, kiskorú fióknál pedig nem jelenik meg. |
 
 **8. sz. adatkezelési tevékenység — Automatizált döntéshozatal**
 
@@ -294,15 +294,15 @@ A tevékenység megszűnt; a szám más tevékenységnek nem adható ki.
 
 **23. sz. adatkezelési tevékenység — Ajánlások**
 
-| **Az adatkezelés célja** | A kapott ajánlások számának megjelenítése és annak megakadályozása, hogy ugyanaz a Kolo-tag ugyanazt a felhasználót többször ajánlja (a valóságbizonyítékról szóló szabályzat 20. cikke). |
+| **Az adatkezelés célja** | A kapott ajánlások megjelenítése a profilon és annak megakadályozása, hogy ugyanaz a Kolo-tag ugyanazt a felhasználót többször ajánlja (a valóságbizonyítékról szóló szabályzat 20. cikke). |
 | --- | --- |
 | **Az érintettek kategóriái** | Az ajánlást adó nagykorú Kolo-tagok és alapítók, valamint az ajánlást kapó nagykorú felhasználók. |
-| **Az adatok kategóriái** | Az ajánló álneve, az ajánlott álneve és az időpont. Szöveg, értékelés és indokolás nélkül. |
+| **Az adatok kategóriái** | Az ajánló álneve, az ajánlott álneve, az ajánlás és utolsó módosításának időpontja, valamint az ajánlás szövege, ha az ajánló írt ilyet (legfeljebb 200 karakter). Értékelés nélkül. |
 | **Jogalap** | Szerződés teljesítése (a ZZPL 12. cikk (1) bekezdés 2. pontja). |
-| **Címzettek / adatfeldolgozók** | Infrastruktúra. Mások számára csak a szám jelenik meg; azt, hogy ki kit ajánlott, csak az ajánlást adó látja. |
+| **Címzettek / adatfeldolgozók** | Infrastruktúra. Az ajánlást az ajánló álnevével és a szöveggel az ajánlott és azok a felhasználók látják, akik a profilját teljes terjedelemben látják; a Kolo-jelölt csak a számot látja. |
 | **Harmadik országba történő továbbítás** | Csak a közös rendelkezések szerint. |
 | **Megőrzési idő** | Amíg az ajánlást vissza nem vonják; az ajánlást adó, illetve kapó jogállásának megszűnésével törlődik. |
-| **Védelmi intézkedések** | Csak a szám; páronként egy; kiskorú felhasználó nem ad és nem kap ajánlást; Kolo-vendég nem ad ajánlást. Az ajánlás nem hoz létre POEN-bejegyzést, és nem hat a jogállásra, a hozzáférésre és a hirdetések megjelenítésére. |
+| **Védelmi intézkedések** | Páronként egy; a szöveg legfeljebb 200 karakter, és csak az ajánló módosíthatja; a Kolo-jelölt csak a számot látja; kiskorú felhasználó nem ad és nem kap ajánlást; Kolo-vendég nem ad ajánlást. Az ajánlás nem hoz létre POEN-bejegyzést, és nem hat a jogállásra, a hozzáférésre és a hirdetések megjelenítésére. |
 
 **24. sz. adatkezelési tevékenység — Hívási lista és a többszörös fiókok megelőzése**
 

@@ -12,7 +12,6 @@ const TOGGLE_FIELDS = [
   "prikaziTelefon",
   "prikaziBilans",
   "prikaziZrno",
-  "prikaziRangDonacija",
   "prikaziOglase",
 ] as const;
 

@@ -382,7 +382,8 @@ export default async function Home() {
                         alt={oglas.title}
                         fill
                         sizes="(max-width: 640px) 100vw, (max-width: 768px) 50vw, 300px"
-                        className="object-cover group-hover:scale-105 transition-transform duration-300"
+                        ispuna
+                        className="group-hover:scale-105 transition-transform duration-300"
                         rezerva={
                           <div className="w-full h-full flex items-center justify-center text-4xl" aria-hidden="true">
                             {kategorijaEmoji(oglas.category)}

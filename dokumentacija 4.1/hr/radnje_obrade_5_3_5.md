@@ -102,15 +102,15 @@ U stupcima „Primatelji / izvršitelji obrade“ i „Prijenos u treću zemlju�
 
 **Radnja obrade br. 7 — Tehnički podaci, dnevnici i mjerenje posjećenosti**
 
-| **Svrha obrade** | Sigurnost platforme, sprječavanje zlouporaba, otkrivanje neovlaštenog pristupa, tehnička podrška i mjerenje posjećenosti. |
+| **Svrha obrade** | Sigurnost platforme, sprječavanje zlouporaba, otkrivanje neovlaštenog pristupa, tehnička podrška, mjerenje posjećenosti i prikaz približnog vremena posljednjeg posjeta na profilu. |
 | --- | --- |
 | **Kategorije osoba** | Korisnici i posjetitelji. |
 | **Kategorije podataka** | IP adresa, podaci o uređaju i pregledniku, vrijeme pristupa; dnevnik aktivnosti prijavljenih korisnika (koja je stranica otvorena i kada); revizijski dnevnik administrativnih radnji (tko je radnju izvršio, nad kojim zapisom i kada); podaci o posjećenosti. |
 | **Pravna osnova** | Legitimni interes (članak 12. stavak 1. točka 6. ZZPL-a); za Google Analytics: privola posjetitelja (članak 12. stavak 1. točka 1. ZZPL-a). |
-| **Primatelji / izvršitelji obrade** | Infrastruktura; mjerenje bez kolačića: Vercel Inc.; Google Analytics: Google Ireland Limited, odnosno Google LLC. Dnevnike vidi samo administratorski tim; dnevnik aktivnosti: samo superadministrator. |
+| **Primatelji / izvršitelji obrade** | Infrastruktura; mjerenje bez kolačića: Vercel Inc.; Google Analytics: Google Ireland Limited, odnosno Google LLC. Dnevnike vidi samo administratorski tim; dnevnik aktivnosti: samo superadministrator. Približno vrijeme posljednjeg posjeta vide korisnici koji profil vide u punom opsegu. |
 | **Prijenos u treću zemlju** | Google LLC, samo po privoli. |
 | **Rok čuvanja** | Tehnički zapisnici, dnevnik aktivnosti i revizijski dnevnik: 12 mjeseci; dnevnik aktivnosti briše se i gašenjem računa. Podaci o posjećenosti kod Googlea: 14 mjeseci. |
-| **Mjere zaštite** | Kolačić za mjerenje ne postavlja se prije privole; Googleu se šalju adrese stranica i događaji korištenja bez pseudonima, identifikatora računa, iznosa i naziva programa, a stranice administratorskog panela izuzimaju se; mjerenje bez kolačića ne prati posjetitelja između web-mjesta; za maloljetni račun događaji se ne šalju; ime i prezime i broj telefona ne upisuju se u revizijski dnevnik. |
+| **Mjere zaštite** | Kolačić za mjerenje ne postavlja se prije privole; Googleu se šalju adrese stranica i događaji korištenja bez pseudonima, identifikatora računa, iznosa i naziva programa, a stranice administratorskog panela izuzimaju se; mjerenje bez kolačića ne prati posjetitelja između web-mjesta; za maloljetni račun događaji se ne šalju; ime i prezime i broj telefona ne upisuju se u revizijski dnevnik; na profilu se prikazuje samo približno vrijeme posljednjeg posjeta (dani, tjedni, mjeseci), nikad točno vrijeme ni otvorene stranice, a za maloljetni račun ne prikazuje se. |
 
 **Radnja obrade br. 8 — Automatizirano odlučivanje**
 
@@ -294,15 +294,15 @@ Radnja je prestala; broj se ne dodjeljuje drugoj radnji.
 
 **Radnja obrade br. 23 — Preporuke**
 
-| **Svrha obrade** | Prikaz broja primljenih preporuka i sprječavanje da isti član Kola istog korisnika preporuči više puta (članak 20. Pravilnika o dokazu stvarnosti). |
+| **Svrha obrade** | Prikaz primljenih preporuka na profilu i sprječavanje da isti član Kola istog korisnika preporuči više puta (članak 20. Pravilnika o dokazu stvarnosti). |
 | --- | --- |
 | **Kategorije osoba** | Punoljetni članovi Kola i osnivači koji daju preporuku i punoljetni korisnici koji je primaju. |
-| **Kategorije podataka** | Pseudonim onoga tko preporučuje, pseudonim preporučenog i vrijeme. Bez teksta, ocjene i obrazloženja. |
+| **Kategorije podataka** | Pseudonim onoga tko preporučuje, pseudonim preporučenog, vrijeme davanja i posljednje izmjene i tekst preporuke, ako ga je onaj tko preporučuje napisao (najviše 200 znakova). Bez ocjene. |
 | **Pravna osnova** | Izvršenje ugovora (članak 12. stavak 1. točka 2. ZZPL-a). |
-| **Primatelji / izvršitelji obrade** | Infrastruktura. Drugima se prikazuje samo broj; tko je koga preporučio vidi samo onaj tko je preporuku dao. |
+| **Primatelji / izvršitelji obrade** | Infrastruktura. Preporuku s pseudonimom onoga tko ju je dao i tekstom vide preporučeni i korisnici koji njegov profil vide u punom opsegu; kandidat Kola vidi samo broj. |
 | **Prijenos u treću zemlju** | Samo po zajedničkim odredbama. |
 | **Rok čuvanja** | Dok se preporuka ne povuče; briše se prestankom statusa onoga tko ju je dao, odnosno primio. |
-| **Mjere zaštite** | Samo broj; jedna po paru; maloljetni korisnik je ne daje i ne prima; gost Kola je ne daje. Preporuka ne proizvodi zapis POEN-a i ne utječe na status, pristup ni prikaz oglasa. |
+| **Mjere zaštite** | Jedna po paru; tekst najviše 200 znakova, mijenja ga samo onaj tko je preporuku dao; kandidat Kola vidi samo broj; maloljetni korisnik je ne daje i ne prima; gost Kola je ne daje. Preporuka ne proizvodi zapis POEN-a i ne utječe na status, pristup ni prikaz oglasa. |
 
 **Radnja obrade br. 24 — Popis za poziv i sprječavanje višestrukih računa**
 

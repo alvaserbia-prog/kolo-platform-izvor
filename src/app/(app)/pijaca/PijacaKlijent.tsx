@@ -55,6 +55,12 @@ interface Listing {
 
 interface Props {
   listings: Listing[];
+  /** Server ima još oglasa posle prve strane (dugme „Pokaži još"). */
+  imaJos?: boolean;
+  /** Pijaca u ime jednog gazdinstva — ista vrednost ide i uz naredne strane. */
+  gazdinstvoId?: string | null;
+  /** Oglasi jednog korisnika (`?oglasivac=`, sa profila) — ide i uz naredne strane. */
+  oglasivacId?: string | null;
   isVerified: boolean;
   // Da li je posetilac prijavljen. Bez ovoga je dugme na kartici nudilo
   // verifikaciju i onome ko još nema nalog — korak koji ne može ni da počne.
@@ -85,7 +91,10 @@ interface Props {
 }
 
 export default function PijacaKlijent({
-  listings,
+  listings: prvaStrana,
+  imaJos: imaJosNaPocetku = false,
+  gazdinstvoId = null,
+  oglasivacId = null,
   isVerified,
   prijavljen = true,
   imaOglas = false,
@@ -99,6 +108,40 @@ export default function PijacaKlijent({
 }: Props) {
   const t = useTranslations("pijaca");
   const router = useRouter();
+  // „Pokaži još": naredne strane se dopisuju na prvu, a svi filteri i brojači rade
+  // nad celim učitanim spiskom. Server bira oglase istim upitom kao za prvu stranu
+  // (`GET /api/pijaca/jos`, `ucitajOglasePijace`).
+  const [listings, setListings] = useState<Listing[]>(prvaStrana);
+  const [imaJos, setImaJos] = useState(imaJosNaPocetku);
+  const [ucitavaJos, setUcitavaJos] = useState(false);
+  const [greskaJos, setGreskaJos] = useState(false);
+  const pokaziJos = useCallback(async () => {
+    const poslednji = listings[listings.length - 1];
+    if (!poslednji || ucitavaJos) return;
+    setUcitavaJos(true);
+    setGreskaJos(false);
+    try {
+      const upit = new URLSearchParams({ posle: poslednji.id });
+      if (gazdinstvoId) upit.set("gazdinstvo", gazdinstvoId);
+      if (oglasivacId) upit.set("oglasivac", oglasivacId);
+      const res = await fetch(`/api/pijaca/jos?${upit}`);
+      if (!res.ok) throw new Error();
+      const data: { oglasi: Listing[]; imaJos: boolean; iznova?: boolean } = await res.json();
+      if (data.iznova) {
+        router.refresh();
+        return;
+      }
+      setListings((pre) => {
+        const vec = new Set(pre.map((l) => l.id));
+        return [...pre, ...data.oglasi.filter((l) => !vec.has(l.id))];
+      });
+      setImaJos(data.imaJos);
+    } catch {
+      setGreskaJos(true);
+    } finally {
+      setUcitavaJos(false);
+    }
+  }, [listings, ucitavaJos, gazdinstvoId, oglasivacId, router]);
   // Filteri žive u adresi (vidi `useStanjeUAdresi`): „nazad" sa oglasa vraća
   // isti izbor — tab, pretragu, sort, cenu i mesta — a ne celu Pijacu iznova.
   const [tipIzAdrese, postaviTip] = useStanjeUAdresi("tip", "PONUDA");
@@ -281,8 +324,8 @@ export default function PijacaKlijent({
           vrednost={tipPrikaza}
           onPromena={setTipPrikaza}
           opcije={[
-            { vrednost: "PONUDA" as const, oznaka: <>{t("tab_ponude")} <span className="font-normal">({brojPonuda})</span></> },
-            { vrednost: "POTRAZNJA" as const, oznaka: <>{t("tab_potraznja")} <span className="font-normal">({brojPotraznja})</span></> },
+            { vrednost: "PONUDA" as const, oznaka: <>{t("tab_ponude")} <span className="font-normal">({brojPonuda}{imaJos ? "+" : ""})</span></> },
+            { vrednost: "POTRAZNJA" as const, oznaka: <>{t("tab_potraznja")} <span className="font-normal">({brojPotraznja}{imaJos ? "+" : ""})</span></> },
           ]}
         />
 
@@ -498,14 +541,20 @@ export default function PijacaKlijent({
               </svg>
             }
             naslov={
-              (jePotraznja ? brojPotraznja : brojPonuda) === 0
-                ? t(jePotraznja ? "nema_potraznja_naslov" : "nema_oglasa_naslov")
-                : t("nema_rezultata_naslov")
+              // Dok server ima još oglasa, prazan izbor ne sme da kaže „još nema
+              // potražnje": stariji oglasi postoje, samo nisu učitani.
+              imaJos
+                ? t("nema_ucitanih_naslov")
+                : (jePotraznja ? brojPotraznja : brojPonuda) === 0
+                  ? t(jePotraznja ? "nema_potraznja_naslov" : "nema_oglasa_naslov")
+                  : t("nema_rezultata_naslov")
             }
             opis={
-              (jePotraznja ? brojPotraznja : brojPonuda) === 0
-                ? t(jePotraznja ? "nema_potraznja_opis" : "nema_oglasa_opis")
-                : t("nema_rezultata_opis")
+              imaJos
+                ? t("nema_ucitanih_opis")
+                : (jePotraznja ? brojPotraznja : brojPonuda) === 0
+                  ? t(jePotraznja ? "nema_potraznja_opis" : "nema_oglasa_opis")
+                  : t("nema_rezultata_opis")
             }
           />
         </div>
@@ -528,6 +577,20 @@ export default function PijacaKlijent({
               udaljenost={izracunajUdaljenost(refKoord, mestaOglasa(l))}
             />
           ))}
+        </div>
+      )}
+
+      {imaJos && (
+        <div className="flex flex-col items-center gap-2">
+          <button
+            type="button"
+            onClick={pokaziJos}
+            disabled={ucitavaJos}
+            className={klaseDugmeta({ varijanta: "sekundarno" })}
+          >
+            {ucitavaJos ? t("pokazi_jos_ucitava") : t("pokazi_jos")}
+          </button>
+          {greskaJos && <p className="text-sm text-kolo-muted">{t("pokazi_jos_greska")}</p>}
         </div>
       )}
     </div>
@@ -586,7 +649,7 @@ const OglasKartica = memo(function OglasKartica({
   return (
     <div className={`${klaseKartice({ padding: "nema" })} overflow-hidden flex flex-col`}>
       {/* Slika ili placeholder — ceo blok vodi na oglas */}
-      <Link href={`/pijaca/${oglas.id}`} className="relative w-full h-[180px] bg-kolo-bg flex items-center justify-center">
+      <Link href={`/pijaca/${oglas.id}`} className="relative w-full h-[180px] overflow-hidden bg-kolo-bg flex items-center justify-center">
         {oglas.slike > 0 ? (
           // `unoptimized` UKLONJEN: Next sad servira sliku u pravoj veličini (WebP/AVIF),
           // ne original ~1600px za okvir od 180px — glavni krivac za LCP 8.8s na mobilnom.
@@ -597,7 +660,7 @@ const OglasKartica = memo(function OglasKartica({
             alt={oglas.title}
             fill
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 400px"
-            className="object-cover"
+            ispuna
             priority={prioritet}
             rezerva={<span className="text-4xl" aria-hidden="true">{kategorijaEmoji(oglas.category)}</span>}
           />

@@ -310,14 +310,19 @@ export async function GET() {
       },
       orderBy: { createdAt: "desc" },
     }),
-    // Registar radnji obrade br. 23 — preporuke: koga je korisnik preporučio i
-    // koliko je preporuka primio. Ko je njega preporučio ne ulazi ni ovde (Politika čl. 18).
+    // Registar radnji obrade br. 23 — preporuke: koga je korisnik preporučio i koje je
+    // primio, sa tekstom. Od seta 5.3.5 autor preporuke se prikazuje na profilu, pa ide i
+    // u izvoz (Politika čl. 18).
     prisma.preporuka.findMany({
       where: { odId: userId },
-      select: { createdAt: true, za: { select: { pseudonim: true } } },
+      select: { createdAt: true, izmenjenAt: true, tekst: true, za: { select: { pseudonim: true } } },
       orderBy: { createdAt: "desc" },
     }),
-    prisma.preporuka.count({ where: { zaId: userId } }),
+    prisma.preporuka.findMany({
+      where: { zaId: userId },
+      select: { createdAt: true, izmenjenAt: true, tekst: true, od: { select: { pseudonim: true } } },
+      orderBy: { createdAt: "desc" },
+    }),
     // Spisak za poziv (radnja br. 24, set 4.8.2), dok je korisnik na njemu: osnov,
     // podaci iz zahteva, broj i snimljen pristanak. 🔴 Zapis o tome ko je podatke
     // otvorio (`ZapisOtvaranjaPoziva`) se kroz Platformu NE izvozi (dokaz stvarnosti čl. 10
@@ -459,8 +464,8 @@ export async function GET() {
     },
     imeIPrezime: identitet,
     preporuke: {
-      date: preporukeDate.map((p) => ({ pseudonim: p.za.pseudonim, datum: p.createdAt })),
-      brojPrimljenih: preporukaPrimljeno,
+      date: preporukeDate.map((p) => ({ pseudonim: p.za.pseudonim, tekst: p.tekst, datum: p.createdAt, izmenjenAt: p.izmenjenAt })),
+      primljene: preporukaPrimljeno.map((p) => ({ pseudonim: p.od.pseudonim, tekst: p.tekst, datum: p.createdAt, izmenjenAt: p.izmenjenAt })),
     },
     zahtevZaRazgovor,
     kutijaZelja,

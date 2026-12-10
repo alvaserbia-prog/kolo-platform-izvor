@@ -118,11 +118,11 @@
 
 (1) A Platform biztonsága érdekében az infrastruktúra szintjén rögzítik az IP-címet, az eszközre és a böngészőre vonatkozó adatokat és a hozzáférés időpontját.
 
-(2) Bejelentkezett felhasználó esetében a Platform a tevékenységi naplóban rögzíti, mely oldalakat nyitotta meg és mikor. Be nem jelentkezett látogató esetében tevékenységi naplót nem vezetnek. A tevékenységi napló kizárólag az Alapítvány szuperadminisztrátora számára hozzáférhető.
+(2) Bejelentkezett felhasználó esetében a Platform a tevékenységi naplóban rögzíti, mely oldalakat nyitotta meg és mikor. Be nem jelentkezett látogató esetében tevékenységi naplót nem vezetnek. A tevékenységi napló kizárólag az Alapítvány szuperadminisztrátora számára hozzáférhető. Azoknak a felhasználóknak, akik az Ön profilját teljes terjedelemben látják, csak az Ön utolsó platformlátogatásának hozzávetőleges ideje jelenik meg (például „ma”, „3 napja”, „2 hete”), hogy a Kolo tagjai tudják, ki aktív; a pontos idő és a megnyitott oldalak nem jelennek meg, kiskorú felhasználónál pedig semmi sem jelenik meg.
 
 (3) Az adminisztrátori csoportnak a felhasználók adatain végzett műveleteit az auditnaplóban rögzítik: ki hajtotta végre a műveletet, mikor és melyiket. Az auditnapló kizárólag az Alapítvány adminisztrátori csoportja számára hozzáférhető.
 
-(4) Az adatkezelés célja: a Platform biztonsága, a visszaélések megelőzése, a jogosulatlan hozzáférés észlelése és technikai támogatás.
+(4) Az adatkezelés célja: a Platform biztonsága, a visszaélések megelőzése, a jogosulatlan hozzáférés észlelése, technikai támogatás és az utolsó látogatás hozzávetőleges idejének megjelenítése a profilon.
 
 (5) Jogalap: az Alapítvány jogos érdeke (ZZPL 12. cikk (1) bekezdés 6. pont). Ezen adatkezelés ellen tiltakozhat (43. cikk).
 
@@ -266,13 +266,13 @@
 
 ### 18. cikk — Ajánlások
 
-(1) A Kolo-tag, illetve az alapító ajánlhat más nagykorú felhasználót (a valóságbizonyítékról szóló szabályzat 20. cikke). Azt kezeljük, ki kit és mikor ajánlott; az ajánlás nem tartalmaz szöveget, értékelést vagy indokolást.
+(1) A Kolo-tag, illetve az alapító ajánlhat más nagykorú felhasználót (a valóságbizonyítékról szóló szabályzat 20. cikke). Azt kezeljük, ki kit és mikor ajánlott, valamint az ajánlás szövegét, ha az ajánló írt ilyet (legfeljebb 200 karakter); az ajánlás nem tartalmaz értékelést.
 
-(2) A profilon csak a kapott ajánlások száma jelenik meg. Az, hogy ki ajánlotta Önt, senki számára nem jelenik meg, Önnek sem. Azt, hogy Ön kit ajánlott, csak Ön látja, az adott felhasználó profilján, hogy ajánlását visszavonhassa.
+(2) Az Ön profilján megjelenik a kapott ajánlások száma, valamint mindegyiknél az ajánló álneve, az ajánlás szövege és dátuma. Az ajánlásokat Ön és azok a felhasználók látják, akik az Ön profilját teljes terjedelemben látják; a Kolo-jelölt csak a számot látja. Az Ön által adott ajánlás ugyanígy jelenik meg annak profilján, akit ajánlott, az Ön álnevével; a szöveget módosíthatja, az ajánlást visszavonhatja.
 
 (3) Az ajánlás nem hat az Ön jogállására, a funkciókhoz való hozzáférésére és hirdetései megjelenítésére, és annak alapján Önről semmilyen döntés nem születik.
 
-(4) Az adatkezelés célja: az ajánlások számának megjelenítése és annak megakadályozása, hogy ugyanaz a felhasználó ugyanazt a felhasználót többször ajánlja. Jogalap: szerződés teljesítése (ZZPL 12. cikk (1) bekezdés 2. pont).
+(4) Az adatkezelés célja: az ajánlások megjelenítése a profilon és annak megakadályozása, hogy ugyanaz a felhasználó ugyanazt a felhasználót többször ajánlja. Jogalap: szerződés teljesítése (ZZPL 12. cikk (1) bekezdés 2. pont).
 
 (5) Az ajánlást addig őrizzük meg, amíg az ajánlást adó vissza nem vonja, és az ajánlást adó, illetve az azt kapó jogállásának megszűnésével törlődik.
 

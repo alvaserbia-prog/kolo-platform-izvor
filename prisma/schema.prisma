@@ -1194,6 +1194,7 @@ model UserPodaci {
   prikaziTelefon      Boolean @default(false)
   prikaziBilans       Boolean @default(true)
   prikaziZrno         Boolean @default(true)
+  /// Ne čita se: rang donacija se na profilu prikazuje uvek, bez prekidača (odluka vlasnika 10.12.2026).
   prikaziRangDonacija Boolean @default(true)
   prikaziOglase       Boolean @default(true)
 }
@@ -1744,17 +1745,22 @@ model ProgramPotvrda {
   @@index([verifikatorId, status])
 }
 
-/// Preporuka člana (dokaz stvarnosti čl. 20, Registar radnja br. 23, set 4.8.0).
-/// Jedan red po paru; nosi samo ko je koga preporučio i kada — bez teksta i ocene.
-/// Drugima se prikazuje samo BROJ; ko je preporučio ne vidi niko osim onoga ko je
-/// preporuku dao. Preporuka ne proizvodi POEN i ne utiče na pristup.
+/// Preporuka člana (dokaz stvarnosti čl. 20, Registar radnja br. 23; set 4.8.0, tekst set 5.3.5).
+/// Jedan red po paru: ko je koga preporučio, kada i, po volji onoga ko preporučuje,
+/// kratak tekst (najviše `PREPORUKA_TEKST_MAX` znakova). Od seta 5.3.5 (odluka vlasnika
+/// 09.12.2026) preporuka se na profilu prikazuje sa pseudonimom autora i tekstom; autor
+/// tekst menja ili preporuku povlači. Preporuka ne proizvodi POEN i ne utiče na pristup.
 model Preporuka {
-  id        String   @id @default(uuid())
-  odId      String
-  od        User     @relation("PreporukaOd", fields: [odId], references: [id], onDelete: Cascade)
-  zaId      String
-  za        User     @relation("PreporukaZa", fields: [zaId], references: [id], onDelete: Cascade)
-  createdAt DateTime @default(now())
+  id         String    @id @default(uuid())
+  odId       String
+  od         User      @relation("PreporukaOd", fields: [odId], references: [id], onDelete: Cascade)
+  zaId       String
+  za         User      @relation("PreporukaZa", fields: [zaId], references: [id], onDelete: Cascade)
+  /// Tekst preporuke (opciono, najviše 200 znakova). Zatečene preporuke ostaju bez teksta.
+  tekst      String?   @db.VarChar(200)
+  /// Poslednja izmena teksta; `null` dok autor tekst ne izmeni.
+  izmenjenAt DateTime?
+  createdAt  DateTime  @default(now())
 
   @@unique([odId, zaId])
   @@index([zaId])

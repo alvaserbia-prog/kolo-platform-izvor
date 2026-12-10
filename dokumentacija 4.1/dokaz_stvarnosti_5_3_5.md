@@ -262,11 +262,11 @@
 
 (1) Punoletni član Kola, kao i osnivač, može preporučiti drugog punoletnog korisnika. Gost Kola i maloletni korisnik ne daju preporuke. Preporuka se daje na profilu korisnika, kada je taj profil dostupan onome ko preporučuje. Niko ne može preporučiti sebe.
 
-(2) Jedan korisnik može drugog preporučiti jednom. Preporuka se može povući u svakom trenutku.
+(2) Jedan korisnik može drugog preporučiti jednom. Uz preporuku može napisati tekst od najviše 200 znakova. Tekst menja i preporuku povlači samo onaj ko ju je dao, u svakom trenutku.
 
-(3) Na profilu korisnika prikazuje se isključivo broj preporuka koje je primio. Ko je korisnika preporučio ne prikazuje se nikome: ni korisniku koji je preporuku primio, ni drugim korisnicima.
+(3) Na profilu korisnika prikazuju se broj preporuka koje je primio i, za svaku preporuku, pseudonim onoga ko ju je dao, njen tekst i datum. Preporuke sa pseudonimom i tekstom vide korisnik koji ih je primio i korisnici koji njegov profil vide u punom obimu; kandidat Kola vidi samo broj preporuka (član 16 Uslova korišćenja).
 
-(4) Preporuka je lično mišljenje onoga ko je daje. Preporuka nije verifikacija i ne zamenjuje je. Ne evidentira se kao doprinos, ne proizvodi zapis POEN-a i ne utiče na status korisnika, pristup funkcijama platforme, verifikaciju ni prikaz oglasa. Fondacija preporuke ne proverava i ne jemči za korisnika koga je neko preporučio.
+(4) Preporuka je lično mišljenje onoga ko je daje. Preporuka nije verifikacija i ne zamenjuje je. Ne evidentira se kao doprinos, ne proizvodi zapis POEN-a i ne utiče na status korisnika, pristup funkcijama platforme, verifikaciju ni prikaz oglasa. Fondacija preporuke ne proverava i ne jemči za korisnika koga je neko preporučio. Za tekst preporuke odgovara onaj ko ga je napisao.
 
 (5) Prestankom statusa korisnika brišu se preporuke koje je dao i preporuke koje je primio.
 

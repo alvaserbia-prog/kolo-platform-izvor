@@ -88,7 +88,6 @@ export default async function ProfilPage() {
         prikaziTelefon: user.podaci?.prikaziTelefon ?? false,
         prikaziBilans: user.podaci?.prikaziBilans ?? true,
         prikaziZrno: user.podaci?.prikaziZrno ?? true,
-        prikaziRangDonacija: user.podaci?.prikaziRangDonacija ?? true,
         prikaziOglase: user.podaci?.prikaziOglase ?? true,
         emailObavestenja: user.emailObavestenja,
       }}

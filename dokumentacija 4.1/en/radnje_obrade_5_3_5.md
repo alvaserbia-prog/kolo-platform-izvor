@@ -102,15 +102,15 @@ The columns "Recipients / processors" and "Transfer to a third country" state on
 
 **Processing activity no. 7 — Technical data, logs and audience measurement**
 
-| **Purpose of processing** | Security of the platform, prevention of abuse, detection of unauthorised access, technical support and audience measurement. |
+| **Purpose of processing** | Security of the platform, prevention of abuse, detection of unauthorised access, technical support, audience measurement and displaying the approximate time of the last visit on the profile. |
 | --- | --- |
 | **Categories of data subjects** | Users and visitors. |
 | **Categories of data** | IP address, device and browser data, time of access; activity log of signed-in users (which page was opened and when); audit log of administrative actions (who performed the action, on which record and when); audience data. |
 | **Legal basis** | Legitimate interest (Article 12 paragraph 1 point 6 of the LPDP); for Google Analytics: the visitor's consent (Article 12 paragraph 1 point 1 of the LPDP). |
-| **Recipients / processors** | Infrastructure; cookieless measurement: Vercel Inc.; Google Analytics: Google Ireland Limited, or Google LLC. Logs are seen only by the administrator team; the activity log: only by the superadministrator. |
+| **Recipients / processors** | Infrastructure; cookieless measurement: Vercel Inc.; Google Analytics: Google Ireland Limited, or Google LLC. Logs are seen only by the administrator team; the activity log: only by the superadministrator. The approximate time of the last visit is seen by users who see the profile to the full extent. |
 | **Transfer to a third country** | Google LLC, only upon consent. |
 | **Retention period** | Technical logs, the activity log and the audit log: 12 months; the activity log is also deleted upon closure of the account. Audience data with Google: 14 months. |
-| **Protection measures** | The measurement cookie is not set before consent; page addresses and usage events are sent to Google without pseudonym, account identifier, amounts and programme names, and the pages of the administrator panel are excluded; cookieless measurement does not track the visitor across sites; for a minor's account no events are sent; the name and surname and telephone number are not written into the audit log. |
+| **Protection measures** | The measurement cookie is not set before consent; page addresses and usage events are sent to Google without pseudonym, account identifier, amounts and programme names, and the pages of the administrator panel are excluded; cookieless measurement does not track the visitor across sites; for a minor's account no events are sent; the name and surname and telephone number are not written into the audit log; the profile shows only the approximate time of the last visit (days, weeks, months), never the exact time or the pages opened, and nothing is shown for a minor's account. |
 
 **Processing activity no. 8 — Automated decision-making**
 
@@ -294,15 +294,15 @@ The activity has terminated; the number is not assigned to another activity.
 
 **Processing activity no. 23 — Recommendations**
 
-| **Purpose of processing** | Display of the number of recommendations received and preventing the same Kolo member from recommending the same user more than once (Article 20 of the Rulebook on Proof of Reality). |
+| **Purpose of processing** | Display of the recommendations received on the profile and preventing the same Kolo member from recommending the same user more than once (Article 20 of the Rulebook on Proof of Reality). |
 | --- | --- |
 | **Categories of data subjects** | Adult Kolo members and founders who give a recommendation and adult users who receive it. |
-| **Categories of data** | The pseudonym of the person recommending, the pseudonym of the person recommended and the time. Without text, rating and statement of reasons. |
+| **Categories of data** | The pseudonym of the person recommending, the pseudonym of the person recommended, the time it was given and last changed, and the text of the recommendation, if the person recommending has written one (no more than 200 characters). Without rating. |
 | **Legal basis** | Execution of a contract (Article 12 paragraph 1 point 2 of the LPDP). |
-| **Recipients / processors** | Infrastructure. Others are shown only the number; who recommended whom is seen only by the person who gave the recommendation. |
+| **Recipients / processors** | Infrastructure. The recommendation with the pseudonym of the person who gave it and the text is seen by the person recommended and by users who see that person's profile to the full extent; a Kolo candidate sees only the number. |
 | **Transfer to a third country** | Only under the common provisions. |
 | **Retention period** | Until the recommendation is withdrawn; it is deleted upon termination of the status of the person who gave or received it. |
-| **Protection measures** | Only the number; one per pair; a minor user neither gives nor receives it; a Kolo guest does not give it. A recommendation produces no POEN record and does not affect status, access or the display of listings. |
+| **Protection measures** | One per pair; text no longer than 200 characters, changed only by the person who gave the recommendation; a Kolo candidate sees only the number; a minor user neither gives nor receives it; a Kolo guest does not give it. A recommendation produces no POEN record and does not affect status, access or the display of listings. |
 
 **Processing activity no. 24 — Call list and prevention of multiple accounts**
 

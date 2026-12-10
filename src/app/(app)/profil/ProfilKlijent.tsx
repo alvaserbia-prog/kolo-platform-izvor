@@ -51,7 +51,6 @@ interface ProfilProps {
     prikaziTelefon: boolean;
     prikaziBilans: boolean;
     prikaziZrno: boolean;
-    prikaziRangDonacija: boolean;
     prikaziOglase: boolean;
     emailObavestenja: boolean;
   };
@@ -168,7 +167,6 @@ export default function ProfilKlijent({ user, praceneKategorije, maloletan = fal
     prikaziTelefon: user.prikaziTelefon,
     prikaziBilans: user.prikaziBilans,
     prikaziZrno: user.prikaziZrno,
-    prikaziRangDonacija: user.prikaziRangDonacija,
     prikaziOglase: user.prikaziOglase,
   });
   const [toggleLoading, setToggleLoading] = useState<string | null>(null);
@@ -295,7 +293,9 @@ export default function ProfilKlijent({ user, praceneKategorije, maloletan = fal
     setAvatarLoading(true);
     setAvatarError("");
 
-    const size = 256;
+    // 512 px (ranije 256): slika se na profilu otvara uvećana (09.12.2026). JPEG 0,82 je
+    // ~40–70 KB, ispod granice rute od 150.000 znakova base64.
+    const size = 512;
     const canvas = document.createElement("canvas");
     canvas.width = size;
     canvas.height = size;
@@ -307,7 +307,12 @@ export default function ProfilKlijent({ user, praceneKategorije, maloletan = fal
     const cy = circleCenter.y / scale;
     ctx.drawImage(cropImgRef.current, cx - r, cy - r, r * 2, r * 2, 0, 0, size, size);
 
-    const base64 = canvas.toDataURL("image/jpeg", 0.82);
+    // Detaljna fotografija od 512 px ume da pređe granicu rute; tada se kvalitet spušta.
+    let base64 = canvas.toDataURL("image/jpeg", 0.82);
+    for (const q of [0.7, 0.6, 0.5]) {
+      if (base64.length <= 140_000) break;
+      base64 = canvas.toDataURL("image/jpeg", q);
+    }
     URL.revokeObjectURL(cropSrc);
     setCropSrc(null);
 

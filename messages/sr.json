@@ -986,7 +986,7 @@
     "greska_ucitavanja": "Greška pri učitavanju.",
     "profil_nije_pronadjen": "Profil nije pronađen.",
     "pristup_samo_verifikovani": "Ovaj profil ti nije dostupan.",
-    "clan_od": "Na platformi od",
+    "clan_od": "Korisnik od",
     "upisi_poen": "Prepiši POEN",
     "posalji_poruku": "Pošalji poruku",
     "poruka_samo_sa_oglasa": "Dok te niko ne uvede u Kolo, razgovor pokrećeš sa stranice oglasa.",
@@ -1052,9 +1052,34 @@
     "prigovor_tip_vaucer": "Neizvršenje obaveze iz vaučera",
     "prigovor_predmet_vaucer": "{opis} ({davalac}), važi do {datum}",
     "preporuke": "Preporuke",
-    "preporuka_daj": "Preporučujem ga",
+    "preporuka_daj": "Preporuči",
     "preporuka_povuci": "Povuci preporuku",
     "preporuka_greska": "Preporuka nije sačuvana. Pokušaj ponovo.",
+    "preporuka_izmeni": "Moja preporuka",
+    "preporuka_tekst_oznaka": "Tekst preporuke",
+    "preporuka_tekst_placeholder": "Tekst (opciono)",
+    "preporuka_vidljivost": "Vidi se na ovom profilu, uz tvoj pseudonim.",
+    "preporuka_izmenjena": "izmenjeno",
+    "preporuka_prikazi_sve": "Prikaži sve ({n})",
+    "slika_uvecaj": "Uvećaj sliku",
+    "opis_vise": "Prikaži više",
+    "opis_manje": "Prikaži manje",
+    "knjiga_otvori": "Otvori",
+    "knjiga_zatvori": "Zatvori",
+    "oglasi_svi": "Pogledaj sve oglase ovog korisnika ({n})",
+    "pozovi": "Pozovi",
+    "pozovi_telefon": "Pozovi telefonom",
+    "pozovi_napomena": "Ako se Viber ili WhatsApp ne otvori, aplikacija nije instalirana na ovom uređaju.",
+    "razmena_nema": "Još nema razmena",
+    "nivo_donacije": "Nivo {n}",
+    "razmene_oznaka": "Razmene",
+    "poslednja_poseta_oznaka": "Poslednja poseta",
+    "vreme_danas": "danas",
+    "vreme_juce": "juče",
+    "vreme_dana": "pre {n} dana",
+    "vreme_nedelja": "{n, plural, one {pre # nedelju} few {pre # nedelje} other {pre # nedelja}}",
+    "vreme_meseci": "{n, plural, one {pre # mesec} few {pre # meseca} other {pre # meseci}}",
+    "vreme_godina": "pre više od godinu dana",
     "prigovor_tip_roditeljstvo": "Odluka po prijavi da neko nije roditelj deteta",
     "prigovor_tip_gazdinstvo": "Gazdinstvo: prijava, pristupanje, prestanak ili otpis",
     "prigovor_tip_visestruki": "Utvrđenje višestrukog naloga",
@@ -1438,7 +1463,7 @@
     },
     "privatnost": {
       "naslov": "Politika privatnosti KOLO platforme",
-      "ver": "5.3.4"
+      "ver": "5.3.5"
     },
     "statut": {
       "naslov": "Statut KOLO Fondacije",
@@ -1446,11 +1471,11 @@
     },
     "dpia": {
       "naslov": "DPIA. Procena uticaja na zaštitu podataka o ličnosti",
-      "ver": "5.3.2"
+      "ver": "5.3.5"
     },
     "radnjeObrade": {
       "naslov": "Registar radnji obrade podataka o ličnosti",
-      "ver": "5.3.4"
+      "ver": "5.3.5"
     },
     "rizici": {
       "naslov": "Izjava o prihvatanju rizika",
@@ -1458,7 +1483,7 @@
     },
     "whitepaper": {
       "naslov": "KOLO Whitepaper",
-      "ver": "5.3.4"
+      "ver": "5.3.5"
     },
     "pravilnik": {
       "naslov": "Pravilnici KOLO sistema",
@@ -1485,17 +1510,17 @@
     "meta_uslovi_title": "Uslovi korišćenja · KOLO",
     "meta_uslovi_desc": "Uslovi korišćenja KOLO platforme, verzija 5.3.3",
     "meta_privatnost_title": "Politika privatnosti · KOLO",
-    "meta_privatnost_desc": "Politika privatnosti KOLO platforme, verzija 5.3.4",
+    "meta_privatnost_desc": "Politika privatnosti KOLO platforme, verzija 5.3.5",
     "meta_statut_title": "Statut KOLO Fondacije · KOLO",
     "meta_statut_desc": "Statut KOLO Fondacije, verzija 4.1",
     "meta_dpia_title": "DPIA · KOLO",
-    "meta_dpia_desc": "Procena uticaja na zaštitu podataka o ličnosti, verzija 5.3.2",
+    "meta_dpia_desc": "Procena uticaja na zaštitu podataka o ličnosti, verzija 5.3.5",
     "meta_radnje_title": "Registar radnji obrade · KOLO",
-    "meta_radnje_desc": "Registar radnji obrade podataka o ličnosti, verzija 5.3.4",
+    "meta_radnje_desc": "Registar radnji obrade podataka o ličnosti, verzija 5.3.5",
     "meta_rizici_title": "Izjava o prihvatanju rizika · KOLO",
     "meta_rizici_desc": "Izjava o prihvatanju rizika učešća u KOLO sistemu, verzija 5.3.4",
     "meta_whitepaper_title": "Whitepaper · KOLO",
-    "meta_whitepaper_desc": "KOLO Whitepaper, verzija 5.3.4",
+    "meta_whitepaper_desc": "KOLO Whitepaper, verzija 5.3.5",
     "meta_pravilnik_title": "Pravilnici KOLO sistema · KOLO",
     "meta_pravilnik_desc": "Indeks pravilnika KOLO sistema, verzija 5.3.3",
     "rb": {
@@ -2131,6 +2156,11 @@
     "nema_oglasa_opis": "Tvoj može biti prvi.",
     "nema_rezultata_naslov": "Nema oglasa koji odgovaraju pretrazi",
     "nema_rezultata_opis": "Pokušaj sa drugačijim filterima.",
+    "nema_ucitanih_naslov": "Među učitanim oglasima nema ovakvih",
+    "nema_ucitanih_opis": "Na Pijaci ima još oglasa. Pritisni „Pokaži još“.",
+    "pokazi_jos": "Pokaži još",
+    "pokazi_jos_ucitava": "Učitavam…",
+    "pokazi_jos_greska": "Oglasi se nisu učitali. Pokušaj ponovo.",
     "otkazi": "Otkaži",
     "greska": "Greška.",
     "gost_tekst": "Pogledaj ponudu na Pijaci i pridruži se da bi mogao da učestvuješ.",
@@ -2343,6 +2373,7 @@
     "gazdinstvo_licni_hint": "Za ponudu koja nije vezana za gazdinstvo — na primer uslugu ili znanje.",
     "filter_gazdinstvo": "Oglasi gazdinstva „{naziv}“",
     "filter_gazdinstvo_sve": "Prikaži sve oglase",
+    "filter_oglasivac": "Oglasi korisnika <pseudonim></pseudonim>",
     "kontakt_nov_limit": "Danas si pokrenuo {broj} nova razgovora, koliko je dozvoljeno. Sutra možeš ponovo, a u otvorenim razgovorima pišeš i dalje.",
     "uspeh_pogledaj": "Pogledaj svoj oglas",
     "uspeh_opis_prvi": "Oglas već vide svi na Pijaci. Da bi se za prvi oglas evidentiralo {iznos} POENA, potrebno je još da ga Fondacija odobri. Kad ga Fondacija odobri, stiže ti obaveštenje.",

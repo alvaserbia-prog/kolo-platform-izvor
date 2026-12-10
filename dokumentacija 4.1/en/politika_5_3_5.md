@@ -118,11 +118,11 @@
 
 (1) For the security of the Platform, the IP address, device and browser data and the time of access are logged at infrastructure level.
 
-(2) For a signed-in user, the Platform records in the activity log which pages they opened and when. No activity log is kept for a visitor who is not signed in. The activity log is accessible only to the Foundation's superadministrator.
+(2) For a signed-in user, the Platform records in the activity log which pages they opened and when. No activity log is kept for a visitor who is not signed in. The activity log is accessible only to the Foundation's superadministrator. Users who see your profile to the full extent are shown only the approximate time of your last visit to the Platform (for example “today”, “3 days ago”, “2 weeks ago”), so that Kolo members know who is active; the exact time and the pages opened are not shown, and nothing is shown for a minor user.
 
 (3) Actions of the administrator team on users' data are recorded in the audit log: who performed the action, when and which action. The audit log is accessible only to the Foundation's administrator team.
 
-(4) Purpose of processing: security of the Platform, prevention of misuse, detection of unauthorised access and technical support.
+(4) Purpose of processing: security of the Platform, prevention of misuse, detection of unauthorised access, technical support and displaying the approximate time of the last visit on the profile.
 
 (5) Legal basis: legitimate interest of the Foundation (Article 12 paragraph 1 point 6 of the LPDP). You have the right to object to this processing (Article 43).
 
@@ -266,13 +266,13 @@
 
 ### Article 18 — Recommendations
 
-(1) A Kolo member, or a founder, may recommend another adult user (Article 20 of the Rulebook on Proof of Reality). We process who recommended whom and when; a recommendation contains no text, rating or reasoning.
+(1) A Kolo member, or a founder, may recommend another adult user (Article 20 of the Rulebook on Proof of Reality). We process who recommended whom, when, and the text of the recommendation, if the person recommending has written one (no more than 200 characters); a recommendation contains no rating.
 
-(2) Only the number of recommendations received is displayed on the profile. Who recommended you is not displayed to anyone, not even to you. Whom you have recommended is seen only by you, on that user's profile, so that you can withdraw the recommendation.
+(2) Your profile displays the number of recommendations received and, for each, the pseudonym of the person who gave it, its text and date. The recommendations are seen by you and by users who see your profile to the full extent; a Kolo candidate sees only the number. A recommendation you have given is displayed in the same way on the profile of the person you recommended, with your pseudonym; you may change the text and withdraw the recommendation.
 
 (3) A recommendation does not affect your status, access to functions or the display of listings, and no decision whatsoever about you is taken on its basis.
 
-(4) Purpose of processing: displaying the number of recommendations and preventing the same user from recommending the same user more than once. Legal basis: execution of a contract (Article 12 paragraph 1 point 2 of the LPDP).
+(4) Purpose of processing: displaying recommendations on the profile and preventing the same user from recommending the same user more than once. Legal basis: execution of a contract (Article 12 paragraph 1 point 2 of the LPDP).
 
 (5) A recommendation is kept until the person who gave it withdraws it and is deleted upon termination of the status of the person who gave it or of the person who received it.
 

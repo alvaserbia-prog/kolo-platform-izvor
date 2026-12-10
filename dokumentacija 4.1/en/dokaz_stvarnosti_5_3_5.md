@@ -264,11 +264,11 @@
 
 (1) An adult Kolo member, as well as a founder, may recommend another adult user. A Kolo guest and a minor user do not give recommendations. A recommendation is given on the user's profile, when that profile is accessible to the person recommending. No one may recommend themselves.
 
-(2) One user may recommend another once. A recommendation may be withdrawn at any time.
+(2) One user may recommend another once. A text of no more than 200 characters may be written with the recommendation. Only the person who gave the recommendation may change the text or withdraw the recommendation, at any time.
 
-(3) Only the number of recommendations received is displayed on the user's profile. Who recommended the user is not displayed to anyone: neither to the user who received the recommendation, nor to other users.
+(3) The user's profile displays the number of recommendations received and, for each recommendation, the pseudonym of the person who gave it, its text and date. Recommendations with the pseudonym and text are seen by the user who received them and by users who see that user's profile to the full extent; a Kolo candidate sees only the number of recommendations (Article 16 of the Terms of Use).
 
-(4) A recommendation is the personal opinion of the person who gives it. A recommendation is not a verification and does not replace it. It is not recorded as a contribution, does not produce a POEN record and does not affect the user's status, access to platform functions, verification or the display of listings. The Foundation does not check recommendations and does not vouch for a user whom someone has recommended.
+(4) A recommendation is the personal opinion of the person who gives it. A recommendation is not a verification and does not replace it. It is not recorded as a contribution, does not produce a POEN record and does not affect the user's status, access to platform functions, verification or the display of listings. The Foundation does not check recommendations and does not vouch for a user whom someone has recommended. The person who wrote the text of a recommendation is responsible for it.
 
 (5) Upon termination of a user's status, the recommendations they gave and the recommendations they received are deleted.
 

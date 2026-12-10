@@ -986,7 +986,7 @@
     "greska_ucitavanja": "Hiba a betöltéskor.",
     "profil_nije_pronadjen": "A profil nem található.",
     "pristup_samo_verifikovani": "Ez a profil nem érhető el számodra.",
-    "clan_od": "A platformon ekkortól:",
+    "clan_od": "Felhasználó ekkortól:",
     "upisi_poen": "POEN átírása",
     "posalji_poruku": "Üzenet küldése",
     "poruka_samo_sa_oglasa": "Amíg valaki be nem vezet a Kolóba, beszélgetést egy hirdetés oldaláról indíthatsz.",
@@ -1052,7 +1052,7 @@
     "prigovor_tip_vaucer": "Az utalványból eredő kötelezettség nem teljesítése",
     "prigovor_predmet_vaucer": "{opis} ({davalac}), érvényes eddig: {datum}",
     "preporuke": "Ajánlások",
-    "preporuka_daj": "Ajánlom",
+    "preporuka_daj": "Ajánld",
     "preporuka_povuci": "Ajánlás visszavonása",
     "preporuka_greska": "Az ajánlás nem lett elmentve. Próbáld újra.",
     "prigovor_tip_roditeljstvo": "Döntés arról a bejelentésről, hogy valaki nem a gyermek szülője",
@@ -1067,7 +1067,32 @@
     "trx_vaucer_programa": "Programutalvány",
     "trx_ispravka_vaucera_programa": "Nyilvántartás helyesbítése, programutalvány",
     "trx_otpis_nepreuzeto": "Leírás az át nem vett részek átvétele alapján",
-    "podesavanja_oznaka": "Beállítások"
+    "podesavanja_oznaka": "Beállítások",
+    "preporuka_izmeni": "Az ajánlásom",
+    "preporuka_tekst_oznaka": "Az ajánlás szövege",
+    "preporuka_tekst_placeholder": "Szöveg (nem kötelező)",
+    "preporuka_vidljivost": "Ezen a profilon látható, az álneveddel.",
+    "preporuka_izmenjena": "módosítva",
+    "preporuka_prikazi_sve": "Összes mutatása ({n})",
+    "slika_uvecaj": "Kép nagyítása",
+    "opis_vise": "Több mutatása",
+    "opis_manje": "Kevesebb mutatása",
+    "knjiga_otvori": "Megnyitás",
+    "knjiga_zatvori": "Bezárás",
+    "oglasi_svi": "A felhasználó összes hirdetése ({n})",
+    "pozovi": "Hívás",
+    "pozovi_telefon": "Hívás telefonon",
+    "pozovi_napomena": "Ha a Viber vagy a WhatsApp nem nyílik meg, az alkalmazás nincs telepítve ezen az eszközön.",
+    "razmena_nema": "Még nincs csere",
+    "nivo_donacije": "{n}. szint",
+    "razmene_oznaka": "Cserék",
+    "poslednja_poseta_oznaka": "Utolsó látogatás",
+    "vreme_danas": "ma",
+    "vreme_juce": "tegnap",
+    "vreme_dana": "{n} napja",
+    "vreme_nedelja": "{n} hete",
+    "vreme_meseci": "{n} hónapja",
+    "vreme_godina": "több mint egy éve"
   },
   "zrno": {
     "naslov": "ZRNO",
@@ -1438,7 +1463,7 @@
     },
     "privatnost": {
       "naslov": "A KOLO platform adatvédelmi szabályzata",
-      "ver": "5.3.4"
+      "ver": "5.3.5"
     },
     "statut": {
       "naslov": "A KOLO Alapítvány alapszabálya",
@@ -1446,11 +1471,11 @@
     },
     "dpia": {
       "naslov": "DPIA — Adatvédelmi hatásvizsgálat",
-      "ver": "5.3.2"
+      "ver": "5.3.5"
     },
     "radnjeObrade": {
       "naslov": "Adatkezelési tevékenységek nyilvántartása",
-      "ver": "5.3.4"
+      "ver": "5.3.5"
     },
     "rizici": {
       "naslov": "Kockázatvállalási nyilatkozat",
@@ -1458,7 +1483,7 @@
     },
     "whitepaper": {
       "naslov": "KOLO Whitepaper",
-      "ver": "5.3.4"
+      "ver": "5.3.5"
     },
     "pravilnik": {
       "naslov": "KOLO rendszer szabályzatai",
@@ -1485,17 +1510,17 @@
     "meta_uslovi_title": "Felhasználási feltételek · KOLO",
     "meta_uslovi_desc": "A KOLO platform felhasználási feltételei, 5.3.3-es verzió",
     "meta_privatnost_title": "Adatvédelmi szabályzat · KOLO",
-    "meta_privatnost_desc": "A KOLO platform adatvédelmi szabályzata, 5.3.4-es verzió",
+    "meta_privatnost_desc": "A KOLO platform adatvédelmi szabályzata, 5.3.5-ös verzió",
     "meta_statut_title": "A KOLO Alapítvány alapszabálya · KOLO",
     "meta_statut_desc": "A KOLO Alapítvány alapszabálya, 4.1-es verzió",
     "meta_dpia_title": "DPIA · KOLO",
-    "meta_dpia_desc": "Adatvédelmi hatásvizsgálat, 5.3.2-es verzió",
+    "meta_dpia_desc": "Adatvédelmi hatásvizsgálat, 5.3.5-ös verzió",
     "meta_radnje_title": "Adatkezelési tevékenységek nyilvántartása · KOLO",
-    "meta_radnje_desc": "Személyes adatok kezelési tevékenységeinek nyilvántartása, 5.3.4-es verzió",
+    "meta_radnje_desc": "Személyes adatok kezelési tevékenységeinek nyilvántartása, 5.3.5-ös verzió",
     "meta_rizici_title": "Kockázatvállalási nyilatkozat · KOLO",
     "meta_rizici_desc": "A KOLO rendszerben való részvétel kockázatainak elfogadásáról szóló nyilatkozat, 5.3.4-es verzió",
     "meta_whitepaper_title": "Whitepaper · KOLO",
-    "meta_whitepaper_desc": "KOLO Whitepaper, 5.3.4-es verzió",
+    "meta_whitepaper_desc": "KOLO Whitepaper, 5.3.5-ös verzió",
     "meta_pravilnik_title": "KOLO rendszer szabályzatai · KOLO",
     "meta_pravilnik_desc": "A KOLO rendszer szabályzatainak indexe, 5.3.3-es verzió",
     "rb": {
@@ -2355,7 +2380,13 @@
     "cena_jedinica": "POEN",
     "naslov_mozda_trazis": "Ha keresel valamit, fent válaszd a „Keresek” lehetőséget.",
     "kategorije_dugme": "Kategóriák",
-    "u_tvom_mestu": "a településeden"
+    "u_tvom_mestu": "a településeden",
+    "nema_ucitanih_naslov": "A betöltött hirdetések között nincs ilyen",
+    "nema_ucitanih_opis": "A Piacon még vannak hirdetések. Nyomd meg a „Továbbiak” gombot.",
+    "pokazi_jos": "Továbbiak",
+    "pokazi_jos_ucitava": "Betöltés…",
+    "pokazi_jos_greska": "A hirdetések nem töltődtek be. Próbáld újra.",
+    "filter_oglasivac": "<pseudonim></pseudonim> hirdetései"
   },
   "pocetna": {
     "chat_ukloni_razlog": "Az eltávolítás oka (az üzenet szerzője látni fogja):",

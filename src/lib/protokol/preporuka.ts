@@ -4,7 +4,7 @@
  */
 import { prisma } from "@/lib/prisma";
 import { Prisma, UserStatus } from "@/generated/prisma/client";
-import { smePreporuciti, type UcesnikPreporuke } from "@/lib/preporuka-pravila";
+import { normalizujTekstPreporuke, smePreporuciti, type UcesnikPreporuke } from "@/lib/preporuka-pravila";
 import { jePotvrdjen, ucitajStatus } from "./status";
 
 export * from "@/lib/preporuka-pravila";
@@ -34,34 +34,74 @@ async function ucesnik(id: string): Promise<UcesnikPreporuke | null> {
   };
 }
 
+/** Preporuka kako se prikazuje na profilu: autor, tekst i vreme (set 5.3.5). */
+export type PrikazPreporuke = {
+  autor: { id: string; pseudonim: string; avatar: string | null };
+  tekst: string | null;
+  datum: Date;
+  izmenjenAt: Date | null;
+};
+
+/** Koliko se preporuka najviše šalje uz profil; broj je uvek pun. */
+const PREPORUKA_SPISAK_MAX = 50;
+
 /**
- * Stanje preporuka na profilu `zaId` iz ugla posmatrača: broj primljenih, da li ju
- * je posmatrač dao i sme li da je da. 🔴 Spisak onih koji su preporučili se ne vraća.
+ * Stanje preporuka na profilu `zaId` iz ugla posmatrača: broj primljenih, da li ju je
+ * posmatrač dao (i sa kojim tekstom), sme li da je da, i — kad `vidiSpisak` — spisak
+ * preporuka sa autorom i tekstom (dokaz stvarnosti čl. 20 st. 3, set 5.3.5).
+ * 🔴 `vidiSpisak` daje samo onaj ko vidi pun profil (`smeProsireno`) ili vlasnik
+ * profila; kandidat Kola u suženom pregledu dobija samo broj (Uslovi čl. 16 st. 3).
  */
-export async function stanjePreporuka(posmatracId: string, zaId: string, posmatracPotvrdjen: boolean) {
-  const [broj, moja, od, za] = await Promise.all([
+export async function stanjePreporuka(
+  posmatracId: string,
+  zaId: string,
+  posmatracPotvrdjen: boolean,
+  vidiSpisak: boolean,
+) {
+  const [broj, moja, od, za, spisak] = await Promise.all([
     prisma.preporuka.count({ where: { zaId } }),
-    prisma.preporuka.findUnique({ where: { odId_zaId: { odId: posmatracId, zaId } }, select: { id: true } }),
+    prisma.preporuka.findUnique({ where: { odId_zaId: { odId: posmatracId, zaId } }, select: { id: true, tekst: true } }),
     ucesnik(posmatracId),
     ucesnik(zaId),
+    vidiSpisak
+      ? prisma.preporuka.findMany({
+          where: { zaId },
+          orderBy: { createdAt: "desc" },
+          take: PREPORUKA_SPISAK_MAX,
+          select: {
+            tekst: true,
+            createdAt: true,
+            izmenjenAt: true,
+            od: { select: { id: true, pseudonim: true, avatar: true } },
+          },
+        })
+      : Promise.resolve(null),
   ]);
   // Preporuku daje samo član Kola, odnosno osnivač (dokaz stvarnosti čl. 20 st. 1, set 4.8.2):
   // profil vidi i gost Kola, ali preporuku ne daje. Pravilo sprovodi i
   // `smePreporuciti` (polje `potvrdjen`), a ne samo ova zastavica posmatrača.
   const smem = posmatracPotvrdjen && Boolean(od && za && smePreporuciti(od, za).ok);
-  return { broj, moja: Boolean(moja), smem };
+  const prikaz: PrikazPreporuke[] | null = spisak
+    ? spisak.map((p) => ({ autor: p.od, tekst: p.tekst, datum: p.createdAt, izmenjenAt: p.izmenjenAt }))
+    : null;
+  return { broj, moja: Boolean(moja), mojTekst: moja?.tekst ?? null, smem, spisak: prikaz };
 }
 
-/** Daje preporuku. Ponovljena preporuka istog para ne pravi drugi red. */
-export async function dajPreporuku(odId: string, zaId: string) {
+/**
+ * Daje preporuku, odnosno menja njen tekst (dokaz stvarnosti čl. 20 st. 2, set 5.3.5).
+ * Ponovljena preporuka istog para ne pravi drugi red, nego menja tekst postojeće.
+ */
+export async function dajPreporuku(odId: string, zaId: string, tekstUlaz?: unknown) {
+  const tekst = normalizujTekstPreporuke(tekstUlaz);
+  if (!tekst.ok) throw new PreporukaGreska(tekst.razlog, 400);
   const [od, za] = await Promise.all([ucesnik(odId), ucesnik(zaId)]);
   if (!od || !za) throw new PreporukaGreska("Korisnik ne postoji.", 404);
   const odluka = smePreporuciti(od, za);
   if (!odluka.ok) throw new PreporukaGreska(odluka.razlog, 403);
   await prisma.preporuka.upsert({
     where: { odId_zaId: { odId, zaId } },
-    create: { odId, zaId },
-    update: {},
+    create: { odId, zaId, tekst: tekst.tekst },
+    update: { tekst: tekst.tekst, izmenjenAt: new Date() },
   });
 }
 

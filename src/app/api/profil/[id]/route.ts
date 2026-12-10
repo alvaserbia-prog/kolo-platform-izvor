@@ -1,5 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
-import { straneVidiKandidat } from "@/lib/razmena-brojac-pravila";
+import { straneVidiKandidat, USLOV_RAZMENE } from "@/lib/razmena-brojac-pravila";
+import { grubaStarost } from "@/lib/profil-aktivnost-pravila";
+import { nivoZaKumulativ } from "@/lib/donacija-pravila";
 import { greska } from "@/lib/greska-api";
 import { getLocale } from "next-intl/server";
 import { opisTransakcije } from "@/lib/prevod-servera";
@@ -108,7 +110,6 @@ export async function GET(
           prikaziTelefon: true,
           prikaziBilans: true,
           prikaziZrno: true,
-          prikaziRangDonacija: true,
           prikaziOglase: true,
         },
       },
@@ -129,18 +130,19 @@ export async function GET(
   const krug = korisnik.krugClanstva[0]?.krug ?? null;
   const skola = razresiSkolu(korisnik.skolaSifra);
 
-  // Rang donacija — uvek vidljiv
-  let rangDonacija: number | null = null;
-
+  // Nivo donacije (donacije čl. 8; odluka vlasnika 10.12.2026, umesto ranga) — uvek vidljiv,
+  // bez prekidača: da se zna da je čovek donirao i odakle mu deo POEN-a, bez poretka među
+  // ljudima. 🔴 Samo JAVNE potvrđene donacije, kao kumulativ u `protokol/donacija.ts`:
+  // anonimna donacija ne sme da proizvede nivo, jer bi oznaka otkrila da je čovek donirao.
+  // Bez javne donacije nema ni oznake (inače bi svako bio „nivo 1").
+  let nivoDonacije: number | null = null;
   {
-    const sviDonatori = await prisma.donationRecord.groupBy({
-      by: ["userId"],
-      where: { status: "CONFIRMED" },
-      _sum: { poenEmitted: true },
-      orderBy: { _sum: { poenEmitted: "desc" } },
+    const javne = await prisma.donationRecord.aggregate({
+      where: { userId: id, status: "CONFIRMED", javno: true },
+      _sum: { amountRSD: true },
+      _count: { _all: true },
     });
-    const idx = sviDonatori.findIndex((d) => d.userId === id);
-    if (idx !== -1) rangDonacija = idx + 1;
+    if (javne._count._all > 0) nivoDonacije = nivoZaKumulativ(Number(javne._sum.amountRSD ?? 0)).nivo;
   }
 
   // Transakcije — uvek prikazujemo, poslednjih 10
@@ -230,19 +232,55 @@ export async function GET(
     };
   }
 
-  // Oglasi — uvek vidljivi
-  const oglasi = await prisma.marketplaceListing.findMany({
-    where: { sellerId: id, status: "ACTIVE" },
-    orderBy: { createdAt: "desc" },
-    take: 6,
-    select: { id: true, title: true, cenaTip: true, price: true, cenaDo: true, category: true, createdAt: true },
-  });
+  // Oglasi — uvek vidljivi. Na profilu stoji najviše šest sličica i ukupan broj; svi
+  // oglasi se otvaraju na Pijaci sa filterom po oglašivaču (`/pijaca?oglasivac=`).
+  const [oglasiRedovi, oglasiUkupno] = await Promise.all([
+    prisma.marketplaceListing.findMany({
+      where: { sellerId: id, status: "ACTIVE" },
+      orderBy: { createdAt: "desc" },
+      take: 6,
+      select: { id: true, title: true, cenaTip: true, price: true, cenaDo: true, category: true, createdAt: true, images: true },
+    }),
+    prisma.marketplaceListing.count({ where: { sellerId: id, status: "ACTIVE" } }),
+  ]);
+  // Adrese slika ne izlaze — sličica ide kroz `/api/pijaca/slika/[id]/0`, kao na Pijaci.
+  const oglasi = oglasiRedovi.map(({ images, ...o }) => ({ ...o, slike: images.length }));
 
-  // Preporuka člana (dokaz stvarnosti čl. 20): samo BROJ i da li ju je posmatrač dao —
-  // spisak onih koji su preporučili ne izlazi iz servera (Politika čl. 18).
+  // Preporuka člana (dokaz stvarnosti čl. 20): broj, da li ju je posmatrač dao i — od
+  // seta 5.3.5 — spisak sa autorom i tekstom. 🔴 Spisak dobija samo onaj ko vidi pun
+  // profil i vlasnik profila; sužen pregled (kandidat Kola) vidi samo broj (Uslovi čl. 16 st. 3).
   // Maloletni korisnik preporuke ne prima, pa je kod njega nema.
   // Preporuku daje samo član Kola, odnosno osnivač (dokaz stvarnosti čl. 20 st. 1, set 4.8.2).
-  const preporuke = korisnik.maloletan ? null : await stanjePreporuka(session.user.id, id, session.user.potvrdjen === true);
+  const preporuke = korisnik.maloletan
+    ? null
+    : await stanjePreporuka(session.user.id, id, session.user.potvrdjen === true, !suzen);
+
+  // Aktivnost (odluke vlasnika 10.12.2026; Politika čl. 9 st. 2, DPIA R32 i tačka 5.26):
+  // broj razmena (`USLOV_RAZMENE`, kao svuda gde se razmene javno broje), poslednja razmena
+  // i poslednja poseta Platformi. 🔴 Samo grubo vreme (`grubaStarost`) — tačan trenutak i
+  // otvorene stranice ne izlaze sa servera. Samo uz pun profil; za dete ništa.
+  let aktivnost: {
+    razmena: number;
+    poslednjaRazmena: ReturnType<typeof grubaStarost> | null;
+    vidjen: ReturnType<typeof grubaStarost> | null;
+  } | null = null;
+  if (!suzen && !korisnik.maloletan) {
+    const uslovRazmene = walletId
+      ? { ...USLOV_RAZMENE, OR: [{ fromWalletId: walletId }, { toWalletId: walletId }] }
+      : null;
+    const [razmena, poslednja, poseta] = await Promise.all([
+      uslovRazmene ? prisma.transaction.count({ where: uslovRazmene }) : Promise.resolve(0),
+      uslovRazmene
+        ? prisma.transaction.findFirst({ where: uslovRazmene, orderBy: { createdAt: "desc" }, select: { createdAt: true } })
+        : Promise.resolve(null),
+      prisma.aktivnostLog.findFirst({ where: { userId: id }, orderBy: { createdAt: "desc" }, select: { createdAt: true } }),
+    ]);
+    aktivnost = {
+      razmena,
+      poslednjaRazmena: poslednja ? grubaStarost(poslednja.createdAt) : null,
+      vidjen: poseta ? grubaStarost(poseta.createdAt) : null,
+    };
+  }
 
   // Status učesnika (set 4.8.2) za `OznakaStatusa` — izvodi se iz jezgra statusa,
   // za dete iz stanja deteta (dete se proverava prvo i nikad nije „korisnik").
@@ -288,11 +326,13 @@ export async function GET(
     bilans: punPristup ? (korisnik.wallet?.balance ?? 0) : null,
     // ZRNO se na profilu više ne prikazuje (odluka vlasnika, 18.10.2026): ZRNO
     // ekran je privremeno uklonjen, pa je broj kod svakog naloga bio nula.
-    rangDonacija: suzen ? null : rangDonacija,
+    nivoDonacije: suzen ? null : nivoDonacije,
+    aktivnost,
     transakcije: suzen ? [] : transakcijeIzlaz,
     nextCursor: suzen ? null : nextCursor,
     suzen,
     oglasi,
+    oglasiUkupno,
     adminOznake,
   });
 }

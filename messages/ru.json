@@ -986,7 +986,7 @@
     "greska_ucitavanja": "Ошибка при загрузке.",
     "profil_nije_pronadjen": "Профиль не найден.",
     "pristup_samo_verifikovani": "Этот профиль тебе недоступен.",
-    "clan_od": "На платформе с",
+    "clan_od": "Пользователь с",
     "upisi_poen": "Переписать ПОЕН",
     "posalji_poruku": "Отправить сообщение",
     "poruka_samo_sa_oglasa": "Пока тебя никто не ввёл в Коло, разговор ты начинаешь со страницы объявления.",
@@ -1052,7 +1052,7 @@
     "prigovor_tip_vaucer": "Неисполнение обязательства по ваучеру",
     "prigovor_predmet_vaucer": "{opis} ({davalac}), действует до {datum}",
     "preporuke": "Рекомендации",
-    "preporuka_daj": "Рекомендую",
+    "preporuka_daj": "Рекомендовать",
     "preporuka_povuci": "Отозвать рекомендацию",
     "preporuka_greska": "Рекомендация не сохранена. Попробуй ещё раз.",
     "prigovor_tip_roditeljstvo": "Решение по сообщению о том, что кто-то не является родителем ребёнка",
@@ -1067,7 +1067,32 @@
     "trx_vaucer_programa": "Ваучер программы",
     "trx_ispravka_vaucera_programa": "Исправление учёта, ваучер программы",
     "trx_otpis_nepreuzeto": "Списание при принятии неполученных долей",
-    "podesavanja_oznaka": "Настройки"
+    "podesavanja_oznaka": "Настройки",
+    "preporuka_izmeni": "Моя рекомендация",
+    "preporuka_tekst_oznaka": "Текст рекомендации",
+    "preporuka_tekst_placeholder": "Текст (необязательно)",
+    "preporuka_vidljivost": "Видна в этом профиле, с твоим псевдонимом.",
+    "preporuka_izmenjena": "изменено",
+    "preporuka_prikazi_sve": "Показать все ({n})",
+    "slika_uvecaj": "Увеличить фото",
+    "opis_vise": "Показать больше",
+    "opis_manje": "Показать меньше",
+    "knjiga_otvori": "Открыть",
+    "knjiga_zatvori": "Закрыть",
+    "oglasi_svi": "Все объявления этого пользователя ({n})",
+    "pozovi": "Позвонить",
+    "pozovi_telefon": "Позвонить по телефону",
+    "pozovi_napomena": "Если Viber или WhatsApp не открывается, приложение не установлено на этом устройстве.",
+    "razmena_nema": "Обменов пока нет",
+    "nivo_donacije": "Уровень {n}",
+    "razmene_oznaka": "Обмены",
+    "poslednja_poseta_oznaka": "Последний визит",
+    "vreme_danas": "сегодня",
+    "vreme_juce": "вчера",
+    "vreme_dana": "{n, plural, one {# день назад} few {# дня назад} many {# дней назад} other {# дня назад}}",
+    "vreme_nedelja": "{n, plural, one {# неделю назад} few {# недели назад} many {# недель назад} other {# недели назад}}",
+    "vreme_meseci": "{n, plural, one {# месяц назад} few {# месяца назад} many {# месяцев назад} other {# месяца назад}}",
+    "vreme_godina": "больше года назад"
   },
   "zrno": {
     "naslov": "ЗРНО",
@@ -1438,7 +1463,7 @@
     },
     "privatnost": {
       "naslov": "Политика конфиденциальности платформы КОЛО",
-      "ver": "5.3.4"
+      "ver": "5.3.5"
     },
     "statut": {
       "naslov": "Устав Фонда КОЛО",
@@ -1446,11 +1471,11 @@
     },
     "dpia": {
       "naslov": "DPIA — Оценка воздействия на защиту персональных данных",
-      "ver": "5.3.2"
+      "ver": "5.3.5"
     },
     "radnjeObrade": {
       "naslov": "Реестр операций обработки персональных данных",
-      "ver": "5.3.4"
+      "ver": "5.3.5"
     },
     "rizici": {
       "naslov": "Заявление о принятии рисков",
@@ -1458,7 +1483,7 @@
     },
     "whitepaper": {
       "naslov": "KOLO Whitepaper",
-      "ver": "5.3.4"
+      "ver": "5.3.5"
     },
     "pravilnik": {
       "naslov": "Регламенты системы КОЛО",
@@ -1485,17 +1510,17 @@
     "meta_uslovi_title": "Условия пользования · КОЛО",
     "meta_uslovi_desc": "Условия пользования платформой КОЛО, версия 5.3.3",
     "meta_privatnost_title": "Политика конфиденциальности · КОЛО",
-    "meta_privatnost_desc": "Политика конфиденциальности платформы КОЛО, версия 5.3.4",
+    "meta_privatnost_desc": "Политика конфиденциальности платформы КОЛО, версия 5.3.5",
     "meta_statut_title": "Устав Фонда КОЛО · КОЛО",
     "meta_statut_desc": "Устав Фонда КОЛО, версия 4.1",
     "meta_dpia_title": "DPIA · КОЛО",
-    "meta_dpia_desc": "Оценка воздействия на защиту персональных данных, версия 5.3.2",
+    "meta_dpia_desc": "Оценка воздействия на защиту персональных данных, версия 5.3.5",
     "meta_radnje_title": "Реестр операций обработки · КОЛО",
-    "meta_radnje_desc": "Реестр операций обработки персональных данных, версия 5.3.4",
+    "meta_radnje_desc": "Реестр операций обработки персональных данных, версия 5.3.5",
     "meta_rizici_title": "Заявление о принятии рисков · КОЛО",
     "meta_rizici_desc": "Заявление о принятии рисков участия в системе КОЛО, версия 5.3.4",
     "meta_whitepaper_title": "Whitepaper · КОЛО",
-    "meta_whitepaper_desc": "KOLO Whitepaper, версия 5.3.4",
+    "meta_whitepaper_desc": "KOLO Whitepaper, версия 5.3.5",
     "meta_pravilnik_title": "Регламенты системы КОЛО · КОЛО",
     "meta_pravilnik_desc": "Указатель регламентов системы КОЛО, версия 5.3.3",
     "rb": {
@@ -2355,7 +2380,13 @@
     "u_tvom_mestu": "в твоём населённом пункте",
     "filteri": "Фильтры",
     "fali_naslov": "Введите название объявления (не менее 3 букв).",
-    "fali_kategorija": "Выберите категорию объявления."
+    "fali_kategorija": "Выберите категорию объявления.",
+    "nema_ucitanih_naslov": "Среди загруженных объявлений таких нет",
+    "nema_ucitanih_opis": "На Рынке есть ещё объявления. Нажми «Показать ещё».",
+    "pokazi_jos": "Показать ещё",
+    "pokazi_jos_ucitava": "Загрузка…",
+    "pokazi_jos_greska": "Объявления не загрузились. Попробуй ещё раз.",
+    "filter_oglasivac": "Объявления пользователя <pseudonim></pseudonim>"
   },
   "pocetna": {
     "chat_ukloni_razlog": "Причина удаления (её увидит автор сообщения):",

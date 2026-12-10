@@ -264,11 +264,11 @@
 
 (1) A nagykorú Kolo-tag, valamint az alapító ajánlhat más nagykorú felhasználót. A Kolo-vendég és a kiskorú felhasználó nem ad ajánlást. Az ajánlás a felhasználó profilján adható, ha ez a profil az ajánló számára hozzáférhető. Senki sem ajánlhatja önmagát.
 
-(2) Egy felhasználó egy másikat egyszer ajánlhat. Az ajánlás bármikor visszavonható.
+(2) Egy felhasználó egy másikat egyszer ajánlhat. Az ajánláshoz legfeljebb 200 karakteres szöveg írható. A szöveget módosítani és az ajánlást visszavonni csak az ajánló teheti meg, bármikor.
 
-(3) A felhasználó profilján kizárólag a kapott ajánlások száma jelenik meg. Az, hogy ki ajánlotta a felhasználót, senki számára nem jelenik meg: sem az ajánlást kapó felhasználónak, sem más felhasználóknak.
+(3) A felhasználó profilján megjelenik a kapott ajánlások száma, valamint minden ajánlásnál az ajánló álneve, az ajánlás szövege és dátuma. Az ajánlásokat álnévvel és szöveggel az ajánlást kapó felhasználó és azok a felhasználók látják, akik a profilját teljes terjedelemben látják; a Kolo-jelölt csak az ajánlások számát látja (a Felhasználási feltételek 16. cikke).
 
-(4) Az ajánlás az ajánló személyes véleménye. Az ajánlás nem hitelesítés, és nem is helyettesíti azt. Nem kerül hozzájárulásként nyilvántartásba, nem keletkeztet POEN-bejegyzést, és nem befolyásolja a felhasználó jogállását, a platform funkcióihoz való hozzáférést, a hitelesítést, sem a hirdetések megjelenítését. Az Alapítvány az ajánlásokat nem ellenőrzi, és nem szavatol azért a felhasználóért, akit valaki ajánlott.
+(4) Az ajánlás az ajánló személyes véleménye. Az ajánlás nem hitelesítés, és nem is helyettesíti azt. Nem kerül hozzájárulásként nyilvántartásba, nem keletkeztet POEN-bejegyzést, és nem befolyásolja a felhasználó jogállását, a platform funkcióihoz való hozzáférést, a hitelesítést, sem a hirdetések megjelenítését. Az Alapítvány az ajánlásokat nem ellenőrzi, és nem szavatol azért a felhasználóért, akit valaki ajánlott. Az ajánlás szövegéért annak írója felel.
 
 (5) A felhasználói jogállás megszűnésével törlésre kerülnek az általa adott és az általa kapott ajánlások.
 
