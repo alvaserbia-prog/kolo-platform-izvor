@@ -35,6 +35,8 @@ interface Transakcija {
   amount: number;
   type: string;
   description: string | null;
+  /** Pseudonim koji opis pominje — u knjizi zapisa postaje veza ka profilu. */
+  pominje?: string | null;
   izlaz?: boolean;
   createdAt: string;
   fromWallet: { user: { id: string; pseudonim: string } | null } | null;
@@ -358,6 +360,56 @@ export default function JavniProfilPage() {
       : g.jedinica === "meseci" ? t("vreme_meseci", { n: g.n })
       : t("vreme_godina");
 
+  // Činjenice (korisnik od, razmene, poslednja poseta) i desni blok (POEN, telefon) se crtaju
+  // na dva mesta, zavisno od toga da li profil ima opis — vidi boks ispod.
+  const imaDesno = profil.bilans !== null || !!telefonHref;
+  const cinjenice = (
+    <>
+    <div>
+    <dt className="text-xs text-kolo-muted">{t("clan_od")}</dt>
+    <dd className="text-sm font-medium text-kolo-text">
+      {new Date(profil.createdAt).toLocaleDateString(intlTag(locale), { year: "numeric", month: "long" })}
+    </dd>
+    </div>
+    {profil.aktivnost && (
+    <div>
+      <dt className="text-xs text-kolo-muted">{t("razmene_oznaka")}</dt>
+      <dd className="text-sm font-medium text-kolo-text">
+        {profil.aktivnost.razmena > 0 ? (
+          <>
+            {profil.aktivnost.razmena}
+            {profil.aktivnost.poslednjaRazmena && (
+              <span className="font-normal text-kolo-muted"> · {grubo(profil.aktivnost.poslednjaRazmena)}</span>
+            )}
+          </>
+        ) : (
+          t("razmena_nema")
+        )}
+      </dd>
+    </div>
+    )}
+    {profil.aktivnost?.vidjen && (
+    <div>
+      <dt className="text-xs text-kolo-muted">{t("poslednja_poseta_oznaka")}</dt>
+      <dd className="text-sm font-medium text-kolo-text">{grubo(profil.aktivnost.vidjen)}</dd>
+    </div>
+    )}
+    </>
+  );
+  const desnoBlok = imaDesno ? (
+    <div className="flex flex-col gap-2 min-w-0">
+      {profil.bilans !== null && (
+        <div className="flex flex-col items-start gap-1 rounded-kartica border border-kolo-green-200 bg-kolo-green-50 px-4 py-3">
+          <span className="text-xs font-semibold uppercase tracking-wider text-kolo-green-700">{tc("poen")}</span>
+          <span className="text-3xl sm:text-4xl font-bold leading-none tabular-nums text-kolo-green-900">
+            {profil.bilans.toLocaleString(intlTag(locale))}
+          </span>
+        </div>
+      )}
+      {profil.telefon && telefonHref && <PozoviMeni telefon={profil.telefon} />}
+    </div>
+  ) : null;
+
   return (
     <Stranica sirina="siroka">
       {/* Ime i prezime i mesto (ako ih je vlasnik profila otvorio) u opisu. */}
@@ -411,6 +463,20 @@ export default function JavniProfilPage() {
               </div>
             )}
 
+            {/* Bez opisa, na sopstvenom profilu: podsetnik da opis olakšava drugima da se jave. */}
+            {!profil.opis && profil.jaSam && !profil.maloletan && (
+              <p className="text-sm text-kolo-muted">
+                {t("opis_podsetnik")}{" "}
+                <Link href="/profil#polje2-profil-2" className="font-semibold text-kolo-green-700 hover:underline">
+                  {t("opis_podsetnik_dugme")}
+                </Link>
+              </p>
+            )}
+            {/* Bez opisa (redizajn 10.12.2026): prostor pored slike ne ostaje prazan — tu staje
+                POEN sa telefonom, a kad ni njih nema (kandidat Kola), činjenice. */}
+            {!profil.opis && desnoBlok}
+            {!profil.opis && !imaDesno && <dl className="space-y-2.5">{cinjenice}</dl>}
+
             {profil.jaSamRoditelj && (
               <Link
                 href={`/deca/${profil.id}`}
@@ -427,53 +493,15 @@ export default function JavniProfilPage() {
                 POEN je svetlozelena pločica sa krupnim brojem — ne puna zelena, da ne liči na
                 dugme „Pošalji poruku". Kandidat Kola ne vidi ni stanje ni aktivnost ni telefon,
                 pa mu ostaje samo leva kolona. Razmene i poseta su samo grubo vreme (DPIA 5.26). */}
-            <div className={`grid gap-x-4 gap-y-3 items-start ${profil.bilans !== null || telefonHref ? "grid-cols-2" : "grid-cols-1"}`}>
-              <dl className="space-y-2.5 min-w-0">
-                <div>
-                  <dt className="text-xs text-kolo-muted">{t("clan_od")}</dt>
-                  <dd className="text-sm font-medium text-kolo-text">
-                    {new Date(profil.createdAt).toLocaleDateString(intlTag(locale), { year: "numeric", month: "long" })}
-                  </dd>
-                </div>
-                {profil.aktivnost && (
-                  <div>
-                    <dt className="text-xs text-kolo-muted">{t("razmene_oznaka")}</dt>
-                    <dd className="text-sm font-medium text-kolo-text">
-                      {profil.aktivnost.razmena > 0 ? (
-                        <>
-                          {profil.aktivnost.razmena}
-                          {profil.aktivnost.poslednjaRazmena && (
-                            <span className="font-normal text-kolo-muted"> · {grubo(profil.aktivnost.poslednjaRazmena)}</span>
-                          )}
-                        </>
-                      ) : (
-                        t("razmena_nema")
-                      )}
-                    </dd>
-                  </div>
-                )}
-                {profil.aktivnost?.vidjen && (
-                  <div>
-                    <dt className="text-xs text-kolo-muted">{t("poslednja_poseta_oznaka")}</dt>
-                    <dd className="text-sm font-medium text-kolo-text">{grubo(profil.aktivnost.vidjen)}</dd>
-                  </div>
-                )}
-              </dl>
-
-              {(profil.bilans !== null || telefonHref) && (
-                <div className="flex flex-col gap-2 min-w-0">
-                  {profil.bilans !== null && (
-                    <div className="flex flex-col items-start gap-1 rounded-kartica border border-kolo-green-200 bg-kolo-green-50 px-4 py-3">
-                      <span className="text-xs font-semibold uppercase tracking-wider text-kolo-green-700">{tc("poen")}</span>
-                      <span className="text-3xl sm:text-4xl font-bold leading-none tabular-nums text-kolo-green-900">
-                        {profil.bilans.toLocaleString(intlTag(locale))}
-                      </span>
-                    </div>
-                  )}
-                  {profil.telefon && telefonHref && <PozoviMeni telefon={profil.telefon} />}
-                </div>
-              )}
-            </div>
+            {profil.opis ? (
+              <div className={`grid gap-x-4 gap-y-3 items-start ${imaDesno ? "grid-cols-2" : "grid-cols-1"}`}>
+                <dl className="space-y-2.5 min-w-0">{cinjenice}</dl>
+                {desnoBlok}
+              </div>
+            ) : imaDesno ? (
+              // Bez opisa POEN stoji pored slike, a činjenice idu u jedan red ispod.
+              <dl className="grid grid-cols-3 gap-x-3 gap-y-2">{cinjenice}</dl>
+            ) : null}
 
             {(profil.skola || profil.roditelji.length > 0 || profil.deca.length > 0) && (
             <dl className="grid grid-cols-1 gap-y-3">
@@ -664,7 +692,12 @@ export default function JavniProfilPage() {
                                           </Link>
                                         ) : "—"}
                                       </>
-                                    ) : (trx.description || (TIP_LABELA[trx.type] ?? t("protokol")))}
+                                    ) : (
+                                      <OpisSaVezom
+                                        tekst={trx.description || (TIP_LABELA[trx.type] ?? t("protokol"))}
+                                        pseudonim={trx.pominje ?? null}
+                                      />
+                                    )}
                                   </p>
                                   <p className="text-xs text-kolo-muted mt-0.5">
                                     {new Date(trx.createdAt).toLocaleString(intlTag(locale), { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" })}
@@ -729,7 +762,7 @@ export default function JavniProfilPage() {
                       <li key={i} className="text-sm text-kolo-text">
                         <span className="font-medium">„{o.oznaka}"</span>{" "}
                         <span className="text-kolo-muted text-xs">
-                          — @<Pseudonim>{o.pseudonim}</Pseudonim>
+                          — <Link href={profilHref(o)} className="text-kolo-green-700 hover:underline">@<Pseudonim>{o.pseudonim}</Pseudonim></Link>
                         </span>
                       </li>
                     ))}
@@ -747,7 +780,7 @@ export default function JavniProfilPage() {
                     {profil.adminOznake.odlazne.map((o, i) => (
                       <li key={i} className="text-sm text-kolo-text">
                         <span className="text-kolo-muted text-xs">
-                          @<Pseudonim>{o.pseudonim}</Pseudonim> —
+                          <Link href={profilHref(o)} className="text-kolo-green-700 hover:underline">@<Pseudonim>{o.pseudonim}</Pseudonim></Link> —
                         </span>{" "}
                         <span className="font-medium">„{o.oznaka}"</span>
                       </li>
@@ -759,6 +792,24 @@ export default function JavniProfilPage() {
           </Kartica>
         )}
     </Stranica>
+  );
+}
+
+/**
+ * Opis zapisa u knjizi zapisa u kome je pseudonim koji opis pominje veza ka profilu
+ * („Potvrda člana [Marko]"). Kad pseudonima nema ili ga tekst ne sadrži, ostaje običan tekst.
+ */
+function OpisSaVezom({ tekst, pseudonim }: { tekst: string; pseudonim: string | null }) {
+  const i = pseudonim ? tekst.indexOf(pseudonim) : -1;
+  if (!pseudonim || i < 0) return <>{tekst}</>;
+  return (
+    <>
+      {tekst.slice(0, i)}
+      <Link href={profilHref({ pseudonim })} className="text-kolo-green-700 hover:underline">
+        <Pseudonim>{pseudonim}</Pseudonim>
+      </Link>
+      {tekst.slice(i + pseudonim.length)}
+    </>
   );
 }
 

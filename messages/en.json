@@ -1092,7 +1092,9 @@
     "vreme_dana": "{n} days ago",
     "vreme_nedelja": "{n, plural, one {# week ago} other {# weeks ago}}",
     "vreme_meseci": "{n, plural, one {# month ago} other {# months ago}}",
-    "vreme_godina": "more than a year ago"
+    "vreme_godina": "more than a year ago",
+    "opis_podsetnik": "Write a few words about yourself: what you do and what you offer. It makes it easier for people to get in touch.",
+    "opis_podsetnik_dugme": "Add a description"
   },
   "zrno": {
     "naslov": "ZRNO",

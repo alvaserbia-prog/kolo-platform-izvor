@@ -67,8 +67,14 @@ const IZGLEDA_KAO_POTRAZNJA = /^(tražim|trazim|treba mi|potreban|potrebna|potre
  * slučajno ode sa stranice ili mu telefon osveži karticu ne kuca oglas ispočetka.
  * Briše se uspešnom objavom. Svaki pristup je u try/catch — skladište ume da baci
  * (privatan prozor, blokirani podaci), a obrazac mora da radi i bez njega.
+ *
+ * 🔴 Ponuda i potražnja imaju SVAKA SVOJ nacrt (ispravka 10.12.2026): sa jednim zajedničkim
+ * nacrtom „Nova potražnja" je otvarala ponudu, jer je nacrt (upisan čim se forma otvori)
+ * vraćao tip iz ranije otvorene ponude i gazio ono što je dugme tražilo. Tip forme sada
+ * uvek daje veza (`?tip=potraznja`, bez nje ponuda), a nacrt se čita samo za taj tip.
  */
 const KLJUC_NACRTA = "kolo.pijaca.novi-oglas.nacrt";
+const kljucNacrta = (tip: "PONUDA" | "POTRAZNJA") => `${KLJUC_NACRTA}.${tip.toLowerCase()}`;
 type Nacrt = {
   tip?: "PONUDA" | "POTRAZNJA";
   title?: string;
@@ -82,9 +88,9 @@ type Nacrt = {
   phone?: string;
 };
 
-function procitajNacrt(): Nacrt | null {
+function procitajNacrt(tip: "PONUDA" | "POTRAZNJA"): Nacrt | null {
   try {
-    const s = window.sessionStorage.getItem(KLJUC_NACRTA);
+    const s = window.sessionStorage.getItem(kljucNacrta(tip));
     if (!s) return null;
     const n = JSON.parse(s) as unknown;
     return n && typeof n === "object" ? (n as Nacrt) : null;
@@ -92,16 +98,16 @@ function procitajNacrt(): Nacrt | null {
     return null;
   }
 }
-function upisiNacrt(n: Nacrt) {
+function upisiNacrt(tip: "PONUDA" | "POTRAZNJA", n: Nacrt) {
   try {
-    window.sessionStorage.setItem(KLJUC_NACRTA, JSON.stringify(n));
+    window.sessionStorage.setItem(kljucNacrta(tip), JSON.stringify(n));
   } catch {
     // skladište nije dostupno — nacrt se ne čuva, obrazac radi i dalje
   }
 }
-function obrisiNacrt() {
+function obrisiNacrt(tip: "PONUDA" | "POTRAZNJA") {
   try {
-    window.sessionStorage.removeItem(KLJUC_NACRTA);
+    window.sessionStorage.removeItem(kljucNacrta(tip));
   } catch {
     // isto kao gore
   }
@@ -194,9 +200,9 @@ export default function NoviOglasForma({
 
   // Nacrt se čita posle prvog iscrtavanja (server ne vidi `sessionStorage`).
   useEffect(() => {
-    const n = procitajNacrt();
+    // Tip dolazi iz veze (`initialTip`); nacrt se čita samo za taj tip i tip ne menja.
+    const n = procitajNacrt(initialTip);
     if (n) {
-      if (n.tip === "PONUDA" || n.tip === "POTRAZNJA") setTip(n.tip);
       if (tekst(n.title) !== undefined) setTitle(n.title!);
       if (tekst(n.description) !== undefined) setDescription(n.description!);
       if (n.cenaTip === "FIKSNA" || n.cenaTip === "RASPON" || n.cenaTip === "DOGOVOR") setCenaTip(n.cenaTip);
@@ -212,7 +218,7 @@ export default function NoviOglasForma({
 
   useEffect(() => {
     if (!nacrtSpreman || uspeh) return;
-    upisiNacrt({ tip, title, description, cenaTip, price, cenaDo, category, location, dodatnaMesta, phone });
+    upisiNacrt(tip, { tip, title, description, cenaTip, price, cenaDo, category, location, dodatnaMesta, phone });
   }, [nacrtSpreman, uspeh, tip, title, description, cenaTip, price, cenaDo, category, location, dodatnaMesta, phone]);
 
   /** Greška polja nestaje čim se polje promeni. */
@@ -413,7 +419,7 @@ export default function NoviOglasForma({
       }
       const odgovor = (await res.json().catch(() => ({}))) as { id?: unknown };
       dogadjaj("oglas_objavljen", { tip: tip.toLowerCase(), kategorija: category });
-      obrisiNacrt();
+      obrisiNacrt(tip);
       // Oglas u ime gazdinstva vodi na gazdinstvo (tamo se broje oglasi uz prijavu),
       // pa tu ostaje samopreusmeravanje. Ostali ostaju na potvrdi dok sami ne izaberu
       // kuda dalje (odluka vlasnika 29.11.2026): potvrda kaže da je oglas već na

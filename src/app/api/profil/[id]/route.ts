@@ -177,6 +177,10 @@ export async function GET(
       // Smer se računa PRE maskiranja protivstrane — posle njega se iz zapisa ne vidi.
       izlaz: t.fromWallet?.user?.id === korisnik.id,
       description: opisTransakcije(locale, { opisKljuc, opisParametri, description: t.description }),
+      // Pseudonim koji opis pominje („Potvrda člana {pseudonim}"), da bi ga ekran pretvorio u
+      // vezu ka profilu (10.12.2026). Snimljen je u trenutku zapisa; napušten pseudonim i dalje
+      // vodi na isti profil (`razresiKorisnikaIzAdrese`).
+      pominje: pominjaniPseudonim(opisParametri),
     }),
   );
   const nextCursor = imaJos ? transakcijeSlice[9].id : null;
@@ -194,7 +198,7 @@ export async function GET(
         // Set 5.3.2 (O4): uz zapis razmene kandidat vidi pseudonime strana.
         straneVidiKandidat(t.type, !!t.fromWallet?.user, !!t.toWallet?.user)
           ? t
-          : { ...t, fromWallet: { user: null }, toWallet: { user: null } },
+          : { ...t, fromWallet: { user: null }, toWallet: { user: null }, pominje: null },
       );
 
   // Oznake verifikatora — vidljive ISKLJUČIVO UO Fondacije (admin), nikad drugim
@@ -335,4 +339,11 @@ export async function GET(
     oglasiUkupno,
     adminOznake,
   });
+}
+
+/** Pseudonim iz parametara opisa zapisa, ako ga opis pominje; inače `null`. */
+function pominjaniPseudonim(parametri: unknown): string | null {
+  if (!parametri || typeof parametri !== "object") return null;
+  const p = (parametri as Record<string, unknown>).pseudonim;
+  return typeof p === "string" && p.trim() && p !== "?" ? p : null;
 }

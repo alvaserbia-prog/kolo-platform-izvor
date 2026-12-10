@@ -67,6 +67,8 @@ export default async function NoviOglasPage({
 
   return (
     <NoviOglasForma
+      // Promena tipa u adresi pravi formu iznova, da izbor iz prethodne ne ostane (10.12.2026).
+      key={tip?.toUpperCase() === "POTRAZNJA" ? "POTRAZNJA" : "PONUDA"}
       gazdinstvo={gazdinstvo}
       // Ko ima gazdinstvo (i u pripremi) ponudu podrazumevano postavlja u njegovo
       // ime; lični oglas bira jednim dodirom. Link sa drugim `?gazdinstvo=` to gasi.

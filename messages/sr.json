@@ -1092,7 +1092,9 @@
     "trx_vaucer_programa": "Vaučer programa",
     "trx_ispravka_vaucera_programa": "Ispravka evidencije, vaučer programa",
     "trx_otpis_nepreuzeto": "Otpis po preuzimanju nepreuzetih delova",
-    "podesavanja_oznaka": "Podešavanja"
+    "podesavanja_oznaka": "Podešavanja",
+    "opis_podsetnik": "Napiši nekoliko reči o sebi: čime se baviš i šta nudiš. Tako ti se ljudi lakše jave.",
+    "opis_podsetnik_dugme": "Dodaj opis"
   },
   "zrno": {
     "naslov": "ZRNO",

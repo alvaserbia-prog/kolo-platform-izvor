@@ -1092,7 +1092,9 @@
     "vreme_dana": "prije {n} dana",
     "vreme_nedelja": "{n, plural, one {prije # tjedan} few {prije # tjedna} other {prije # tjedana}}",
     "vreme_meseci": "{n, plural, one {prije # mjesec} few {prije # mjeseca} other {prije # mjeseci}}",
-    "vreme_godina": "prije više od godinu dana"
+    "vreme_godina": "prije više od godinu dana",
+    "opis_podsetnik": "Napiši nekoliko riječi o sebi: čime se baviš i što nudiš. Tako ti se ljudi lakše jave.",
+    "opis_podsetnik_dugme": "Dodaj opis"
   },
   "zrno": {
     "naslov": "ZRNO",

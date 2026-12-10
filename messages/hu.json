@@ -1092,7 +1092,9 @@
     "vreme_dana": "{n} napja",
     "vreme_nedelja": "{n} hete",
     "vreme_meseci": "{n} hónapja",
-    "vreme_godina": "több mint egy éve"
+    "vreme_godina": "több mint egy éve",
+    "opis_podsetnik": "Írj néhány szót magadról: mivel foglalkozol és mit kínálsz. Így könnyebben megkeresnek az emberek.",
+    "opis_podsetnik_dugme": "Leírás hozzáadása"
   },
   "zrno": {
     "naslov": "ZRNO",
