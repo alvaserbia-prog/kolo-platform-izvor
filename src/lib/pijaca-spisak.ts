@@ -1,4 +1,5 @@
 import { prisma } from "@/lib/prisma";
+import type { Prisma } from "@/generated/prisma/client";
 import {
   smeVidetiPseudonimOglasivaca,
   usloviVidljivostiOglasa,
@@ -36,21 +37,23 @@ export async function ucitajOglasePijace({
   /** `id` poslednjeg oglasa koji je klijent već dobio; `null` za prvu stranu. */
   posleId?: string | null;
 }) {
+  const uslov: Prisma.MarketplaceListingWhereInput = gazdinstvoId
+    ? {
+        status: "ACTIVE",
+        gazdinstvoId,
+        seller: {
+          AND: [
+            usloviVidljivostiOglasa(posmatrac),
+            { clanstvaGazdinstva: { some: { gazdinstvoId, status: "ODOBREN" } } },
+          ],
+        },
+      }
+    : oglasivacId
+      ? { status: "ACTIVE", sellerId: oglasivacId, seller: usloviVidljivostiOglasa(posmatrac) }
+      : { status: "ACTIVE", seller: usloviVidljivostiOglasa(posmatrac) };
+
   const redovi = await prisma.marketplaceListing.findMany({
-    where: gazdinstvoId
-      ? {
-          status: "ACTIVE",
-          gazdinstvoId,
-          seller: {
-            AND: [
-              usloviVidljivostiOglasa(posmatrac),
-              { clanstvaGazdinstva: { some: { gazdinstvoId, status: "ODOBREN" } } },
-            ],
-          },
-        }
-      : oglasivacId
-        ? { status: "ACTIVE", sellerId: oglasivacId, seller: usloviVidljivostiOglasa(posmatrac) }
-        : { status: "ACTIVE", seller: usloviVidljivostiOglasa(posmatrac) },
+    where: uslov,
     orderBy: [{ createdAt: "desc" }, { id: "desc" }],
     ...(posleId ? { cursor: { id: posleId }, skip: 1 } : {}),
     // Jedan više od strane: ako stigne, postoji i sledeća strana.
@@ -97,7 +100,17 @@ export async function ucitajOglasePijace({
     domace: jeDomace(l),
   }));
 
-  return { oglasi, imaJos };
+  // Tačan broj oglasa na karticama „Ponude" i „Potražnja" (13.12.2026: broj učitanih
+  // sa „+" nije govorio koliko oglasa ima). Broji se istim uslovom kao spisak, pa
+  // vidljivost oglasa deteta i filteri važe i za broj; računa se samo uz prvu stranu.
+  const ukupno = posleId
+    ? null
+    : await Promise.all([
+        prisma.marketplaceListing.count({ where: uslov }),
+        prisma.marketplaceListing.count({ where: { AND: [uslov, { tip: "POTRAZNJA" }] } }),
+      ]).then(([sve, potraznja]) => ({ ponuda: sve - potraznja, potraznja }));
+
+  return { oglasi, imaJos, ukupno };
 }
 
 /**

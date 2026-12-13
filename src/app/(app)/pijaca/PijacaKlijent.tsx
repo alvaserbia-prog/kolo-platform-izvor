@@ -57,6 +57,8 @@ interface Props {
   listings: Listing[];
   /** Server ima još oglasa posle prve strane (dugme „Pokaži još"). */
   imaJos?: boolean;
+  /** Tačan broj vidljivih oglasa po vrsti (server, `ucitajOglasePijace`). */
+  ukupno?: { ponuda: number; potraznja: number } | null;
   /** Pijaca u ime jednog gazdinstva — ista vrednost ide i uz naredne strane. */
   gazdinstvoId?: string | null;
   /** Oglasi jednog korisnika (`?oglasivac=`, sa profila) — ide i uz naredne strane. */
@@ -93,6 +95,7 @@ interface Props {
 export default function PijacaKlijent({
   listings: prvaStrana,
   imaJos: imaJosNaPocetku = false,
+  ukupno = null,
   gazdinstvoId = null,
   oglasivacId = null,
   isVerified,
@@ -201,6 +204,10 @@ export default function PijacaKlijent({
   // Brojači za prekidač Ponude | Potražnja (nezavisno od ostalih filtera).
   const brojPonuda = useMemo(() => listings.filter((l) => l.tip !== "POTRAZNJA").length, [listings]);
   const brojPotraznja = useMemo(() => listings.filter((l) => l.tip === "POTRAZNJA").length, [listings]);
+  // Na karticama stoji tačan broj oglasa, ne broj učitanih sa „+" (13.12.2026). Dok
+  // nisu svi učitani, broj daje server; kad jesu, učitani spisak je i tačan i svež.
+  const ukupnoPonuda = imaJos && ukupno ? Math.max(ukupno.ponuda, brojPonuda) : brojPonuda;
+  const ukupnoPotraznja = imaJos && ukupno ? Math.max(ukupno.potraznja, brojPotraznja) : brojPotraznja;
   const jePotraznja = tipPrikaza === "POTRAZNJA";
 
   // Brojači po kategoriji za čipove — aktivni oglasi tekućeg taba (Ponude/Potražnja).
@@ -324,8 +331,8 @@ export default function PijacaKlijent({
           vrednost={tipPrikaza}
           onPromena={setTipPrikaza}
           opcije={[
-            { vrednost: "PONUDA" as const, oznaka: <>{t("tab_ponude")} <span className="font-normal">({brojPonuda}{imaJos ? "+" : ""})</span></> },
-            { vrednost: "POTRAZNJA" as const, oznaka: <>{t("tab_potraznja")} <span className="font-normal">({brojPotraznja}{imaJos ? "+" : ""})</span></> },
+            { vrednost: "PONUDA" as const, oznaka: <>{t("tab_ponude")} <span className="font-normal">({ukupnoPonuda})</span></> },
+            { vrednost: "POTRAZNJA" as const, oznaka: <>{t("tab_potraznja")} <span className="font-normal">({ukupnoPotraznja})</span></> },
           ]}
         />
 
