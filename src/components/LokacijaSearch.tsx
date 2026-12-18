@@ -47,16 +47,18 @@ interface Props {
  */
 function predlozi(unos: string, samoSrbija: boolean): string[] {
   const q = normalizuj(unos.trim());
-  // Beograd je krovno mesto (`beograd-pravila.ts`): ko kuca „Beograd” dobija opštine.
-  if (q.length >= 3 && normalizuj(GRAD_BEOGRAD).startsWith(q)) return [...OPSTINE_BEOGRADA];
+  // Beograd je krovno mesto (`beograd-pravila.ts`): ko kuca „Beograd” dobija opštine, a
+  // ispod njih ostala mesta sa istim početkom („beo” → i Beočin).
+  const opstine = q.length >= 3 && normalizuj(GRAD_BEOGRAD).startsWith(q) ? OPSTINE_BEOGRADA : [];
   const pocinju: string[] = [];
   const sadrze: string[] = [];
   for (const n of samoSrbija ? NASELJA_SRBIJE : SVA_NASELJA) {
-    if (n === GRAD_BEOGRAD) continue;
+    if (n === GRAD_BEOGRAD || opstine.includes(n)) continue;
     const k = normalizuj(n);
     if (k.startsWith(q)) pocinju.push(n);
     else if (k.includes(q)) sadrze.push(n);
   }
+  if (opstine.length > 0) return [...opstine, ...pocinju];
   return [...pocinju, ...sadrze].slice(0, 10);
 }
 
