@@ -282,7 +282,7 @@ export const NASELJE_KOORDINATE: Record<string, readonly [number, number]> = {
   "Ledinci": [45.187, 19.8055],
   "Lelić": [44.2303, 19.8293],
   "Lenovac": [43.8052, 22.1649],
-  "Lestane": [44.7312, 20.5757],
+  "Leštane": [44.7312, 20.5757],
   "Lipar": [45.6139, 19.3692],
   "Lipe": [44.641, 20.9999],
   "Lipolist": [44.6978, 19.501],

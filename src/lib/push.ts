@@ -2,6 +2,7 @@ import { after } from "next/server";
 import webpush from "web-push";
 import { prisma } from "./prisma";
 import { jePushServis } from "@/lib/push-servis";
+import { jeKopijaProdukcije } from "@/lib/kopija-produkcije";
 
 /**
  * Web Push slanje (browser Push API + VAPID).
@@ -70,6 +71,8 @@ export function zakaziPush(userId: string, payload: PushPayload): void {
  */
 export async function posaljiPush(userId: string, payload: PushPayload): Promise<void> {
   try {
+    // Grana `razvoj` radi nad kopijom produkcione baze: pretplate su sa pravih uređaja.
+    if (jeKopijaProdukcije()) return;
     if (!konfigurisi()) return;
 
     // Pretplata upisana pre provere adrese (`push-servis.ts`) ne dobija poziv.

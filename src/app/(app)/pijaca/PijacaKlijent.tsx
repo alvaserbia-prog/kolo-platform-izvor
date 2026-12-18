@@ -13,6 +13,7 @@ import { formatCenaGlavni, iznosZaJedinicu, prikaziJedinicuCene } from "@/lib/ce
 import { KATEGORIJE, kategorijaKljuc, kategorijaEmoji } from "@/lib/kategorije";
 import { koordinateZaMesto, udaljenostKm, type Koordinate } from "@/lib/udaljenost";
 import { mestaOglasa } from "@/lib/mesta-pravila";
+import { GRAD_BEOGRAD, jeUBeogradu, mestoUIzboru } from "@/lib/beograd-pravila";
 import { PISI_PARAM } from "@/lib/kontakt-oglas";
 import { klaseDugmeta } from "@/components/ui/Dugme";
 import { KLASE_UNOSA } from "@/components/ui/Polje";
@@ -230,9 +231,21 @@ export default function PijacaKlijent({
     const brojaci = new Map<string, number>();
     for (const l of listings) {
       if (jePotraznja ? l.tip !== "POTRAZNJA" : l.tip === "POTRAZNJA") continue;
-      for (const lok of mestaOglasa(l)) brojaci.set(lok, (brojaci.get(lok) ?? 0) + 1);
+      const mesta = mestaOglasa(l);
+      for (const lok of mesta) {
+        if (lok !== GRAD_BEOGRAD) brojaci.set(lok, (brojaci.get(lok) ?? 0) + 1);
+      }
+      // Krovni „Beograd” broji oglas jednom, ma koliko beogradskih mesta nosio.
+      if (mesta.some(jeUBeogradu)) brojaci.set(GRAD_BEOGRAD, (brojaci.get(GRAD_BEOGRAD) ?? 0) + 1);
     }
-    return [...brojaci.entries()].sort((a, b) => a[0].localeCompare(b[0], "sr"));
+    // Beogradska mesta stoje odmah ispod krovnog „Beograd”.
+    const grupa = (lok: string) => (jeUBeogradu(lok) ? GRAD_BEOGRAD : lok);
+    return [...brojaci.entries()].sort(
+      (a, b) =>
+        grupa(a[0]).localeCompare(grupa(b[0]), "sr") ||
+        Number(b[0] === GRAD_BEOGRAD) - Number(a[0] === GRAD_BEOGRAD) ||
+        a[0].localeCompare(b[0], "sr"),
+    );
   }, [listings, jePotraznja]);
 
   const toggleLokacija = useCallback(
@@ -259,7 +272,8 @@ export default function PijacaKlijent({
         if (!jePotraznja && minCena && (l.price == null || l.price < Number(minCena))) return false;
         if (!jePotraznja && maxCena && (l.price == null || l.price > Number(maxCena))) return false;
         // Multi-select lokacije, OR logika: prazan izbor = sve lokacije.
-        if (lokacijeIzabrane.length > 0 && !mestaOglasa(l).some((m) => lokacijeIzabrane.includes(m))) return false;
+        // Izabran „Beograd” obuhvata svako beogradsko mesto (`mestoUIzboru`).
+        if (lokacijeIzabrane.length > 0 && !mestaOglasa(l).some((m) => mestoUIzboru(m, lokacijeIzabrane))) return false;
         if (samoDomace && !l.domace) return false;
         return true;
       })
@@ -440,7 +454,7 @@ export default function PijacaKlijent({
                           izabrana ? "bg-kolo-green-100 text-kolo-green-900 font-medium" : "text-kolo-text hover:bg-kolo-bg"
                         }`}
                       >
-                        <span className="truncate">
+                        <span className={`truncate ${lok !== GRAD_BEOGRAD && jeUBeogradu(lok) ? "pl-4" : ""}`}>
                           {izabrana && <span className="mr-1.5">✓</span>}
                           {lok}
                         </span>

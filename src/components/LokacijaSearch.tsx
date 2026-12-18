@@ -2,7 +2,8 @@
 
 import { useState, useRef, useEffect } from "react";
 import { useTranslations } from "next-intl";
-import { SVA_NASELJA, MAX_MESTO_VAN_SRBIJE, normalizujNaselje as normalizuj, razresiMestoVanSrbije, razresiNaselje, razresiNaseljeUSrbiji } from "@/lib/naselje";
+import { SVA_NASELJA, MAX_MESTO_VAN_SRBIJE, jeBeogradBezOpstine, normalizujNaselje as normalizuj, razresiMestoVanSrbije, razresiNaselje, razresiNaseljeUSrbiji } from "@/lib/naselje";
+import { GRAD_BEOGRAD, OPSTINE_BEOGRADA, oznakaMestaZaIzbor } from "@/lib/beograd-pravila";
 import { NASELJA_SRBIJE } from "@/lib/naselja-srbije";
 import { DRZAVE_SVETA } from "@/lib/drzave-sveta";
 import { bezOznakeDrzave, drzavaSaSpiska, mestoVanSrbije } from "@/lib/drzava-pravila";
@@ -46,9 +47,12 @@ interface Props {
  */
 function predlozi(unos: string, samoSrbija: boolean): string[] {
   const q = normalizuj(unos.trim());
+  // Beograd je krovno mesto (`beograd-pravila.ts`): ko kuca „Beograd” dobija opštine.
+  if (q.length >= 3 && normalizuj(GRAD_BEOGRAD).startsWith(q)) return [...OPSTINE_BEOGRADA];
   const pocinju: string[] = [];
   const sadrze: string[] = [];
   for (const n of samoSrbija ? NASELJA_SRBIJE : SVA_NASELJA) {
+    if (n === GRAD_BEOGRAD) continue;
     const k = normalizuj(n);
     if (k.startsWith(q)) pocinju.push(n);
     else if (k.includes(q)) sadrze.push(n);
@@ -150,6 +154,8 @@ function IzborNaselja({ value, onChange, placeholder = "npr. Sombor", className 
   const [showSugestije, setShowSugestije] = useState(false);
   const [aktivniIndex, setAktivniIndex] = useState(-1);
   const [greska, setGreska] = useState(false);
+  // „Beograd” bez opštine: ista greška, ali sa sopstvenom rečenicom.
+  const [beograd, setBeograd] = useState(false);
   const wrapperRef = useRef<HTMLDivElement>(null);
   const listaRef = useRef<HTMLUListElement>(null);
 
@@ -190,6 +196,7 @@ function IzborNaselja({ value, onChange, placeholder = "npr. Sombor", className 
       // Vrednost se NE briše — čovek vidi šta je otkucao i može da ispravi;
       // isti uslov proverava i server, pa neispravno mesto ne može da se sačuva.
       setGreska(true);
+      setBeograd(jeBeogradBezOpstine(s));
     }
   }
 
@@ -282,7 +289,7 @@ function IzborNaselja({ value, onChange, placeholder = "npr. Sombor", className 
                     : "text-kolo-muted hover:bg-kolo-green-50 hover:text-kolo-green-700"
                 }`}
               >
-                {naziv}
+                {oznakaMestaZaIzbor(naziv)}
               </button>
             </li>
           ))}
@@ -290,8 +297,12 @@ function IzborNaselja({ value, onChange, placeholder = "npr. Sombor", className 
       )}
       {greska && !spoljnaGreska && (
         <p role="alert" className="mt-1 text-xs text-kolo-danger">
-          {tc("mesto_iz_spiska")}
+          {beograd ? tc("beograd_opstina") : tc("mesto_iz_spiska")}
         </p>
+      )}
+      {/* Zatečeni „Beograd” sa naloga ili oglasa: poziv da se izabere opština. */}
+      {!greska && value === GRAD_BEOGRAD && (
+        <p className="mt-1 text-xs text-kolo-muted">{tc("beograd_opstina")}</p>
       )}
     </div>
   );

@@ -21,6 +21,7 @@
  * koristi — prevođenje bi tražilo da se prevedu i sami tekstovi notifikacija.
  */
 import { randomBytes } from "crypto";
+import { jeKopijaProdukcije } from "./kopija-produkcije";
 import { prevedi } from "./prevod-servera";
 import { prisma } from "./prisma";
 
@@ -133,6 +134,11 @@ export async function posaljiEmailRaw(
   html: string,
   kontekst = "email",
 ): Promise<boolean> {
+  // Grana `razvoj` radi nad kopijom produkcione baze: adrese su prave, pa mejl ne izlazi.
+  if (jeKopijaProdukcije()) {
+    console.log(`[${kontekst}] kopija produkcione baze — email nije poslat`);
+    return false;
+  }
   // Env se čita u runtime-u (ne module-level) da bi se promena na Vercel-u
   // odmah pokupila, bez ostatka starog keša.
   const RESEND_KEY = process.env.RESEND_API_KEY;
@@ -208,6 +214,10 @@ export async function posaljiEmailBatch(
   if (stavke.length === 0) return true;
   if (stavke.length > BATCH_MAX) {
     console.error(`[${kontekst}] Porcija veća od ${BATCH_MAX} — odbijeno`);
+    return false;
+  }
+  if (jeKopijaProdukcije()) {
+    console.log(`[${kontekst}] kopija produkcione baze — porcija nije poslata`);
     return false;
   }
 

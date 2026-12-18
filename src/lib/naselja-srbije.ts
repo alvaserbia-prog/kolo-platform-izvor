@@ -1,34 +1,15 @@
 // Naselja Republike Srbije — popis 2022 (bez KiM), uz blok škola iz JISP-a, i naselja
 // Autonomne pokrajine Kosovo i Metohija iz `naselja-kim.ts` (odluka vlasnika 05.12.2026).
 import { NASELJA_KIM } from "./naselja-kim";
+import { BEOGRAD } from "./beograd-pravila";
 
 // Organizovano po opštinama radi lakšeg održavanja
 const RAW: string[] = [
   // ── BEOGRAD ──────────────────────────────────────────────────────────────
-  "Beograd", "Zemun", "Novi Beograd", "Zvezdara", "Rakovica", "Čukarica",
-  "Voždovac", "Savski venac", "Stari grad", "Vračar", "Palilula",
-  // Barajevo
-  "Barajevo", "Arnajevo", "Baroševac", "Beljina", "Meljak", "Rožanci",
-  "Sibnica", "Šiljakovac", "Vranić",
-  // Grocka
-  "Grocka", "Begaljica", "Boleč", "Brestovik", "Dražanj", "Dražanj",
-  "Kaluđerica", "Lestane", "Pudarci", "Ritopek", "Saraorci", "Vinča",
-  // Lazarevac
-  "Lazarevac", "Baroševac", "Bistrica", "Junkovac", "Kruševica",
-  "Lukavica", "Medoševac", "Mirosaljci", "Petka", "Rudovci",
-  "Sokolovo", "Stepojevac", "Šopić", "Vreoci",
-  // Mladenovac
-  "Mladenovac", "Amerić", "Dubona", "Jagnjilo", "Koraćica",
-  "Markovac", "Međulužje", "Rabrovac", "Senaja", "Vlaška",
-  // Obrenovac
-  "Obrenovac", "Barič", "Draževac", "Grabovac", "Krtinska",
-  "Mislođin", "Rvati", "Skela", "Stubline", "Urovci",
-  // Sopot
-  "Sopot", "Drlupa", "Guberevac", "Mala Ivanča", "Nemenikuće",
-  "Parcani", "Rogača", "Slatina",
-  // Surčin
-  "Surčin", "Boljevci", "Dobanovci", "Jakovo", "Petrovčić",
-  "Progar", "Ugrinovci",
+  // Krovni „Beograd” ostaje u spisku samo zbog zatečenih zapisa; bira se opština ili
+  // naselje. Opštine i naselja Grada Beograda žive u `beograd-pravila.ts`.
+  "Beograd",
+  ...Object.values(BEOGRAD).flat(),
 
   // ── VOJVODINA — SEVERNA BAČKA ────────────────────────────────────────────
   // Subotica
@@ -412,7 +393,7 @@ const RAW: string[] = [
   // Smederevo
   "Smederevo", "Drugovac", "Kolari",
   "Lipe", "Lunjevac", "Mihajlovac",
-  "Šalinac",
+  "Šalinac", "Saraorci",
   // Smederevska Palanka
   "Smederevska Palanka", "Azanja",
   "Gložane", "Kusadak", "Mramorak",

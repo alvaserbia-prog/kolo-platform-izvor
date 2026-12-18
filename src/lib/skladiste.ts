@@ -1,4 +1,5 @@
 import { AwsClient } from "aws4fetch";
+import { jeKopijaProdukcije } from "./kopija-produkcije";
 
 /**
  * Skladište slika na Cloudflare R2 (S3-kompatibilan API).
@@ -95,6 +96,9 @@ export async function sacuvajNaR2(
  * Preskače URL-ove koji nisu sa našeg R2 javnog bazena (legacy Blob/base64/lokalni).
  */
 export async function obrisiSaR2(url: string | null | undefined): Promise<void> {
+  // Grana `razvoj` radi nad kopijom produkcione baze, a skladište deli sa produkcijom:
+  // adresa u kopiji pokazuje na sliku koju prikazuje ekolo.rs, pa se odatle ništa ne briše.
+  if (jeKopijaProdukcije()) return;
   if (!url || !r2Konfigurisan()) return;
   const baza = javniBaza();
   if (!baza || !url.startsWith(baza + "/")) return;

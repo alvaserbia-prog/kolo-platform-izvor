@@ -1,5 +1,5 @@
 {
-  "buildCommand": "if [ -n \"$DATABASE_URL\" ]; then prisma migrate deploy; fi && npm run build",
+  "buildCommand": "bash scripts/provera-baze-grane.sh && if [ -n \"$DATABASE_URL\" ]; then prisma migrate deploy || (sleep 8 && prisma migrate deploy); fi && npm run build",
   "ignoreCommand": "bash scripts/vercel-preskoci-build.sh",
   "build": {
     "env": {
@@ -10,7 +10,8 @@
     "deploymentEnabled": {
       "*": false,
       "main": true,
-      "production": true
+      "production": true,
+      "razvoj": true
     }
   },
   "regions": [

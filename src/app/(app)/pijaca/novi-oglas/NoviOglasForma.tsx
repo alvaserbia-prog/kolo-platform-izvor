@@ -10,7 +10,7 @@ import { MAX_MESTA_OGLASA } from "@/lib/mesta-pravila";
 import CenaUnos from "@/components/CenaUnos";
 import { KATEGORIJE, kategorijaEmoji, kategorijaKljuc } from "@/lib/kategorije";
 import { MAX_CENA_TEKST, parsirajCenu, type CenaParseRezultat, type CenaTip } from "@/lib/cena-oglas";
-import { razresiMesto } from "@/lib/naselje";
+import { jeBeogradBezOpstine, razresiMesto } from "@/lib/naselje";
 import { IZNOS, oglasIspunjavaMinimum } from "@/lib/doprinos-pravila";
 import {
   MAX_SLIKA,
@@ -329,9 +329,11 @@ export default function NoviOglasForma({
     if (!cena.ok) g.cena = porukaCene(cena);
     if (!category) g.kategorija = t("fali_kategorija");
     // Ista rečenica kao uz polje (`LokacijaSearch`) i sa servera (PORUKA_MESTO_IZ_SPISKA).
-    if (mestoTekst && !mesto) g.mesto = tc("mesto_iz_spiska");
+    // „Beograd” bez opštine (krovno mesto, `beograd-pravila.ts`) ima sopstvenu rečenicu.
+    if (mestoTekst && !mesto) g.mesto = jeBeogradBezOpstine(mestoTekst) ? tc("beograd_opstina") : tc("mesto_iz_spiska");
     else if (!verifikovan && !mesto) g.mesto = t("fali_mesto");
-    if (mesto && dodatnaMesta.some((m) => m.trim() && !razresiMesto(m))) g.dodatnaMesta = tc("mesto_iz_spiska");
+    const losaDodatna = mesto ? dodatnaMesta.find((m) => m.trim() && !razresiMesto(m)) : undefined;
+    if (losaDodatna) g.dodatnaMesta = jeBeogradBezOpstine(losaDodatna) ? tc("beograd_opstina") : tc("mesto_iz_spiska");
     if (!verifikovan && slike.length === 0) g.slike = t("fali_slika");
     return { g, cena };
   }

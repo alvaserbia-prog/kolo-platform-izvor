@@ -15,6 +15,7 @@
 import { NASELJA_SRBIJE } from "./naselja-srbije";
 import { NASELJA_BIH } from "./naselja-bih";
 import { drzavaMesta, drzavaSaSpiska, mestoVanSrbije, saOznakomDrzave } from "./drzava-pravila";
+import { GRAD_BEOGRAD } from "./beograd-pravila";
 
 /**
  * Naselja Bosne i Hercegovine u obliku u kome se čuvaju: sa oznakom države u nazivu
@@ -88,8 +89,27 @@ const INDEKS: Map<string, string> = (() => {
  * Mesto van Srbije vraća se sa oznakom države: „Sarajevo” i „Sarajevo, BiH” →
  * „Sarajevo (BiH)”. Kad unos pominje Bosnu, istoimeno naselje se traži prvo tamo
  * („Bistrica, BiH” → „Bistrica (BiH)”).
+ *
+ * „Beograd” sam po sebi nije mesto koje se bira (krovno mesto, `beograd-pravila.ts`):
+ * bira se opština ili prigradsko naselje, pa ovde vraća `null`.
  */
 export function razresiNaselje(unos: unknown): string | null {
+  const naselje = razresiNaseljeIliGrad(unos);
+  if (naselje !== GRAD_BEOGRAD) return naselje;
+  // Beograd je krovno mesto: bira se opština ili prigradsko naselje. Zatečeni
+  // „Beograd, Zemun” ume da nosi opštinu iza zareza, pa se ona traži pre odbijanja.
+  for (const deo of String(unos).split(/[,/;]|\s[-–—]\s/).slice(1)) {
+    const uze = razresiNaseljeIliGrad(deo);
+    if (uze && uze !== GRAD_BEOGRAD) return uze;
+  }
+  return null;
+}
+
+/**
+ * Isto kao `razresiNaselje`, ali prihvata i krovni „Beograd”. Samo za čitanje
+ * zatečenih zapisa (udaljenost, tačka na mapi) — nikad za upis novog mesta.
+ */
+export function razresiNaseljeIliGrad(unos: unknown): string | null {
   if (typeof unos !== "string") return null;
   const s = unos.trim().replace(/\s+/g, " ");
   if (!s) return null;
@@ -168,5 +188,10 @@ export function jeNaseljeIzSifarnika(unos: unknown): boolean {
  * `LokacijaSearch` i obrazac oglasa: čovek je ranije uz isto polje dobijao dve
  * različite rečenice, jednu od polja i drugu od servera.
  */
+/** Da li je unos krovni „Beograd” bez opštine — tada se ispisuje `common.beograd_opstina`. */
+export function jeBeogradBezOpstine(unos: unknown): boolean {
+  return razresiNaseljeIliGrad(unos) === GRAD_BEOGRAD && razresiNaselje(unos) === null;
+}
+
 export const PORUKA_MESTO_IZ_SPISKA =
   "Izaberi mesto iz ponuđenog spiska naselja, upiši samo jedno mesto.";

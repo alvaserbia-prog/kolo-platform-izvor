@@ -7,10 +7,11 @@
 
 import { NASELJE_OPSTINA, OPSTINA_KOORDINATE } from "./naselja-geo";
 import { NASELJE_KOORDINATE } from "./naselja-koordinate";
+import { BEOGRAD, opstinaUBeogradu } from "./beograd-pravila";
 import { NASELJA_BIH_KOORDINATE } from "./naselja-bih";
 import { NASELJA_KIM_KOORDINATE } from "./naselja-kim";
 import { drzavaMesta, saOznakomDrzave } from "./drzava-pravila";
-import { normalizujNaselje as normalizuj, razresiNaselje } from "./naselje";
+import { normalizujNaselje as normalizuj, razresiNaseljeIliGrad } from "./naselje";
 
 export type Koordinate = readonly [number, number];
 
@@ -35,6 +36,16 @@ const INDEKS: Map<string, Koordinate> = (() => {
     // naseljem u drugoj opštini (prvo upisano važi).
     if (koord && !m.has(kljuc)) m.set(kljuc, koord);
   }
+  // Naselja Grada Beograda bez sopstvene tačke dobijaju tačku svoje opštine
+  // (Batajnica → Zemun), a ne centar grada. Istoimena van Beograda se preskaču.
+  for (const [opstina, naselja] of Object.entries(BEOGRAD)) {
+    const koord = m.get(normalizuj(opstina));
+    if (!koord) continue;
+    for (const naselje of naselja) {
+      const kljuc = normalizuj(naselje);
+      if (opstinaUBeogradu(naselje) === opstina && !m.has(kljuc)) m.set(kljuc, koord);
+    }
+  }
   // Naselja Kosova i Metohije (deo šifarnika Srbije): generator im ne daje naziv koji
   // već ima tačku u užoj Srbiji, pa ne pregaze nijedno naselje odozgo.
   for (const [naselje, koord] of Object.entries(NASELJA_KIM_KOORDINATE)) {
@@ -51,7 +62,7 @@ const INDEKS: Map<string, Koordinate> = (() => {
 // Razreši lokaciju u koordinate. Nove lokacije se upisuju kao naselje iz
 // šifarnika, ali u bazi postoje i zatečeni slobodni unosi iz vremena kad je polje
 // bilo obično tekstualno („Novi Sad, Liman", „Stanišić (Sombor)") — njih razrešava
-// `razresiNaselje`, pa i takvi oglasi i dalje prikazuju udaljenost.
+// `razresiNaseljeIliGrad`, pa i takvi oglasi i dalje prikazuju udaljenost.
 export function koordinateZaMesto(naziv: string | null | undefined): Koordinate | null {
   if (!naziv) return null;
   // Mesto van šifarnika („Minhen (Nemačka)”, set 5.2.9) nema tačku. Bez ovoga bi
@@ -59,7 +70,8 @@ export function koordinateZaMesto(naziv: string | null | undefined): Koordinate 
   if (drzavaMesta(naziv) === "OSTALE") return null;
   const cel = normalizuj(naziv);
   if (INDEKS.has(cel)) return INDEKS.get(cel)!;
-  const naselje = razresiNaselje(naziv);
+  // Zatečeni „Beograd” i „Beograd, Banovo brdo” dobijaju tačku grada (krovno mesto).
+  const naselje = razresiNaseljeIliGrad(naziv);
   return naselje ? INDEKS.get(normalizuj(naselje)) ?? null : null;
 }
 
