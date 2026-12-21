@@ -138,7 +138,7 @@ export async function izvrsiZrnoOperacije(datum: Date) {
       if (!fazaUpisa) { await cancel(z.id, "upis"); continue; }
       if (!z.user.wallet) { await cancel(z.id, "upis"); continue; }
       // Set 4.8.2: status se proverava i pri izvršenju — korisnik (kome je u
-      // međuvremenu pala verifikacija) i dete ZRNO ne upisuju (Pravilnik čl. 22 st. 3, čl. 52 st. 2).
+      // međuvremenu pala verifikacija) ZRNO ne upisuje (Pravilnik čl. 22 st. 3).
       if (!smeUpisatiZrno(statusUcesnika(z.user))) { await cancel(z.id, "upis"); continue; }
       const walletBalance = z.user.wallet.balance;
 
@@ -368,7 +368,6 @@ export async function izracunajGlasove(userId: string): Promise<number> {
     }),
     prisma.user.findMany({ where: { id: { in: ids } }, select: { id: true, ...IZBOR_STATUSA } }),
   ]);
-  // `statusUcesnika` bez stanja deteta: dete nikad nije čuvar, pa je dovoljno.
   const cuvari = new Set(
     korisnici.filter((k) => smeAktiviratiZrno(statusUcesnika(k))).map((k) => k.id),
   );

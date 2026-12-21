@@ -33,7 +33,7 @@ export default async function NadzorPage() {
 
   const user = await prisma.user.findUnique({
     where: { id: session.user.id },
-    select: { tipKorisnika: true, maloletan: true, jeOsnivac: true, verified: true, indeksStvarnosti: true, potvrdjenAt: true },
+    select: { tipKorisnika: true, jeOsnivac: true, verified: true, indeksStvarnosti: true, potvrdjenAt: true },
   });
   if (!user || !mozeNadzor(user)) {
     return (

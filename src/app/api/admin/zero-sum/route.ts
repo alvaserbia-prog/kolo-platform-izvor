@@ -8,7 +8,7 @@ import { jeSuperadmin } from "@/lib/dozvole";
 export async function GET() {
   const session = await getServerSession(authOptions);
   if (!session || !jeSuperadmin(session.user))
-    return await greska("Pristup odbijen.", 403);
+    return await greska("Nemaš pristup ovome.", 403);
 
   const result = await prisma.wallet.aggregate({ _sum: { balance: true } });
   const zbir = result._sum.balance ?? 0;

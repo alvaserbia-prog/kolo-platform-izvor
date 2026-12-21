@@ -14,6 +14,8 @@ const jezici = [
   { kod: "ru", ikona: "/flags/ru.svg", naziv: "Русский", kratko: "RU" },
   { kod: "hr", ikona: "/flags/hr.svg", naziv: "Hrvatski", kratko: "HR" },
   { kod: "hu", ikona: "/flags/hu.svg", naziv: "Magyar", kratko: "HU" },
+  { kod: "bs", ikona: "/flags/ba.svg", naziv: "Bosanski", kratko: "BS" },
+  { kod: "sk", ikona: "/flags/sk.svg", naziv: "Slovenčina", kratko: "SK" },
   { kod: "en", ikona: "/flags/gb.svg", naziv: "English", kratko: "EN" },
 ];
 

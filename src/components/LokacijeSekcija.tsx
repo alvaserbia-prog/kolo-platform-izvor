@@ -77,9 +77,6 @@ export default function LokacijeSekcija({
     >();
     let bez = 0;
     for (const c of clanovi) {
-      // 🔴 Dete se ne broji uz punoletne (odluka vlasnika 25.10. i 30.11.2026): spisak
-      // mesta i mapa korisnika ispod njega daju isti broj.
-      if (c.maloletan) continue;
       const kljuc = normalizujLokaciju(c.location);
       if (!kljuc) {
         bez++;

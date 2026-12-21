@@ -18,7 +18,7 @@ export async function POST(
   // Odlučuje isključivo superadmin — isto lice koje jedino i vidi unete podatke
   // (DPIA 5.6). Odluka bez uvida u prijavu bila bi odluka na slepo.
   if (!session || !jeSuperadmin(session.user))
-    return await greska("Pristup odbijen.", 403);
+    return await greska("Nemaš pristup ovome.", 403);
 
   const { id } = await params;
 
@@ -50,10 +50,10 @@ export async function POST(
   ]);
   if (potvrdjeno === 0) {
     if (zahteva > 0)
-      return await greska("Nije moguće odobriti — član Kola još nije potvrdio ispunjenost uslova.", 409);
+      return await greska("Prijava ne može da se odobri: član Kola još nije potvrdio ispunjenost uslova.", 409);
     const obrazlozenje = typeof body.obrazlozenjeFondacije === "string" ? body.obrazlozenjeFondacije.trim() : "";
     if (obrazlozenje.length < 10)
-      return await greska("Podnosilac nema člana Kola koji ga lično zna — Fondacija potvrđuje ispunjenost uslova uz obrazloženje.", 409);
+      return await greska("Podnosilac nema člana Kola koji ga lično zna, pa ispunjenost uslova potvrđuje Fondacija, uz obrazloženje.", 409);
     try {
       await potvrdiUsloveFondacija(id, session.user.id, obrazlozenje);
     } catch (e) {

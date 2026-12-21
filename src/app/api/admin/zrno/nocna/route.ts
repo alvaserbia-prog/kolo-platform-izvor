@@ -12,7 +12,7 @@ import { dohvatiFazuStatus } from "@/lib/protokol/faza-sistema";
 export async function POST() {
   const session = await getServerSession(authOptions);
   if (!session || !jeSuperadmin(session.user))
-    return await greska("Pristup odbijen.", 403);
+    return await greska("Nemaš pristup ovome.", 403);
 
   try {
     const rezultat = await izvrsiZrnoOperacije(new Date());
@@ -31,7 +31,7 @@ export async function POST() {
 export async function PATCH() {
   const session = await getServerSession(authOptions);
   if (!session || !jeSuperadmin(session.user))
-    return await greska("Pristup odbijen.", 403);
+    return await greska("Nemaš pristup ovome.", 403);
 
   const current = await prisma.zrnoKanal.findUnique({ where: { id: "singleton" } });
   const novoStanje = !(current?.isActive ?? false);
@@ -40,7 +40,7 @@ export async function PATCH() {
     const faza = await dohvatiFazuStatus();
     if (faza.faza === "FAZA_1")
       return await greska(
-        "Upis ZRNA se ne otvara u Fazi 1 — otvara se sam, dostizanjem praga za Fazu 2 (Pravilnik čl. 22 st. 1, čl. 41).",
+        "Upis ZRNA se ne otvara u Fazi 1. Otvara se sam, kad se dostigne prag za Fazu 2 (Pravilnik čl. 22 st. 1, čl. 41).",
         409,
       );
   }

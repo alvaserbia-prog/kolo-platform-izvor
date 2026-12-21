@@ -19,16 +19,14 @@ export class PreporukaGreska extends Error {
 async function ucesnik(id: string): Promise<UcesnikPreporuke | null> {
   const u = await prisma.user.findUnique({
     where: { id },
-    select: { id: true, maloletan: true, status: true, deaktiviranAt: true },
+    select: { id: true, status: true, deaktiviranAt: true },
   });
   if (!u) return null;
   // Status iz jezgra statusa (set 4.8.2) — preporuku daje samo član Kola, odnosno
-  // osnivač (dokaz stvarnosti čl. 20 st. 1). Dete se ovde ne razrešava do stanja: dete
-  // preporuku ne daje ni ne prima, pa je dovoljno da nije potvrđeno.
-  const status = u.maloletan ? null : await ucitajStatus(u.id);
+  // osnivač (dokaz stvarnosti čl. 20 st. 1).
+  const status = await ucitajStatus(u.id);
   return {
     id: u.id,
-    maloletan: u.maloletan,
     aktivan: u.status === UserStatus.ACTIVE && u.deaktiviranAt === null,
     potvrdjen: status != null && jePotvrdjen(status),
   };
@@ -95,7 +93,7 @@ export async function dajPreporuku(odId: string, zaId: string, tekstUlaz?: unkno
   const tekst = normalizujTekstPreporuke(tekstUlaz);
   if (!tekst.ok) throw new PreporukaGreska(tekst.razlog, 400);
   const [od, za] = await Promise.all([ucesnik(odId), ucesnik(zaId)]);
-  if (!od || !za) throw new PreporukaGreska("Korisnik ne postoji.", 404);
+  if (!od || !za) throw new PreporukaGreska("Korisnik nije pronađen.", 404);
   const odluka = smePreporuciti(od, za);
   if (!odluka.ok) throw new PreporukaGreska(odluka.razlog, 403);
   await prisma.preporuka.upsert({
@@ -112,9 +110,8 @@ export async function povuciPreporuku(odId: string, zaId: string) {
 
 /**
  * Briše preporuke koje je korisnik dao i koje je primio — pri prestanku statusa
- * (dokaz stvarnosti čl. 20 st. 5) i pri prevođenju naloga u maloletni (dete ih ne daje i
- * ne prima). Gašenje naloga anonimizuje red korisnika umesto da ga briše, pa
- * kaskada iz šeme tu ne pomaže — zato poziv postoji izričito.
+ * (dokaz stvarnosti čl. 20 st. 5). Gašenje naloga anonimizuje red korisnika umesto
+ * da ga briše, pa kaskada iz šeme tu ne pomaže — zato poziv postoji izričito.
  */
 export async function obrisiPreporuke(userId: string, tx: Prisma.TransactionClient = prisma) {
   await tx.preporuka.deleteMany({ where: { OR: [{ odId: userId }, { zaId: userId }] } });

@@ -11,10 +11,10 @@ import { izmeniGazdinstvo, izmeniOpis, obrisiGazdinstvo, GazdinstvoGreska } from
  */
 export async function PATCH(req: Request, { params }: { params: Promise<{ id: string }> }) {
   const session = await getServerSession(authOptions);
-  if (!session) return await greska("Nije prijavljen.", 401);
+  if (!session) return await greska("Nisi prijavljen. Prijavi se ponovo.", 401);
   const { id } = await params;
   const body = await req.json().catch(() => null);
-  if (!body || typeof body !== "object") return await greska("Neispravan zahtev.", 400);
+  if (!body || typeof body !== "object") return await greska("Zahtev nije ispravan. Pokušaj ponovo.", 400);
   try {
     if ((body as { samoOpis?: unknown }).samoOpis === true) {
       await izmeniOpis(session.user.id, id, (body as { opis?: unknown }).opis);
@@ -37,7 +37,7 @@ export async function PATCH(req: Request, { params }: { params: Promise<{ id: st
  */
 export async function DELETE(_req: Request, { params }: { params: Promise<{ id: string }> }) {
   const session = await getServerSession(authOptions);
-  if (!session) return await greska("Nije prijavljen.", 401);
+  if (!session) return await greska("Nisi prijavljen. Prijavi se ponovo.", 401);
   const { id } = await params;
   try {
     const { ishod } = await obrisiGazdinstvo(session.user.id, id);

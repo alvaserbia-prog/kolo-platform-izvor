@@ -9,7 +9,7 @@ import { logAdminAkcija } from "@/lib/audit";
 export async function GET(_req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
   const session = await getServerSession(authOptions);
   if (!session || !jeAdmin(session.user)) {
-    return await greska("Nemate pristup.", 403);
+    return await greska("Nemaš pristup ovome.", 403);
   }
 
   const { id } = await params;
@@ -43,7 +43,6 @@ export async function GET(_req: NextRequest, { params }: { params: Promise<{ id:
     vlasnikId: pokrovitelj.vlasnikId,
     vlasnikPseudonim: pokrovitelj.vlasnik.pseudonim,
     rsdKumulativ: Number(pokrovitelj.rsdKumulativ),
-    trenutniNivo: pokrovitelj.trenutniNivo,
     status: pokrovitelj.status,
     createdAt: pokrovitelj.createdAt.toISOString(),
     doprinosi: pokrovitelj.doprinosi.map((d) => ({
@@ -56,7 +55,6 @@ export async function GET(_req: NextRequest, { params }: { params: Promise<{ id:
     })),
     bonusiEmisije: pokrovitelj.bonusiEmisije.map((b) => ({
       id: b.id,
-      nivo: b.nivo,
       bonusPoen: b.bonusPoen,
       transactionId: b.transactionId,
       createdAt: b.createdAt.toISOString(),
@@ -67,7 +65,7 @@ export async function GET(_req: NextRequest, { params }: { params: Promise<{ id:
 export async function PATCH(req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
   const session = await getServerSession(authOptions);
   if (!session || !jeAdmin(session.user)) {
-    return await greska("Nemate pristup.", 403);
+    return await greska("Nemaš pristup ovome.", 403);
   }
 
   const { id } = await params;

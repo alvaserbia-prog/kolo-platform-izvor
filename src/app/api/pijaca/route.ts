@@ -11,17 +11,7 @@ import { emitujNoviOglas } from "@/lib/oglas-dogadjaji";
 import { razresiMesto, PORUKA_MESTO_IZ_SPISKA } from "@/lib/naselje";
 import { MAX_MESTA_OGLASA, procitajDodatnaMesta } from "@/lib/mesta-pravila";
 import { smeDaPostaviOglas, zabeleziDoprinos } from "@/lib/protokol/doprinos-sadrzaju";
-import { javiRoditeljimaZaOglas } from "@/lib/protokol/deca";
 import { upravljackoClanstvo, probajEvidentiratiGazdinstvo, GAZDINSTVO_ZA_OZNAKU, jeDomace } from "@/lib/protokol/gazdinstvo";
-import {
-  smeObjavitiOglas,
-  smeVidetiPseudonimOglasivaca,
-  stanjeNaloga,
-  ucitajUcesnika,
-  usloviVidljivostiOglasa,
-} from "@/lib/protokol/deca";
-import { idPrijatelja } from "@/lib/protokol/prijateljstva";
-import { PORUKA_CEKA_RODITELJA, PORUKA_NIJE_DETE_KOLA } from "@/lib/deca-pravila";
 import { smeProsireno } from "@/lib/dozvole";
 import { writeFile, mkdir } from "fs/promises";
 import path from "path";
@@ -30,16 +20,9 @@ import { randomUUID } from "crypto";
 const MAX_IMAGES = MAX_SLIKA;
 const MAX_SIZE = MAX_PO_SLICI;
 
-// GET /api/pijaca — lista aktivnih oglasa
-//
-// Ruta je otvorena i neprijavljenom posetiocu, pa je vidljivost dečjih oglasa
-// (Pravilnik o učešću dece, čl. 24) morala da uđe upravo ovde: gost nikada ne vidi
-// oglas maloletnog korisnika, punoletni ga vidi uz saglasnost roditelja, a dete
-// vidi oglase druge dece uvek.
+// GET /api/pijaca — lista aktivnih oglasa. Ruta je otvorena i neprijavljenom posetiocu.
 export async function GET(req: NextRequest) {
   const { searchParams } = req.nextUrl;
-  const session = await getServerSession(authOptions);
-  const posmatrac = session ? await ucitajUcesnika(session.user.id) : null;
   // Multi-select kategorije (OR): ?kat=slug1,slug2. Legacy parametar
   // `kategorija` (jedna vrednost) i dalje radi.
   const kategorije = parsirajKatParam(searchParams.get("kat") ?? searchParams.get("kategorija"));
@@ -51,7 +34,6 @@ export async function GET(req: NextRequest) {
 
   const where: Record<string, unknown> = {
     status: "ACTIVE",
-    seller: usloviVidljivostiOglasa(posmatrac),
   };
   if (tip === "PONUDA" || tip === "POTRAZNJA") where.tip = tip;
   if (kategorije.length > 0) where.category = { in: kategorije };
@@ -78,23 +60,15 @@ export async function GET(req: NextRequest) {
       category: true, images: true, location: true, dodatnaMesta: true, createdAt: true,
       sellerId: true,
       alkoholnoPice: true,
-      seller: { select: { pseudonim: true, verified: true, maloletan: true } },
+      seller: { select: { pseudonim: true, verified: true } },
       gazdinstvo: GAZDINSTVO_ZA_OZNAKU,
     },
   });
-
-  // Dete sa roditeljem oglase vidi BEZ pseudonima oglašivača, osim oglasa svojih
-  // prijatelja (Pravilnik o učešću dece čl. 5 st. 1 t. 2).
-  const prijatelji =
-    posmatrac?.maloletan && posmatrac.stanje === "POVEZANO" ? await idPrijatelja(posmatrac.id) : [];
 
   // Oznaka DOMAĆE se izvodi (Pravilnik o gazdinstvima čl. 18); članstvo se ne šalje.
   return NextResponse.json({
     listings: listings.map(({ gazdinstvo, ...l }) => ({
       ...l,
-      seller: smeVidetiPseudonimOglasivaca(posmatrac, l.sellerId, prijatelji)
-        ? l.seller
-        : { ...l.seller, pseudonim: null },
       domace: jeDomace({ sellerId: l.sellerId, alkoholnoPice: l.alkoholnoPice, gazdinstvo }),
     })),
   });
@@ -183,31 +157,15 @@ export async function POST(req: NextRequest) {
   // za neverifikovane (limit od tri oglasa, zabrana potražnje).
   const korisnik = await prisma.user.findUnique({
     where: { id: session.user.id },
-    select: { verified: true, maloletan: true },
+    select: { verified: true },
   });
   if (!korisnik) return await greska("Nalog ne postoji.", 401);
 
-  // 🔴 Za oglas maloletnog korisnika važe ISTI uslovi objave kao za svaki drugi
-  // oglas — razlikuje se samo vidljivost (Pravilnik o učešću dece, čl. 24 st. 1). Ograničenja
-  // za nepotvrđen nalog (samo ponuda, najviše tri, sadržinski minimum) postoje
-  // zbog naloga iza kog niko ne stoji; iza deteta stoje roditelj i svi koji su
-  // roditelja potvrdili, pa se na njega ne primenjuju.
-  //
-  // Ovim se ništa ne zaobilazi: oglas objavljuje samo dete Kola, iza koga stoji
-  // roditelj član Kola kome je član Kola potvrdio postojanje deteta (čl. 5 st. 1 t. 3).
-  // R-01, mera M-9: isto važi i za člana čiji je identitet utvrđen na
+  // R-01, mera M-9: puna prava objave ima i član čiji je identitet utvrđen na
   // donatorskom putu — iza njegovog naloga stoji identitet koji je banka već
   // identifikovala, pa ograničenja pisana za nalog iza kog ne stoji niko
   // (samo ponuda, najviše tri, sadržinski minimum) nemaju predmet.
-  const punaPravaObjave =
-    smeProsireno({ verified: korisnik.verified }) ||
-    korisnik.maloletan;
-
-  // Oglas maloletnog učesnika objavljuje samo dete Kola (Pravilnik o učešću dece
-  // čl. 24 st. 1, 5). Dete na čekanju i dete sa roditeljem ne objavljuju.
-  const stanje = await stanjeNaloga(session.user.id);
-  if (stanje === "NA_CEKANJU") return await greska(PORUKA_CEKA_RODITELJA, 403);
-  if (!smeObjavitiOglas(stanje)) return await greska(PORUKA_NIJE_DETE_KOLA, 403);
+  const punaPravaObjave = smeProsireno({ verified: korisnik.verified });
 
 
   // Provera se radi PRE slanja slika na R2 — odbijen oglas ne sme da ostavi
@@ -299,14 +257,6 @@ export async function POST(req: NextRequest) {
   // Doprinos gazdinstva (Pravilnik o gazdinstvima čl. 16) se evidentira kad član ima objavljen oglas
   // kojim nešto nudi — bilo koji, ne samo u ime gazdinstva. Ne baca.
   await probajEvidentiratiGazdinstvo(session.user.id);
-
-  // 🔴 Oglas maloletnog naloga: javi roditelju (Pravilnik o učešću dece, čl. 20 st. 4; R-07 M-5″).
-  // Roditelj odgovara za sadržaj koji je dete objavilo DO TRENUTKA UKLANJANJA, a taj
-  // oglas vide pretežno ili isključivo druga deca — on je jedini odrastao koji ga
-  // uopšte vidi. Bez obaveštenja je odredba neizvodljiva. Ne baca.
-  if (korisnik.maloletan) {
-    await javiRoditeljimaZaOglas(session.user.id, { id: listing.id, title });
-  }
 
   // Obavesti korisnike koji prate ovu kategoriju. Ne sme da obori objavu oglasa
   // ako pukne — oglas je već upisan.

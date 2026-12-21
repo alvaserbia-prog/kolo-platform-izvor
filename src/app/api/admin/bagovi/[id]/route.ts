@@ -26,7 +26,7 @@ export async function PATCH(
 
   const validStatusi = ["PRIJAVLJEN", "U_RADU", "RESENO", "ODBIJENO"];
   if (!validStatusi.includes(status)) {
-    return await greska("Nevalidan status.", 400);
+    return await greska("Neispravan izbor.", 400);
   }
 
   const bag = await prisma.bug.findUnique({
@@ -56,7 +56,7 @@ export async function PATCH(
   const bagKljuc = BAG_KLJUC[status] ?? "bag_promenjen";
   const BAG_SR: Record<string, [string, string]> = {
     bag_u_radu: ["Radi se na tvojoj prijavi", `Primili smo tvoju prijavu „${bag.naslov}" i radimo na njoj.`],
-    bag_reseno: ["Prijavljeni bag je rešen", `Greška iz tvoje prijave — „${bag.naslov}“ — je otklonjena. Hvala ti.`],
+    bag_reseno: ["Prijavljeni bag je rešen", `Greška iz tvoje prijave „${bag.naslov}“ je otklonjena. Hvala ti.`],
     bag_odbijeno: ["Prijava baga je odbijena", `Tvoja prijava „${bag.naslov}" nije prihvaćena kao greška.`],
     bag_promenjen: ["Status prijave baga je promenjen", `Status tvoje prijave „${bag.naslov}" je promenjen.`],
   };

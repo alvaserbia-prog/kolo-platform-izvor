@@ -73,8 +73,8 @@ export async function GET(req: NextRequest) {
       razlog: istekla
         ? bezRevizije
           ? "Istekao rok od dvanaest meseci po osnovu iz čl. 18 st. 3; pravo prestaje istekom roka, bez revizije."
-          : "Istekao rok reverifikacije statusa (čl. 18, 19); status nije ponovo potvrđen."
-        : "Verifikacija je prestala — osnov za program više ne važi.",
+          : "Istekao je rok za ponovnu potvrdu statusa (čl. 18 i 19), a status nije ponovo potvrđen."
+        : "Korisnik više nije u Kolu, pa osnov za program više ne važi.",
     });
 
     if (istekla) istekloRevizija++;

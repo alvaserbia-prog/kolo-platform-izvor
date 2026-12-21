@@ -9,9 +9,7 @@
  * odluci vlasnika 18.10.2026: „to u principu ne bi ograničavalo". Ne vraćati ih kao
  * drugu proveru pored ove.
  *
- * Važi za SVAKOGA, i za početne korisnike i nosioce ZRNA (odluka vlasnika). Izuzeta
- * je samo potvrda koju roditelj daje detetu na 18. rođendan — nju daje sistem, ne
- * čovek pred ekranom (`izvrsiVerifikacijuBezTokena`).
+ * Važi za SVAKOGA, i za početne korisnike i nosioce ZRNA (odluka vlasnika).
  *
  * Zaustavljanje NIJE suspenzija: staje samo potvrđivanje, do kraja dana. Suspenziju
  * celog naloga Fondacija izriče po postupku iz Uslova, ako proceni da treba.

@@ -36,7 +36,6 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function ZadrugaPage({ params }: { params: Promise<{ id: string }> }) {
   const session = await getServerSession(authOptions);
   if (!session) redirect("/login");
-  if (session.user.maloletan) redirect("/pocetna");
   const { id } = await params;
 
   const z = await prisma.krug.findUnique({

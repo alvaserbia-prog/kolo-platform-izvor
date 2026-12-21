@@ -15,12 +15,9 @@ import { sacuvajLogotip, LogotipGreska } from "@/lib/protokol/logotip-pokrovitel
  */
 export async function POST(req: NextRequest) {
   const session = await getServerSession(authOptions);
-  if (!session) return await greska("Nije prijavljen.", 401);
+  if (!session) return await greska("Nisi prijavljen. Prijavi se ponovo.", 401);
   // Potvrda stvarnosti nije uslov (set 4.8.0): novčano pokroviteljstvo podnosioca
-  // ne potvrđuje, nego ga može dovesti na spisak za poziv (dokaz stvarnosti čl. 8 st. 1 t. 3). Ostaje uslov punoletstva.
-  const korisnik = await prisma.user.findUnique({ where: { id: session.user.id }, select: { maloletan: true } });
-  if (!korisnik || korisnik.maloletan)
-    return await greska("Prijavu pokroviteljstva ne može podneti maloletni korisnik.", 403);
+  // ne potvrđuje, nego ga može dovesti na spisak za poziv (dokaz stvarnosti čl. 8 st. 1 t. 3).
 
   const fd = await req.formData().catch(() => null);
   const fajl = fd?.get("logotip");

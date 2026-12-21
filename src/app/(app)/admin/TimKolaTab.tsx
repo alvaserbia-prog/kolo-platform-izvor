@@ -23,6 +23,7 @@ import { KLASE_UNOSA } from "@/components/ui/Polje";
 import { useDijalog } from "@/components/ui/Dijalog";
 import { fmtDatum } from "@/lib/format";
 import { NAPOMENA_MAX, type Ko } from "@/lib/tim-kola-pravila";
+import TimPrijaveSpisak from "./TimPrijaveSpisak";
 
 type OdsekAdmin = { kod: string; ko: Ko; otvoren: boolean; otvorenAt: string | null; zatvorenAt: string | null; napomena: string | null };
 type Volonter = {
@@ -90,6 +91,9 @@ export default function TimKolaTab({ onDone }: { onDone?: () => void }) {
       {dijalog}
       <NaslovSekcije opis={t("tim_opis")}>{t("tim_naslov")}</NaslovSekcije>
       {greska && <Obavestenje vrsta="greska">{greska}</Obavestenje>}
+
+      {/* Prijave za Tim Kola (139) stoje prve: na njih se odgovara telefonom ili porukom. */}
+      <TimPrijaveSpisak />
 
       <section className="space-y-3">
         <NaslovSekcije nivo={3}>{t("tim_volonteri")}</NaslovSekcije>

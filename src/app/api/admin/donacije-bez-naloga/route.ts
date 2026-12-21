@@ -20,14 +20,14 @@ import {
  */
 export async function GET() {
   const session = await getServerSession(authOptions);
-  if (!session) return await greska("Nije prijavljen.", 401);
+  if (!session) return await greska("Nisi prijavljen. Prijavi se ponovo.", 401);
   if (!jeAdmin(session.user)) return await greska("Samo admin.", 403);
   return NextResponse.json({ unosi: await listaDonacijaBezNaloga(), smeUnos: jeSuperadmin(session.user) });
 }
 
 export async function POST(req: NextRequest) {
   const session = await getServerSession(authOptions);
-  if (!session) return await greska("Nije prijavljen.", 401);
+  if (!session) return await greska("Nisi prijavljen. Prijavi se ponovo.", 401);
   if (!jeSuperadmin(session.user)) return await greska("Samo superadmin.", 403);
   const body = await req.json().catch(() => ({}));
   try {

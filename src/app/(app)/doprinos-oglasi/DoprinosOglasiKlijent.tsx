@@ -64,7 +64,7 @@ export default function DoprinosOglasiKlijent({ oglasi, isVerified, ulazZaPotvrd
       <NaslovStranice naslov={t("naslov")} opis={t("opis")} />
 
       {!isVerified && (
-        <Obavestenje vrsta="upozorenje">{t("neVerifikovanInfo")}</Obavestenje>
+        <Obavestenje vrsta="upozorenje">{t("neVerifikovanInfo")}{" "}<Link href="/verifikacija" className="font-semibold text-kolo-green-700 hover:underline">{t("udji_u_kolo")} →</Link></Obavestenje>
       )}
 
       {/* Ulaz za čuvare Kola i lice koje UO ovlasti (operativni 5.0 čl. 13; #51). */}

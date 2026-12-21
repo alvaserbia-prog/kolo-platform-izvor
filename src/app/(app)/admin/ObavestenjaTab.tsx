@@ -3,7 +3,7 @@
 /**
  * Cirkularna SISTEMSKA obaveštenja — sastavljanje i slanje svim korisnicima.
  *
- * Namena je uska: izmene Uslova/Politike (Uslovi čl. 43, Politika čl. 47),
+ * Namena je uska: izmene Uslova/Politike (Uslovi čl. 43, Politika čl. 42),
  * planirani zastoj duži od 24h (Uslovi čl. 36). NIJE kanal za vesti ni bilten —
  * za to je potrebna dopuna Politike i zaseban pristanak korisnika.
  *

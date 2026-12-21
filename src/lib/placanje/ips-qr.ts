@@ -11,7 +11,7 @@
  *  - USAGLAŠAVANJE: donator šalje potvrdu o uplati; admin nađe priliv u izvodu po pozivu na
  *    broj i potvrdi PENDING zapis u admin panelu → tek tada se emituje POEN.
  *    🔴 Prijem utvrđuje ČOVEK (donacije čl. 6 st. 3): potvrda traži poređenje
- *    uplatioca iz izvoda sa nalogom, u roku od 24 časa od priliva (čl. 6 st. 5). Izuzetka
+ *    uplatioca iz izvoda sa nalogom, kad novac stigne (čl. 6 st. 5). Izuzetka
  *    nema: donacija unapred je ukinuta setom 5.3.0, pa ni potvrda o uplati ni odgovor
  *    banke (callback) ne evidentiraju ništa — `protokol/potvrda-uplate.ts`.
  *

@@ -31,9 +31,9 @@ import {
 
 export async function GET() {
   const session = await getServerSession(authOptions);
-  if (!session) return await greska("Nije prijavljen.", 401);
+  if (!session) return await greska("Nisi prijavljen. Prijavi se ponovo.", 401);
   const status = await ucitajStatus(session.user.id);
-  if (!status) return await greska("Nije prijavljen.", 401);
+  if (!status) return await greska("Nisi prijavljen. Prijavi se ponovo.", 401);
   try {
     if (jePotvrdjen(status)) {
       const zahtevi = await spisakZaPoziv(session.user.id);
@@ -61,7 +61,7 @@ export async function GET() {
 
 export async function POST(req: NextRequest) {
   const session = await getServerSession(authOptions);
-  if (!session) return await greska("Nije prijavljen.", 401);
+  if (!session) return await greska("Nisi prijavljen. Prijavi se ponovo.", 401);
   const body = await req.json().catch(() => ({}));
   const osnov = body.osnov === undefined || body.osnov === null ? "ZAHTEV" : body.osnov;
   if (!jeOsnovSpiska(osnov)) return await greska("Nepoznat osnov.", 400);
@@ -85,7 +85,7 @@ export async function POST(req: NextRequest) {
 
 export async function DELETE() {
   const session = await getServerSession(authOptions);
-  if (!session) return await greska("Nije prijavljen.", 401);
+  if (!session) return await greska("Nisi prijavljen. Prijavi se ponovo.", 401);
   await povuciZahtev(session.user.id);
   return NextResponse.json({ ok: true });
 }

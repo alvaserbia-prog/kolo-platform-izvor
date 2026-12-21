@@ -9,7 +9,7 @@ import { IZBOR_STATUSA, statusUcesnika } from "@/lib/protokol/status";
 
 export async function GET(req: NextRequest) {
   const session = await getServerSession(authOptions);
-  if (!session) return await greska("Nije prijavljen.", 401);
+  if (!session) return await greska("Nisi prijavljen. Prijavi se ponovo.", 401);
   // V2: pretraga otkriva pseudonime — dostupna samo korisnicima sa punim pristupom
   // (verifikovan, indeks ≥ 10%). Neverifikovani ne smeju da vide pseudonime drugih.
   if (!smeProsireno(session.user)) {
@@ -28,9 +28,6 @@ export async function GET(req: NextRequest) {
       pseudonim: { contains: q, mode: "insensitive" },
       status: { not: "EXCLUDED" },
       id: { not: session.user.id },
-      // Maloletni korisnici se ne pojavljuju u pretrazi članova (Pravilnik o učešću dece, čl. 24, 25).
-      // Do njih se dolazi kroz njihov oglas, ne pretraživanjem po imenu.
-      maloletan: false,
     },
     select: {
       id: true,

@@ -11,7 +11,7 @@ import { prisma } from "@/lib/prisma";
 
 export async function GET() {
   const session = await getServerSession(authOptions);
-  if (!session) return await greska("Nije prijavljen.", 401);
+  if (!session) return await greska("Nisi prijavljen. Prijavi se ponovo.", 401);
 
   const userId = session.user.id;
 
@@ -33,14 +33,14 @@ export async function GET() {
 
 export async function POST(req: NextRequest) {
   const session = await getServerSession(authOptions);
-  if (!session) return await greska("Nije prijavljen.", 401);
+  if (!session) return await greska("Nisi prijavljen. Prijavi se ponovo.", 401);
 
   const userId = session.user.id;
   const body = await req.json();
   const { verzijaId } = body;
 
   if (!verzijaId) {
-    return await greska("verzijaId je obavezno.", 400);
+    return await greska("Zahtev nije potpun. Osveži stranu i pokušaj ponovo.", 400);
   }
 
   const verzija = await prisma.pravilnikVerzija.findUnique({ where: { id: verzijaId } });

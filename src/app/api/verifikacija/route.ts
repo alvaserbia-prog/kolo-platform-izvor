@@ -20,9 +20,9 @@ import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
 import {
   izvrsiVerifikaciju,
+  obavestiVerifikovanog,
   VerifikacijaGreska,
 } from "@/lib/protokol/verifikacija-service";
-import { obavesti } from "@/lib/notifikacije";
 import { rateLimit } from "@/lib/rate-limit";
 import { iscrpljenDeljen, rateLimitDeljen } from "@/lib/rate-limit-deljen";
 
@@ -73,49 +73,8 @@ export async function POST(req: NextRequest) {
     });
 
     // Obavesti verifikovanog (zvonce + push + email), sa pozivom na prijavu ako ne
-    // poznaje verifikatora (čl. 5 st. 5). Tekst zavisi od ishoda; posledice promene
-    // statusa servis izvršava bez sopstvenog obaveštenja, pa stiže samo ovo. Ne
-    // blokira odgovor.
-    const parametri = { verifikator: rez.verifikatorPseudonim };
-    const obavestenje =
-      rez.vrsta === "POTVRDA"
-        ? {
-            kljuc: "notifikacije.potvrda_clan_kola",
-            naslov: "Postao si član Kola",
-            tekst:
-              `„${rez.verifikatorPseudonim}" te je potvrdio, pa si sada član Kola. ` +
-              `Možeš da potvrđuješ ljude koje lično znaš. Pripadnost Kolu nije članstvo u Fondaciji. ` +
-              `Ako ne poznaješ ovu osobu, prijavi to na stranici Potvrde.`,
-          }
-        : rez.vrsta === "UVODJENJE"
-          ? {
-              kljuc: "notifikacije.uvodjenje_u_kolo",
-              naslov: "Uveden si u Kolo",
-              tekst:
-                `„${rez.verifikatorPseudonim}" te je uveo u Kolo, pa si sada gost Kola. ` +
-                `Kao gost Kola ne možeš da potvrđuješ druge ni da glasaš. Ništa se ne plaća. ` +
-                `Onaj ko te uvede u Kolo ne dobija ništa dok ti sam ne doprineseš. ` +
-                `Pripadnost Kolu nije članstvo u Fondaciji. ` +
-                `Član Kola koji te lično zna može da te potvrdi — pokaži mu svoj kod. ` +
-                `Ako ne poznaješ ovu osobu, prijavi to na stranici Potvrde.`,
-            }
-          : {
-              kljuc: "notifikacije.potvrda_clana_bez_potvrde",
-              naslov: "Postao si član Kola",
-              tekst:
-                `„${rez.verifikatorPseudonim}" te je potvrdio, pa si od gosta Kola postao član Kola. ` +
-                `Na stranici Potvrde imaš spisak povezanih: potvrdi sa njega samo one koje lično znaš. ` +
-                `Pripadnost Kolu nije članstvo u Fondaciji. Ako ne poznaješ ovu osobu, prijavi to na stranici Potvrde.`,
-            };
-    void obavesti(rez.verifikovaniId, {
-      tip: "VERIFIKOVAN",
-      kljuc: obavestenje.kljuc,
-      parametri,
-      naslov: obavestenje.naslov,
-      tekst: obavestenje.tekst,
-      link: "/verifikacija",
-      emailDugme: "Otvori Potvrde",
-    });
+    // poznaje verifikatora (čl. 5 st. 5). Isto obaveštenje ide i posle pozivnice.
+    obavestiVerifikovanog(rez);
 
     return NextResponse.json({
       verifikacijaId: rez.verifikacijaId,
@@ -134,6 +93,6 @@ export async function POST(req: NextRequest) {
       return await greska(e.message, e.statusCode);
     }
     console.error("[POST /api/verifikacija]", e);
-    return await greska("Greška servera", 500);
+    return await greska("Nešto nije uspelo kod nas. Pokušaj ponovo za koji minut.", 500);
   }
 }

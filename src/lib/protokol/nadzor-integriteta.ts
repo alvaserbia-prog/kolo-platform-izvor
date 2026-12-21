@@ -80,7 +80,7 @@ export async function pokreniNadzorIntegriteta(): Promise<NadzorRezultat> {
       where: { deaktiviranAt: null },
       select: {
         id: true, pseudonim: true, tipKorisnika: true, verified: true, verifiedAt: true, createdAt: true,
-        maloletan: true, jeOsnivac: true, indeksStvarnosti: true, potvrdjenAt: true,
+        jeOsnivac: true, indeksStvarnosti: true, potvrdjenAt: true,
       },
     }),
     prisma.poruka.findMany({ distinct: ["posiljacId"], select: { posiljacId: true } }),
@@ -138,7 +138,7 @@ export async function pokreniNadzorIntegriteta(): Promise<NadzorRezultat> {
     // Čuvar Kola = potvrđen nosilac ZRNA ili osnivač (set 4.8.2). Gost Kola
     // koji drži ZRNO nije čuvar — on ide u nadzor po čl. 22 i P1/P2 ga hvataju.
     const k = korisnikById.get(verifikatorId);
-    if (k && !k.maloletan && jeCuvar(statusUcesnika(k)) && u7d > P11_PRAG) {
+    if (k && jeCuvar(statusUcesnika(k)) && u7d > P11_PRAG) {
       dodaj(verifikatorId, { kod: "P11", nivo: "HITNO", opis: `Kao čuvar Kola verifikovao ${u7d} naloga za 7 dana (granica >${P11_PRAG})` });
     }
   }

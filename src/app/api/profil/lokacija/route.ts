@@ -4,18 +4,17 @@ import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { razresiMesto, PORUKA_MESTO_IZ_SPISKA } from "@/lib/naselje";
-import { razlogProtivMesta } from "@/lib/protokol/drzava";
 
 export async function PATCH(req: NextRequest) {
   const session = await getServerSession(authOptions);
-  if (!session) return await greska("Nije prijavljen.", 401);
+  if (!session) return await greska("Nisi prijavljen. Prijavi se ponovo.", 401);
 
   const body = await req.json();
   const location = typeof body.location === "string" ? body.location.trim() : null;
   const telefon = typeof body.telefon === "string" ? body.telefon.trim() : null;
 
   if (location !== null && location.length > 80) {
-    return await greska("Lokacija je predugačka.", 400);
+    return await greska("Naziv mesta je predugačak.", 400);
   }
   if (telefon !== null && !/^[+]?[\d\s\-().]{6,20}$/.test(telefon) && telefon !== "") {
     return await greska("Neispravan format telefona.", 400);
@@ -44,11 +43,6 @@ export async function PATCH(req: NextRequest) {
     } else {
       mesto = razresiMesto(location);
       if (!mesto) return await greska(PORUKA_MESTO_IZ_SPISKA, 400);
-      // Država u kojoj lice živi čita se iz ovog mesta (Pravilnik čl. 53 st. 5). Nalozi
-      // dece van Srbije nisu otvoreni, pa nalog deteta i nalog roditelja sa povezanim
-      // detetom ne upisuju mesto u drugoj državi.
-      const protivMesta = await razlogProtivMesta(session.user.id, mesto);
-      if (protivMesta) return await greska(protivMesta, 409);
     }
   }
 

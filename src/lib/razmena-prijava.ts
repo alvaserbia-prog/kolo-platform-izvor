@@ -38,14 +38,6 @@ export type UlazPrijave = {
   posiljaocId: string | null;
   /** Ko prijavljuje. */
   prijaviocId: string;
-  /** Je li prijavilac maloletan — za njega poništenje prepisa ne važi (deca čl. 23 st. 3). */
-  prijaviocMaloletan: boolean;
-  /**
-   * Je li PRIMALAC prepisa maloletan. Platforma ne obara ažuriranje evidencije POEN-a
-   * kada je strana u razmeni maloletni korisnik — ni kad prijavljuje punoletni
-   * pošiljalac (Pravilnik o učešću dece čl. 23 st. 3): poništenje posla ostvaruje se između strana, uz roditelja.
-   */
-  primalacMaloletan: boolean;
   /** Postoji li već prijava nad ovim prepisom. */
   vecPrijavljena: boolean;
   /** Koliko prijava ovog korisnika još čeka odluku. */
@@ -69,30 +61,6 @@ export function smePrijaviti(u: UlazPrijave): IshodProvere {
   if (!u.posiljaocId || u.posiljaocId !== u.prijaviocId)
     return { ok: false, razlog: "Prepis može da prijavi samo onaj ko je POEN prepisao." };
 
-  // 🔴 Za maloletnog korisnika poništenje prepisa NE važi (Pravilnik o učešću dece,
-  // čl. 23 st. 3). Odredba postoji od prve verzije akta, a kod je do 4.5.3 nije
-  // sprovodio — dete je moglo da podnese prijavu i tuđem detetu obori prepis u minus.
-  // Roditelj namerno NIJE ovlašćen umesto njega: pravo da se posao maloletnika obori
-  // daje Porodični zakon i ostvaruje se između strana, ne dugmetom u Platformi.
-  if (u.prijaviocMaloletan)
-    return {
-      ok: false,
-      razlog:
-        "Prepis maloletnog korisnika se ne poništava kroz Platformu. Ako razmena nije ispala kako je dogovoreno, dogovorite se sa drugom stranom.",
-    };
-
-  // 🔴 Isto važi kad je maloletan PRIMALAC: prepis punoletnog detetu (od 15 godina)
-  // ne sme se poništiti kroz Platformu — inače bi dete otišlo u minus van osnova
-  // iz Pravilnika čl. 17 st. 2, a posao maloletnika obara se po Porodičnom zakonu,
-  // između strana. Punoletni pošiljalac ide sporazumnim rešavanjem (Uslovi čl. 39),
-  // u kome za dete učestvuje roditelj.
-  if (u.primalacMaloletan)
-    return {
-      ok: false,
-      razlog:
-        "Prepis maloletnom korisniku se ne poništava kroz Platformu. Ako razmena nije ispala kako je dogovoreno, dogovorite se sa drugom stranom i njegovim roditeljem.",
-    };
-
   if (u.vecPrijavljena)
     return { ok: false, razlog: "Ovaj prepis je već prijavljen." };
 
@@ -105,7 +73,7 @@ export function smePrijaviti(u: UlazPrijave): IshodProvere {
   if (u.opis.trim().length < MIN_OPIS_PRIJAVE)
     return {
       ok: false,
-      razlog: `Opis mora imati najmanje ${MIN_OPIS_PRIJAVE} znakova — po njemu se odlučuje.`,
+      razlog: `Opis mora imati najmanje ${MIN_OPIS_PRIJAVE} znakova, jer se po njemu odlučuje.`,
     };
 
   return { ok: true };

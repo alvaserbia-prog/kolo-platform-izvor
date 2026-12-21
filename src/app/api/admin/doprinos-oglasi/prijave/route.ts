@@ -10,7 +10,7 @@ import { imaUlazZaPotvrde, pregledZaPotvrdu } from "@/lib/protokol/operativni-po
  */
 export async function GET(_req: NextRequest) {
   const session = await getServerSession(authOptions);
-  if (!session || !(await imaUlazZaPotvrde(session.user.id))) return await greska("Pristup odbijen.", 403);
+  if (!session || !(await imaUlazZaPotvrde(session.user.id))) return await greska("Nemaš pristup ovome.", 403);
   const { prijave } = await pregledZaPotvrdu(session.user.id);
   return NextResponse.json({
     prijave: prijave.map((p) => ({

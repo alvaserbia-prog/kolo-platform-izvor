@@ -4,9 +4,8 @@ import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
 import { smeProsireno } from "@/lib/dozvole";
 import { prisma } from "@/lib/prisma";
-import { smePokrenutiRazgovor, ucitajUcesnika } from "@/lib/protokol/deca";
+import { smePokrenutiRazgovor } from "@/lib/nov-clan-pravila";
 import { pocetakDana } from "@/lib/potvrde-dnevno-pravila";
-import { PORUKA_RASKINUTO, raskinutoIzmedju, suPrijatelji } from "@/lib/protokol/prijateljstva";
 import { posleNovePoruke } from "@/lib/poruka-obavestenja";
 
 // GET — lista konverzacija za trenutnog korisnika
@@ -45,18 +44,9 @@ export async function GET() {
     };
   });
 
-  // `maloletan` ide klijentu da bi ekran znao ŠTA da ponudi umesto pretrage
-  // članova: detetu se ne prikazuje rečenica o „redovnim članovima" (za njega je
-  // neistinita — piše svakom svom prijatelju), nego spisak njegovih prijatelja.
-  const ja = await prisma.user.findUnique({
-    where: { id: meId },
-    select: { maloletan: true },
-  });
-
   return NextResponse.json({
     konverzacije: data,
     verified: session.user.verified,
-    maloletan: ja?.maloletan ?? false,
   });
 }
 
@@ -71,14 +61,6 @@ export async function POST(req: NextRequest) {
   // članstvo u razgovoru.
   const meId = session.user.id;
 
-  // ── Modul Deca (deca čl. 22) ───────────────────────────────────────────────────
-  //
-  // Maloletni korisnik JESTE neverifikovan u smislu šeme, ali u dečjem prostoru sme
-  // sam da pokrene razgovor. Zato se za parove u kojima ima deteta odlučuje po
-  // `smeDaKomunicira`, a opšte pravilo o verifikaciji ostaje za sve ostale.
-  const jaUcesnik = await ucitajUcesnika(meId);
-  if (!jaUcesnik) return await greska("Nalog ne postoji.", 401);
-
   // `oglasId` je opcion i šalje se kad razgovor kreće sa stranice oglasa — služi
   // samo prikazu povoda u razgovoru. Razgovor se otvara i bez njega.
   // `tekst` šalje stranica oglasa (29.11.2026): razgovor i prva poruka nastaju
@@ -91,10 +73,10 @@ export async function POST(req: NextRequest) {
   const saPorukom = tekst !== undefined && tekst !== null;
   const tekstPoruke = typeof tekst === "string" ? tekst.trim() : "";
   if (saPorukom && !tekstPoruke) return await greska("Poruka ne sme biti prazna.", 400);
-  if (tekstPoruke.length > 1000) return await greska("Poruka je predugačka (max 1000 znakova).", 400);
+  if (tekstPoruke.length > 1000) return await greska("Poruka je predugačka. Najviše 1000 znakova.", 400);
 
-  const drugiUcesnik = await ucitajUcesnika(userId);
-  if (!drugiUcesnik) return await greska("Korisnik ne postoji.", 404);
+  const drugiUcesnik = await prisma.user.findUnique({ where: { id: userId }, select: { id: true } });
+  if (!drugiUcesnik) return await greska("Korisnik nije pronađen.", 404);
 
   // Uvek sortiraj IDs da bi @@unique radio
   const [u1, u2] = [meId, userId].sort();
@@ -115,38 +97,17 @@ export async function POST(req: NextRequest) {
   }
 
   // `smePokrenutiRazgovor` nosi SVE uslove — potvrđen ili nov član (povod i dnevni
-  // limit) za punoletne i `smeDaKomunicira` za parove sa detetom (koji sam odbija
-  // nalog što još čeka roditelja). Isti poziv radi i ekran Pijace, pa dugme ne
+  // limit). Isti poziv radi i ekran Pijace, pa dugme ne
   // može ponovo postati strože od rute. Već postojeći razgovor se ne broji.
   const potvrdjen = smeProsireno(session.user);
   const pokrenutihDanas =
     potvrdjen || postojeci
       ? 0
       : await prisma.konverzacija.count({ where: { pokrenuoId: meId, createdAt: { gte: pocetakDana() } } });
-  // Dete sa roditeljem piše samo svojim prijateljima (Pravilnik o učešću dece
-  // čl. 5 st. 1 t. 2, 22 st. 6) — prijateljstvo se čita samo kad su obe strane deca.
-  const prijatelji =
-    jaUcesnik.maloletan && drugiUcesnik.maloletan ? await suPrijatelji(jaUcesnik.id, drugiUcesnik.id) : false;
   const dozvoljeno = postojeci
-    ? smePokrenutiRazgovor(jaUcesnik, drugiUcesnik, true, undefined, prijatelji)
-    : smePokrenutiRazgovor(
-        jaUcesnik,
-        drugiUcesnik,
-        potvrdjen,
-        { povodOglasom: povodOglasId !== null, pokrenutihDanas },
-        prijatelji,
-      );
+    ? smePokrenutiRazgovor(true)
+    : smePokrenutiRazgovor(potvrdjen, { povodOglasom: povodOglasId !== null, pokrenutihDanas });
   if (!dozvoljeno.ok) return await greska(dozvoljeno.razlog, dozvoljeno.status);
-
-  // Raskinut par ne otvara nov razgovor — inače bi se ugašeni razgovor zaobišao
-  // u jednom kliku sa oglasa.
-  if (
-    jaUcesnik.maloletan &&
-    drugiUcesnik.maloletan &&
-    (await raskinutoIzmedju(jaUcesnik.id, drugiUcesnik.id))
-  ) {
-    return await greska(PORUKA_RASKINUTO, 403);
-  }
 
   if (saPorukom) {
     // Prva poruka nosi oglas (`Poruka.oglasId`), pa kartica oglasa stoji iznad nje
@@ -171,8 +132,6 @@ export async function POST(req: NextRequest) {
       poruka,
       posiljac: { id: meId, pseudonim: session.user.pseudonim },
       primalacId: userId,
-      ja: jaUcesnik,
-      drugi: drugiUcesnik,
     });
     return NextResponse.json({ konverzacijaId: konvId, porukaId: poruka.id });
   }

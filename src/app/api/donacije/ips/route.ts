@@ -12,8 +12,9 @@ import {
   jePozivDonacije,
   sklopiIpsString,
 } from "@/lib/placanje/ips-qr";
-import { PORUKA_DETE_NE_DONIRA } from "@/lib/donacija-pravila";
+import { BEZ_NIVOA } from "@/lib/donacija-pravila";
 import { RACUN_FONDACIJE } from "@/lib/placanje/racun-fondacije";
+import { proveriDaJeDeoPoceo } from "@/lib/protokol/pocetak-delova";
 
 /**
  * GET — informacije za prikaz IPS sekcije (da li je konfigurisano + javni
@@ -22,7 +23,7 @@ import { RACUN_FONDACIJE } from "@/lib/placanje/racun-fondacije";
  */
 export async function GET() {
   const session = await getServerSession(authOptions);
-  if (!session) return await greska("Nije prijavljen.", 401);
+  if (!session) return await greska("Nisi prijavljen. Prijavi se ponovo.", 401);
 
   const cfg = dohvatiIpsConfig();
   if (!cfg || !ipsAktivno()) {
@@ -49,7 +50,10 @@ export async function GET() {
  */
 export async function POST(req: NextRequest) {
   const session = await getServerSession(authOptions);
-  if (!session) return await greska("Nije prijavljen.", 401);
+  if (!session) return await greska("Nisi prijavljen. Prijavi se ponovo.", 401);
+  // Deo koji još nije počeo (Z1): radnju odbija server.
+  const nijePoceo = await proveriDaJeDeoPoceo("DONACIJE");
+  if (nijePoceo) return nijePoceo;
   // Pravilnik čl. 53 st. 4: deo sistema koji licima van Srbije nije otvoren odbija server.
   const zatvoreno = await proveriDeoSistema(session.user.id, "DONACIJE");
   if (zatvoreno) return zatvoreno;
@@ -62,7 +66,7 @@ export async function POST(req: NextRequest) {
   try {
     body = await req.json();
   } catch {
-    return await greska("Neispravan zahtev.", 400);
+    return await greska("Zahtev nije ispravan. Pokušaj ponovo.", 400);
   }
 
   const iznosRSD = Math.round(Number(body.iznosRSD));
@@ -78,22 +82,20 @@ export async function POST(req: NextRequest) {
     where: { id: session.user.id },
     select: {
       id: true,
-      maloletan: true,
       wallet: { select: { id: true } },
       podaci: { select: { punoIme: true } },
     },
   });
   if (!user?.wallet) {
-    return await greska("Član nema zapis u Protokolu.", 400);
+    return await greska("Korisnik nema zapis u Protokolu.", 400);
   }
-  if (user.maloletan) return await greska(PORUKA_DETE_NE_DONIRA, 403);
 
   // Javna donacija zahteva uneto ime i prezime (čl. 7 st. 1) — provera PRE najave.
   if (javno && !user.podaci?.punoIme?.trim()) {
     return NextResponse.json(
       {
         error:
-          "Za javnu donaciju (sa POEN) unesite ime i prezime u profilu, ili izaberite anonimnu donaciju (bez POENA).",
+          "Za javnu donaciju (sa POENIMA) upiši ime i prezime u profilu ili izaberi anonimnu donaciju (bez POENA).",
         trebaPunoIme: true,
       },
       { status: 400 }
@@ -131,7 +133,7 @@ export async function POST(req: NextRequest) {
       where: { id: postojeca.id, userId: user.id, status: "PENDING", potvrdaPoslataAt: null },
       data: { status: "OTKAZANA", ponistenoAt: new Date(), ponistenoById: user.id, ponistenoRazlog: "Otkazao donator pri novoj najavi" },
     });
-    if (otkazana.count !== 1) return await greska("Najava je u međuvremenu promenjena. Osveži stranicu.", 409);
+    if (otkazana.count !== 1) return await greska("Najava je u međuvremenu promenjena. Osveži stranu.", 409);
   }
 
   const zapis = await prisma.donationRecord.create({
@@ -139,7 +141,7 @@ export async function POST(req: NextRequest) {
       userId: user.id,
       amountRSD: iznosRSD,
       cumulativeRSD: 0,
-      level: 0,
+      level: BEZ_NIVOA,
       poenEmitted: 0,
       javno,
       status: "PENDING",

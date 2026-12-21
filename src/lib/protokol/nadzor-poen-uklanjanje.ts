@@ -7,7 +7,7 @@
  *
  * 🔴 ŠTA SE PONIŠTAVA — samo ŽIVIH 500, a ne svaki red `EMISIJA_NADZOR` u istoriji.
  * Živ je onaj upis čija veza još postoji i nosi `nadzorPoenStatus = EVIDENTIRAN`. Upis
- * koji je već poništen (lažna potvrda, gašenje naloga, prevođenje u maloletni nalog)
+ * koji je već poništen (lažna potvrda, gašenje naloga)
  * više nema živu vezu: svi ti tokovi vezu BRIŠU. Prva verzija ove radnje uzimala je sve
  * redove `EMISIJA_NADZOR` i takvom nadzorniku skidala 500 po drugi put. Stari upisi
  * nemaju `nadzorTxId`, pa se ne uparuje po redu nego BROJI po nadzorniku: broj živih
@@ -106,7 +106,7 @@ export async function ukloniPoenNadzora(opcije: {
   ]);
   const zeroSum = zbirSvih._sum.balance ?? 0;
   const opticajPre = Math.abs(protokol?.balance ?? 0);
-  if (zeroSum !== 0) prepreke.push(`Zero-sum nije nula (${zeroSum}) — to je teži problem od ovoga.`);
+  if (zeroSum !== 0) prepreke.push(`Zero-sum nije nula (${zeroSum}), a to je teži problem od ovoga.`);
 
   const zivihPoKorisniku = new Map<string, number>();
   for (const g of zive) if (g.nadzornikId) zivihPoKorisniku.set(g.nadzornikId, g._count._all);
@@ -212,15 +212,15 @@ export async function ukloniPoenNadzora(opcije: {
       for (const w of stanja) {
         if ((istorijaPosle.get(w.id) ?? 0) !== w.balance) {
           throw new Error(
-            `Novčanik ${w.id}: stanje ${w.balance} se razišlo sa istorijom ${istorijaPosle.get(w.id) ?? 0} — radnja je poništena.`,
+            `Novčanik ${w.id}: stanje ${w.balance} se razišlo sa istorijom ${istorijaPosle.get(w.id) ?? 0}, pa je radnja poništena.`,
           );
         }
         if (w.id !== PROTOKOL_WALLET_ID && w.balance < 0) {
-          throw new Error(`Novčanik ${w.id} bi otišao u minus — radnja je poništena.`);
+          throw new Error(`Novčanik ${w.id} bi otišao u minus, pa je radnja poništena.`);
         }
       }
       const z = await tx.wallet.aggregate({ _sum: { balance: true } });
-      if ((z._sum.balance ?? 0) !== 0) throw new Error("Zero-sum narušen — radnja je poništena.");
+      if ((z._sum.balance ?? 0) !== 0) throw new Error("Zero-sum narušen, pa je radnja poništena.");
     },
     { timeout: 120_000 },
   );

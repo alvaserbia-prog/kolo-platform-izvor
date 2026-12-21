@@ -23,7 +23,7 @@ export async function generateMetadata(): Promise<Metadata> {
  * dok nije odobrena (`?izmena=<id>`, samo onaj ko upravlja).
  *
  * Ruta je pod javnim prefiksom `/gazdinstva` (mapa je javna), pa sesiju
- * proverava sama. Maloletni nalog ne može biti član gazdinstva.
+ * proverava sama.
  *
  * Ko šta sme da prijavi zavisi od statusa (čl. 4): korisnik i gost Kola
  * samo kao nosilac, bez članova; izvod iz Registra se ne prilaže (čl. 3 st. 3).
@@ -36,7 +36,6 @@ export default async function PrijavaGazdinstvaPage({
 }) {
   const session = await sesija();
   if (!session) redirect("/login");
-  if (session.user.maloletan) redirect("/pocetna");
   const t = await getTranslations("gazdinstva");
   const { izmena } = await searchParams;
 

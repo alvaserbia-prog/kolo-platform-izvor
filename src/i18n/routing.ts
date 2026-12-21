@@ -18,9 +18,13 @@ export const routing = defineRouting({
   // FAQ ima sopstveni set po jeziku (faq-data-<kod>.ts) i NIJE u messages/, pa ga
   // parity skripta ne vidi — pokriva ga __tests__/faq-paritet.test.ts.
   //
+  // 🇧🇦 BOSANSKI i 🇸🇰 SLOVAČKI dodati 21.12.2026 (odluka vlasnika): tekst sajta i
+  // česta pitanja prevedeni; akti do prevoda idu na srpskom, sa napomenom na jeziku
+  // čitaoca (src/lib/pravni-dokument.ts).
+  //
   // 🇷🇺 RUSKI je aktivan i izložen u prekidaču jezika (od 2026-08-05).
   // Prevod: messages/ru.json — vidi docs/i18n-ruski-plan.md.
-  locales: ["sr", "sr-Cyrl", "en", "ru", "hr", "hu"],
+  locales: ["sr", "sr-Cyrl", "en", "ru", "hr", "hu", "bs", "sk"],
   defaultLocale: "sr",
   localePrefix: "never",
 });

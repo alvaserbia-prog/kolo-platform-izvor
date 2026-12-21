@@ -43,37 +43,8 @@ export default async function PokroviteljiPage() {
         </p>
       </div>
 
-      <h2 className="text-xl font-semibold text-kolo-text mb-3">{t("novcani_naslov")}</h2>
-      {pokrovitelji.length === 0 ? (
-        <Kartica padding="nema">
-          <PraznoStanje naslov={t("prazno_naslov")} />
-        </Kartica>
-      ) : (
-        <div className="space-y-3">
-          {pokrovitelji.map((p) => (
-            <div
-              key={p.id}
-              className="bg-kolo-surface border border-kolo-border rounded-kartica shadow-kartica px-5 py-4 flex items-center justify-between gap-4"
-            >
-              <div className="min-w-0 flex items-center gap-3">
-                <LogotipPokrovitelja url={p.logoUrl} />
-                <div className="min-w-0">
-                  <div className="font-semibold text-kolo-text">{p.naziv}</div>
-                  {/* Donacija bez upisa u evidenciju pokrovitelja (donacije čl. 17 st. 4,
-                      čl. 25 st. 1): uz naziv stoji oznaka da POEN nije evidentiran. */}
-                  {p.bezPoena && <div className="text-xs text-kolo-muted">{t("bez_poena")}</div>}
-                </div>
-              </div>
-              {/* Bez nivoa: pokrovitelj ga nema (donacije čl. 22, set 5.0.0, izmena 28.10.2026). */}
-              <div className="shrink-0 text-right text-sm font-semibold text-kolo-green-700">
-                {rsd(Number(p.rsdKumulativ))}
-              </div>
-            </div>
-          ))}
-        </div>
-      )}
-
-      <h2 className="text-xl font-semibold text-kolo-text mt-8 mb-1">{t("dobra_naslov")}</h2>
+      {/* Redosled (urednik smisla, stavka 80): Dobra · Partneri · Novčani doprinos · Postani pokrovitelj. */}
+      <h2 className="text-xl font-semibold text-kolo-text mb-1">{t("dobra_naslov")}</h2>
       <p className="text-sm text-kolo-muted mb-3">{t("dobra_opis")}</p>
       {dobra.length === 0 ? (
         <Kartica padding="nema">
@@ -112,6 +83,38 @@ export default async function PokroviteljiPage() {
             ))}
           </div>
         </>
+      )}
+
+      <h2 className="text-xl font-semibold text-kolo-text mt-8 mb-3">{t("novcani_naslov")}</h2>
+      {/* M4 (vlasnik 18.12.2026): pokroviteljstvo u novcu još nije počelo. */}
+      <p className="text-sm text-kolo-muted mb-3">{t("novcani_nije_pocelo")}</p>
+      {pokrovitelji.length === 0 ? (
+        <Kartica padding="nema">
+          <PraznoStanje naslov={t("prazno_naslov")} />
+        </Kartica>
+      ) : (
+        <div className="space-y-3">
+          {pokrovitelji.map((p) => (
+            <div
+              key={p.id}
+              className="bg-kolo-surface border border-kolo-border rounded-kartica shadow-kartica px-5 py-4 flex items-center justify-between gap-4"
+            >
+              <div className="min-w-0 flex items-center gap-3">
+                <LogotipPokrovitelja url={p.logoUrl} />
+                <div className="min-w-0">
+                  <div className="font-semibold text-kolo-text">{p.naziv}</div>
+                  {/* Donacija bez upisa u evidenciju pokrovitelja (donacije čl. 17 st. 4,
+                      čl. 25 st. 1): uz naziv stoji oznaka da POEN nije evidentiran. */}
+                  {p.bezPoena && <div className="text-xs text-kolo-muted">{t("bez_poena")}</div>}
+                </div>
+              </div>
+              {/* Bez nivoa: nivoa nema (odluka vlasnika 18.12.2026, donacije čl. 22). */}
+              <div className="shrink-0 text-right text-sm font-semibold text-kolo-green-700">
+                {rsd(Number(p.rsdKumulativ))}
+              </div>
+            </div>
+          ))}
+        </div>
       )}
 
       <div className="mt-8 p-5 bg-kolo-gold-50 border border-kolo-gold-200 rounded-kartica">

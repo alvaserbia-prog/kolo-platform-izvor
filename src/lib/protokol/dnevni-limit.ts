@@ -5,8 +5,8 @@
  *
  * 🔴 Šta se broji (čl. 20 st. 2), i zašto baš tako:
  *  - razmena je `USLOV_RAZMENE` (prepis od najmanje 100 POEN-a, bez Protokola), a obe
- *    strane su punoletni, živi nalozi — ista definicija kao u pokazateljima i u
- *    `docs/merenje-stanja.md` (pravilo 19); dete ne ulazi ni u jedan broj;
+ *    strane su živi nalozi — ista definicija kao u pokazateljima i u
+ *    `docs/merenje-stanja.md` (pravilo 19);
  *  - A i N su BROJEVI lica: iz prepisa se čita samo skup novčanika koji su u njima
  *    učestvovali. 🔴 Nijedan upit ne grupiše prepise po paru strana i ništa odavde ne
  *    vraća identifikator lica (praćenje obrazaca prepisa je odbijena mera);
@@ -34,7 +34,6 @@ import { TransactionType } from "@/generated/prisma/client";
 export * from "@/lib/dnevni-limit-pravila";
 
 const PROTOKOL_WALLET_ID = "banka-singleton";
-const ZIV_PUNOLETAN = { ...USLOV_CLANA_U_SPISKU, maloletan: false } as const;
 const PONUDA = { status: "ACTIVE" as const, tip: "PONUDA" as const };
 
 /** Dan pomeren za `n` kalendarskih dana (oblik iz `beogradskiDan`: UTC ponoć). */
@@ -98,16 +97,16 @@ export async function dnevniLimitZaDan(danas: Date): Promise<{ cinioci: CiniociL
       where: {
         ...USLOV_RAZMENE,
         createdAt: { gte: pocetak, lt: kraj },
-        fromWallet: { user: ZIV_PUNOLETAN },
-        toWallet: { user: ZIV_PUNOLETAN },
+        fromWallet: { user: USLOV_CLANA_U_SPISKU },
+        toWallet: { user: USLOV_CLANA_U_SPISKU },
       },
       select: { amount: true, createdAt: true, fromWalletId: true, toWalletId: true },
     }),
     prisma.user.findMany({
-      where: { ...ZIV_PUNOLETAN, listings: { some: PONUDA } },
+      where: { ...USLOV_CLANA_U_SPISKU, listings: { some: PONUDA } },
       select: { wallet: { select: { id: true } } },
     }),
-    // K — učesnici: gost Kola, član Kola, čuvar Kola, osnivač (punoletni, živi).
+    // K — učesnici: gost Kola, član Kola, čuvar Kola, osnivač (živi).
     prisma.user.count({ where: { AND: [USLOV_CLANA_U_SPISKU, USLOVI_STATUSA.verifikovan] } }),
     // N′ — zabeležen u redu prolaza koji je zatvorio period 30 perioda ranije.
     prisma.dailyEmissionSummary.findUnique({

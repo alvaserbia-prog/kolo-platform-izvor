@@ -22,19 +22,19 @@ import {
  */
 export async function POST(req: Request, { params }: { params: Promise<{ id: string }> }) {
   const session = await getServerSession(authOptions);
-  if (!session) return await greska("Nije prijavljen.", 401);
+  if (!session) return await greska("Nisi prijavljen. Prijavi se ponovo.", 401);
   const me = await prisma.user.findUnique({ where: { id: session.user.id }, select: { admin: true, adminZadrugaId: true } });
   const { id } = await params;
   // Admin u svakoj zadruzi, zadružni admin samo u svojoj (zadruge čl. 15; U2).
-  if (!smeRaditiZaZadrugu(me, id)) return await greska("Nemate ovlašćenje.", 403);
+  if (!smeRaditiZaZadrugu(me, id)) return await greska("Nemaš pristup ovome.", 403);
   let body: { osnov?: unknown; pseudonim?: unknown; primalacZadrugaId?: unknown; iznos?: unknown; opis?: unknown };
   try {
     body = await req.json();
   } catch {
-    return await greska("Neispravan zahtev.", 400);
+    return await greska("Zahtev nije ispravan. Pokušaj ponovo.", 400);
   }
   const iznos = procitajIznos(body.iznos);
-  if (!iznos) return await greska("Iznos mora biti pozitivan ceo broj.", 400);
+  if (!iznos) return await greska("Broj POENA mora biti pozitivan ceo broj.", 400);
   try {
     if (body.osnov === "IZDAVANJE") {
       // Izdavanje tereti zapis DRUGE zadruge, pa ga zadružni admin ne pokreće (U2).
@@ -43,7 +43,7 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
     } else if (jeOsnovIzZapisa(body.osnov)) {
       await zapisIzZadruge(session.user.id, id, { osnov: body.osnov, pseudonim: body.pseudonim, iznos, opis: body.opis });
     } else {
-      return await greska("Nepoznat osnov zapisa.", 400);
+      return await greska("Izaberi osnov zapisa.", 400);
     }
     await logAdminAkcija(session.user.id, "ZADRUGA_ZAPIS", id, `${String(body.osnov)} ${iznos}`);
     return NextResponse.json({ ok: true });

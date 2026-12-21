@@ -100,8 +100,7 @@ export function punoletstvoIzjavljeno(v: unknown): boolean {
   return v === true;
 }
 
-export const PORUKA_PUNOLETSTVO_OBAVEZNO =
-  "Da otvoriš nalog odraslog korisnika, izjavi da imaš navršenih 18 godina. Mlađi otvaraju nalog deteta.";
+export const PORUKA_PUNOLETSTVO_OBAVEZNO = "Da otvoriš nalog, potvrdi da imaš najmanje 18 godina.";
 
 /**
  * Da li su prihvaćena OBA akta.

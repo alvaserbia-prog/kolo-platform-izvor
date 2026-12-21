@@ -7,7 +7,7 @@ import { posaljiKodZaPotpisNovca, PotpisGreska } from "@/lib/protokol/pokrovitel
 /** POST /api/pokroviteljstvo/prijava/[id]/kod — jednokratni kod za potpis na mejl podnosioca (čl. 32 st. 1). */
 export async function POST(_req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
   const session = await getServerSession(authOptions);
-  if (!session) return await greska("Nije prijavljen.", 401);
+  if (!session) return await greska("Nisi prijavljen. Prijavi se ponovo.", 401);
   const { id } = await params;
   try {
     const r = await posaljiKodZaPotpisNovca(id, session.user.id);

@@ -13,7 +13,7 @@ import { revidirajDoprinose } from "@/lib/protokol/doprinos-sadrzaju";
  */
 export async function GET() {
   const session = await getServerSession(authOptions);
-  if (!session) return await greska("Nije prijavljen.", 401);
+  if (!session) return await greska("Nisi prijavljen. Prijavi se ponovo.", 401);
   if (!jeSuperadmin(session.user)) return await greska("Samo superadmin.", 403);
   try {
     return NextResponse.json(await revidirajDoprinose());
@@ -32,7 +32,7 @@ export async function GET() {
  */
 export async function POST() {
   const session = await getServerSession(authOptions);
-  if (!session) return await greska("Nije prijavljen.", 401);
+  if (!session) return await greska("Nisi prijavljen. Prijavi se ponovo.", 401);
   if (!jeSuperadmin(session.user)) return await greska("Samo superadmin.", 403);
   return await greska(
     "Radnja je ukinuta: prelazna odredba o zatečenim doprinosima za prvi oglas ne postoji u setu akata 5.0.",

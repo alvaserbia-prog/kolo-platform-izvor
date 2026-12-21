@@ -18,7 +18,7 @@ import { jeSuperadmin } from "@/lib/dozvole";
 export async function GET(req: NextRequest) {
   const session = await getServerSession(authOptions);
   if (!session || !jeSuperadmin(session.user))
-    return await greska("Pristup odbijen.", 403);
+    return await greska("Nemaš pristup ovome.", 403);
 
   const params = req.nextUrl.searchParams;
   const view = params.get("view") ?? "dnevnik";

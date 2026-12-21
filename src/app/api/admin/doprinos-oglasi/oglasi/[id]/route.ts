@@ -19,7 +19,7 @@ export async function PATCH(
 ) {
   const session = await getServerSession(authOptions);
   if (!session || !jeAdmin(session.user))
-    return await greska("Pristup odbijen.", 403);
+    return await greska("Nemaš pristup ovome.", 403);
 
   const { id } = await params;
 
@@ -27,11 +27,11 @@ export async function PATCH(
     where: { id },
     include: { _count: { select: { prijave: true } } },
   });
-  if (!oglas) return await greska("Oglas nije pronađen.", 404);
+  if (!oglas) return await greska("Zadatak nije pronađen.", 404);
   if (oglas.status !== "ACTIVE")
-    return await greska("Zatvoren oglas ne može da se menja.", 400);
+    return await greska("Zatvoren zadatak ne može da se menja.", 400);
   if (oglas._count.prijave > 0)
-    return await greska("Oglas ima prijave — izmena više nije moguća. Zatvorite oglas i kreirajte novi.", 400);
+    return await greska("Zadatak ima prijave, pa izmena više nije moguća. Zatvori ga i napravi nov.", 400);
 
   const body = await req.json().catch(() => ({}));
   const { title, description, poenPoCelini, brojCelina, opisCeline, procenaObima, obrazlozenje, saOdobravanjem, positions, deadline, rokIzvrsenja, kvalifikacioniUslov, kvalifikacioniObrazlozenje } = body;

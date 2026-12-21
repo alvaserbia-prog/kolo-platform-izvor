@@ -5,7 +5,6 @@ import { prisma } from "@/lib/prisma";
 import { mozeNadzor } from "@/lib/dozvole";
 import { izracunajDnevniBrojeve, izracunajNadzorBroj } from "@/lib/chrome-podaci";
 import { pristanakStatus } from "@/lib/politika";
-import { stanjeNaloga } from "@/lib/protokol/deca";
 import { prevedi, type Parametri } from "@/lib/prevod-servera";
 import { getLocale } from "next-intl/server";
 import { drzavaMesta, zatvoreniDelovi } from "@/lib/drzava-pravila";
@@ -39,7 +38,7 @@ export async function GET() {
     prisma.wallet.findUnique({ where: { userId: meId }, select: { balance: true } }),
     prisma.user.findUnique({
       where: { id: meId },
-      select: { avatar: true, vodicVidjenAt: true, maloletan: true, location: true, zrnoStanje: { select: { slobodno: true, aktivno: true } } },
+      select: { avatar: true, vodicVidjenAt: true, location: true, zrnoStanje: { select: { slobodno: true, aktivno: true } } },
     }),
     prisma.poruka.count({
       where: {
@@ -84,6 +83,11 @@ export async function GET() {
     };
   });
 
+  // Meni (135): „Uđi u Tim" dok čovek nije u Timu Kola, posle „Tim Kola".
+  const uTimu =
+    (await prisma.timVolonter.count({ where: { userId: meId, status: { not: "PRESTAO" } } })) > 0 ||
+    (await prisma.timPrijava.count({ where: { userId: meId } })) > 0;
+
   return NextResponse.json({
     balance: wallet?.balance ?? 0,
     avatar: user?.avatar ?? null,
@@ -96,10 +100,6 @@ export async function GET() {
     // Prva prijava naloga koji vodič još nije video vodi na `/dobrodosli`
     // (obrazac prijave to čita; vidi `LoginForm`).
     vodicPotreban: user?.vodicVidjenAt == null,
-    // Modul Deca — navigacija maloletnog korisnika je uža, a nalog koji još čeka
-    // roditelja (stanje `NA_CEKANJU`, deca čl. 5 st. 1 t. 1) nema Pričaonicu, oglase ni poruke.
-    maloletan: user?.maloletan ?? false,
-    stanjeDeteta: user?.maloletan ? await stanjeNaloga(meId) : null,
     // Upisano ZRNO (i zamrznuto, Pravilnik čl. 29 st. 1): korisniku čija je verifikacija
     // pala meni i dalje nudi ZRNO (odluka vlasnika 29.11.2026).
     imaZrno: ((user?.zrnoStanje?.slobodno ?? 0) + (user?.zrnoStanje?.aktivno ?? 0)) > 0,
@@ -108,5 +108,8 @@ export async function GET() {
     // ispisuje napomenu; radnju odbija server (`proveriDeoSistema`). Za Srbiju prazno.
     zatvoreniDelovi: zatvoreniDelovi(drzavaMesta(user?.location)),
     drzava: drzavaMesta(user?.location),
+    uTimu,
+    // „Moje firme" u meniju profila samo onome ko ima upis pokrovitelja (177).
+    imaFirmu: (await prisma.upisPokrovitelja.count({ where: { vlasnikUserId: meId, obrisanAt: null } })) > 0,
   });
 }

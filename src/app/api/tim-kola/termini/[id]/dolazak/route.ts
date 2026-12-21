@@ -12,7 +12,7 @@ import { TimGreska, zabeleziDolazak } from "@/lib/protokol/tim-kola";
  */
 export async function POST(req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
   const session = await getServerSession(authOptions);
-  if (!session) return await greska("Nije prijavljen.", 401);
+  if (!session) return await greska("Nisi prijavljen. Prijavi se ponovo.", 401);
   const { id } = await params;
   const body = await req.json().catch(() => ({}));
   try {

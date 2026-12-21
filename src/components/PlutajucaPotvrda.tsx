@@ -28,7 +28,7 @@ export default function PlutajucaPotvrda() {
   const { data: session } = useSession();
   const [prikaz, setPrikaz] = useState<{ zrno: boolean } | null>(null);
 
-  const kandidat = !!session?.user && session.user.verified && !session.user.potvrdjen && !session.user.maloletan;
+  const kandidat = !!session?.user && session.user.verified && !session.user.potvrdjen;
 
   useEffect(() => {
     if (!kandidat) return;

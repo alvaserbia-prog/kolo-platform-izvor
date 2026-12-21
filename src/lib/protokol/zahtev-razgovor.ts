@@ -49,7 +49,6 @@ import {
 } from "@/generated/prisma/client";
 import { obavesti } from "@/lib/notifikacije";
 import { razresiMesto } from "@/lib/naselje";
-import { razlogProtivMesta } from "./drzava";
 import { istoIme, procitajImePrezime, PORUKA_DRUGO_IME } from "@/lib/identitet-pravila";
 import { upisiIdentitet } from "./identitet";
 import { oznakeZaNalog } from "./visestruki-nalog";
@@ -103,11 +102,10 @@ export function zapisPristankaZahteva(osnov: string): string {
 
 /**
  * Uslov „član Kola koji sme da vidi spisak i otvori poziv" (tabela dozvola
- * `VIDI_SPISAK_ZA_POZIV`): potvrđen (`potvrdjenAt`) ili osnivač, punoletan, aktivan.
+ * `VIDI_SPISAK_ZA_POZIV`): potvrđen (`potvrdjenAt`) ili osnivač, aktivan.
  * 🔴 Gost Kola (verifikovan, bez `potvrdjenAt`) spisak ne vidi (čl. 10 st. 1).
  */
 const POTVRDJEN_AKTIVAN = {
-  maloletan: false,
   status: UserStatus.ACTIVE,
   deaktiviranAt: null,
   OR: [
@@ -118,7 +116,6 @@ const POTVRDJEN_AKTIVAN = {
 
 /** Čuvar Kola: osnivač ili potvrđen nosilac ZRNA (`tipKorisnika` NOSILAC_ZRNA). */
 const CUVAR_AKTIVAN = {
-  maloletan: false,
   status: UserStatus.ACTIVE,
   deaktiviranAt: null,
   OR: [
@@ -269,18 +266,17 @@ export async function osnoviZaSpisak(userId: string): Promise<OsnovSpiska[]> {
 }
 
 /**
- * Upis ili izmena na spisku. Upisuje se samo KORISNIK — punoletan, aktivan, koga
- * niko nije uveo u Kolo (gost Kola i član Kola se odbijaju, dete takođe).
+ * Upis ili izmena na spisku. Upisuje se samo KORISNIK — aktivan, koga
+ * niko nije uveo u Kolo (gost Kola i član Kola se odbijaju).
  * Osnov van zahteva mora da postoji (`osnoviZaSpisak`). Prvi upis obaveštava SAMO
  * članove Kola (zvonce i push, bez imena, broja i mejla — radnja br. 24).
  */
 export async function posaljiZahtev(userId: string, unos: Omit<UnosZahteva, "mesto"> & { mesto: unknown }) {
   const u = await prisma.user.findUnique({
     where: { id: userId },
-    select: { maloletan: true, status: true, deaktiviranAt: true, pseudonim: true, telefonZaPozivAt: true },
+    select: { status: true, deaktiviranAt: true, pseudonim: true, telefonZaPozivAt: true },
   });
   if (!u || u.deaktiviranAt || u.status !== UserStatus.ACTIVE) throw new ZahtevGreska("Nalog nije aktivan.", 403);
-  if (u.maloletan) throw new ZahtevGreska("Maloletni učesnik ne dolazi na spisak za poziv.", 403);
   const status = await ucitajStatus(userId);
   const osnov: OsnovSpiska = unos.osnov === undefined ? "ZAHTEV" : unos.osnov;
   if (!jeOsnovSpiska(osnov)) throw new ZahtevGreska("Nepoznat osnov.", 400);
@@ -292,7 +288,7 @@ export async function posaljiZahtev(userId: string, unos: Omit<UnosZahteva, "mes
     const uslov = await uslovRazgovoraRadiPotvrde(userId);
     if (!uslov.ok) throw new ZahtevGreska(porukaUslovaRazgovora(uslov), 403);
   } else if (!status || !smeNaSpisak(status)) {
-    throw new ZahtevGreska("Već si u Kolu — spisak za poziv je za one koje niko nije uveo.", 409);
+    throw new ZahtevGreska("Već si u Kolu. Spisak za poziv je za one koje niko nije uveo.", 409);
   }
   if (osnov !== "ZAHTEV" && osnov !== "POTVRDA" && !(await osnoviZaSpisak(userId)).includes(osnov))
     throw new ZahtevGreska("Fondacija nije utvrdila osnov po kome bi došao na spisak. Pošalji zahtev za razgovor.", 403);
@@ -300,9 +296,6 @@ export async function posaljiZahtev(userId: string, unos: Omit<UnosZahteva, "mes
   const mesto = unos.mesto === null || unos.mesto === undefined || unos.mesto === "" ? null : razresiMesto(unos.mesto);
   const provera = proveriZahtev({ ...unos, osnov, mesto });
   if (!provera.ok) throw new ZahtevGreska(provera.razlog, provera.status);
-  // Mesto sa spiska postaje mesto naloga, a po njemu se čita država (Pravilnik čl. 53 st. 5).
-  const protivMesta = await razlogProtivMesta(userId, mesto);
-  if (protivMesta) throw new ZahtevGreska(protivMesta, 409);
   const ime = procitajImePrezime(unos.imePrezime);
   if (!ime.ok) throw new ZahtevGreska(ime.razlog, 400);
 
@@ -335,7 +328,7 @@ export async function posaljiZahtev(userId: string, unos: Omit<UnosZahteva, "mes
 
   if (!postojao) {
     const pseudonim = u.pseudonim;
-    after(() => obavestiClanoveKola(userId, pseudonim, osnov));
+    after(() => obavestiClanoveKola(userId, pseudonim, mesto ?? "", osnov));
   }
 }
 
@@ -394,9 +387,9 @@ export async function ponudiSpisak(userId: string, osnov: OsnovSpiska): Promise<
     if (osnov === "ZAHTEV" || osnov === "POTVRDA") return;
     const u = await prisma.user.findUnique({
       where: { id: userId },
-      select: { maloletan: true, status: true, deaktiviranAt: true },
+      select: { status: true, deaktiviranAt: true },
     });
-    if (!u || u.maloletan || u.deaktiviranAt || u.status !== UserStatus.ACTIVE) return;
+    if (!u || u.deaktiviranAt || u.status !== UserStatus.ACTIVE) return;
     const status = await ucitajStatus(userId);
     if (!status || !smeNaSpisak(status)) return;
     const vec = await prisma.zahtevZaRazgovor.findUnique({ where: { userId }, select: { id: true } });
@@ -424,7 +417,7 @@ export async function ponudiSpisak(userId: string, osnov: OsnovSpiska): Promise<
  * sve ostale (čl. 11).
  * Ne baca — upis je već sačuvan.
  */
-async function obavestiClanoveKola(autorId: string, pseudonim: string, osnov: OsnovSpiska = "ZAHTEV") {
+async function obavestiClanoveKola(autorId: string, pseudonim: string, mesto: string, osnov: OsnovSpiska = "ZAHTEV") {
   try {
     const radiPotvrde = osnov === "POTVRDA";
     const primaoci = await prisma.user.findMany({
@@ -445,11 +438,13 @@ async function obavestiClanoveKola(autorId: string, pseudonim: string, osnov: Os
               email: false,
             }
           : {
+              // Jedna poruka, sa mestom (krug 9, 20.12.2026). Raniji redovi sa ključem
+              // `spisak_nov` prikazuju sačuvan tekst, jer tog ključa više nema.
               tip: "spisak_nov",
-              kljuc: "notifikacije.spisak_nov",
-              parametri: { pseudonim },
+              kljuc: "notifikacije.zahtev_razgovor",
+              parametri: { pseudonim, mesto },
               naslov: "Neko želi da ga neko nazove",
-              tekst: `„${pseudonim}" ne poznaje nijednog člana Kola i želi da ga neko nazove. Možda ga poznaješ.`,
+              tekst: `„${pseudonim}" iz mesta ${mesto} ne poznaje nikoga u Kolu i čeka poziv. Možda ga poznaješ.`,
               link: "/verifikacija#zahtevi",
               email: false,
             },
@@ -495,7 +490,7 @@ export async function spisakZaPoziv(posmatracId: string) {
   const redovi = await prisma.zahtevZaRazgovor.findMany({
     where: {
       userId: { not: posmatracId },
-      user: { status: UserStatus.ACTIVE, deaktiviranAt: null, maloletan: false },
+      user: { status: UserStatus.ACTIVE, deaktiviranAt: null },
     },
     orderBy: { createdAt: "asc" },
     select: {
@@ -561,7 +556,7 @@ async function zakasneliPozivi(sada: Date = new Date()) {
   const redovi = await prisma.zahtevZaRazgovor.findMany({
     where: {
       createdAt: { lt: new Date(sada.getTime() - ROK_POZIVA_UPISNIKA_ZRNA_DANA * 24 * 3600 * 1000) },
-      user: { status: UserStatus.ACTIVE, deaktiviranAt: null, maloletan: false },
+      user: { status: UserStatus.ACTIVE, deaktiviranAt: null },
     },
     select: { userId: true, osnov: true, createdAt: true },
   });

@@ -10,7 +10,7 @@ import { brojeviClanova, brojeviStatusa } from "@/lib/admin-clanovi";
 export async function GET() {
   const session = await getServerSession(authOptions);
   if (!session || !jeAdmin(session.user))
-    return await greska("Pristup odbijen.", 403);
+    return await greska("Nemaš pristup ovome.", 403);
 
   const [
     korisnici,
@@ -21,8 +21,7 @@ export async function GET() {
     noviKorisnici,
   ] = await Promise.all([
     brojeviClanova(),
-    // Set 4.8.2: brojevi po statusu iz akata; deca u svojoj koloni (dete nikad nije
-    // korisnik ni član).
+    // Set 4.8.2: brojevi po statusu iz akata.
     brojeviStatusa(),
     prisma.krug.count({ where: { status: "ACTIVE" } }),
     prisma.krugClanstvo.count({ where: { leftAt: null } }),
@@ -30,9 +29,8 @@ export async function GET() {
     prisma.zrnoStanje.aggregate({ _sum: { slobodno: true, aktivno: true } }),
     prisma.dailyEmissionSummary.findMany({ orderBy: { date: "desc" }, take: 7 }),
     prisma.transaction.count(),
-    // Rast: novi PUNOLETNI nalozi (dete se ne broji među korisnicima).
+    // Rast: novi nalozi.
     prisma.user.findMany({
-      where: { maloletan: false },
       orderBy: { createdAt: "desc" },
       take: 30,
       select: { createdAt: true },

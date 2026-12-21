@@ -30,7 +30,7 @@ function porukaDonacije(poen: number) {
 export async function POST(req: NextRequest) {
   const session = await getServerSession(authOptions);
   if (!session || !jeAdmin(session.user)) {
-    return await greska("Pristup odbijen.", 403);
+    return await greska("Nemaš pristup ovome.", 403);
   }
 
   const body = await req.json();
@@ -46,7 +46,6 @@ export async function POST(req: NextRequest) {
   // se uplatilac i donator nigde ne porede, pa se treće lice evidentira kao
   // donator. Provera je ljudska (čovek gleda izvod); polje je trag da je urađena.
   const uplatilac = typeof body.uplatilac === "string" ? body.uplatilac.trim() : "";
-  const straniPriliv = body.straniPriliv === true;
   // Izričita potvrda da se evidentira i pored poklapanja uplatioca sa drugim
   // nalogom (mera C-1). Bez nje se evidentiranje zaustavlja i vraća nalaz.
   const potvrdiDuplikat = body.potvrdiDuplikat === true;
@@ -56,7 +55,7 @@ export async function POST(req: NextRequest) {
   }
   if (uplatilac.length < 2) {
     return await greska(
-      "Unesite ime uplatioca iz izvoda. Doprinos se evidentira isključivo korisniku čijim je sredstvima uplata izvršena (čl. 6 Pravilnika o pokroviteljstvu i donacijama).",
+      "Upiši ime uplatioca iz izvoda. Doprinos se zapisuje samo korisniku čijim je novcem uplata izvršena (čl. 6 Pravilnika o pokroviteljstvu i donacijama).",
       400
     );
   }
@@ -73,7 +72,7 @@ export async function POST(req: NextRequest) {
   if (!donationId && pozivNaBroj) {
     const r = rasclaniPoziv(String(pozivNaBroj));
     if (!r) {
-      return await greska("Poziv na broj nije ispravan (kontrolne cifre se ne poklapaju — proverite prepis iz izvoda).", 400);
+      return await greska("Poziv na broj nije ispravan (kontrolne cifre se ne poklapaju; proveri prepis iz izvoda).", 400);
     }
     if (r.vrsta === "PRIJAVA") {
       return await greska(`Ovaj poziv na broj pripada prijavi novčanog pokroviteljstva br. ${r.redniBroj}. Prijem se potvrđuje u tabu Pokrovitelji.`, 409);
@@ -83,7 +82,7 @@ export async function POST(req: NextRequest) {
       select: { id: true, referenceNumber: true, pozivBroj: true },
     });
     if (!najava || !jePozivDonacije(najava.referenceNumber, najava.pozivBroj)) {
-      return await greska("Nijedna najavljena donacija nema ovaj poziv na broj. Uplatu evidentirajte po pseudonimu, posle poređenja uplatioca.", 404);
+      return await greska("Nijedna najavljena donacija nema ovaj poziv na broj. Uplatu upiši po nadimku, pošto uporediš uplatioca.", 404);
     }
     donationId = najava.id;
   }
@@ -99,10 +98,10 @@ export async function POST(req: NextRequest) {
     // Zatečeni zapisi ukinute donacije unapred (set 5.0.9) — POEN je po njima već evidentiran
     // ili poništen, pa se ovim putem ne potvrđuju (set 5.3.0, odluka vlasnika 06.12.2026).
     if (donation.status === "PONISTENO" || donation.status === "NA_PROVERI") {
-      return await greska("Zatečen zapis ukinute donacije unapred — ne potvrđuje se ovim putem.", 409);
+      return await greska("Zatečen zapis ukinute donacije unapred ne potvrđuje se ovim putem.", 409);
     }
-    // OTKAZANA i NIJE_PRIMLJENA se potvrđuju kao i najava: ako novac ipak stigne, prijem se
-    // utvrđuje (donacije čl. 6 st. 6, set 5.3.0) — ništa po njima nije bilo evidentirano.
+    // OTKAZANA i zatečena NIJE_PRIMLJENA (postupak ukinut 19.12.2026) potvrđuju se kao i najava:
+    // ako novac ipak stigne, prijem se utvrđuje — ništa po njima nije bilo evidentirano.
     // NAPLACENO = kartična uplata je prošla kroz banku, ali POEN još nije
     // evidentiran (mera M-4a). Potvrđuje se istim putem kao najavljena uplata.
 
@@ -119,7 +118,7 @@ export async function POST(req: NextRequest) {
       if (dup.sudar) {
         return NextResponse.json(
           {
-            error: `Isti uplatilac već stoji uz nalog: ${dup.pseudonimi.join(", ")}. Uslovi čl. 8 zabranjuju više naloga istog lica. Potvrdite izričito ako je uplata sa zajedničkog računa.`,
+            error: `Isti uplatilac već stoji uz nalog: ${dup.pseudonimi.join(", ")}. Uslovi čl. 8 zabranjuju više naloga istog lica. Potvrdi izričito ako je uplata sa zajedničkog računa.`,
             duplikat: true,
             pseudonimi: dup.pseudonimi,
           },
@@ -134,13 +133,12 @@ export async function POST(req: NextRequest) {
         adminId: session.user.id,
         javno: donation.javno,
         uplatilac,
-        straniPriliv,
         // Ponuda spiska za poziv po uplati (dokaz stvarnosti čl. 8 st. 1 t. 2) traži jedinstvenog uplatioca.
         uplatilacJedinstven: !potvrdiDuplikat,
       });
 
       await logAdminAkcija(session.user.id, "DONACIJA_POTVRDJENA", donation.userId,
-        `${iznos.toLocaleString("sr-RS")} RSD → ${result.poenEmitted} POEN; uplatilac: ${uplatilac}${straniPriliv ? "; strani priliv" : ""}${potvrdiDuplikat ? "; potvrđeno uprkos poklapanju uplatioca (C-1)" : ""}`);
+        `${iznos.toLocaleString("sr-RS")} RSD → ${result.poenEmitted} POEN; uplatilac: ${uplatilac}${potvrdiDuplikat ? "; potvrđeno uprkos poklapanju uplatioca (C-1)" : ""}`);
       await obavesti(donation.userId, {
         tip: "donacija_potvrdjena",
         kljuc: porukaDonacije(result.poenEmitted).kljuc,
@@ -161,7 +159,7 @@ export async function POST(req: NextRequest) {
   // Ručno evidentiranje uplate iz izvoda po pseudonimu (npr. uplata bez poziva na broj,
   // posle poređenja uplatioca sa nalogom).
   if (!pseudonim) {
-    return await greska("Poziv na broj, pseudonim ili donationId je obavezan.", 400);
+    return await greska("Poziv na broj, nadimak ili donationId je obavezan.", 400);
   }
 
   const user = await prisma.user.findFirst({
@@ -171,7 +169,7 @@ export async function POST(req: NextRequest) {
   if (!user) return await greska("Korisnik nije pronađen.", 404);
 
   if (javnoBody && !user.podaci?.punoIme?.trim()) {
-    return await greska("Javna donacija zahteva da donator ima uneto ime i prezime u profilu (ili evidentirajte kao anonimnu).", 400);
+    return await greska("Za javnu donaciju donator mora imati ime i prezime u profilu (ili je upiši kao anonimnu).", 400);
   }
 
   if (!potvrdiDuplikat) {
@@ -179,7 +177,7 @@ export async function POST(req: NextRequest) {
     if (dup.sudar) {
       return NextResponse.json(
         {
-          error: `Isti uplatilac već stoji uz nalog: ${dup.pseudonimi.join(", ")}. Uslovi čl. 8 zabranjuju više naloga istog lica. Potvrdite izričito ako je uplata sa zajedničkog računa.`,
+          error: `Isti uplatilac već stoji uz nalog: ${dup.pseudonimi.join(", ")}. Uslovi čl. 8 zabranjuju više naloga istog lica. Potvrdi izričito ako je uplata sa zajedničkog računa.`,
           duplikat: true,
           pseudonimi: dup.pseudonimi,
         },
@@ -193,12 +191,11 @@ export async function POST(req: NextRequest) {
       adminId: session.user.id,
       javno: javnoBody,
       uplatilac,
-      straniPriliv,
       uplatilacJedinstven: !potvrdiDuplikat,
     });
 
     await logAdminAkcija(session.user.id, "DONACIJA_RUCNO_EVIDENTIRANA", user.id,
-      `${iznos.toLocaleString("sr-RS")} RSD → ${result.poenEmitted} POEN; uplatilac: ${uplatilac}${straniPriliv ? "; strani priliv" : ""}${potvrdiDuplikat ? "; potvrđeno uprkos poklapanju uplatioca (C-1)" : ""}`);
+      `${iznos.toLocaleString("sr-RS")} RSD → ${result.poenEmitted} POEN; uplatilac: ${uplatilac}${potvrdiDuplikat ? "; potvrđeno uprkos poklapanju uplatioca (C-1)" : ""}`);
     await obavesti(user.id, {
       tip: "donacija_potvrdjena",
       kljuc: porukaDonacije(result.poenEmitted).kljuc,
@@ -218,7 +215,7 @@ export async function POST(req: NextRequest) {
 export async function GET() {
   const session = await getServerSession(authOptions);
   if (!session || !jeAdmin(session.user)) {
-    return await greska("Pristup odbijen.", 403);
+    return await greska("Nemaš pristup ovome.", 403);
   }
 
   const donations = await prisma.donationRecord.findMany({
@@ -233,7 +230,6 @@ export async function GET() {
       pseudonim: d.user.pseudonim,
       amountRSD: Number(d.amountRSD),
       cumulativeRSD: Number(d.cumulativeRSD),
-      level: d.level,
       poenEmitted: d.poenEmitted,
       status: d.status,
       referenceNumber: d.referenceNumber,

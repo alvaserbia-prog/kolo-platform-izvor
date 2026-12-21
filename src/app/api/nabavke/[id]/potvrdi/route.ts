@@ -14,7 +14,7 @@ import { potvrdiUcesce, NabavkaGreska } from "@/lib/protokol/nabavka";
  */
 export async function POST(req: Request, { params }: { params: Promise<{ id: string }> }) {
   const session = await getServerSession(authOptions);
-  if (!session) return await greska("Nije prijavljen.", 401);
+  if (!session) return await greska("Nisi prijavljen. Prijavi se ponovo.", 401);
   // Pravilnik čl. 53 st. 4: deo sistema koji licima van Srbije nije otvoren odbija server.
   const zatvoreno = await proveriDeoSistema(session.user.id, "NABAVKE");
   if (zatvoreno) return zatvoreno;
@@ -22,7 +22,7 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
   const { id } = await params;
   const body = await req.json().catch(() => ({}));
   const dan = typeof body.dan === "string" ? new Date(body.dan) : null;
-  if (!dan || Number.isNaN(dan.getTime())) return await greska("Izaberite dan preuzimanja.", 400);
+  if (!dan || Number.isNaN(dan.getTime())) return await greska("Izaberi dan preuzimanja.", 400);
 
   try {
     const p = await potvrdiUcesce(session.user.id, id, dan);

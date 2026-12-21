@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { getLocale, getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { ucitajPravniDokument } from "@/lib/pravni-dokument";
@@ -129,8 +129,10 @@ const PRAVILNICI: Record<string, { fajl: string; verzija: string }> = {
     // Odluke vlasnika 08.12.2026.
     // 5.3.3 — čl. 38 st. 1 i 3: za oglas kojim se nudi alkoholno piće doprinos za prvi oglas se
     // ne evidentira; oglas ostaje objavljen (odluka vlasnika 08.12.2026).
-    fajl: "Pravilnik_5_3_3.md",
-    verzija: "5.3.3",
+    // 5.3.6 — čl. 52: korisnik je samo punoletno lice, nalog maloletnog lica se gasi; čl. 17 st. 2: devet
+    // osnova negativnog zapisa; čl. 19 st. 1: devet kanala (odluka vlasnika 18.12.2026: učešće dece se ukida).
+    fajl: "Pravilnik_5_3_7.md",
+    verzija: "5.3.7",
   },
   // 4.4.6 — čl. 12 st. 4 više ne prenosi nadležnost za opšte akte na Gornje Kolo
   // (akt nižeg ranga to ne može po sopstvenom čl. 8 st. 2); nov st. 6.
@@ -140,8 +142,9 @@ const PRAVILNICI: Record<string, { fajl: string; verzija: string }> = {
   // oblicima; st. 5 više ne nabraja akte koji su doneti (zadruge, deca).
   // 4.7.2 — čl. 7 st. 2: Pravilnik o gazdinstvima.
   "hijerarhija": {
-    fajl: "hijerarhija_5_1_2.md",
-    verzija: "5.1.2",
+    // 5.3.6 — čl. 7 st. 2: Pravilnik o učešću dece prestaje (odluka vlasnika 18.12.2026).
+    fajl: "hijerarhija_5_3_7.md",
+    verzija: "5.3.7",
   },
   // 4.6.5 — čl. 7: POEN po potvrdi se beleži, a upisuje kad potvrđeni korisnik
   // ostvari prvi potvrđen doprinos (odobren oglas, javna donacija, pokroviteljstvo,
@@ -169,8 +172,10 @@ const PRAVILNICI: Record<string, { fajl: string; verzija: string }> = {
     // ime i prezime na profilu (O5). Odluke vlasnika 08.12.2026.
     // 5.3.5 — čl. 20: preporuka sa tekstom do 200 znakova, na profilu sa pseudonimom autora;
     // tekst menja i preporuku povlači samo autor (odluka vlasnika 09.12.2026).
-    fajl: "dokaz_stvarnosti_5_3_5.md",
-    verzija: "5.3.5",
+    // 5.3.6 — čl. 7: nalog koji je otvorilo maloletno lice (umesto verifikacije pri punoletstvu); bez
+    // potvrde postojanja deteta (odluka vlasnika 18.12.2026).
+    fajl: "dokaz_stvarnosti_5_3_7.md",
+    verzija: "5.3.7",
   },
   // 4.4.3 — obrazloženje koeficijenta evidencije (čl. 4) i definicija koeficijenta
   // bez jedinične formulacije „po jednom dinaru" (čl. 2).
@@ -207,6 +212,8 @@ const PRAVILNICI: Record<string, { fajl: string; verzija: string }> = {
   // 5.0.7 — čl. 22 st. 4–8 (koeficijent hrane: mera i lokalne sirovine), 28, 30 (alkohol), 31–33 (podnosilac potpisuje pri prijavi, ugovor zaključen prihvatanjem), 35 st. 6, 40.
   // 5.0.8 — čl. 2 t. 1–2, čl. 22 st. 1–3 i čl. 33 st. 2: novčano pokroviteljstvo po nivou
   // pokrovitelja (tabela iz čl. 8 nad kumulativnim doprinosom pokrovitelja); dobra 1,00, osim hrane.
+  // Na grani `razvoj` (odluka vlasnika 18.12.2026, šifra kad uđe na main) — čl. 1, 2, 8, 9, 12, 14,
+  // 22 i 43: za svaki dinar donacije i novčanog pokroviteljstva jedan POEN; nivoa više nema.
   // 5.0.9 — čl. 3, 4, 6 (uplata samo sa računa, poziv na broj po donaciji, potvrda o uplati,
   // donacija unapred, ograničenje i otpis kod primalaca), 10 st. 2, 20 st. 2–3; kartica uklonjena.
   // 5.1.3 — čl. 29 st. 1: cena za Republiku Srbiju = aritmetički prosek dominantnih cena pijaca
@@ -223,8 +230,9 @@ const PRAVILNICI: Record<string, { fajl: string; verzija: string }> = {
     // 5.3.4 — Glava V (pranje novca) brisana: provera uplatioca i oznaka uplate iz inostranstva u
     // čl. 6 st. 3, čuvanje dokumentacije u čl. 21 st. 3; čl. 26 bez „ništa drugo“ i bez st. 3 o
     // logotipu; Partnerstvo je Glava V (čl. 37–42). Odluke vlasnika 09.12.2026.
-    fajl: "donacije_5_3_4.md",
-    verzija: "5.3.4",
+    // 5.3.6 — bez odredbe o maloletnom korisniku; upućivanja na čl. 17 st. 2 Pravilnika po novim tačkama.
+    fajl: "donacije_5_3_7.md",
+    verzija: "5.3.7",
   },
   // 4.4.4 — pravna priroda operativnog doprinosa (čl. 27): nema naručioca, nema
   // naknade, rezultat ide u zajedničko dobro pod licencama iz Glave II. Brisan
@@ -237,8 +245,8 @@ const PRAVILNICI: Record<string, { fajl: string; verzija: string }> = {
   // umesto 10% ukupnog broja POEN-a; čl. 25: učesnici vide brojeve iz kojih je izračunat.
   // 5.2.5 — Glava VIII: Tim Kola, sektori, volontiranje po ugovoru o volontiranju,
   // bez POEN-a po samom volontiranju (čl. 26–31, prilozi 1 i 2).
-    fajl: "operativni_5_2_5.md",
-    verzija: "5.2.5",
+    fajl: "operativni_5_3_7.md",
+    verzija: "5.3.7",
   },
   // 4.4.5 — osnov gornje granice (čl. 5): utrošena sopstvena sredstva i vreme, uz
   // aritmetički razlog zašto taj rad operativni kanal ne može da evidentira (limit
@@ -249,16 +257,16 @@ const PRAVILNICI: Record<string, { fajl: string; verzija: string }> = {
   // 4.5.9 — čl. 4 (R-02): osnivački rad nije naručen posao ni ugovor o delu.
   // Jedini kanal koji sam sebe u aktu naziva radom, pa mu je odbrana bila nužna.
     // 5.3.2 — osnivački udeo 24% rečen otvoreno (O7). Odluke vlasnika 08.12.2026.
-    fajl: "osnivacki_5_3_2.md",
-    verzija: "5.3.2",
+    fajl: "osnivacki_5_3_7.md",
+    verzija: "5.3.7",
   },
   // 4.4.6 — statutarni osnov (čl. 2), dinamičan sastav bez imenovanja (čl. 4),
   // sprovođenje odluke aktom UO (čl. 17), izmenu pravilnika donosi UO (čl. 23).
   // 4.8.4 — U1-M1/M2: Gornje Kolo utvrđuje predlog koji UO usvaja svojim aktom, ne
   // upravlja Fondacijom; akt UO navodi koji su članovi UO glasali (čl. 4, 5, 17).
   "gornje-kolo": {
-    fajl: "gornje_kolo_5_2_3.md",
-    verzija: "5.2.3",
+    fajl: "gornje_kolo_5_3_7.md",
+    verzija: "5.3.7",
   },
   "programi-podrske": {
   // 4.5.9 — R-02: čl. 2 briše „nije socijalna pomoć"; nov čl. 6a (priroda
@@ -269,40 +277,9 @@ const PRAVILNICI: Record<string, { fajl: string; verzija: string }> = {
   // rođenja odnosno broja i uzrasta dece i sam bi ih odao.
     // 5.0.3 — čl. 6 st. 2 t. 6 i čl. 9 st. 3: u periodu upisa ZRNA dnevni iznos se ne evidentira.
     // 5.2.2 — čl. 3 st. 2: „na osnovu razgovora telefonom" umesto „posle".
-    fajl: "programi_podrske_5_2_3.md",
-    verzija: "5.2.3",
-  },
-  // Usvojen 4.3.0 — do tada je stajao kao nacrt u `docs/pravilnik-modul-deca.md`.
-  // 4.5.2 — postupak potvrde postojanja deteta (R-15, čl. 6 prepisan): izjašnjavaju
-  // se OBE strane veze, rok je 60 dana uz podsetnike svima koje bi poništenje
-  // oštetilo, svako vraća isključivo svoje (bez nadoknade iz čl. 20b), poništenje
-  // nije kvalifikacija neistinite potvrde i protiv njega stoji prigovor.
-  // 4.5.3 — uzrasne grupe 7–14 i 15–17 (R-17, čl. 12): do 15 nema ni razmene ni
-  // razgovora sa punoletnima i saglasnost to ne otvara; nov čl. 12a (razmena male
-  // vrednosti, poslovna sposobnost); čl. 14 — prepis iznad praga čeka roditelja;
-  // čl. 10 — roditeljska lozinka samo dok dete nema sopstvenu adresu.
-  // 4.5.7 — nov čl. 4d uređuje prevođenje punoletnog naloga u maloletni: ispravka
-  // uzrasta, izlazak iz lanca potvrda, poništenje doprinosa iz kanala čl. 15 uz
-  // minus na obe strane, obaveštenje i prigovor.
-  "ucesce-dece": {
-  // 4.5.9 — čl. 14b (R-02): upis iz kanala čl. 15 t. 9 nije naknada i ne donosi
-  // maloletnom korisniku ni novac ni stvar.
-  // 4.6.1 — R-03 (mera M-4): čl. 15a — spisak dece jedne škole vidi samo
-  // punopravno dete te iste škole; nalog koji čeka roditelja ga ne dobija.
-  // 4.6.4 — R-07 (mera M-5″): čl. 12a — razmena maloletnog korisnika odnosi se samo
-  // na dobra koja po propisima sme da pribavi; zabrana iz Uslova čl. 21 važi i kad
-  // razmena nije dogovorena oglasom. Oglas deteta vide pretežno ili isključivo druga
-  // deca, pa je to prostor u kome publika nema nijednog odraslog posmatrača.
-    // 4.8.1 — čl. 2: obrazloženje izjave o uzrastu usklađeno sa proširenim pristupom
-    // novog punoletnog člana.
-    // 4.8.3 — čl. 14: ni kanal doprinosa gazdinstva (čl. 15 t. 10 Pravilnika) ne
-    // primenjuje se na maloletne učesnike.
-    // 4.8.4 — D2–D4: obrazloženje zašto se uzrast ne proverava (čl. 3), veza
-    // roditelj–dete dostupna učesnicima (čl. 15b), ponovljena prijava ne zaustavlja vezu (čl. 4e).
-    // 5.0.9 — čl. 31 st. 1: otpis po poništenju donacije unapred i ograničenje primljenog.
-    // 5.3.0 — čl. 31 st. 1: brisan otpis po poništenju donacije unapred i ograničenje primljenog.
-    fajl: "ucesce_dece_5_3_0.md",
-    verzija: "5.3.0",
+    // 5.3.6 — čl. 2: brisan stav o maloletnom korisniku (odluka vlasnika 18.12.2026).
+    fajl: "programi_podrske_5_3_7.md",
+    verzija: "5.3.7",
   },
   // Nov akt uz set 4.4.1 — osnov u čl. 14a i 51a Pravilnika o KOLO sistemu.
   // 4.4.3 — broj POEN-a po delu je parametar odluke o nabavci (čl. 17), a ne izvod
@@ -333,8 +310,9 @@ const PRAVILNICI: Record<string, { fajl: string; verzija: string }> = {
     // dinarskoj vrednosti, dinari se uz njega ne prikazuju (O2). Odluke vlasnika 08.12.2026.
     // 5.3.4 — čl. 18 st. 2 i čl. 37 st. 2: izabrani dobavljač i ukupan dinarski trošak
     // objavljuju se uz nabavku čim je dobavljač izabran (odluka vlasnika 09.12.2026).
-    fajl: "projekti_nabavke_5_3_4.md",
-    verzija: "5.3.4",
+    // 5.3.6 — čl. 4 i 46: bez odredbi o maloletnim korisnicima; upućivanja na čl. 17 st. 2 Pravilnika po novim tačkama.
+    fajl: "projekti_nabavke_5_3_7.md",
+    verzija: "5.3.7",
   },
   // Nov akt uz set 4.7.0 — osnov u čl. 56 Pravilnika o KOLO sistemu. Krug i
   // zadruga su isti kolektivni oblik; zapis, pragovi rasta (svaki jednom), osnovi
@@ -354,8 +332,9 @@ const PRAVILNICI: Record<string, { fajl: string; verzija: string }> = {
     // 5.3.2 — ime zadrugara na profilu (O5). Odluke vlasnika 08.12.2026.
     // 5.3.4 — čl. 11 st. 6, 14 st. 2, 16 st. 2: bez „ne objavljuje“ — zapisi zadruge su
     // vidljivi učesnicima (čl. 21 st. 1; odluka vlasnika 09.12.2026).
-    fajl: "zadruge_5_3_4.md",
-    verzija: "5.3.4",
+    // 5.3.6 — čl. 11 i 18: bez odredbi o maloletnom korisniku (odluka vlasnika 18.12.2026).
+    fajl: "zadruge_5_3_7.md",
+    verzija: "5.3.7",
   },
   // Nov akt uz set 4.7.2 — osnov u čl. 40c Pravilnika o KOLO sistemu. Gazdinstvo
   // nije korisnik ni kolektivni oblik; prijava, članovi (samo punoletni), oglasi u
@@ -378,8 +357,9 @@ const PRAVILNICI: Record<string, { fajl: string; verzija: string }> = {
     // 5.3.2 — ime člana na profilu (O5). Odluke vlasnika 08.12.2026.
     // 5.3.3 — čl. 5 st. 1 t. 7, čl. 6, 7, 16 i 18: oglas alkoholnog pića se ne računa u tri
     // oglasa, ne ispunjava uslov za doprinos i ne nosi DOMAĆE (odluka vlasnika 08.12.2026).
-    fajl: "gazdinstva_5_3_3.md",
-    verzija: "5.3.3",
+    // 5.3.6 — čl. 4 i 9: bez odredbi o maloletnom korisniku; upućivanje na čl. 17 st. 2 t. 4 Pravilnika.
+    fajl: "gazdinstva_5_3_7.md",
+    verzija: "5.3.7",
   },
 };
 
@@ -406,6 +386,8 @@ export async function generateStaticParams() {
 
 export default async function PravilnikSlugPage({ params }: Props) {
   const { slug } = await params;
+  // Pravilnik o učešću dece je prestao setom 5.3.6; stari linkovi vode na Pravilnik (čl. 52).
+  if (slug === "ucesce-dece") redirect("/pravilnik/kolo-sistem");
   const p = PRAVILNICI[slug];
   if (!p) notFound();
 

@@ -7,10 +7,10 @@ import { raskiniUgovorDobra, odgovorNaGresku } from "@/lib/protokol/pokroviteljs
 
 // POST /api/admin/pokroviteljstvo/dobra/[id]/raskid — raskid ugovora po neizvršenju,
 // posle prigovora imaoca vaučera tog ugovora (donacije čl. 35; sedmi osnov negativnog
-// zapisa, Pravilnik čl. 17 st. 2 t. 7). Telo: { vaucerId, obrazlozenje }.
+// zapisa, Pravilnik čl. 17 st. 2 t. 5). Telo: { vaucerId, obrazlozenje }.
 export async function POST(req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
   const session = await getServerSession(authOptions);
-  if (!session || !jeAdmin(session.user)) return await greska("Pristup odbijen.", 403);
+  if (!session || !jeAdmin(session.user)) return await greska("Nemaš pristup ovome.", 403);
   const { id } = await params;
   const body = await req.json().catch(() => ({}));
   try {

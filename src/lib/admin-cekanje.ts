@@ -1,5 +1,4 @@
 import { prisma } from "@/lib/prisma";
-import { brojNaPregledu } from "@/lib/protokol/kutija-zelja";
 
 /**
  * Šta u admin panelu čeka radnju operative — jedan izvor za žuti krug sa brojem.
@@ -39,10 +38,9 @@ export interface CekanjeAdmina {
   gazdinstva: number;
   /** Nabavka sa utvrđenim redom čeka da se zabeleži plaćanje dobavljaču (nabavke čl. 23). */
   nabavke: number;
-  "kutija-zelja": number;
   /** Samo superadmin (tab Provere). */
   nadzor: number;
-  /** Samo superadmin (tab Odluke): otvoreni nadzorni predmeti i prijave lažnog roditeljstva. */
+  /** Samo superadmin (tab Odluke): otvoreni nadzorni predmeti. */
   odluke: number;
 }
 
@@ -51,12 +49,12 @@ export async function brojeviCekanjaAdmina(jeSuperadmin: boolean): Promise<Cekan
     donacije, programi, oglasPrijave, oglasEvidencije,
     upisi, izmene, prijave, dobra, partnerstvaNaPregledu, izvrsenjaPartnerstva,
     prigovori, pijaca, prviOglasi, razmene,
-    gazdinstvaPrijave, gazdinstvaPristupanja, nabavke, zelje,
-    nadzor, predmeti, prijaveRoditeljstva,
+    gazdinstvaPrijave, gazdinstvaPristupanja, nabavke,
+    nadzor, predmeti,
   ] = await Promise.all([
     // NAPLACENO (kartica prošla, POEN čeka ljudsku potvrdu) je isti red čekanja (M-4a).
     // Set 5.3.0: najava bez potvrde o uplati ne čeka Fondaciju (ne ističe, donator je otkazuje),
-    // pa se broje samo najave uz koje je potvrda poslata — njima teče rok od 24 časa od priliva.
+    // pa se broje samo najave uz koje je potvrda poslata.
     prisma.donationRecord.count({
       where: { OR: [{ status: "PENDING", potvrdaPoslataAt: { not: null } }, { status: "NAPLACENO" }] },
     }),
@@ -82,11 +80,8 @@ export async function brojeviCekanjaAdmina(jeSuperadmin: boolean): Promise<Cekan
     // Ostale faze nabavke ne čekaju Fondaciju: prijave zatvara i pozive vrti noćni
     // posao, a preuzimanje pokreće član koji dođe sa kodom.
     prisma.nabavka.count({ where: { status: "RED_UTVRDJEN" } }),
-    brojNaPregledu(),
     jeSuperadmin ? prisma.rizikNalaz.count({ where: { status: "OTVOREN" } }) : Promise.resolve(0),
     jeSuperadmin ? prisma.nadzorniPredmet.count({ where: { status: "OTVOREN" } }) : Promise.resolve(0),
-    // Prijava lažnog roditeljstva (deca čl. 17) — odlučuje se u tabu Odluke.
-    jeSuperadmin ? prisma.prijavaRoditeljstva.count({ where: { status: "OTVORENA" } }) : Promise.resolve(0),
   ]);
 
   const partnerstvo = partnerstvaNaPregledu + izvrsenjaPartnerstva;
@@ -103,9 +98,8 @@ export async function brojeviCekanjaAdmina(jeSuperadmin: boolean): Promise<Cekan
     razmene,
     gazdinstva: gazdinstvaPrijave + gazdinstvaPristupanja,
     nabavke,
-    "kutija-zelja": zelje,
     nadzor,
-    odluke: predmeti + prijaveRoditeljstva,
+    odluke: predmeti,
   };
 }
 

@@ -12,6 +12,7 @@ import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { daniPeriodaPreuzimanja } from "@/lib/nabavka-pravila";
+import { rokPotvrde } from "@/lib/nabavka-pravila";
 
 type Moja = {
   status: string;
@@ -164,6 +165,12 @@ export default function NabavkaDetaljKlijent({ id }: { id: string }) {
               {t("pozvan", { mesto: m.mesto ?? 0, poen: poen(n.poenPoDelu) })}
             </p>
             <p className="mt-1 text-sm text-kolo-muted">{t("pozvan_uputstvo")}</p>
+            {/* Rok za odgovor (331): čovek ga ranije video tek kad istekne. Čita se iz pravila. */}
+            {m.pozvanAt && (
+              <p className="mt-1 text-sm font-medium text-kolo-text">
+                {t("pozvan_odgovori_do", { datum: dan(rokPotvrde(new Date(m.pozvanAt)).toISOString()) })}
+              </p>
+            )}
             <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label={t("pozvan_uputstvo")}>
               {dani.map((d) => (
                 <Filter key={d} ukljucen={izabranDan === d} onClick={() => setIzabranDan(d)}>

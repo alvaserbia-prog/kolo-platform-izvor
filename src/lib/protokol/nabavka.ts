@@ -73,7 +73,7 @@ export class NabavkaGreska extends Error {
  */
 export async function razresiNaziv(naziv: string, kreiraoId?: string) {
   if (!validanNaziv(naziv)) {
-    throw new NabavkaGreska("Naziv dobra nije ispravan — od 2 do 40 znakova, bez posebnih simbola.");
+    throw new NabavkaGreska("Naziv nije ispravan: od 2 do 40 znakova, bez posebnih znakova.");
   }
   const prikaz = ociscenNaziv(naziv);
   const kljuc = normalizujNaziv(naziv);
@@ -111,11 +111,11 @@ export async function pretraziNazive(upit: string, limit = 12) {
 export async function upisiPredlog(userId: string, naziv: string) {
   const korisnik = await prisma.user.findUnique({
     where: { id: userId },
-    select: { maloletan: true, deaktiviranAt: true, status: true, verified: true, indeksStvarnosti: true },
+    select: { deaktiviranAt: true, status: true, verified: true, indeksStvarnosti: true },
   });
   if (!korisnik) throw new NabavkaGreska("Korisnik nije pronađen.", 404);
   if (!smeUcestvovati(korisnik)) {
-    throw new NabavkaGreska("Predlog za nabavku podnose punoletni korisnici sa aktivnim nalogom i potvrđenom stvarnošću (čl. 4).", 403);
+    throw new NabavkaGreska("Predlog za nabavku podnose korisnici sa aktivnim nalogom i potvrđenom stvarnošću (čl. 4).", 403);
   }
 
   const zapis = await razresiNaziv(naziv, userId);
@@ -275,7 +275,7 @@ export async function utvrdiParametre(
   }
   if (!validniParametri(ulaz)) {
     throw new NabavkaGreska(
-      "Količina, veličina dela i broj POEN-a po delu moraju biti celi brojevi veći od nule, a količina deljiva veličinom dela bez ostatka (čl. 13 st. 3).",
+      "Količina, veličina dela i broj POENA po delu moraju biti celi brojevi veći od nule, a količina deljiva veličinom dela bez ostatka (čl. 13 st. 3).",
     );
   }
   if (!ulaz.poenObrazlozenje.trim()) {
@@ -415,14 +415,14 @@ export async function prijaviSe(userId: string, nabavkaId: string) {
   const [korisnik, n] = await Promise.all([
     prisma.user.findUnique({
       where: { id: userId },
-      select: { maloletan: true, deaktiviranAt: true, status: true, verified: true, indeksStvarnosti: true },
+      select: { deaktiviranAt: true, status: true, verified: true, indeksStvarnosti: true },
     }),
     prisma.nabavka.findUnique({ where: { id: nabavkaId }, select: { status: true, prijaveDo: true } }),
   ]);
   if (!korisnik) throw new NabavkaGreska("Korisnik nije pronađen.", 404);
   if (!n) throw new NabavkaGreska("Nabavka nije pronađena.", 404);
   if (!smeUcestvovati(korisnik)) {
-    throw new NabavkaGreska("U nabavci učestvuju punoletni korisnici sa aktivnim nalogom i potvrđenom stvarnošću (čl. 4).", 403);
+    throw new NabavkaGreska("U nabavci učestvuju korisnici sa aktivnim nalogom i potvrđenom stvarnošću (čl. 4).", 403);
   }
   // Čl. 19 st. 2 — prijava ne zavisi od broja POEN-a u zapisu; broj POEN-a
   // određuje samo mesto u redu (čl. 20), a dovoljnost se proverava pri potvrdi (čl. 21).
@@ -432,7 +432,7 @@ export async function prijaviSe(userId: string, nabavkaId: string) {
   try {
     return await prisma.nabavkaPrijava.create({ data: { nabavkaId, userId } });
   } catch {
-    throw new NabavkaGreska("Već ste prijavljeni na ovu nabavku.", 409);
+    throw new NabavkaGreska("Već si prijavljen na ovu nabavku.", 409);
   }
 }
 
@@ -608,7 +608,7 @@ export async function potvrdiUcesce(userId: string, nabavkaId: string, dan: Date
   const w = await prisma.wallet.findUnique({ where: { userId }, select: { id: true, balance: true } });
   // Ograničen iznos se ne koristi za učešće u projektu (donacije čl. 6 st. 7, set 5.0.9).
   if (!w || w.balance < n.poenPoDelu) {
-    throw new NabavkaGreska(`Za potvrdu je potrebno ${n.poenPoDelu} POEN.`, 409);
+    throw new NabavkaGreska(`Za potvrdu treba ${n.poenPoDelu} POENA.`, 409);
   }
 
   const danPreuzimanja = pocetakObracunskogDana(dan);
@@ -662,13 +662,13 @@ export async function oznaciPreuzeto(prijavaId: string) {
   if (!p) throw new NabavkaGreska("Prijava nije pronađena.", 404);
   if (p.status === "PREUZEO") return;
   if (p.status !== "POTVRDIO") throw new NabavkaGreska("Preuzimanje je moguće tek po potvrdi.");
-  if (p.rezervisano <= 0) throw new NabavkaGreska("Nema rezervisanog POEN-a.", 409);
+  if (p.rezervisano <= 0) throw new NabavkaGreska("Nema rezervisanih POENA.", 409);
 
   const w = await prisma.wallet.findUnique({ where: { userId: p.userId }, select: { id: true, balance: true } });
-  if (!w) throw new NabavkaGreska("Član nema zapis u Protokolu.", 500);
+  if (!w) throw new NabavkaGreska("Korisnik nema zapis u Protokolu.", 500);
   if (w.balance < p.rezervisano) {
     throw new NabavkaGreska(
-      "Zapis korisnika više ne pokriva rezervisani iznos — poništenje po iskorišćenju ne sme da napravi negativan zapis (čl. 25 st. 3).",
+      "Zapis korisnika više ne pokriva rezervisani iznos, a poništenje po iskorišćenju ne sme da napravi negativan zapis (čl. 25 st. 3).",
       409
     );
   }
@@ -904,7 +904,7 @@ export async function zatraziDodatniDeo(userId: string, nabavkaId: string) {
   const [korisnik, n, prijava] = await Promise.all([
     prisma.user.findUnique({
       where: { id: userId },
-      select: { maloletan: true, deaktiviranAt: true, status: true, verified: true, indeksStvarnosti: true },
+      select: { deaktiviranAt: true, status: true, verified: true, indeksStvarnosti: true },
     }),
     prisma.nabavka.findUnique({ where: { id: nabavkaId }, select: { status: true, preuzimanjeDo: true } }),
     prisma.nabavkaPrijava.findUnique({ where: { nabavkaId_userId: { nabavkaId, userId } }, select: { status: true } }),
@@ -912,7 +912,7 @@ export async function zatraziDodatniDeo(userId: string, nabavkaId: string) {
   if (!korisnik) throw new NabavkaGreska("Korisnik nije pronađen.", 404);
   if (!n) throw new NabavkaGreska("Nabavka nije pronađena.", 404);
   if (!smeUcestvovati(korisnik)) {
-    throw new NabavkaGreska("U nabavci učestvuju punoletni korisnici sa aktivnim nalogom i potvrđenom stvarnošću (čl. 4).", 403);
+    throw new NabavkaGreska("U nabavci učestvuju korisnici sa aktivnim nalogom i potvrđenom stvarnošću (čl. 4).", 403);
   }
   const traje = n.status === "PLACENA" && dopunskiRokTraje(n.preuzimanjeDo, new Date());
 
@@ -1102,9 +1102,9 @@ export async function oznaciPreuzetDodatni(deoId: string) {
   if (!d) throw new NabavkaGreska("Dodatni deo nije pronađen.", 404);
   if (d.status === "PREUZEO") return;
   if (d.status !== "DODELJEN") throw new NabavkaGreska("Preuzimanje je moguće samo za dodeljen dodatni deo u dopunskom roku.");
-  if (d.rezervisano <= 0) throw new NabavkaGreska("Nema rezervisanog POEN-a.", 409);
+  if (d.rezervisano <= 0) throw new NabavkaGreska("Nema rezervisanih POENA.", 409);
   const w = await prisma.wallet.findUnique({ where: { userId: d.userId }, select: { id: true } });
-  if (!w) throw new NabavkaGreska("Član nema zapis u Protokolu.", 500);
+  if (!w) throw new NabavkaGreska("Korisnik nema zapis u Protokolu.", 500);
 
   const iznos = d.rezervisano;
   const dobro = d.nabavka.naziv.naziv;
@@ -1113,7 +1113,7 @@ export async function oznaciPreuzetDodatni(deoId: string) {
     const stanje = await tx.wallet.findUniqueOrThrow({ where: { id: w.id }, select: { balance: true } });
     if (stanje.balance < iznos) {
       throw new NabavkaGreska(
-        "Zapis korisnika više ne pokriva rezervisani iznos — poništenje po iskorišćenju ne sme da napravi negativan zapis (čl. 25 st. 3).",
+        "Zapis korisnika više ne pokriva rezervisani iznos, a poništenje po iskorišćenju ne sme da napravi negativan zapis (čl. 25 st. 3).",
         409,
       );
     }

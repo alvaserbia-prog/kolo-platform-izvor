@@ -1,12 +1,12 @@
 /**
  * POST /api/admin/nadzor/predmeti/[id]/utvrdi
  *
- * Upravni odbor utvrđuje lažnu verifikaciju, lažnu potvrdu gosta Kola ili
- * lažnu potvrdu postojanja deteta po nadzornom predmetu (Pravilnik o dokazu
- * stvarnosti čl. 32 st. 4, 33; set 4.8.2). Grana po meti predmeta:
+ * Upravni odbor utvrđuje lažnu verifikaciju ili lažnu potvrdu gosta Kola po
+ * nadzornom predmetu (Pravilnik o dokazu stvarnosti čl. 32 st. 4, 33; set 4.8.2).
+ * Grana po meti predmeta:
  *  — verifikacija → `ponistiVerifikaciju` (verifikovani postaje korisnik, čl. 31);
- *  — potvrda člana → `ponistiPotvrduClana` (ostaje gost Kola, čl. 31 st. 3);
- *  — potvrda postojanja deteta → `ponistiPotvrduPostojanja` (deca čl. 13 st. 5).
+ *  — potvrda člana → `ponistiPotvrduClana` (ostaje gost Kola, čl. 31 st. 3).
+ * Predmeti o potvrdi postojanja deteta su istorija (set 5.3.6) i ovde se ne rešavaju.
  *
  * Telo: { nepostojeciNalog: boolean, beleska?: string }
  *
@@ -37,27 +37,13 @@ import {
   type PonistavanjeRezultat,
 } from "@/lib/protokol/lazna-verifikacija";
 
-type PonistiPostojanje = (id: string, adminId: string) => Promise<unknown>;
-
-/**
- * Poništenje potvrde postojanja deteta vodi Modul Deca (`deca.ts`, ugovor P3). Čita
- * se dinamički, da ova ruta ne zavisi od redosleda u kom se moduli dopunjuju.
- */
-async function ponistiPostojanje(id: string, adminId: string): Promise<void> {
-  const deca = (await import("@/lib/protokol/deca")) as unknown as { ponistiPotvrduPostojanja?: PonistiPostojanje };
-  if (typeof deca.ponistiPotvrduPostojanja !== "function") {
-    throw new LaznaVerifikacijaGreska("Poništenje potvrde postojanja deteta još nije dostupno.", 501);
-  }
-  await deca.ponistiPotvrduPostojanja(id, adminId);
-}
-
 const PONISTENA_TEKST =
   "Utvrđeno je da je potvrda, odnosno uvođenje u Kolo u tvom lancu potvrda lažno, pa je poništeno. Sada si korisnik. Kad te neko ko te lično zna ponovo potvrdi ili uvede u Kolo, vraća se i status.";
 
 export async function POST(req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
   const session = await getServerSession(authOptions);
   if (!session || !jeSuperadmin(session.user))
-    return await greska("Pristup odbijen.", 403);
+    return await greska("Nemaš pristup ovome.", 403);
 
   const { id } = await params;
 
@@ -89,31 +75,17 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
           potvrdjeni: { select: { pseudonim: true } },
         },
       },
-      potvrdaPostojanja: {
-        select: {
-          id: true,
-          potvrdio: { select: { pseudonim: true } },
-          roditelj: { select: { pseudonim: true } },
-        },
-      },
     },
   });
   if (!predmet) return await greska("Predmet nije pronađen.", 404);
   if (predmet.status !== "OTVOREN") return await greska("Predmet nije otvoren.", 400);
-  if (!predmet.verifikacija && !predmet.potvrdaClana && !predmet.potvrdaPostojanja) {
+  if (!predmet.verifikacija && !predmet.potvrdaClana) {
     return await greska("Predmet se ne odnosi ni na jedan zapis.", 400);
-  }
-  // Utvrđenje nepostojećeg naloga je odluka o čoveku (čl. 34); kod potvrde postojanja
-  // deteta za to postoji poseban institut — prijava lažnog roditeljstva (deca čl. 17).
-  if (nepostojeciNalog && predmet.potvrdaPostojanja) {
-    return await greska("Kod potvrde postojanja deteta nalog se ne utvrđuje nepostojećim ovim putem.", 400);
   }
 
   const opisPredmeta = predmet.verifikacija
     ? `verifikacija ${predmet.verifikacija.verifikator.pseudonim} → ${predmet.verifikacija.verifikovani.pseudonim}`
-    : predmet.potvrdaClana
-      ? `potvrda člana ${predmet.potvrdaClana.potvrdio?.pseudonim ?? "lanac"} → ${predmet.potvrdaClana.potvrdjeni.pseudonim}`
-      : `potvrda postojanja deteta ${predmet.potvrdaPostojanja!.potvrdio?.pseudonim ?? "—"} → ${predmet.potvrdaPostojanja!.roditelj.pseudonim}`;
+    : `potvrda člana ${predmet.potvrdaClana!.potvrdio?.pseudonim ?? "lanac"} → ${predmet.potvrdaClana!.potvrdjeni.pseudonim}`;
 
   let rez: PonistavanjeRezultat | null = null;
   let potvrdaPala: string | null = null;
@@ -141,8 +113,6 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
         const p = await ponistiPotvrduClana(predmet.potvrdaClana.id, session.user.id, beleska);
         potvrdaPala = p.potvrdjeniId;
       }
-    } else {
-      await ponistiPostojanje(predmet.potvrdaPostojanja!.id, session.user.id);
     }
   } catch (e) {
     if (e instanceof LaznaVerifikacijaGreska) return await greska(e.message, e.status);
@@ -155,9 +125,7 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
       ? "NALOG_UTVRDJEN_NEPOSTOJECIM"
       : predmet.verifikacija
         ? "LAZNA_VERIFIKACIJA_UTVRDJENA"
-        : predmet.potvrdaClana
-          ? "LAZNA_POTVRDA_CLANA_UTVRDJENA"
-          : "LAZNA_POTVRDA_POSTOJANJA_UTVRDJENA",
+        : "LAZNA_POTVRDA_CLANA_UTVRDJENA",
     id,
     `${opisPredmeta}` +
       (rez ? `: poništeno ${rez.ponistenoVerifikacija} verifikacija` : "") +

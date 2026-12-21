@@ -14,7 +14,7 @@ import { prisma } from "@/lib/prisma";
  */
 export async function GET(req: NextRequest) {
   const session = await getServerSession(authOptions);
-  if (!session || !jeAdmin(session.user)) return await greska("Pristup odbijen.", 403);
+  if (!session || !jeAdmin(session.user)) return await greska("Nemaš pristup ovome.", 403);
 
   const prikaz = req.nextUrl.searchParams.get("prikaz") === "resene" ? "resene" : "otvorene";
 

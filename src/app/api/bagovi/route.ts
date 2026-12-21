@@ -21,14 +21,10 @@ import { jeAdmin } from "@/lib/dozvole";
 
 export async function GET() {
   const session = await getServerSession(authOptions);
-  if (!session) return await greska("Nije prijavljen.", 401);
+  if (!session) return await greska("Nisi prijavljen. Prijavi se ponovo.", 401);
 
   const admin = jeAdmin(session.user);
-  const maloletan = session.user.maloletan === true;
-
   const bagovi = await prisma.bug.findMany({
-    // Maloletni vidi samo svoje prijave (spisak je za punoletne, čl. 32 st. 4).
-    where: maloletan && !admin ? { userId: session.user.id } : {},
     orderBy: { createdAt: "desc" },
     select: {
       id: true,
@@ -39,7 +35,7 @@ export async function GET() {
       resenoAt: true,
       createdAt: true,
       userId: true,
-      user: { select: { pseudonim: true, maloletan: true } },
+      user: { select: { pseudonim: true } },
     },
   });
 
@@ -55,8 +51,7 @@ export async function GET() {
         odgovor: punUvid ? b.odgovor : null,
         resenoAt: b.resenoAt,
         createdAt: b.createdAt,
-        // Pseudonim maloletnog prijavioca vidi samo on sam i administratorski tim.
-        prijavio: b.user.maloletan && !punUvid ? null : b.user.pseudonim,
+        prijavio: b.user.pseudonim,
         mojBag: moj,
       };
     })
@@ -65,7 +60,7 @@ export async function GET() {
 
 export async function POST(req: NextRequest) {
   const session = await getServerSession(authOptions);
-  if (!session) return await greska("Nije prijavljen.", 401);
+  if (!session) return await greska("Nisi prijavljen. Prijavi se ponovo.", 401);
 
   const body = await req.json();
   const naslov = typeof body.naslov === "string" ? body.naslov.trim() : "";
@@ -83,7 +78,7 @@ export async function POST(req: NextRequest) {
     where: { userId: session.user.id, status: { in: ["PRIJAVLJEN", "U_RADU"] } },
   });
   if (otvoreni >= 5) {
-    return await greska("Imate previše otvorenih prijava. Sačekajte da se postojeće obrade.", 429);
+    return await greska("Imaš previše otvorenih prijava. Sačekaj da se postojeće obrade.", 429);
   }
 
   const bag = await prisma.bug.create({

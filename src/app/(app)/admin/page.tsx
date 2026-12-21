@@ -11,9 +11,8 @@ import { jeAdmin, jeSuperadmin, jeZadruzniAdmin } from "@/lib/dozvole";
 import { brojeviClanova, brojeviStatusa, USLOVI_STATUSA } from "@/lib/admin-clanovi";
 import { brojeviCekanjaAdmina } from "@/lib/admin-cekanje";
 import { brojZakasnelihPoziva } from "@/lib/protokol/zahtev-razgovor";
-import { IZBOR_STATUSA, statusUcesnika, ucitajStatus, type StatusUcesnika } from "@/lib/protokol/status";
+import { IZBOR_STATUSA, statusUcesnika } from "@/lib/protokol/status";
 import { dnevniLimitDanas } from "@/lib/protokol/dnevni-limit";
-import { smeNijePrimljenoOd } from "@/lib/potvrda-uplate-pravila";
 
 const SVI_PROGRAMI: ProgramType[] = ["PED", "PODRSKA_MAJKAMA", "PODRSKA_STARIJIMA", "POSEBNA_BRIGA", "SKOLOVANJE"];
 
@@ -36,7 +35,7 @@ export default async function AdminPage({
     (viewerJeSuperadmin ||
       (tab !== "audit" && tab !== "nadzor" && tab !== "odluke" && tab !== "aktivnost" && tab !== "politika"))
       ? (tab as Tab)
-      : "dashboard";
+      : "danas";
 
   const [
     allUsers, protokol,
@@ -83,11 +82,6 @@ export default async function AdminPage({
         where: { AND: [USLOVI_STATUSA.verifikovan, { deaktiviranAt: null, status: "ACTIVE" }] },
         select: { id: true, pseudonim: true },
         orderBy: { pseudonim: "asc" },
-      }),
-      prisma.krug.findMany({
-        where: { status: "ACTIVE" },
-        select: { id: true, name: true },
-        orderBy: { name: "asc" },
       }),
     ]),
     Promise.all([
@@ -155,18 +149,7 @@ export default async function AdminPage({
   }));
 
 
-  // Status učesnika (set 4.8.2) za spisak članova. Za dete stanje dolazi iz
-  // `deca.ts` (dete se proverava prvo i nikad nije „korisnik"); punoletnom je
-  // dovoljan zapis naloga.
-  const statusiKorisnika = new Map<string, StatusUcesnika>(
-    await Promise.all(
-      allUsers
-        .filter((u) => u.maloletan)
-        .map(async (u) => [u.id, (await ucitajStatus(u.id)) ?? "DETE_NA_CEKANJU"] as [string, StatusUcesnika]),
-    ),
-  );
-
-  // Učesnici po statusu za Pregled (deca u zasebnoj koloni).
+  // Učesnici po statusu za Pregled.
   const statusiBrojevi = await brojeviStatusa();
   // Dnevni limit po formuli iz razmene, sa činiocima (operativni čl. 20, set 5.2.0).
   const limitDanas = await dnevniLimitDanas();
@@ -179,13 +162,12 @@ export default async function AdminPage({
       zakasnelihPoziva={zakasnelihPoziva}
       pendingDonacije={pendingDonacije.map((d) => ({
         id: d.id, pseudonim: d.user.pseudonim, amountRSD: Number(d.amountRSD),
-        cumulativeRSD: Number(d.cumulativeRSD), level: d.level, poenEmitted: d.poenEmitted,
+        cumulativeRSD: Number(d.cumulativeRSD), poenEmitted: d.poenEmitted,
         nacinUplate: d.nacinUplate, referenceNumber: d.referenceNumber,
         createdAt: d.createdAt.toISOString(),
         status: d.status, donatorIme: d.donatorIme,
         potvrdaPoslata: d.potvrdaPoslataAt !== null,
         potvrdaPoslataAt: d.potvrdaPoslataAt?.toISOString() ?? null,
-        nijePrimljenoOd: d.potvrdaPoslataAt ? smeNijePrimljenoOd(d.potvrdaPoslataAt).toISOString() : null,
       }))}
       otvoreniPrigovori={otvoreniPrigovori.map((p) => ({
         id: p.id, pseudonim: p.user.pseudonim, opis: p.opis, tipOdluke: p.tipOdluke,
@@ -196,9 +178,9 @@ export default async function AdminPage({
       pocetniTab={pocetniTab}
       users={allUsers.map((u) => ({
         id: u.id, pseudonim: u.pseudonim, email: u.email, telefon: u.telefon, location: u.location, tipKorisnika: u.tipKorisnika, admin: u.admin, verified: u.verified,
-        statusUcesnika: statusiKorisnika.get(u.id) ?? statusUcesnika(u),
+        statusUcesnika: statusUcesnika(u),
         status: u.status, suspendedReason: u.suspendedReason,
-        balance: u.wallet?.balance ?? 0, createdAt: u.createdAt.toISOString(), maloletan: u.maloletan,
+        balance: u.wallet?.balance ?? 0, createdAt: u.createdAt.toISOString(),
       }))}
       adminProgrami={{
         zrnoKanalAktivan: adminProgrami[0]?.isActive ?? false,
@@ -248,7 +230,6 @@ export default async function AdminPage({
         createdAt: p.createdAt.toISOString(),
       }))}
       verifikovaniKorisnici={pokroviteljiData[1]}
-      krugoviLista2={pokroviteljiData[2]}
       blogObjave={blogObjave.map((o) => ({
         id: o.id,
         title: o.title,

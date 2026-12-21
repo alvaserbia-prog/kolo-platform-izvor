@@ -22,7 +22,7 @@ import { zatvoreneGrupe } from "@/lib/provera-grupe-pravila";
 
 export async function GET() {
   const session = await getServerSession(authOptions);
-  if (!session || !jeSuperadmin(session.user)) return await greska("Pristup odbijen.", 403);
+  if (!session || !jeSuperadmin(session.user)) return await greska("Nemaš pristup ovome.", 403);
 
   const veze = await prisma.verifikacionaVeza.findMany({
     where: { vrsta: "UVODJENJE" },
@@ -32,9 +32,9 @@ export async function GET() {
   if (uGrafu.length === 0) return NextResponse.json({ grupe: [] });
 
   const korisnici = await prisma.user.findMany({
-    where: { id: { in: uGrafu }, maloletan: false },
+    where: { id: { in: uGrafu } },
     select: {
-      id: true, pseudonim: true, maloletan: true, jeOsnivac: true, verified: true,
+      id: true, pseudonim: true, jeOsnivac: true, verified: true,
       indeksStvarnosti: true, potvrdjenAt: true, tipKorisnika: true,
       wallet: { select: { id: true } },
     },
@@ -57,7 +57,7 @@ export async function GET() {
       id: true,
       user: {
         select: {
-          id: true, maloletan: true, jeOsnivac: true, verified: true,
+          id: true, jeOsnivac: true, verified: true,
           indeksStvarnosti: true, potvrdjenAt: true, tipKorisnika: true,
         },
       },
@@ -67,7 +67,7 @@ export async function GET() {
   for (const w of vlasnici) {
     if (!w.user) continue;
     vlasnik.set(w.id, w.user.id);
-    if (!statusi.has(w.user.id) && !w.user.maloletan) statusi.set(w.user.id, statusUcesnika(w.user));
+    if (!statusi.has(w.user.id)) statusi.set(w.user.id, statusUcesnika(w.user));
   }
   const razmene = transakcije.flatMap((t) => {
     const a = t.fromWalletId ? vlasnik.get(t.fromWalletId) : undefined;

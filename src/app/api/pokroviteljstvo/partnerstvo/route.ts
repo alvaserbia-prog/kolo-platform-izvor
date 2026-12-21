@@ -11,6 +11,7 @@ import {
   odgovorNaGreskuPartnerstva,
   type DokazPartnerstvaUlaz,
 } from "@/lib/protokol/partnerstvo";
+import { proveriDaJeDeoPoceo } from "@/lib/protokol/pocetak-delova";
 
 /**
  * GET  /api/pokroviteljstvo/partnerstvo?upisId= — partnerstva upisa koji vodi prijavljeni
@@ -22,7 +23,7 @@ import {
  */
 export async function GET(req: NextRequest) {
   const session = await getServerSession(authOptions);
-  if (!session) return await greska("Nije prijavljen.", 401);
+  if (!session) return await greska("Nisi prijavljen. Prijavi se ponovo.", 401);
   try {
     const partnerstva = await partnerstvaUpisa(session.user.id, req.nextUrl.searchParams.get("upisId") ?? "");
     return NextResponse.json({ partnerstva });
@@ -33,12 +34,15 @@ export async function GET(req: NextRequest) {
 
 export async function POST(req: NextRequest) {
   const session = await getServerSession(authOptions);
-  if (!session) return await greska("Nije prijavljen.", 401);
+  if (!session) return await greska("Nisi prijavljen. Prijavi se ponovo.", 401);
+  // Deo koji još nije počeo (Z1): radnju odbija server.
+  const nijePoceo = await proveriDaJeDeoPoceo("DONACIJE");
+  if (nijePoceo) return nijePoceo;
   // Pravilnik čl. 53 st. 4: deo sistema koji licima van Srbije nije otvoren odbija server.
   const zatvoreno = await proveriDeoSistema(session.user.id, "POKROVITELJSTVO");
   if (zatvoreno) return zatvoreno;
   const fd = await req.formData().catch(() => null);
-  if (!fd) return await greska("Neispravan zahtev.", 400);
+  if (!fd) return await greska("Zahtev nije ispravan. Pokušaj ponovo.", 400);
 
   const polja: Record<string, unknown> = {};
   for (const k of ["opis", "jedinicaMere", "cenaPoJedinici", "obim", "rokIzvrsenja", "obradaPodataka", "izjavaPodnosioca"]) {
@@ -46,7 +50,7 @@ export async function POST(req: NextRequest) {
     if (typeof v === "string") polja[k] = v;
   }
   const upisId = fd.get("upisId");
-  if (typeof upisId !== "string" || !upisId) return await greska("Prijava se podnosi iz upisa pokrovitelja u evidenciju.", 400);
+  if (typeof upisId !== "string" || !upisId) return await greska("Prijava se podnosi iz upisa pokrovitelja.", 400);
 
   const provera = procitajPrijavuPartnerstva(polja);
   if (!provera.ok) return await greska(provera.razlog, 400);

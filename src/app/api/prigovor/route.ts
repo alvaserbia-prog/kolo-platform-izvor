@@ -15,7 +15,7 @@ import { otvoriPrijavuRazmene } from "@/lib/protokol/prijava-razmene";
 
 export async function GET() {
   const session = await getServerSession(authOptions);
-  if (!session) return await greska("Nije prijavljen.", 401);
+  if (!session) return await greska("Nisi prijavljen. Prijavi se ponovo.", 401);
 
   const prigovori = await prisma.prigovorNaOdluku.findMany({
     where: { userId: session.user.id },
@@ -31,7 +31,7 @@ export async function GET() {
 
 export async function POST(req: NextRequest) {
   const session = await getServerSession(authOptions);
-  if (!session) return await greska("Nije prijavljen.", 401);
+  if (!session) return await greska("Nisi prijavljen. Prijavi se ponovo.", 401);
 
   const body = await req.json().catch(() => ({}));
   const opis: string = typeof body.opis === "string" ? body.opis : "";
@@ -62,7 +62,7 @@ export async function POST(req: NextRequest) {
         type: true,
         createdAt: true,
         fromWallet: { select: { userId: true } },
-        toWallet: { select: { userId: true, user: { select: { maloletan: true } } } },
+        toWallet: { select: { userId: true } },
         prijavaRazmene: { select: { id: true, status: true, resenAt: true } },
       },
     });
@@ -72,24 +72,15 @@ export async function POST(req: NextRequest) {
     const jaSamPrimalac = tx.toWallet?.userId === session.user.id;
 
     if (jaSamPosiljalac) {
-      const [otvorenihPrijava, ja] = await Promise.all([
-        prisma.prijavaRazmene.count({
-          where: { prijaviocId: session.user.id, status: "OTVORENA" },
-        }),
-        prisma.user.findUnique({
-          where: { id: session.user.id },
-          select: { maloletan: true },
-        }),
-      ]);
+      const otvorenihPrijava = await prisma.prijavaRazmene.count({
+        where: { prijaviocId: session.user.id, status: "OTVORENA" },
+      });
       const provera = smePrijaviti({
         tipTransakcije: tx.type,
         posiljaocId: tx.fromWallet?.userId ?? null,
         prijaviocId: session.user.id,
         vecPrijavljena: tx.prijavaRazmene !== null,
         otvorenihPrijava,
-        prijaviocMaloletan: ja?.maloletan ?? false,
-        // Ni prepis MALOLETNOM primaocu se ne obara kroz Platformu (deca čl. 23 st. 3).
-        primalacMaloletan: tx.toWallet?.user?.maloletan ?? false,
         opis,
       });
       if (!provera.ok) return await greska(provera.razlog, 400);

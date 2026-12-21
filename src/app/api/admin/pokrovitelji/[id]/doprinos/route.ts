@@ -18,10 +18,10 @@ import { jeAdmin } from "@/lib/dozvole";
 export async function POST() {
   const session = await getServerSession(authOptions);
   if (!session || !jeAdmin(session.user)) {
-    return await greska("Nemate pristup.", 403);
+    return await greska("Nemaš pristup ovome.", 403);
   }
   return await greska(
-    "Ručni upis doprinosa pokrovitelja je ukinut. Novčano pokroviteljstvo se evidentira samo po prijavi i potvrdi prijema (Pravilnik o pokroviteljstvu i donacijama čl. 19–20), a POEN dobija podnosilac prijave.",
+    "Ručni upis doprinosa pokrovitelja je ukinut. Novčano pokroviteljstvo se zapisuje samo po prijavi i potvrdi prijema (Pravilnik o pokroviteljstvu i donacijama čl. 19–20), a POEN dobija podnosilac prijave.",
     410,
   );
 }

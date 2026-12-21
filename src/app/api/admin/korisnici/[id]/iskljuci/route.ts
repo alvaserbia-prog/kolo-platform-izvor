@@ -10,7 +10,7 @@ import { iskljuciKorisnika } from "@/lib/protokol/iskljucenje";
 export async function POST(req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
   const session = await getServerSession(authOptions);
   if (!session || !jeSuperadmin(session.user))
-    return await greska("Pristup odbijen.", 403);
+    return await greska("Nemaš pristup ovome.", 403);
 
   const { id } = await params;
   const body = await req.json().catch(() => ({}));

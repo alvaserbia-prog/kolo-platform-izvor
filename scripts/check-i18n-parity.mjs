@@ -15,7 +15,7 @@ const IZVOR = "sr";
 // Namespace "admin" u ru.json OSTAJE srpski po odluci vlasnika; to ne remeti
 // paritet jer se porede KLJUČEVI, ne vrednosti. NE dodavati izuzetke ovde —
 // time bi se izgubila zaštita nad ostalim namespace-ovima.
-const CILJEVI = ["en", "ru", "hr", "hu"];
+const CILJEVI = ["en", "ru", "hr", "hu", "bs", "sk"];
 
 function leafKeys(obj, prefix = "") {
   let keys = [];
@@ -49,6 +49,9 @@ function flat(locale) {
  * spisak kratkim; sve ostalo što je identično engleskom je propušten prevod.
  */
 const DOZVOLJENO_ISTO_KAO_EN = new Set([
+  // Slovački „Menu“ i godina bez tačke („2026“) pišu se isto kao engleski.
+  "header.aria_meni",
+  "oNama.status_datum",
   "oSistemu.topla_voda_citat_izvor",
   "oSistemu.margaret_izvor",
   // Jedinica u polju za iznos na obrascu oglasa: „POEN" je ime, mađarski je isti kao engleski.

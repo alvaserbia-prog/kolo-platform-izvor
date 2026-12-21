@@ -156,7 +156,7 @@ export function procitajUpis(
   }
 
   const kontaktEmail = ocistiKontaktEmail(b.kontaktEmail);
-  if (!kontaktEmail) return { ok: false, razlog: "Upiši ispravnu adresu elektronske pošte za kontakt." };
+  if (!kontaktEmail) return { ok: false, razlog: "Upiši ispravan imejl za kontakt." };
   const kontaktTelefon = ocistiKontaktTelefon(b.kontaktTelefon);
   if (!kontaktTelefon) return { ok: false, razlog: "Upiši ispravan broj telefona za kontakt." };
 
@@ -175,7 +175,7 @@ export function procitajUpis(
         : "Potrebna je izjava da si ovlašćen da u ime pokrovitelja zaključuješ ugovore o donaciji.",
     };
   if (!daJe(b.potvrdaEvidentiranja))
-    return { ok: false, razlog: "Potrebna je potvrda da si upoznat sa načinom evidentiranja doprinosa." };
+    return { ok: false, razlog: "Potvrdi da si upoznat sa načinom na koji se doprinos zapisuje." };
 
   return {
     ok: true,
@@ -306,7 +306,7 @@ export function upisSpremanZaPrijavu(
   if (u.vlasnikUserId !== p.userId) return { ok: false, razlog: "Prijavu podnosi korisnik koji vodi upis pokrovitelja." };
   if (u.obrisanAt) return { ok: false, razlog: "Upis pokrovitelja je obrisan." };
   if (u.status !== "ODOBREN")
-    return { ok: false, razlog: "Prijava se podnosi iz odobrenog upisa — sačekaj da Fondacija odobri upis." };
+    return { ok: false, razlog: "Prijava se podnosi iz odobrenog upisa. Sačekaj da Fondacija odobri upis." };
   // Čl. 18 st. 1 (set 5.2.6): brisan, u likvidaciji ili u stečaju — nijedna prijava.
   if (statusZatvaraPokroviteljstvo(u.statusURegistru)) return { ok: false, razlog: PORUKA_STATUS_ZATVARA };
   if (p.vrstaPrijave === "DOBRA" && p.naListiZabrane)
@@ -318,7 +318,7 @@ export function upisSpremanZaPrijavu(
     !u.imePrezime || !u.odnosPremaDavaocu || !u.naziv ||
     (u.vrsta === "FIRMA" ? !u.maticniBroj || !u.pib || !u.adresaSedista : !u.bpg) ||
     (p.vrstaPrijave !== "NOVAC" && (!u.kontaktEmail || !u.kontaktTelefon));
-  if (nedostaje) return { ok: false, razlog: "Upis nema sve podatke potrebne za ugovor — dopuni ih u podacima pokrovitelja." };
+  if (nedostaje) return { ok: false, razlog: "Upis nema sve podatke potrebne za ugovor. Dopuni ih u podacima pokrovitelja." };
   // Čl. 28 st. 1 (set 5.1.2): kandidat Kola — samo kao lice iz registra.
   if (p.vrstaPrijave === "DOBRA" && p.ucesnik === false && !smePrijavuDobaraBezUcesca(u))
     return { ok: false, razlog: PORUKA_DOBRA_SAMO_UCESNIK };
@@ -406,7 +406,7 @@ export function razvrstajIzmenu(
 
   if (ima("kontaktEmail")) {
     const e = ocistiKontaktEmail(b.kontaktEmail);
-    if (!e) return { ok: false, razlog: "Upiši ispravnu adresu elektronske pošte za kontakt." };
+    if (!e) return { ok: false, razlog: "Upiši ispravan imejl za kontakt." };
     izmena.odmah.kontaktEmail = e;
   }
   if (ima("kontaktTelefon")) {

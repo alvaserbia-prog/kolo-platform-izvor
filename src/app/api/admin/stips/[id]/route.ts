@@ -14,7 +14,7 @@ import { biltenSaCenama, sacuvajCeneBiltena, StipsGreska } from "@/lib/protokol/
  */
 export async function GET(_req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
   const session = await getServerSession(authOptions);
-  if (!session || !jeAdmin(session.user)) return await greska("Pristup odbijen.", 403);
+  if (!session || !jeAdmin(session.user)) return await greska("Nemaš pristup ovome.", 403);
   const { id } = await params;
   const b = await biltenSaCenama(id);
   if (!b) return await greska("Bilten nije pronađen.", 404);
@@ -23,7 +23,7 @@ export async function GET(_req: NextRequest, { params }: { params: Promise<{ id:
 
 export async function PUT(req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
   const session = await getServerSession(authOptions);
-  if (!session || !jeAdmin(session.user)) return await greska("Pristup odbijen.", 403);
+  if (!session || !jeAdmin(session.user)) return await greska("Nemaš pristup ovome.", 403);
   const { id } = await params;
   const body = (await req.json().catch(() => ({}))) as Record<string, unknown>;
   try {

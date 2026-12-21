@@ -93,11 +93,11 @@ export function CookieConsent() {
  * Link koji ponovo otvara banner — mesto na kome se pristanak povlači
  * (Politika čl. 10). Stoji u oba futera.
  */
-export function KolaciciPodesavanja({ className }: { className?: string }) {
+export function KolaciciPodesavanja({ className, natpis }: { className?: string; natpis?: string }) {
   const t = useTranslations("kolacici");
   return (
     <button type="button" onClick={otvoriPodesavanjaKolacica} className={className}>
-      {t("podesavanja")}
+      {natpis ?? t("podesavanja")}
     </button>
   );
 }

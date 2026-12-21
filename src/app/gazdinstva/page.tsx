@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
-import { redirect } from "next/navigation";
 import { sesija } from "@/lib/sesija";
 import { prisma } from "@/lib/prisma";
 import { gazdinstvaZaMapu, aktivnoClanstvo, pravaUGazdinstvu } from "@/lib/protokol/gazdinstvo";
@@ -12,23 +11,20 @@ import Stranica from "@/components/ui/Stranica";
 import { klaseDugmeta } from "@/components/ui/Dugme";
 import NaslovStranice from "@/components/ui/NaslovStranice";
 import PraznoStanje from "@/components/ui/PraznoStanje";
+import { deoJePoceo } from "@/lib/pocetak-delova-pravila";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("gazdinstva");
-  return { title: `${t("naslov")} — KOLO`, description: t("meta_opis") };
+  return { title: t("naslov"), description: t("meta_opis") }; // „— KOLO" dodaje šablon iz layout.tsx (M10)
 }
 
 /**
  * Gazdinstva — spisak odobrenih gazdinstava po naseljima i put do mape `/mapa`
  * (Pravilnik o gazdinstvima čl. 19 st. 2: na istoj mapi prikazuju se i pokrovitelji).
  * Prijavljenom članu i njegovo gazdinstvo, pozivi i prijava.
- *
- * Maloletni nalog ne može biti član gazdinstva (Pravilnik o učešću dece čl. 29 st. 3),
- * a profil gazdinstva vodi na oglase punoletnih — pa mu se stranica ne otvara.
  */
 export default async function GazdinstvaPage() {
   const session = await sesija();
-  if (session?.user.maloletan) redirect("/pocetna");
   const t = await getTranslations("gazdinstva");
 
   const [tacke, clanstvo, pozivi] = await Promise.all([
@@ -47,7 +43,8 @@ export default async function GazdinstvaPage() {
   // gazdinstvo, ili nov upis popunjen iz gazdinstva.
   let donirajHref: string | null = null;
   const prava = session && clanstvo ? await pravaUGazdinstvu(session.user.id, clanstvo.gazdinstvo.id) : null;
-  if (session && clanstvo && prava?.upravlja) {
+  // Veza „Doniraj u ime gazdinstva" se ne prikazuje dok donacije ne počnu (220).
+  if (session && clanstvo && prava?.upravlja && deoJePoceo("DONACIJE")) {
     const upis = await prisma.upisPokrovitelja.findFirst({
       where: { vlasnikUserId: session.user.id, gazdinstvoId: clanstvo.gazdinstvo.id, obrisanAt: null, status: { not: "ODBIJEN" } },
       select: { id: true },
@@ -135,7 +132,7 @@ export default async function GazdinstvaPage() {
       {/* Mapa gazdinstava i pokrovitelja ima sopstvenu stranicu `/mapa` (odluka
           vlasnika 20.10.2026) — ovde se ne ponavlja, da bi mapa bila jedna. */}
       <Link
-        href="/mapa"
+        href="/mapa?prikaz=firme"
         className={klaseDugmeta({ varijanta: "sekundarno" })}
       >
         {t("pogledaj_mapu")}

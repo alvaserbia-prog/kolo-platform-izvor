@@ -1,4 +1,6 @@
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
+import { intlTag } from "@/lib/format";
+import { PRAG_FAZE_2_POEN } from "@/lib/protokol/faza-sistema";
 
 /**
  * Crtež KOLO sistema (odluka vlasnika, 22–23.10.2026): u sredini krugovi KOLO
@@ -17,8 +19,7 @@ import { getTranslations } from "next-intl/server";
  * Krugovi su KOLO Zajednica — „opisni pojam za sveukupnost učesnika sistema"
  * (Pravilnik čl. 2): u centru čuvari Kola (sa aktiviranim ZRNOM čine Gornje
  * Kolo, od javnog otvaranja), oko njih članovi Kola, pa gosti Kola — to
- * je Kolo, krug u lancu potvrda; spolja korisnici i deca (deca su zaseban luk,
- * jer nisu korisnici, Pravilnik čl. 2 i deca čl. 2 st. 2). Delovi oko krugova NISU
+ * je Kolo, krug u lancu potvrda; spolja korisnici. Delovi oko krugova NISU
  * učesnici: gazdinstvo nema zapis u Protokolu (čl. 39 st. 1), a firma i udruženje su
  * pokrovitelji čiji POEN ide učesniku koji je podneo prijavu.
  */
@@ -59,6 +60,7 @@ function Deo({ naslov, stavke, zlatni = false, className = "" }: {
 
 export default async function ArhitekturaSistema() {
   const t = await getTranslations("oSistemu");
+  const prag = PRAG_FAZE_2_POEN.toLocaleString(intlTag(await getLocale()));
   const stavke = (deo: string) => [1, 2, 3].map((n) => t(`svg_${deo}_${n}`));
 
   return (
@@ -90,7 +92,7 @@ export default async function ArhitekturaSistema() {
             <text x={CX} y={CY + 1} textAnchor="middle" fill={ZLATNA_TAMNA} fontSize="14" fontWeight="600">{t("svg_gornje_kolo")}</text>
             <text x={CX} y={CY + 18} textAnchor="middle" fill={ZLATNA} fontSize="12">{t("svg_cuvari_opis")}</text>
             {/* Gornje Kolo se uključuje tek sa javnim otvaranjem (1.000.000 POENA). */}
-            <text x={CX} y={CY + 34} textAnchor="middle" fill={ZLATNA} fontSize="11">{t("svg_od_otvaranja")}</text>
+            <text x={CX} y={CY + 34} textAnchor="middle" fill={ZLATNA} fontSize="11">{t("svg_od_praga", { prag })}</text>
 
             {/* Prstenovi — natpis u gornjem delu svakog prstena */}
             <text x={CX} y={CY - 100} textAnchor="middle" fill={ZELENA} fontSize="13" fontWeight="700">{t("svg_clanovi_kola")}</text>
@@ -102,10 +104,6 @@ export default async function ArhitekturaSistema() {
 
             {/* Granica Kola — natpis na dnu prstena gostiju Kola */}
             <text x={CX} y={CY + 152} textAnchor="middle" fill={ZELENA} fontSize="11" fontWeight="700" letterSpacing="1">{t("svg_kolo_krug")}</text>
-
-            {/* Deca — luk na dnu spoljnog prstena */}
-            <text x={CX} y={CY + 192} textAnchor="middle" fill={ZLATNA_TAMNA} fontSize="15" fontWeight="700">{t("svg_deca")}</text>
-            <text x={CX} y={CY + 208} textAnchor="middle" fill={ZLATNA} fontSize="12">{t("svg_deca_opis")}</text>
 
             {/* Naziv celih krugova */}
             <text x={CX} y={CY + R[3] + 22} textAnchor="middle" fill={ZELENA} fontSize="16" fontWeight="700" letterSpacing="2">{t("svg_kolo_zajednica")}</text>

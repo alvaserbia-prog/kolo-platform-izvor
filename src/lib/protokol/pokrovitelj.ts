@@ -4,7 +4,7 @@ import { probajEvidentiratiPotvrde } from "./potvrda-poen";
 import { potvrdjenoIme, ishodUpisa, upisiIdentitet, PORUKA_DRUGO_IME } from "./identitet";
 import { ponudiSpisak, pokroviteljstvoVodiNaSpisak } from "./zahtev-razgovor";
 import { VrstaDonacije } from "@/generated/prisma/client";
-import { poenZaPokroviteljstvo } from "@/lib/donacija-pravila";
+import { poenZaPokroviteljstvo, BEZ_NIVOA } from "@/lib/donacija-pravila";
 import {
   naRangListi, kljucNovcanogPokrovitelja, upisOdobrenZaPotvrdu, upisSpremanZaPrijavu, funkcijaZaUgovor,
 } from "@/lib/upis-pokrovitelja-pravila";
@@ -15,7 +15,7 @@ import { obavesti } from "@/lib/notifikacije";
 import { rangListaBezNaloga } from "./donacija-bez-naloga";
 import { pozivNaBrojZaPrijavu } from "@/lib/placanje/ips-qr";
 
-// Koeficijentni model, pragovi i minimum prijave žive u `donacija-pravila.ts`
+// Obračun (za svaki dinar jedan POEN) i minimum prijave žive u `donacija-pravila.ts`
 // (bez Prisme, jer ih uvozi i ekran u pretraživaču). Ovde se re-eksportuju, pa
 // server ima jedan ulaz — isti obrazac kao kod donacija.
 export {
@@ -25,13 +25,12 @@ export {
 } from "@/lib/donacija-pravila";
 
 /**
- * Evidentira doprinos pokrovitelja i emituje POEN po NIVOU POKROVITELJA (donacije čl. 22
- * st. 1, set 5.0.8; odluka vlasnika 04.11.2026): tabela iz čl. 8 nad zbirom kumulativnog
- * doprinosa pokrovitelja i novog doprinosa; koeficijent novodostignutog nivoa primenjuje
- * se na ceo novi doprinos. 🔴 Kumulativ pokrovitelja (firma po PIB-u, gazdinstvo po BPG-u)
- * je zaseban i ne sabira se sa ličnom kumulativnom donacijom podnosioca (čl. 22 st. 3) —
- * ni u jednom smeru. Pravni oblik ne utiče na koeficijent. Kumulativ se čita i upisuje u
- * ISTOJ transakciji, pa dve potvrde za istog pokrovitelja ne računaju nivo nad istim zbirom.
+ * Evidentira doprinos pokrovitelja: za svaki dinar jedan POEN (donacije čl. 22 st. 1;
+ * odluka vlasnika 18.12.2026, „donacije 1:1“). Nivoa pokrovitelja više nema. Kumulativ
+ * pokrovitelja (firma po PIB-u, gazdinstvo po BPG-u) se i dalje vodi, zaseban od lične
+ * kumulativne donacije podnosioca (čl. 22 st. 3), jer po njemu ide spisak pokrovitelja
+ * (čl. 25); na broj POEN-a ne utiče. Čita se i upisuje u ISTOJ transakciji, pa dve potvrde
+ * za istog pokrovitelja ne upisuju zbir nad istim stanjem.
  *
  * 🔴 POEN dobija JEDNO lice — ono koje je podnelo prijavu (donacije čl. 20 st. 3, čl. 23
  * st. 2), ne `Pokrovitelj.vlasnik` upisan pri prvoj prijavi. Doprinos se ne raspoređuje
@@ -40,8 +39,8 @@ export {
  * `admin/pokrovitelji/[id]/doprinos` vraća 410).
  *
  * 🔴 Već evidentiran POEN (fiksni bonusi do 2026-09-08, uvećanje od 20% do 4.6.8, tabela
- * do 28.10.2026, koeficijent 1,00 do 04.11.2026) se NE poništava i ne ispravlja (čl. 55);
- * zatečeni kumulativ ulazi u nivo.
+ * do 28.10.2026, koeficijent 1,00 do 04.11.2026, nivo pokrovitelja do 18.12.2026) se NE
+ * poništava i ne ispravlja (čl. 55).
  */
 export async function evidentirajDoprinos(params: {
   pokroviteljId: string;
@@ -58,13 +57,13 @@ export async function evidentirajDoprinos(params: {
   if (tip !== "NOVAC") throw new Error("U kumulativ pokrovitelja ulazi samo novčani doprinos.");
 
   // Korak 1: DB transakcija
-  const { vlasnikId, poen, nivo, kurs } = await prisma.$transaction(async (tx) => {
+  const { vlasnikId, poen } = await prisma.$transaction(async (tx) => {
     const pokrovitelj = await tx.pokrovitelj.findUniqueOrThrow({
       where: { id: pokroviteljId },
       select: { rsdKumulativ: true },
     });
-    // Nivo pokrovitelja (čl. 22 st. 1): zbir kumulativa pokrovitelja i novog doprinosa.
-    const { poen, nivo, kurs, noviKumulativ } = poenZaPokroviteljstvo(Number(pokrovitelj.rsdKumulativ), rsdIznos);
+    // Za svaki dinar jedan POEN (čl. 22 st. 1); kumulativ samo za spisak pokrovitelja.
+    const { poen, noviKumulativ } = poenZaPokroviteljstvo(Number(pokrovitelj.rsdKumulativ), rsdIznos);
     // Nikad `pokrovitelj.vlasnik` (donacije čl. 23 st. 2): POEN ide podnosiocu prijave.
     const primalac = await tx.user.findUniqueOrThrow({
       where: { id: params.primalacId },
@@ -81,10 +80,11 @@ export async function evidentirajDoprinos(params: {
       },
     });
 
-    // Kumulativ za nivo pokrovitelja i rang-listu (čl. 21 st. 2, čl. 22 st. 1, čl. 25).
+    // Kumulativ za spisak pokrovitelja (čl. 21 st. 2, čl. 25). `trenutniNivo` se više ne
+    // upisuje (nivoa nema od 18.12.2026); kolona ostaje zbog zatečenih redova.
     await tx.pokrovitelj.update({
       where: { id: pokroviteljId },
-      data: { rsdKumulativ: noviKumulativ, trenutniNivo: nivo },
+      data: { rsdKumulativ: noviKumulativ },
     });
 
     // 🔴 Set 5.0.9 (Pravilnik čl. 37 st. 2, donacije čl. 20 st. 3): utvrđenjem prijema
@@ -92,19 +92,17 @@ export async function evidentirajDoprinos(params: {
     // periodu — noćni obračun, `evidentirajZabelezenoPokroviteljstvo`. Nikad unapred.
     if (poen > 0)
       await tx.pokroviteljBonusEmisija.create({
-          data: { pokroviteljId, vlasnikId: primalac.id, nivo, bonusPoen: poen, cekaPeriod: true },
+          data: { pokroviteljId, vlasnikId: primalac.id, nivo: BEZ_NIVOA, bonusPoen: poen, cekaPeriod: true },
         });
 
     return {
       vlasnikId: primalac.id,
       poen,
-      nivo,
-      kurs,
     };
   });
 
   // Korak 2: emisija se NE radi ovde (set 5.0.9) — zabeleženo čeka noćni obračun.
-  return { poen, nivo, koeficijent: kurs, primalacId: vlasnikId };
+  return { poen, primalacId: vlasnikId };
 }
 
 /**
@@ -116,7 +114,7 @@ export async function evidentirajDoprinos(params: {
 export async function evidentirajZabelezenoPokroviteljstvo(doTrenutka: Date = new Date()): Promise<number> {
   const redovi = await prisma.pokroviteljBonusEmisija.findMany({
     where: { cekaPeriod: true, transactionId: null, createdAt: { lt: doTrenutka } },
-    select: { id: true, vlasnikId: true, bonusPoen: true, nivo: true },
+    select: { id: true, vlasnikId: true, bonusPoen: true },
     orderBy: { createdAt: "asc" },
   });
   let evidentirano = 0;
@@ -175,12 +173,9 @@ export class PrijavaPokroviteljstvaGreska extends Error {
  * podaci o pokrovitelju i zastupniku su snimak upisa; ugovor se generiše iz njih. Poziva je
  * ruta `POST /api/pokroviteljstvo/prijava` i prihvatanje prijave koju je pripremila Fondacija
  * (čl. 16 st. 6, čl. 19 st. 1) — tada je podnosilac lice koje je prihvatilo, kao da je samo podnelo.
- * Verifikacija nije uslov (čl. 16 st. 1); maloletni nalog prijavu ne podnosi.
+ * Verifikacija nije uslov (čl. 16 st. 1).
  */
 export async function podnesiNovcanuPrijavu(userId: string, upisId: string, vrednostRsd: number): Promise<{ id: string }> {
-  const podnosilac = await prisma.user.findUnique({ where: { id: userId }, select: { maloletan: true } });
-  if (!podnosilac || podnosilac.maloletan)
-    throw new PrijavaPokroviteljstvaGreska("Prijavu pokroviteljstva ne može podneti maloletni korisnik.", 403);
   if (!vrednostRsd || isNaN(vrednostRsd) || vrednostRsd <= 0)
     throw new PrijavaPokroviteljstvaGreska("Vrednost donacije mora biti pozitivna.", 400);
   if (vrednostRsd < MINIMUM_PRIJAVE)
@@ -191,7 +186,7 @@ export async function podnesiNovcanuPrijavu(userId: string, upisId: string, vred
 
   // 🔴 Upis je uslov prijave (čl. 18 st. 3, čl. 19 st. 1): odobren, neobrisan, vodi ga podnosilac.
   const upis = upisId ? await prisma.upisPokrovitelja.findUnique({ where: { id: upisId } }) : null;
-  if (!upis) throw new PrijavaPokroviteljstvaGreska("Prijava se podnosi iz upisa pokrovitelja u evidenciju.", 400);
+  if (!upis) throw new PrijavaPokroviteljstvaGreska("Prijava se podnosi iz upisa pokrovitelja.", 400);
   const spreman = upisSpremanZaPrijavu(upis, { userId, vrstaPrijave: "NOVAC", naListiZabrane: false });
   if (!spreman.ok) throw new PrijavaPokroviteljstvaGreska(spreman.razlog, upis.vlasnikUserId === userId ? 409 : 403);
 
@@ -280,14 +275,13 @@ export function generisiUgovorTekst(p: {
     gazdinstvo
       ? `Član 1. Donator donira Primaocu novčani iznos od ${p.vrednostRsd.toLocaleString("sr-RS")} RSD, uplatom na račun Primaoca sa računa gazdinstva ili sa sopstvenog računa.`
       : `Član 1. Donator donira Primaocu novčani iznos od ${p.vrednostRsd.toLocaleString("sr-RS")} RSD.`,
-    // 🔴 Član 2 i 3 po donacijama 5.0 čl. 19 st. 4 (shodno čl. 14 st. 2; 26.10.2026):
-    // izjava o doprinosu bez broja POEN-a, koeficijenta i nivoa, uz izjavu da ga
-    // pokrovitelj ne prima. Brana `donacija-ugovor-bez-poena-izvor.test.ts`.
-    "Član 2. Donacija je dobrovoljna i bez naknade. Donator donacijom ne pribavlja nijedno dobro, ne stiče potraživanje prema Primaocu, pravo na povraćaj donacije, pravo na otkup POEN-a niti neposredan uticaj u odlučivanju o pravilima sistema. Primalac se obavezuje da donaciju upotrebi isključivo za ostvarivanje ciljeva zbog kojih je osnovan.",
-    "Član 3. Doprinos koji se povodom donacije evidentira po pravilima KOLO sistema ne određuje se ovim ugovorom. Taj upis nije protivčinidba za donaciju, Donator na njega nema potraživanje i Donator ga ne prima.",
-    "Član 4. Poreske obaveze koje proizlaze iz donacije snosi Donator u skladu sa važećim propisima.",
+    // 🔴 Član 2 po donacijama čl. 19 st. 4 (shodno čl. 14 st. 2), posle kruga 4 i 5 doktrine u
+    // aktima (odluke vlasnika 19.12.2026): dobrovoljno, bez naknade, ne vraća se, namenska
+    // upotreba; bez broja POEN-a, koeficijenta i nivoa (brana `donacija-ugovor-bez-poena-izvor`).
+    "Član 2. Donacija je dobrovoljna i bez naknade i ne vraća se. Primalac se obavezuje da donaciju upotrebi isključivo za ostvarivanje ciljeva zbog kojih je osnovan.",
+    "Član 3. Poreske obaveze koje proizlaze iz donacije snosi Donator u skladu sa važećim propisima.",
     // F5-M1 (registar 2026-10): isti način zaključenja kao ugovor o dobrima (donacije čl. 32 st. 1).
-    "Član 5. Ugovor se zaključuje elektronskim putem na platformi KOLO, potvrdom podnosioca na platformi i unosom jednokratnog koda dostavljenog na njegovu adresu elektronske pošte. Tako zaključen ugovor punovažan je bez pečata i svojeručnog potpisa. Platforma beleži vreme zaključenja i kontrolni broj teksta i dostavlja Donatoru primerak ugovora za štampu.",
+    "Član 4. Ugovor se zaključuje elektronskim putem na platformi KOLO, potvrdom podnosioca na platformi i unosom jednokratnog koda dostavljenog na njegovu adresu elektronske pošte. Tako zaključen ugovor punovažan je bez pečata i svojeručnog potpisa. Platforma beleži vreme zaključenja i kontrolni broj teksta i dostavlja Donatoru primerak ugovora za štampu.",
     "",
     gazdinstvo
       ? `Potpisom ${p.zastupnikImePrezime} potvrđuje da je nosilac gazdinstva i da prihvata uslove ugovora.`
@@ -306,15 +300,6 @@ export async function potvrdiPrijavu(prijavaId: string, adminId: string, aprUpor
   if (!prijava) throw new Error("Prijava nije pronađena.");
   if (prijava.status !== "POTPISANA")
     throw new Error("Samo potpisana prijava može biti potvrđena.");
-
-  // 🔴 Maloletni nalog ne podnosi prijavu (set 4.7.7). Prijave podnete pre te brane
-  // ne smeju da prođu ni ovde — ni doprinos ni ime u evidenciju identiteta.
-  const podnosilac = await prisma.user.findUnique({
-    where: { id: prijava.podnosilacId },
-    select: { maloletan: true },
-  });
-  if (!podnosilac || podnosilac.maloletan)
-    throw new Error("Prijavu je podneo maloletni korisnik — ne može se potvrditi; odbij je uz obrazloženje.");
 
   // Upis pokrovitelja (donacije čl. 16–18): Fondacija je naziv, MB i zastupnika
   // uporedila sa registrom PRI ODOBRENJU UPISA (čl. 18 st. 1, čl. 19 st. 3), pa se
@@ -338,9 +323,9 @@ export async function potvrdiPrijavu(prijavaId: string, adminId: string, aprUpor
       })
     : null;
   if (gazdinstvo && (!upis || upis.vrsta !== "GAZDINSTVO" || !upisOdobrenZaPotvrdu(upis)))
-    throw new Error("Upis gazdinstva nije odobren — prvo odobri upis.");
+    throw new Error("Upis gazdinstva nije odobren. Prvo odobri upis.");
   if (!gazdinstvo && prijava.upisId && (!upis || !upisOdobrenZaPotvrdu(upis)))
-    throw new Error("Upis pokrovitelja nije odobren uz poređenje sa registrom — prvo odobri upis.");
+    throw new Error("Upis pokrovitelja nije odobren uz poređenje sa registrom. Prvo odobri upis.");
   const uporedjenoAt = gazdinstvo ? null : (upis?.aprProveraAt ?? (aprUporedjeno ? new Date() : null));
   const zastupnik = prijava.zastupnikImePrezime;
   if (zastupnik) {
@@ -356,7 +341,7 @@ export async function potvrdiPrijavu(prijavaId: string, adminId: string, aprUpor
   // registrovano gazdinstvo po BPG-u. 🔴 Gazdinstvo je sopstveni red sa sopstvenim
   // kumulativom (čl. 22 st. 3) — nikad red firme nosioca ni njegov lični zbir.
   const kljuc = kljucNovcanogPokrovitelja({ vrsta: prijava.vrstaDavaoca, pib: prijava.pib, bpg: prijava.bpg });
-  if (!kljuc) throw new Error("Prijava nema PIB, odnosno broj gazdinstva — ne može se potvrditi.");
+  if (!kljuc) throw new Error("Prijava nema PIB ili broj gazdinstva, pa ne može da se potvrdi.");
   let pokrovitelj = await prisma.pokrovitelj.findUnique({ where: kljuc });
   if (!pokrovitelj) {
     pokrovitelj = await prisma.pokrovitelj.create({
@@ -433,16 +418,11 @@ export async function potvrdiPrijavu(prijavaId: string, adminId: string, aprUpor
   // NOVČANOG pokroviteljstva podnosiocu koji je korisnik NUDI spisak. Dobra
   // ne vode na spisak (čl. 8 st. 3). Potvrda pokroviteljstvom je ukinuta: prijem ne
   // verifikuje. 🔴 Pokroviteljstvo i POEN po njemu ne zavise od ovoga (čl. 12 st. 1). Ne baca.
-  if (
-    pokroviteljstvoVodiNaSpisak({
-      novcano: prijava.vrstaDonacije === "NOVAC",
-      maloletan: podnosilac.maloletan,
-    })
-  ) {
+  if (pokroviteljstvoVodiNaSpisak({ novcano: prijava.vrstaDonacije === "NOVAC" })) {
     await ponudiSpisak(prijava.podnosilacId, "POKROVITELJSTVO");
   }
 
-  return { bonus: poen, koeficijent: evidentirano.koeficijent, vlasnikId: primalacId, pokroviteljId: pokrovitelj.id };
+  return { bonus: poen, vlasnikId: primalacId, pokroviteljId: pokrovitelj.id };
 }
 
 /**
@@ -468,8 +448,8 @@ export async function odbijPrijavu(prijavaId: string, adminId: string, razlog: s
  * Javna rang-lista, deo „novčani doprinos" (čl. 25 st. 1). Naziv i logotip iz upisa
  * pokrovitelja (čl. 26 st. 2), kad je povezan. 🔴 Obrisan upis OSTAJE na rang-listi,
  * sa nazivom i logotipom; uklanja se samo na zahtev korisnika koji je vodio upis
- * (čl. 18 st. 4). 🔴 Samo naziv, logotip i iznos u dinarima — bez nivoa (čl. 25 st. 1
- * ga ne objavljuje i od seta 5.0.8, kad pokrovitelj ponovo ima nivo), POEN-a,
+ * (čl. 18 st. 4). 🔴 Samo naziv, logotip i iznos u dinarima — bez POEN-a (nivoa nema od
+ * 18.12.2026),
  * PIB-a, MB-a, sedišta i podnosioca.
  *
  * Set 5.1.2 (čl. 17 st. 4, čl. 25 st. 1): u isti deo ulaze i pravna lica, preduzetnici

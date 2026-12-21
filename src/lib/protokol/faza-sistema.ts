@@ -17,8 +17,9 @@ import { prisma } from "@/lib/prisma";
 
 const PROTOKOL_WALLET_ID = "banka-singleton";
 
-/** Prag prelaza Faze 1 → Faze 2 (Pravilnik čl. 41 st. 1). */
-export const PRAG_FAZE_2_POEN = 1_000_000;
+/** Prag prelaza Faze 1 → Faze 2 (Pravilnik čl. 41 st. 1); živi u `faza-sistema-pravila.ts`. */
+import { PRAG_FAZE_2_POEN } from "@/lib/faza-sistema-pravila";
+export { PRAG_FAZE_2_POEN };
 
 export type FazaSistema = "FAZA_1" | "FAZA_2";
 

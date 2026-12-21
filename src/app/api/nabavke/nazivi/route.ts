@@ -14,7 +14,7 @@ import { pretraziNazive } from "@/lib/protokol/nabavka";
  */
 export async function GET(req: NextRequest) {
   const session = await getServerSession(authOptions);
-  if (!session) return await greska("Nije prijavljen.", 401);
+  if (!session) return await greska("Nisi prijavljen. Prijavi se ponovo.", 401);
 
   const q = req.nextUrl.searchParams.get("q") ?? "";
   return NextResponse.json({ nazivi: await pretraziNazive(q) });

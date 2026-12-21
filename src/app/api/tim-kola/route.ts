@@ -11,7 +11,7 @@ import { TimGreska, mapaTima } from "@/lib/protokol/tim-kola";
  */
 export async function GET() {
   const session = await getServerSession(authOptions);
-  if (!session) return await greska("Nije prijavljen.", 401);
+  if (!session) return await greska("Nisi prijavljen. Prijavi se ponovo.", 401);
   try {
     return NextResponse.json(await mapaTima(session.user.id));
   } catch (e) {

@@ -15,16 +15,16 @@ export const runtime = "nodejs";
  */
 export async function POST(req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
   const session = await getServerSession(authOptions);
-  if (!session) return await greska("Nije prijavljen.", 401);
+  if (!session) return await greska("Nisi prijavljen. Prijavi se ponovo.", 401);
   const { id } = await params;
   let forma: FormData;
   try {
     forma = await req.formData();
   } catch {
-    return await greska("Neispravan zahtev.", 400);
+    return await greska("Zahtev nije ispravan. Pokušaj ponovo.", 400);
   }
   const fajl = forma.get("fajl");
-  if (!(fajl instanceof File)) return await greska("Nedostaje potvrda.", 400);
+  if (!(fajl instanceof File)) return await greska("Priloži potvrdu o uplati.", 400);
   if (fajl.size > MAX_POTVRDA_BAJTOVA) return await greska("Potvrda je prevelika (najviše 5 MB).", 400);
   try {
     const ishod = await prihvatiPotvrduPrijave(session.user.id, id, { sadrzaj: Buffer.from(await fajl.arrayBuffer()), mime: fajl.type });

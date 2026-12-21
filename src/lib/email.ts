@@ -42,8 +42,8 @@ function jeDozvoljenHost(host: string): boolean {
  * 🔴 Korak sa `VERCEL_URL` postoji zato što je `NEXTAUTH_URL` na Vercelu
  * postavljen za SVA okruženja i pokazuje na `ekolo.rs`. Bez njega je svaki mejl
  * poslat sa TESTA vodio na produkciju: link je otvarao ekolo.rs, gde token iz
- * test baze ne postoji — pa je tok koji se testira bio neprolazan, i to na
- * najgorem mestu (poziv roditelju deteta). Na produkciji je `VERCEL_ENV`
+ * test baze ne postoji — pa je tok koji se testira bio neprolazan. Na produkciji
+ * je `VERCEL_ENV`
  * jednako `"production"`, pa ovaj korak tamo ne radi ništa.
  *
  * Pozadinski poslovi (cron, servisi) nemaju origin; njih od sada pokriva korak
@@ -279,11 +279,15 @@ export async function posaljiEmailKorisniku(
         email: true,
         pseudonim: true,
         emailObavestenja: true,
+        emailPotvrdjenAt: true,
         deaktiviranAt: true,
         jezik: true,
       },
     });
     if (!user?.email) return;
+    // Obaveštenja idu samo na potvrđenu adresu (Z3, odluka vlasnika 20.12.2026): ko pogreši
+    // slovo, ne šalje svoja obaveštenja nepoznatom čoveku.
+    if (!user.emailPotvrdjenAt) return;
     if (user.deaktiviranAt) return;
     if (!user.emailObavestenja) return;
 

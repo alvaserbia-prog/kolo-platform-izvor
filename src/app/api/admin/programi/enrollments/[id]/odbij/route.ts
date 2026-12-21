@@ -18,7 +18,7 @@ export async function POST(
   // Odlučuje isključivo superadmin — isto lice koje jedino i vidi unete podatke
   // (DPIA 5.6). Odluka bez uvida u prijavu bila bi odluka na slepo.
   if (!session || !jeSuperadmin(session.user))
-    return await greska("Pristup odbijen.", 403);
+    return await greska("Nemaš pristup ovome.", 403);
 
   const { id } = await params;
   const body = await req.json().catch(() => ({}));

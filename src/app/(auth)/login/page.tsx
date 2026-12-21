@@ -7,7 +7,7 @@ import LoginForm from "./LoginForm";
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("login");
   return pageMetadata({
-    title: `${t("naslov")} — KOLO`,
+    title: t("naslov"), // „— KOLO" dodaje šablon iz layout.tsx (M10)
     description: t("podnaslov"),
     path: "/login",
   });

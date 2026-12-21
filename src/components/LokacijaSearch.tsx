@@ -6,7 +6,7 @@ import { SVA_NASELJA, MAX_MESTO_VAN_SRBIJE, jeBeogradBezOpstine, normalizujNasel
 import { GRAD_BEOGRAD, OPSTINE_BEOGRADA, oznakaMestaZaIzbor } from "@/lib/beograd-pravila";
 import { NASELJA_SRBIJE } from "@/lib/naselja-srbije";
 import { DRZAVE_SVETA } from "@/lib/drzave-sveta";
-import { bezOznakeDrzave, drzavaSaSpiska, mestoVanSrbije } from "@/lib/drzava-pravila";
+import { bezOznakeDrzave, drzavaMesta, drzavaSaSpiska, mestoVanSrbije } from "@/lib/drzava-pravila";
 
 /** Države za izbor, redom po srpskoj abecedi (naziv se čuva u nazivu mesta, na srpskom). */
 const DRZAVE = [...DRZAVE_SVETA].sort((a, b) => a.localeCompare(b, "sr-Latn"));
@@ -65,28 +65,34 @@ function predlozi(unos: string, samoSrbija: boolean): string[] {
 export default function LokacijaSearch(props: Props) {
   const { value, vanSrbije = false } = props;
   const tc = useTranslations("common");
-  const [van, setVan] = useState(() => vanSrbije && drzavaSaSpiska(value) !== null);
+  // Izbor države umesto kućice „Živim van Srbije" (131, 168; odluka vlasnika 20.12.2026):
+  // Srbija je podrazumevana; Srbija i BiH biraju mesto iz šifarnika, druga država ga upisuje.
+  const pocetna = (v: string) => (drzavaSaSpiska(v) !== null ? "DRUGA" : drzavaMesta(v) === "BA" ? "BA" : "RS");
+  const [izbor, setIzbor] = useState<"RS" | "BA" | "DRUGA">(() => (vanSrbije ? pocetna(value) : "RS"));
   // Mesto sa naloga ume da stigne posle prvog prikaza (profil ga učitava sa servera).
   useEffect(() => {
-    if (vanSrbije && drzavaSaSpiska(value) !== null) setVan(true);
+    if (vanSrbije && value) setIzbor(pocetna(value));
   }, [vanSrbije, value]);
   if (!vanSrbije) return <IzborNaselja {...props} />;
   return (
     <div className={props.className}>
-      {van ? <MestoVanSrbije value={value} onChange={props.onChange} id={props.id} /> : <IzborNaselja {...props} className="" />}
-      <label className="mt-2 flex items-start gap-2 text-sm text-kolo-text">
-        <input
-          type="checkbox"
-          className="mt-0.5 h-4 w-4 accent-kolo-green-600"
-          checked={van}
-          onChange={(e) => {
-            setVan(e.target.checked);
-            props.onChange("");
-          }}
-        />
-        <span>{props.oznakaVanSrbije ?? tc("zivim_van_srbije")}</span>
-      </label>
-      <p className="mt-1 text-xs text-kolo-muted">{van ? tc("van_srbije_napomena") : tc("van_srbije_bih")}</p>
+      <select
+        aria-label={tc("drzava_zivim")}
+        value={izbor}
+        onChange={(e) => {
+          setIzbor(e.target.value as "RS" | "BA" | "DRUGA");
+          props.onChange("");
+        }}
+        className="mb-2 w-full min-h-11 px-3 py-2.5 rounded-kontrola border border-kolo-border bg-kolo-surface text-base text-kolo-text outline-none focus:border-kolo-green-600"
+      >
+        <option value="RS">{tc("drzava_srbija")}</option>
+        <option value="BA">{tc("drzava_bih")}</option>
+        <option value="DRUGA">{tc("drzava_druga")}</option>
+      </select>
+      {izbor === "DRUGA" ? <MestoVanSrbije value={value} onChange={props.onChange} id={props.id} /> : <IzborNaselja {...props} className="" />}
+      {izbor !== "RS" && (
+        <p className="mt-1 text-xs text-kolo-muted">{izbor === "DRUGA" ? tc("van_srbije_napomena") : tc("van_srbije_bih")}</p>
+      )}
     </div>
   );
 }

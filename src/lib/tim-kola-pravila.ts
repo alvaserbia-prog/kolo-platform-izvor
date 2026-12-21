@@ -14,7 +14,7 @@
  *    nazivi sektora i odseka nisu ovde nego u `messages` (namespace `timKola`), po kodu,
  *    i moraju biti isti kao u Prilogu 1 akta (brana to proverava).
  */
-import { jeCuvar, jeDete, jePotvrdjen, jeVerifikovan, type StatusUcesnika } from "./status-ucesnika-pravila";
+import { jeCuvar, jePotvrdjen, jeVerifikovan, type StatusUcesnika } from "./status-ucesnika-pravila";
 
 export type Provera = { ok: true } | { ok: false; razlog: string; status: 400 | 403 | 404 | 409 };
 
@@ -124,11 +124,9 @@ export const MESTA_MAX = 500;
 
 /**
  * Sme li lice sa ovim statusom da volontira u odseku oznake `ko` (čl. 28).
- * 🔴 Dete se proverava PRVO: dete ne volontira ni u jednom odseku. Kandidat Kola
- * (`KORISNIK`) nije učesnik, pa ne volontira.
+ * Kandidat Kola (`KORISNIK`) nije učesnik, pa ne volontira.
  */
 export function smeVolontirati(status: StatusUcesnika, ko: Ko): boolean {
-  if (jeDete(status)) return false;
   if (ko === "C") return jeCuvar(status);
   if (ko === "K") return jePotvrdjen(status);
   return jeVerifikovan(status);

@@ -21,7 +21,7 @@ const IZVORI: IzvorLogotipa[] = ["PRIJAVA", "POKROVITELJ", "UGOVOR_DOBRA", "UPIS
  */
 export async function POST(req: NextRequest) {
   const session = await getServerSession(authOptions);
-  if (!session || !jeAdmin(session.user)) return await greska("Pristup odbijen.", 403);
+  if (!session || !jeAdmin(session.user)) return await greska("Nemaš pristup ovome.", 403);
 
   const body = await req.json().catch(() => ({}));
   const izvor = body.izvor as IzvorLogotipa;

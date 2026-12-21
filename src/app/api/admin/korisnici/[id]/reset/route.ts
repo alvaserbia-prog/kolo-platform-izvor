@@ -24,7 +24,7 @@ import { ResetGreska, resetujNalogNaPrviDan } from "@/lib/reset-korisnika";
  */
 export async function POST(req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
   const session = await getServerSession(authOptions);
-  if (!session || !jeSuperadmin(session.user)) return await greska("Pristup odbijen.", 403);
+  if (!session || !jeSuperadmin(session.user)) return await greska("Nemaš pristup ovome.", 403);
 
   const { id } = await params;
   if (id === session.user.id) return await greska("Sopstveni nalog se ne resetuje.", 400);
@@ -33,16 +33,16 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
   try {
     potvrda = (await req.json())?.pseudonim;
   } catch {
-    return await greska("Nedostaje potvrda pseudonima.", 400);
+    return await greska("Nedostaje potvrda nadimka.", 400);
   }
   if (typeof potvrda !== "string" || !potvrda.trim()) {
-    return await greska("Nedostaje potvrda pseudonima.", 400);
+    return await greska("Nedostaje potvrda nadimka.", 400);
   }
 
   const meta = await prisma.user.findUnique({ where: { id }, select: { pseudonim: true } });
   if (!meta) return await greska("Korisnik nije pronađen.", 404);
   if (potvrda.trim().toLowerCase() !== meta.pseudonim.toLowerCase()) {
-    return await greska("Otkucani pseudonim se ne poklapa sa nalogom.", 400);
+    return await greska("Otkucani nadimak se ne poklapa sa nalogom.", 400);
   }
 
   try {

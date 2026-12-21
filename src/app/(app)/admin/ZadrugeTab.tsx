@@ -9,6 +9,7 @@ import Obavestenje from "@/components/ui/Obavestenje";
 import { klaseDugmeta } from "@/components/ui/Dugme";
 import { KLASE_UNOSA } from "@/components/ui/Polje";
 import { useDijalog } from "@/components/ui/Dijalog";
+import { PRAG_PRVE_ZADRUGE } from "@/lib/zadruga-pravila";
 
 type Zadrugar = { clanstvoId: string; userId: string; pseudonim: string; imePrezime: string | null; telefon: string | null; od: string; miruje: boolean };
 type ZadatakZadruge = { id: string; naziv: string; status: string; mesta: number; predlozeniPoen: number; brojCelina: number | null; izvrsioci: { pseudonim: string; primljen: boolean }[] };
@@ -342,7 +343,7 @@ export default function ZadrugeTab() {
       {/* ── Upis zadruge (čl. 4) — samo administratorski tim Fondacije ─────── */}
       {!samoSvoja && <section className={klaseKartice()}>
         <NaslovSekcije nivo={3}>{t("zad_upis_naslov")}</NaslovSekcije>
-        <p className="mt-1 text-xs text-kolo-muted">{t("zad_upis_opis")}</p>
+        <p className="mt-1 text-xs text-kolo-muted">{t("zad_upis_opis", { prag: PRAG_PRVE_ZADRUGE })}</p>
         <div className="mt-3 grid gap-2 md:grid-cols-2">
           <input className={polje} placeholder={t("zad_naziv")} aria-label={t("zad_naziv")} value={nova.naziv} onChange={(e) => setNova({ ...nova, naziv: e.target.value })} />
           <input className={polje} placeholder={t("zad_lokalitet")} aria-label={t("zad_lokalitet")} value={nova.lokalitet} onChange={(e) => setNova({ ...nova, lokalitet: e.target.value })} />

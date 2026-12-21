@@ -13,7 +13,7 @@ import { TimGreska, napraviTermin, terminiOdseka } from "@/lib/protokol/tim-kola
  */
 export async function GET(req: NextRequest) {
   const session = await getServerSession(authOptions);
-  if (!session) return await greska("Nije prijavljen.", 401);
+  if (!session) return await greska("Nisi prijavljen. Prijavi se ponovo.", 401);
   const odsek = req.nextUrl.searchParams.get("odsek");
   try {
     return NextResponse.json(await terminiOdseka(session.user.id, jeAdmin(session.user), odsek));
@@ -25,7 +25,7 @@ export async function GET(req: NextRequest) {
 
 export async function POST(req: NextRequest) {
   const session = await getServerSession(authOptions);
-  if (!session) return await greska("Nije prijavljen.", 401);
+  if (!session) return await greska("Nisi prijavljen. Prijavi se ponovo.", 401);
   const body = await req.json().catch(() => ({}));
   try {
     return NextResponse.json(await napraviTermin(session.user.id, jeAdmin(session.user), body ?? {}));

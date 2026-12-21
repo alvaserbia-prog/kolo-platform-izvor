@@ -32,7 +32,7 @@ export async function POST(req: NextRequest) {
   try {
     ({ putanja } = await req.json());
   } catch {
-    return await greska("Neispravan zahtev.", 400);
+    return await greska("Zahtev nije ispravan. Pokušaj ponovo.", 400);
   }
   if (
     typeof putanja !== "string" ||

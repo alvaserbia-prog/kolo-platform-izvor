@@ -7,7 +7,7 @@
  *
  * GA uz svaki pregled šalje CELU adresu. Pre ovoga su tako Google-u odlazili:
  *  - TAJNI TOKENI iz putanje (`/reset-lozinka/<token>`, `/potvrdi-email/<token>`,
- *    `/odjava-obavestenja/<token>`, `/dete-poziv/<token>`) — link za reset lozinke
+ *    `/odjava-obavestenja/<token>`) — link za reset lozinke
  *    kod trećeg lica je ključ od tuđeg naloga;
  *  - PSEUDONIMI (`/profil/<pseudonim>`, `?plati=<pseudonim>`) — podatak ko je
  *    čiji profil gledao, a pseudonim u evidenciji sme da vidi samo potvrđen član
@@ -16,21 +16,14 @@
  * Zato se dinamički deo putanje svodi na šablon, a upit (`?…`) se odbacuje ceo,
  * osim `utm_*` oznaka kampanje — bez njih se ne vidi odakle je ko došao.
  *
- * `null` znači: ova stranica se ne meri uopšte (admin, nadzor, dečji prostor,
- * potvrde programa podrške).
+ * `null` znači: ova stranica se ne meri uopšte (admin, nadzor, potvrde programa
+ * podrške).
  */
 
 /** Rute koje se ne mere — ni pregled, ni događaj. Poređenje po prefiksu segmenta. */
 export const RUTE_BEZ_MERENJA = [
   "/admin",
   "/nadzor",
-  // Dečji prostor: dete mlađe od 15 ne može samo da da pristanak (ZZPL čl. 16),
-  // a DPIA obećava da podaci maloletnih ostaju u EU.
-  "/deca",
-  "/dete-poziv",
-  "/registracija/dete",
-  "/prijatelji",
-  "/kutija-zelja",
   // Potvrda tuđe prijave na program podrške — sam ulazak otkriva da neko iz
   // lanca traži podršku (posebna kategorija, Politika čl. 27).
   "/programi/potvrde",

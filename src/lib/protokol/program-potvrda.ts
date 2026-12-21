@@ -89,7 +89,7 @@ export async function dohvatiPotvrdioceUslova(
   if (kandidati.length === 0) return [];
   const korisnici = await tx.user.findMany({
     where: { id: { in: kandidati }, status: "ACTIVE", deaktiviranAt: null },
-    select: { id: true, maloletan: true, jeOsnivac: true, verified: true, indeksStvarnosti: true, potvrdjenAt: true },
+    select: { id: true, jeOsnivac: true, verified: true, indeksStvarnosti: true, potvrdjenAt: true },
   });
   const podobni = new Set(korisnici.filter((k) => potvrdjenIzPolja(k)).map((k) => k.id));
   return kandidati.filter((id) => podobni.has(id));

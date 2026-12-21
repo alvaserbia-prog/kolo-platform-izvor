@@ -17,6 +17,7 @@ import {
 import { labelPrograma } from "@/lib/protokol/programi";
 import { getLocale } from "next-intl/server";
 import { prevedi } from "@/lib/prevod-servera";
+import { proveriDaJeDeoPoceo } from "@/lib/protokol/pocetak-delova";
 
 // PED (operativni doprinos) ne ide kroz enrollment — prijava se vrši na konkretan
 // zadatak kroz /api/doprinos-oglasi/[id]/prijavi (Pravilnik o operativnom doprinosu).
@@ -45,7 +46,10 @@ export async function POST(
   { params }: { params: Promise<{ type: string }> }
 ) {
   const session = await getServerSession(authOptions);
-  if (!session) return await greska("Nije prijavljen.", 401);
+  if (!session) return await greska("Nisi prijavljen. Prijavi se ponovo.", 401);
+  // Deo koji još nije počeo (Z1): radnju odbija server.
+  const nijePoceo = await proveriDaJeDeoPoceo("PROGRAMI");
+  if (nijePoceo) return nijePoceo;
   // Pravilnik čl. 53 st. 4: deo sistema koji licima van Srbije nije otvoren odbija server.
   const zatvoreno = await proveriDeoSistema(session.user.id, "PROGRAMI");
   if (zatvoreno) return zatvoreno;
@@ -54,30 +58,30 @@ export async function POST(
   // `PRIJAVA_NA_PROGRAM` ne pušta nijedno stanje deteta.
   const status = await ucitajStatus(session.user.id);
   if (!status || !sme("PRIJAVA_NA_PROGRAM", status))
-    return await greska("Na program se prijavljuje verifikovan učesnik.", 403);
+    return await greska("Na programe se prijavljuje ko je u Kolu.", 403);
 
   const { type } = await params;
   if (!DOZVOLJENI_TIPOVI.includes(type as ProgramType))
-    return await greska("Nepoznat tip programa.", 400);
+    return await greska("Program nije pronađen.", 400);
 
   const programType = type as ProgramType;
 
   // Proveri da program postoji i da je aktivan
   const program = await prisma.protokolProgram.findUnique({ where: { type: programType } });
   if (!program?.isActive)
-    return await greska("Program nije aktivan.", 400);
+    return await greska("Program još nije počeo.", 400);
 
   const korisnik = await prisma.user.findUnique({
     where: { id: session.user.id },
     select: { pseudonim: true },
   });
-  if (!korisnik) return await greska("Korisnik ne postoji.", 404);
+  if (!korisnik) return await greska("Korisnik nije pronađen.", 404);
 
   const body = await req.json().catch(() => ({}));
 
   // Izričit pristanak da verifikatori budu zamoljeni da potvrde ispunjenost uslova.
   if (body.pristanakVerifikatori !== true)
-    return await greska("Potreban je pristanak da vaši verifikatori potvrde ispunjenost uslova.", 400);
+    return await greska("Potreban je tvoj pristanak da članovi Kola koji te lično znaju potvrde da ispunjavaš uslov.", 400);
 
   // Proveri duplikat — ponovna prijava dozvoljena samo iz REJECTED ili INACTIVE
   // (odbijena, odnosno obustavljena reverizijom/padom indeksa).
@@ -86,7 +90,7 @@ export async function POST(
   });
   const mozeReapply = vec != null && (vec.status === "REJECTED" || vec.status === "INACTIVE");
   if (vec && !mozeReapply)
-    return await greska("Već ste prijavljeni na ovaj program.", 400);
+    return await greska("Već si prijavljen na ovaj program.", 400);
 
   // Podrška studentima (čl. 19): dokaz statusa je izjava pod punom odgovornošću,
   // u kojoj se navode ustanova i godina studija — bez nje nema prijave.
@@ -94,9 +98,9 @@ export async function POST(
     const ustanova = typeof body.ustanova === "string" ? body.ustanova.trim() : "";
     const godina = typeof body.godinaStudija === "string" ? body.godinaStudija.trim() : "";
     if (!ustanova || !godina)
-      return await greska("Unesi visokoškolsku ustanovu i godinu studija.", 400);
+      return await greska("Unesi fakultet ili visoku školu i godinu studija.", 400);
     if (body.izjavaStudent !== true)
-      return await greska("Potrebna je izjava da si redovno upisan u visokoškolsku ustanovu.", 400);
+      return await greska("Potvrdi izjavu da si redovno upisan na fakultet ili visoku školu.", 400);
   }
 
   const metadata = buildMetadata(programType, body);
@@ -243,7 +247,7 @@ export async function POST(
     "Nova prijava na program",
     verifikatori.length > 0
       ? `Učesnik: ${korisnik.pseudonim}\nČeka potvrdu ${verifikatori.length} člana Kola.\nDetalji su u admin panelu.`
-      : `Učesnik: ${korisnik.pseudonim}\nNema člana Kola koji ga lično zna — ispunjenost uslova potvrđuje Fondacija.\nDetalji su u admin panelu.`
+      : `Učesnik: ${korisnik.pseudonim}\nNema člana Kola koji ga lično zna, pa ispunjenost uslova potvrđuje Fondacija.\nDetalji su u admin panelu.`
   );
 
   return NextResponse.json({ ok: true, brojVerifikatora: verifikatori.length });

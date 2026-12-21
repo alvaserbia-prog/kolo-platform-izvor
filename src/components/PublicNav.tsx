@@ -83,11 +83,13 @@ export default function PublicNav({ isLoggedIn }: Props) {
     <>
       {/* Desktop nav */}
       <nav className="hidden md:flex items-center gap-6">
-        {topLink("/", t("nav_pocetna"))}
-        {topLink("/pijaca", t("nav_pijaca"))}
+        {/* Novi koncept sajta (17.12.2026): „Početna" na računaru izlazi (vodi znak
+            KOLA levo), „O nama" ulazi. */}
         {topLink("/kako-funkcionise", t("nav_kako_funkcionise"))}
-        {topLink("/podrzi-kolo", t("nav_podrzi"))}
+        {topLink("/pijaca", t("nav_pijaca"))}
+        {topLink("/o-nama", t("nav_o_nama"))}
         {topLink("/cesto-postavljena-pitanja", t("nav_pitanja"))}
+        {topLink("/podrzi-kolo", t("nav_podrzi"))}
       </nav>
 
       {/* Mobilni hamburger */}
@@ -138,10 +140,11 @@ export default function PublicNav({ isLoggedIn }: Props) {
           <nav className="flex-1 overflow-y-auto px-6 py-6 space-y-6">
             <div className="space-y-1">
               {mobilePrimaryLink("/", t("nav_pocetna"))}
-              {mobilePrimaryLink("/pijaca", t("nav_pijaca"))}
               {mobilePrimaryLink("/kako-funkcionise", t("nav_kako_funkcionise"))}
-              {mobilePrimaryLink("/podrzi-kolo", t("nav_podrzi"))}
+              {mobilePrimaryLink("/pijaca", t("nav_pijaca"))}
+              {mobilePrimaryLink("/o-nama", t("nav_o_nama"))}
               {mobilePrimaryLink("/cesto-postavljena-pitanja", t("nav_pitanja"))}
+              {mobilePrimaryLink("/podrzi-kolo", t("nav_podrzi"))}
             </div>
 
             <div className="pt-4 border-t border-kolo-border space-y-3">
@@ -156,18 +159,18 @@ export default function PublicNav({ isLoggedIn }: Props) {
               ) : (
                 <>
                   <Link
-                    href="/login"
-                    onClick={() => setMobileOpen(false)}
-                    className={klaseDugmeta({ varijanta: "sekundarno", velicina: "lg", punaSirina: true })}
-                  >
-                    {t("header_prijavi_se")}
-                  </Link>
-                  <Link
                     href="/registracija"
                     onClick={() => setMobileOpen(false)}
                     className={klaseDugmeta({ varijanta: "zlatno", velicina: "lg", punaSirina: true })}
                   >
                     {t("header_priduzi_se")}
+                  </Link>
+                  <Link
+                    href="/login"
+                    onClick={() => setMobileOpen(false)}
+                    className={klaseDugmeta({ varijanta: "sekundarno", velicina: "lg", punaSirina: true })}
+                  >
+                    {t("header_prijavi_se")}
                   </Link>
                 </>
               )}

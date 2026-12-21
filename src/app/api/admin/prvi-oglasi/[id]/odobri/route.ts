@@ -14,7 +14,7 @@ import { odobriDoprinos } from "@/lib/protokol/doprinos-sadrzaju";
  */
 export async function POST(_req: Request, { params }: { params: Promise<{ id: string }> }) {
   const session = await getServerSession(authOptions);
-  if (!session || !jeAdmin(session.user)) return await greska("Pristup odbijen.", 403);
+  if (!session || !jeAdmin(session.user)) return await greska("Nemaš pristup ovome.", 403);
 
   const { id } = await params;
   const rez = await odobriDoprinos(id, session.user.id);

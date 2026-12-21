@@ -23,7 +23,6 @@ export type KorisnikDozvole = {
   /** Set 4.8.2: član Kola, čuvar Kola ili osnivač (`session.user.potvrdjen`). */
   potvrdjen?: boolean | null;
   // Sirova polja DB korisnika — kad `potvrdjen` nije dat, izvodi se iz njih.
-  maloletan?: boolean | null;
   jeOsnivac?: boolean | null;
   verified?: boolean | null;
   indeksStvarnosti?: number | null;
@@ -49,7 +48,6 @@ function potvrdjenKorisnik(u?: KorisnikDozvole | null): boolean {
 export type KorisnikProsireni = {
   verified?: boolean | null;
   potvrdjen?: boolean | null;
-  maloletan?: boolean | null;
 };
 
 export function smeProsireno(u?: KorisnikProsireni | null): boolean {
@@ -58,10 +56,10 @@ export function smeProsireno(u?: KorisnikProsireni | null): boolean {
 
 /**
  * Potvrđivanje drugih (dokaz stvarnosti čl. 4 st. 1; Uslovi čl. 15 st. 1):
- * član Kola, čuvar Kola ili osnivač, punoletan.
+ * član Kola, čuvar Kola ili osnivač.
  */
 export function smePotvrdjivati(u?: (KorisnikProsireni & KorisnikDozvole) | null): boolean {
-  return potvrdjenKorisnik(u) && !u?.maloletan;
+  return potvrdjenKorisnik(u);
 }
 
 const NOSILAC_ZRNA = "NOSILAC_ZRNA";

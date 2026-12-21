@@ -200,7 +200,7 @@ export function smePotvrditiIzvrsenje(p: {
   if (p.statusPartnerstva !== "PRIHVACENO") return { ok: false, razlog: "Partnerstvo ne traje." };
   if (p.statusIzvrsenja !== "PRIJAVLJENO") return { ok: false, razlog: "Izvršenje je već obrađeno." };
   if (p.obradaPodataka && !p.dpaZabelezenAt)
-    return { ok: false, razlog: "Partner obrađuje podatke korisnika — pre prve potvrde mora biti zabeležen ugovor o obradi." };
+    return { ok: false, razlog: "Partner obrađuje podatke korisnika, pa pre prve potvrde mora biti upisan ugovor o obradi." };
   return { ok: true };
 }
 
@@ -285,15 +285,17 @@ export function generisiUgovorPartnerstvaTekst(p: {
     `Član 1. Partner se obavezuje da Fondaciji bez naknade pruži uslugu, odnosno ustupi na korišćenje, radi zajedničkog dobra: ${p.opis}. ` +
       `Obim: ${broj(p.obim)} (jedinica mere: ${p.jedinicaMere}). Rok izvršenja: ${p.rokIzvrsenja.toLocaleDateString("sr-RS")}.`,
     `Član 2. Vrednost partnerstva iznosi ${rsd(p.vrednostRsd)} dinara (${broj(p.obim)} × ${rsd(p.cenaPoJedinici)} dinara po jedinici, prema ceni koju Partner primenjuje u prometu). Fondacija cenu ne procenjuje, ne upoređuje i ne određuje.`,
-    "Član 3. Usluga je bez naknade. Za nju Partner od Fondacije ne prima novac ni drugu protivčinidbu i njome ne stiče potraživanje prema Fondaciji ni prednost u bilo kom postupku Fondacije.",
-    "Član 4. Doprinos koji se povodom ovog ugovora evidentira po pravilima KOLO sistema ne određuje se ovim ugovorom; taj upis nije protivčinidba za uslugu i ni Partner ni podnosilac prijave na njega nemaju potraživanje.",
-    "Član 5. Partner se upisuje na spisak partnera nazivom i logotipom. Fondacija nema obavezu da Partnera ističe ili promoviše; kada ga pominje u svojim objavama, čini to po sopstvenoj odluci i u sopstvenom interesu, bez obaveze prema Partneru, i Partner po tom osnovu ne stiče nikakvo pravo.",
+    // Članovi 3 i 4 po donacijama čl. 39 st. 1 i čl. 41 posle kruga 4 doktrine u aktima (odluke
+    // vlasnika 19.12.2026): bez naknade, bez prednosti; izjava o doprinosu je izašla (ugovor ne nosi
+    // broj POEN-a, čl. 31 st. 3), a partnera Fondacija javno imenuje i zahvaljuje mu. Zatečeni ugovori ostaju snimljeni.
+    "Član 3. Usluga je bez naknade i Partner njome ne stiče prednost u postupcima Fondacije.",
+    "Član 4. Partner se upisuje na spisak partnera nazivom i logotipom. Fondacija Partnera javno imenuje i zahvaljuje mu.",
     p.obradaPodataka
-      ? "Član 6. Partner u izvršenju obrađuje podatke o ličnosti korisnika, pa ugovorne strane uz ovaj ugovor zaključuju i ugovor o obradi podataka o ličnosti. Pre njegovog zaključenja izvršenje se ne potvrđuje."
-      : "Član 6. Partner u izvršenju ne obrađuje podatke o ličnosti korisnika. Ako bi izvršenje to zahtevalo, ugovorne strane pre toga zaključuju ugovor o obradi podataka o ličnosti.",
-    "Član 7. Izvršenje, odnosno izvršeni deo, potvrđuje direktor Fondacije ili lice koje on ovlasti; izvršenje ne potvrđuje lice koje je i samo podnosilac prijave ili je sa Partnerom povezano.",
-    "Član 8. Poreske obaveze koje proizlaze iz ovog partnerstva snosi Partner u skladu sa propisima. Fondacija ne pruža poreski savet.",
-    "Član 9. Ugovor se zaključuje elektronskim putem na platformi KOLO. Podnosilac ga prihvata podnošenjem prijave, a Fondacija prihvatanjem prijave; ugovor je zaključen trenutkom prihvatanja. Platforma beleži vreme zaključenja i kontrolni broj teksta.",
+      ? "Član 5. Partner u izvršenju obrađuje podatke o ličnosti korisnika, pa ugovorne strane uz ovaj ugovor zaključuju i ugovor o obradi podataka o ličnosti. Pre njegovog zaključenja izvršenje se ne potvrđuje."
+      : "Član 5. Partner u izvršenju ne obrađuje podatke o ličnosti korisnika. Ako bi izvršenje to zahtevalo, ugovorne strane pre toga zaključuju ugovor o obradi podataka o ličnosti.",
+    "Član 6. Izvršenje, odnosno izvršeni deo, potvrđuje direktor Fondacije ili lice koje on ovlasti; izvršenje ne potvrđuje lice koje je i samo podnosilac prijave ili je sa Partnerom povezano.",
+    "Član 7. Poreske obaveze koje proizlaze iz ovog partnerstva snosi Partner u skladu sa propisima. Fondacija ne pruža poreski savet.",
+    "Član 8. Ugovor se zaključuje elektronskim putem na platformi KOLO. Podnosilac ga prihvata podnošenjem prijave, a Fondacija prihvatanjem prijave; ugovor je zaključen trenutkom prihvatanja. Platforma beleži vreme zaključenja i kontrolni broj teksta.",
     "",
     gazdinstvo
       ? `Podnošenjem prijave ${p.zastupnikImePrezime} je potvrdio da je nosilac navedenog gazdinstva i da prihvata uslove ugovora.`

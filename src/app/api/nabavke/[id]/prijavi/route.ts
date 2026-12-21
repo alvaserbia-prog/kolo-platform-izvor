@@ -4,6 +4,7 @@ import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
 import { proveriDeoSistema } from "@/lib/protokol/drzava";
 import { prijaviSe, NabavkaGreska } from "@/lib/protokol/nabavka";
+import { proveriDaJeDeoPoceo } from "@/lib/protokol/pocetak-delova";
 
 /**
  * POST /api/nabavke/[id]/prijavi
@@ -14,7 +15,10 @@ import { prijaviSe, NabavkaGreska } from "@/lib/protokol/nabavka";
  */
 export async function POST(_req: Request, { params }: { params: Promise<{ id: string }> }) {
   const session = await getServerSession(authOptions);
-  if (!session) return await greska("Nije prijavljen.", 401);
+  if (!session) return await greska("Nisi prijavljen. Prijavi se ponovo.", 401);
+  // Deo koji još nije počeo (Z1): radnju odbija server.
+  const nijePoceo = await proveriDaJeDeoPoceo("NABAVKE");
+  if (nijePoceo) return nijePoceo;
   // Pravilnik čl. 53 st. 4: deo sistema koji licima van Srbije nije otvoren odbija server.
   const zatvoreno = await proveriDeoSistema(session.user.id, "NABAVKE");
   if (zatvoreno) return zatvoreno;

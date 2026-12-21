@@ -59,9 +59,9 @@ interface Oglas {
 }
 
 const PRIKAZI: [Prikaz, string][] = [
-  ["prijavljeni", "Prijavljeni"],
-  ["aktivni", "Aktivni"],
-  ["uklonjeni", "Uklonjeni"],
+  ["prijavljeni", "pt_prijavljeni"],
+  ["aktivni", "pt_aktivni"],
+  ["uklonjeni", "pt_uklonjeni"],
 ];
 
 export default function PijacaTab() {
@@ -90,7 +90,7 @@ export default function PijacaTab() {
       const res = await fetch(`/api/admin/pijaca?${params}`);
       const data = await res.json().catch(() => ({}));
       if (!res.ok) {
-        setGreska(data.error ?? "Greška pri učitavanju.");
+        setGreska(data.error ?? t("pt_greska_ucitavanje"));
         return;
       }
       setOglasi(data.oglasi ?? []);
@@ -109,7 +109,7 @@ export default function PijacaTab() {
 
   async function ukloni(id: string) {
     if (!razlog.trim()) {
-      setGreska("Razlog uklanjanja je obavezan — šalje se korisniku (Uslovi čl. 29 st. 2).");
+      setGreska(t("pt_razlog_obavezan"));
       return;
     }
     setRadiId(id);
@@ -122,7 +122,7 @@ export default function PijacaTab() {
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok) {
-        setGreska(data.error ?? "Greška pri uklanjanju.");
+        setGreska(data.error ?? t("pt_greska_uklanjanje"));
         return;
       }
       setUklanjaId(null);
@@ -134,13 +134,13 @@ export default function PijacaTab() {
   }
 
   async function vrati(id: string) {
-    if (!(await potvrdi({ poruka: "Vratiti oglas na Pijacu?", dugme: "Vrati na Pijacu" }))) return;
+    if (!(await potvrdi({ poruka: t("pt_vrati_potvrda"), dugme: t("pt_vrati") }))) return;
     setRadiId(id);
     setGreska("");
     try {
       const res = await fetch(`/api/admin/pijaca/${id}/vrati`, { method: "POST" });
       const data = await res.json().catch(() => ({}));
-      if (!res.ok) setGreska(data.error ?? "Greška.");
+      if (!res.ok) setGreska(data.error ?? t("pt_greska"));
       else await ucitaj();
     } finally {
       setRadiId(null);
@@ -169,7 +169,7 @@ export default function PijacaTab() {
     try {
       const res = await fetch(`/api/admin/pijaca/prijave/${prijavaId}/odbaci`, { method: "POST" });
       const data = await res.json().catch(() => ({}));
-      if (!res.ok) setGreska(data.error ?? "Greška.");
+      if (!res.ok) setGreska(data.error ?? t("pt_greska"));
       else await ucitaj();
     } finally {
       setRadiId(null);
@@ -180,21 +180,19 @@ export default function PijacaTab() {
     <div className="space-y-4">
       {dijalog}
       <Obavestenje vrsta="info">
-        Fondacija nije obavezna da unapred pregleda sadržaj (Uslovi čl. 29 st. 2), ali može ukloniti
-        oglas koji krši Uslove, Pravilnik ili zakon — uz obavezno obaveštenje korisniku sa razlogom
-        (čl. 23 st. 4, čl. 29 st. 2). Oglas se ne prepravlja: vlasnik dobija razlog i sam ispravlja.
+        {t("pt_uvod")}
       </Obavestenje>
       {/* Set 5.3.3: dobra posebnog režima se uklanjaju samo po osnovima iz Uslova čl. 22 st. 6. */}
       <p className="text-xs text-kolo-muted">{t("prijava_posebni_rezim")}</p>
 
       <div className="flex flex-wrap items-center gap-2">
         <Segmenti
-          oznaka={PRIKAZI.map(([, labela]) => labela).join(" / ")}
+          oznaka={PRIKAZI.map(([, labela]) => t(labela)).join(" / ")}
           vrednost={prikaz}
           onPromena={setPrikaz}
           opcije={PRIKAZI.map(([kljuc, labela]) => ({
             vrednost: kljuc,
-            oznaka: `${labela}${kljuc === "prijavljeni" && otvorenihPrijava > 0 ? ` (${otvorenihPrijava})` : ""}`,
+            oznaka: `${t(labela)}${kljuc === "prijavljeni" && otvorenihPrijava > 0 ? ` (${otvorenihPrijava})` : ""}`,
           }))}
         />
         <form
@@ -222,9 +220,9 @@ export default function PijacaTab() {
       )}
 
       {ucitava ? (
-        <div className="text-sm text-kolo-muted py-8 text-center">Učitavanje…</div>
+        <div className="text-sm text-kolo-muted py-8 text-center">{t("pt_ucitavanje")}</div>
       ) : oglasi.length === 0 ? (
-        <PraznoStanje naslov={prikaz === "prijavljeni" ? "Nema prijavljenih oglasa." : "Nema oglasa."} />
+        <PraznoStanje naslov={prikaz === "prijavljeni" ? t("pt_nema_prijavljenih") : t("pt_nema")} />
       ) : (
         <div className="space-y-3">
           {oglasi.map((o) => (
@@ -241,11 +239,11 @@ export default function PijacaTab() {
                 </div>
                 {o.status === "UKLONJEN" ? (
                   <span className="shrink-0 text-xs px-2 py-0.5 rounded-md bg-kolo-danger-light text-kolo-danger font-medium">
-                    Uklonjen
+                    {t("pt_uklonjen")}
                   </span>
                 ) : o.otvorenihPrijava > 0 ? (
                   <span className="shrink-0 text-xs px-2 py-0.5 rounded-md bg-kolo-gold-100 text-kolo-gold-700 font-medium">
-                    {o.otvorenihPrijava} {o.otvorenihPrijava === 1 ? "prijava" : "prijave"}
+                    {t("pt_prijava_n", { n: o.otvorenihPrijava })}
                   </span>
                 ) : null}
               </div>
@@ -256,7 +254,7 @@ export default function PijacaTab() {
 
               {o.uklonjenRazlog && (
                 <div className="text-xs bg-kolo-bg rounded-kontrola px-3 py-2">
-                  <span className="text-kolo-muted">Razlog uklanjanja: </span>
+                  <span className="text-kolo-muted">{t("pt_razlog_uklanjanja")} </span>
                   <span className="text-kolo-text">{o.uklonjenRazlog}</span>
                 </div>
               )}
@@ -269,9 +267,9 @@ export default function PijacaTab() {
                         <div className="text-kolo-text font-medium">{p.razlogOpis}</div>
                         {p.opis && <div className="text-kolo-muted mt-0.5">{p.opis}</div>}
                         <div className="text-kolo-muted mt-0.5">
-                          Prijavio: <Pseudonim>{p.prijaviocPseudonim}</Pseudonim> ·{" "}
+                          {t("pt_prijavio")} <Pseudonim>{p.prijaviocPseudonim}</Pseudonim> ·{" "}
                           {new Date(p.createdAt).toLocaleDateString(intlTag(locale))}
-                          {p.status !== "OTVORENA" && ` · ${p.status === "RESENA" ? "rešena" : "odbačena"}`}
+                          {p.status !== "OTVORENA" && ` · ${p.status === "RESENA" ? t("pt_resena") : t("pt_odbacena")}`}
                         </div>
                       </div>
                       {p.status === "OTVORENA" && (
@@ -280,7 +278,7 @@ export default function PijacaTab() {
                           disabled={radiId === p.id}
                           className={klaseDugmeta({ varijanta: "sekundarno", velicina: "sm" }) + " shrink-0"}
                         >
-                          Nema povrede
+                          {t("pt_nema_povrede")}
                         </button>
                       )}
                     </div>
@@ -294,7 +292,7 @@ export default function PijacaTab() {
                   disabled={radiId === o.id}
                   className={klaseDugmeta({ varijanta: "sekundarno", velicina: "sm" })}
                 >
-                  {radiId === o.id ? "…" : "Vrati na Pijacu"}
+                  {radiId === o.id ? "…" : t("pt_vrati")}
                 </button>
               ) : uklanjaId === o.id ? (
                 <div className="space-y-2">
@@ -304,7 +302,7 @@ export default function PijacaTab() {
                     rows={2}
                     maxLength={500}
                     autoFocus
-                    placeholder={'Razlog uklanjanja — vidi ga korisnik (npr. „Oglas nudi dobro čiji je promet zabranjen, Uslovi čl. 23").'} aria-label={'Razlog uklanjanja — vidi ga korisnik (npr. „Oglas nudi dobro čiji je promet zabranjen, Uslovi čl. 23").'}
+                    placeholder={t("pt_razlog_polje")} aria-label={t("pt_razlog_polje")}
                     className={KLASE_UNOSA}
                   />
                   <div className="flex gap-2">
@@ -313,7 +311,7 @@ export default function PijacaTab() {
                       disabled={radiId === o.id}
                       className={klaseDugmeta({ varijanta: "opasno", velicina: "sm" })}
                     >
-                      {radiId === o.id ? "…" : "Ukloni i obavesti"}
+                      {radiId === o.id ? "…" : t("pt_ukloni_obavesti")}
                     </button>
                     <button
                       onClick={() => {
@@ -322,7 +320,7 @@ export default function PijacaTab() {
                       }}
                       className={klaseDugmeta({ varijanta: "sekundarno", velicina: "sm" })}
                     >
-                      Odustani
+                      {t("pt_odustani")}
                     </button>
                   </div>
                 </div>
@@ -340,7 +338,7 @@ export default function PijacaTab() {
                   }}
                   className={klaseDugmeta({ varijanta: "opasno", velicina: "sm" })}
                 >
-                  Ukloni oglas
+                  {t("pt_ukloni_oglas")}
                 </button>
               )}
               {o.status !== "UKLONJEN" && o.tip === "PONUDA" && (

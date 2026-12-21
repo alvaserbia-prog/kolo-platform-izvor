@@ -17,7 +17,7 @@ import { krajRokaVaucera, ROK_NABAVKA_DANA, ROK_RAZMENA_DANA, ROK_VAUCER_POSLE_I
  */
 export async function GET() {
   const session = await getServerSession(authOptions);
-  if (!session) return await greska("Nije prijavljen.", 401);
+  if (!session) return await greska("Nisi prijavljen. Prijavi se ponovo.", 401);
   const ja = session.user.id;
   const sada = new Date();
   const odRazmene = rokOd(sada, -ROK_RAZMENA_DANA);

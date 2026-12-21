@@ -9,7 +9,7 @@ import { logAdminAkcija } from "@/lib/audit";
 export async function GET() {
   const session = await getServerSession(authOptions);
   if (!session || !jeAdmin(session.user)) {
-    return await greska("Nemate pristup.", 403);
+    return await greska("Nemaš pristup ovome.", 403);
   }
 
   const pokrovitelji = await prisma.pokrovitelj.findMany({
@@ -42,7 +42,7 @@ export async function GET() {
 export async function POST(req: NextRequest) {
   const session = await getServerSession(authOptions);
   if (!session || !jeAdmin(session.user)) {
-    return await greska("Nemate pristup.", 403);
+    return await greska("Nemaš pristup ovome.", 403);
   }
 
   const body = await req.json();
@@ -57,7 +57,7 @@ export async function POST(req: NextRequest) {
     select: { verified: true, pseudonim: true },
   });
   if (!vlasnik || !vlasnik.verified) {
-    return await greska("Vlasnik mora biti verifikovan član.", 400);
+    return await greska("Vlasnik mora biti u Kolu.", 400);
   }
 
   const existing = await prisma.pokrovitelj.findUnique({ where: { pib: pib.trim() } });

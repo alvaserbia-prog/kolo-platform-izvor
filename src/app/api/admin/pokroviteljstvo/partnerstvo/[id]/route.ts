@@ -44,7 +44,7 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
       case "prestanak":
         return NextResponse.json({ ok: true, ishod: await prestaniPartnerstvo(id, adminId, razlog) });
       default:
-        return await greska("Neispravan zahtev.", 400);
+        return await greska("Zahtev nije ispravan. Pokušaj ponovo.", 400);
     }
   } catch (e) {
     return await odgovorNaGreskuPartnerstva(e);

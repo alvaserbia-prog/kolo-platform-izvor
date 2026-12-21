@@ -62,9 +62,7 @@ export default function LoginForm() {
     setPrikaziRegistraciju(false);
 
     if (!email.trim()) { setError(t("greska_email_obavezan")); return; }
-    // Bez znaka „@" unos se čita kao PSEUDONIM — tako se prijavljuje maloletni
-    // korisnik, koji imejl nema (Pravilnik o učešću dece čl. 7). Zato ovde više ne stoji
-    // uslov da unos mora biti imejl; oblik pseudonima proverava server.
+    // Bez znaka „@" unos se čita kao PSEUDONIM; oblik pseudonima proverava server.
     if (!password) { setError(t("greska_lozinka_obavezna")); return; }
 
     setLoading(true);
@@ -134,7 +132,7 @@ export default function LoginForm() {
         )}
 
         <form onSubmit={handleSubmit} noValidate className="space-y-4" suppressHydrationWarning>
-          <Polje oznaka={t("email_ili_pseudonim")} pomoc={t("deca_pseudonimom")}>
+          <Polje oznaka={t("email_ili_pseudonim")}>
             <input id="polje-login-1"
               type="text"
               inputMode="email"

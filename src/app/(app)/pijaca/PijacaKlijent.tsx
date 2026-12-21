@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useMemo, useCallback, memo } from "react";
+import { useState, useMemo, useCallback, useEffect, useRef, memo } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useStanjeUAdresi, upisiUAdresu } from "@/hooks/useStanjeUAdresi";
 import { useTranslations } from "next-intl";
@@ -22,6 +22,7 @@ import NaslovStranice from "@/components/ui/NaslovStranice";
 import { klaseKartice } from "@/components/ui/Kartica";
 import Filter, { klaseFiltera } from "@/components/ui/Filter";
 import Pecat from "@/components/ui/Pecat";
+import Ucitavanje from "@/components/ui/Ucitavanje";
 import PraznoStanje from "@/components/ui/PraznoStanje";
 
 interface Listing {
@@ -39,17 +40,8 @@ interface Listing {
   dodatnaMesta?: string[];
   createdAt: string;
   sellerId: string;
-  /**
-   * `null` kad posmatrač pseudonim ne sme da vidi: dete sa roditeljem oglase vidi
-   * bez pseudonima oglašivača, osim oglasa svojih prijatelja (Pravilnik o učešću
-   * dece čl. 5 st. 1 t. 2). Odluku donosi server.
-   */
-  sellerPseudonim: string | null;
-  /** Oglašivač je prijatelj posmatrača-deteta (deca čl. 32) — dete sa roditeljem mu piše. */
-  sellerPrijatelj?: boolean;
+  sellerPseudonim: string;
   sellerVerified: boolean;
-  /** Oglašivač je maloletan korisnik — pečat i objašnjenje su drugi (deca čl. 19, 24). */
-  sellerMaloletan: boolean;
   /** Oglas u ime odobrenog gazdinstva (Pravilnik o gazdinstvima čl. 18 st. 2). */
   domace?: boolean;
 }
@@ -70,21 +62,6 @@ interface Props {
   prijavljen?: boolean;
   /** Korisnik već ima bar jedan oglas — traka „Postavi svoj prvi oglas" se ne prikazuje. */
   imaOglas?: boolean;
-  /** Posmatrač je maloletan — dugme na kartici bira se po dečjim pravilima. */
-  posmatracMaloletan?: boolean;
-  /** Posmatrač je dete sa roditeljem — piše samo prijateljima (deca čl. 5 st. 1 t. 2). */
-  deteSaRoditeljem?: boolean;
-  /**
-   * Dete Kola sme da piše drugoj deci (deca čl. 22). Dete sa roditeljem piše samo
-   * prijateljima (`sellerPrijatelj`), dete na čekanju nikome.
-   *
-   * 🔴 Dugme se NE bira po `isVerified`: maloletni nalog je trajno neverifikovan
-   * (deca čl. 29 st. 2), pa je detetu na svakoj kartici stajao poziv da postavi svoj oglas
-   * umesto dugmeta „Kontaktiraj" — iako mu ruta razgovor dozvoljava.
-   */
-  detePise?: boolean;
-  /** Prekidač iz deca čl. 20 st. 2 — bez njega dete ne piše punoletnim članovima. */
-  deteSmeSaOdraslima?: boolean;
   // Predizabrane kategorije iz URL-a (?kat=slug1,slug2) — validirane na serveru.
   initialKat?: string[];
   // Kategorije koje ulogovani korisnik prati (za čip „Samo praćene").
@@ -102,10 +79,6 @@ export default function PijacaKlijent({
   isVerified,
   prijavljen = true,
   imaOglas = false,
-  posmatracMaloletan = false,
-  detePise = false,
-  deteSaRoditeljem = false,
-  deteSmeSaOdraslima = false,
   initialKat = [],
   pracene = [],
   mojaLokacija = null,
@@ -146,6 +119,33 @@ export default function PijacaKlijent({
       setUcitavaJos(false);
     }
   }, [listings, ucitavaJos, gazdinstvoId, oglasivacId, router]);
+  // Pretraga među svim oglasima (186): dok nisu učitane sve strane, server traži i u
+  // ostalima, a nađeni oglasi se dopisuju na spisak (isti upit, `ucitajOglasePijace`).
+  const trazeno = useRef(new Set<string>());
+  const [trazi, setTrazi] = useState(false);
+  const pretragaNaServeru = useCallback(async (q: string) => {
+    const kljuc = q.toLowerCase();
+    if (trazeno.current.has(kljuc)) return;
+    trazeno.current.add(kljuc);
+    setTrazi(true);
+    try {
+      const upit = new URLSearchParams({ q });
+      if (gazdinstvoId) upit.set("gazdinstvo", gazdinstvoId);
+      if (oglasivacId) upit.set("oglasivac", oglasivacId);
+      const res = await fetch(`/api/pijaca/jos?${upit}`);
+      if (!res.ok) throw new Error();
+      const data: { oglasi: Listing[] } = await res.json();
+      setListings((pre) => {
+        const vec = new Set(pre.map((l) => l.id));
+        return [...pre, ...data.oglasi.filter((l) => !vec.has(l.id))];
+      });
+    } catch {
+      trazeno.current.delete(kljuc);
+    } finally {
+      setTrazi(false);
+    }
+  }, [gazdinstvoId, oglasivacId]);
+
   // Filteri žive u adresi (vidi `useStanjeUAdresi`): „nazad" sa oglasa vraća
   // isti izbor — tab, pretragu, sort, cenu i mesta — a ne celu Pijacu iznova.
   const [tipIzAdrese, postaviTip] = useStanjeUAdresi("tip", "PONUDA");
@@ -153,6 +153,12 @@ export default function PijacaKlijent({
   const setTipPrikaza = (v: "PONUDA" | "POTRAZNJA") => postaviTip(v);
   const [selektovaneKat, setSelektovaneKat] = useState<string[]>(initialKat);
   const [pretraga, setPretraga] = useStanjeUAdresi("q");
+  useEffect(() => {
+    const q = (pretraga ?? "").trim();
+    if (!imaJos || q.length < 2) return;
+    const tajmer = setTimeout(() => void pretragaNaServeru(q), 350);
+    return () => clearTimeout(tajmer);
+  }, [pretraga, imaJos, pretragaNaServeru]);
   const [sort, setSort] = useStanjeUAdresi("sort", "novo");
   const [minCena, setMinCena] = useStanjeUAdresi("od");
   const [maxCena, setMaxCena] = useStanjeUAdresi("do");
@@ -265,7 +271,12 @@ export default function PijacaKlijent({
         if (jePotraznja ? l.tip !== "POTRAZNJA" : l.tip === "POTRAZNJA") return false;
         // Multi-select kategorije, OR logika: prazan izbor = sve kategorije.
         if (selektovaneKat.length > 0 && !selektovaneKat.includes(l.category)) return false;
-        if (pretraga && !l.title.toLowerCase().includes(pretraga.toLowerCase())) return false;
+        // Naslov, opis i mesto, kao i pretraga na serveru (186).
+        if (pretraga) {
+          const q = pretraga.toLowerCase();
+          const uOglasu = [l.title, l.description, l.location ?? ""].some((x) => x.toLowerCase().includes(q));
+          if (!uOglasu) return false;
+        }
         // „Po dogovoru" (price = null) ne ulazi u numerički filter cene. Filter cene i
         // sortiranje po ceni važe samo za ponudu: kod potražnje su sakriveni, pa ne
         // smeju ni da deluju (potražnja od 29.11.2026 nosi iznos).
@@ -296,6 +307,9 @@ export default function PijacaKlijent({
     setKontaktLoadingId(oglasId);
     router.push(`/pijaca/${oglasId}?${PISI_PARAM}=1`);
   }, [router]);
+
+  // Pretraga je već pitala server, pa prazan spisak znači da takvog oglasa nema.
+  const pretragaSaServera = (pretraga ?? "").trim().length >= 2;
 
   const brojAktivnihFiltera =
     (samoDomace ? 1 : 0) + (lokacijeIzabrane.length > 0 ? 1 : 0) + (minCena || maxCena ? 1 : 0) + (sort !== "novo" ? 1 : 0);
@@ -338,18 +352,30 @@ export default function PijacaKlijent({
             iznad (src/app/pijaca/page.tsx); ista rečenica se ovde ne ponavlja. */}
       </div>
 
-      {/* Prekidač: Ponude | Potražnja + dugme-strelica koje otvara/zatvara kategorije */}
-      <div className="flex items-center gap-2">
+      {/* Kontrole iznad oglasa (185, 20.12.2026): prekidač celom širinom, ispod u jednom
+          redu pretraga i dugmad „Kategorije" i „Filteri"; ono što se otvori stoji odmah ispod.
+          Ranije su bile u tri reda, sa pretragom na kraju i kategorijama uz prekidač. */}
+      <div className="space-y-3">
         <Segmenti
           oznaka={t("naslov")}
           vrednost={tipPrikaza}
-          onPromena={setTipPrikaza}
+          // Vaučeri su treća kartica Pijace (119); vode na svoju stranu, koja nosi iste kartice.
+          onPromena={(v: "PONUDA" | "POTRAZNJA" | "VAUCERI") => (v === "VAUCERI" ? router.push(prijavljen ? "/vauceri" : "/pijaca/vauceri") : setTipPrikaza(v))}
           opcije={[
             { vrednost: "PONUDA" as const, oznaka: <>{t("tab_ponude")} <span className="font-normal">({ukupnoPonuda})</span></> },
             { vrednost: "POTRAZNJA" as const, oznaka: <>{t("tab_potraznja")} <span className="font-normal">({ukupnoPotraznja})</span></> },
+            { vrednost: "VAUCERI" as const, oznaka: t("tab_vauceri") },
           ]}
         />
-
+        <div className="flex items-center gap-2">
+          <input
+            type="search"
+            placeholder={t("pretrazi_placeholder")}
+            aria-label={t("pretrazi_placeholder")}
+            value={pretraga}
+            onChange={(e) => setPretraga(e.target.value)}
+            className={KLASE_UNOSA + " min-w-0 flex-1"}
+          />
         {/* Strelica na dole — otvara/zatvara čipove kategorija. Kad je blok
             zatvoren a filter aktivan, dugme ostaje zeleno sa brojem izabranih. */}
         <button
@@ -375,6 +401,15 @@ export default function PijacaKlijent({
             <polyline points="6 9 12 15 18 9" />
           </svg>
         </button>
+          <button
+            type="button"
+            onClick={() => setFilteriOtvoreni((v) => !v)}
+            aria-expanded={filteriOtvoreni}
+            className={`${klaseFiltera(brojAktivnihFiltera > 0)} sm:hidden justify-center`}
+          >
+            {t("filteri")}{brojAktivnihFiltera > 0 ? ` (${brojAktivnihFiltera})` : ""}
+          </button>
+        </div>
       </div>
 
       {/* Čip filter kategorija — sklopiv blok ispod tabova, iznad grida.
@@ -396,19 +431,7 @@ export default function PijacaKlijent({
         />
       )}
 
-      {/* Filteri: levo padajuci meniji (cena + sortiranje), desno pretraga (pola sirine) */}
-      <div className="space-y-3">
-        <div className="flex flex-col sm:flex-row sm:items-center gap-3">
-          {/* Telefon: jedno dugme otvara filtere (pre prvog oglasa trošili su ~230 px). */}
-          <button
-            type="button"
-            onClick={() => setFilteriOtvoreni((v) => !v)}
-            aria-expanded={filteriOtvoreni}
-            className={`${klaseFiltera(brojAktivnihFiltera > 0)} sm:hidden justify-center`}
-          >
-            {t("filteri")}{brojAktivnihFiltera > 0 ? ` (${brojAktivnihFiltera})` : ""}
-          </button>
-          {/* LEVO — padajuci meniji */}
+      {/* Filteri: na telefonu ih otvara dugme „Filteri", na većem ekranu stoje u redu. */}
           <div className={`${filteriOtvoreni ? "flex" : "hidden"} sm:flex gap-2 flex-wrap items-center`}>
             {!jePotraznja && (
               <Filter ukljucen={samoDomace} onClick={() => setSamoDomace((v) => !v)}>
@@ -468,7 +491,9 @@ export default function PijacaKlijent({
 
             {/* Cena — dropdown sa min/max. Filter cene ostaje samo za ponudu, pa se kod potražnje sakriva. */}
             {!jePotraznja && (
-            <div className="relative">
+            // Na telefonu se polja otvaraju u redu ispod, celom širinom; kao plutajući
+            // prozor izlazila su van ekrana (187, primedba vlasnika 20.12.2026).
+            <div className={`relative ${showCena ? "w-full sm:w-auto" : ""}`}>
               <button
                 type="button"
                 onClick={() => setShowCena((v) => !v)}
@@ -479,25 +504,27 @@ export default function PijacaKlijent({
                 {minCena || maxCena ? ` (${minCena || "0"}–${maxCena || "∞"})` : ""}
               </button>
               {showCena && (
-                <div className="absolute z-20 left-0 mt-1 bg-kolo-surface rounded-kontrola border border-kolo-border shadow-lg p-3 flex items-center gap-2">
+                <div className="mt-2 flex items-center gap-2 rounded-kontrola border border-kolo-border bg-kolo-surface p-3 sm:absolute sm:left-0 sm:z-20 sm:mt-1 sm:shadow-lg">
                   <input
                     type="number"
+                    inputMode="numeric"
                     min={0}
                     placeholder={t("min_poen")}
                     aria-label={t("min_poen")}
                     value={minCena}
                     onChange={(e) => setMinCena(e.target.value)}
-                    className="w-24 min-h-10 px-3 rounded-kontrola border border-kolo-border bg-kolo-surface text-sm outline-none focus:border-kolo-green-700 transition-colors"
+                    className={`${KLASE_UNOSA} min-w-0 flex-1 sm:w-28 sm:flex-none`}
                   />
                   <span className="text-kolo-muted text-xs" aria-hidden="true">—</span>
                   <input
                     type="number"
+                    inputMode="numeric"
                     min={0}
                     placeholder={t("max_poen")}
                     aria-label={t("max_poen")}
                     value={maxCena}
                     onChange={(e) => setMaxCena(e.target.value)}
-                    className="w-24 min-h-10 px-3 rounded-kontrola border border-kolo-border bg-kolo-surface text-sm outline-none focus:border-kolo-green-700 transition-colors"
+                    className={`${KLASE_UNOSA} min-w-0 flex-1 sm:w-28 sm:flex-none`}
                   />
                   {(minCena || maxCena) && (
                     <button type="button" onClick={() => { setMinCena(""); setMaxCena(""); }} className="inline-flex size-10 items-center justify-center text-sm text-kolo-muted hover:text-kolo-text">
@@ -540,20 +567,10 @@ export default function PijacaKlijent({
             )}
           </div>
 
-          {/* DESNO — pretraga (pola sirine, pomerena desno) */}
-          <input
-            type="text"
-            placeholder={t("pretrazi_placeholder")}
-            aria-label={t("pretrazi_placeholder")}
-            value={pretraga}
-            onChange={(e) => setPretraga(e.target.value)}
-            className={KLASE_UNOSA + " sm:w-1/2 sm:ml-auto"}
-          />
-        </div>
-      </div>
-
       {/* Lista oglasa */}
-      {filtrirani.length === 0 ? (
+      {filtrirani.length === 0 && trazi ? (
+        <Ucitavanje className="py-12 text-center" />
+      ) : filtrirani.length === 0 ? (
         <div className={klaseKartice({ padding: "md" })}>
           <PraznoStanje
             ikona={
@@ -564,14 +581,14 @@ export default function PijacaKlijent({
             naslov={
               // Dok server ima još oglasa, prazan izbor ne sme da kaže „još nema
               // potražnje": stariji oglasi postoje, samo nisu učitani.
-              imaJos
+              imaJos && !pretragaSaServera
                 ? t("nema_ucitanih_naslov")
                 : (jePotraznja ? brojPotraznja : brojPonuda) === 0
                   ? t(jePotraznja ? "nema_potraznja_naslov" : "nema_oglasa_naslov")
                   : t("nema_rezultata_naslov")
             }
             opis={
-              imaJos
+              imaJos && !pretragaSaServera
                 ? t("nema_ucitanih_opis")
                 : (jePotraznja ? brojPotraznja : brojPonuda) === 0
                   ? t(jePotraznja ? "nema_potraznja_opis" : "nema_oglasa_opis")
@@ -587,10 +604,6 @@ export default function PijacaKlijent({
               oglas={l}
               isVerified={isVerified}
               prijavljen={prijavljen}
-              posmatracMaloletan={posmatracMaloletan}
-              detePise={detePise}
-              deteSaRoditeljem={deteSaRoditeljem}
-              deteSmeSaOdraslima={deteSmeSaOdraslima}
               kontaktLoading={kontaktLoadingId === l.id}
               onKontakt={handleKontakt}
               t={t}
@@ -640,10 +653,6 @@ const OglasKartica = memo(function OglasKartica({
   oglas,
   isVerified,
   prijavljen,
-  posmatracMaloletan,
-  detePise,
-  deteSaRoditeljem,
-  deteSmeSaOdraslima,
   kontaktLoading,
   onKontakt,
   t,
@@ -653,10 +662,6 @@ const OglasKartica = memo(function OglasKartica({
   oglas: Listing;
   isVerified: boolean;
   prijavljen: boolean;
-  posmatracMaloletan: boolean;
-  detePise: boolean;
-  deteSaRoditeljem: boolean;
-  deteSmeSaOdraslima: boolean;
   kontaktLoading: boolean;
   onKontakt: (oglasId: string) => void;
   t: TFunction;
@@ -693,22 +698,14 @@ const OglasKartica = memo(function OglasKartica({
         </span>
         {/* Pečat da oglašivač nije verifikovan (Uslovi čl. 18 st. 2).
             Vide ga svi kojima je vidljiv i oglas, uključujući neprijavljene.
-            Ranije je stajao kao sitan tekst uz pseudonim i lako se previđao.
-
-            🔴 Dete dobija SVOJ pečat, ne „bez potvrde". Maloletni nalog jeste
-            neverifikovan i uvek će biti — u lanac potvrda ne sme da uđe (deca čl. 29 st. 2) —
-            pa bi mu „bez potvrde" saopštavalo nešto što se nikad neće promeniti,
-            i to rečju koja opisuje novog odraslog člana. Ono što sagovorniku
-            zaista treba je da je sa druge strane dete. */}
+            Ranije je stajao kao sitan tekst uz pseudonim i lako se previđao. */}
         {/* Pečati se slažu jedan ispod drugog u gornjem desnom uglu. Oznaka
             DOMAĆE je pečat iste vrste kao „bez potvrde", samo zelen (odluka
             vlasnika 20.10.2026) — oglas u ime gazdinstva koje je pristupilo
             sistemu. Fondacija je ne jemči (Uslovi čl. 20 st. 2): ne kaže ništa o
             kvalitetu ni poreklu robe, samo da oglas stoji u ime gazdinstva. */}
         <div className="absolute top-2 right-2 flex flex-col items-end gap-1.5">
-          {oglas.sellerMaloletan ? (
-            <Pecat ton="zeleni">{t("oznaka_dete")}</Pecat>
-          ) : !oglas.sellerVerified ? (
+          {!oglas.sellerVerified ? (
             // Oznaka mora da ostane (Uslovi čl. 18 st. 2), ali kao miran natpis, ne zlatni
             // pečat: simulirani korisnici su je čitali kao „žig nepoverenja" (29.11.2026).
             <span className="rounded-kontrola border border-kolo-border bg-kolo-surface/95 px-2 py-0.5 text-xs font-medium text-kolo-muted">
@@ -765,50 +762,25 @@ const OglasKartica = memo(function OglasKartica({
 
         <div className="flex justify-between items-center gap-2 mt-auto pt-2 border-t border-kolo-border">
           <span className="text-xs text-kolo-muted truncate min-w-0">
-            {oglas.sellerPseudonim !== null ? (
-              <Pseudonim>{oglas.sellerPseudonim}</Pseudonim>
-            ) : (
-              <span>{t("oglasivac_skriven")}</span>
-            )}
+            <Pseudonim>{oglas.sellerPseudonim}</Pseudonim>
             {oglas.location && <span className="ml-1">· {mestaOglasa(oglas).join(", ")}</span>}
             {udaljenost != null && (
               // Isto mesto ne piše „~0 km", nego „u tvom mestu".
               <span className="ml-1 text-kolo-green-700 font-medium">· {udaljenost === 0 ? t("u_tvom_mestu") : `~${udaljenost} km`}</span>
             )}
           </span>
-          {/* Dete piše drugom detetu bezuslovno (deca čl. 22), a punoletnom članu samo
-              uz roditeljski prekidač. Oglas punoletnog mu se ionako ne prikazuje
-              dok prekidač stoji isključen, pa je uslov ovde druga brana, ne prva. */}
-          {(posmatracMaloletan
-            ? detePise
-              ? oglas.sellerMaloletan || deteSmeSaOdraslima
-              : deteSaRoditeljem && !!oglas.sellerPrijatelj
-            // Korisnik prvi piše oglašivaču povodom oglasa, do dnevnog broja novih
-            // razgovora (Uslovi čl. 14) — kartica prati detalj oglasa (odluka
-            // vlasnika 22.10.2026). Granicu drži server (`/api/poruke`).
-            : prijavljen) ? (
+          {/* Korisnik prvi piše oglašivaču povodom oglasa, do dnevnog broja novih
+              razgovora (Uslovi čl. 14) — kartica prati detalj oglasa (odluka
+              vlasnika 22.10.2026). Granicu drži server (`/api/poruke`). */}
+          {prijavljen ? (
             <button
               type="button"
               onClick={() => onKontakt(oglas.id)}
               disabled={kontaktLoading}
-              className={`shrink-0 font-semibold text-white transition-colors disabled:opacity-60 ${
-                posmatracMaloletan
-                  ? "meta-dete rounded-full bg-deca-korala-600 px-4 text-sm hover:opacity-90"
-                  : "min-h-10 rounded-kontrola bg-kolo-green-700 px-4 text-sm hover:bg-kolo-green-800"
-              }`}
+              className="shrink-0 min-h-10 rounded-kontrola bg-kolo-green-700 px-4 text-sm font-semibold text-white transition-colors hover:bg-kolo-green-800 disabled:opacity-60"
             >
               {kontaktLoading ? "..." : oglas.tip === "POTRAZNJA" ? t("javi_se") : t("kontaktiraj")}
             </button>
-          ) : posmatracMaloletan ? (
-            /* Detetu se NIKAD ne nudi potvrda kao izlaz — u lanac potvrda ne ulazi
-               (deca čl. 29 st. 2). Ostaje istinit razlog, bez dugmeta koje ne vodi nikuda. */
-            <span className="shrink-0 text-sm text-kolo-muted">
-              {detePise
-                ? t("dete_odrasli_kratko")
-                : deteSaRoditeljem
-                  ? t("dete_samo_prijatelji_kratko")
-                  : t("dete_ceka_kratko")}
-            </span>
           ) : (
             /* Neverifikovanom se više ne nudi verifikacija kao prvi korak: gost
                nema ni nalog, a prijavljenom je najbliži potez sopstveni oglas —

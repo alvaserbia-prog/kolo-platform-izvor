@@ -47,6 +47,8 @@ export const OG_LOCALE: Record<string, string> = {
   hu: "hu_HU",
   ru: "ru_RU",
   hr: "hr_HR",
+  bs: "bs_BA",
+  sk: "sk_SK",
 };
 
 /**

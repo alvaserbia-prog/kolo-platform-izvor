@@ -33,21 +33,17 @@ export interface MeData {
   dnevniBrojevi: DnevniBrojevi | null;
   nadzorBroj: number;
   politikaPotrebno: boolean;
-  /** Maloletni korisnik (Modul Deca) — navigacija je kraća. */
-  maloletan?: boolean;
   /** Ima upisano ZRNO (i zamrznuto) — meni korisniku tada nudi ZRNO. */
   imaZrno?: boolean;
-  /**
-   * Stanje naloga maloletnog korisnika (Modul Deca, čl. 4c). `null` kod punoletnog.
-   * Zamenilo je raniji `mirovanje` — nije više dva stanja nego tri, i „na čekanju"
-   * i „povezano" nose različita ograničenja.
-   */
-  stanjeDeteta?: "NA_CEKANJU" | "POVEZANO" | "AKTIVNO" | null;
   /**
    * Delovi sistema koji nalogu nisu otvoreni jer lice živi u državi kojoj je sistem
    * otvoren samo delom (Pravilnik čl. 53 st. 4). Za lice koje živi u Srbiji prazno.
    */
   zatvoreniDelovi?: DeoSistema[];
+  /** Javio se za Tim Kola ili volontira u njemu (nije PRESTAO): meni piše „Tim Kola" umesto „Uđi u Tim". */
+  uTimu?: boolean;
+  /** Ima upis pokrovitelja: meni profila nudi „Moje firme" (177). */
+  imaFirmu?: boolean;
   /** Država po mestu sa naloga (čl. 53 st. 5): RS, BA ili OSTALE. */
   drzava?: Drzava;
 }

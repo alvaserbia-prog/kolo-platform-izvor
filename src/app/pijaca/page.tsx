@@ -6,7 +6,6 @@ import { prisma } from "@/lib/prisma";
 import { pageMetadata } from "@/lib/seo";
 import { parsirajKatParam } from "@/lib/kategorije";
 import PijacaKlijent from "@/app/(app)/pijaca/PijacaKlijent";
-import { smeSaOdraslima, ucitajUcesnika } from "@/lib/protokol/deca";
 import { odobrenoGazdinstvo, ucitajOglasePijace, vidljivOglasivac } from "@/lib/pijaca-spisak";
 import Link from "next/link";
 import Dugme from "@/components/ui/Dugme";
@@ -49,19 +48,12 @@ export default async function PijacaPage({
     : null;
   const pracene = korisnik?.praceneKategorije.map((p) => p.category) ?? [];
 
-  // Vidljivost oglasa maloletnog korisnika (Pravilnik o učešću dece čl. 24).
-  //
-  // 🔴 Filter mora da stoji na serveru, a ne samo u `GET /api/pijaca`: `PijacaKlijent`
-  // spisak dobija kroz props i dalje filtrira samo u pretraživaču. Prva strana i
-  // „Pokaži još" (`GET /api/pijaca/jos`) idu kroz isti upit, `ucitajOglasePijace`.
-  const posmatrac = session ? await ucitajUcesnika(session.user.id) : null;
-
+  // Prva strana i „Pokaži još" (`GET /api/pijaca/jos`) idu kroz isti upit, `ucitajOglasePijace`.
   // Oglasi jednog korisnika (?oglasivac=<pseudonim ili id>) — veza „Pogledaj sve oglase
   // ovog korisnika" sa profila (09.12.2026). Proveru (`vidljivOglasivac`) deli sa „Pokaži još".
-  const oglasivacFilter = gazdinstvoFilter ? null : await vidljivOglasivac(oglasivacParam, posmatrac);
+  const oglasivacFilter = gazdinstvoFilter ? null : await vidljivOglasivac(oglasivacParam);
 
   const { oglasi, imaJos, ukupno } = await ucitajOglasePijace({
-    posmatrac,
     gazdinstvoId: gazdinstvoFilter?.id ?? null,
     oglasivacId: oglasivacFilter?.id ?? null,
   });
@@ -73,9 +65,6 @@ export default async function PijacaPage({
     session && !isVerified
       ? (await prisma.marketplaceListing.count({ where: { sellerId: session.user.id } })) > 0
       : true;
-
-  // Dete sa roditeljem piše samo prijateljima (Pravilnik o učešću dece čl. 5 st. 1 t. 2).
-  const deteSaRoditeljem = !!posmatrac?.maloletan && posmatrac.stanje === "POVEZANO";
 
   return (
     <Stranica sirina="siroka">
@@ -117,16 +106,6 @@ export default async function PijacaPage({
         isVerified={isVerified}
         prijavljen={!!session?.user}
         imaOglas={imaOglas}
-        posmatracMaloletan={posmatrac?.maloletan ?? false}
-        // Dete Kola piše po deca čl. 22; dete sa roditeljem samo prijateljima.
-        detePise={!!posmatrac?.maloletan && posmatrac.stanje === "AKTIVNO"}
-        deteSaRoditeljem={deteSaRoditeljem}
-        deteSmeSaOdraslima={
-          // 🔴 Uz prekidač ide i uzrasna granica (deca čl. 22 st. 4): do 15 dete sa
-          // punoletnima ne komunicira, pa mu se dugme „Kontaktiraj" na tuđem
-          // oglasu ne sme nuditi ni kad je prekidač uključen.
-          !!posmatrac && smeSaOdraslima(posmatrac) && posmatrac.dozvolaOdrasli
-        }
         initialKat={initialKat}
         pracene={pracene}
         mojaLokacija={korisnik?.location ?? null}

@@ -13,15 +13,15 @@ import { listaBiltena, kategorijeStips, pronadjiNoveBiltene } from "@/lib/protok
  */
 export async function GET() {
   const session = await getServerSession(authOptions);
-  if (!session || !jeAdmin(session.user)) return await greska("Pristup odbijen.", 403);
+  if (!session || !jeAdmin(session.user)) return await greska("Nemaš pristup ovome.", 403);
   const [bilteni, kategorije] = await Promise.all([listaBiltena(), kategorijeStips()]);
   return NextResponse.json({ bilteni, kategorije });
 }
 
 export async function POST(req: NextRequest) {
   const session = await getServerSession(authOptions);
-  if (!session || !jeAdmin(session.user)) return await greska("Pristup odbijen.", 403);
+  if (!session || !jeAdmin(session.user)) return await greska("Nemaš pristup ovome.", 403);
   const body = (await req.json().catch(() => ({}))) as Record<string, unknown>;
-  if (body.akcija !== "pronadji") return await greska("Neispravan zahtev.", 400);
+  if (body.akcija !== "pronadji") return await greska("Zahtev nije ispravan. Pokušaj ponovo.", 400);
   return NextResponse.json({ ok: true, ...(await pronadjiNoveBiltene(new Date())) });
 }

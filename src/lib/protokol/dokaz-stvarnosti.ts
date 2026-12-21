@@ -22,8 +22,10 @@ export const POEN_VERIFIKOVANI = 1000; // čl. 19
 export const POEN_NADZORNIK = 500; // zatečeni upisi; od seta 4.7.5 nadzor ne nosi POEN (čl. 19 st. 8)
 // QR token TTL. Produžen sa 2 na 24 sata otkad je tabla jemstva ukinuta: dogovor
 // o verifikaciji se sada vodi kroz poruke povodom oglasa, pa dve osobe retko stoje
-// jedna pored druge u trenutku kad kod nastane.
-export const TOKEN_VAZI_SEKUNDI = 24 * 60 * 60;
+// jedna pored druge u trenutku kad kod nastane. Od 20.12.2026 (odluka vlasnika) 7 dana,
+// koliko i rok poziva: kandidat kod šalje Viberom ili ga izdiktira kad ga nazovu.
+// Pogađanje broja ograničavaju broj pokušaja i dnevni broj potvrda (`api/verifikacija`).
+export const TOKEN_VAZI_SEKUNDI = 7 * 24 * 60 * 60;
 // Čl. 29 (od v3.9.2): indeks stvarnosti početnih korisnika iznosi 100% od
 // uspostavljanja naloga i ne proizlazi iz lanca potvrda.
 export const POCETNI_INDEKS = 100;
@@ -83,9 +85,6 @@ export function podlezeNadzoru(u: {
  *    (otvoreno pitanje 2 specifikacije);
  *  - potvrda koju daje osnivač ili čuvar Kola: ne (čl. 22 st. 2);
  *  - potvrda koju daje član Kola koji nije čuvar: da (čl. 22 st. 1 t. 2).
- *
- * Isto pravilo važi za potvrdu postojanja deteta (deca čl. 13 st. 5; dokaz čl. 22 st. 1 t. 3)
- * sa izvorom `CLAN_KOLA`.
  */
 export function podlezeNadzoruPotvrda(
   davalacStatus: StatusUcesnika | null,
@@ -129,7 +128,7 @@ export function proveriLanacBezKruga(
   if (predciULanca(verifikatorId, graf).has(verifikovaniId)) {
     return {
       dozvoljeno: false,
-      razlog: "Ne možeš da potvrdiš nekoga ko je tebe uveo u lanac potvrda (čl. 28 Pravilnika o dokazu stvarnosti).",
+      razlog: "Ne možeš da potvrdiš onoga ko je tebe uveo u Kolo.",
     };
   }
   return { dozvoljeno: true };

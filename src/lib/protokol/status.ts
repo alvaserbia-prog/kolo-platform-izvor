@@ -3,7 +3,7 @@
  *
  * Kolone `verified`, `verifiedAt`, `indeksStvarnosti`, `potvrdjenAt` i
  * `tipKorisnika` su KEŠ izveden iz grafa: živi redovi `VerifikacionaVeza` i živi
- * redovi `PotvrdaClana`, uz `jeOsnivac`, `maloletan` i stanje ZRNA.
+ * redovi `PotvrdaClana`, uz `jeOsnivac` i stanje ZRNA.
  *
  * 🔴 Upisuje ih ISKLJUČIVO `preracunajStatusNaloga()` (izuzeci: migracija, seed,
  * skripta prelaza i `reset-korisnika.ts`). Brana: `__tests__/status-ucesnika-izvor.test.ts`.
@@ -18,11 +18,11 @@
 import { prisma } from "@/lib/prisma";
 import type { Prisma } from "@/generated/prisma/client";
 import { izracunajIndeks, zasticeniIndeks } from "./dokaz-stvarnosti";
+import { uskladiPozivniceSaStatusom } from "./pozivnica";
 import {
   statusUcesnika,
   prestaoStatus,
   jeCuvar,
-  jeDete,
   jePotvrdjen,
   jeVerifikovan,
   porukaStatusa,
@@ -35,12 +35,11 @@ type Tx = Prisma.TransactionClient;
 type Klijent = Tx | typeof prisma;
 
 /**
- * Prisma `select` dovoljan za `statusUcesnika` (bez stanja deteta). Nosi i
+ * Prisma `select` dovoljan za `statusUcesnika`. Nosi i
  * `status`/`deaktiviranAt`, jer isključen ili ugašen nalog nema status ni kad je
  * osnivač (`prestaoStatus`).
  */
 export const IZBOR_STATUSA = {
-  maloletan: true,
   jeOsnivac: true,
   verified: true,
   indeksStvarnosti: true,
@@ -51,7 +50,6 @@ export const IZBOR_STATUSA = {
 } as const;
 
 type ZapisStatusa = {
-  maloletan: boolean;
   jeOsnivac: boolean;
   verified: boolean;
   indeksStvarnosti: number;
@@ -61,28 +59,11 @@ type ZapisStatusa = {
   deaktiviranAt?: Date | null;
 };
 
-async function stanjeDetetaZa(userId: string) {
-  // Dinamički uvoz: `deca.ts` je veliki modul koji će i sam čitati status, pa se
-  // kružni uvoz izbegava na ovom mestu.
-  const { stanjeNaloga } = await import("./deca");
-  return stanjeNaloga(userId);
-}
-
-async function statusIzZapisa(userId: string, z: ZapisStatusa): Promise<StatusUcesnika> {
-  if (z.maloletan) {
-    return statusUcesnika({ ...z, stanjeDeteta: await stanjeDetetaZa(userId) });
-  }
-  return statusUcesnika(z);
-}
-
-/**
- * Status učesnika iz baze. Za maloletni nalog stanje se čita iz `deca.ts`
- * (`stanjeNaloga`). `null` kad nalog ne postoji.
- */
+/** Status učesnika iz baze. `null` kad nalog ne postoji. */
 export async function ucitajStatus(userId: string, db: Klijent = prisma): Promise<StatusUcesnika | null> {
-  const z = await db.user.findUnique({ where: { id: userId }, select: IZBOR_STATUSA });
+  const z: ZapisStatusa | null = await db.user.findUnique({ where: { id: userId }, select: IZBOR_STATUSA });
   if (!z) return null;
-  return statusIzZapisa(userId, z);
+  return statusUcesnika(z);
 }
 
 export type PromenaStatusa = {
@@ -100,7 +81,7 @@ export type PromenaStatusa = {
  *  - `potvrdjenAt`: postoji veza vrste POTVRDA ili uvođenje sa živom
  *    `PotvrdaClana`; osnivač uvek. Zadržava se zatečena vrednost, prva potvrda
  *    dobija `now()`, pad je briše;
- *  - `tipKorisnika`: NEVERIFIKOVAN ako nije verifikovan (i svako dete);
+ *  - `tipKorisnika`: NEVERIFIKOVAN ako nije verifikovan;
  *    NOSILAC_ZRNA ako je potvrđen i drži ZRNO (`slobodno + aktivno > 0`) ili je
  *    osnivač; inače REGULARNI. Gost Kola sa ZRNOM je zato REGULARNI.
  *
@@ -136,11 +117,10 @@ export async function preracunajStatusNaloga(tx: Tx, userId: string): Promise<Pr
     orderBy: { vremenskiZig: "asc" },
   });
 
-  const dete = u.maloletan;
   const prestao = prestaoStatus(u);
-  const osnivac = u.jeOsnivac && !dete && !prestao;
-  const verified = !dete && !prestao && (osnivac || veze.length > 0);
-  const indeks = dete || prestao ? 0 : zasticeniIndeks(osnivac, izracunajIndeks(veze.length));
+  const osnivac = u.jeOsnivac && !prestao;
+  const verified = !prestao && (osnivac || veze.length > 0);
+  const indeks = prestao ? 0 : zasticeniIndeks(osnivac, izracunajIndeks(veze.length));
   const potvrdjen =
     verified &&
     (osnivac || veze.some((v) => v.vrsta === "POTVRDA" || (v.vrsta === "UVODJENJE" && v.potvrdeClana.length > 0)));
@@ -167,13 +147,12 @@ export async function preracunajStatusNaloga(tx: Tx, userId: string): Promise<Pr
     await tx.user.update({ where: { id: userId }, data: novo });
   }
 
-  if (dete) {
-    // Keš ne određuje status deteta — pre i posle su isto stanje iz `deca.ts`.
-    const s = await statusIzZapisa(userId, u);
-    return { pre: s, posle: s };
-  }
+  // Pozivnica prati status (stavke 444–468): ko uđe u Kolo, njegova pozivnica je
+  // ispunila svrhu; ko nije u Kolu, njegove pozivnice prestaju.
+  await uskladiPozivniceSaStatusom(tx, userId, { uKolu: verified, prestao });
+
   // „pre" je status koji je keš do sada nosio — i kad je nalog u ISTOJ transakciji
-  // upravo isključen ili ugašen, da bi posledice (ZRNO, deca, gazdinstva) videle
+  // upravo isključen ili ugašen, da bi posledice (ZRNO, gazdinstva) videle
   // promenu. Osnivaču čiji je keš već ugašen „pre" je takođe bez statusa.
   const pre = !prestao
     ? statusUcesnika(u)
@@ -191,12 +170,12 @@ const OBAVESTENJE: Partial<Record<StatusUcesnika, { naslov: string; tekst: strin
   KORISNIK: {
     naslov: "Tvoj status je sada: korisnik",
     tekst:
-      "Tvoj nalog više nije ni uveden u Kolo ni potvrđen, pa si sada korisnik. Oglasi, prepis POEN-a i donacije ostaju ti dostupni; upisano ZRNO je zamrznuto. Član Kola koji te lično zna može da te potvrdi — pokaži mu svoj kod.",
+      "Tvoj nalog više nije ni uveden u Kolo ni potvrđen, pa si sada korisnik. Oglasi, prepis POENA i donacije ostaju ti dostupni; upisano ZRNO je zamrznuto. Član Kola koji te lično zna može da te potvrdi. Pokaži mu svoj kod.",
   },
   CLAN_BEZ_POTVRDE: {
     naslov: "Tvoj status je sada: gost Kola",
     tekst:
-      "Kao gost Kola ne možeš da potvrđuješ druge ni da glasaš. Ne vidiš ko želi da ga neko nazove, ne potvrđuješ postojanje deteta, ne daješ preporuku i ne aktiviraš ZRNO. Ništa se ne plaća. Onaj ko te uvede u Kolo ne dobija ništa dok ti sam ne doprineseš. Pripadnost Kolu nije članstvo u Fondaciji. Član Kola koji te lično zna može da te potvrdi — pokaži mu svoj kod.",
+      "Kao gost Kola ne možeš da potvrđuješ druge ni da glasaš. Ne vidiš ko želi da ga neko nazove, ne daješ preporuku i ne aktiviraš ZRNO. Ništa se ne plaća. Onaj ko te uvede u Kolo ne dobija ništa dok ti sam ne doprineseš. Pripadnost Kolu nije članstvo u Fondaciji. Član Kola koji te lično zna može da te potvrdi. Pokaži mu svoj kod.",
   },
   CLAN_KOLA: {
     naslov: "Tvoj status je sada: član Kola",
@@ -224,7 +203,6 @@ export type OpcijePosledica = {
  *  - aktivno ZRNO učesnika koji više nije čuvar ide u `OTKLJUCAJ` zahtev za danas,
  *    pa prelazi u slobodno na kraju perioda (Pravilnik čl. 23 st. 5, 29 st. 2;
  *    dokaz čl. 31 st. 3);
- *  - deca roditelja: `posleStatusaRoditelja` (deca čl. 6, 13 st. 1);
  *  - gazdinstva: `osveziPravaGazdinstvaPoStatusu` i `probajEvidentiratiGazdinstvo`;
  *  - obaveštenje samom učesniku (za gosta Kola sa obaveznim rečenicama, §4.3).
  */
@@ -234,7 +212,7 @@ export async function posledicePromeneStatusa(
   posle: StatusUcesnika,
   opcije: OpcijePosledica = {},
 ): Promise<void> {
-  if (pre === posle || jeDete(posle)) return;
+  if (pre === posle) return;
 
   // 1. ZRNO: ko nije čuvar, ne drži aktivno ZRNO.
   if (!jeCuvar(posle)) {
@@ -259,15 +237,7 @@ export async function posledicePromeneStatusa(
     }
   }
 
-  // 2. Deca roditelja.
-  try {
-    const { posleStatusaRoditelja } = await import("./deca-status");
-    await posleStatusaRoditelja(userId, pre, posle);
-  } catch (e) {
-    console.error("[status] posledice po decu nisu izvršene", userId, e);
-  }
-
-  // 3. Gazdinstva.
+  // 2. Gazdinstva.
   try {
     const { osveziPravaGazdinstvaPoStatusu } = await import("./gazdinstvo-status");
     await osveziPravaGazdinstvaPoStatusu(userId);
@@ -279,7 +249,7 @@ export async function posledicePromeneStatusa(
     console.error("[status] posledice po gazdinstvo nisu izvršene", userId, e);
   }
 
-  // 4. Obaveštenje učesniku.
+  // 3. Obaveštenje učesniku.
   if (opcije.obavestiUcesnika !== false) {
     const o = OBAVESTENJE[posle];
     if (o) {

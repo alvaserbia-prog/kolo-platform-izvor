@@ -87,18 +87,6 @@ export async function zabeleziDoprinos(
   // beleži, pa kanal ostaje slobodan za drugi oglas istog korisnika.
   if (!oglasNosiDoprinos(oglas).ok) return false;
 
-  // 🔴 Pravilnik o učešću dece, čl. 33 st. 1: kanali doprinosa sadržaju i doprinosa razmeni se na
-  // maloletne korisnike NE primenjuju. Bez ovoga bi prvi oglas svakog deteta emitovao
-  // 1.000 POEN, pa bi dečji nalozi pomerali opticaj — a preko njega osnivački korak
-  // od 24.000 POEN-a, koji se pali na svakih 100.000 POEN-a opticaja.
-  //
-  // Provera stoji OVDE, a ne na pozivnom mestu, da je nova ruta ne bi zaobišla.
-  const jeDete = await prisma.user.findUnique({
-    where: { id: userId },
-    select: { maloletan: true },
-  });
-  if (jeDete?.maloletan) return false;
-
   try {
     await prisma.doprinosSadrzaju.create({
       data: { userId, oglasId: oglas.id, iznos: IZNOS },
@@ -195,11 +183,11 @@ export async function odobriDoprinos(
   if (d.oglas?.alkoholnoPice)
     return {
       ok: false,
-      greska: "Oglasom se nudi alkoholno piće — doprinos za prvi oglas se ne evidentira (Uslovi čl. 22 st. 5).",
+      greska: "Oglasom se nudi alkoholno piće, pa se doprinos za prvi oglas ne zapisuje (Uslovi čl. 22 st. 5).",
     };
 
   const uspeh = await probajEvidentirati(d.userId, DoprinosOkidac.ODOBRENJE, adminId);
-  if (!uspeh) return { ok: false, greska: "Evidentiranje nije uspelo — pokušaj ponovo." };
+  if (!uspeh) return { ok: false, greska: "Zapis nije uspeo. Pokušaj ponovo." };
 
   await logAdminAkcija(adminId, "DOPRINOS_SADRZAJU_ODOBREN", d.userId, `${IZNOS} POEN`);
   return { ok: true };
@@ -221,7 +209,7 @@ export async function odbijDoprinos(
   razlog: string,
 ): Promise<{ ok: boolean; greska?: string }> {
   const tekst = razlog.trim();
-  if (!tekst) return { ok: false, greska: "Razlog je obavezan — šalje se korisniku." };
+  if (!tekst) return { ok: false, greska: "Razlog je obavezan, jer se šalje korisniku." };
 
   const d = await prisma.doprinosSadrzaju.findUnique({
     where: { id: doprinosId },
@@ -291,9 +279,6 @@ export async function oslobodiZaAlkoholnoPice(oglasId: string): Promise<string |
  * Oglašivač UVEK dobija obaveštenje o posebnim propisima: ako ih ne ispunjava, rizik je
  * njegov, a Fondacija ih ne proverava i u to ne ulazi. 🔴 Fondacija oznakom ne ocenjuje da
  * li ponuđač propise ispunjava — oznaka nije ni dozvola ni optužba.
- *
- * Oglas maloletnog korisnika se ne označava: alkoholno piće maloletnik ne nudi (Uslovi
- * čl. 23 st. 3), pa se takav oglas uklanja kroz moderaciju.
  */
 export async function oznaciAlkoholnoPiceOdFondacije(
   oglasId: string,
@@ -301,16 +286,11 @@ export async function oznaciAlkoholnoPiceOdFondacije(
 ): Promise<{ ok: boolean; greska?: string }> {
   const oglas = await prisma.marketplaceListing.findUnique({
     where: { id: oglasId },
-    select: { alkoholnoPice: true, tip: true, sellerId: true, seller: { select: { maloletan: true } } },
+    select: { alkoholnoPice: true, tip: true, sellerId: true },
   });
   if (!oglas) return { ok: false, greska: "Oglas nije pronađen." };
   if (oglas.tip !== "PONUDA") return { ok: false, greska: "Označava se samo ponuda." };
   if (oglas.alkoholnoPice) return { ok: false, greska: "Oglas je već označen kao alkoholno piće." };
-  if (oglas.seller.maloletan)
-    return {
-      ok: false,
-      greska: "Maloletni korisnik ne nudi alkoholna pića (Uslovi korišćenja, čl. 23) — oglas se uklanja.",
-    };
 
   await prisma.marketplaceListing.update({ where: { id: oglasId }, data: { alkoholnoPice: true } });
   const oslobodjen = await oslobodiZaAlkoholnoPice(oglasId);

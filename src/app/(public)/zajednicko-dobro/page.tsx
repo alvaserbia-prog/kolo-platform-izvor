@@ -1,5 +1,6 @@
 import { pageMetadata } from "@/lib/seo";
 import Kartica from "@/components/ui/Kartica";
+import { Link } from "@/i18n/navigation";
 import { getTranslations } from "next-intl/server";
 import type { Metadata } from "next";
 
@@ -47,34 +48,22 @@ export default async function ZajednickoDobroPage() {
           </a>
         </Kartica>
 
-        <Kartica as="section" padding="lg">
-          <h2 className="font-semibold text-kolo-text mb-2">{t("doprinosi_naslov")}</h2>
-          <p className="text-sm text-kolo-muted leading-relaxed">
-            {t("doprinosi_tekst")}
-          </p>
+        {/* Urednik smisla, stavke 72 i 73 (vlasnik 19.12.2026): kartica o doprinosima
+            je jedan red, a principi i granice su jedna rečenica o licencama i veza na
+            stranu „Temelji KOLA". */}
+        <p className="text-sm text-kolo-muted leading-relaxed">
           <a href="https://github.com/alvaserbia-prog/kolo-platform-izvor/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer"
-            className="text-sm font-medium text-kolo-green-700 hover:underline mt-2 inline-flex min-h-9 items-center">
-            {t("doprinosi_cta")} →
+            className="font-medium text-kolo-green-700 hover:underline">
+            {t("doprinosi_red")}
           </a>
-        </Kartica>
+        </p>
 
-        <Kartica as="section" padding="lg">
-          {/* Pravilnik 5.0 čl. 10: četiri principa pravne prirode i dve granice zajedničkog dobra. */}
-          <h2 className="font-semibold text-kolo-text mb-2">{t("principi_naslov")}</h2>
-          <p className="text-sm text-kolo-muted leading-relaxed mb-2">{t("principi_uvod")}</p>
-          <ul className="text-sm text-kolo-muted leading-relaxed space-y-2 list-disc pl-5">
-            <li><strong>{t("principi_1_naslov")}</strong> — {t("principi_1_opis")}</li>
-            <li><strong>{t("principi_2_naslov")}</strong> — {t("principi_2_opis")}</li>
-            <li><strong>{t("principi_3_naslov")}</strong> — {t("principi_3_opis")}</li>
-            <li><strong>{t("principi_4_naslov")}</strong> — {t("principi_4_opis")}</li>
-          </ul>
-          <h3 className="font-semibold text-kolo-text mt-4 mb-2">{t("granice_naslov")}</h3>
-          <ul className="text-sm text-kolo-muted leading-relaxed space-y-2 list-disc pl-5">
-            <li><strong>{t("granice_1_naslov")}</strong> — {t("granice_1_opis")}</li>
-            <li><strong>{t("granice_2_naslov")}</strong> — {t("granice_2_opis")}</li>
-          </ul>
-          <p className="text-sm text-kolo-muted leading-relaxed mt-3">{t("principi_napomena")}</p>
-        </Kartica>
+        <p className="text-base text-kolo-text leading-relaxed">
+          {t("licence_ne_menjaju")}{" "}
+          <Link href="/pravna-pozicija" className="font-semibold text-kolo-green-700 hover:text-kolo-green-900">
+            {t("temelji_veza")}
+          </Link>
+        </p>
       </div>
     </div>
   );

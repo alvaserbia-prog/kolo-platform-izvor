@@ -15,7 +15,7 @@ const SVI_TIPOVI: ProgramType[] = [
 export async function GET() {
   const session = await getServerSession(authOptions);
   if (!session || !jeAdmin(session.user))
-    return await greska("Pristup odbijen.", 403);
+    return await greska("Nemaš pristup ovome.", 403);
 
   const [programi, pendingEnrollments, poslednjeEmisije] = await Promise.all([
     prisma.protokolProgram.findMany(),

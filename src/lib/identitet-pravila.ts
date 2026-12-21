@@ -60,11 +60,8 @@ export function istoIme(a: string | null | undefined, b: string | null | undefin
  * Jedan nalog, jedno ime (čl. 31 st. 1 i 3): novo ime iz učešća menja nepotvrđeno
  * ime na profilu, a potvrđeno ne menja — ako se razlikuje, učešće se odbija, a
  * ispravka ide preko Fondacije uz nov dokument.
- *
- * `MALOLETAN` — za maloletni nalog se ime ne vodi (čl. 31 st. 7). Pozivaoci
- * proveravaju samo `RAZLIKUJE_SE`, pa za njih ovaj ishod znači „ništa nije upisano".
  */
-export type IshodUpisa = "UPISANO" | "ISTO" | "RAZLIKUJE_SE" | "MALOLETAN";
+export type IshodUpisa = "UPISANO" | "ISTO" | "RAZLIKUJE_SE";
 
 /**
  * `potvrdjeno` je ime samo ako ima oznaku „ime potvrđeno“; nepotvrđeno ime ne

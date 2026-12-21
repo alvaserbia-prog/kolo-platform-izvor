@@ -14,7 +14,6 @@ import PushObavestenja from "@/components/PushObavestenja";
 import { useTranslations, useLocale } from "next-intl";
 import OznakaStatusa, { type ZrnoPolozaj } from "@/components/OznakaStatusa";
 import type { StatusUcesnika } from "@/lib/status-ucesnika-pravila";
-import type { NaStaSeCeka } from "@/lib/deca-pravila";
 import { klaseDugmeta } from "@/components/ui/Dugme";
 import Obavestenje from "@/components/ui/Obavestenje";
 import { KLASE_UNOSA } from "@/components/ui/Polje";
@@ -24,6 +23,8 @@ import NaslovSekcije from "@/components/ui/NaslovSekcije";
 import Kartica from "@/components/ui/Kartica";
 import Fioka from "@/components/ui/Fioka";
 import Dugme from "@/components/ui/Dugme";
+import { deoJePoceo } from "@/lib/pocetak-delova-pravila";
+import EmailAdresa from "@/components/profil/EmailAdresa";
 
 const MAX_DISPLAY = 440;
 
@@ -56,27 +57,12 @@ interface ProfilProps {
   };
   praceneKategorije: string[];
   /**
-   * Maloletni nalog (Modul Deca).
-   *
-   * 🔴 Do 31.08.2026. je detetu renderovan CEO odrasli profil, a dečji odeljci su
-   * se samo dopisivali ispod njega. Sedmogodišnjak je tako na svom profilu imao
-   * polje Telefon sa klizačem vidljivosti, „Prigovor na odluku" sa listom vrsta
-   * odluka, GDPR eksport i crveno „Obriši nalog" iza jednog otkucanog pseudonima.
-   * Deca tog uzrasta pritiskaju crvena dugmad da vide šta rade.
-   */
-  maloletan?: boolean;
-  /** Stanje naloga deteta (deca čl. 5) — za odeljke koji zavise od preuzimanja naloga. */
-  stanjeDeteta?: "NA_CEKANJU" | "POVEZANO" | "AKTIVNO" | null;
-  /**
    * Status učesnika (set 4.8.2), izveden na serveru (`prikazStatusa`). Imenuje ga
-   * samo `OznakaStatusa`; kartica nosi obavezne rečenice gosta Kola, položaj
-   * ZRNA i, kod deteta, na šta se čeka.
+   * samo `OznakaStatusa`; kartica nosi obavezne rečenice gosta Kola i položaj
+   * ZRNA.
    */
   status?: StatusUcesnika | null;
-  naStaSeCeka?: NaStaSeCeka | null;
   zrno?: ZrnoPolozaj;
-  /** Odeljak „Moja deca" — renderuje ga server (`page.tsx`), stoji odmah ispod „Moji oglasi". */
-  mojaDeca?: React.ReactNode;
 }
 
 /** Predmeti prigovora i izjašnjenja koja se od korisnika traže (Uslovi čl. 40). */
@@ -89,7 +75,7 @@ type Predmeti = {
   }[];
 };
 
-export default function ProfilKlijent({ user, praceneKategorije, maloletan = false, stanjeDeteta = null, mojaDeca = null, status = null, naStaSeCeka = null, zrno = null }: ProfilProps) {
+export default function ProfilKlijent({ user, praceneKategorije, status = null, zrno = null }: ProfilProps) {
   const locale = useLocale();
   const t = useTranslations("profil");
   const tc = useTranslations("common");
@@ -98,15 +84,15 @@ export default function ProfilKlijent({ user, praceneKategorije, maloletan = fal
 
   const TIPOVI_ODLUKA = [
     { value: "RAZMENA", label: t("prigovor_tip_razmena") },
-    { value: "NABAVKA", label: t("prigovor_tip_nabavka") },
+    // Vrste prigovora za delove koji nisu počeli se ne nude (213).
+    ...(deoJePoceo("NABAVKE") ? [{ value: "NABAVKA", label: t("prigovor_tip_nabavka") }] : []),
     { value: "VAUCER", label: t("prigovor_tip_vaucer") },
     { value: "VERIFIKACIJA", label: t("prigovor_tip_verifikacija") },
     { value: "SUSPENZIJA", label: t("prigovor_tip_suspenzija") },
-    { value: "PROGRAM", label: t("prigovor_tip_program") },
+    ...(deoJePoceo("PROGRAMI") ? [{ value: "PROGRAM", label: t("prigovor_tip_program") }] : []),
     { value: "OGLAS", label: t("prigovor_tip_oglas") },
     { value: "PODACI", label: t("prigovor_tip_podaci") },
     // POTVRDA (poništenje potvrde zbog neaktivnosti) je ukinuta setom 4.8.2 i ne nudi se.
-    { value: "RODITELJSTVO", label: t("prigovor_tip_roditeljstvo") },
     { value: "GAZDINSTVO", label: t("prigovor_tip_gazdinstvo") },
     // Utvrđenje višestrukog naloga (Uslovi čl. 40 st. 2 t. 9; rok 15 dana, st. 4 t. 3).
     { value: "VISESTRUKI_NALOG", label: t("prigovor_tip_visestruki") },
@@ -377,8 +363,7 @@ export default function ProfilKlijent({ user, praceneKategorije, maloletan = fal
         fetch("/api/profil/podaci", {
           method: "PATCH",
           headers: { "Content-Type": "application/json" },
-          // Za maloletnog korisnika ime i prezime se ne vodi (Pravilnik čl. 31 st. 7).
-          body: JSON.stringify(maloletan ? { opis } : { punoIme, opis }),
+          body: JSON.stringify({ punoIme, opis }),
         }),
         fetch("/api/profil/lokacija", {
           method: "PATCH",
@@ -425,12 +410,11 @@ export default function ProfilKlijent({ user, praceneKategorije, maloletan = fal
   // Predmeti se učitavaju jednom, pri otvaranju profila: spisak je kratak (samo
   // ono što je u roku) i treba i obrascu i bloku sa izjašnjenjima.
   const ucitajPredmete = useCallback(() => {
-    if (maloletan) return;
     fetch("/api/prigovor/predmeti", { cache: "no-store" })
       .then((r) => (r.ok ? r.json() : null))
       .then((d) => { if (d) setPredmeti(d); })
       .catch(() => {});
-  }, [maloletan]);
+  }, []);
 
   useEffect(() => { ucitajPredmete(); }, [ucitajPredmete]);
 
@@ -491,22 +475,6 @@ export default function ProfilKlijent({ user, praceneKategorije, maloletan = fal
     return res.ok;
   }
 
-  // Dete čiji nalog čeka preuzimanje briše nalog samo (deca čl. 8 st. 3). Zaseban tok
-  // od `obrisiNalog`: tamo se nalog anonimizuje i ostaje, ovde nestaje.
-  const [deteBrisiOpen, setDeteBrisiOpen] = useState(false);
-  const [deteBrisiLoading, setDeteBrisiLoading] = useState(false);
-  const [deteBrisiError, setDeteBrisiError] = useState("");
-
-  async function obrisiDecjiNalog() {
-    setDeteBrisiError("");
-    setDeteBrisiLoading(true);
-    const res = await fetch("/api/deca/nalog", { method: "DELETE" });
-    const data = await res.json().catch(() => ({}));
-    setDeteBrisiLoading(false);
-    if (!res.ok) { setDeteBrisiError(data.error ?? t("dete_brisi_greska")); return; }
-    await signOut({ callbackUrl: "/" });
-  }
-
   async function obrisiNalog() {
     setBrisiError("");
     setBrisiLoading(true);
@@ -537,23 +505,11 @@ export default function ProfilKlijent({ user, praceneKategorije, maloletan = fal
     <div className="space-y-6">
       <NaslovStranice naslov={t("naslov")} />
 
-      {/* Status u jednom redu (odluka vlasnika 02.11.2026): korisniku „Korisnik ·
-          Kako da uđem u Kolo →", članu Kola, čuvaru i osnivaču naziv, rečenica i veza
-          na Potvrde. Puna kartica ostaje gde je pravilo traži: obavezne rečenice člana
-          bez potvrde (Pravilnik čl. 2, 28; dokaz stvarnosti čl. 6; Uslovi čl. 2),
-          zamrznuto ZRNO i kod deteta na šta se čeka (deca čl. 5 st. 4). */}
-      {status && (status === "KORISNIK" && zrno !== "ZAMRZNUTO" ? (
-        <Kartica padding="sm" className="flex flex-wrap items-center gap-x-3 gap-y-1">
-          <OznakaStatusa status={status} />
-          <Link href="/verifikacija" className="inline-flex min-h-10 items-center text-sm font-semibold text-kolo-green-700 hover:underline">
-            {tc("kako_u_kolo")} →
-          </Link>
-        </Kartica>
-      ) : status === "CLAN_KOLA" || status === "CUVAR_KOLA" || status === "OSNIVAC" ? (
-        <OznakaStatusa varijanta="kratko" status={status} />
-      ) : (
-        <OznakaStatusa varijanta="kartica" svoj status={status} naStaSeCeka={naStaSeCeka} zrno={zrno} vezaNazove />
-      ))}
+      {/* Kartica statusa na vrhu profila izlazi (206; odluka vlasnika 20.12.2026): status je
+          na strani Poznanstva, a obavezne rečenice gosta Kola u bloku „Vrste statusa" tamo. */}
+
+      {/* Tri celine (205): O meni, Podešavanja, Moja prava. */}
+      <NaslovSekcije varijanta="oznaka">{t("o_meni_oznaka")}</NaslovSekcije>
 
       {/* Osnovni podaci sa profilnom slikom u zaglavlju kartice. Slika je 112 px
           (bila je krug od 320 px u zasebnoj kartici i na telefonu je sama zauzimala
@@ -597,8 +553,7 @@ export default function ProfilKlijent({ user, praceneKategorije, maloletan = fal
               <dt className="text-kolo-muted">{t("pseudonim_label")}</dt>
               <dd className="font-medium text-kolo-text"><Pseudonim>{user.pseudonim}</Pseudonim></dd>
             </div>
-            {/* Status (set 4.8.2): jedan red, jedna komponenta. Dete se proverava
-                prvo (`statusUcesnika`), pa maloletan nalog nikad nije „korisnik". */}
+            {/* Status (set 4.8.2): jedan red, jedna komponenta. */}
             {status && (
               <div className="flex justify-between items-center">
                 <dt className="text-kolo-muted">{t("status_label")}</dt>
@@ -621,7 +576,7 @@ export default function ProfilKlijent({ user, praceneKategorije, maloletan = fal
                 <dd className="text-kolo-muted">{user.location}</dd>
               </div>
             )}
-            {user.telefon && !maloletan && (
+            {user.telefon && (
               <div className="flex justify-between">
                 <dt className="text-kolo-muted">{t("telefon_label")}</dt>
                 <dd className="text-kolo-muted">{user.telefon}</dd>
@@ -639,8 +594,7 @@ export default function ProfilKlijent({ user, praceneKategorije, maloletan = fal
       <Kartica padding="lg">
         <div className="mb-5"><NaslovSekcije opis={t("vidljivost_opis")}>{t("vidljivost_naslov")}</NaslovSekcije></div>
         <form onSubmit={sacuvajSve} className="space-y-4">
-          {/* Puno ime — maloletnom nalogu se ne nudi: ime se za njega ne vodi (Pravilnik čl. 31 st. 7) */}
-          {!maloletan && (
+          {/* Puno ime */}
           <div>
             <label htmlFor="polje2-profil-1" className="block text-sm text-kolo-muted mb-1.5">{t("puno_ime")} <span className="text-kolo-muted">({tc("opciono")})</span></label>
             <div className="flex items-center gap-3">
@@ -657,7 +611,6 @@ export default function ProfilKlijent({ user, praceneKategorije, maloletan = fal
             </div>
             {user.imePotvrdjeno && <p className="text-xs text-kolo-muted mt-1">{t("ime_potvrdjeno_opis")}</p>}
           </div>
-          )}
           {/* Opis / zanimanje */}
           <div>
             <label htmlFor="polje2-profil-2" className="block text-sm text-kolo-muted mb-1.5">{t("opis_zanimanje")} <span className="text-kolo-muted">({tc("opciono")})</span></label>
@@ -666,7 +619,7 @@ export default function ProfilKlijent({ user, praceneKategorije, maloletan = fal
                 type="text"
                 value={opis}
                 onChange={(e) => setOpis(e.target.value)}
-                placeholder={t(maloletan ? "opis_placeholder_dete" : "opis_placeholder")}
+                placeholder={t("opis_placeholder")}
                 maxLength={200}
                 className={KLASE_UNOSA + " flex-1 min-w-0"}
               />
@@ -683,10 +636,8 @@ export default function ProfilKlijent({ user, praceneKategorije, maloletan = fal
               {renderSwitch("prikaziLokaciju")}
             </div>
           </div>
-          {/* Telefon — maloletnom nalogu se ne nudi. Sistem dete pažljivo štiti od
-              kontakta nepoznatih odraslih, a onda mu je na profilu stajalo polje
-              kojim svoj broj može da objavi svakome kome je vidljiv. */}
-          <div className={maloletan ? "hidden" : ""}>
+          {/* Telefon */}
+          <div>
             <label htmlFor="polje2-profil-4" className="block text-sm text-kolo-muted mb-1.5">{t("telefon")} <span className="text-kolo-muted">({tc("opciono")})</span></label>
             <div className="flex items-center gap-3">
               <input id="polje2-profil-4"
@@ -795,8 +746,6 @@ export default function ProfilKlijent({ user, praceneKategorije, maloletan = fal
         </Link>
       </Kartica>
 
-      {mojaDeca}
-
       {/* Kategorije Pijace koje pratim — multi čipovi, optimistički upis na tap.
           Vizuelno identično filteru na Pijaci, bez brojača. */}
       <Kartica padding="lg">
@@ -813,6 +762,7 @@ export default function ProfilKlijent({ user, praceneKategorije, maloletan = fal
           prekidač za push na ovom uređaju, isti koji stoji u meniju zvonca. */}
       <Kartica padding="lg">
         <div className="mb-4"><NaslovSekcije opis={t("email_opis")}>{t("email_naslov")}</NaslovSekcije></div>
+        <EmailAdresa />
         <div className="flex justify-between items-center gap-4">
           <div>
             <p className="text-sm font-semibold text-kolo-text">{t("email_toggle")}</p>
@@ -891,11 +841,9 @@ export default function ProfilKlijent({ user, praceneKategorije, maloletan = fal
         </Kartica>
       </div>
 
-      {/* Podaci i privatnost — prigovor levo; desno prenosivost (gore) + gašenje (dole).
-          Detetu se ne prikazuje: prigovor Fondaciji, GDPR eksport i nepovratno
-          gašenje naloga nisu radnje sedmogodišnjaka. Prava po ZZPL-u time nisu
-          uskraćena — ostvaruje ih roditelj, koji za dete i odgovara (deca čl. 20 st. 4). */}
-      <div className={`grid grid-cols-1 md:grid-cols-2 gap-6 items-start ${maloletan ? "hidden" : ""}`}>
+      <NaslovSekcije varijanta="oznaka">{t("moja_prava_oznaka")}</NaslovSekcije>
+      {/* Podaci i privatnost — prigovor levo; desno prenosivost (gore) + gašenje (dole). */}
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
         {/* Prigovor na odluku — levo */}
         <Kartica padding="lg">
           {/* Izjašnjenje pre odluke (Uslovi čl. 40 st. 5) — stoji IZNAD obrasca
@@ -1030,43 +978,6 @@ export default function ProfilKlijent({ user, praceneKategorije, maloletan = fal
         </div>
       </div>
 
-      {/* Sopstveni izlaz deteta iz naloga koji čeka preuzimanje (deca čl. 8 st. 3).
-          Stoji IZVAN grida iznad, koji je detetu sakriven: prigovor, GDPR eksport
-          i anonimizacija punoletnog naloga nisu radnje sedmogodišnjaka, ali izlaz
-          iz obrade koja se u tom razdoblju vodi po legitimnom interesu jeste.
-          Po preuzimanju naloga blok nestaje — tada nalog briše roditelj. */}
-      {maloletan && stanjeDeteta === "NA_CEKANJU" && (
-        <Kartica ton="opasnost" padding="lg">
-          <div className="mb-4"><NaslovSekcije opis={t("dete_brisi_opis")}>{t("dete_brisi_naslov")}</NaslovSekcije></div>
-          {!deteBrisiOpen ? (
-            <Dugme varijanta="opasno" onClick={() => setDeteBrisiOpen(true)}>
-              {t("dete_brisi_dugme")}
-            </Dugme>
-          ) : (
-            <div className="space-y-3 border border-kolo-danger/30 rounded-kontrola p-4 bg-kolo-danger-light">
-              <p className="text-sm font-semibold text-kolo-danger">{t("dete_brisi_potvrda")}</p>
-              {deteBrisiError && (
-                <Obavestenje vrsta="greska">{deteBrisiError}</Obavestenje>
-              )}
-              <div className="flex gap-3">
-                <button
-                  onClick={() => { setDeteBrisiOpen(false); setDeteBrisiError(""); }}
-                  className={klaseDugmeta({ varijanta: "sekundarno" }) + " flex-1"}
-                >
-                  {t("odustani")}
-                </button>
-                <button
-                  onClick={obrisiDecjiNalog}
-                  disabled={deteBrisiLoading}
-                  className={klaseDugmeta({ varijanta: "opasno" }) + " flex-1"}
-                >
-                  {deteBrisiLoading ? t("brisem") : t("dete_brisi_potvrdi")}
-                </button>
-              </div>
-            </div>
-          )}
-        </Kartica>
-      )}
     </div>
   );
 }

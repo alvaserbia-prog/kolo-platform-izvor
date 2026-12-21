@@ -206,6 +206,8 @@ export default function OglasDetalj({
             <p className="text-xs text-kolo-muted mt-0.5">{t("predlozeni_tezina")}</p>
           </div>
         </div>
+        {/* Ispod brojeva (300): šta znači predloženi POEN. */}
+        <p className="text-xs text-kolo-muted">{t("predlozeni_objasnjenje")}</p>
 
         {oglas.brojCelina != null && oglas.opisCeline && (
           <div className="text-sm text-kolo-muted bg-kolo-bg rounded-kontrola p-3 space-y-1">
@@ -300,7 +302,7 @@ export default function OglasDetalj({
         {/* Akcije */}
         <div className="pt-1 space-y-3">
           {!isVerified && aktivan && (
-            <Obavestenje vrsta="upozorenje">{t("potreban_indeks")}</Obavestenje>
+            <Obavestenje vrsta="upozorenje">{t("potreban_indeks")}{" "}<Link href="/verifikacija" className="font-semibold text-kolo-green-700 hover:underline">{t("udji_u_kolo")} →</Link></Obavestenje>
           )}
           {isVerified && aktivan && !ziva && osnivacBezPrijave && (
             <Obavestenje vrsta="info">{t("osnivac_bez_prijave")}</Obavestenje>

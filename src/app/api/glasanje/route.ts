@@ -14,13 +14,14 @@ import {
 import { dohvatiFazuStatus } from "@/lib/protokol/faza-sistema";
 import { ucitajStatus } from "@/lib/protokol/status";
 import { smePodnetiPredlog, vidiPseudonimeGornjegKola } from "@/lib/gornje-kolo-pravila";
+import { proveriDaJeDeoPoceo } from "@/lib/protokol/pocetak-delova";
 
 // GET /api/glasanje — lista predloga. Predlozi, broj podrški i zbirovi su dostupni
 // korisnicima; pseudonime predlagača i onih koji su podržali vide samo učesnici
 // (Pravilnik o Gornjem Kolu čl. 9 st. 3, 10 st. 5, 19 st. 2).
 export async function GET() {
   const session = await getServerSession(authOptions);
-  if (!session) return await greska("Nije prijavljen.", 401);
+  if (!session) return await greska("Nisi prijavljen. Prijavi se ponovo.", 401);
 
   const status = await ucitajStatus(session.user.id);
   const predlozi = await dohvatiPredlogeZaPrikaz(session.user.id, vidiPseudonimeGornjegKola(status));
@@ -30,18 +31,21 @@ export async function GET() {
 // POST /api/glasanje — podnošenje predloga (Pravilnik o Gornjem Kolu čl. 9)
 export async function POST(req: NextRequest) {
   const session = await getServerSession(authOptions);
-  if (!session) return await greska("Nije prijavljen.", 401);
+  if (!session) return await greska("Nisi prijavljen. Prijavi se ponovo.", 401);
+  // Deo koji još nije počeo (Z1): radnju odbija server.
+  const nijePoceo = await proveriDaJeDeoPoceo("GORNJE_KOLO");
+  if (nijePoceo) return nijePoceo;
 
   // Gornje Kolo postoji tek u Fazi 2 (Pravilnik čl. 41–42; Gornje Kolo čl. 3)
   const faza = await dohvatiFazuStatus();
   if (faza.faza !== "FAZA_2")
-    return await greska("Gornje Kolo postoji tek u Fazi 2.", 403);
+    return await greska("Gornje Kolo još nije počelo.", 403);
 
   // Predlog podnosi svaki učesnik (Pravilnik čl. 43 st. 2; Gornje Kolo čl. 9 st. 1).
   // Status se čita iz baze.
   const status = await ucitajStatus(session.user.id);
   if (!status || !smePodnetiPredlog(status))
-    return await greska("Predlog podnosi učesnik: gost Kola, član Kola ili čuvar Kola.", 403);
+    return await greska("Predlog može da podnese ko je u Kolu.", 403);
 
   const body = await req.json();
   const title = (body.title ?? "").trim();

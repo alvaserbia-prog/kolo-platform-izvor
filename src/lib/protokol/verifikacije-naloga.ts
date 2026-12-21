@@ -2,7 +2,7 @@
  * Vađenje jednog naloga iz lanca potvrda — sa svim posledicama po druge ljude.
  *
  * Padaju SVE veze koje nalog dodiruje, i primljene i obavljene, i sve potvrde člana
- * bez potvrde koje je taj nalog dao ili primio (deca čl. 16 st. 1). POEN evidentiran
+ * bez potvrde koje je taj nalog dao ili primio. POEN evidentiran
  * povodom veza vraća se Protokolu (nikad ispod nule — Pravilnik čl. 17 st. 2), a status druge
  * strane se preračunava iz grafa (`preracunajStatusNaloga`, set 4.8.2). Isti
  * postupak kao pri prestanku statusa (Pravilnik čl. 33).
@@ -10,11 +10,11 @@
  * 🔴 Ovo NIJE utvrđenje lažne potvrde. Tamo se ceni po čoveku i vodi postupak iz
  * Glave IX dokaza stvarnosti (`lazna-verifikacija.ts`); ovde se nalog samo
  * uklanja iz grafa, bez ijednog utvrđenja o bilo čijem ponašanju. Zato ovu
- * funkciju zovu samo administrativne radnje nad celim nalogom — vraćanje naloga
- * na dan registracije i prevođenje naloga u maloletni.
+ * funkciju zove samo administrativna radnja nad celim nalogom — vraćanje naloga
+ * na dan registracije.
  */
 import { prisma } from "@/lib/prisma";
-import { PotvrdaPoenStatus, TransactionType } from "@/generated/prisma/client";
+import { PotvrdaPoenStatus } from "@/generated/prisma/client";
 import {
   POEN_NADZORNIK,
   POEN_VERIFIKATOR,
@@ -33,30 +33,6 @@ export type IshodObaranja = {
   ponisteno: number;
   /** POEN skinut DRUGIM korisnicima (verifikovanima, verifikatorima, nadzornicima). */
   poenVracenOdDrugih: number;
-  /** Ko je ovim otišao u negativan zapis — samo uz `dozvoliMinus`. Njima se javlja. */
-  uMinusu: { userId: string; iznos: number }[];
-};
-
-export type OpcijeObaranja = {
-  /**
-   * Sme li tuđi zapis u minus.
-   *
-   * `false` (podrazumevano) — POEN se skida najviše do nule, kao pri prestanku
-   * statusa. Tako radi vraćanje naloga na dan registracije: tamo je reč o probi
-   * korisničkog puta i nema razloga da neko treći završi sa negativnim zapisom.
-   *
-   * `true` — skida se pun iznos i zapis ide u minus. Minus se ponaša isto kao
-   * nadoknada (dokaz stvarnosti čl. 36): nije dug, ne naplaćuje se, POEN-i koji pristignu prvo ga
-   * popunjavaju, prepis drugome je moguć tek preko nule, razmena nije ograničena.
-   * Bez toga bi onaj ko primljeni POEN brže potroši prošao jeftinije od onoga ko
-   * ga sačuva — isto pravilo koje već važi za otpis prijateljstva i za poništen
-   * prepis po prijavi razmene.
-   */
-  dozvoliMinus?: boolean;
-  /** Opis koji ide u protivzapis (vidi se u istoriji pogođenog čoveka). */
-  opis?: string;
-  opisKljuc?: string;
-  opisParametri?: Record<string, string | number>;
 };
 
 /**
@@ -66,38 +42,32 @@ export type OpcijeObaranja = {
  * za njega (i odlučuje o slotovima), jer se to razlikuje od radnje do radnje.
  * Status DRUGIH pogođenih se preračunava ovde, a posledice idu van transakcije.
  */
-export async function oboriVerifikacijeNaloga(
-  userId: string,
-  opcije: OpcijeObaranja = {},
-): Promise<IshodObaranja> {
+export async function oboriVerifikacijeNaloga(userId: string): Promise<IshodObaranja> {
   const vezeKaoVerifikator = await prisma.verifikacionaVeza.findMany({
     where: { verifikatorId: userId },
   });
   const vezeKaoVerifikovani = await prisma.verifikacionaVeza.findMany({
     where: { verifikovaniId: userId },
   });
-  // Potvrde gosta Kola koje je nalog dao ili primio (deca čl. 16 st. 1).
+  // Potvrde gosta Kola koje je nalog dao ili primio.
   const potvrdeClana = await prisma.potvrdaClana.findMany({
     where: { OR: [{ potvrdioId: userId }, { potvrdjeniId: userId }] },
     select: { id: true, potvrdjeniId: true },
   });
   const ponisteno = vezeKaoVerifikator.length + vezeKaoVerifikovani.length;
   let poenVracenOdDrugih = 0;
-  const uMinusu: { userId: string; iznos: number }[] = [];
   const promene: { userId: string; pre: StatusUcesnika; posle: StatusUcesnika }[] = [];
 
   if (ponisteno === 0 && potvrdeClana.length === 0) {
-    return { ponisteno, poenVracenOdDrugih, uMinusu };
+    return { ponisteno, poenVracenOdDrugih };
   }
 
   await prisma.$transaction(
     async (tx) => {
       /**
-       * Skida POEN sa tuđeg zapisa i vraća ga Protokolu.
-       *
-       * Bez `dozvoliMinus` staje na nuli; sa njim skida pun iznos i pušta zapis u
-       * minus, uz protivzapis u istoriji — negativan zapis menja šta čovek sme sa
-       * POEN-om i ne sme da se pojavi bez ijednog traga o tome odakle je došao.
+       * Skida POEN sa tuđeg zapisa i vraća ga Protokolu, najviše do nule, kao pri
+       * prestanku statusa: reč je o probi korisničkog puta i nema razloga da neko
+       * treći završi sa negativnim zapisom.
        */
       // 🔴 Zove se ISKLJUČIVO za veze u stanju EVIDENTIRAN. Od seta 4.6.4 POEN po
       // potvrdi čeka trag stvarnog učešća (dokaz stvarnosti čl. 19), pa veza u stanju
@@ -106,7 +76,7 @@ export async function oboriVerifikacijeNaloga(
         if (iznos <= 0) return;
         const w = await tx.wallet.findUnique({ where: { userId: targetUserId } });
         if (!w) return;
-        const stvarno = opcije.dozvoliMinus ? iznos : Math.min(w.balance, iznos);
+        const stvarno = Math.min(w.balance, iznos);
         if (stvarno <= 0) return;
         await tx.wallet.update({ where: { id: w.id }, data: { balance: { decrement: stvarno } } });
         await tx.wallet.update({
@@ -114,21 +84,6 @@ export async function oboriVerifikacijeNaloga(
           data: { balance: { increment: stvarno } },
         });
         poenVracenOdDrugih += stvarno;
-        if (opcije.dozvoliMinus) {
-          await tx.transaction.create({
-            data: {
-              fromWalletId: w.id,
-              toWalletId: PROTOKOL_WALLET_ID,
-              amount: stvarno,
-              type: TransactionType.OTPIS_PREVOD_U_MALOLETNI,
-              description: opcije.opis ?? "Poništenje POENA iz pale potvrde",
-              opisKljuc: opcije.opisKljuc,
-              opisParametri: opcije.opisParametri,
-            },
-          });
-          const posle = w.balance - stvarno;
-          if (posle < 0) uMinusu.push({ userId: targetUserId, iznos: -posle });
-        }
       }
 
       // 1) Veze u kojima je ovaj nalog VERIFIKATOR — pada verifikovani.
@@ -152,8 +107,7 @@ export async function oboriVerifikacijeNaloga(
       for (const v of vezeKaoVerifikovani) {
         // 🔴 Verifikator koji je ugasio nalog (dokaz stvarnosti čl. 30, set 4.7.5):
         // veza je ostala, ali je njegov zapis pri gašenju već poništen u celini (Pravilnik čl. 33),
-        // pa ovih 1.000 tamo više ne postoji. Skidati ih ponovo značilo bi skinuti dvaput
-        // — uz `dozvoliMinus` i u minus na zapisu koga više nema.
+        // pa ovih 1.000 tamo više ne postoji. Skidati ih ponovo značilo bi skinuti dvaput.
         const verifikatorUgasen = await tx.user.findUnique({
           where: { id: v.verifikatorId },
           select: { deaktiviranAt: true },
@@ -206,5 +160,5 @@ export async function oboriVerifikacijeNaloga(
     }
   }
 
-  return { ponisteno, poenVracenOdDrugih, uMinusu };
+  return { ponisteno, poenVracenOdDrugih };
 }

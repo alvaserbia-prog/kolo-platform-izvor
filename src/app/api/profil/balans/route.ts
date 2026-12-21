@@ -8,7 +8,7 @@ import { dohvatiZabelezenGazdinstva } from "@/lib/protokol/gazdinstvo";
 
 export async function GET() {
   const session = await getServerSession(authOptions);
-  if (!session) return await greska("Nije prijavljen.", 401);
+  if (!session) return await greska("Nisi prijavljen. Prijavi se ponovo.", 401);
 
   const [wallet, user, zabelezenOglas, zabelezenGazdinstva] = await Promise.all([
     prisma.wallet.findUnique({

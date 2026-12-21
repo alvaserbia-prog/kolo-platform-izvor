@@ -15,7 +15,7 @@ import { dohvatiIliKreirajKanal } from "@/lib/protokol/osnivacki";
 
 async function proveriPristup() {
   const session = await getServerSession(authOptions);
-  if (!session) return { ok: false, error: "Nije prijavljen.", status: 401 } as const;
+  if (!session) return { ok: false, error: "Nisi prijavljen. Prijavi se ponovo.", status: 401 } as const;
   if (!jeSuperadmin(session.user)) return { ok: false, error: "Samo admin.", status: 403 } as const;
 
   const kanal = await dohvatiIliKreirajKanal();

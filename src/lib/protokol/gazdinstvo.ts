@@ -62,7 +62,7 @@ export * from "@/lib/gazdinstvo-pravila";
  * 🔴 Prestanak gazdinstva (gazd. čl. 22–23): po SVAKOM osnovu (bez članova,
  * brisanje, lažna izjava) zabeležen doprinos se poništava, a evidentiran otpisuje
  * članovima u trenutku prestanka — kod lažne izjave i ranije istupelima — i SME u
- * minus (šesti osnov, Pravilnik čl. 17 st. 2 t. 6). Otpis ide sopstvenim tipom
+ * minus (četvrti osnov, Pravilnik čl. 17 st. 2 t. 4). Otpis ide sopstvenim tipom
  * `OTPIS_GAZDINSTVO` — nikad `TRANSFER` ni `EMISIJA_*`. Jedini put je
  * `prestanakGazdinstva`.
  *
@@ -118,17 +118,17 @@ const DAN_MS = 24 * 60 * 60 * 1000;
 
 async function statusNaloga(userId: string): Promise<StatusUcesnika> {
   const s = await ucitajStatus(userId);
-  if (!s) throw new GazdinstvoGreska("Korisnik ne postoji.", 404);
+  if (!s) throw new GazdinstvoGreska("Korisnik nije pronađen.", 404);
   return s;
 }
 
 async function ucitajKandidata(userId: string) {
   const u = await prisma.user.findUnique({
     where: { id: userId },
-    select: { id: true, pseudonim: true, maloletan: true, status: true, deaktiviranAt: true },
+    select: { id: true, pseudonim: true, status: true, deaktiviranAt: true },
   });
-  if (!u) throw new GazdinstvoGreska("Korisnik ne postoji.", 404);
-  proveri(smeBitiClan({ maloletan: u.maloletan, status: u.status, deaktiviran: u.deaktiviranAt !== null }));
+  if (!u) throw new GazdinstvoGreska("Korisnik nije pronađen.", 404);
+  proveri(smeBitiClan({ status: u.status, deaktiviran: u.deaktiviranAt !== null }));
   return u;
 }
 
@@ -286,7 +286,9 @@ function procitajPrijavu(p: PodaciPrijave) {
   // Gazdinstvo u državi kojoj je sistem otvoren (Pravilnik čl. 53) nije u Registru
   // poljoprivrednih gazdinstava Srbije: BPG se ne uzima ni kad ga pretraživač pošalje.
   const drzava = drzavaMesta(naselje);
-  const neregistrovano = drzava !== "RS" || p.neregistrovano === true;
+  // BPG je neobavezno polje (217): gazdinstvo bez broja je neregistrovano.
+  const bezBpg = !(typeof p.bpg === "string" && p.bpg.trim());
+  const neregistrovano = drzava !== "RS" || p.neregistrovano === true || bezBpg;
   const unos = {
     naziv: typeof p.naziv === "string" ? p.naziv.trim().replace(/\s+/g, " ") : "",
     opis: typeof p.opis === "string" ? p.opis.trim() : "",
@@ -662,7 +664,7 @@ export async function posaljiNaPregled(userId: string, gazdinstvoId: string) {
  * uslov iz čl. 10 se proverava pri odobrenju pristupanja.
  */
 export async function pozoviClana(userId: string, gazdinstvoId: string, pseudonim: unknown) {
-  if (typeof pseudonim !== "string" || !pseudonim.trim()) throw new GazdinstvoGreska("Upiši pseudonim.");
+  if (typeof pseudonim !== "string" || !pseudonim.trim()) throw new GazdinstvoGreska("Upiši nadimak.");
   const pozivalac = await prisma.clanGazdinstva.findFirst({
     where: { gazdinstvoId, userId, status: { in: AKTIVNO_CLANSTVO } },
     select: { id: true, gazdinstvo: { select: { status: true, naziv: true } } },
@@ -682,10 +684,10 @@ export async function pozoviClana(userId: string, gazdinstvoId: string, pseudoni
 
   const pozvani = await prisma.user.findFirst({
     where: gdePseudonim(pseudonim.trim()),
-    select: { id: true, pseudonim: true, maloletan: true, status: true, deaktiviranAt: true },
+    select: { id: true, pseudonim: true, status: true, deaktiviranAt: true },
   });
-  if (!pozvani) throw new GazdinstvoGreska("Korisnik sa tim pseudonimom ne postoji.", 404);
-  proveri(smeBitiClan({ maloletan: pozvani.maloletan, status: pozvani.status, deaktiviran: pozvani.deaktiviranAt !== null }));
+  if (!pozvani) throw new GazdinstvoGreska("Korisnik sa tim nadimkom ne postoji.", 404);
+  proveri(smeBitiClan({ status: pozvani.status, deaktiviran: pozvani.deaktiviranAt !== null }));
   if (pozvani.id === userId) throw new GazdinstvoGreska("Već si član.");
   await osigurajDaNijeClanDrugde(pozvani.id);
 
@@ -1146,7 +1148,7 @@ const RAZLOG_PRESTANKA: Record<OsnovPrestanka, string> = {
 };
 
 /**
- * Otpis evidentiranog doprinosa (Pravilnik čl. 17 st. 2 t. 6). Zapis SME u minus;
+ * Otpis evidentiranog doprinosa (Pravilnik čl. 17 st. 2 t. 4). Zapis SME u minus;
  * teret se ne prenosi. Par −X/+X ide u istoj transakciji, sopstvenim tipom.
  * `aktivanKljuc` ide na null — lice doprinos može ponovo steći (čl. 24).
  */
@@ -1162,7 +1164,7 @@ async function otpisiDoprinos(doprinosId: string, osnov: OsnovPrestanka): Promis
       select: { userId: true, iznos: true },
     });
     const w = await tx.wallet.findUnique({ where: { userId: d.userId }, select: { id: true } });
-    if (!w) throw new GazdinstvoGreska("Član nema zapis u Protokolu.", 500);
+    if (!w) throw new GazdinstvoGreska("Korisnik nema zapis u Protokolu.", 500);
     await tx.wallet.update({ where: { id: w.id }, data: { balance: { decrement: d.iznos } } });
     await tx.wallet.update({ where: { id: PROTOKOL_WALLET_ID }, data: { balance: { increment: d.iznos } } });
     const t = await tx.transaction.create({
@@ -1291,7 +1293,7 @@ export async function prestanakGazdinstva(
         tekst:
           `Gazdinstvo „${g.naziv}“ je prestalo: ${RAZLOG_PRESTANKA[osnov]}. ` +
           `Poništen ti je zabeležen doprinos gazdinstva od ${iznosPonisten} POEN, a otpisano ti je ${iznos} POEN; ` +
-          `zapis može biti negativan (Pravilnik čl. 17 st. 2 t. 6). Doprinos za prvi oglas ostaje.`,
+          `zapis može biti negativan (Pravilnik čl. 17 st. 2 t. 4). Doprinos za prvi oglas ostaje.`,
         link: "/novcanik",
       }).catch((err) => console.error("[gazdinstvo] javljanje otpisa", err));
     }
@@ -1637,7 +1639,7 @@ export async function probajEvidentiratiGazdinstvo(userId: string): Promise<bool
 
     const u = await prisma.user.findUnique({
       where: { id: userId },
-      select: { maloletan: true, status: true, deaktiviranAt: true, wallet: { select: { id: true } } },
+      select: { status: true, deaktiviranAt: true, wallet: { select: { id: true } } },
     });
     if (!u?.wallet) return false;
     const imaOglas = await imaObjavljenOglas(userId);
@@ -1646,7 +1648,6 @@ export async function probajEvidentiratiGazdinstvo(userId: string): Promise<bool
       !smeSeEvidentirati({
         verifikovan: status !== null && jeVerifikovan(status),
         imaOglas,
-        maloletan: u.maloletan,
         aktivan: u.status === "ACTIVE" && u.deaktiviranAt === null,
       })
     ) {

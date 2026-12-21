@@ -52,7 +52,6 @@ import {
 } from "@/lib/protokol/zahtev-razgovor";
 import { spisakPovezanih, type Povezan } from "@/lib/potvrda-clana-pravila";
 import { MIN_POEN_RAZMENE, USLOV_RAZMENE } from "@/lib/razmena-brojac-pravila";
-import { PORUKA_DETE_VAN_LANCA, smeULanacPotvrda } from "@/lib/deca-pravila";
 import {
   jeCuvar,
   jePotvrdjen,
@@ -102,12 +101,6 @@ export async function generisiTokenZaVerifikaciju(korisnikId: string) {
   if (!korisnik) {
     throw new VerifikacijaGreska("Korisnik ne postoji", 404);
   }
-  // Detetu se kod ne izdaje (Pravilnik o učešću dece čl. 29 st. 2). Ekran `/verifikacija` maloletan nalog i
-  // inače preusmerava, ali ekran nije poslednja reč — ruta je dostižna svakome
-  // ko zna adresu, a kod koji ništa ne otvara je poziv da se pokuša.
-  if (!smeULanacPotvrda(korisnik)) {
-    throw new VerifikacijaGreska(PORUKA_DETE_VAN_LANCA, 403);
-  }
   // Kod generiše onaj ko verifikaciju prima (tabela dozvola 1.5, red 13): korisnik
   // (od bilo kog verifikovanog) i gost Kola (da ga potvrdi član Kola). Član
   // Kola i osnivač ne primaju ništa (čl. 2 st. 2, čl. 29 st. 4).
@@ -141,7 +134,7 @@ export async function generisiTokenZaVerifikaciju(korisnikId: string) {
       if (pokusaj === 4) throw e;
     }
   }
-  throw new VerifikacijaGreska("Ne mogu da generišem token, pokušaj ponovo", 500);
+  throw new VerifikacijaGreska("Kod nije napravljen. Pokušaj ponovo.", 500);
 }
 
 /** Kako je član Kola upoznao osobu sa spiska za poziv (otvoreno pitanje 1). */
@@ -208,7 +201,6 @@ type FazaJedan = {
 const IZBOR_UCESNIKA = {
   id: true,
   pseudonim: true,
-  maloletan: true,
   jeOsnivac: true,
   verified: true,
   indeksStvarnosti: true,
@@ -244,7 +236,7 @@ async function proveriTempo(tx: Tx, verifikatorId: string): Promise<number | nul
     throw new VerifikacijaGreska(
       // Tekst bez broja: srpska rečenica je ključ prevoda (`kljucGreske`), pa
       // promenljiv deo ne sme da uđe u nju.
-      "Peta potvrda u istom danu se ne upisuje — potvrđivanje ti je zaustavljeno do ponoći, a Fondacija je obaveštena. Sve ostalo na platformi radi kao i do sada.",
+      "Peta potvrda u istom danu se ne upisuje. Potvrđivanje ti je zaustavljeno do ponoći, a Fondacija je obaveštena. Sve ostalo na platformi radi kao i do sada.",
       429,
       true
     );
@@ -332,7 +324,7 @@ export async function spisakPovezanihZa(
   db: Tx | typeof prisma = prisma,
 ): Promise<(Povezan & { pseudonim: string })[]> {
   const ja = await db.user.findUnique({ where: { id: userId }, select: IZBOR_UCESNIKA });
-  if (!ja || ja.maloletan || !jePotvrdjen(statusUcesnika(ja))) return [];
+  if (!ja || !jePotvrdjen(statusUcesnika(ja))) return [];
   const [uveo, uvodilac] = await Promise.all([
     db.verifikacionaVeza.findMany({
       where: { verifikatorId: userId, vrsta: "UVODJENJE", verifikatorBezPotvrde: true },
@@ -357,7 +349,7 @@ export async function spisakPovezanihZa(
     uvodilac: uvodilac?.verifikatorId ?? null,
     bezPotvrde: (id) => {
       const l = poId.get(id);
-      return !!l && !l.maloletan && statusUcesnika(l) === "CLAN_BEZ_POTVRDE";
+      return !!l && statusUcesnika(l) === "CLAN_BEZ_POTVRDE";
     },
   });
   return lista.map((p) => ({ ...p, pseudonim: poId.get(p.userId)!.pseudonim }));
@@ -379,15 +371,8 @@ async function izvrsiJezgroVerifikacije(
   verifikatorId: string,
   verifikovaniId: string,
   oznaka: string | null,
-  opcije: {
-    /** `false` samo za verifikaciju pri punoletstvu (čl. 21 st. 5). */
-    dnevnoPravilo?: boolean;
-    nacin?: NacinVerifikacije;
-    /** Samo punoletstvo (čl. 7): vrsta koju daje roditelj. */
-    vrsta?: VrstaVerifikacije;
-  } = {},
+  opcije: { nacin?: NacinVerifikacije } = {},
 ): Promise<FazaJedan> {
-  const dnevnoPravilo = opcije.dnevnoPravilo !== false;
   if (verifikovaniId === verifikatorId) {
     throw new VerifikacijaGreska("Ne možeš da potvrdiš samog sebe.", 400);
   }
@@ -401,13 +386,6 @@ async function izvrsiJezgroVerifikacije(
     throw new VerifikacijaGreska("Član koga potvrđuješ ne postoji.", 404);
   }
 
-  // Maloletni nalog ne ulazi u lanac potvrda — ni sa jedne strane (čl. 29 st. 2
-  // Pravilnika o učešću dece). Provera stoji PRE svih ostalih.
-  if (!smeULanacPotvrda(verifikator) || !smeULanacPotvrda(verifikovani)) {
-    throw new VerifikacijaGreska(PORUKA_DETE_VAN_LANCA, 403);
-  }
-
-  // Oba su punoletna, pa se status čita bez stanja deteta.
   const statusVerifikatora = statusUcesnika(verifikator);
   const statusMete = statusUcesnika(verifikovani);
 
@@ -432,10 +410,6 @@ async function izvrsiJezgroVerifikacije(
 
   // ── 1. Potvrda gosta Kola (čl. 5) ────────────────────────────
   if (statusMete === "CLAN_BEZ_POTVRDE") {
-    if (opcije.vrsta) {
-      // Punoletstvo cilja tek punoletnog korisnika, nikad gosta Kola.
-      throw new VerifikacijaGreska("Ovaj član je već uveden u Kolo.", 409);
-    }
     if (!jePotvrdjen(statusVerifikatora)) {
       throw new VerifikacijaGreska(
         "Gosta Kola potvrđuje samo član Kola koji ga lično zna.",
@@ -461,7 +435,7 @@ async function izvrsiJezgroVerifikacije(
       const uslov = await uslovRazgovoraRadiPotvrde(verifikovani.id, tx);
       if (!uslov.ok) throw new VerifikacijaGreska(porukaUslovaRazgovora(uslov), 403);
     }
-    const upozorenjeDnevno = dnevnoPravilo ? await proveriTempo(tx, verifikatorId) : null;
+    const upozorenjeDnevno = await proveriTempo(tx, verifikatorId);
     await proveriKrug(tx, verifikatorId, verifikovani.id);
     const p = await potvrdiClana(tx, {
       potvrdjeniId: verifikovani.id,
@@ -498,7 +472,7 @@ async function izvrsiJezgroVerifikacije(
   }
 
   // Dnevni tempo (čl. 21) — važi i za osnivače, čuvare i goste Kola.
-  const upozorenjeDnevno = dnevnoPravilo ? await proveriTempo(tx, verifikatorId) : null;
+  const upozorenjeDnevno = await proveriTempo(tx, verifikatorId);
   await proveriKrug(tx, verifikatorId, verifikovani.id);
 
   // Vrsta verifikacije (čl. 4 st. 1–2; otvoreno pitanje 1).
@@ -506,11 +480,8 @@ async function izvrsiJezgroVerifikacije(
   let vrsta: VrstaVerifikacije;
   let poPozivu = false;
   if (verifikatorBezPotvrde) {
-    // Gost Kola uvek samo uvodi (čl. 4 st. 2), i pri punoletstvu (čl. 7 st. 2).
+    // Gost Kola uvek samo uvodi (čl. 4 st. 2).
     vrsta = "UVODJENJE";
-  } else if (opcije.vrsta) {
-    // Punoletstvo: roditelj član Kola daje potvrdu (čl. 7 st. 1).
-    vrsta = "POTVRDA";
   } else {
     const naSpisku = await tx.zahtevZaRazgovor.findUnique({
       where: { userId: verifikovani.id },
@@ -527,7 +498,7 @@ async function izvrsiJezgroVerifikacije(
   }
 
   // Izračunaj redniBroj — najveći postojeći + 1, NE broj veza + 1. Veze se brišu
-  // (lažna verifikacija, prestanak statusa, prevođenje naloga), pa broj ume da bude
+  // (lažna verifikacija, prestanak statusa), pa broj ume da bude
   // manji od najvećeg rednog broja: tada bi `count + 1` udario u
   // @@unique([verifikatorId, redniBroj]) i potvrda bi pala sa „već postoji".
   const poslednja = await tx.verifikacionaVeza.aggregate({
@@ -624,24 +595,19 @@ async function javiSpisakPovezanih(promena: Promena): Promise<number> {
 /**
  * Faza 2: sve što ide POSLE upisa i VAN transakcije iz Faze 1 — upis POEN-a po
  * verifikaciji (čl. 19; i uvođenje nosi POEN, čl. 4 st. 3), doprinos gazdinstva i
- * posledice promene statusa (ZRNO, deca, gazdinstva).
+ * posledice promene statusa (ZRNO, gazdinstva).
  *
  * 🔴 Potvrda gosta Kola ne nosi POEN (čl. 5 st. 3, 16 st. 3, 17 st. 2):
  * za `POTVRDA_CLANA` se `probajUpisatiPotvrdu` NE zove.
  */
-async function dovrsiVerifikaciju(
-  fazaJedan: FazaJedan,
-  opcije?: { bezUslovaZaPoen?: boolean }
-): Promise<IzvrsiVerifikacijuRezultat> {
+async function dovrsiVerifikaciju(fazaJedan: FazaJedan): Promise<IzvrsiVerifikacijuRezultat> {
   const { verifikacijaId, verifikovaniId } = fazaJedan;
 
   if (fazaJedan.vrsta !== "POTVRDA_CLANA") {
     // 🔴 POEN PO VERIFIKACIJI NE NASTAJE SAMIM ČINOM (dokaz stvarnosti čl. 19): upisuje se
     // kad verifikovani ostvari prvi potvrđen doprinos. Sam čin verifikacije se ne
     // vezuje za uslov. Ne baca: verifikacija je u bazi.
-    const upis = await probajUpisatiPotvrdu(verifikacijaId, {
-      bezUslova: opcije?.bezUslovaZaPoen === true,
-    });
+    const upis = await probajUpisatiPotvrdu(verifikacijaId);
     if (!upis.upisano) {
       await javiZabelezeno(verifikacijaId);
     }
@@ -649,8 +615,8 @@ async function dovrsiVerifikaciju(
     await probajEvidentiratiGazdinstvo(verifikovaniId);
   }
 
-  // Posledice promene statusa (ZRNO, deca, gazdinstva). Obaveštenje mete šalje
-  // pozivalac (ruta, punoletstvo), pa se ovde isključuje — inače bi stigla dva.
+  // Posledice promene statusa (ZRNO, gazdinstva). Obaveštenje mete šalje
+  // pozivalac (ruta), pa se ovde isključuje — inače bi stigla dva.
   try {
     await posledicePromeneStatusa(verifikovaniId, fazaJedan.promena.pre, fazaJedan.promena.posle, {
       obavestiUcesnika: false,
@@ -798,49 +764,104 @@ export async function izvrsiVerifikaciju(
   return dovrsiVerifikaciju(fazaJedan);
 }
 
+/**
+ * Obaveštenje verifikovanome posle verifikacije ili potvrde gosta Kola (čl. 5 st. 5):
+ * tekst zavisi od ishoda. Isto za kod i za pozivnicu. Ne baca i ne blokira odgovor.
+ */
+export function obavestiVerifikovanog(rez: IzvrsiVerifikacijuRezultat): void {
+  const parametri = { verifikator: rez.verifikatorPseudonim };
+  const obavestenje =
+    rez.vrsta === "POTVRDA"
+      ? {
+          kljuc: "notifikacije.potvrda_clan_kola",
+          naslov: "Postao si član Kola",
+          tekst:
+            `„${rez.verifikatorPseudonim}" te je potvrdio, pa si sada član Kola. ` +
+            `Možeš da potvrđuješ ljude koje lično znaš. Pripadnost Kolu nije članstvo u Fondaciji. ` +
+            `Ako ne poznaješ ovu osobu, prijavi to na stranici Potvrde.`,
+        }
+      : rez.vrsta === "UVODJENJE"
+        ? {
+            kljuc: "notifikacije.uvodjenje_u_kolo",
+            naslov: "Uveden si u Kolo",
+            tekst:
+              `„${rez.verifikatorPseudonim}" te je uveo u Kolo, pa si sada gost Kola. ` +
+              `Kao gost Kola ne možeš da potvrđuješ druge ni da glasaš. Ništa se ne plaća. ` +
+              `Onaj ko te uvede u Kolo ne dobija ništa dok ti sam ne doprineseš. ` +
+              `Pripadnost Kolu nije članstvo u Fondaciji. ` +
+              `Član Kola koji te lično zna može da te potvrdi. Pokaži mu svoj kod. ` +
+              `Ako ne poznaješ ovu osobu, prijavi to na stranici Potvrde.`,
+          }
+        : {
+            kljuc: "notifikacije.potvrda_clana_bez_potvrde",
+            naslov: "Postao si član Kola",
+            tekst:
+              `„${rez.verifikatorPseudonim}" te je potvrdio, pa si od gosta Kola postao član Kola. ` +
+              `Na stranici Potvrde imaš spisak povezanih: potvrdi sa njega samo one koje lično znaš. ` +
+              `Pripadnost Kolu nije članstvo u Fondaciji. Ako ne poznaješ ovu osobu, prijavi to na stranici Potvrde.`,
+          };
+  void obavesti(rez.verifikovaniId, {
+    tip: "VERIFIKOVAN",
+    kljuc: obavestenje.kljuc,
+    parametri,
+    naslov: obavestenje.naslov,
+    tekst: obavestenje.tekst,
+    link: "/verifikacija",
+    emailDugme: "Otvori Potvrde",
+  }).catch(() => {});
+}
 
 /**
- * Verifikacija BEZ jednokratnog koda — jedini put kojim ne upravlja čovek pred
- * ekranom, nego sam sistem.
+ * Verifikacija preko pozivnice (dokaz stvarnosti čl. 15 st. 4; stavke 444–468): pozivalac
+ * upisuje onoga ko je stigao preko njegove pozivnice i rekao „Poznajemo se" — bez koda.
+ * Prihvatanje pozivnice ima dejstvo koda prema tom verifikatoru.
  *
- * 🔴 Postoji ISKLJUČIVO zbog verifikacije pri punoletstvu (dokaz stvarnosti čl. 7;
- * Pravilnik o učešću dece čl. 35 st. 4): prvi roditelj po redu povezivanja koji je član Kola,
- * odnosno osnivač, daje POTVRDU; ako takvog nema, prvi roditelj gost Kola daje
- * UVOĐENJE U KOLO; ako nijedan roditelj nije verifikovan, nalog ostaje korisnik.
- * Pozivalac (`punoletstvo.ts`) bira roditelja i šalje `vrsta`; jezgro vrstu ipak
- * izvodi iz stvarnog statusa roditelja — gost Kola uvek samo uvodi (čl. 4 st. 2).
- *
- * 🔴 NE otvarati ovaj put ničemu drugom. Sve ostale verifikacije idu kroz
- * `izvrsiVerifikaciju`, gde jednokratni kod dokazuje da su se dvoje stvarno našli.
- *
- * Provere jezgra ostaju na snazi (lanac bez kruga, čl. 28). Dnevni tempo iz čl. 21 se
- * NE primenjuje (čl. 21 st. 5): verifikaciju daje sistem, ne čovek koji brzo potvrđuje.
- * Pozivalac hvata `VerifikacijaGreska` i preskače tu verifikaciju.
- *
- * 🔴 `bezUslovaZaPoen` — POEN po verifikaciji se upisuje ODMAH, bez traga stvarnog
- * učešća iz dokaza stvarnosti čl. 19 (čl. 19 st. 4). Koristi ga ISKLJUČIVO prelazak u
- * punoletstvo. Ne otvarati ga ničemu drugom.
+ * 🔴 Isto jezgro kao posle unetog koda (`izvrsiJezgroVerifikacije`): vrsta po statusu
+ * verifikatora, način LIČNO, dnevni tempo, nadzor, lanac bez kruga, POEN po čl. 19 van
+ * transakcije. 🔴 Nikad automatski: traži i pristanak pozvanog (`poznajemoSeAt`) i izjavu
+ * pozivaoca (`potvrdaPoznavanja`). Zapis pozivnice se briše u istoj transakciji.
  */
-export async function izvrsiVerifikacijuBezTokena(
-  verifikatorId: string,
-  verifikovaniId: string,
-  oznaka?: string,
-  opcije?: { bezUslovaZaPoen?: boolean; vrsta?: VrstaVerifikacije }
-): Promise<IzvrsiVerifikacijuRezultat> {
+export async function izvrsiVerifikacijuPozivnicom(input: {
+  verifikatorId: string;
+  pozvaniId: string;
+  potvrdaPoznavanja: boolean;
+}): Promise<IzvrsiVerifikacijuRezultat> {
+  const { verifikatorId, pozvaniId } = input;
+  if (!input.potvrdaPoznavanja) {
+    throw new VerifikacijaGreska(
+      "Moraš potvrditi da osobu lično poznaješ i da preuzimaš odgovornost za potvrdu.",
+      400
+    );
+  }
   let fazaJedan: FazaJedan;
   try {
-    fazaJedan = await prisma.$transaction(
-      async (tx) =>
-        izvrsiJezgroVerifikacije(tx, verifikatorId, verifikovaniId, normalizujOznaku(oznaka), {
-          dnevnoPravilo: false,
-          vrsta: opcije?.vrsta ?? "POTVRDA",
-        }),
-      { isolationLevel: Prisma.TransactionIsolationLevel.Serializable }
-    );
+    fazaJedan = await prisma.$transaction(async (tx) => {
+      const pozivnica = await tx.pozivnica.findUnique({
+        where: { pozvaniId },
+        select: { id: true, pozivalacId: true, poznajemoSeAt: true },
+      });
+      // Pristanak pozvanog je uslov: bez „Poznajemo se" pozivalac ga i ne vidi.
+      if (!pozivnica || pozivnica.pozivalacId !== verifikatorId || !pozivnica.poznajemoSeAt) {
+        throw new VerifikacijaGreska("Ova pozivnica više ne važi.", 404);
+      }
+      const meta = await tx.user.findUnique({ where: { id: pozvaniId }, select: IZBOR_UCESNIKA });
+      // Pozivnica vodi samo kandidata Kola u Kolo; gosta potvrđuje kod ili spisak povezanih.
+      if (!meta || statusUcesnika(meta) !== "KORISNIK") {
+        throw new VerifikacijaGreska("Već si u Kolu.", 409);
+      }
+      const fj = await izvrsiJezgroVerifikacije(tx, verifikatorId, pozvaniId, null, { nacin: "LICNO" });
+      await tx.pozivnica.deleteMany({ where: { id: pozivnica.id } });
+      return fj;
+    }, { isolationLevel: Prisma.TransactionIsolationLevel.Serializable });
   } catch (e) {
+    if (e instanceof VerifikacijaGreska && e.zaustavljeno) {
+      await javiZaustavljanje(verifikatorId);
+    }
     mapTransakcijaGreska(e);
   }
-  return dovrsiVerifikaciju(fazaJedan, { bezUslovaZaPoen: opcije?.bezUslovaZaPoen });
+  const rez = await dovrsiVerifikaciju(fazaJedan);
+  obavestiVerifikovanog(rez);
+  return rez;
 }
 
 /**
@@ -943,7 +964,7 @@ export async function spisakRazmenaZa(
     where: { id: userId },
     select: { ...IZBOR_UCESNIKA, wallet: { select: { id: true } } },
   });
-  if (!ja || ja.maloletan || !ja.wallet || !jePotvrdjen(statusUcesnika(ja))) return [];
+  if (!ja || !ja.wallet || !jePotvrdjen(statusUcesnika(ja))) return [];
   const w = ja.wallet.id;
   const prepisi = await db.transaction.findMany({
     where: { ...USLOV_RAZMENE, OR: [{ fromWalletId: w }, { toWalletId: w }] },
@@ -956,7 +977,7 @@ export async function spisakRazmenaZa(
   }
   if (drugi.size === 0) return [];
   const ljudi = await db.user.findMany({
-    where: { wallet: { id: { in: [...drugi] } }, status: "ACTIVE", deaktiviranAt: null, maloletan: false },
+    where: { wallet: { id: { in: [...drugi] } }, status: "ACTIVE", deaktiviranAt: null },
     select: IZBOR_UCESNIKA,
     orderBy: { pseudonim: "asc" },
   });
@@ -1055,7 +1076,7 @@ export async function javiRazmenuSaGostom(aId: string, bId: string, iznos: numbe
   if (iznos < MIN_POEN_RAZMENE) return;
   try {
     const ljudi = await prisma.user.findMany({
-      where: { id: { in: [aId, bId] }, status: "ACTIVE", deaktiviranAt: null, maloletan: false },
+      where: { id: { in: [aId, bId] }, status: "ACTIVE", deaktiviranAt: null },
       select: { ...IZBOR_UCESNIKA, wallet: { select: { id: true } } },
     });
     if (ljudi.length !== 2) return;

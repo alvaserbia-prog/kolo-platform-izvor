@@ -17,33 +17,22 @@ const TOGGLE_FIELDS = [
 
 export async function PATCH(req: NextRequest) {
   const session = await getServerSession(authOptions);
-  if (!session) return await greska("Nije prijavljen.", 401);
+  if (!session) return await greska("Nisi prijavljen. Prijavi se ponovo.", 401);
 
   const body = await req.json();
   const punoIme = typeof body.punoIme === "string" ? body.punoIme.trim() : null;
   const opis = typeof body.opis === "string" ? body.opis.trim() : null;
 
   if (punoIme !== null && punoIme.length > 100) {
-    return await greska("Ime je predugačko (max 100 znakova).", 400);
+    return await greska("Ime je predugačko. Najviše 100 znakova.", 400);
   }
   if (opis !== null && opis.length > 200) {
-    return await greska("Opis je predugačak (max 200 znakova).", 400);
-  }
-
-  // 🔴 Za maloletnog korisnika ime i prezime se ne vodi (Pravilnik čl. 31 st. 7,
-  // Politika čl. 24 st. 10) — ni kad ga dete samo unese na profilu.
-  const nalog = await prisma.user.findUnique({
-    where: { id: session.user.id },
-    select: { maloletan: true },
-  });
-  const maloletan = nalog?.maloletan === true;
-  if (maloletan && punoIme) {
-    return await greska("Za maloletnog korisnika ime i prezime se ne vodi.", 403);
+    return await greska("Opis je predugačak. Najviše 200 znakova.", 400);
   }
 
   // Potvrđeno ime menja se samo preko Fondacije, uz nov dokument (Pravilnik čl. 31
   // st. 3; set 5.3.2, O5). Nepotvrđeno korisnik menja sam.
-  if (punoIme !== null && !maloletan) {
+  if (punoIme !== null) {
     const sada = await prisma.userPodaci.findUnique({
       where: { userId: session.user.id },
       select: { punoIme: true, imePotvrdjenoAt: true },
@@ -60,8 +49,7 @@ export async function PATCH(req: NextRequest) {
     }
   }
 
-  // Maloletnom nalogu se ime ne upisuje; ako je ostalo od ranije, briše se.
-  const ime = maloletan ? { punoIme: null } : punoIme === null ? {} : { punoIme: punoIme === "" ? null : punoIme };
+  const ime = punoIme === null ? {} : { punoIme: punoIme === "" ? null : punoIme };
   await prisma.userPodaci.upsert({
     where: { userId: session.user.id },
     update: {

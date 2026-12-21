@@ -32,7 +32,7 @@ type Predmet = {
  *
  * 🔴 Grupa nije odluka: isti broj dele ukućani, isto ime imenjaci. Odluka je
  * „Utvrdi" — uz obrazloženje bira se nalog koji lice zadržava; drugi prestaje, neto
- * prepis sa njega se otpisuje (osmi osnov, zapis sme u minus) i otvara se nadzorni
+ * prepis sa njega se otpisuje (šesti osnov, zapis sme u minus) i otvara se nadzorni
  * predmet nad primaocima njegovih prepisa, bez dejstva na njih dok se ništa ne utvrdi.
  * 🔴 Ime i broj se ovde ne prikazuju — samo pseudonimi, mesta i osnov poklapanja.
  */

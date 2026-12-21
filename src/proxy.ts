@@ -6,27 +6,16 @@ import { ocistiOdrediste, tokenJeSvez } from "@/lib/prijava-pravila";
 /**
  * Stranice koje nose JEDNOKRATNI TOKEN u putanji i moraju da rade BEZ prijave.
  *
- * 🔴 Ovo nije popuštanje nego ispravka: sve tri stranice su i napravljene za
- * čoveka koji u tom trenutku nije prijavljen — roditelja koji tek dobija poruku o
- * detetu, dete koje otvara poštu na tuđem telefonu, primaoca koji hoće da se
- * odjavi. Dok su bile van ovog spiska, proxy ih je slao na `/login` pre nego što
- * se stranica iscrta, pa su:
- *  - „Ovo nije moje dete" i „Obriši nalog" (Pravilnik o učešću dece čl. 10 st. 4)
- *    bili nedostupni upravo osobi kojoj su namenjeni — onome ko nije član a čiju
- *    je adresu dete pogrešno unelo;
- *  - uputstvo „Ako još niste na KOLU" stajalo na stranici koju neregistrovan
- *    roditelj nikad nije video;
- *  - potvrda imejl adrese deteta padala u najčešćem slučaju (pošta se otvara na
- *    uređaju na kome nalog nije prijavljen).
+ * 🔴 Ovo nije popuštanje nego ispravka: obe stranice su i napravljene za čoveka
+ * koji u tom trenutku nije prijavljen — pošta se otvara na uređaju na kome nalog
+ * nije prijavljen. Dok su bile van ovog spiska, proxy ih je slao na `/login` pre
+ * nego što se stranica iscrta.
  *
- * Pristup ostaje zatvoren tamo gde treba: sam token je dokaz da čovek drži poruku,
- * a radnje koje traže nalog (preuzimanje deteta) proveravaju sesiju u SVOJOJ ruti,
- * ne u proxy-ju — `POST /api/deca/poziv/[token]` vraća 401 za `preuzmi`, a
- * propušta `odbij` i `obrisi`.
+ * Pristup ostaje zatvoren tamo gde treba: sam token je dokaz da čovek drži poruku.
  *
- * Sve tri su uz to `noindex` (v. `app/(auth)/layout.tsx`) i u `robots.txt`.
+ * Obe su uz to `noindex` (v. `app/(auth)/layout.tsx`) i u `robots.txt`.
  */
-const JAVNE_TOKEN_RUTE = ["/dete-poziv", "/potvrdi-email", "/odjava-obavestenja"];
+const JAVNE_TOKEN_RUTE = ["/potvrdi-email", "/odjava-obavestenja"];
 
 export const JAVNE_RUTE = [
   ...JAVNE_TOKEN_RUTE,
@@ -43,30 +32,24 @@ export const JAVNE_RUTE = [
   "/mapa",
   // Spisak firmi sa vaučerima — javan kao mapa (donacije čl. 26 st. 2).
   "/firme",
+  // Link pozivnice (stavke 444–468): neprijavljen ide na otvaranje naloga, a strana
+  // nosi naslov i opis za pregled linka u aplikaciji za poruke.
+  "/pozivnica",
 ];
 
 /**
  * Rute koje su javne SAMO na tačnoj putanji — podrute im ostaju zatvorene.
  *
  * 🔴 Zašto zaseban spisak: `JAVNE_RUTE` se poklapa i po prefiksu (`r + "/"`), pa
- * bi `/skole` upisano tamo otvorilo i `/skole/<šifra>`. Pravilnik o učešću dece
- * čl. 26 (st. 2 i 3) razlikuje dva pregleda i daje im različit obim: zbirni pregled je čist
- * zbir bez ijednog podatka o ličnosti, dok se pojedinačna škola — gde se vide
- * pseudonimi dece te škole — daje „prijavljenima". Jedan spisak sa poklapanjem
- * po prefiksu ne ume da napravi tu razliku.
- *
- * Do ove ispravke su OBA pregleda bila zatvorena: `src/app/skole/layout.tsx` ima
- * granu za gosta sa `PublicHeader`, ali je proxy slao na `/login` pre nego što
- * se stranica iscrta, pa ta grana nikad nije dolazila na red.
- *
- * `/zadruge` je ista podela: spisak mesta je zbir bez imena i javan je, a stranica
- * zadruge nosi zapise i zadrugare pod pseudonimom i vide je redovni članovi
- * (Pravilnik o zadrugama čl. 21).
+ * bi `/zadruge` upisano tamo otvorilo i `/zadruge/<id>`. Spisak mesta je zbir bez
+ * imena i javan je, a stranica zadruge nosi zapise i zadrugare pod pseudonimom i
+ * vide je redovni članovi (Pravilnik o zadrugama čl. 21). Jedan spisak sa
+ * poklapanjem po prefiksu ne ume da napravi tu razliku.
  */
 // `/sistem` (odluka vlasnika, 24.10.2026): kartice i zbirovi su javni, a spiskove
 // gostu stranica ni ne čita (Politika privatnosti čl. 11 st. 4).
 // `/sistem/zdravlje` (Kretanje pokazatelja sistema, 15.11.2026): pokazatelji su zbir, javni kao `/sistem`.
-export const JAVNE_TACNE_RUTE = ["/skole", "/zadruge", "/sistem", "/sistem/zdravlje"];
+export const JAVNE_TACNE_RUTE = ["/zadruge", "/sistem", "/sistem/zdravlje"];
 
 /**
  * Prvi segment svake stranice koja postoji u `src/app` (uključujući one u
@@ -78,15 +61,15 @@ export const JAVNE_TACNE_RUTE = ["/skole", "/zadruge", "/sistem", "/sistem/zdrav
  * `__tests__/proxy-nepoznata-ruta-izvor.test.ts` poredi spisak sa `src/app`.
  */
 export const POZNATI_SEGMENTI = [
-  "admin", "bagovi", "cesto-postavljena-pitanja", "dashboard", "deca", "dete-poziv",
+  "admin", "bagovi", "cesto-postavljena-pitanja", "dashboard",
   "dobrodosli", "donacije", "doniraj", "doprinos-oglasi", "dpia", "firme", "gazdinstva",
-  "glasanje", "kako-funkcionise", "kako-sistem-radi", "kontaktiraj-nas", "kutija-zelja", "login", "m",
+  "glasanje", "kako-funkcionise", "kako-sistem-radi", "kontaktiraj-nas", "login", "m",
   "mapa", "nabavke", "nadzor", "novcanik", "o-nama", "o-sistemu", "oauth",
   "odjava-obavestenja", "odluke", "odrzavanje", "osnivacki-doprinos", "pijaca", "pocetna",
-  "podrzi-kolo", "pokrovitelji", "politika-prihvati", "pomoc", "poruke", "postani-pokrovitelj", "potvrdi-email",
-  "pravilnik", "pravilnik-prihvati", "pravna-pozicija", "prijatelji", "privatnost",
+  "podrzi-kolo", "pokrovitelji", "politika-prihvati", "pomoc", "poruke", "postani-pokrovitelj", "potvrdi-email", "pozivnica",
+  "pravilnik", "pravilnik-prihvati", "pravna-pozicija", "privatnost",
   "profil", "programi", "radnje-obrade", "registracija", "reset-lozinka", "rizici",
-  "sistem", "skole", "statut", "tabla-jemstva", "tim-kola", "uskoro", "uslovi", "vauceri",
+  "sistem", "statut", "tabla-jemstva", "tim-kola", "uskoro", "uslovi", "vauceri",
   "verifikacija", "vesti", "whitepaper", "zaboravljena-lozinka", "zadruge",
   "zajednicko-dobro", "zrno",
 ];

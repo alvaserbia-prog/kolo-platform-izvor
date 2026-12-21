@@ -3,7 +3,7 @@ import { redirect } from "next/navigation";
 import { getServerSession } from "next-auth";
 import { getTranslations } from "next-intl/server";
 import { authOptions } from "@/lib/auth";
-import { ucitajStatus, jeDete, jeVerifikovan } from "@/lib/protokol/status";
+import { ucitajStatus, jeVerifikovan } from "@/lib/protokol/status";
 import {
   jeOsnovSpiska,
   mojZahtev,
@@ -47,7 +47,6 @@ export default async function KontaktirajNasPage({
 
   const status = await ucitajStatus(session.user.id);
   if (!status) redirect("/login");
-  if (jeDete(status)) redirect("/prijatelji");
   const radiPotvrde = status === "CLAN_BEZ_POTVRDE";
   if (radiPotvrde) {
     const uslov = await uslovRazgovoraRadiPotvrde(session.user.id);
@@ -85,7 +84,7 @@ export default async function KontaktirajNasPage({
         : "ZAHTEV";
 
   return (
-    <Stranica className="py-6">
+    <Stranica className="py-4 sm:py-6">
       <NaslovStranice
         naslov={radiPotvrde ? t("naslov_potvrda") : t("naslov")}
         opis={
@@ -99,16 +98,17 @@ export default async function KontaktirajNasPage({
       {/* Zašto razgovor (odluka vlasnika 29.11.2026): poverenje i pravila, i šta se u
           Kolu dobija. Ranije je stranica tražila ime i broj pre nego što kaže zašto
           (simulirani korisnici: „šta dobijam, ne piše" → odustajanje). */}
+      {/* 172 (20.12.2026): isti tekst u jednom pasusu, da obrazac počne na prvom ekranu
+          telefona; šta se u Kolu dobija stoji odmah ispod, sitnije. */}
       {!moj && (
-        <div className="mb-4 space-y-2 text-sm leading-relaxed text-kolo-text">
+        <div className="mb-3 space-y-1.5 text-sm leading-relaxed text-kolo-text">
           <p>
             <span className="font-semibold">{t("zasto_naslov")}: </span>
-            {t("zasto")}
+            {t("zasto")} {radiPotvrde ? t("zasto_potvrda") : t("zasto_razgovor")}{" "}
+            {/* Uvođenje, odnosno potvrda, može i tokom razgovora (dokaz stvarnosti čl. 12
+                st. 2, set 5.2.2: „u razgovoru", trenutak se ne određuje). */}
+            {radiPotvrde ? t("zasto_potvrda_kod") : t("zasto_kod")}
           </p>
-          <p>{radiPotvrde ? t("zasto_potvrda") : t("zasto_razgovor")}</p>
-          {/* Uvođenje, odnosno potvrda, može i tokom razgovora (dokaz stvarnosti čl. 12
-              st. 2, set 5.2.2: „u razgovoru", trenutak se ne određuje). */}
-          <p>{radiPotvrde ? t("zasto_potvrda_kod") : t("zasto_kod")}</p>
           {!radiPotvrde && <p className="text-kolo-muted">{t("u_kolu")}</p>}
         </div>
       )}

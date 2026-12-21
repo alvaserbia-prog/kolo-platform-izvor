@@ -7,7 +7,7 @@ import { OperativniGreska, prijaviZavrsetak } from "@/lib/protokol/operativni-po
 /** POST — izvršilac prijavljuje završetak zadatka (operativni 5.0 čl. 16 st. 1). */
 export async function POST(_req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
   const session = await getServerSession(authOptions);
-  if (!session) return await greska("Nije autorizovano.", 401);
+  if (!session) return await greska("Nisi prijavljen. Prijavi se ponovo.", 401);
   const { id } = await params;
   try {
     await prijaviZavrsetak(session.user.id, id);

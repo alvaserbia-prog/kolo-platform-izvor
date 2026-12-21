@@ -5,6 +5,7 @@ import { authOptions } from "@/lib/auth";
 import { proveriDeoSistema } from "@/lib/protokol/drzava";
 import { prihvatiPotvrdu, PotvrdaUplateGreska } from "@/lib/protokol/potvrda-uplate";
 import { MAX_POTVRDA_BAJTOVA } from "@/lib/potvrda-uplate-pravila";
+import { proveriDaJeDeoPoceo } from "@/lib/protokol/pocetak-delova";
 
 // Čitanje slike traje nekoliko sekundi (prepoznavanje teksta na našem serveru).
 export const maxDuration = 60;
@@ -18,7 +19,10 @@ export const runtime = "nodejs";
  */
 export async function POST(req: NextRequest) {
   const session = await getServerSession(authOptions);
-  if (!session) return await greska("Nije prijavljen.", 401);
+  if (!session) return await greska("Nisi prijavljen. Prijavi se ponovo.", 401);
+  // Deo koji još nije počeo (Z1): radnju odbija server.
+  const nijePoceo = await proveriDaJeDeoPoceo("DONACIJE");
+  if (nijePoceo) return nijePoceo;
   // Pravilnik čl. 53 st. 4: deo sistema koji licima van Srbije nije otvoren odbija server.
   const zatvoreno = await proveriDeoSistema(session.user.id, "DONACIJE");
   if (zatvoreno) return zatvoreno;
@@ -27,11 +31,11 @@ export async function POST(req: NextRequest) {
   try {
     forma = await req.formData();
   } catch {
-    return await greska("Neispravan zahtev.", 400);
+    return await greska("Zahtev nije ispravan. Pokušaj ponovo.", 400);
   }
   const donationId = forma.get("donationId");
   const fajl = forma.get("fajl");
-  if (typeof donationId !== "string" || !(fajl instanceof File)) return await greska("Nedostaje potvrda.", 400);
+  if (typeof donationId !== "string" || !(fajl instanceof File)) return await greska("Priloži potvrdu o uplati.", 400);
   if (fajl.size > MAX_POTVRDA_BAJTOVA) return await greska("Potvrda je prevelika (najviše 5 MB).", 400);
 
   try {

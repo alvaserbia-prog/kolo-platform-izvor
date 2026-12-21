@@ -12,12 +12,14 @@ import { routing } from "@/i18n/routing";
  * društvenih mreža, bez kolačića. Vidi docs/i18n-ruski-plan.md.)
  */
 const OPIS: Record<string, string> = {
-  sr: "Sistem uzajamnosti zasnovan na doprinosu zajednici",
-  "sr-Cyrl": "Систем узајамности заснован на доприносу заједници",
+  sr: "Zajednica ljudi koji jedni drugima pomažu",
+  "sr-Cyrl": "Заједница људи који једни другима помажу",
   en: "A system of mutuality based on contribution to the community",
   ru: "Система взаимности, основанная на вкладе в сообщество",
   hr: "Sustav uzajamnosti utemeljen na doprinosu zajednici",
   hu: "A közösséghez való hozzájáruláson alapuló kölcsönösségi rendszer",
+  bs: "Sistem uzajamnosti zasnovan na doprinosu zajednici",
+  sk: "Systém vzájomnosti založený na príspevku pre spoločenstvo",
 };
 
 export async function GET() {

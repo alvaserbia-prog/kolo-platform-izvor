@@ -46,7 +46,7 @@ export async function POST(req: NextRequest) {
   try {
     body = await req.json();
   } catch {
-    return await greska("Neispravan zahtev.", 400);
+    return await greska("Zahtev nije ispravan. Pokušaj ponovo.", 400);
   }
   const verzija = typeof body.verzija === "string" ? body.verzija.trim() : "";
   const naslov = typeof body.naslov === "string" ? body.naslov.trim() : "";
@@ -75,7 +75,7 @@ export async function POST(req: NextRequest) {
   });
 
   // Obaveštenje ide ODMAH pri upisu, dakle pre dana stupanja na snagu (Uslovi čl. 43
-  // st. 3, Pravilnik čl. 57 st. 2, Politika čl. 47) — po izboru, jer ga vlasnik ponekad
+  // st. 3, Pravilnik čl. 57 st. 2, Politika čl. 42) — po izboru, jer ga vlasnik ponekad
   // šalje zasebno, kroz cirkularno obaveštenje sa pravnim osnovom.
   let obavesteno = 0;
   if (body.obavesti === true) {

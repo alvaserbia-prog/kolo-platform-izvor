@@ -2,7 +2,7 @@
  * Jedini ulaz za slanje događaja u Google Analytics.
  *
  * Svaki poziv je NO-OP kad GA nije učitan — a nije učitan bez pristanka, van
- * produkcije, za maloletni nalog i na rutama bez merenja (vidi `Analitika.tsx`
+ * produkcije i na rutama bez merenja (vidi `Analitika.tsx`
  * i `analitika-putanja.ts`). Pozivno mesto zato ne proverava ništa samo.
  *
  * ─── 🔴 Šta NIKAD ne ide u GA ──────────────────────────────────────────────

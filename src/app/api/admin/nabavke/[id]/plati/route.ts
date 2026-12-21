@@ -22,14 +22,14 @@ import { zabeleziPlacanje, NabavkaGreska } from "@/lib/protokol/nabavka";
  */
 export async function POST(req: Request, { params }: { params: Promise<{ id: string }> }) {
   const session = await getServerSession(authOptions);
-  if (!session) return await greska("Nije prijavljen.", 401);
+  if (!session) return await greska("Nisi prijavljen. Prijavi se ponovo.", 401);
   const me = await prisma.user.findUnique({ where: { id: session.user.id }, select: { admin: true } });
-  if (!jeAdmin(me)) return await greska("Nemate ovlašćenje.", 403);
+  if (!jeAdmin(me)) return await greska("Nemaš pristup ovome.", 403);
 
   const { id } = await params;
   const b = await req.json().catch(() => ({}));
   const iznos = Number(b.iznosRSD);
-  if (!Number.isFinite(iznos) || iznos <= 0) return await greska("Unesite plaćen iznos u dinarima.", 400);
+  if (!Number.isFinite(iznos) || iznos <= 0) return await greska("Unesi plaćen iznos u dinarima.", 400);
 
   try {
     await zabeleziPlacanje(id, iznos, session.user.id);

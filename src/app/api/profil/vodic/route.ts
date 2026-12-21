@@ -15,7 +15,7 @@ import { prisma } from "@/lib/prisma";
  */
 export async function POST() {
   const session = await sesija();
-  if (!session) return await greska("Nije prijavljen.", 401);
+  if (!session) return await greska("Nisi prijavljen. Prijavi se ponovo.", 401);
 
   await prisma.user.updateMany({
     where: { id: session.user.id, vodicVidjenAt: null },

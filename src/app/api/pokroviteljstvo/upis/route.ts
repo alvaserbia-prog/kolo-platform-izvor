@@ -22,19 +22,19 @@ import { mojiUpisi, upisiPokrovitelja, odgovorNaGreskuUpisa } from "@/lib/protok
  */
 export async function GET() {
   const session = await getServerSession(authOptions);
-  if (!session) return await greska("Nije prijavljen.", 401);
+  if (!session) return await greska("Nisi prijavljen. Prijavi se ponovo.", 401);
   const [upisi, davaoci] = await Promise.all([mojiUpisi(session.user.id), davaociZaposlenog(session.user.id)]);
   return NextResponse.json({ upisi, davaoci });
 }
 
 export async function POST(req: NextRequest) {
   const session = await getServerSession(authOptions);
-  if (!session) return await greska("Nije prijavljen.", 401);
+  if (!session) return await greska("Nisi prijavljen. Prijavi se ponovo.", 401);
   // Pravilnik čl. 53 st. 4: deo sistema koji licima van Srbije nije otvoren odbija server.
   const zatvoreno = await proveriDeoSistema(session.user.id, "POKROVITELJSTVO");
   if (zatvoreno) return zatvoreno;
   const body = await req.json().catch(() => null);
-  if (!body || typeof body !== "object") return await greska("Neispravan zahtev.", 400);
+  if (!body || typeof body !== "object") return await greska("Zahtev nije ispravan. Pokušaj ponovo.", 400);
 
   const logo = procitajLogoUrl(body.logoUrl);
   if (!logo.ok) return await greska(logo.razlog, 400);

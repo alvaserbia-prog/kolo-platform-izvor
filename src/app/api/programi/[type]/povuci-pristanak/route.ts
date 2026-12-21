@@ -30,11 +30,11 @@ export async function POST(
   { params }: { params: Promise<{ type: string }> },
 ) {
   const session = await getServerSession(authOptions);
-  if (!session) return await greska("Nije prijavljen.", 401);
+  if (!session) return await greska("Nisi prijavljen. Prijavi se ponovo.", 401);
 
   const { type } = await params;
   if (!DOZVOLJENI_TIPOVI.includes(type as ProgramType))
-    return await greska("Nepoznat tip programa.", 400);
+    return await greska("Program nije pronađen.", 400);
   const programType = type as ProgramType;
 
   const enrollment = await prisma.programEnrollment.findUnique({

@@ -203,7 +203,10 @@ export default function VerifikujNekoga({
 
       {mod === "broj" && (
         <form onSubmit={posaji} className="space-y-3">
+          {/* Natpisi iznad polja (150, 151, 162). */}
+          <label htmlFor="vn-broj" className="block text-sm font-medium text-kolo-text">{t("vn_label_broj")}</label>
           <input
+            id="vn-broj"
             type="text"
             inputMode="numeric"
             value={tokenIliBroj}
@@ -215,7 +218,9 @@ export default function VerifikujNekoga({
             required
           />
           <div>
+            <label htmlFor="vn-oznaka" className="mb-1 block text-sm font-medium text-kolo-text">{t("vn_label_oznaka")}</label>
             <input
+              id="vn-oznaka"
               type="text"
               value={oznaka}
               onChange={(e) => setOznaka(e.target.value)}

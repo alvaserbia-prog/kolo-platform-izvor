@@ -7,7 +7,7 @@
  * upisaće se kad uslov nastupi.
  *
  * Osnov: čl. 39 Pravilnika o dokazu stvarnosti; izuzetak od zabrane negativnog zapisa
- * je čl. 17 stav 2 tačka 5 Pravilnika o KOLO sistemu.
+ * je čl. 17 stav 2 tačka 3 Pravilnika o KOLO sistemu.
  *
  * 🔴 PRELAZNA RADNJA, NE TRAJAN INSTITUT. Sprovodi se jednom, dok sistem još nije
  * zvanično u radu — posle puštanja u rad ovakva ispravka bila bi znatno skuplja i
@@ -18,8 +18,8 @@
  * a uopšte nisu postavili svoj oglas"). Ranija varijanta je kapirala na nulu; to je
  * odbačeno jer daje ishod suprotan cilju radnje — ko je POEN već potrošio zadržao bi
  * ga, a ko ga je sačuvao vratio bi ga celog, pa bi usklađivanje nagradilo upravo ono
- * ponašanje zbog kog se sprovodi. Isto pravilo već važi kod otpisa prijateljstva,
- * poništenog prepisa po prijavi razmene i prevoda u maloletni.
+ * ponašanje zbog kog se sprovodi. Isto pravilo već važi kod poništenog prepisa po
+ * prijavi razmene.
  *
  * 🟢 Minus se sam popunjava baš ponašanjem koje se traži: zabeleženi doprinos od
  * 1.000 ostaje, pa kad čovek objavi oglas i Fondacija ga odobri, upisuje mu se 1.000
@@ -76,7 +76,7 @@ export type UskladjivanjeIshod = {
   /** Zbir koji se poništava — pun iznos, bez kapiranja. */
   poenPonisten: number;
   pogodjenihLjudi: number;
-  /** Koliko ljudi time prelazi u negativan zapis (Pravilnik čl. 17 st. 2 t. 5). */
+  /** Koliko ljudi time prelazi u negativan zapis (Pravilnik čl. 17 st. 2 t. 3). */
   ljudiUMinusu: number;
   /** Zbir negativnih stanja posle radnje, kao pozitivan broj. */
   ukupanMinus: number;
@@ -277,7 +277,7 @@ export async function uskladiZatecenePotvrde(opcije: {
         if (iznos <= 0) continue;
         const w = await tx.wallet.findUnique({ where: { userId }, select: { id: true } });
         if (!w) continue;
-        // 🔴 Pun iznos, bez kapiranja — zapis sme u minus (Pravilnik čl. 17 st. 2 t. 5).
+        // 🔴 Pun iznos, bez kapiranja — zapis sme u minus (Pravilnik čl. 17 st. 2 t. 3).
         await tx.wallet.update({ where: { id: w.id }, data: { balance: { decrement: iznos } } });
         await tx.wallet.update({
           where: { id: PROTOKOL_WALLET_ID },

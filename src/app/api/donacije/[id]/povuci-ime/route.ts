@@ -10,13 +10,13 @@ import {
 
 /**
  * GET  /api/donacije/[id]/povuci-ime — pregled pre potvrde: koliko POEN-a će biti
- *      poništeno, stanje zapisa posle toga i nivo za naredne donacije.
+ *      poništeno i stanje zapisa posle toga.
  * POST /api/donacije/[id]/povuci-ime — prevođenje javne donacije u anonimnu.
  *
  * Adresa ostaje „povuci-ime“ (interni identifikator, CLAUDE.md pravilo 12), a značenje
  * je od seta 5.1.2 prevođenje u anonimnu (Pravilnik o pokroviteljstvu i donacijama
  * čl. 12, Politika čl. 21 st. 5): ime se briše iz liste i zapisa donacije, a doprinos
- * evidentiran po toj donaciji se poništava, i u minus (Pravilnik čl. 17 st. 2 t. 11).
+ * evidentiran po toj donaciji se poništava, i u minus (Pravilnik čl. 17 st. 2 t. 8).
  * Sva logika je u `protokol/donacija-anonimna.ts`.
  *
  * Samo SOPSTVENA, potvrđena, javna donacija; tuđa i već anonimna daju isti odgovor
@@ -24,7 +24,7 @@ import {
  */
 export async function GET(_req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
   const session = await getServerSession(authOptions);
-  if (!session) return await greska("Nije prijavljen.", 401);
+  if (!session) return await greska("Nisi prijavljen. Prijavi se ponovo.", 401);
   const { id } = await params;
   try {
     return NextResponse.json(await pregledPrevodaUAnonimnu(session.user.id, id));
@@ -36,7 +36,7 @@ export async function GET(_req: NextRequest, { params }: { params: Promise<{ id:
 
 export async function POST(_req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
   const session = await getServerSession(authOptions);
-  if (!session) return await greska("Nije prijavljen.", 401);
+  if (!session) return await greska("Nisi prijavljen. Prijavi se ponovo.", 401);
   const { id } = await params;
   try {
     const ishod = await prevediUAnonimnu(session.user.id, id);

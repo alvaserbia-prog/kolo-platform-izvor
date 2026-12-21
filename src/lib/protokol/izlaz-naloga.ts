@@ -4,8 +4,10 @@
  *
  * Tri izlaza menjaju status naloga i SVA TRI zovu ovaj modul:
  *  - isključenje (`iskljucenje.ts` → `iskljuciKorisnika`, Uslovi čl. 32; zove ga i
- *    poništenje gazdinstva zbog lažne izjave i prijava lažnog roditeljstva);
- *  - gašenje naloga (`DELETE /api/profil`, istupanje, Uslovi čl. 30);
+ *    poništenje gazdinstva zbog lažne izjave);
+ *  - gašenje naloga (`gasenje-naloga.ts`): istupanje (`DELETE /api/profil`, Uslovi
+ *    čl. 30) i gašenje naloga koji je otvorilo maloletno lice (`maloletno-lice.ts`,
+ *    Pravilnik čl. 52);
  *  - utvrđenje da iza naloga ne stoji stvarna osoba (`lazna-verifikacija.ts` →
  *    `ponistiNepostojeciNalog`, dokaz stvarnosti čl. 32, 34).
  *
@@ -17,25 +19,24 @@
  * `__tests__/izlaz-naloga-izvor.test.ts`.
  *
  * 🔴 Šta se NE dira (CLAUDE.md pravila 1, 6): transakcije i zapisi POEN-a, veze u
- * grafu koje je nalog DAO (dokaz stvarnosti čl. 30), potvrde gosta Kola i
- * potvrde postojanja deteta koje je DAO, nadzorni zapisi i predmeti, zapis otvaranja
+ * grafu koje je nalog DAO (dokaz stvarnosti čl. 30), potvrde gosta Kola koje je
+ * DAO, nadzorni zapisi i predmeti, zapis otvaranja
  * poziva (čuva se dok postoji nalog pozvanog, dokaz stvarnosti čl. 10 st. 4). Negativan zapis
  * ovde ne nastaje — otpis pri istupanju iz gazdinstva ide kroz `prestanakGazdinstva`
- * (šesti osnov, Pravilnik čl. 17 st. 2 t. 6).
+ * (četvrti osnov, Pravilnik čl. 17 st. 2 t. 4).
  *
  * 🔴 Negativan zapis pri istupanju i isključenju (Pravilnik čl. 33 st. 7, set 5.1.2):
  * ime, mesto i broj čuva `sacuvajNegativanZapisPriPrestanku`
  * (`negativan-zapis-prestanak.ts`), koju izlaz zove u istoj transakciji PRE ovog
  * modula, jer korak 5 ispod briše ime. Nepostojeći nalog (dokaz stvarnosti čl. 32)
- * red ne čuva — iza njega nema lica na koje bi se zapis preneo.
+ * red ne čuva — iza njega nema lica na koje bi se zapis preneo; ne čuva ga ni nalog
+ * koji je otvorilo maloletno lice (Pravilnik čl. 52 st. 3).
  */
-import { prisma } from "@/lib/prisma";
 import { Prisma } from "@/generated/prisma/client";
 import { preracunajStatusNaloga, posledicePromeneStatusa, prestaoStatus, type PromenaStatusa } from "./status";
 import { obrisiIdentitet } from "./identitet";
 import { obrisiPreporuke } from "./preporuka";
 import { KLJUC_ZAHTEV_POTVRDA } from "./program-potvrda";
-import { obrisiKutijuZelja } from "./kutija-zelja";
 import { zatvoriTimKolaPriIzlazu } from "./tim-kola";
 import { obrisiSadrzajPriPrestanku } from "./prestanak-sadrzaja";
 
@@ -45,8 +46,6 @@ export type IzlazNaloga = {
   promena: PromenaStatusa;
   /** Čuvari Kola kojima je delegiranje prema ovom nalogu prestalo — dobijaju obaveštenje. */
   delegatori: string[];
-  /** Prepisi deteta ka ovom nalogu koji su čekali roditelja i sada su zatvoreni. */
-  prepisiDece: { deteId: string; iznos: number }[];
   /** Fotografije dokaza operativnog doprinosa koje posledice brišu sa R2 (Politika čl. 30 st. 5). */
   slikeDokaza: string[];
 };
@@ -78,19 +77,13 @@ export type IzlazNaloga = {
  * 10. socijalni programi — prijava na čekanju i aktivna prijava se obustavljaju, uneti
  *     podaci se brišu (programi čl. 7, 21 st. 4), nedovršene potvrde se zatvaraju; nedovršene
  *     potvrde koje se od OVOG naloga traže za tuđe prijave se brišu (programi čl. 5);
- * 11. zahtevi za potvrdu postojanja deteta na čekanju (deca čl. 13) u kojima je nalog
- *     roditelj ili dete — date potvrde ostaju;
- * 12. prepisi deteta koji čekaju roditelja (deca čl. 30), u kojima je nalog dete ili
- *     primalac — zatvaraju se (`ISTEKAO`); ništa nije skinuto, pa se ništa ne vraća;
- * 13. push pretplate — nalog bez statusa ne prima obaveštenja na uređaj;
- * 14. Kutija želja — predlozi naloga (sa podrškama i odgovorima) i podrške koje je
- *     dao se brišu (odluka vlasnika 25.10.2026);
- * 15. slobodan tekst, dokazi i opisi (`obrisiSadrzajPriPrestanku`): plan, opis i dokaz
- *     operativnog doprinosa, tekst prigovora i prijava, prijave grešaka, tekst uz prepis
- *     deteta, opis zapisa sa podatkom o ličnosti — pri SVAKOM prestanku statusa
- *     (istupanje, isključenje, nepostojeći nalog; Politika čl. 42 st. 1–2, Pravilnik
- *     čl. 55 st. 2). Fotografije sa R2 briše `poslediceIzlaskaNaloga`.
- * 16. Tim Kola — volontiranje prestaje (lice bez statusa učesnika ne volontira,
+ * 11. push pretplate — nalog bez statusa ne prima obaveštenja na uređaj;
+ * 12. slobodan tekst, dokazi i opisi (`obrisiSadrzajPriPrestanku`): plan, opis i dokaz
+ *     operativnog doprinosa, tekst prigovora i prijava, prijave grešaka, opis zapisa
+ *     sa podatkom o ličnosti — pri SVAKOM prestanku statusa (istupanje, isključenje,
+ *     nepostojeći nalog; Politika čl. 37 st. 1–2, Pravilnik čl. 55 st. 2).
+ *     Fotografije sa R2 briše `poslediceIzlaskaNaloga`.
+ * 13. Tim Kola — volontiranje prestaje (lice bez statusa učesnika ne volontira,
  *     operativni čl. 28 st. 1): prijave na termine se brišu (čuvaju se dok traje ugovor),
  *     a datum zaključenja i prestanka ugovora ostaje (Politika čl. 30 st. 8, radnja br. 30).
  */
@@ -195,53 +188,30 @@ export async function ugasiOznakeNaloga(tx: Tx, userId: string): Promise<IzlazNa
   await tx.programPotvrda.deleteMany({ where: { verifikatorId: userId, status: "CEKA" } });
   await tx.notifikacija.deleteMany({ where: { userId, kljuc: KLJUC_ZAHTEV_POTVRDA } });
 
-  // 11. Zahtevi za potvrdu postojanja deteta na čekanju.
-  await tx.potvrdaPostojanjaDeteta.deleteMany({
-    where: { OR: [{ roditeljId: userId }, { deteId: userId }], potvrdjenoAt: null },
-  });
-
-  // 12. Prepisi deteta koji čekaju roditelja.
-  const prepisi = await tx.prepisOdobrenje.findMany({
-    where: { status: "CEKA", OR: [{ deteId: userId }, { primalacId: userId }] },
-    select: { id: true, deteId: true, iznos: true },
-  });
-  if (prepisi.length > 0) {
-    await tx.prepisOdobrenje.updateMany({
-      where: { id: { in: prepisi.map((p) => p.id) }, status: "CEKA" },
-      data: { status: "ISTEKAO", odlucenoAt: sada },
-    });
-  }
-  const prepisiDece = prepisi.filter((p) => p.deteId !== userId).map((p) => ({ deteId: p.deteId, iznos: p.iznos }));
-
-  // 13. Push pretplate.
+  // 11. Push pretplate.
   await tx.pushPretplata.deleteMany({ where: { userId } });
 
-  // 14. Kutija želja.
-  await obrisiKutijuZelja(tx, userId);
-
-  // 15. Slobodan tekst, dokazi i opisi (Politika čl. 42 st. 2).
+  // 12. Slobodan tekst, dokazi i opisi (Politika čl. 37 st. 2).
   const novcanik = await tx.wallet.findUnique({ where: { userId }, select: { id: true } });
   const { slike: slikeDokaza } = await obrisiSadrzajPriPrestanku(tx, userId, novcanik?.id ?? null);
 
-  // 16. Tim Kola.
+  // 13. Tim Kola.
   await zatvoriTimKolaPriIzlazu(tx, userId);
 
-  return { promena, delegatori, prepisiDece, slikeDokaza };
+  return { promena, delegatori, slikeDokaza };
 }
 
 /**
  * Posledice izlaska — VAN transakcije, ne baca (pravilo 8; svaki korak zasebno):
  *
  *  - `posledicePromeneStatusa` za sam nalog, BEZ obaveštenja njemu o statusu: aktivno
- *    ZRNO ide u otključavanje (Pravilnik čl. 33 st. 1), deca roditelja prelaze u
- *    stanje bez živog roditelja (deca čl. 5, 6), prava u gazdinstvu se osvežavaju;
+ *    ZRNO ide u otključavanje (Pravilnik čl. 33 st. 1), prava u gazdinstvu se osvežavaju;
  *  - gazdinstvo: nalog istupa (član gazdinstva je samo učesnik, gazdinstva čl. 9 st. 1;
  *    pri lažnoj izjavi je gazdinstvo već prestalo, pa ovo ne nalazi ništa);
  *  - vaučeri: uzeti a neiskorišćeni se oslobađaju (nabavke čl. 33), ovlašćenja
  *    zaposlenih kod davaoca prestaju (donacije čl. 32 st. 3), upis pokrovitelja bez
  *    neiskorišćenih vaučera se briše (donacije čl. 18 st. 4);
- *  - obaveštenja DRUGIMA: delegatorima čije je delegiranje prestalo i deci čiji je
- *    prepis ka ovom nalogu zatvoren;
+ *  - obaveštenja DRUGIMA: delegatorima čije je delegiranje prestalo;
  *  - fotografije dokaza operativnog doprinosa se brišu sa R2.
  */
 export async function poslediceIzlaskaNaloga(userId: string, izlaz: IzlazNaloga): Promise<void> {
@@ -271,7 +241,7 @@ export async function poslediceIzlaskaNaloga(userId: string, izlaz: IzlazNaloga)
     }
   }
 
-  if (izlaz.delegatori.length === 0 && izlaz.prepisiDece.length === 0) return;
+  if (izlaz.delegatori.length === 0) return;
   try {
     const { obavesti } = await import("@/lib/notifikacije");
     for (const d of izlaz.delegatori) {
@@ -284,19 +254,6 @@ export async function poslediceIzlaskaNaloga(userId: string, izlaz: IzlazNaloga)
         link: "/zrno",
         email: false,
       }).catch((e) => console.error("[izlaz] obaveštenje delegatoru", d, e));
-    }
-    if (izlaz.prepisiDece.length > 0) {
-      const primalac = await prisma.user.findUnique({ where: { id: userId }, select: { pseudonim: true } });
-      for (const p of izlaz.prepisiDece) {
-        await obavesti(p.deteId, {
-          tip: "prepis_odbijen",
-          kljuc: "notifikacije.prepis_odbijen",
-          parametri: { iznos: p.iznos, pseudonim: primalac?.pseudonim ?? "?" },
-          naslov: "Prepis nije izvršen",
-          tekst: `Prepis od ${p.iznos.toLocaleString("sr-RS")} POENA članu ${primalac?.pseudonim ?? "?"} nije izvršen.`,
-          link: "/novcanik",
-        }).catch((e) => console.error("[izlaz] obaveštenje detetu", p.deteId, e));
-      }
     }
   } catch (e) {
     console.error("[izlaz] obaveštenja drugima nisu poslata", userId, e);

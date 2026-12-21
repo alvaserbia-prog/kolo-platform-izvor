@@ -21,6 +21,6 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function NabavkePage() {
   const session = await getServerSession(authOptions);
   if (!session) redirect("/login");
-  // Nabavke koristi ko je u Kolu (i gost Kola); dečji nalog se ne zaključava ovim obrascem.
-  return <NabavkeKlijent zakljucano={!session.user.verified && !session.user.maloletan} />;
+  // Nabavke koristi ko je u Kolu (i gost Kola).
+  return <NabavkeKlijent zakljucano={!session.user.verified} />;
 }

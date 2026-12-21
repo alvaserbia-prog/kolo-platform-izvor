@@ -14,6 +14,6 @@ import { dohvatiPristanke } from "@/lib/protokol/pristanak";
  */
 export async function GET() {
   const session = await getServerSession(authOptions);
-  if (!session) return await greska("Nije prijavljen.", 401);
+  if (!session) return await greska("Nisi prijavljen. Prijavi se ponovo.", 401);
   return NextResponse.json({ pristanci: await dohvatiPristanke(session.user.id) });
 }

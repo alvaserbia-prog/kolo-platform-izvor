@@ -23,14 +23,14 @@ import { registarPredloga } from "@/lib/protokol/nabavka";
  */
 export async function POST() {
   const session = await getServerSession(authOptions);
-  if (!session) return await greska("Nije prijavljen.", 401);
+  if (!session) return await greska("Nisi prijavljen. Prijavi se ponovo.", 401);
   const me = await prisma.user.findUnique({ where: { id: session.user.id }, select: { admin: true } });
-  if (!jeAdmin(me)) return await greska("Nemate ovlašćenje.", 403);
+  if (!jeAdmin(me)) return await greska("Nemaš pristup ovome.", 403);
 
   const faza = await dohvatiFazuStatus();
   if (faza.faza !== "FAZA_2") {
     return await greska(
-      "Gornje Kolo glasa tek u Fazi 2. Do tada predmet nabavke određuje Upravni odbor (čl. 12 st. 1).",
+      "Gornje Kolo još nije počelo, pa predmet nabavke određuje Upravni odbor (čl. 12 st. 1).",
       403
     );
   }

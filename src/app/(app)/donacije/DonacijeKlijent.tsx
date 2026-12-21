@@ -20,7 +20,6 @@ interface Donacija {
   id: string;
   amountRSD: number;
   cumulativeRSD: number;
-  level: number;
   poenEmitted: number;
   /** Set 5.3.0: OTKAZANA = najavu je donator otkazao; NIJE_PRIMLJENA = Fondacija je utvrdila
    *  da uplata nije stigla. NA_PROVERI i PONISTENO su zatečeni zapisi ukinute donacije unapred. */
@@ -31,7 +30,6 @@ interface Donacija {
   /** Najava bez potvrde — donator sme da je otkaže (set 5.3.0). */
   smeOtkazati: boolean;
   /** Od kada Fondacija sme da utvrdi da donacija nije primljena (ISO), za najavu uz potvrdu. */
-  nijePrimljenoOd: string | null;
   javno: boolean;
   /** Ime još stoji u listi. */
   imeObjavljeno: boolean;
@@ -54,26 +52,16 @@ interface JavnaDonacija {
    *  (donacije čl. 11, set 4.8.2); ruta šalje oba polja kao `null`. */
   pseudonim: null;
   userId: null;
-  /** 🔴 Bez broja POEN-a i nivoa — RSD i POEN u istom redu daju odnos (R-01). */
+  /** 🔴 Bez broja POEN-a — RSD i POEN u istom redu daju odnos (R-01). */
   amountRSD: number;
   createdAt: string;
 }
 
-interface RangRed {
-  nivo: number;
-  do: number;
-  kurs: number;
-}
-
 interface DonacijeData {
-  trenutniNivo: number;
-  trenutniKurs: number;
   kumulativRSD: number;
   racun: string | null; // iz IPS konfiguracije (18 cifara) — null dok se račun ne otvori
   donacije: Donacija[];
-  listaZakljucana: boolean;
   listaDonacija: JavnaDonacija[];
-  rangTabela: RangRed[];
 }
 
 
@@ -81,8 +69,6 @@ interface DonacijeData {
 export default function DonacijeKlijent() {
   const locale = useLocale();
   const t = useTranslations("donacije");
-  // Koeficijent sa decimalnim zarezom, kao na ZRNO i pokroviteljstvu („1,10“, ne „1.10“).
-  const koef = (k: number) => k.toLocaleString(intlTag(locale), { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   const tc = useTranslations("common");
   const [data, setData] = useState<DonacijeData | null>(null);
   const [loading, setLoading] = useState(true);
@@ -104,7 +90,7 @@ export default function DonacijeKlijent() {
 
   // Prevođenje javne donacije u anonimnu (donacije čl. 12, set 5.1.2). Jednosmerno:
   // ime se briše iz zapisa, a doprinos po toj donaciji se poništava, i u minus
-  // (Pravilnik čl. 17 st. 2 t. 10). Pre potvrde ekran kaže tačan broj POEN-a koji se
+  // (Pravilnik čl. 17 st. 2 t. 8). Pre potvrde ekran kaže tačan broj POEN-a koji se
   // poništava i stanje zapisa posle toga — broj daje server (pregled), ne ekran.
   // Otkazivanje najave za koju nije poslata potvrda (set 5.3.0). Ništa nije evidentirano.
   async function otkaziNajavu(id: string) {
@@ -122,9 +108,9 @@ export default function DonacijeKlijent() {
         setPovlacenjeGreska(id);
         return;
       }
-      const pregled: { ponistava: number; stanjePosle: number; nivoPosle: number } = await pr.json();
+      const pregled: { ponistava: number; stanjePosle: number } = await pr.json();
       const poruka =
-        t("anonimna_potvrda", { iznos: pregled.ponistava.toLocaleString(intlTag(locale)), nivo: pregled.nivoPosle }) +
+        t("anonimna_potvrda_ponistenje", { iznos: pregled.ponistava.toLocaleString(intlTag(locale)) }) +
         (pregled.stanjePosle < 0 ? " " + t("anonimna_potvrda_minus", { stanje: pregled.stanjePosle.toLocaleString(intlTag(locale)) }) : "");
       if (!(await potvrdi({ poruka, opasno: true }))) return;
       const r = await fetch(`/api/donacije/${id}/povuci-ime`, { method: "POST" });
@@ -144,21 +130,16 @@ export default function DonacijeKlijent() {
   if (loading) return <Stranica><Ucitavanje className="py-12 text-center" /></Stranica>;
   if (!data) return <Stranica><Obavestenje vrsta="greska">{tc("greska_ucitavanja")}</Obavestenje></Stranica>;
 
-  const sledeci = data.rangTabela.find((r) => r.nivo === data.trenutniNivo + 1);
-
-
   return (
     <Stranica>
       {dijalog}
-      {/* Zeleno zaglavlje (odluka vlasnika 02.11.2026): rečenica o nepovratnosti,
-          nivo i ukupan iznos donacija, radnja vodi na izbor uplate. */}
+      {/* Zeleno zaglavlje (odluka vlasnika 02.11.2026): rečenica o nepovratnosti i
+          ukupan iznos donacija, radnja vodi na izbor uplate. Nivoa nema od 18.12.2026. */}
       <NaslovStranice
         varijanta="istaknuto"
         naslov={t("naslov")}
         opis={t("objasnjenje")}
         brojke={[
-          // Samo „Nivo 1" — reč „dostignut" je uz nulti iznos zbunjivala (odluka vlasnika 05.12.2026).
-          { vrednost: t("nivo", { n: data.trenutniNivo }), oznaka: null },
           { vrednost: `${data.kumulativRSD.toLocaleString(intlTag(locale))} RSD`, oznaka: t("zaglavlje_ukupno") },
         ]}
         radnja={
@@ -211,64 +192,10 @@ export default function DonacijeKlijent() {
           poziv na broj, pa potvrda o uplati. Kartice i gotovine nema (donacije čl. 4 st. 1). */}
       <UplataDonacije javno={javno} onPromena={osvezi} />
 
-      {/* Koeficijent dostignutog nivoa — nivo i ukupan iznos su u zaglavlju. */}
-      <Kartica className="space-y-2">
-        <div className="flex items-baseline justify-between gap-3">
-          <p className="text-sm font-semibold text-kolo-text">{t("trenutni_kurs")} <span className="font-normal text-kolo-muted">{t("kurs_opis")}</span></p>
-          <p className="text-2xl font-bold text-kolo-gold-700">{koef(data.trenutniKurs)}</p>
-        </div>
-        <p className="text-xs text-kolo-muted">{t("rang_pojasnjenje")}</p>
-        {sledeci && (
-          <p className="text-xs text-kolo-muted">
-            {t("do_nivoa", { n: sledeci.nivo, kurs: koef(sledeci.kurs) })}{" "}
-            <span className="font-semibold text-kolo-text">
-              {(sledeci.do - data.kumulativRSD).toLocaleString(intlTag(locale))} RSD
-            </span>
-          </p>
-        )}
-      </Kartica>
-
-      {/* Tabela rangova — sklopljena, otvara se klikom (C2, uloga 1). */}
-      <Kartica padding="nema" className="overflow-hidden">
-        <details className="group">
-        <summary className="flex min-h-11 list-none items-center justify-between px-4 py-3 border-b border-kolo-border cursor-pointer text-sm font-semibold text-kolo-text [&::-webkit-details-marker]:hidden">
-          {t("tabela_naslov")}
-          <span aria-hidden="true" className="text-kolo-muted transition-transform group-open:rotate-90">›</span>
-        </summary>
-        <div className="overflow-x-auto">
-          <table className="w-full min-w-[280px] text-sm">
-            <thead>
-              <tr className="bg-kolo-bg border-b border-kolo-border">
-                <th className="px-4 py-2 text-left text-xs font-medium text-kolo-muted">{t("tabela_nivo")}</th>
-                <th className="px-4 py-2 text-right text-xs font-medium text-kolo-muted">{t("tabela_do")}</th>
-                <th className="px-4 py-2 text-right text-xs font-medium text-kolo-muted">{t("tabela_kurs")}</th>
-              </tr>
-            </thead>
-            <tbody>
-              {data.rangTabela.map((r) => {
-                const active = r.nivo === data.trenutniNivo;
-                return (
-                  <tr
-                    key={r.nivo}
-                    className={`border-b border-kolo-border last:border-0 ${active ? "bg-kolo-green-100/50" : ""}`}
-                  >
-                    <td className={`px-4 py-2.5 font-medium ${active ? "text-kolo-green-900" : "text-kolo-text"}`}>
-                      {r.nivo}
-                      {active && <span className="ml-2 text-xs text-kolo-green-700 font-semibold">{t("vas_nivo_oznaka")}</span>}
-                    </td>
-                    <td className={`px-4 py-2.5 text-right text-xs ${active ? "text-kolo-green-900" : "text-kolo-muted"}`}>
-                      {r.do.toLocaleString(intlTag(locale))}
-                    </td>
-                    <td className={`px-4 py-2.5 text-right ${active ? "text-kolo-green-700 font-semibold" : "text-kolo-muted"}`}>
-                      {koef(r.kurs)}
-                    </td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
-        </div>
-        </details>
+      {/* Za svaki dinar jedan POEN (donacije čl. 8; odluka vlasnika 18.12.2026). Nivoa,
+          koeficijenta i tabele nivoa više nema. */}
+      <Kartica>
+        <p className="text-sm text-kolo-text">{t("jedan_za_dinar")}</p>
       </Kartica>
 
       {/* Istorija donacija */}
@@ -290,7 +217,7 @@ export default function DonacijeKlijent() {
                     {d.amountRSD.toLocaleString(intlTag(locale))} RSD
                   </p>
                   <p className="text-xs text-kolo-muted mt-0.5">
-                    {new Date(d.createdAt).toLocaleDateString(intlTag(locale))} · {t("nivo", { n: d.level })}
+                    {new Date(d.createdAt).toLocaleDateString(intlTag(locale))}
                   </p>
                 </div>
                 <div className="text-right">
@@ -387,11 +314,7 @@ export default function DonacijeKlijent() {
       {/* Javna lista donacija — javni donatori imenom, anonimni bez imena */}
       <section className="space-y-3">
         <NaslovSekcije opis={t("lista_opis")}>{t("lista_naslov")}</NaslovSekcije>
-        {data.listaZakljucana ? (
-          <Kartica padding="nema">
-            <PraznoStanje kompaktno naslov={t("lista_zakljucana")} />
-          </Kartica>
-        ) : data.listaDonacija.length === 0 ? (
+        {data.listaDonacija.length === 0 ? (
           <Kartica padding="nema">
             <PraznoStanje kompaktno naslov={t("lista_prazno")} />
           </Kartica>

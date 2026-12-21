@@ -9,25 +9,12 @@ import OglasDetalj from "../../(app)/pijaca/[id]/OglasDetalj";
 import { pocetakDana } from "@/lib/potvrde-dnevno-pravila";
 import { smeDaSalje } from "@/lib/doprinos-pravila";
 import { jeNadoknada, raspolozivo } from "@/lib/protokol/nadoknada";
-import {
-  IZBOR_UCESNIKA,
-  smeDaPrepise,
-  smeDaVidiOglas,
-  smePokrenutiRazgovor,
-  smeVidetiPseudonimOglasivaca,
-  ucesnikIzReda,
-  ucitajUcesnika,
-} from "@/lib/protokol/deca";
-import { idPrijatelja } from "@/lib/protokol/prijateljstva";
-import { jeAdmin } from "@/lib/dozvole";
+import { smePokrenutiRazgovor } from "@/lib/nov-clan-pravila";
 
 // og:image se ovde NE navodi — obezbeđuje ga susedni `opengraph-image.tsx`
 // (1200×630 PNG sa fotografijom oglasa, uz og:image:width/height/type), jedini
 // oblik koji Viber i Messenger pouzdano prikazuju pri PRVOM deljenju linka.
 // Twitter/X bez sopstvene slike pada nazad na og:image.
-//
-// Ta ruta sprovodi vidljivost oglasa deteta sama za sebe — file-convention
-// slika se emituje i kad `generateMetadata` vrati prazno.
 
 export async function generateMetadata({
   params,
@@ -37,15 +24,9 @@ export async function generateMetadata({
   const { id } = await params;
   const listing = await prisma.marketplaceListing.findUnique({
     where: { id },
-    select: { title: true, description: true, seller: { select: { maloletan: true } } },
+    select: { title: true, description: true },
   });
   if (!listing) return {};
-
-  // Oglas maloletnog korisnika nije javno dostupan (Pravilnik o učešću dece čl. 24), pa mu
-  // naslov i opis ne smeju u zaglavlje stranice ni u OG karticu — odatle ih
-  // pokupe Gugl i svaki program za poruke, bez ijedne prijave. Sliku zatvara
-  // `opengraph-image.tsx` sopstvenom proverom.
-  if (listing.seller.maloletan) return {};
 
   // Opis sa kartice (početni deo), fallback na opšti opis sistema.
   const opis = (listing.description?.trim() || SITE_DESCRIPTION).slice(0, 200);
@@ -92,72 +73,44 @@ export default async function OglasPage({ params }: { params: Promise<{ id: stri
   const listing = await prisma.marketplaceListing.findUnique({
     where: { id },
     include: {
-      seller: { select: { ...IZBOR_UCESNIKA, pseudonim: true, verified: true } },
+      seller: { select: { id: true, pseudonim: true, verified: true } },
       gazdinstvo: { select: { ...GAZDINSTVO_ZA_OZNAKU.select, naziv: true } },
     },
   });
 
   if (!listing) notFound();
 
-  // Vidljivost oglasa maloletnog korisnika (Pravilnik o učešću dece čl. 24).
-  //
-  // 🔴 `notFound()`, ne poruka o zabrani: poruka bi potvrdila da oglas postoji, a
-  // time i da postoji dete koje ga je objavilo — upravo ono što se skriva. Isti
-  // izbor kao 404 u `GET /api/pijaca/[id]`.
-  const posmatrac = session ? await ucitajUcesnika(session.user.id) : null;
-  const prodavac = ucesnikIzReda(listing.seller);
-  const smem = smeDaVidiOglas(
-    posmatrac ? { ...posmatrac, admin: jeAdmin(session?.user) } : null,
-    prodavac,
-  );
-  if (!smem) notFound();
-
-  // Dete sa roditeljem oglas vidi BEZ pseudonima oglašivača, osim oglasa svojih
-  // prijatelja, i piše samo prijateljima (Pravilnik o učešću dece čl. 5 st. 1 t. 2).
-  const deteSaRoditeljem = !!posmatrac?.maloletan && posmatrac.stanje === "POVEZANO";
-  const prijatelji = deteSaRoditeljem && posmatrac ? await idPrijatelja(posmatrac.id) : [];
-  const vidiPseudonim = smeVidetiPseudonimOglasivaca(posmatrac, listing.sellerId, prijatelji);
-  const suPrijatelji = deteSaRoditeljem && prijatelji.includes(listing.sellerId) && listing.sellerId !== posmatrac?.id;
+  const posmatracId = session?.user?.id ?? null;
+  const prodavac = listing.seller;
 
   /**
-   * Sme li posmatrač da pokrene razgovor povodom oglasa.
-   *
-   * 🔴 NE `session.user.verified`. Maloletni nalog je trajno neverifikovan (deca čl. 29 st. 2),
-   * pa je dete na svakom tuđem oglasu dobijalo poziv da postane redovan član — a
-   * ruta `POST /api/poruke` mu razgovor sve vreme dozvoljava. Ista funkcija odlučuje
-   * i tamo i ovde, pa se to dvoje više ne može raziće.
+   * Sme li posmatrač da pokrene razgovor povodom oglasa. Ista funkcija odlučuje i u
+   * ruti `POST /api/poruke`, pa se dugme i ruta ne mogu razići.
    */
-  const razgovor = posmatrac
+  const razgovor = posmatracId
     ? smePokrenutiRazgovor(
-        posmatrac,
-        prodavac,
-        (session?.user?.verified ?? false) || (await imaRazgovor(posmatrac.id, prodavac.id)),
+        (session?.user?.verified ?? false) || (await imaRazgovor(posmatracId, prodavac.id)),
         // Nov član sa stranice oglasa: povod je ovaj oglas (Uslovi čl. 14 st. 2).
-        { povodOglasom: true, pokrenutihDanas: await pokrenutihDanas(posmatrac.id) },
-        suPrijatelji,
+        { povodOglasom: true, pokrenutihDanas: await pokrenutihDanas(posmatracId) },
       )
     : ({ ok: false, razlog: "", status: 403 } as const);
 
   /**
    * Sme li posmatrač da prepiše POEN oglašivaču — ista pravila kojima odlučuje
-   * `/api/transfer` (dečji par → `smeDaPrepise`, inače `smeDaSalje`; nadoknada
-   * zatvara prepis). Dugme je samo prečica, odluku i dalje donosi ruta.
+   * `/api/transfer` (`smeDaSalje`; nadoknada zatvara prepis). Dugme je samo prečica, odluku i dalje donosi ruta.
    *
    * Nudi se samo kad posmatrač ima šta da prepiše: raspoloživo stanje umanjeno za
    * ograničeni iznos (donacije čl. 6 st. 7), isto kao u `izvrsiPrepis`. Pri stanju 0
    * `jeNadoknada` je `false`, pa je dugme stajalo i onome ko nema nijedan POEN.
    */
   const smePrepisati = await (async () => {
-    if (!posmatrac || posmatrac.id === prodavac.id) return false;
-    if (posmatrac.maloletan || prodavac.maloletan) {
-      if (!smeDaPrepise(posmatrac, prodavac).ok) return false;
-    }
+    if (!posmatracId || posmatracId === prodavac.id) return false;
     const ja = await prisma.user.findUnique({
-      where: { id: posmatrac.id },
+      where: { id: posmatracId },
       select: { tipKorisnika: true, wallet: { select: { id: true, balance: true } } },
     });
     if (!ja?.wallet) return false;
-    if (!posmatrac.maloletan && !prodavac.maloletan && !smeDaSalje(ja.tipKorisnika)) return false;
+    if (!smeDaSalje(ja.tipKorisnika)) return false;
     if (jeNadoknada(ja.wallet.balance)) return false;
     return raspolozivo(ja.wallet.balance) > 0;
   })();
@@ -182,9 +135,8 @@ export default async function OglasPage({ params }: { params: Promise<{ id: stri
         status: listing.status,
         createdAt: listing.createdAt.toISOString(),
         sellerId: listing.seller.id,
-        sellerPseudonim: vidiPseudonim ? listing.seller.pseudonim : null,
+        sellerPseudonim: listing.seller.pseudonim,
         sellerVerified: listing.seller.verified,
-        sellerMaloletan: listing.seller.maloletan,
         domace: jeDomace({ sellerId: listing.sellerId, alkoholnoPice: listing.alkoholnoPice, gazdinstvo: listing.gazdinstvo })
           ? { gazdinstvoId: listing.gazdinstvo!.id, naziv: listing.gazdinstvo!.naziv }
           : null,
@@ -196,18 +148,8 @@ export default async function OglasPage({ params }: { params: Promise<{ id: stri
       }}
       isVerified={session?.user?.verified ?? false}
       jePrijavljen={!!session?.user}
-      posmatracMaloletan={posmatrac?.maloletan ?? false}
       smePisati={razgovor.ok}
       smePrepisati={smePrepisati}
-      razlogZabrane={
-        posmatrac?.maloletan && !razgovor.ok
-          ? posmatrac.stanje === "AKTIVNO"
-            ? "odrasli_zabranjeni"
-            : posmatrac.stanje === "POVEZANO"
-              ? "samo_prijatelji"
-              : "ceka_odobrenje"
-          : null
-      }
     />
   );
 }

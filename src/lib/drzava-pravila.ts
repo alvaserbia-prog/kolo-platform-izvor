@@ -132,7 +132,6 @@ export const DELOVI_SISTEMA = [
   "TIM_KOLA",
   "ZADRUGE",
   "PROGRAMI",
-  "DECA",
   "GAZDINSTVA",
 ] as const;
 
@@ -169,7 +168,6 @@ export const STRANICE_DELA: Record<DeoSistema, readonly string[]> = {
   TIM_KOLA: ["/tim-kola"],
   ZADRUGE: ["/zadruge"],
   PROGRAMI: ["/programi"],
-  DECA: ["/deca"],
   GAZDINSTVA: ["/gazdinstva/prijava"],
 };
 
@@ -199,13 +197,4 @@ export function deoOtvorenZaMesto(deo: DeoSistema, mesto: string | null | undefi
 export const PORUKA_DEO_NIJE_OTVOREN: Record<Exclude<Drzava, "RS">, string> = {
   BA: "Ovaj deo sistema još nije otvoren za ljude koji žive u Bosni i Hercegovini.",
   OSTALE: "Ovaj deo sistema još nije otvoren za ljude koji žive van Srbije.",
-};
-
-/**
- * Poruka pri upisu mesta van Srbije uz nalog deteta ili nalog roditelja sa povezanim
- * detetom: nalozi dece toj državi nisu otvoreni, pa se takvo mesto ne upisuje.
- */
-export const PORUKA_MESTO_UZ_DETE: Record<Exclude<Drzava, "RS">, string> = {
-  BA: "Nalozi dece još nisu otvoreni za ljude koji žive u Bosni i Hercegovini, pa se uz ovaj nalog ne može upisati mesto u toj državi.",
-  OSTALE: "Nalozi dece još nisu otvoreni za ljude koji žive van Srbije, pa se uz ovaj nalog ne može upisati mesto van Srbije.",
 };

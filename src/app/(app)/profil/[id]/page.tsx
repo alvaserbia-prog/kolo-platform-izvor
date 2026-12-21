@@ -15,13 +15,11 @@ import Link from "next/link";
 import IndeksSekcija from "@/components/profil/IndeksSekcija";
 import OznakaStatusa from "@/components/OznakaStatusa";
 import type { StatusUcesnika } from "@/lib/status-ucesnika-pravila";
-import type { NaStaSeCeka } from "@/lib/deca-pravila";
 import Pseudonim from "@/components/Pseudonim";
 import { useTranslations, useLocale } from "next-intl";
 import { formatCenaGlavni, iznosZaJedinicu, prikaziJedinicuCene } from "@/lib/cena-oglas";
 import { kategorijaEmoji, kategorijaKljuc } from "@/lib/kategorije";
 import { profilHref } from "@/lib/profil-link";
-import PrijavaRoditeljstva from "@/components/deca/PrijavaRoditeljstva";
 import { klaseDugmeta } from "@/components/ui/Dugme";
 import Obavestenje from "@/components/ui/Obavestenje";
 import Kartica from "@/components/ui/Kartica";
@@ -55,26 +53,9 @@ interface Oglas {
   slike: number;
 }
 
-/**
- * Zatvoren prikaz maloletnog naloga (Pravilnik o učešću dece — član o pristupu
- * profilu maloletnog korisnika). Kad server vrati ovo umesto profila, stranica
- * NE renderuje ništa od profila — vidi `ZatvorenProfil`.
- */
-interface ZatvorenProfil {
-  pseudonim: string;
-  roditelji: { id: string; pseudonim: string }[];
-  razlog: "PUNOLETAN" | "NIJE_PRIJATELJ";
-}
-
 interface ProfilData {
   id: string;
   pseudonim: string;
-  /** Škola maloletnog korisnika (deca čl. 26). Punoletan nalog je nema. */
-  skola: { sifra: string; naziv: string; mesto: string } | null;
-  /** Veza roditelj–dete je javna u oba smera (odluka vlasnika, 18.08.2026). */
-  roditelji: { id: string; pseudonim: string }[];
-  deca: { id: string; pseudonim: string; avatar: string | null }[];
-  zatvoren?: ZatvorenProfil;
   /**
    * Sužen pregled (R-01, mera M-9): profil gleda član čiji je identitet utvrđen
    * na donatorskom putu, ali ga niko nije potvrdio. Vidi pseudonim, oglase i
@@ -82,10 +63,6 @@ interface ProfilData {
    * istoriju i telefon ne vidi. Odluku donosi server — ovo je samo prikaz.
    */
   suzen?: boolean;
-  /** Maloletni korisnik (Modul Deca) — bez indeksa i bez lanca potvrda. */
-  maloletan?: boolean;
-  /** Posmatrač je roditelj ovog deteta — vidi dugme ka podešavanjima deteta. */
-  jaSamRoditelj?: boolean;
   /**
    * Posmatrač gleda sopstveni profil. Samo tada se crta lanac potvrda: evidencija
    * lanca nije dostupna drugim korisnicima (Politika čl. 15 st. 7).
@@ -93,17 +70,15 @@ interface ProfilData {
   jaSam?: boolean;
   /**
    * Preporuka člana (dokaz stvarnosti čl. 20) — broj i, kad server dozvoli, spisak sa
-   * autorom i tekstom (set 5.3.5); `null` kod maloletnog.
+   * autorom i tekstom (set 5.3.5).
    */
   preporuke?: StanjePreporuka | null;
   verified: boolean;
   /**
-   * Status učesnika (set 4.8.2) — izvodi ga server (`ucitajStatus`), dete prvo.
+   * Status učesnika (set 4.8.2) — izvodi ga server (`ucitajStatus`).
    * Na ekranu ga imenuje samo `OznakaStatusa`.
    */
   statusUcesnika?: StatusUcesnika | null;
-  /** Dete: na šta nalog čeka (deca čl. 5 st. 4). `null` kod deteta Kola. */
-  naStaSeCeka?: NaStaSeCeka | null;
   verifiedAt: string | null;
   status: string;
   avatar: string | null;
@@ -114,8 +89,6 @@ interface ProfilData {
   punoIme: string | null;
   telefon: string | null;
   bilans: number | null;
-  /** Nivo donacije (donacije čl. 8) iz zbira javnih donacija; `null` kad javnih donacija nema. */
-  nivoDonacije: number | null;
   /** Razmene i poslednja poseta, samo grubo vreme; `null` u suženom pregledu i kod deteta. */
   aktivnost?: { razmena: number; poslednjaRazmena: GrubaStarost | null; vidjen: GrubaStarost | null } | null;
   transakcije: Transakcija[];
@@ -280,55 +253,6 @@ export default function JavniProfilPage() {
     );
   }
 
-  // 🔴 Zatvoren prikaz ide PRE svake druge grane. Odluka je doneta na serveru
-  // (`pristupProfiluDeteta`); ovde se samo iscrtava ono što je poslao. Ekran mora
-  // da uradi tri stvari, inače izgleda kao kvar: kaže zašto, imenuje roditelja
-  // kome se čovek obraća (deca čl. 25 st. 1), i pokaže jedini dozvoljeni put — oglas.
-  if (profil?.zatvoren) {
-    const z = profil.zatvoren;
-    return (
-      <Stranica>
-      <Kartica padding="lg">
-        <p className="text-lg font-semibold text-kolo-text">
-          <Pseudonim>{z.pseudonim}</Pseudonim>
-        </p>
-        <p className="mt-1 text-sm text-kolo-muted">{t("zatvoren_naslov")}</p>
-
-        <p className="mt-5 text-sm text-kolo-text">
-          {z.razlog === "NIJE_PRIJATELJ" ? t("zatvoren_prijatelj") : t("zatvoren_opis")}
-        </p>
-
-        {z.razlog === "PUNOLETAN" && z.roditelji.length > 0 && (
-          <p className="mt-4 text-sm text-kolo-text">
-            {t("zatvoren_roditelj")}{" "}
-            {z.roditelji.map((r, i) => (
-              <span key={r.id}>
-                {i > 0 && ", "}
-                <Link href={profilHref(r)} className="font-medium text-kolo-green-700 hover:underline">
-                  <Pseudonim>{r.pseudonim}</Pseudonim>
-                </Link>
-              </span>
-            ))}
-          </p>
-        )}
-
-        {z.razlog === "PUNOLETAN" && (
-          <p className="mt-4 text-sm text-kolo-muted">{t("zatvoren_oglas")}</p>
-        )}
-
-        {/* Prijava lažnog roditeljstva — bilo koji učesnik (deca čl. 17 st. 1).
-            Nudi se samo tamo gde je roditelj već imenovan; zatvoren prikaz ne
-            otvara ništa od profila. */}
-        {z.razlog === "PUNOLETAN" && z.roditelji.length > 0 && (
-          <div className="mt-6">
-            <PrijavaRoditeljstva deteId={adresa} roditelji={z.roditelji} varijanta="trece" />
-          </div>
-        )}
-      </Kartica>
-      </Stranica>
-    );
-  }
-
   if (greska || !profil) {
     return (
       <Stranica>
@@ -432,13 +356,6 @@ export default function JavniProfilPage() {
                 {t("status_suspendovan")}
               </span>
             )}
-            {/* Nivo donacije (odluka vlasnika 10.12.2026): pokazuje da je čovek donirao i odakle
-                mu deo POEN-a, bez poretka među ljudima. Neutralne boje (zlatna je za ZRNO). */}
-            {profil.nivoDonacije !== null && (
-              <span className="text-xs font-semibold px-2.5 py-1 rounded-full border border-kolo-border bg-kolo-bg text-kolo-text text-center leading-tight">
-                {t("nivo_donacije", { n: profil.nivoDonacije })}
-              </span>
-            )}
           </div>
 
           <div className="min-w-0 flex flex-col gap-2 self-center sm:self-start">
@@ -464,7 +381,7 @@ export default function JavniProfilPage() {
             )}
 
             {/* Bez opisa, na sopstvenom profilu: podsetnik da opis olakšava drugima da se jave. */}
-            {!profil.opis && profil.jaSam && !profil.maloletan && (
+            {!profil.opis && profil.jaSam && (
               <p className="text-sm text-kolo-muted">
                 {t("opis_podsetnik")}{" "}
                 <Link href="/profil#polje2-profil-2" className="font-semibold text-kolo-green-700 hover:underline">
@@ -477,14 +394,6 @@ export default function JavniProfilPage() {
             {!profil.opis && desnoBlok}
             {!profil.opis && !imaDesno && <dl className="space-y-2.5">{cinjenice}</dl>}
 
-            {profil.jaSamRoditelj && (
-              <Link
-                href={`/deca/${profil.id}`}
-                className={klaseDugmeta({ varijanta: "sekundarno" }) + " self-start"}
-              >
-                {t("podesavanja_deteta")}
-              </Link>
-            )}
           </div>
 
           <div className="col-span-2 sm:col-span-1 sm:col-start-2 min-w-0 space-y-3">
@@ -503,70 +412,6 @@ export default function JavniProfilPage() {
               <dl className="grid grid-cols-3 gap-x-3 gap-y-2">{cinjenice}</dl>
             ) : null}
 
-            {(profil.skola || profil.roditelji.length > 0 || profil.deca.length > 0) && (
-            <dl className="grid grid-cols-1 gap-y-3">
-              {/* Škola maloletnog korisnika (deca čl. 26). Ovaj profil vide samo roditelj,
-                  prijatelj i Fondacija — punoletnom članu se uopšte ne otvara. */}
-              {profil.skola && (
-                <div className="col-span-2">
-                  <dt className="text-xs text-kolo-muted">{t("skola")}</dt>
-                  <dd className="text-sm">
-                    <Link
-                      href={`/skole/${encodeURIComponent(profil.skola.sifra)}`}
-                      className="font-medium text-kolo-green-700 hover:underline"
-                    >
-                      {profil.skola.naziv}
-                    </Link>
-                    <span className="text-kolo-muted"> · {profil.skola.mesto}</span>
-                  </dd>
-                </div>
-              )}
-              {/* Veza roditelj–dete je javna u OBA smera (odluka vlasnika). Sa deteta
-                  se vidi roditelj, sa roditelja ko su mu deca. Klik na dete vodi na
-                  zatvoren prikaz — spisak nije vrata. */}
-              {profil.roditelji.length > 0 && (
-                <div className="col-span-2">
-                  <dt className="text-xs text-kolo-muted">{t("roditelji")}</dt>
-                  <dd className="text-sm">
-                    {profil.roditelji.map((r, i) => (
-                      <span key={r.id}>
-                        {i > 0 && ", "}
-                        <Link href={profilHref(r)} className="font-medium text-kolo-green-700 hover:underline">
-                          <Pseudonim>{r.pseudonim}</Pseudonim>
-                        </Link>
-                      </span>
-                    ))}
-                  </dd>
-                </div>
-              )}
-              {profil.deca.length > 0 && (
-                <div className="col-span-2">
-                  <dt className="text-xs text-kolo-muted">{t("deca")}</dt>
-                  <dd className="text-sm">
-                    {profil.deca.map((d, i) => (
-                      <span key={d.id}>
-                        {i > 0 && ", "}
-                        <Link href={profilHref(d)} className="font-medium text-kolo-green-700 hover:underline">
-                          <Pseudonim>{d.pseudonim}</Pseudonim>
-                        </Link>
-                      </span>
-                    ))}
-                  </dd>
-                </div>
-              )}
-            </dl>
-            )}
-
-            {/* Profil deteta (vide ga roditelj, prijatelj i Fondacija): status i na
-                šta se čeka (deca čl. 5 st. 4). */}
-            {profil.maloletan && profil.statusUcesnika && (
-              <OznakaStatusa
-                varijanta="kartica"
-                status={profil.statusUcesnika}
-                naStaSeCeka={profil.naStaSeCeka ?? null}
-              />
-            )}
-
             {/* POEN ekran čita `plati` (i `primalac`), ne `prima`; pseudonim ide
                 kodiran, jer sme da nosi tačku, razmak i slova sa kvačicom. */}
             <KontaktRadnje
@@ -578,17 +423,10 @@ export default function JavniProfilPage() {
         </div>
       </Kartica>
 
-      {/* Prijava lažnog roditeljstva sa profila deteta (deca čl. 17 st. 1) —
-          drugi učesnik koji vidi ko je upisan kao roditelj. Roditelj prijavljuje
-          drugog roditelja iz podešavanja deteta, pa mu se ovde ne nudi. */}
-      {profil.maloletan && !profil.jaSamRoditelj && profil.roditelji.length > 0 && (
-        <PrijavaRoditeljstva deteId={profil.id} roditelji={profil.roditelji} varijanta="trece" />
-      )}
-
       {/* Lanac potvrda (mini stablo) samo na sopstvenom profilu: evidencija lanca potvrda
           nije dostupna drugim korisnicima (Politika čl. 15 st. 7; Pravilnik čl. 30 st. 5,
-          čl. 56 st. 3). Dete u lancu ne postoji. */}
-      {profil.jaSam && !profil.maloletan && !profil.suzen && (
+          čl. 56 st. 3). */}
+      {profil.jaSam && !profil.suzen && (
         <IndeksSekcija korisnikId={profil.id} prikaziIndeks={false} />
       )}
 
@@ -829,7 +667,7 @@ function KontaktRadnje({ userId, prepisHref, imaOglase }: { userId: string; prep
   const { data: sesija } = useSession();
   const [loading, setLoading] = useState(false);
   const [greska, setGreska] = useState("");
-  const samoSaOglasa = Boolean(sesija?.user && !sesija.user.maloletan && !sesija.user.verified);
+  const samoSaOglasa = Boolean(sesija?.user && !sesija.user.verified);
 
   async function otvoriPoruku() {
     setLoading(true);

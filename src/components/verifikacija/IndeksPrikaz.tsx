@@ -7,7 +7,6 @@
  */
 import OznakaStatusa, { type ZrnoPolozaj } from "@/components/OznakaStatusa";
 import type { StatusUcesnika } from "@/lib/status-ucesnika-pravila";
-import type { NaStaSeCeka } from "@/lib/deca-pravila";
 import Kartica from "@/components/ui/Kartica";
 
 type Props = {
@@ -19,7 +18,6 @@ type Props = {
   statusKaoBadge?: boolean;
   /** Kartica popunjava punu visinu roditelja (h-full), sadržaj centriran. */
   ispuniVisinu?: boolean;
-  naStaSeCeka?: NaStaSeCeka | null;
   zrno?: ZrnoPolozaj;
   children?: React.ReactNode;
 };
@@ -30,7 +28,6 @@ export default function IndeksPrikaz({
   svoj,
   statusKaoBadge,
   ispuniVisinu,
-  naStaSeCeka,
   zrno,
   children,
 }: Props) {
@@ -48,7 +45,6 @@ export default function IndeksPrikaz({
       varijanta="kartica"
       svoj={svoj}
       podnaslov={podnaslov}
-      naStaSeCeka={naStaSeCeka}
       zrno={zrno}
       // „Želim da me neko nazove" na Potvrdama ima sopstvenu karticu ispod — ne dvaput.
       vezaNazove={false}

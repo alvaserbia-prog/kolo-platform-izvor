@@ -27,7 +27,6 @@ export async function generateMetadata() {
 export default async function UpisPage({ searchParams }: { searchParams: Promise<{ vrsta?: string }> }) {
   const session = await getServerSession(authOptions);
   if (!session) redirect("/login");
-  if (session.user.maloletan) redirect("/postani-pokrovitelj");
   const t = await getTranslations("postaniPokrovitelj");
   const { vrsta } = await searchParams;
 

@@ -86,8 +86,11 @@ export const AKT_USLOVI: Akt = {
   // 08.12.2026.
   // 5.3.3 — čl. 19, 20, 22 i 23: dobra posebnog režima, alkoholno piće bez doprinosa za prvi
   // oglas i bez oznake DOMAĆE, uski osnovi uklanjanja (odluka vlasnika 08.12.2026).
-  verzija: "5.3.3",
-  fajl: "uslovi_koriscenja_5_3_3.md",
+  // 5.3.6 — čl. 6: Uslovi i Politika prihvataju se jednim poljem, kojim lice potvrđuje i da je
+  // navršilo 18 godina; čl. 7 st. 2: nalog koji je otvorilo maloletno lice se gasi; odredbe o
+  // maloletnom korisniku brisane (odluka vlasnika 18.12.2026: učešće dece se ukida).
+  verzija: "5.3.7",
+  fajl: "uslovi_koriscenja_5_3_7.md",
 };
 
 export const AKT_POLITIKA: Akt = {
@@ -140,16 +143,19 @@ export const AKT_POLITIKA: Akt = {
   // (prenumeracija posle brisanja glave o pranju novca, odluka vlasnika 09.12.2026).
   // 5.3.5 — čl. 18: preporuka sa tekstom do 200 znakova, prikazuje se sa pseudonimom autora
   // (odluka vlasnika 09.12.2026).
-  verzija: "5.3.5",
-  fajl: "politika_5_3_5.md",
+  // 5.3.6 — glava VIII svedena na čl. 33 (maloletna lica), raniji čl. 39–49 su čl. 34–44; čl. 8
+  // st. 4: jedno polje za potvrdu, dva zapisa (odluka vlasnika 18.12.2026).
+  verzija: "5.3.7",
+  fajl: "politika_5_3_7.md",
 };
 
 /**
  * Izjava o prihvatanju rizika (rizici čl. 2 st. 1: prihvata se registracijom,
  * zajedno sa Uslovima korišćenja).
  *
- * 🔴 Odluka vlasnika 12 (set 5.0): veza na Izjavu stoji uz ISTU kvačicu za Uslove,
- * bez nove kvačice i bez nove vrste zapisa. Verzija Izjave zato ulazi u snimljen
+ * 🔴 Odluka vlasnika 12 (set 5.0): Izjava se prihvata ISTIM poljem kao Uslovi, bez nove
+ * kvačice i bez nove vrste zapisa. Od seta 5.3.6 pri registraciji postoji jedno polje sa
+ * tekstom vlasnika (godine, Uslovi, Politika); Izjava se prihvata kroz Uslove (čl. 6 st. 3). Verzija Izjave zato ulazi u snimljen
  * tekst reda `USLOVI_KORISCENJA` (`tekstPristankaNaAkt` u `pristanak.ts`), a ne u
  * zaseban red. Pri bumpu Izjave menja se i ovo (brana `pristanak-izvor.test.ts`).
  */
@@ -164,8 +170,8 @@ export const AKT_RIZICI: Akt = {
   // dobrovoljnim merama (O10). Odluke vlasnika 08.12.2026.
   // 5.3.4 — čl. 17 st. 3 (mere o pranju novca iz Pravilnika o pokroviteljstvu) brisan sa
   // glavom koju je pominjao (odluka vlasnika 09.12.2026).
-  verzija: "5.3.4",
-  fajl: "rizici_5_3_4.md",
+  verzija: "5.3.7",
+  fajl: "rizici_5_3_7.md",
 };
 
 /**

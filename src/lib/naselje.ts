@@ -182,16 +182,15 @@ export function jeNaseljeIzSifarnika(unos: unknown): boolean {
   return razresiNaselje(unos) !== null;
 }
 
+/** Da li je unos krovni „Beograd” bez opštine — tada se ispisuje `common.beograd_opstina`. */
+export function jeBeogradBezOpstine(unos: unknown): boolean {
+  return razresiNaseljeIliGrad(unos) === GRAD_BEOGRAD && razresiNaselje(unos) === null;
+}
+
 /**
  * Jedinstvena poruka greške — ista na klijentu i u API rutama.
  * 🔴 Tekst je doslovno isti kao `common.mesto_iz_spiska`, koji ispisuju
  * `LokacijaSearch` i obrazac oglasa: čovek je ranije uz isto polje dobijao dve
  * različite rečenice, jednu od polja i drugu od servera.
  */
-/** Da li je unos krovni „Beograd” bez opštine — tada se ispisuje `common.beograd_opstina`. */
-export function jeBeogradBezOpstine(unos: unknown): boolean {
-  return razresiNaseljeIliGrad(unos) === GRAD_BEOGRAD && razresiNaselje(unos) === null;
-}
-
-export const PORUKA_MESTO_IZ_SPISKA =
-  "Izaberi mesto iz ponuđenog spiska naselja, upiši samo jedno mesto.";
+export const PORUKA_MESTO_IZ_SPISKA = "Izaberi mesto sa spiska."; // 182, odluka vlasnika 20.12.2026

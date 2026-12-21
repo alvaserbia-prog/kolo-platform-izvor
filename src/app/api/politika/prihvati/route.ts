@@ -15,7 +15,7 @@ import { getLocale } from "next-intl/server";
 
 export async function GET() {
   const session = await getServerSession(authOptions);
-  if (!session) return await greska("Nije prijavljen.", 401);
+  if (!session) return await greska("Nisi prijavljen. Prijavi se ponovo.", 401);
 
   // Isti izvor istine kao `/api/me` — vidi `pristanakStatus`. Dva odvojena upita
   // su umela da se raziđu, pa je ekran za pristanak bljesnuo i nestao.
@@ -26,14 +26,14 @@ export async function GET() {
 
 export async function POST(req: NextRequest) {
   const session = await getServerSession(authOptions);
-  if (!session) return await greska("Nije prijavljen.", 401);
+  if (!session) return await greska("Nisi prijavljen. Prijavi se ponovo.", 401);
 
   const userId = session.user.id;
   const body = await req.json();
   const { verzijaId, prihvatamUslove, prihvatamPolitiku } = body;
 
   if (!verzijaId) {
-    return await greska("verzijaId je obavezno.", 400);
+    return await greska("Zahtev nije potpun. Osveži stranu i pokušaj ponovo.", 400);
   }
 
   // 🔴 Server proverava isto što i ekran (R-06). Do tada je gejt primao goli

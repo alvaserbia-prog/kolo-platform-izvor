@@ -19,13 +19,13 @@ import {
  */
 export async function GET() {
   const session = await getServerSession(authOptions);
-  if (!session || !jeSuperadmin(session.user)) return await greska("Pristup odbijen.", 403);
+  if (!session || !jeSuperadmin(session.user)) return await greska("Nemaš pristup ovome.", 403);
   return NextResponse.json({ nalazi: await nalaziNegativnihZapisa() });
 }
 
 export async function POST(req: NextRequest) {
   const session = await getServerSession(authOptions);
-  if (!session || !jeSuperadmin(session.user)) return await greska("Pristup odbijen.", 403);
+  if (!session || !jeSuperadmin(session.user)) return await greska("Nemaš pristup ovome.", 403);
   const body = await req.json().catch(() => ({}));
   try {
     const r = await prenesiNegativanZapis(session.user.id, {

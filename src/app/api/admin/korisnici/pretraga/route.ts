@@ -21,7 +21,7 @@ import { prisma } from "@/lib/prisma";
  */
 export async function GET(req: NextRequest) {
   const session = await getServerSession(authOptions);
-  if (!session || !jeSuperadmin(session.user)) return await greska("Pristup odbijen.", 403);
+  if (!session || !jeSuperadmin(session.user)) return await greska("Nemaš pristup ovome.", 403);
 
   const q = req.nextUrl.searchParams.get("q")?.trim() ?? "";
   if (q.length < 2) return NextResponse.json([]);
@@ -43,7 +43,6 @@ export async function GET(req: NextRequest) {
       ],
       status: { not: "EXCLUDED" },
       deaktiviranAt: null,
-      maloletan: false,
     },
     select: { id: true, pseudonim: true, verified: true, indeksStvarnosti: true },
     take: 10,

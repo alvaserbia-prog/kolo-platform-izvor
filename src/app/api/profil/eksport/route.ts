@@ -1,10 +1,10 @@
+import { pozivniceZaIzvoz } from "@/lib/protokol/pozivnica";
 import { NextResponse } from "next/server";
 import { greska } from "@/lib/greska-api";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { eksportLanca } from "@/lib/protokol/lanac";
-import { izvozKutijeZelja } from "@/lib/protokol/kutija-zelja";
 import { izvozTimKola } from "@/lib/protokol/tim-kola";
 
 /**
@@ -15,7 +15,7 @@ import { izvozTimKola } from "@/lib/protokol/tim-kola";
  */
 export async function GET() {
   const session = await getServerSession(authOptions);
-  if (!session) return await greska("Nije prijavljen.", 401);
+  if (!session) return await greska("Nisi prijavljen. Prijavi se ponovo.", 401);
 
   const userId = session.user.id;
 
@@ -50,9 +50,7 @@ export async function GET() {
     preporukeDate,
     preporukaPrimljeno,
     zahtevZaRazgovor,
-    kutijaZelja,
     praceneKategorije,
-    zahteviZaPrepis,
     partnerstva,
     timKola,
   ] = await Promise.all([
@@ -339,29 +337,11 @@ export async function GET() {
         createdAt: true,
       },
     }),
-    // Kutija želja (dečji prostor): sopstveni predlozi sa stanjem i odgovorom i
-    // podrške koje je dete dalo — bez autora tuđih predloga.
-    izvozKutijeZelja(userId),
     // Praćene kategorije oglasa (obaveštenja o novim oglasima).
     prisma.followedCategory.findMany({
       where: { userId },
       select: { category: true, createdAt: true },
       orderBy: { createdAt: "asc" },
-    }),
-    // Zahtevi roditelju za odobrenje prepisa iznad praga (deca: prepis deteta čeka
-    // roditelja) — kao dete, sa iznosom, opisom, stanjem i rokom.
-    prisma.prepisOdobrenje.findMany({
-      where: { deteId: userId },
-      select: {
-        iznos: true,
-        opis: true,
-        status: true,
-        rokDo: true,
-        odlucenoAt: true,
-        createdAt: true,
-        primalac: { select: { pseudonim: true } },
-      },
-      orderBy: { createdAt: "desc" },
     }),
     // Partnerstvo (donacije Glava V, set 5.1.2) — prijava sa snimkom upisa, izjave, snimljen
     // tekst ugovora, izvršenja i zabeležen/evidentiran doprinos po njima. Fotografija cenovnika
@@ -468,9 +448,10 @@ export async function GET() {
       primljene: preporukaPrimljeno.map((p) => ({ pseudonim: p.od.pseudonim, tekst: p.tekst, datum: p.createdAt, izmenjenAt: p.izmenjenAt })),
     },
     zahtevZaRazgovor,
-    kutijaZelja,
+    // Pozivnica (Politika čl. 15 st. 2; stavke 444–468): čija je pozivnica i koga je
+    // korisnik pozvao, dok zapis postoji.
+    pozivnica: await pozivniceZaIzvoz(userId),
     praceneKategorije,
-    zahteviZaPrepis: zahteviZaPrepis.map(({ primalac, ...z }) => ({ ...z, primalac: primalac.pseudonim })),
     // Set 5.1.2 — program raspodele hrane i lanac (nabavke Glave X i XI): prijave na poziv,
     // karike sa snimljenim ugovorom, zapisnici u kojima je korisnik predao ili primio robu, vaučeri.
     programRaspodeleHrane: await eksportLanca(userId),

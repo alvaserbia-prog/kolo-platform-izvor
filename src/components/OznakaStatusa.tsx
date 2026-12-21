@@ -7,12 +7,8 @@
  * predao sirova polja, sam bi izvodio status — a pravilo stoji na jednom mestu.
  * Brana: `__tests__/oznaka-statusa-izvor.test.ts`.
  *
- * 🔴 Dete se proverava PRVO i nikad nije „korisnik" — to drži `statusUcesnika()`
- * (dete na čekanju, dete sa roditeljem, dete Kola), a ovde se dete i boji
- * zasebno. Uz dete kartica kaže na šta se čeka (deca čl. 5 st. 4).
- *
  * 🔴 Lestvica se ne prikazuje kao rang: nema koraka, procenta, „nivoa" ni boje koja
- * raste. Korisnik je jedna boja (još nije u Kolu), svi u Kolu druga, deca treća —
+ * raste. Korisnik je jedna boja (još nije u Kolu), svi u Kolu druga —
  * status kaže šta ko sme (Pravilnik čl. 2, 28–29), ne ko je „viši".
  *
  * Bez `"use client"`: `useTranslations` radi i u serverskoj komponenti, pa se ista
@@ -22,8 +18,7 @@ import type { ReactNode } from "react";
 import Link from "next/link";
 import { klaseDugmeta } from "@/components/ui/Dugme";
 import { useTranslations } from "next-intl";
-import { jeDete, porukaStatusa, type StatusUcesnika } from "@/lib/status-ucesnika-pravila";
-import type { NaStaSeCeka } from "@/lib/deca-pravila";
+import { porukaStatusa, type StatusUcesnika } from "@/lib/status-ucesnika-pravila";
 
 /**
  * Ograničenje upisanog ZRNA koje nastaje zbog statusa (Pravilnik čl. 22 st. 3, 29):
@@ -49,8 +44,6 @@ type Props = {
   svoj?: boolean;
   /** Kartica: opis statusa iz `status.<kljuc>_opis`. Podrazumevano da. */
   opis?: boolean;
-  /** Dete: na šta nalog čeka (`naStaSeCeka` iz `deca-pravila`). */
-  naStaSeCeka?: NaStaSeCeka | null;
   /** ZRNO korisnika je zamrznuto, odnosno gost Kola ga ne aktivira. */
   zrno?: ZrnoPolozaj;
   /** Kartica korisnika: veza „Želim da me neko nazove". */
@@ -62,14 +55,7 @@ type Props = {
   className?: string;
 };
 
-const CEKA_KLJUC: Record<NaStaSeCeka, string> = {
-  RODITELJ: "ceka_roditelj",
-  RODITELJ_U_KOLO: "ceka_roditelj_u_kolo",
-  POTVRDA_POSTOJANJA: "ceka_potvrda_postojanja",
-};
-
 function stilOznake(status: StatusUcesnika): string {
-  if (jeDete(status)) return "bg-deca-nebo-100 text-deca-nebo-600";
   if (status === "KORISNIK") return "bg-kolo-bg text-kolo-muted border border-kolo-border";
   return "bg-kolo-green-100 text-kolo-green-700";
 }
@@ -79,7 +65,6 @@ export default function OznakaStatusa({
   varijanta = "oznaka",
   svoj = false,
   opis = true,
-  naStaSeCeka = null,
   zrno = null,
   vezaNazove = false,
   podnaslov,
@@ -111,7 +96,6 @@ export default function OznakaStatusa({
       <div className={`space-y-2 text-sm leading-relaxed text-white/90 ${className}`}>
         <p>{t("nista_se_ne_placa")}</p>
         <p>{t("uvodilac_ne_dobija")}</p>
-        <p>{t("kolo_nije_clanstvo")}</p>
         {zrno === "BEZ_POTVRDE" && <p className="rounded-kontrola bg-white/10 px-3 py-2">{t("zrno_bez_potvrde")}</p>}
       </div>
     );
@@ -129,8 +113,6 @@ export default function OznakaStatusa({
     );
   }
 
-  const ceka = jeDete(status) && status !== "DETE_KOLA" ? naStaSeCeka : null;
-
   return (
     <section className={`rounded-kartica border border-kolo-border bg-kolo-surface p-5 shadow-kartica ${className}`}>
       {svoj && <p className="text-xs font-medium uppercase tracking-wide text-kolo-muted mb-2">{t("naslov")}</p>}
@@ -141,13 +123,6 @@ export default function OznakaStatusa({
 
       {opis && <p className="mt-3 text-sm text-kolo-text">{t(`${kljuc}_opis`)}</p>}
 
-      {ceka && (
-        <div className="mt-3 rounded-xl bg-deca-sunce-100 px-3 py-2 text-sm text-deca-sunce-ink">
-          <span className="font-semibold">{t("ceka_naslov")}: </span>
-          {t(CEKA_KLJUC[ceka])}
-        </div>
-      )}
-
       {/* Obavezne rečenice za gosta Kola (Pravilnik čl. 2, 28; Uslovi čl. 2;
           dokaz stvarnosti čl. 6 i 19). Ne skraćuju se i ne sklanjaju iza „više". */}
       {status === "CLAN_BEZ_POTVRDE" && (
@@ -157,7 +132,6 @@ export default function OznakaStatusa({
             {t("bez_potvrde_takodje")}{" "}
             {[
               t("bez_potvrde_ne_spisak"),
-              t("bez_potvrde_ne_dete"),
               t("bez_potvrde_ne_preporuka"),
               t("bez_potvrde_ne_zrno"),
             ].join(", ")}
@@ -165,7 +139,6 @@ export default function OznakaStatusa({
           </p>
           <p>{t("nista_se_ne_placa")}</p>
           <p>{t("uvodilac_ne_dobija")}</p>
-          <p>{t("kolo_nije_clanstvo")}</p>
           <p className="font-medium text-kolo-green-700">{t("potvrdi_te_clan_kola")}</p>
         </div>
       )}

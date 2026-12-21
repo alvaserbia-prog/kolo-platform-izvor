@@ -118,8 +118,7 @@ export type PonistavanjeOpcije = {
    * lažne verifikacije i vezuje se za verifikatora zato što je on uveo nalog koji
    * ne postoji; tamo gde utvrđenja nema, nema ni razloga da jedan čovek nosi tuđe.
    *
-   * Koristilo ga je poništenje potvrde zbog neaktivnosti (ukinuto u setu 4.8.2);
-   * isti režim Pravilnik čl. 17 st. 2 t. 4 propisuje za prevođenje u maloletni.
+   * Koristilo ga je poništenje potvrde zbog neaktivnosti (ukinuto u setu 4.8.2).
    */
   bezNadoknade?: boolean;
 };
@@ -220,7 +219,7 @@ async function ponistiVezu(
   //    verifikovanog preračunava iz grafa (status.ts). 🔴 Ukinuto je „status ostaje,
   //    potvrđenost pada": učesnik čija je verifikacija prestala postaje KORISNIK
   //    (dokaz stvarnosti čl. 31 st. 2). Osnivača se to ne tiče (čl. 29, 31 st. 4).
-  //    Posledice (ZRNO, deca, gazdinstva, obaveštenje) idu VAN transakcije.
+  //    Posledice (ZRNO, gazdinstva, obaveštenje) idu VAN transakcije.
   await tx.verifikacionaVeza.delete({ where: { id: vezaId } });
   const promena = await preracunajStatusNaloga(tx, v.verifikovaniId);
   promene.push({ userId: v.verifikovaniId, ...promena });
@@ -375,7 +374,7 @@ export async function ponistiNepostojeciNalog(
     { timeout: 60000 }
   );
 
-  // Posledice idu svima osim samom isključenom nalogu; njegove (ZRNO, deca,
+  // Posledice idu svima osim samom isključenom nalogu; njegove (ZRNO,
   // gazdinstvo, vaučeri, obaveštenja delegatorima) idu kroz posledice izlaska, bez
   // obaveštenja njemu o statusu.
   await izvrsiPosledice(promene.filter((p) => p.userId !== userId));

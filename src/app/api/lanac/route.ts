@@ -37,7 +37,7 @@ import {
  */
 export async function GET(req: NextRequest) {
   const session = await getServerSession(authOptions);
-  if (!session) return await greska("Nije prijavljen.", 401);
+  if (!session) return await greska("Nisi prijavljen. Prijavi se ponovo.", 401);
   try {
     if (req.nextUrl.searchParams.get("rad") === "1") return NextResponse.json(await mojRadULancu(session.user.id));
     const [partije, moji] = await Promise.all([javnePartije(session.user.id), mojiVauceriLanca(session.user.id)]);
@@ -49,7 +49,7 @@ export async function GET(req: NextRequest) {
 
 export async function POST(req: NextRequest) {
   const session = await getServerSession(authOptions);
-  if (!session) return await greska("Nije prijavljen.", 401);
+  if (!session) return await greska("Nisi prijavljen. Prijavi se ponovo.", 401);
   const ja = session.user.id;
   const b = (await req.json().catch(() => ({}))) as Record<string, unknown>;
   const id = typeof b.id === "string" ? b.id : "";
@@ -99,7 +99,7 @@ export async function POST(req: NextRequest) {
         return NextResponse.json({ ok: true, naziv: r.naziv });
       }
       default:
-        return await greska("Nepoznata radnja.", 400);
+        return await greska("Zahtev nije ispravan. Pokušaj ponovo.", 400);
     }
   } catch (e) {
     return await odgovorNaGreskuLanca(e);

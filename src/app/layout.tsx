@@ -153,13 +153,8 @@ export default async function RootLayout({
   }
 
   // Google Analytics: samo na ekolo.rs (test i preview ne mešaju podatke sa
-  // produkcijom) i nikad za maloletni nalog. Prijavljen nalog čiji token još ne
-  // zna odgovor (`maloletan === undefined`) čeka prvo osvežavanje — radije
-  // propušten pregled nego merenje deteta.
-  const gaId =
-    IS_PRODUCTION && (!session?.user || session.user.maloletan === false)
-      ? (process.env.GA_MEASUREMENT_ID ?? GA_MEASUREMENT_ID)
-      : null;
+  // produkcijom).
+  const gaId = IS_PRODUCTION ? (process.env.GA_MEASUREMENT_ID ?? GA_MEASUREMENT_ID) : null;
 
   // Klijentski i18n payload: NextIntlClientProvider serijalizuje poruke u HTML i
   // šalje ih klijentu na SVAKOJ stranici. Ceo set je ~118KB; ovi namespace-ovi se
@@ -173,6 +168,7 @@ export default async function RootLayout({
   const SERVER_ONLY_NS = new Set([
     "pravne", "landing", "oSistemu", "kakoFunkcionisePage",
     "zajednickoDobroPage", "osnivackiDoprinosPage", "pokroviteljPage", "podrziPage",
+    "stranaKako", "stranaPoen", "stranaONama", "stranaPetStvari",
   ]);
   const clientMessages = Object.fromEntries(
     Object.entries(messages).filter(([ns]) => !SERVER_ONLY_NS.has(ns)),

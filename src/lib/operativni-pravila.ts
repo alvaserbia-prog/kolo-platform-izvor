@@ -144,7 +144,7 @@ function datum(v: unknown): Date | null {
 export function proveriZadatak(u: UnosZadatka, sada: Date = new Date()): ProveraZadatka {
   const obrazlozenje = tekst(u.obrazlozenje);
   if (obrazlozenje.length < MIN_OBRAZLOZENJA)
-    return { ok: false, greska: "Obrazloženje predloženog POEN-a je obavezno (čl. 5 t. 6)." };
+    return { ok: false, greska: "Upiši obrazloženje predloženog POENA (čl. 5 t. 6)." };
   const deadline = datum(u.deadline);
   const rokIzvrsenja = datum(u.rokIzvrsenja);
   if (!deadline || !rokIzvrsenja)

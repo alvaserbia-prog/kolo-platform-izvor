@@ -10,18 +10,7 @@ import { parsirajCenu } from "@/lib/cena-oglas";
 import { razresiMesto, PORUKA_MESTO_IZ_SPISKA } from "@/lib/naselje";
 import { MAX_MESTA_OGLASA, procitajDodatnaMesta } from "@/lib/mesta-pravila";
 import { oglasIspunjavaMinimum, smeDaPostaviOglas, zabeleziDoprinos } from "@/lib/protokol/doprinos-sadrzaju";
-import {
-  IZBOR_UCESNIKA,
-  smeDaVidiOglas,
-  smeObjavitiOglas,
-  smeVidetiPseudonimOglasivaca,
-  stanjeNaloga,
-  ucesnikIzReda,
-  ucitajUcesnika,
-} from "@/lib/protokol/deca";
-import { idPrijatelja } from "@/lib/protokol/prijateljstva";
-import { PORUKA_CEKA_RODITELJA, PORUKA_NIJE_DETE_KOLA } from "@/lib/deca-pravila";
-import { jeAdmin, smeProsireno } from "@/lib/dozvole";
+import { smeProsireno } from "@/lib/dozvole";
 import { writeFile, mkdir } from "fs/promises";
 import path from "path";
 import { randomUUID } from "crypto";
@@ -41,27 +30,10 @@ export async function GET(
   const listing = await prisma.marketplaceListing.findUnique({
     where: { id },
     include: {
-      seller: { select: { ...IZBOR_UCESNIKA, pseudonim: true, verified: true } },
+      seller: { select: { pseudonim: true, verified: true } },
     },
   });
   if (!listing) return await greska("Oglas nije pronađen.", 404);
-
-  // Vidljivost oglasa maloletnog korisnika (Pravilnik o učešću dece, čl. 24).
-  //
-  // 🔴 404, ne 403: status 403 bi potvrdio da oglas postoji, a time i da postoji
-  // dete koje ga je objavilo — što je upravo ono što se skriva.
-  const posmatrac = session ? await ucitajUcesnika(session.user.id) : null;
-  const smem = smeDaVidiOglas(
-    posmatrac ? { ...posmatrac, admin: jeAdmin(session?.user) } : null,
-    ucesnikIzReda(listing.seller),
-  );
-  if (!smem) return await greska("Oglas nije pronađen.", 404);
-
-  // Dete sa roditeljem oglas vidi BEZ pseudonima oglašivača, osim oglasa svojih
-  // prijatelja (Pravilnik o učešću dece čl. 5 st. 1 t. 2).
-  const prijatelji =
-    posmatrac?.maloletan && posmatrac.stanje === "POVEZANO" ? await idPrijatelja(posmatrac.id) : [];
-  const vidiPseudonim = smeVidetiPseudonimOglasivaca(posmatrac, listing.sellerId, prijatelji);
 
   // Trag uklanjanja se ne prosipa u javni odgovor: razlog je saopštenje vlasniku
   // (Uslovi čl. 29 st. 2), a ne podatak o kom se obaveštava svet. `uklonioId`
@@ -72,12 +44,9 @@ export async function GET(
   return NextResponse.json({
     listing: {
       ...javno,
-      // Prodavac se sastavlja izričito: `...listing` bi prosuo roditelje i stanje
-      // prekidača iz čl. 20 st. 2 Pravilnika o učešću dece, koji nikoga sa strane ne zanimaju i ne smeju napolje.
       seller: {
-        pseudonim: vidiPseudonim ? listing.seller.pseudonim : null,
+        pseudonim: listing.seller.pseudonim,
         verified: listing.seller.verified,
-        maloletan: listing.seller.maloletan,
       },
       phone: session?.user?.verified ? listing.phone : null,
       uklonjenRazlog: jeVlasnik ? uklonjenRazlog : null,
@@ -92,7 +61,7 @@ export async function PATCH(
   { params }: { params: Promise<{ id: string }> }
 ) {
   const session = await getServerSession(authOptions);
-  if (!session) return await greska("Nije prijavljen.", 401);
+  if (!session) return await greska("Nisi prijavljen. Prijavi se ponovo.", 401);
 
   const { id } = await params;
   const listing = await prisma.marketplaceListing.findUnique({ where: { id } });
@@ -117,21 +86,14 @@ export async function PATCH(
       if (listing.status !== "EXPIRED" && listing.status !== "RAZMENJEN")
         return await greska("Ovaj oglas ne može da se vrati iz arhive.", 400);
       // Vraćen oglas ponovo stoji na Pijaci, pa prolazi ISTE uslove objave kao
-      // nov (POST /api/pijaca): nalog koji čeka roditelja ne objavljuje, a nov
-      // član ima najviše tri aktivna oglasa i samo ponudu — inače bi se arhiva
-      // koristila da se zaobiđe kapa.
-      // Oglas objavljuje samo dete Kola (Pravilnik o učešću dece čl. 24 st. 1).
-      const stanje = await stanjeNaloga(session.user.id);
-      if (stanje === "NA_CEKANJU") return await greska(PORUKA_CEKA_RODITELJA, 403);
-      if (!smeObjavitiOglas(stanje)) return await greska(PORUKA_NIJE_DETE_KOLA, 403);
+      // nov (POST /api/pijaca): nov član ima najviše tri aktivna oglasa i samo
+      // ponudu — inače bi se arhiva koristila da se zaobiđe kapa.
       const korisnik = await prisma.user.findUnique({
         where: { id: session.user.id },
-        select: { verified: true, maloletan: true },
+        select: { verified: true },
       });
       if (!korisnik) return await greska("Nalog ne postoji.", 401);
-      const punaPravaObjave =
-        smeProsireno({ verified: korisnik.verified }) ||
-        korisnik.maloletan;
+      const punaPravaObjave = smeProsireno({ verified: korisnik.verified });
       const smem = smeDaPostaviOglas({
         verifikovan: punaPravaObjave,
         oglas: {
@@ -216,13 +178,11 @@ export async function PATCH(
 
     const vlasnik = await prisma.user.findUnique({
       where: { id: session.user.id },
-      select: { verified: true, maloletan: true },
+      select: { verified: true },
     });
     // Sadržinski minimum se pri IZMENI proverava iz istog razloga iz kog i pri
-    // objavi — inače se zaobilazi u dva poteza. Maloletni korisnik je iz njega
-    // izuzet kao i potvrđeni (Pravilnik o učešću dece, čl. 24 st. 1: isti uslovi objave,
-    // razlikuje se samo vidljivost).
-    if (!vlasnik?.verified && !vlasnik?.maloletan) {
+    // objavi — inače se zaobilazi u dva poteza.
+    if (!vlasnik?.verified) {
       const minimum = oglasIspunjavaMinimum({
         tip: listing.tip,
         title,
@@ -248,7 +208,7 @@ export async function PATCH(
       const file = fd.get(`nova_slika_${i}`) as File | null;
       if (!file || file.size === 0) continue;
       if (file.size > MAX_SIZE)
-        return await greska("Slika je prevelika (max 5MB).", 400);
+        return await greska("Slika je prevelika. Najviše 5 MB.", 400);
       if (!["image/jpeg", "image/jpg", "image/png", "image/webp"].includes(file.type))
         return await greska(
           "Slika mora biti JPG, PNG ili WebP. Fotografiju sa iPhone-a (HEIC) sačuvaj kao JPG.",
@@ -318,6 +278,6 @@ export async function PATCH(
     return NextResponse.json({ ok: true });
   } catch (err) {
     console.error("[PATCH /api/pijaca/[id]]", err);
-    return await greska("Interna greška servera.", 500);
+    return await greska("Nešto nije uspelo kod nas. Pokušaj ponovo za koji minut.", 500);
   }
 }

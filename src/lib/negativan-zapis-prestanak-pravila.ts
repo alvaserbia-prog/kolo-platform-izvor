@@ -1,12 +1,12 @@
 /**
  * Negativan zapis pri prestanku statusa — čista pravila (Pravilnik o KOLO sistemu
- * čl. 17 st. 2 t. 12 i čl. 33 st. 7; Uslovi korišćenja čl. 33 st. 3; Politika
+ * čl. 17 st. 2 t. 9 i čl. 33 st. 7; Uslovi korišćenja čl. 33 st. 3; Politika
  * privatnosti čl. 42 st. 7; Registar radnji obrade br. 29; set 5.1.2). Bez Prisme.
  *
  * 🔴 Red se čuva SAMO kad je zapis u trenutku prestanka statusa negativan, i samo
  * pri istupanju ili isključenju (ne pri smrti, ne kod naloga iza koga ne stoji
- * stvarna osoba, ne kod maloletnog naloga, za koga se evidencija identiteta i ne vodi —
- * Pravilnik čl. 31 st. 7). Brisanje naloga u minusu se NE zabranjuje (Uslovi čl. 33 st. 3).
+ * stvarna osoba, ne pri gašenju naloga koji je otvorilo maloletno lice — Pravilnik
+ * čl. 52 st. 3). Brisanje naloga u minusu se NE zabranjuje (Uslovi čl. 33 st. 3).
  *
  * 🔴 Rok je pet godina od prestanka statusa; po isteku, odnosno po prenosu, red se briše.
  *
@@ -23,9 +23,9 @@ export const ROK_CUVANJA_GODINA = 5;
 /** Izlazi pri kojima se red čuva (Pravilnik čl. 33 st. 7: „istupanjem ili isključenjem"). */
 export type OsnovPrestanka = "ISTUPANJE" | "ISKLJUCENJE";
 
-/** Da li se pri prestanku statusa red čuva. Samo negativan zapis punoletnog naloga. */
-export function trebaSacuvati(p: { stanje: number; maloletan: boolean }): boolean {
-  return !p.maloletan && p.stanje < 0;
+/** Da li se pri prestanku statusa red čuva. Samo negativan zapis. */
+export function trebaSacuvati(p: { stanje: number }): boolean {
+  return p.stanje < 0;
 }
 
 /** Trenutak isteka roka: prestanak + pet godina. */

@@ -7,14 +7,14 @@
  * Glava XI se na program primenjuje samo kada Glava X pitanje ne uređuje (čl. 48 st. 3).
  *
  * Izvor: nabavke čl. 39–52; Pravilnik o pokroviteljstvu i donacijama čl. 22 st. 4–8 (koeficijent
- * hrane), Glava VI (partnerstvo); Pravilnik o KOLO sistemu čl. 17 st. 2 t. 9 (deveti osnov),
+ * hrane), Glava VI (partnerstvo); Pravilnik o KOLO sistemu čl. 17 st. 2 t. 7 (deveti osnov),
  * čl. 18 (poništenje po iskorišćenju), čl. 37 st. 4 i čl. 39 st. 5 (kanali).
  *
  * Servis: `src/lib/protokol/lanac.ts` (re-eksportuje ovaj fajl).
  *
  * 🔴 Broj POEN-a po vaučeru izvodi se iz zbira evidentiranih doprinosa (čl. 43 st. 2, čl. 52 st. 1):
  *    nije cena, uz njega se nikad ne prikazuje dinarska vrednost i nigde ne piše 1:1 (R-01).
- * 🔴 Deveti osnov negativnog zapisa (Pravilnik čl. 17 st. 2 t. 9, set 5.1.4) važi SAMO za deo
+ * 🔴 Sedmi osnov negativnog zapisa (Pravilnik čl. 17 st. 2 t. 7; do seta 5.3.6 t. 9, set 5.1.4) važi SAMO za deo
  *    bez uzetog vaučera: u programu najviše do doprinosa za uslugu objekta na toj partiji
  *    (čl. 46 st. 2), u lancu najviše do doprinosa poslednjeg partnera po tom lancu — usluga i
  *    dodatak za distribuciju (čl. 52 st. 4). Nepreuzete delove po isteku roka PREUZIMA objekat,
@@ -201,7 +201,7 @@ export type IshodProvere = { ok: true } | { ok: false; razlog: string };
 
 /**
  * Sme li korisnik da uzme vaučer partije, odnosno lanca:
- *  - punoletni korisnik sa aktivnim nalogom (čl. 43 st. 3) — potvrda stvarnosti se NE traži
+ *  - korisnik sa aktivnim nalogom (čl. 43 st. 3) — potvrda stvarnosti se NE traži
  *    (Uslovi čl. 14 st. 4: kandidat Kola učestvuje u programu raspodele hrane);
  *  - nije karika te partije, odnosno lanca (shodno čl. 33 st. 1 i donacije čl. 36);
  *  - dao je izjavu (shodno čl. 33 st. 1); pristanak na prikaz zapisa uz pseudonim se ne traži
@@ -211,7 +211,6 @@ export type IshodProvere = { ok: true } | { ok: false; razlog: string };
  *  - ima dovoljno raspoloživih POEN-a — zapis ne ide u minus.
  */
 export function smeUzetiVaucerLanca(u: {
-  maloletan: boolean;
   status: string;
   deaktiviranAt: Date | null;
   jeKarika: boolean;
@@ -221,7 +220,6 @@ export function smeUzetiVaucerLanca(u: {
   raspolozivo: number;
   poenaPoVauceru: number;
 }): IshodProvere {
-  if (u.maloletan) return { ok: false, razlog: "Maloletni korisnik ne uzima vaučer programa." };
   if (u.deaktiviranAt || u.status !== "ACTIVE") return { ok: false, razlog: "Vaučer uzima korisnik sa aktivnim nalogom." };
   if (u.jeKarika) return { ok: false, razlog: "Ko učestvuje u partiji ne uzima njene vaučere." };
   if (!u.izjavaNepovezan) return { ok: false, razlog: "Potrebna je izjava da ne učestvuješ u ovoj partiji." };
@@ -229,7 +227,7 @@ export function smeUzetiVaucerLanca(u: {
     return { ok: false, razlog: "Istovremeno možeš imati najviše dva neiskorišćena vaučera." };
   if (u.aktivnihIzPartije >= MAX_AKTIVNIH_IZ_PARTIJE)
     return { ok: false, razlog: "Iz ove partije već imaš neiskorišćen vaučer." };
-  if (!(u.poenaPoVauceru > 0) || u.raspolozivo < u.poenaPoVauceru) return { ok: false, razlog: "Nemaš dovoljno POEN-a za ovaj vaučer." };
+  if (!(u.poenaPoVauceru > 0) || u.raspolozivo < u.poenaPoVauceru) return { ok: false, razlog: "Nemaš dovoljno POENA za ovaj vaučer." };
   return { ok: true };
 }
 
@@ -265,7 +263,7 @@ export function partijaZaZamenu(
   return null;
 }
 
-// ─── Nepreuzeti delovi (čl. 46; Pravilnik čl. 17 st. 2 t. 9) ──────────────────
+// ─── Nepreuzeti delovi (čl. 46; Pravilnik čl. 17 st. 2 t. 7) ──────────────────
 
 /**
  * Otpis i poništenje kada objekat posle roka preuzme delove za koje vaučer NIJE uzet.
@@ -612,7 +610,7 @@ export function procitajOdlukuLanca(
     const pseudonim = tekst(k.pseudonim, 60);
     const nazivK = tekst(k.naziv, 150);
     const mesto = tekst(k.mestoPredaje, 100);
-    if (pseudonim.length < 1) return { ok: false, razlog: `Karika ${i + 1}: upiši pseudonim korisnika u čijem zapisu se evidentira doprinos.` };
+    if (pseudonim.length < 1) return { ok: false, razlog: `Karika ${i + 1}: upiši nadimak korisnika kome se zapisuje doprinos.` };
     if (nazivK.length < 2) return { ok: false, razlog: `Karika ${i + 1}: upiši naziv davaoca, odnosno partnera.` };
     if (mesto.length < 2) return { ok: false, razlog: `Karika ${i + 1}: upiši mesto predaje robe.` };
     const cena = broj(k.cenaPoJedinici);
@@ -649,9 +647,10 @@ export function procitajOdlukuLanca(
 
 const rsd = (n: number) => n.toLocaleString("sr-RS", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
-/** Izjava iz čl. 40 st. 4 nabavki, odnosno čl. 31 st. 3 donacija — ista u svakom ugovoru motora. */
-export const IZJAVA_O_DOPRINOSU =
-  "Doprinos koji se povodom ovog ugovora evidentira po pravilima KOLO sistema ne određuje se ovim ugovorom; taj upis nije protivčinidba i ugovorna strana na njega nema potraživanje. Upis ne vrši Fondacija, nego Protokol.";
+// Izjava o doprinosu („upis nije protivčinidba", „upis ne vrši Fondacija, nego Protokol") izašla
+// je iz ugovora motora posle kruga 4 doktrine u aktima (odluke vlasnika 19.12.2026): nabavke
+// čl. 40 st. 4 i donacije čl. 31 st. 3 traže samo da ugovor ne nosi broj POEN-a ni koeficijent.
+// Zatečeni ugovori ostaju snimljeni.
 
 /** Ugovor o donaciji stoke, odnosno mleka (nabavke čl. 40), odnosno sirovine u lancu (čl. 49–50). */
 export function generisiUgovorDonacijeTekst(p: {
@@ -686,7 +685,7 @@ export function generisiUgovorDonacijeTekst(p: {
     `Član 3. Vrednost predatog jednaka je masi pomnoženoj poslednjom prosečnom cenom za Republiku Srbiju objavljenom pre predaje u sistemu tržišnih informacija ministarstva nadležnog za poljoprivredu` +
       (p.stipsKategorija ? `, za kategoriju „${p.stipsKategorija}"` : ", za tu kategoriju") +
       ". Ako takva cena ne postoji, vrednost se utvrđuje cenom iz cenovnika Davaoca. Fondacija vrednost ne procenjuje.",
-    `Član 4. Donacija je dobrovoljna i bez naknade. Davalac njome ne stiče potraživanje prema Fondaciji niti bilo koju prednost u postupcima Fondacije. ${IZJAVA_O_DOPRINOSU}`,
+    "Član 4. Donacija je dobrovoljna i bez naknade i Davalac njome ne stiče prednost u postupcima Fondacije.",
     "Član 5. Davalac izjavljuje da su podaci o proizvodnji koje je dao tačni" + (program ? " i da su životinje obeležene i upisane po propisima." : "."),
     "Član 6. Fondacija hranu, odnosno robu ne prodaje i za nju ne prima naknadu ni od korisnika ni od trećeg lica.",
     "Član 7. Ugovor se zaključuje elektronskim putem na platformi KOLO: Fondacija ga predlaže, a Davalac prihvata potvrdom na platformi. Platforma čuva tekst ugovora onakav kakav je bio u trenutku zaključenja.",
@@ -731,8 +730,8 @@ export function generisiUgovorUslugeTekst(p: {
         : "Član 3. Predaju robe Partner beleži na platformi, a Fondacija utvrđuje da je usluga izvršena.",
     program
       ? "Član 4. Za bezbednost hrane dok je kod njega Objekat odgovara neposredno imaocu vaučera. Fondacija ne pruža usluge Objekta i ne odgovara za njihovo izvršenje."
-      : "Član 4. Za robu dok je kod njega Partner odgovara po propisima. Fondacija nema obavezu da Partnera ističe ili promoviše.",
-    `Član 5. Usluga je bez naknade. ${program ? "Objekat" : "Partner"} njome ne stiče potraživanje prema Fondaciji niti prednost u bilo kom postupku Fondacije. ${IZJAVA_O_DOPRINOSU}`,
+      : "Član 4. Za robu dok je kod njega Partner odgovara po propisima. Fondacija Partnera javno imenuje i zahvaljuje mu.",
+    `Član 5. Usluga je bez naknade i ${program ? "Objekat" : "Partner"} njome ne stiče prednost u postupcima Fondacije.`,
     `Član 6. Ugovor se zaključuje elektronskim putem na platformi KOLO: Fondacija ga predlaže, a ${program ? "Objekat" : "Partner"} prihvata potvrdom na platformi. Platforma čuva tekst ugovora onakav kakav je bio u trenutku zaključenja.`,
   ].filter((r, i) => r !== "" || i > 1).join("\n");
 }

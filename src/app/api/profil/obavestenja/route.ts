@@ -14,7 +14,7 @@ import { prisma } from "@/lib/prisma";
 
 export async function PATCH(req: NextRequest) {
   const session = await getServerSession(authOptions);
-  if (!session) return await greska("Nije prijavljen.", 401);
+  if (!session) return await greska("Nisi prijavljen. Prijavi se ponovo.", 401);
 
   let body: { emailObavestenja?: unknown };
   try {
@@ -24,7 +24,7 @@ export async function PATCH(req: NextRequest) {
   }
 
   if (typeof body.emailObavestenja !== "boolean") {
-    return await greska("Nedostaje emailObavestenja.", 400);
+    return await greska("Zahtev nije potpun. Osveži stranu i pokušaj ponovo.", 400);
   }
 
   await prisma.user.update({

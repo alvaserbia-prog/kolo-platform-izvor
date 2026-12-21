@@ -14,12 +14,12 @@ import { ponistiPrepis } from "@/lib/protokol/prijava-razmene";
  */
 export async function POST(req: Request, { params }: { params: Promise<{ id: string }> }) {
   const session = await getServerSession(authOptions);
-  if (!session || !jeAdmin(session.user)) return await greska("Pristup odbijen.", 403);
+  if (!session || !jeAdmin(session.user)) return await greska("Nemaš pristup ovome.", 403);
 
   const { id } = await params;
   const body = await req.json().catch(() => ({}));
   const odluka = typeof body.odluka === "string" ? body.odluka.trim() : "";
-  if (odluka.length < 10) return await greska("Obrazloženje je obavezno — šalje se obema stranama.", 400);
+  if (odluka.length < 10) return await greska("Obrazloženje je obavezno, jer se šalje obema stranama.", 400);
 
   const rez = await ponistiPrepis(id, session.user.id, odluka);
   if (!rez.ok) return await greska(rez.razlog, 400);

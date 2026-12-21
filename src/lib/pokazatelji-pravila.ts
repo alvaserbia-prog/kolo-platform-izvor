@@ -11,8 +11,7 @@
  *     delegiranje ni emisiju — pokazatelj sa dejstvom bio bi kapa u drugom obliku.
  *     Ovaj fajl zato ne uvozi niko iz `zrno.ts`, `glasanje.ts` ni `emisija.ts`.
  *  2. Sve je ZBIR: nijedan broj nije po licu, nema POEN-a po licu ni dinarskog iznosa.
- *  3. Meri se samo živo (pravilo 19, `docs/merenje-stanja.md`): punoletni, aktivni
- *     nalozi; dete ne ulazi ni u jedan broj.
+ *  3. Meri se samo živo (pravilo 19, `docs/merenje-stanja.md`): aktivni nalozi.
  *  4. Pokazatelji se NE SABIRAJU u jedan broj — svaki se čita za sebe.
  */
 
@@ -48,7 +47,7 @@ export const POKAZATELJI: readonly { sifra: SifraPokazatelja; cilj: number }[] =
  * (`PokazateljSistemaDan.vrednosti`) — u snimak ne ulazi ništa drugo.
  */
 export type SirovoStanje = {
-  /** Punoletni, aktivni nalozi. */
+  /** Aktivni nalozi. */
   korisnici: number;
   /** Od toga u Kolu: gost Kola, član Kola, čuvar Kola, osnivač. */
   ucesnici: number;
@@ -62,8 +61,8 @@ export type SirovoStanje = {
   ponudjaciGazdinstva: number;
   /** Korisnici sa ponudom koji nisu članovi takvog gazdinstva. */
   ponudjaciPojedinci: number;
-  /** Razmene od početka: prepisi (`USLOV_RAZMENE`, obe strane žive i punoletne) i
-   *  preuzeti vaučeri (`USLOV_RAZMENE_VAUCEROM`, imalac živ i punoletan; od 07.12.2026). */
+  /** Razmene od početka: prepisi (`USLOV_RAZMENE`, obe strane žive) i
+   *  preuzeti vaučeri (`USLOV_RAZMENE_VAUCEROM`, imalac živ; od 07.12.2026). */
   razmene: number;
   /** Zbir POEN-a u tim razmenama (kod vaučera: POEN poništen pri preuzimanju). */
   razmenjeniPoen: number;

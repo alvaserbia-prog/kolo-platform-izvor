@@ -4,9 +4,7 @@ import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { ChatSoba } from "@/generated/prisma/client";
-import { smeUSobu } from "@/lib/protokol/prijateljstva";
-import { sobaKorisnika, usloviSobe } from "@/lib/protokol/pricaonica";
-import { PORUKA_CEKA_RODITELJA } from "@/lib/deca-pravila";
+import { usloviSobeOdraslih } from "@/lib/protokol/pricaonica";
 
 // GET /api/chat — poslednje poruke (samo prijavljeni)
 // Query: ?since=ISO-datum (opciono) — vraća samo poruke nakon datog vremena
@@ -20,14 +18,7 @@ export async function GET(req: NextRequest) {
   const since = url.searchParams.get("since");
   const limit = Math.min(Number(url.searchParams.get("limit") ?? "100"), 200);
 
-  const soba = await sobaKorisnika(session.user.id);
-  // `null` znači da korisnik sobu ne vidi uopšte — nalog deteta koje još čeka
-  // roditelja (deca čl. 5 st. 1 t. 1, 27 st. 2). Vraća se prazna soba, a ekran deteta objašnjava zašto i
-  // šta mu to otvara.
-  const uslovi = await usloviSobe(session.user.id, soba);
-  if (!uslovi) {
-    return NextResponse.json([]);
-  }
+  const uslovi = usloviSobeOdraslih(session.user.id);
 
   const poruke = await prisma.chatMessage.findMany({
     where: { ...uslovi, ...(since ? { createdAt: { gt: new Date(since) } } : {}) },
@@ -58,20 +49,9 @@ export async function POST(req: NextRequest) {
   if (!session) {
     return await greska("Pristup samo za prijavljene.", 401);
   }
-  // 🔴 Dete piše u svojoj sobi BEZ ikakve potvrde. Uslov „samo potvrđeni" je pisan
-  // za sobu odraslih; preneseno na decu, dečja soba bi zauvek bila samo za čitanje,
-  // jer maloletni korisnik potvrdu nikad ne stiče (Pravilnik o učešću dece, čl. 29 st. 2).
-  const soba = await sobaKorisnika(session.user.id);
   // Od seta 4.8.1 (odluka vlasnika 20.10.2026) u sobi odraslih piše i nov član, bez
   // ograničenja: Pričaonica je mesto upoznavanja, a upoznavanje je put do potvrde
   // (Uslovi čl. 14 st. 2). Moderacija ostaje ista.
-  // Zato što potvrde nema, uslov za dečju sobu je STANJE NALOGA: iza deteta mora da
-  // stoji roditelj koji je sam prošao registraciju (deca čl. 27 st. 2). Bez toga bi se
-  // odrastao čovek predstavio kao dvanaestogodišnjak bez ijedne prepreke — ranije je
-  // taj rizik hvatalo roditeljsko čitanje razgovora, koje je ukinuto.
-  if (soba === ChatSoba.DECA && !(await smeUSobu(session.user.id))) {
-    return await greska(PORUKA_CEKA_RODITELJA, 403);
-  }
 
   const body = await req.json();
   const content = (body.content ?? "").toString().trim();
@@ -87,7 +67,7 @@ export async function POST(req: NextRequest) {
     data: {
       userId: session.user.id,
       content,
-      soba,
+      soba: ChatSoba.ODRASLI,
     },
     include: { user: { select: { id: true, pseudonim: true, verified: true, avatar: true } } },
   });

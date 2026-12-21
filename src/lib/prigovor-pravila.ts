@@ -90,12 +90,9 @@ export const VRSTE_PRIGOVORA: Record<VrstaPrigovora, OpisVrste> = {
   // Neizvršenje obaveze davaoca iz vaučera dodeljenog u raspodeli dobara
   // iz pokroviteljstva (Uslovi čl. 40 st. 2 t. 3; donacije čl. 35). Predmet je id vaučera.
   VAUCER: { predmet: true, rokDana: ROK_VAUCER_POSLE_ISTEKA_DANA },
-  // 🟡 Odnosila se na ukinut postupak potvrde postojanja deteta od 60 dana. Ostaje u
-  // tipu zbog zatečenih prigovora, ali se u obrascu ne nudi (`VRSTE_U_OBRASCU`).
+  // 🟡 Ukinute vrste (set 5.3.6): odnosile su se na učešće dece. Ostaju u tipu zbog
+  // zatečenih prigovora (istorija), ali se u obrascu ne nude (`VRSTE_U_OBRASCU`).
   POTVRDA: { predmet: false, rokDana: ROK_OPSTI_DANA },
-  // Odluka o prijavi lažnog roditeljstva (Pravilnik o učešću dece čl. 17 st. 5) i
-  // poništenje potvrde postojanja deteta (čl. 13 st. 5). Podnose je podnosilac
-  // prijave i lice na koje se prijava odnosi (Uslovi čl. 40 st. 2 t. 8, set 4.8.2).
   RODITELJSTVO: { predmet: false, rokDana: ROK_OPSTI_DANA },
   // Potvrda i uvođenje u Kolo, suspenzija i netačan podatak o ličnosti nisu vezani
   // rokom (Uslovi čl. 40 st. 4 prva rečenica). Isključenje ima rok od 15 dana
@@ -123,7 +120,7 @@ export const VRSTE_PRIGOVORA: Record<VrstaPrigovora, OpisVrste> = {
 export const SVE_VRSTE = Object.keys(VRSTE_PRIGOVORA) as VrstaPrigovora[];
 
 /** Vrste koje se nude u obrascu — bez ukinutih (zatečeni prigovori i dalje važe). */
-export const UKINUTE_VRSTE: readonly VrstaPrigovora[] = ["POTVRDA"];
+export const UKINUTE_VRSTE: readonly VrstaPrigovora[] = ["POTVRDA", "RODITELJSTVO"];
 export const VRSTE_U_OBRASCU = SVE_VRSTE.filter((v) => !UKINUTE_VRSTE.includes(v));
 
 export function jeVrstaPrigovora(v: unknown): v is VrstaPrigovora {
@@ -189,7 +186,7 @@ export function smePodneti(u: UlazPrigovora): IshodPrigovora {
   if (u.opis.trim().length < MIN_OPIS_PRIGOVORA)
     return {
       ok: false,
-      razlog: `Opis mora imati najmanje ${MIN_OPIS_PRIGOVORA} znakova — po njemu se odlučuje.`,
+      razlog: `Opis mora imati najmanje ${MIN_OPIS_PRIGOVORA} znakova, jer se po njemu odlučuje.`,
     };
 
   if (opis.predmet && !u.predmetId)

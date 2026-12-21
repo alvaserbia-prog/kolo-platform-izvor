@@ -9,7 +9,7 @@ import { obnoviSesijuSaOtiskom } from "@/lib/sesija-obnova";
 
 export async function PATCH(req: NextRequest) {
   const session = await getServerSession(authOptions);
-  if (!session) return await greska("Nije prijavljen.", 401);
+  if (!session) return await greska("Nisi prijavljen. Prijavi se ponovo.", 401);
 
   const { staraLozinka, novaLozinka } = await req.json().catch(() => ({}));
   if (typeof staraLozinka !== "string" || typeof novaLozinka !== "string" || !staraLozinka || !novaLozinka) {

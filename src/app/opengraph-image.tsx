@@ -9,10 +9,9 @@ import { ImageResponse } from "next/og";
  * kao asset, pa radi i u serverless i u edge okruženju.
  */
 export const runtime = "edge";
-// Alt čitaju čitači ekrana i pretraga. Nosi definiciju („sistem uzajamnosti"),
-// ali NE prepisuje tagline sa same slike — opisuje šta se na njoj vidi, pa ko
-// sliku ne vidi dobija isto obaveštenje, a ne dva puta istu rečenicu.
-export const alt = "KOLO — sistem uzajamnosti za razmenu rada, dobara i znanja";
+// Alt čitaju čitači ekrana i pretraga: opisuje šta se na slici vidi (znak KOLO i
+// rečenica ispod njega), M11 i natpis na slici (odluke vlasnika 18–19.12.2026).
+export const alt = "KOLO: zajednica ljudi koji jedni drugima pomažu";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -107,7 +106,7 @@ export default async function OpengraphImage() {
             justifyContent: "center",
           }}
         >
-          Sistem uzajamnosti zasnovan na doprinosu zajedničkom dobru
+          Zajednica ljudi koji jedni drugima pomažu
         </div>
 
         <div

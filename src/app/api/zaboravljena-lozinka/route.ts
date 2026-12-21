@@ -18,7 +18,7 @@ export async function POST(req: NextRequest) {
     const { email } = await req.json().catch(() => ({}));
 
     if (!validanEmail(email)) {
-      return await greska("Unesite ispravnu email adresu.", 400);
+      return await greska("Upiši ispravan imejl.", 400);
     }
 
     const trazeniEmail = normalizujEmail(email);
@@ -46,6 +46,6 @@ export async function POST(req: NextRequest) {
 
     return NextResponse.json({ ok: true });
   } catch {
-    return await greska("Interna greška servera.", 500);
+    return await greska("Nešto nije uspelo kod nas. Pokušaj ponovo za koji minut.", 500);
   }
 }

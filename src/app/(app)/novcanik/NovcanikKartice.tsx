@@ -11,7 +11,7 @@ import Link from "next/link";
 import { jeNadoknada, iznosNadoknade, raspolozivo } from "@/lib/protokol/nadoknada";
 import { IZNOS as IZNOS_PRVOG_OGLASA } from "@/lib/doprinos-pravila";
 import { dogadjaj } from "@/lib/analitika";
-import { klaseDugmeta } from "@/components/ui/Dugme";
+import Dugme, { klaseDugmeta } from "@/components/ui/Dugme";
 import Obavestenje from "@/components/ui/Obavestenje";
 import Polje, { KLASE_UNOSA } from "@/components/ui/Polje";
 import Kartica from "@/components/ui/Kartica";
@@ -37,16 +37,6 @@ const QrSkener = dynamic(() => import("@/components/verifikacija/QrSkener"), {
 });
 
 interface Props {
-  /**
-   * Maloletni nalog. Menja se SAMO objašnjenje uz minus.
-   *
-   * 🔴 Zatečeni tekst govori o poništenoj potvrdi i o prijavi razmene — dva
-   * instituta koja dete nikad nije dodirnulo. Kod deteta minus nastaje iz
-   * raskinutog prijateljstva (deca čl. 34) ili sa osamnaestim rođendanom (deca čl. 35),
-   * pa dete koje se posvađalo sa drugaricom čita pasus o postupku Fondacije.
-   * Iznos, računica i pravni režim minusa ostaju isti — menja se rečenica.
-   */
-  maloletan?: boolean;
   balance: number;
   pseudonim: string;
   memberHash: string;
@@ -78,19 +68,13 @@ interface Props {
   /** Neverifikovani sme samo da prima — dugme za upis mu se ne prikazuje. */
   smeDaSalje?: boolean;
   /**
-   * Zašto dugmeta nema. Detetu se NE sme reći „otvara se po potvrdi": ono potvrdu
-   * ne dobija do punoletstva (deca čl. 29 st. 2), pa bi ga uputstvo slalo u prazno. Njegov
-   * uslov je da roditelj preuzme nalog.
-   */
-  razlogZabrane?: "neverifikovan" | "ceka_roditelja";
-  /**
    * Kandidat Kola, bez ijedne objavljene ponude i bez doprinosa za prvi
    * oglas (odlučuje server). Uz nulu na zapisu dobija jednu karticu ka Pijaci.
    */
   korisnikBezPonude?: boolean;
 }
 
-export default function NovcanikKartice({ balance, pseudonim, memberHash, platiPseudonim, prefillIznos, prefillOpis, zabelezenDoprinos = 0, zabelezenGazdinstvo = 0, zabelezenePotvrdeMoje = 0, zabelezenePotvrdeTudje = 0, cekamPotvrdjene = [], rezervisanoNabavka = 0, zabelezenPokroviteljstvo = 0, smeDaSalje = true, razlogZabrane = "neverifikovan", maloletan = false, korisnikBezPonude = false }: Props) {
+export default function NovcanikKartice({ balance, pseudonim, memberHash, platiPseudonim, prefillIznos, prefillOpis, zabelezenDoprinos = 0, zabelezenGazdinstvo = 0, zabelezenePotvrdeMoje = 0, zabelezenePotvrdeTudje = 0, cekamPotvrdjene = [], rezervisanoNabavka = 0, zabelezenPokroviteljstvo = 0, smeDaSalje = true, korisnikBezPonude = false }: Props) {
   const locale = useLocale();
   const router = useRouter();
   const t = useTranslations("novcanik");
@@ -187,12 +171,6 @@ export default function NovcanikKartice({ balance, pseudonim, memberHash, platiP
             </div>
           </div>
 
-          {/* Objašnjenje stoji UZ broj, u istoj kartici — bez njega nula izgleda kao da je
-              nešto nestalo. Punoletnom bez prepisa (nalog u nadoknadi) razlog kaže red
-              „Nadoknada" ispod kartice. */}
-          {!smeDaSalje && razlogZabrane === "ceka_roditelja" && (
-            <p className="mt-4 text-sm text-white/85">{t("ceka_roditelja")}</p>
-          )}
         </div>
 
         {/* Forma za prepis POEN-a stoji ODMAH ispod kartice sa stanjem, a iznad
@@ -250,7 +228,7 @@ export default function NovcanikKartice({ balance, pseudonim, memberHash, platiP
               </span>
             }
           >
-            <p>{t(maloletan ? "nadoknada_opis_dete" : "nadoknada_opis")}</p>
+            <p>{t("nadoknada_opis")}</p>
           </Obavestenje>
         )}
 
@@ -271,9 +249,6 @@ export default function NovcanikKartice({ balance, pseudonim, memberHash, platiP
                 {tc("poen_n", { n: raspolozivo(balance) })}
               </p>
             </div>
-            {razlogZabrane === "ceka_roditelja" && (
-              <p className="text-sm text-kolo-muted mt-1">{t("na_zapisu_opis_dete")}</p>
-            )}
           </Kartica>
         )}
 
@@ -511,11 +486,12 @@ function SendForma({ onClose, onSuccess, initialPseudonim, initialIznos, initial
   const [amount, setAmount] = useState(initialIznos ?? "");
   const [description, setDescription] = useState(initialOpis ?? "");
   const [error, setError] = useState("");
+  const [greske, setGreske] = useState<{ pseudonim?: string; iznos?: string }>({});
   const [loading, setLoading] = useState(false);
   const [sugestije, setSugestije] = useState<string[]>([]);
   const [showSugestije, setShowSugestije] = useState(false);
   const [aktivniIndex, setAktivniIndex] = useState(-1);
-  const [uspeh, setUspeh] = useState<{ iznos: number; pseudonim: string; naCekanju: boolean } | null>(null);
+  const [uspeh, setUspeh] = useState<{ iznos: number; pseudonim: string } | null>(null);
   const debounceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const wrapperRef = useRef<HTMLDivElement>(null);
   const listaRef = useRef<HTMLUListElement>(null);
@@ -577,9 +553,14 @@ function SendForma({ onClose, onSuccess, initialPseudonim, initialIznos, initial
     e.preventDefault();
     setError("");
 
-    if (!pseudonim.trim()) { setError(t("send_greska_pseudonim")); return; }
-    const iznos = parseInt(amount, 10);
-    if (!amount || isNaN(iznos) || iznos <= 0) { setError(t("send_greska_iznos")); return; }
+    // Greška stoji uz polje na koje se odnosi (dizajn sistem: `Polje`); klik kaže sve što fali.
+    const iznos = /^\d+$/.test(amount.trim()) ? parseInt(amount, 10) : NaN;
+    const nove = {
+      pseudonim: pseudonim.trim() ? undefined : t("send_greska_pseudonim"),
+      iznos: !isNaN(iznos) && iznos > 0 ? undefined : t("send_greska_iznos"),
+    };
+    setGreske(nove);
+    if (nove.pseudonim || nove.iznos) return;
 
     setLoading(true);
     try {
@@ -592,10 +573,7 @@ function SendForma({ onClose, onSuccess, initialPseudonim, initialIznos, initial
       if (!res.ok) { setError(data.error ?? t("send_greska")); return; }
       // Bez iznosa i bez primaoca — samo da se prepis desio.
       dogadjaj("prepis_poen");
-      // Prepis iz dečjeg zapisa iznad praga se NE izvršava odmah nego čeka roditelja
-      // (Pravilnik o učešću dece, čl. 30). Ekran to mora da kaže — inače dete vidi
-      // „prepisano" a POEN se nije pomerio.
-      setUspeh({ iznos, pseudonim: pseudonim.trim(), naCekanju: data?.naCekanju === true });
+      setUspeh({ iznos, pseudonim: pseudonim.trim() });
     } catch {
       setError(t("send_greska"));
     } finally {
@@ -606,8 +584,8 @@ function SendForma({ onClose, onSuccess, initialPseudonim, initialIznos, initial
   if (uspeh) {
     return (
       <UspehKartica
-        naslov={uspeh.naCekanju ? t("send_ceka_naslov") : t("send_uspeh_naslov")}
-        opis={t(uspeh.naCekanju ? "send_ceka_opis" : "send_uspeh_opis", {
+        naslov={t("send_uspeh_naslov")}
+        opis={t("send_uspeh_opis", {
           iznos: uspeh.iznos.toLocaleString(intlTag(locale)),
           pseudonim: uspeh.pseudonim,
         })}
@@ -622,38 +600,50 @@ function SendForma({ onClose, onSuccess, initialPseudonim, initialIznos, initial
       <div className="mb-4">
         <NaslovSekcije
           radnja={
-            <button type="button" onClick={onClose} aria-label={tc("zatvori")} className="inline-flex h-10 w-10 -m-2 items-center justify-center rounded-kontrola text-kolo-muted hover:text-kolo-text text-xl leading-none">×</button>
+            <button type="button" onClick={onClose} aria-label={tc("zatvori")} className="inline-flex size-10 -m-2 items-center justify-center rounded-kontrola text-xl leading-none text-kolo-muted hover:text-kolo-text">×</button>
           }
         >
           {t("send_naslov")}
         </NaslovSekcije>
       </div>
-      <form onSubmit={handleSubmit} noValidate className="space-y-3">
+      <form onSubmit={handleSubmit} noValidate className="space-y-4">
         <div className="relative" ref={wrapperRef}>
-          <label htmlFor="prepis-pseudonim" className="mb-1.5 block text-sm font-medium text-kolo-text">{t("send_pseudonim")}</label>
-          <input
-            id="prepis-pseudonim"
-            type="text"
-            value={pseudonim}
-            onChange={(e) => handlePseudonimChange(e.target.value)}
-            onFocus={() => pseudonim.length >= 2 && setShowSugestije(true)}
-            onKeyDown={handleKeyDown}
-            placeholder={t("send_pseudonim_placeholder")}
-            autoComplete="off"
-            className={KLASE_UNOSA}
-          />
+          <Polje oznaka={t("send_pseudonim")} greska={greske.pseudonim}>
+            <input
+              id="prepis-pseudonim"
+              type="text"
+              value={pseudonim}
+              onChange={(e) => { handlePseudonimChange(e.target.value); setGreske((g) => ({ ...g, pseudonim: undefined })); }}
+              onFocus={() => pseudonim.length >= 2 && setShowSugestije(true)}
+              onKeyDown={handleKeyDown}
+              placeholder={t("send_pseudonim_placeholder")}
+              autoComplete="off"
+              autoCapitalize="none"
+              spellCheck={false}
+              role="combobox"
+              aria-expanded={showSugestije && sugestije.length > 0}
+              aria-controls="prepis-sugestije"
+              aria-autocomplete="list"
+              className={KLASE_UNOSA}
+            />
+          </Polje>
           {showSugestije && sugestije.length > 0 && (
-            <ul ref={listaRef} className="absolute z-20 left-0 right-0 mt-1 bg-kolo-surface border border-kolo-border rounded-kontrola shadow-lg overflow-hidden">
+            <ul
+              id="prepis-sugestije"
+              ref={listaRef}
+              role="listbox"
+              className="absolute left-0 right-0 z-20 mt-1 max-h-64 overflow-y-auto rounded-kontrola border border-kolo-border bg-kolo-surface p-1 shadow-lg"
+            >
               {sugestije.map((ps, i) => (
-                <li key={ps}>
+                <li key={ps} role="option" aria-selected={i === aktivniIndex}>
                   <button
                     type="button"
                     onMouseDown={() => odaberi(ps)}
                     onMouseEnter={() => setAktivniIndex(i)}
-                    className={`w-full text-left px-4 py-2.5 text-sm transition-colors ${
+                    className={`block w-full min-h-10 rounded-kontrola px-3 py-2 text-left text-sm transition-colors ${
                       i === aktivniIndex
-                        ? "bg-kolo-green-100 text-kolo-green-800"
-                        : "text-kolo-muted hover:bg-kolo-green-50 hover:text-kolo-green-700"
+                        ? "bg-kolo-green-100 font-medium text-kolo-green-900"
+                        : "text-kolo-text hover:bg-kolo-bg"
                     }`}
                   >
                     {ps}
@@ -663,18 +653,18 @@ function SendForma({ onClose, onSuccess, initialPseudonim, initialIznos, initial
             </ul>
           )}
         </div>
-        <Polje oznaka={t("send_iznos")}>
+        <Polje oznaka={t("send_iznos")} greska={greske.iznos}>
           <input
-            type="number"
-            min={1}
-            step={1}
+            type="text"
+            inputMode="numeric"
+            pattern="[0-9]*"
             value={amount}
-            onChange={(e) => setAmount(e.target.value)}
+            onChange={(e) => { setAmount(e.target.value.replace(/[^\d]/g, "")); setGreske((g) => ({ ...g, iznos: undefined })); }}
             placeholder={t("send_iznos_placeholder")}
-            className={KLASE_UNOSA + " font-mono"}
+            className={`${KLASE_UNOSA} text-base font-semibold tabular-nums`}
           />
         </Polje>
-        <Polje oznaka={<>{t("send_opis")} <span className="text-kolo-muted font-normal">({tc("opciono")})</span></>}>
+        <Polje oznaka={t("send_opis")} opciono={`(${tc("opciono")})`}>
           <input
             type="text"
             maxLength={100}
@@ -690,22 +680,14 @@ function SendForma({ onClose, onSuccess, initialPseudonim, initialIznos, initial
             nije imovinsko pravo, Pravilnik čl. 12 i 16) i „prepisati" kao kopirati (kopija bi
             značila da POEN nastaje ni iz čega, protiv zero-suma). Ova rečenica
             gasi obe. */}
-        <p className="text-xs text-kolo-muted leading-snug">{t("send_napomena")}</p>
-        <div className="flex gap-3 pt-1">
-          <button
-            type="button"
-            onClick={onClose}
-            className={klaseDugmeta({ varijanta: "sekundarno", velicina: "lg" }) + " flex-1"}
-          >
+        <p className="text-sm leading-snug text-kolo-muted">{t("send_napomena")}</p>
+        <div className="flex flex-col-reverse gap-3 pt-1 sm:flex-row">
+          <Dugme type="button" varijanta="sekundarno" velicina="lg" onClick={onClose} className="sm:flex-1">
             {tc("otkazi")}
-          </button>
-          <button
-            type="submit"
-            disabled={loading}
-            className={klaseDugmeta({ velicina: "lg" }) + " flex-1"}
-          >
+          </Dugme>
+          <Dugme type="submit" velicina="lg" disabled={loading} className="sm:flex-1">
             {loading ? t("send_dugme_loading") : t("send_dugme")}
-          </button>
+          </Dugme>
         </div>
       </form>
     </Kartica>

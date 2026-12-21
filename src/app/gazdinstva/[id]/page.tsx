@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
-import { notFound, redirect } from "next/navigation";
+import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { sesija } from "@/lib/sesija";
 import { prisma } from "@/lib/prisma";
 import { jeAdmin } from "@/lib/dozvole";
-import { ucitajUcesnika, usloviVidljivostiOglasa } from "@/lib/protokol/deca";
 import {
   brojOglasaUzPrijavu,
   MIN_OGLASA_UZ_PRIJAVU,
@@ -50,7 +49,6 @@ export default async function GazdinstvoPage({ params, searchParams }: Props) {
   const { id } = await params;
   const { otvoreno } = (await searchParams) ?? {};
   const session = await sesija();
-  if (session?.user.maloletan) redirect("/pocetna");
   const t = await getTranslations("gazdinstva");
   const tPijaca = await getTranslations("pijaca");
 
@@ -84,7 +82,6 @@ export default async function GazdinstvoPage({ params, searchParams }: Props) {
   const odobreno = g.status === "ODOBRENO";
   if (!odobreno && !moje && !admin) notFound();
 
-  const posmatrac = session ? await ucitajUcesnika(session.user.id) : null;
   const oglasi = await prisma.marketplaceListing.findMany({
     where: {
       gazdinstvoId: g.id,
@@ -94,13 +91,10 @@ export default async function GazdinstvoPage({ params, searchParams }: Props) {
       // Oglas alkoholnog pića ostaje na Pijaci, ali se ne vezuje za gazdinstvo: ne nosi
       // DOMAĆE i ne vodi na profil (gazdinstva čl. 18 st. 2, set 5.3.2).
       alkoholnoPice: false,
+      // Pre odobrenja oglas stoji u ime gazdinstva i kad je oglašivač tek
+      // pristupio; posle odobrenja oznaku nosi samo odobren član (čl. 18 st. 2).
       seller: {
-        AND: [
-          usloviVidljivostiOglasa(posmatrac),
-          // Pre odobrenja oglas stoji u ime gazdinstva i kad je oglašivač tek
-          // pristupio; posle odobrenja oznaku nosi samo odobren član (čl. 18 st. 2).
-          { clanstvaGazdinstva: { some: { gazdinstvoId: g.id, status: { in: odobreno ? ["ODOBREN"] : ["PRISTUPIO", "ODOBREN"] } } } },
-        ],
+        clanstvaGazdinstva: { some: { gazdinstvoId: g.id, status: { in: odobreno ? ["ODOBREN"] : ["PRISTUPIO", "ODOBREN"] } } },
       },
     },
     orderBy: { createdAt: "desc" },

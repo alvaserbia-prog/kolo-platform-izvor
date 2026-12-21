@@ -56,7 +56,7 @@ export function smeUGornjeKolo(s: StatusUcesnika, aktivno: number): boolean {
 /**
  * Predlog Gornjem Kolu podnosi SVAKI UČESNIK — gost Kola, član Kola, čuvar
  * Kola, osnivač (Pravilnik čl. 43 st. 2; Gornje Kolo čl. 9 st. 1). Korisnik koji
- * nije u Kolu i dete ne podnose. 🔴 Ne sužavati na sastav Gornjeg Kola: sastav
+ * nije u Kolu ne podnosi. 🔴 Ne sužavati na sastav Gornjeg Kola: sastav
  * odlučuje samo o podršci i glasu.
  */
 export const smePodnetiPredlog = (s: StatusUcesnika): boolean => jeVerifikovan(s);
@@ -71,7 +71,7 @@ export const smePodrzatiPredlog = (s: StatusUcesnika, aktivno: number): boolean 
 /**
  * Pseudonime predlagača i čuvara Kola koji su predlog podržali vide samo učesnici
  * (Gornje Kolo čl. 9 st. 3, 10 st. 5, 19 st. 2; Pravilnik čl. 56). Korisnik koji
- * nije u Kolu i dete vide predlog, broj podrški i zbirove — bez pseudonima.
+ * nije u Kolu vidi predlog, broj podrški i zbirove — bez pseudonima.
  */
 export const vidiPseudonimeGornjegKola = (s: StatusUcesnika | null | undefined): boolean =>
   s != null && jeVerifikovan(s);
@@ -96,7 +96,7 @@ export type ClanSastava = { userId: string; aktivno: number; moc: number };
 /**
  * Sastav Gornjeg Kola za obračunski period: čuvari Kola sa `aktivno > 0`
  * (Pravilnik čl. 43 st. 1; Gornje Kolo čl. 4 st. 1 i 3). Ko nije čuvar — član bez
- * potvrde sa ZRNOM, korisnik kome je ZRNO zamrznuto, dete — nije u sastavu ni
+ * potvrde sa ZRNOM, korisnik kome je ZRNO zamrznuto — nije u sastavu ni
  * kad mu je aktivno ZRNO još zatečeno do kraja perioda.
  *
  * Sastav se ne čuva kao zapis (otvoreno pitanje 3): ZRNO i delegiranje se menjaju

@@ -15,6 +15,8 @@ import NaslovSekcije from "@/components/ui/NaslovSekcije";
 import PraznoStanje from "@/components/ui/PraznoStanje";
 import Stranica from "@/components/ui/Stranica";
 import { izmeniPorukuPricaonice, obrisiPorukuPricaonice } from "@/lib/pricaonica-klijent";
+import { useMe } from "@/hooks/useMe";
+import { PUT_KOLA_HREF } from "@/lib/pocetak-delova-pravila";
 
 interface BlogObjava {
   id: string;
@@ -44,8 +46,12 @@ interface Props {
   chatInicijalno: ChatPoruka[];
   /** UO Fondacije — može ukloniti spornu poruku iz sobe (Uslovi čl. 29 st. 2). */
   jeAdminViewer: boolean;
-  /** Kartica statusa (`OznakaStatusa`) za korisnika i gosta Kola — renderuje je server (set 4.8.2). */
+  /** Kartica statusa za korisnika i gosta Kola — renderuje je server (set 4.8.2). */
   karticaStatusa?: React.ReactNode;
+  /** „Novo na Pijaci" (128): najnovije ponude. */
+  noviOglasi: { id: string; naslov: string; slika: string | null; mesto: string | null }[];
+  /** Kartica „Tvoj POEN" (173) — svima osim kandidatu Kola. */
+  prikaziPoen: boolean;
 }
 
 export default function PocetnaKlijent({
@@ -55,7 +61,11 @@ export default function PocetnaKlijent({
   chatInicijalno,
   jeAdminViewer,
   karticaStatusa,
+  noviOglasi,
+  prikaziPoen,
 }: Props) {
+  const { data: me } = useMe();
+  const [pricaonicaOtvorena, setPricaonicaOtvorena] = useState(false);
   const locale = useLocale();
   const t = useTranslations("pocetna");
   const { dijalog, potvrdi, unesi } = useDijalog();
@@ -173,7 +183,7 @@ export default function PocetnaKlijent({
   return (
     <Stranica sirina="siroka">
       {dijalog}
-      <h1 className="kolo-naslov-pozdrav">
+      <h1 className="truncate text-xl font-semibold text-kolo-text">
         {t.rich("dobrodoslice", { pseudonim, ime: (c) => <Pseudonim>{c}</Pseudonim> })}
       </h1>
 
@@ -181,11 +191,49 @@ export default function PocetnaKlijent({
           22.10.2026; ranije ispod kartica, odluka 20.10.2026): korisniku i članu
           bez potvrde kartica statusa sa dugmetom, članu Kola „Čeka na tebe". */}
       {karticaStatusa}
+      {prikaziPoen && (
+        <Kartica padding="lg">
+          <p className="text-lg font-semibold text-kolo-text">
+            {t("tvoj_poen", { broj: (me?.balance ?? 0).toLocaleString(intlTag(locale)) })}
+          </p>
+          <div className="mt-3 flex flex-wrap gap-3">
+            <Link href="/novcanik" className={klaseDugmeta()}>{t("dugme_prepisi")}</Link>
+            <Link href="/pijaca/novi-oglas" className={klaseDugmeta({ varijanta: "sekundarno" })}>{t("dugme_objavi")}</Link>
+          </div>
+        </Kartica>
+      )}
 
 
 
-      {/* Levo Vesti Fondacije, desno Pričaonica */}
+      {/* Levo „Novo na Pijaci" (128), desno najnovija vest (129) i red „Sledi u Kolu". */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
+      <section className="space-y-3">
+        <NaslovSekcije>{t("novo_na_pijaci")}</NaslovSekcije>
+        <Kartica padding="nema" className="divide-y divide-kolo-border">
+          {noviOglasi.length === 0 ? (
+            <PraznoStanje kompaktno naslov={t("nema_objava")} />
+          ) : (
+            noviOglasi.map((o) => (
+              <Link key={o.id} href={`/pijaca/${o.id}`} className="flex items-center gap-3 p-3 hover:bg-kolo-bg">
+                {o.slika ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img src={o.slika} alt="" className="h-12 w-12 flex-none rounded-lg object-cover" />
+                ) : (
+                  <span className="h-12 w-12 flex-none rounded-lg bg-kolo-bg" aria-hidden />
+                )}
+                <span className="min-w-0">
+                  <span className="block truncate text-sm font-medium text-kolo-text">{o.naslov}</span>
+                  {o.mesto && <span className="block truncate text-xs text-kolo-muted">{o.mesto}</span>}
+                </span>
+              </Link>
+            ))
+          )}
+        </Kartica>
+        <Link href="/pijaca" className="inline-flex min-h-10 items-center text-sm font-semibold text-kolo-green-700 hover:underline">
+          {t("sve_ponude")} →
+        </Link>
+      </section>
+
       {/* ── BLOG / VESTI FONDACIJE ──────────────────────────────────── */}
       <section className="space-y-3">
         <NaslovSekcije>{t("vesti_naslov")}</NaslovSekcije>
@@ -238,13 +286,30 @@ export default function PocetnaKlijent({
             {t("sve_vesti")} →
           </Link>
         )}
+        {/* Red koji vodi na „Put Kola" (K4). */}
+        <p>
+          <Link href={PUT_KOLA_HREF} className="inline-flex min-h-10 items-center text-sm font-semibold text-kolo-green-700 hover:underline">
+            {t("sledi_u_kolu")}
+          </Link>
+        </p>
       </section>
+      </div>
 
       {/* ── PRIČAONICA ──────────────────────────────────────────────── */}
       <section className="space-y-3">
-        <NaslovSekcije radnja={<span className="text-xs text-kolo-muted">{t("chat_brisanje")}</span>}>
-          {t("chat_naslov")}
-        </NaslovSekcije>
+        {/* Pričaonica ostaje, sklopljena (128): otvara se dodirom na naslov. */}
+        <button
+          type="button"
+          onClick={() => setPricaonicaOtvorena((o) => !o)}
+          aria-expanded={pricaonicaOtvorena}
+          className="flex w-full items-center justify-between gap-3 text-left"
+        >
+          <span className="text-base font-semibold text-kolo-text">
+            {t("chat_naslov")} ({poruke.length}) <span aria-hidden>{pricaonicaOtvorena ? "▴" : "▾"}</span>
+          </span>
+          <span className="text-xs text-kolo-muted">{t("chat_brisanje")}</span>
+        </button>
+        {pricaonicaOtvorena && (<>
 
         {/* Visina: 420 px na telefonu, 640 na računaru; prazna Pričaonica je niska. */}
         <Kartica padding="nema" className={`overflow-hidden flex flex-col ${poruke.length === 0 ? "" : "h-[420px] md:h-[640px]"}`}>
@@ -394,8 +459,8 @@ export default function PocetnaKlijent({
             )}
           </div>
         </Kartica>
+        </>)}
       </section>
-      </div>
     </Stranica>
   );
 }

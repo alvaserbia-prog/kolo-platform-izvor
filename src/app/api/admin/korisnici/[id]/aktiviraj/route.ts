@@ -10,7 +10,7 @@ import { preracunajStatusNaloga, posledicePromeneStatusa } from "@/lib/protokol/
 export async function POST(_req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
   const session = await getServerSession(authOptions);
   if (!session || !jeSuperadmin(session.user))
-    return await greska("Pristup odbijen.", 403);
+    return await greska("Nemaš pristup ovome.", 403);
 
   const { id } = await params;
   const korisnik = await prisma.user.findUnique({ where: { id }, select: { status: true, pseudonim: true } });

@@ -3,7 +3,7 @@
  *
  * Osnov: Pravilnik o pokroviteljstvu i donacijama, Glava IV (čl. 27–36);
  * Pravilnik o projektima i kolektivnim nabavkama, Glava VII (čl. 29–34);
- * Pravilnik o KOLO sistemu čl. 17 st. 2 t. 7 i čl. 18. Odluke vlasnika O-1…O-15
+ * Pravilnik o KOLO sistemu čl. 17 st. 2 t. 5 i čl. 18. Odluke vlasnika O-1…O-15
  * (19.10.2026) i dopuna od 20.10.2026: odnos podnosioca prema davaocu, kontakt
  * davaoca, cena samo iz fotografije cenovnika (Fondacija cenu ne upoređuje), rok
  * važenja fiksno godinu dana, potpis jednokratnim kodom na mejl, vaučeri se
@@ -68,7 +68,7 @@ export const MAX_AKTIVNIH_VAUCERA_PO_CLANU = 2;
  * Nabavke čl. 30 st. 3 (set 5.1.0) — iz istog ugovora najviše jedan uzet, a
  * neiskorišćen vaučer po korisniku; kad ga iskoristi ili vaučer prestane, sme
  * sledeći. Roba jednog davaoca tako ide na više ljudi. Važi isto za svakoga,
- * bez obzira na nivo donacija i poreklo POEN-a (to se ne obeležava).
+ * bez obzira na poreklo POEN-a (to se ne obeležava).
  */
 export const MAX_AKTIVNIH_IZ_UGOVORA = 1;
 
@@ -181,7 +181,7 @@ export function obimPoStatusu(
     if (brojVaucera !== n)
       return {
         ok: false,
-        razlog: `Davalac koji je privremeno prekinuo obavljanje delatnosti daje najmanji broj vaučera čija je vrednost bar ${PREKID_MIN_VREDNOST_RSD.toLocaleString("sr-RS")} dinara — za ovu cenu ${n}.`,
+        razlog: `Davalac koji je privremeno prekinuo obavljanje delatnosti daje najmanji broj vaučera čija je vrednost bar ${PREKID_MIN_VREDNOST_RSD.toLocaleString("sr-RS")} dinara; za ovu cenu to je ${n}.`,
       };
     return { ok: true };
   }
@@ -412,10 +412,10 @@ export function otpisPriRaskidu(poenEvidentirano: number, brojVaucera: number, u
 
 /**
  * Čl. 33 st. 2 — koeficijent evidencije pokroviteljstva dobrima (čl. 22 st. 2):
- * 1,00, osim hrane (čl. 22 st. 4). Ne zavisi od novčanog kumulativa ni od nivoa pokrovitelja
- * ni od pravnog oblika davaoca, jer vrednost dobara utvrđuje davalac iz sopstvenog
- * cenovnika (čl. 29). 🔴 Od seta 5.0.8 nije više isto što i novac: novčano pokroviteljstvo
- * ide po nivou pokrovitelja (`donacija-pravila.ts`), dobra ostaju na 1,00.
+ * 1,00, osim hrane (čl. 22 st. 4). Ne zavisi od novčanog kumulativa ni od pravnog oblika
+ * davaoca, jer vrednost dobara utvrđuje davalac iz sopstvenog cenovnika (čl. 29). Od
+ * 18.12.2026 (odluka vlasnika „donacije 1:1“) i novac ide 1:1 (`donacija-pravila.ts`), a
+ * nivoa pokrovitelja nema; hrana ostaje po koeficijentu hrane.
  */
 export const KOEFICIJENT_DOBARA = 1.0;
 
@@ -477,7 +477,7 @@ export function vaziDoOd(izdato: Date, meseci: number = ROK_VAZENJA_MESECI): Dat
 
 /**
  * Nabavke čl. 30 i 33 — sme li korisnik da uzme vaučer:
- *  - punoletan korisnik sa aktivnim nalogom, i kad nije u Kolu (set 5.2.1, odluka
+ *  - korisnik sa aktivnim nalogom, i kad nije u Kolu (set 5.2.1, odluka
  *    vlasnika 29.11.2026: vaučer uzima ko ima dovoljno POEN-a; uslov potvrđene
  *    stvarnosti iz čl. 4 nabavki za vaučere više ne važi);
  *  - nije podnosilac prijave tog davaoca (donacije čl. 36; povezanost se ne može
@@ -502,8 +502,8 @@ export function smeUzetiVaucer(u: UcesnikProvera & {
 }): IshodProvere {
   if (u.userId === u.podnosilacId)
     return { ok: false, razlog: "Podnosilac prijave ne uzima vaučere svog davaoca." };
-  if (u.maloletan || u.deaktiviranAt || u.status !== "ACTIVE")
-    return { ok: false, razlog: "Vaučer uzimaju punoletni korisnici sa aktivnim nalogom." };
+  if (u.deaktiviranAt || u.status !== "ACTIVE")
+    return { ok: false, razlog: "Vaučer uzimaju korisnici sa aktivnim nalogom." };
   if (!u.izjavaNepovezan)
     return { ok: false, razlog: "Potrebna je izjava da nisi povezano lice sa davaocem." };
   if (u.aktivnihVaucera >= MAX_AKTIVNIH_VAUCERA_PO_CLANU)
@@ -514,7 +514,7 @@ export function smeUzetiVaucer(u: UcesnikProvera & {
       razlog: "Iz ovog ugovora već imaš neiskorišćen vaučer. Sledeći možeš da uzmeš kad ga iskoristiš.",
     };
   if (!(u.poenaPoVauceru > 0) || u.raspolozivo < u.poenaPoVauceru)
-    return { ok: false, razlog: "Nemaš dovoljno POEN-a za ovaj vaučer." };
+    return { ok: false, razlog: "Nemaš dovoljno POENA za ovaj vaučer." };
   return { ok: true };
 }
 
@@ -576,7 +576,6 @@ export function ovlascenjeZaVaucer(p: {
 /** Nalog koji se određuje za zaposlenog davaoca. */
 export interface NalogZaposlenog {
   id: string;
-  maloletan: boolean;
   status: string;
   deaktiviranAt: Date | null;
   /** Verifikovan korisnik (donacije čl. 32 st. 3). */
@@ -584,18 +583,17 @@ export interface NalogZaposlenog {
 }
 
 /**
- * Zaposleni može biti samo VERIFIKOVAN, PUNOLETAN korisnik sa AKTIVNIM nalogom,
+ * Zaposleni može biti samo VERIFIKOVAN korisnik sa AKTIVNIM nalogom,
  * različit od podnosioca (donacije čl. 32 st. 3). Isti uslov važi i pri
  * određivanju i pri svakoj proveri i potvrdi — nalog koji je u međuvremenu
  * suspendovan, ugašen ili izgubio potvrdu ne potvrđuje.
  */
 export function smeBitiZaposleni(n: NalogZaposlenog, davalacUserId: string): IshodProvere {
   if (n.id === davalacUserId) return { ok: false, razlog: "Ne možeš odrediti sebe." };
-  if (n.maloletan) return { ok: false, razlog: "Vaučere u ime davaoca potvrđuje samo punoletan korisnik." };
   if (n.deaktiviranAt || n.status !== "ACTIVE")
     return { ok: false, razlog: "Vaučere u ime davaoca potvrđuje samo korisnik sa aktivnim nalogom." };
   if (!n.verified)
-    return { ok: false, razlog: "Vaučere u ime davaoca potvrđuje samo verifikovan korisnik." };
+    return { ok: false, razlog: "Vaučere u ime davaoca potvrđuje samo onaj ko je u Kolu." };
   return { ok: true };
 }
 
@@ -869,12 +867,14 @@ export function generisiUgovorDobraTekst(p: {
       (p.hrana
         ? ` Predmet je hrana (${HRANA_U_UGOVORU.vrsta[p.hrana.vrsta]}); poreklo, koje Fondacija utvrđuje prihvatanjem prijave na osnovu podataka Davaoca: ${HRANA_U_UGOVORU.kategorija[p.hrana.kategorija]}.`
         : ""),
-    `Član 2. Davalac izdaje ${p.brojVaucera} vaučera; svaki vaučer glasi na ${p.vrsta === "DOBRO" ? "jedno tačno određeno dobro" : "jednu tačno određenu uslugu"} iz člana 1, a ne na novčani iznos. ` +
+    `Član 2. Davalac izdaje ${p.brojVaucera} vaučera; svaki vaučer glasi na ${p.vrsta === "DOBRO" ? "jedno tačno određeno dobro" : "jednu tačno određenu uslugu"} iz člana 1. ` +
       (p.stips
         ? `Vrednost donacije iznosi ${rsd(p.vrednostRsd)} dinara (${p.brojVaucera} × ${rsd(p.cenaPoJedinici)} dinara; ${izvorStipsCene(p.stips)}).`
         : `Vrednost donacije iznosi ${rsd(p.vrednostRsd)} dinara (${p.brojVaucera} × ${rsd(p.cenaPoJedinici)} dinara, prema ceni koju Davalac primenjuje u prometu).`),
     `Član 3. Vaučeri važe jednu godinu od izdavanja. ${mestoClan}`,
-    "Član 4. Donacija je dobrovoljna i bez naknade. Davalac njome ne stiče potraživanje prema Fondaciji niti bilo koju prednost u postupcima Fondacije. Doprinos koji se povodom ovog ugovora evidentira po pravilima KOLO sistema ne određuje se ovim ugovorom; taj upis nije protivčinidba za donaciju i ni Davalac ni podnosilac prijave na njega nemaju potraživanje.",
+    // Član 2 i 4 po donacijama čl. 31 st. 2 t. 3 i 5 posle kruga 4 doktrine u aktima (19.12.2026);
+    // član 6 ostaje ceo (odluka vlasnika za obrasce: deli odgovornost između strana).
+    "Član 4. Donacija je dobrovoljna i bez naknade i Davalac njome ne stiče prednost u postupcima Fondacije.",
     `Član 5. Davalac se obavezuje da do isteka roka važenja vaučera drži dobra raspoloživa, odnosno obezbedi termine, i da ${predmet} da u istom kvalitetu kao drugim licima.`,
     "Član 6. Lice kome je vaučer izdat stiče sopstveno pravo da od Davaoca zahteva predaju dobra, odnosno pružanje usluge. Fondacija ne stiče svojinu ni državinu dobara, ne pruža usluge i ne odgovara za ispunjenje obaveze Davaoca. Za kvalitet, nedostatke i bezbednost Davalac odgovara imaocu vaučera neposredno.",
     "Član 7. Davalac se obavezuje da pri predaji dobra, odnosno pružanju usluge izda račun propisan za taj promet, kada je propisan.",

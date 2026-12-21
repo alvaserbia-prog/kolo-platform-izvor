@@ -9,7 +9,7 @@ import { ProgramType } from "@/generated/prisma/client";
 // GET /api/programi — status enrollmenta i aktivnih programa za korisnika
 export async function GET() {
   const session = await getServerSession(authOptions);
-  if (!session) return await greska("Nije prijavljen.", 401);
+  if (!session) return await greska("Nisi prijavljen. Prijavi se ponovo.", 401);
 
   const danas = new Date();
   danas.setHours(0, 0, 0, 0);

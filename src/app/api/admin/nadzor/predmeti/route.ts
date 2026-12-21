@@ -29,7 +29,6 @@ const OSOBA = {
   pseudonim: true,
   createdAt: true,
   utvrdjenNepostojeci: true,
-  maloletan: true,
   jeOsnivac: true,
   verified: true,
   indeksStvarnosti: true,
@@ -42,7 +41,6 @@ type SirovaOsoba = {
   pseudonim: string;
   createdAt: Date;
   utvrdjenNepostojeci: Date | null;
-  maloletan: boolean;
   jeOsnivac: boolean;
   verified: boolean;
   indeksStvarnosti: number;
@@ -71,7 +69,7 @@ const ZAPISI = {
 export async function GET(req: NextRequest) {
   const session = await getServerSession(authOptions);
   if (!session || !jeSuperadmin(session.user))
-    return await greska("Pristup odbijen.", 403);
+    return await greska("Nemaš pristup ovome.", 403);
 
   const prikaz = req.nextUrl.searchParams.get("prikaz") ?? "otvoreni";
   const statusi = PRIKAZI[prikaz] ?? PRIKAZI.otvoreni;

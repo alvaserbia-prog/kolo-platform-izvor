@@ -7,7 +7,7 @@ import { povuciPrijavuPartnerstva, odgovorNaGreskuPartnerstva } from "@/lib/prot
 // DELETE /api/pokroviteljstvo/partnerstvo/[id] — podnosilac povlači prijavu koja čeka odluku.
 export async function DELETE(_req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
   const session = await getServerSession(authOptions);
-  if (!session) return await greska("Nije prijavljen.", 401);
+  if (!session) return await greska("Nisi prijavljen. Prijavi se ponovo.", 401);
   const { id } = await params;
   try {
     await povuciPrijavuPartnerstva(session.user.id, id);

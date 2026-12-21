@@ -149,8 +149,10 @@ export default function ZadatakZaUcesnike({ oglasId, aktivan, podaci }: { oglasI
         )}
       </Kartica>
 
+      {/* Blok o dnevnom limitu je sklopljen (308): otvara se dodirom na naslov. */}
       <Kartica as="section">
-        <NaslovSekcije>{t("uc_limit")}</NaslovSekcije>
+        <details>
+        <summary className="cursor-pointer text-base font-semibold text-kolo-text">{t("uc_limit_naslov_sklopljen")}</summary>
         <p className="mt-1 text-sm text-kolo-muted">{t("uc_limit_tekuci", { limit: broj(podaci.limit.limit), potvrdjeno: broj(podaci.limit.potvrdjenoOperativno) })}</p>
         {/* Čl. 25 st. 2 t. 6: učesnici vide i brojeve iz kojih je limit izračunat (čl. 20 st. 2). */}
         <p className="mt-1 text-xs text-kolo-muted">{t("uc_limit_cinioci", {
@@ -170,6 +172,7 @@ export default function ZadatakZaUcesnike({ oglasId, aktivan, podaci }: { oglasI
             ))}
           </ul>
         )}
+        </details>
       </Kartica>
 
       <Kartica as="section" className="space-y-3">
@@ -193,6 +196,8 @@ export default function ZadatakZaUcesnike({ oglasId, aktivan, podaci }: { oglasI
         )}
         {aktivan && (
           <div className="space-y-2 border-t border-kolo-border pt-3">
+            {/* Iznad obrasca (309): ko sme da podnese primedbu i ko je vidi. */}
+            <p className="text-sm text-kolo-muted">{t("primedba_ko")}</p>
             <Polje oznaka={t("primedba_predmet")}>
               <select className={KLASE_UNOSA} value={predmet} onChange={(e) => setPredmet(e.target.value)}>
                 {PREDMETI_PRIMEDBE.map((p) => <option key={p} value={p}>{t(`primedba_predmet_${p}`)}</option>)}

@@ -1,6 +1,6 @@
 /**
- * Negativan zapis pri prestanku statusa (Pravilnik o KOLO sistemu čl. 17 st. 2 t. 12
- * i čl. 33 st. 7; Uslovi korišćenja čl. 33 st. 3; Politika privatnosti čl. 42 st. 7;
+ * Negativan zapis pri prestanku statusa (Pravilnik o KOLO sistemu čl. 17 st. 2 t. 9
+ * i čl. 33 st. 7; Uslovi korišćenja čl. 33 st. 3; Politika privatnosti čl. 37 st. 7;
  * Registar radnji obrade br. 29; set 5.1.2).
  *
  * Četiri dela:
@@ -55,7 +55,6 @@ export async function sacuvajNegativanZapisPriPrestanku(tx: Tx, userId: string, 
     where: { id: userId },
     select: {
       pseudonim: true,
-      maloletan: true,
       telefon: true,
       location: true,
       wallet: { select: { balance: true } },
@@ -64,7 +63,7 @@ export async function sacuvajNegativanZapisPriPrestanku(tx: Tx, userId: string, 
   });
   if (!u) return false;
   const stanje = u.wallet?.balance ?? 0;
-  if (!trebaSacuvati({ stanje, maloletan: u.maloletan })) return false;
+  if (!trebaSacuvati({ stanje })) return false;
   const prestanakAt = new Date();
   const podaci = {
     pseudonim: u.pseudonim,
@@ -96,7 +95,7 @@ export type NalazNegativnogZapisa = {
 };
 
 /**
- * Nalazi za superadmina (Admin → Potvrde): sačuvan red ↔ živ punoletni nalog otvoren
+ * Nalazi za superadmina (Admin → Potvrde): sačuvan red ↔ živ nalog otvoren
  * posle prestanka, sa istim brojem telefona ili istim imenom i prezimenom. Bez imena
  * i broja u odgovoru — samo pseudonimi, mesto novog naloga, iznos i osnov poklapanja.
  */
@@ -108,7 +107,6 @@ export async function nalaziNegativnihZapisa(sada: Date = new Date()): Promise<N
     where: {
       deaktiviranAt: null,
       status: { not: "EXCLUDED" },
-      maloletan: false,
       createdAt: { gte: najraniji },
       OR: [{ telefon: { not: null } }, { podaci: { is: { punoIme: { not: null } } } }],
     },
@@ -153,7 +151,7 @@ async function razlikaStanjaIIstorije(tx: Tx, walletId: string): Promise<number>
 
 /**
  * Utvrđenje da je nov nalog nalog istog lica i prenos negativnog zapisa (Pravilnik
- * čl. 33 st. 7; dvanaesti osnov, čl. 17 st. 2 t. 12). Samo superadmin, obrazloženje
+ * čl. 33 st. 7; deveti osnov, čl. 17 st. 2 t. 9). Samo superadmin, obrazloženje
  * obavezno. Prenosi se onoliko koliko je prestali zapis i sada u minusu; prestali
  * zapis time dolazi na nulu, a nov sme u minus.
  */
@@ -172,10 +170,9 @@ export async function prenesiNegativanZapis(
 
     const novi = await tx.user.findUnique({
       where: { id: p.noviId },
-      select: { id: true, pseudonim: true, maloletan: true, deaktiviranAt: true, status: true, createdAt: true, wallet: { select: { id: true } } },
+      select: { id: true, pseudonim: true, deaktiviranAt: true, status: true, createdAt: true, wallet: { select: { id: true } } },
     });
     if (!novi || !novi.wallet) throw new NegativanZapisGreska("Nalog nije pronađen.", 404);
-    if (novi.maloletan) throw new NegativanZapisGreska("Prenos se ne odnosi na maloletni nalog.", 409);
     if (novi.deaktiviranAt || novi.status === "EXCLUDED") throw new NegativanZapisGreska("Nov nalog mora biti živ.", 409);
     if (novi.createdAt.getTime() < red.prestanakAt.getTime())
       throw new NegativanZapisGreska("Nalog nije otvoren posle prestanka statusa.", 409);
@@ -203,7 +200,7 @@ export async function prenesiNegativanZapis(
       });
       transakcijaId = t.id;
       if ((await razlikaStanjaIIstorije(tx, prestaliW.id)) !== preP || (await razlikaStanjaIIstorije(tx, noviW)) !== preN)
-        throw new NegativanZapisGreska("Stanje zapisa se ne slaže sa istorijom — radnja je poništena.", 500);
+        throw new NegativanZapisGreska("Stanje zapisa se ne slaže sa istorijom, pa je radnja poništena.", 500);
       await tx.prenosNegativnogZapisa.create({
         data: {
           prestaliId: red.prestaliId,
@@ -232,7 +229,7 @@ export async function prenesiNegativanZapis(
         naslov: "Negativan zapis je prenet na tvoj nalog",
         tekst:
           `Fondacija je utvrdila da si ranije imao nalog koji je prestao dok mu je zapis bio negativan. ` +
-          `Taj negativan zapis (${rezultat.preneto} POEN) prenet je na ovaj nalog (Pravilnik o KOLO sistemu čl. 33 st. 7 i čl. 17 st. 2 t. 12). ` +
+          `Taj negativan zapis (${rezultat.preneto} POEN) prenet je na ovaj nalog (Pravilnik o KOLO sistemu čl. 33 st. 7 i čl. 17 st. 2 t. 9). ` +
           `Tvoj zapis je sada ${rezultat.stanje} POEN; POEN koji pristigne prvo popunjava minus. ` +
           `Na odluku možeš podneti prigovor u roku od 15 dana. Obrazloženje: ${obrazlozenje}`,
         link: "/novcanik",

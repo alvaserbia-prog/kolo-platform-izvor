@@ -36,7 +36,7 @@ export class LogotipGreska extends Error {
 export async function sacuvajLogotip(fajl: File): Promise<string> {
   const p = proveriLogotip({ tip: fajl.type, velicina: fajl.size });
   if (!p.ok) throw new LogotipGreska(p.razlog);
-  if (!r2Konfigurisan()) throw new LogotipGreska("Skladište slika nije konfigurisano (Cloudflare R2).", 500);
+  if (!r2Konfigurisan()) throw new LogotipGreska("Slika trenutno ne može da se sačuva. Pokušaj kasnije.", 500);
   const bajtovi = Buffer.from(await fajl.arrayBuffer());
   // Stvarni format po sadržaju, ne po onome što je pretraživač prijavio.
   const format = prepoznajFormat(bajtovi);

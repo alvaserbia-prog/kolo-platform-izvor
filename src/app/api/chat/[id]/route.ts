@@ -4,8 +4,6 @@ import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { ChatSoba } from "@/generated/prisma/client";
-import { smeUSobu } from "@/lib/protokol/prijateljstva";
-import { PORUKA_CEKA_RODITELJA } from "@/lib/deca-pravila";
 
 // Autor menja i briše SOPSTVENU poruku u Pričaonici (odluka vlasnika 28.10.2026).
 //
@@ -40,10 +38,8 @@ export async function PATCH(req: NextRequest, { params }: { params: Promise<{ id
   const { poruka, greska: odbijeno } = await sopstvenaPoruka(id, session.user.id);
   if (odbijeno) return odbijeno;
 
-  // Isti uslov kao za pisanje (POST /api/chat): dete piše samo dok iza njega stoji roditelj.
-  if (poruka.soba === ChatSoba.DECA && !(await smeUSobu(session.user.id))) {
-    return await greska(PORUKA_CEKA_RODITELJA, 403);
-  }
+  // Poruke nekadašnje dečje sobe (`ChatSoba.DECA`) su istorija i ne menjaju se.
+  if (poruka.soba !== ChatSoba.ODRASLI) return await greska("Poruka nije pronađena.", 404);
 
   const body = await req.json().catch(() => ({}));
   const content = (body.content ?? "").toString().trim();

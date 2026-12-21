@@ -40,6 +40,26 @@ const IKONE: Record<string, ReactNode> = {
 
 export type KomeIkona = keyof typeof IKONE;
 
+/** Ikona iz istog seta, za kartice „Svako ima šta da pruži" na naslovnoj. */
+export function KomeIkonaSvg({ ikona, className = "" }: { ikona: KomeIkona; className?: string }) {
+  return (
+    <svg
+      width="26"
+      height="26"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.75}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={`text-kolo-gold-700 shrink-0 ${className}`.trim()}
+      aria-hidden="true"
+    >
+      {IKONE[ikona]}
+    </svg>
+  );
+}
+
 export type KomeKartica = {
   ikona: KomeIkona;
   naslov: string;

@@ -59,6 +59,7 @@ export default function MojQrKod({
   uProzoru?: boolean;
 } = {}) {
   const t = useTranslations("verifikacija");
+  const tp = useTranslations("pozivnica");
   const router = useRouter();
   // `update()` forsira refetch JWT-a iz baze (auth.ts preskače 5-min interval na
   // "update" trigger) — bez ovoga bi tek verifikovan korisnik do 5 min i dalje
@@ -161,13 +162,27 @@ export default function MojQrKod({
   if (obavestenje) {
     return (
       <UspehKartica
-        naslov={t("qr_uspeh_naslov")}
+        // Posle ulaska „U Kolu si!", a za prelazak iz gosta u člana „Sada si član Kola!" (158).
+        naslov={zaClanaBezPotvrde && statusPriUspehu !== "CLAN_BEZ_POTVRDE" ? t("qr_uspeh_naslov_clan") : t("qr_uspeh_naslov")}
         opis={
           <>
             {statusPriUspehu === "CLAN_BEZ_POTVRDE"
-              ? t("qr_uspeh_opis_uvodjenje")
+              ? `${t("qr_uspeh_opis_uvodjenje")} ${tp("posle_ulaska_gost")}`
               : t("qr_uspeh_opis_clan_kola")}
           </>
+        }
+        // Pozivnica (460): i ko je upravo ušao u Kolo može da pozove poznanika.
+        dodatak={
+          <Dugme
+            velicina="lg"
+            varijanta="sekundarno"
+            onClick={async () => {
+              if (osveziRef.current) await osveziRef.current;
+              router.push("/verifikacija#pozivnica");
+            }}
+          >
+            {tp("dugme_posalji")}
+          </Dugme>
         }
         dugmeTekst={t("qr_uspeh_dugme")}
         onDugme={async () => {

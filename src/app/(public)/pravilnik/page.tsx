@@ -26,7 +26,7 @@ export async function generateMetadata(): Promise<Metadata> {
 const GRUPE = [
   { kljuc: "grupa1", slugovi: ["kolo-sistem", "dokaz-stvarnosti", "hijerarhija"] },
   { kljuc: "grupa2", slugovi: ["operativni", "osnivacki", "pokroviteljstvo-donacije", "programi-podrske"] },
-  { kljuc: "grupa3", slugovi: ["gornje-kolo", "projekti-nabavke", "zadruge", "gazdinstva", "ucesce-dece"] },
+  { kljuc: "grupa3", slugovi: ["gornje-kolo", "projekti-nabavke", "zadruge", "gazdinstva"] },
 ] as const;
 
 export default async function PravilniciIndex() {

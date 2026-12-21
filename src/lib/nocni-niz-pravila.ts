@@ -15,7 +15,6 @@
  * Čisto pravilo, bez Prisme (CLAUDE.md pravilo 9).
  */
 export const NOCNI_NIZ = [
-  "/api/cron/deca-punoletstvo",
   "/api/cron/programi-revizija",
   "/api/cron/glasanje-zatvaranje",
   "/api/cron/gazdinstva",

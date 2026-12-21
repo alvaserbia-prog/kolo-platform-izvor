@@ -12,13 +12,13 @@ import { otkaziNajavuFondacija, PotvrdaUplateGreska } from "@/lib/protokol/potvr
  */
 export async function POST(req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
   const session = await getServerSession(authOptions);
-  if (!session || !jeAdmin(session.user)) return await greska("Pristup odbijen.", 403);
+  if (!session || !jeAdmin(session.user)) return await greska("Nemaš pristup ovome.", 403);
   const { id } = await params;
   let body: { obrazlozenje?: unknown };
   try {
     body = await req.json();
   } catch {
-    return await greska("Neispravan zahtev.", 400);
+    return await greska("Zahtev nije ispravan. Pokušaj ponovo.", 400);
   }
   try {
     await otkaziNajavuFondacija(session.user.id, id, typeof body.obrazlozenje === "string" ? body.obrazlozenje : "");

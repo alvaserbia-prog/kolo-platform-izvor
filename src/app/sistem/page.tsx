@@ -6,12 +6,9 @@ import { pageMetadata } from "@/lib/seo";
 import { getLocale } from "next-intl/server";
 import { authOptions } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
-import { nivoZaKumulativ } from "@/lib/protokol/donacija";
 import { dohvatiSaldoFondacije } from "@/lib/protokol/fondacija";
-import { BEZ_DECE } from "@/lib/protokol/deca";
 import { dnevniPregledPrograma, labelPrograma } from "@/lib/protokol/programi";
 import { uslovZapisaProtokola, opisZapisaProtokola, VEZA_PROGRAMA } from "@/lib/protokol/program-prikaz";
-import { USLOV_AKTIVNO_DETE } from "@/lib/protokol/skole";
 import { USLOV_RAZMENE, jeRazmenaVaucerom, straneVidiKandidat } from "@/lib/razmena-brojac-pravila";
 import { idZapisaRazmenaVaucerom, razmeneVaucerom } from "@/lib/protokol/razmene-vaucerom";
 import { dnevniLimitDanas } from "@/lib/protokol/dnevni-limit";
@@ -19,9 +16,7 @@ import { USLOV_CLANA_U_SPISKU } from "@/lib/clanovi-spisak";
 import { zadrugeZaPrikaz } from "@/lib/protokol/zadruga";
 import SistemKlijent from "./SistemKlijent";
 import { danasnjeStanje } from "@/lib/protokol/pokazatelji";
-import { prikazStatusa } from "@/lib/status-prikaz";
 import { USLOVI_STATUSA } from "@/lib/admin-clanovi";
-import { usloviVidljivostiOglasa } from "@/lib/protokol/deca";
 import { pokroviteljiZaMapu } from "@/lib/protokol/upis-pokrovitelja";
 
 /** Živ nalog (CLAUDE.md pravilo 19; `docs/merenje-stanja.md`). */
@@ -35,7 +30,7 @@ const ZIVE_STRANE = {
   fromWallet: { user: USLOV_CLANA_U_SPISKU },
   toWallet: { user: USLOV_CLANA_U_SPISKU },
 };
-import { SEKCIJE, type Sekcija } from "./sekcije";
+import { SEKCIJE, STARE_SEKCIJE, type Sekcija } from "./sekcije";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("sistem");
@@ -57,7 +52,7 @@ export default async function SistemPage({
   const { sekcija } = await searchParams;
   const pocetnaSekcija: Sekcija = (SEKCIJE as readonly string[]).includes(sekcija ?? "")
     ? (sekcija as Sekcija)
-    : "pregled";
+    : (STARE_SEKCIJE[sekcija ?? ""] ?? "nijedan");
 
   const verified = !!session?.user.verified;
 
@@ -87,9 +82,7 @@ export default async function SistemPage({
     ukupnoVerifikacija,
     danasVerifikacija,
     saldoFondacije,
-    aktivneDece,
     korisnika,
-    prikaz,
     mesta,
     vauceriUkupno,
     vauceriDanas,
@@ -100,8 +93,7 @@ export default async function SistemPage({
     }),
     prisma.user.count({ where: { oauthPending: false, deaktiviranAt: null, status: "ACTIVE" } }),
     // U Kolu (verifikovani: gost Kola, član Kola, čuvar, osnivač) — samo
-    // živi punoletni nalozi (CLAUDE.md pravilo 19). 🔴 Dete se ne broji ovde: dete
-    // nikad nije ni korisnik ni verifikovan, ono ide u svoj broj (`aktivneDece`).
+    // živi nalozi (CLAUDE.md pravilo 19).
     prisma.user.count({
       where: { AND: [USLOVI_STATUSA.verifikovan, ZIV_NALOG] },
     }),
@@ -127,14 +119,6 @@ export default async function SistemPage({
         // ostvareno se ne prikazuje nikome (programi čl. 20 st. 3) i upit ga ne dovlači.
         // Operativni doprinos je na sopstvenom tipu `EMISIJA_OPERATIVNI`.
         ...uslovZapisaProtokola(verified),
-        // 🔴 Deca izlaze iz spiska, kao i u `/api/javno/feed`. Ovaj upit tu
-        // proveru nije imao, pa je pseudonim deteta izlazio uz emisije iz dečjeg
-        // prostora — dok isti podatak feed izričito krije (Politika čl. 11 st. 5 t. 1).
-        // Zapis Protokola i zapis Kruga nemaju korisnika i moraju da prođu.
-        AND: [
-          { OR: [{ fromWalletId: null }, { fromWallet: { is: BEZ_DECE } }] },
-          { toWallet: { is: BEZ_DECE } },
-        ],
       },
       orderBy: { createdAt: "desc" },
       take: 100,
@@ -151,10 +135,6 @@ export default async function SistemPage({
     gost ? Promise.resolve([]) : prisma.transaction.findMany({
       where: {
         OR: [{ ...USLOV_RAZMENE, ...ZIVE_STRANE }, { id: { in: vaucerZapisi } }],
-        AND: [
-          { OR: [{ fromWalletId: null }, { fromWallet: { is: BEZ_DECE } }] },
-          { toWallet: { is: BEZ_DECE } },
-        ],
       },
       orderBy: { createdAt: "desc" },
       take: 100,
@@ -168,7 +148,7 @@ export default async function SistemPage({
     // iz `razmena-brojac-pravila.ts`; preuzeti vaučeri se dodaju na kraju upita.
     prisma.transaction.count({ where: { ...USLOV_RAZMENE, ...ZIVE_STRANE } }),
     // 🔴 Spisak učesnika (pseudonim, stanje, donacije) čita se SAMO za verifikovanog
-    // posmatrača (Pravilnik čl. 56). Korisniku van Kola i detetu ide samo ono što
+    // posmatrača (Pravilnik čl. 56). Korisniku van Kola ide samo ono što
     // traži zbir po mestu — kao gostu na `/zadruge` — jer vidljivost sprovodi
     // server, ne ekran (ekran je i ranije krio spisak, ali je podatak stizao do
     // pregledača). Brana: `sistem-vidljivost-izvor.test.ts`.
@@ -186,16 +166,11 @@ export default async function SistemPage({
         avatar: true,
         location: true,
         createdAt: true,
-        maloletan: true,
         wallet: { select: { balance: true } },
         krugClanstva: {
           where: { leftAt: null },
           select: { krug: { select: { name: true } } },
           take: 1,
-        },
-        donations: {
-          where: { status: "CONFIRMED" },
-          select: { amountRSD: true },
         },
       },
     }),
@@ -232,7 +207,7 @@ export default async function SistemPage({
     // ime i prezime donatora javne donacije, iznos i datum — isto korisniku i
     // verifikovanom. 🔴 Pseudonim i veza ka profilu se ne čitaju (ne stižu ni do
     // klijenta). Anonimna donacija ulazi samo iznosom. Isti uslov kao `/api/donacije`.
-    gost || session.user.maloletan
+    gost
       ? Promise.resolve([])
       : prisma.donationRecord.findMany({
           where: {
@@ -260,25 +235,15 @@ export default async function SistemPage({
       where: { vremenskiZig: { gte: danas } },
     }),
     dohvatiSaldoFondacije(),
-    // Maloletni nalozi u stanju AKTIVNO (bar jedan roditelj je redovan član).
-    // Oni su punopravni korisnici — koriste dečji prostor, sklapaju prijateljstva
-    // i primaju POEN — pa ulaze u broj članova na kartici, iako u lanac potvrda
-    // ne smeju da uđu (Pravilnik o učešću dece čl. 29 st. 2), tj. `verified` im je
-    // trajno `false`. Uslov je isti onaj po kome se broji ranglista škola —
-    // jedna istina o tome šta je aktivno dete.
-    prisma.user.count({ where: { ...USLOV_AKTIVNO_DETE, oauthPending: false } }),
-    // Korisnici (set 4.8.2): punoletni živi nalozi koji još nisu u Kolu. Broje se
-    // zasebno, a ne kao razlika od ukupnog — razlika bi u „korisnike" uvukla decu
-    // na čekanju i decu sa roditeljem.
+    // Korisnici (set 4.8.2): živi nalozi koji još nisu u Kolu.
     prisma.user.count({
       where: { AND: [USLOVI_STATUSA.korisnik, ZIV_NALOG] },
     }),
-    session ? prikazStatusa(session.user.id) : Promise.resolve(null),
     verified
       ? Promise.resolve([])
       : prisma.user.findMany({
           where: USLOV_CLANA_U_SPISKU,
-          select: { verified: true, maloletan: true, location: true },
+          select: { verified: true, location: true },
         }),
     // Preuzimanje vaučera je takođe razmena (odluka vlasnika 07.12.2026): ulazi u
     // kartice „Razmene" i „Razmenjeno POENA", od početka i danas, a u spisku razmena stoji
@@ -288,20 +253,19 @@ export default async function SistemPage({
   ]);
 
   // Pokazatelji zajednice (raspored kartica od 24.10.2026). Broji se samo živo
-  // (pravilo 19, `docs/merenje-stanja.md`); dete se ne broji među korisnike.
+  // (pravilo 19, `docs/merenje-stanja.md`).
   const odNedelje = new Date(Date.now() - 7 * 24 * 3600 * 1000);
   const odMeseca = new Date(Date.now() - 30 * 24 * 3600 * 1000);
-  const PUNOLETAN_ZIV = { ...ZIV_NALOG, maloletan: false };
   const [
     aktivni7, aktivni30, cuvara, osnivaca, oglasiPoTipu, vauceraPreuzeto, vauceraIskorisceno,
-    gazdinstava, clanovaGazdinstava, firmi, pokroviteljiNaMapi, skoleSaDecom,
+    gazdinstava, clanovaGazdinstava, firmi, pokroviteljiNaMapi,
   ] = await Promise.all([
     prisma.aktivnostLog.findMany({
-      where: { createdAt: { gte: odNedelje }, user: PUNOLETAN_ZIV },
+      where: { createdAt: { gte: odNedelje }, user: ZIV_NALOG },
       distinct: ["userId"], select: { userId: true },
     }),
     prisma.aktivnostLog.findMany({
-      where: { createdAt: { gte: odMeseca }, user: PUNOLETAN_ZIV },
+      where: { createdAt: { gte: odMeseca }, user: ZIV_NALOG },
       distinct: ["userId"], select: { userId: true },
     }),
     // Čuvari Kola: čuvari i osnivači (osnivači su početni čuvari Kola).
@@ -310,7 +274,7 @@ export default async function SistemPage({
     // Isti uslov kao naslovna (`src/app/page.tsx`).
     prisma.marketplaceListing.groupBy({
       by: ["tip"],
-      where: { status: "ACTIVE", seller: usloviVidljivostiOglasa(null) },
+      where: { status: "ACTIVE" },
       _count: { _all: true },
     }),
     // Vaučeri: samo komadi, nikad dinari (R-01).
@@ -323,10 +287,6 @@ export default async function SistemPage({
     prisma.upisPokrovitelja.count({ where: { status: "ODOBREN", obrisanAt: null, vrsta: "FIRMA" } }),
     // „sa vaučerima" — isti spisak kao stranica `/firme`.
     pokroviteljiZaMapu(),
-    prisma.user.findMany({
-      where: { ...USLOV_AKTIVNO_DETE, oauthPending: false, skolaSifra: { not: null } },
-      distinct: ["skolaSifra"], select: { skolaSifra: true },
-    }),
   ]);
   const oglasa = (tip: "PONUDA" | "POTRAZNJA") =>
     oglasiPoTipu.find((g) => g.tip === tip)?._count._all ?? 0;
@@ -342,7 +302,6 @@ export default async function SistemPage({
     clanovaGazdinstava,
     firmi,
     firmiSaVaucerima: pokroviteljiNaMapi.filter((p) => p.vrsta === "FIRMA" && p.vauceri > 0).length,
-    skola: skoleSaDecom.length,
   };
 
   const opticaj = Math.abs(protokol?.balance ?? 0);
@@ -409,26 +368,22 @@ export default async function SistemPage({
   // Kod uzetog vaučera druga strana je vaučer, ne Protokol (`vaucer`).
   const razmene = razmeneZapisi.map((t) => ({ ...zaPrikaz(t), vaucer: jeRazmenaVaucerom(t.type) }));
 
-  // Bez spiska (korisnik van Kola, dete): samo mesto i potvrđenost, a
+  // Bez spiska (korisnik van Kola): samo mesto i potvrđenost, a
   // identifikator je redni broj, ne id naloga — kao gost na `/zadruge`.
   const anonimni = mesta.map((u, i) => ({
-    id: String(i), pseudonim: "", verified: u.verified, maloletan: u.maloletan,
-    avatar: null, balance: 0, krug: null, rangDonacije: 0,
+    id: String(i), pseudonim: "", verified: u.verified,
+    avatar: null, balance: 0, krug: null,
     location: u.location ?? null, createdAt: "",
   }));
   const clanovi = verified ? korisnici.map((u) => {
-    const donacijeRSD = u.donations.reduce((s, d) => s + Number(d.amountRSD), 0);
     return {
       id: u.id,
       pseudonim: u.pseudonim,
       verified: u.verified,
-      maloletan: u.maloletan,
       avatar: u.avatar,
       balance: u.wallet?.balance ?? 0,
       krug: u.krugClanstva[0]?.krug?.name ?? null,
-      // 🔴 Samo nivo, bez dinarskog zbira: pseudonim + RSD uz stanje POEN-a
-      // (odluka vlasnika 25.10.2026). Zbir ne napušta server.
-      rangDonacije: donacijeRSD > 0 ? nivoZaKumulativ(donacijeRSD).nivo : 0,
+      // 🔴 Bez nivoa i bez zbira donacija (odluka vlasnika 18.12.2026: nivoa više nema).
       location: u.location ?? null,
       createdAt: u.createdAt.toISOString(),
     };
@@ -460,9 +415,7 @@ export default async function SistemPage({
       protokolBalance={protokolBalance}
       ukupnoKorisnika={ukupnoKorisnika}
       verifikovanih={verifikovanih}
-      aktivneDece={aktivneDece}
       korisnika={korisnika}
-      status={prikaz?.status ?? null}
       ukupnoTransakcija={ukupnoTransakcija + vauceriUkupno.broj}
       danasEmitovano={danasEmitovano}
       danasLimit={danasLimit}

@@ -21,7 +21,7 @@ import { dohvatiIliKreirajKanal } from "@/lib/protokol/osnivacki";
 
 async function proveriAdmin() {
   const session = await getServerSession(authOptions);
-  if (!session) return { ok: false, error: "Nije prijavljen.", status: 401 } as const;
+  if (!session) return { ok: false, error: "Nisi prijavljen. Prijavi se ponovo.", status: 401 } as const;
   if (!jeSuperadmin(session.user)) return { ok: false, error: "Samo admin.", status: 403 } as const;
   return { ok: true, session } as const;
 }
@@ -37,7 +37,7 @@ export async function POST() {
 
   const osnivaci = await prisma.osnivac.findMany({ orderBy: { redniBroj: "asc" } });
   if (osnivaci.length === 0) {
-    return await greska("Nema definisanih osnivača — nema šta da se zaključa.", 400);
+    return await greska("Nema upisanih osnivača, pa nema šta da se zaključa.", 400);
   }
 
   const imenilac = osnivaci[0].udeoImenilac;

@@ -33,7 +33,7 @@ export async function PATCH(
 
   const validStatusi = ["U_OBRADI", "RESENO", "ODBIJENO"];
   if (!validStatusi.includes(status)) {
-    return await greska("Nevalidan status.", 400);
+    return await greska("Neispravan izbor.", 400);
   }
 
   const prigovor = await prisma.prigovorNaOdluku.findUnique({

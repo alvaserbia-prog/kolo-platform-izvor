@@ -31,9 +31,14 @@ export default function SlikaOglasa({
         {...props}
         alt=""
         aria-hidden
-        className="object-cover scale-110 blur-xl opacity-70"
+        // Zamućenje sa strane fotografije (primedbe vlasnika 20. i 21.12.2026: „ružno"):
+        // samo boje fotografije, bez oblika. Uvećana slika da ivice zamućenja ne propuste
+        // prazninu, a preko nje blag svetao sloj, da pozadina ne konkuriše fotografiji.
+        className="object-cover scale-150 opacity-70"
+        style={{ filter: "blur(96px) saturate(1.3)" }}
         onError={() => setPala(true)}
       />
+      <span aria-hidden className="absolute inset-0 bg-white/30" />
       <Image {...props} className={`object-contain ${className}`} onError={() => setPala(true)} />
     </>
   );

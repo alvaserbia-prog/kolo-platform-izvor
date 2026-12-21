@@ -14,12 +14,12 @@ import { authOptions } from "@/lib/auth";
  * 🔴 Set 4.8.2 (donacije čl. 11 st. 1; Uslovi čl. 16 st. 5): uz javnu donaciju
  * korisnik i verifikovan učesnik vide IME I PREZIME donatora; pseudonim i veza ka
  * profilu se ne prikazuju nikome (pseudonim se vidi samo u pregledu transakcija
- * POEN-a). Anonimna donacija ostaje samo iznos i datum. Neprijavljeno lice i dete
- * vide samo iznos i datum. Iznos i datum ostaju javni svima.
+ * POEN-a). Anonimna donacija ostaje samo iznos i datum. Neprijavljeno lice
+ * vidi samo iznos i datum. Iznos i datum ostaju javni svima.
  */
 export async function GET() {
   const session = await getServerSession(authOptions);
-  const vidiIme = !!session?.user && session.user.maloletan !== true;
+  const vidiIme = !!session?.user;
   const [donacije, pokroviteljstvo, troskovi] = await Promise.all([
     prisma.donationRecord.findMany({
       where: { status: "CONFIRMED" },

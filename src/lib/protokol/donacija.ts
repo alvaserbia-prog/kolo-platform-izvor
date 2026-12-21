@@ -6,38 +6,32 @@ import { emitujPoen } from "./emisija";
 import { probajEvidentiratiPotvrde } from "./potvrda-poen";
 import { ponudiSpisak, donacijaVodiNaSpisak } from "./zahtev-razgovor";
 import {
+  BEZ_NIVOA,
   izracunajPoenZaDonaciju,
-  nivoZaKumulativ,
   normalizujUplatioca,
-  PORUKA_DETE_NE_DONIRA,
 } from "@/lib/donacija-pravila";
 import { generisiUgovorODonaciji } from "@/lib/donacija-ugovor";
 
-// Nivoi, koeficijent i obracun POENA zive u `donacija-pravila.ts` (bez Prisme,
-// jer ih uvozi i admin ekran u pretrazivacu). Ovde se re-eksportuju, pa server
-// i dalje ima jedan ulaz.
+// Obracun POENA (za svaki dinar jedan POEN) zivi u `donacija-pravila.ts` (bez Prisme,
+// jer ga uvozi i ekran u pretrazivacu). Ovde se re-eksportuje, pa server i dalje ima
+// jedan ulaz.
 export {
-  RANG_TABELA,
-  KORAK_KOEFICIJENTA,
-  nivoZaKumulativ,
   izracunajPoenZaDonaciju,
-  pragZaNivo,
-  koeficijentZaNivo,
-  tabelaZaPrikaz,
+  poenZaIznos,
   normalizujUplatioca,
 } from "@/lib/donacija-pravila";
 
 /**
- * Admin evidentira donaciju i emituje POEN iz Protokola (koeficijentni model).
- * Jedna transakcija sa iznosom = nova donacija × koeficijent nivoa.
+ * Admin evidentira donaciju; POEN po njoj evidentira noćni obračun (vidi ispod).
+ * Za svaki dinar jedan POEN (čl. 8; odluka vlasnika 18.12.2026, „donacije 1:1“).
  *
  * Javna vs anonimna donacija (Pravilnik o pokroviteljstvu i donacijama čl. 7):
  * - `javno = true` (podrazumevano): evidentira se POEN; ime i prezime donatora
  *   SNIMA se na zapis (`donatorIme`) i prikazuje u listi donacija. Kasnija
  *   izmena profila ga ne menja, ali NIJE trajan: donator ga povlači, a gašenje
- *   naloga ga briše (čl. 12, set 4.6.8). Ulazi u kumulativni nivo.
+ *   naloga ga briše (čl. 12, set 4.6.8). Ulazi u zbir javnih donacija.
  * - `javno = false` (anonimna): POEN se NE evidentira (0), zapis NE ulazi u
- *   kumulativni nivo, ime se ne beleži.
+ *   zbir javnih donacija, ime se ne beleži.
  *
  * Napomena: provera „javna donacija zahteva uneto ime i prezime" radi se na
  * ulaznim tačkama (kartično `zapocni`, admin ruta) PRE naplate/potvrde. Ovde se
@@ -57,8 +51,6 @@ export async function evidentirajDonaciju(
      * sredstvima uplata izvršena — ovo polje je trag da je to provereno.
      */
     uplatilac?: string | null;
-    /** Uplata sa računa otvorenog u inostranstvu (čl. 38 t. 3). */
-    straniPriliv?: boolean;
     /**
      * Uplatilac ne stoji uz drugi nalog (mera C-1). Uplata evidentirana „uprkos
      * poklapanju" (zajednički račun) ne potvrđuje stvarnost (dokaz stvarnosti
@@ -68,9 +60,7 @@ export async function evidentirajDonaciju(
   }
 ): Promise<{
   poenEmitted: number;
-  noviNivo: number;
   noviKumulativ: number;
-  kurs: number;
   /** Zapis donacije — pozivna mesta ga koriste za link na ugovor (čl. 14). */
   zapisId: string;
 }> {
@@ -83,10 +73,11 @@ export async function evidentirajDonaciju(
       podaci: { select: { punoIme: true } },
       // pseudonim ide u ugovor o donaciji (cl. 5b)
       donations: {
-        // Samo javne donacije ulaze u kumulativni nivo (anonimne ne nose POEN).
-        // Tekući zapis (existingRecordId) se ISKLJUČUJE iz kumulativa — kartični tok
-        // ga atomski postavi na CONFIRMED PRE ove funkcije (anti-dupli-callback), pa bi
-        // se inače duplo brojao za izračun nivoa.
+        // Zbir javnih donacija (anonimne ne nose POEN). Pojam „kumulativna donacija“ je izašao iz
+        // akta (vlasnik 19.12.2026) i na broj POENA ne utiče; zbir se čuva samo kao podatak
+        // u koloni `cumulativeRSD` i za prikaz.
+        // Tekući zapis (existingRecordId) se ISKLJUČUJE iz kumulativa — da se ne
+        // broji dvaput (`cumulativeRSD` se snima na zapis).
         where: {
           status: DonationStatus.CONFIRMED,
           javno: true,
@@ -98,8 +89,7 @@ export async function evidentirajDonaciju(
   });
 
   if (!user) throw new Error("Korisnik nije pronađen.");
-  if (!user.wallet) throw new Error("Član nema zapis u Protokolu.");
-  if (user.maloletan) throw new Error(PORUKA_DETE_NE_DONIRA);
+  if (!user.wallet) throw new Error("Korisnik nema zapis u Protokolu.");
   // Donirati sme i korisnik koga niko nije uveo u Kolo, i POEN mu se evidentira
   // (R-01, mera M-9). Javna uplata od najmanje `PRAG_POTVRDE_UPLATOM_RSD` mu samo
   // nudi spisak za poziv (dokaz stvarnosti čl. 8, set 4.8.2) — vidi kraj funkcije.
@@ -108,11 +98,9 @@ export async function evidentirajDonaciju(
 
   const izracun = izracunajPoenZaDonaciju(dosadaRSD, novaRSD);
 
-  // Anonimna donacija ne nosi POEN i ne pomera kumulativni nivo.
+  // Anonimna donacija ne nosi POEN i ne ulazi u kumulativ.
   const poen = javno ? izracun.poen : 0;
   const noviKumulativ = javno ? izracun.noviKumulativ : dosadaRSD;
-  const noviNivo = javno ? izracun.noviNivo : nivoZaKumulativ(dosadaRSD).nivo;
-  const kurs = javno ? izracun.kurs : nivoZaKumulativ(dosadaRSD).kurs;
 
   // Trajan snapshot imena za javnu donaciju (čl. 7 i 11) — ne menja se kasnije.
   const donatorIme = javno ? user.podaci?.punoIme?.trim() || null : null;
@@ -143,13 +131,13 @@ export async function evidentirajDonaciju(
       data: {
         amountRSD: novaRSD,
         cumulativeRSD: noviKumulativ,
-        level: noviNivo,
+        // Nivoa više nema (18.12.2026); kolona ostaje zbog zatečenih zapisa.
+        level: BEZ_NIVOA,
         poenEmitted: poen,
         javno,
         donatorIme,
         uplatilac,
         uplatilacKljuc,
-        straniPriliv: options.straniPriliv ?? false,
         cekaPeriod: poen > 0,
         ugovorTekst,
         status: DonationStatus.CONFIRMED,
@@ -166,13 +154,12 @@ export async function evidentirajDonaciju(
         userId,
         amountRSD: novaRSD,
         cumulativeRSD: noviKumulativ,
-        level: noviNivo,
+        level: BEZ_NIVOA,
         poenEmitted: poen,
         javno,
         donatorIme,
         uplatilac,
         uplatilacKljuc,
-        straniPriliv: options?.straniPriliv ?? false,
         cekaPeriod: poen > 0,
         ugovorTekst,
         status: DonationStatus.CONFIRMED,
@@ -190,10 +177,10 @@ export async function evidentirajDonaciju(
   // Ime na profilu (Pravilnik čl. 31 st. 2; set 5.3.2, O5): kad se ime sa profila
   // (`donatorIme`) poklapa sa uplatiocem na izvodu, dobija oznaku „ime potvrđeno“
   // (dokument: izvod). Ako se ne poklapaju — ili izvoda nema — ništa se ne menja: ime
-  // uplatioca može biti tuđe (zajednički račun). Anonimna donacija i maloletni nalog
-  // ne upisuju ništa. Ne baca — donacija je već zabeležena.
+  // uplatioca može biti tuđe (zajednički račun). Anonimna donacija ne upisuje
+  // ništa. Ne baca — donacija je već zabeležena.
   const izvod = options?.uplatilac?.trim() || null;
-  if (javno && !user.maloletan && izvod && istoIme(donatorIme, izvod)) {
+  if (javno && izvod && istoIme(donatorIme, izvod)) {
     const ime = procitajImePrezime(donatorIme);
     if (ime.ok) {
       await upisiIdentitet(userId, ime.imePrezime, "DONACIJA").catch((e) =>
@@ -214,13 +201,12 @@ export async function evidentirajDonaciju(
       iznosRsd: novaRSD,
       imeSePoklapa: istoIme(donatorIme, izvod),
       uplatilacJedinstven: options?.uplatilacJedinstven === true,
-      maloletan: user.maloletan,
     })
   ) {
     await ponudiSpisak(userId, "DONACIJA");
   }
 
-  return { poenEmitted: poen, noviNivo, noviKumulativ, kurs, zapisId };
+  return { poenEmitted: poen, noviKumulativ, zapisId };
 }
 
 /**

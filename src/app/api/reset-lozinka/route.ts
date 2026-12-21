@@ -11,13 +11,13 @@ export async function POST(req: NextRequest) {
     // Anti brute-force tokena: najviše 20 pokušaja po IP-u u 15 min.
     const rl = await rateLimitDeljen(`reset-primeni:${klijentIP(req)}`, 20, 15 * 60 * 1000);
     if (!rl.ok) {
-      return await greska("Previše pokušaja. Pokušajte kasnije.", 429);
+      return await greska("Previše pokušaja. Pokušaj kasnije.", 429);
     }
 
     const { token, novaLozinka } = await req.json();
 
     if (!token || typeof token !== "string") {
-      return await greska("Token je obavezan.", 400);
+      return await greska("Veza nije potpuna. Otvori je ponovo iz poruke.", 400);
     }
     if (!novaLozinka || typeof novaLozinka !== "string") {
       return await greska("Nova lozinka je obavezna.", 400);
@@ -31,7 +31,7 @@ export async function POST(req: NextRequest) {
 
     const verified = await verifikujResetToken(token);
     if (!verified) {
-      return await greska("Link je nevažeći ili je istekao.", 400);
+      return await greska("Link ne važi ili je istekao.", 400);
     }
 
     const user = await prisma.user.findUnique({ where: { id: verified.userId } });
@@ -52,10 +52,12 @@ export async function POST(req: NextRequest) {
       });
     });
 
-    return NextResponse.json({ ok: true });
+    // Nadimak ide nazad samo vlasniku veze, da ga ekran odmah prijavi novom lozinkom (Z4):
+    // čovek je lozinku upravo upisao, pa je ne kuca ponovo na prijavi.
+    return NextResponse.json({ ok: true, prijava: user.pseudonim });
   } catch (err) {
     console.error("[reset-lozinka] greška:", err);
-    return await greska("Interna greška servera.", 500);
+    return await greska("Nešto nije uspelo kod nas. Pokušaj ponovo za koji minut.", 500);
   }
 }
 

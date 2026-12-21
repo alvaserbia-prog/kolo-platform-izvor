@@ -113,6 +113,11 @@ export default function FaqStranica() {
             >
               {sekcija.naslov}
             </h2>
+            {sekcija.uvod && (
+              <p className="text-base text-kolo-muted leading-relaxed text-body">
+                {sekcija.uvod}
+              </p>
+            )}
             <div className="space-y-2">
               {sekcija.pitanja.map((p) => {
                 const otvoren = otvoreni.has(p.id);

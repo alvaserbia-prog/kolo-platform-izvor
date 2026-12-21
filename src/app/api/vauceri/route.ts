@@ -1,10 +1,40 @@
 import { NextResponse } from "next/server";
-import { greska } from "@/lib/greska-api";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { mestaPredaje, prikazMestaPredaje } from "@/lib/mesta-pravila";
 import { prikazKoda } from "@/lib/protokol/pokroviteljstvo-dobrima";
+import type { Prisma } from "@/generated/prisma/client";
+
+const IZBOR_DOSTUPNOG = {
+  id: true, opis: true, naziv: true, logoUrl: true, vrsta: true, mesto: true, adresaPredaje: true,
+  dodatnaMestaPredaje: true, dodatneAdresePredaje: true,
+  vaziDo: true, poenaPoVauceru: true, upisId: true, potpisanoAt: true,
+  upis: { select: { naziv: true, logoUrl: true } },
+  _count: { select: { vauceri: { where: { status: "SLOBODAN" as const } } } },
+} satisfies Prisma.UgovorDobraSelect;
+
+function prikazDostupnog(o: Prisma.UgovorDobraGetPayload<{ select: typeof IZBOR_DOSTUPNOG }>) {
+  return {
+    id: o.id,
+    upisId: o.upisId,
+    opis: o.opis,
+    // Naziv i logotip iz upisa pokrovitelja (donacije čl. 26 st. 2) — logotip nikad link.
+    davalac: o.upis?.naziv ?? o.naziv,
+    logoUrl: o.upis ? o.upis.logoUrl : o.logoUrl,
+    vrsta: o.vrsta,
+    mesto: o.mesto,
+    adresaPredaje: o.adresaPredaje,
+    // Sva mesta predaje, odnosno pružanja (set 5.0.6) — imalac bira među njima.
+    mestaPrikaz: mestaPredaje(o).map(prikazMestaPredaje),
+    vaziDo: o.vaziDo?.toISOString() ?? null,
+    // Broj POEN-a po vaučeru (nabavke čl. 31) snima se pri potpisu ugovora.
+    poen: o.poenaPoVauceru ?? 0,
+    preostalo: o._count.vauceri,
+    // Za oznaku NOVO (izdato posle poslednje posete) — samo vreme izdavanja.
+    izdatoAt: o.potpisanoAt?.toISOString() ?? null,
+  };
+}
 
 /**
  * GET /api/vauceri — dostupni vaučeri po ugovoru i „Moji vaučeri" za prijavljenog
@@ -19,9 +49,23 @@ import { prikazKoda } from "@/lib/protokol/pokroviteljstvo-dobrima";
  */
 export async function GET() {
   const session = await getServerSession(authOptions);
-  if (!session) return await greska("Nije prijavljen.", 401);
-  const ja = session.user.id;
   const sada = new Date();
+  // Bez prijave (Pijaca, kartica Vaučeri; odluka vlasnika 21.12.2026): samo ponuda, bez
+  // „Moji vaučeri". Uzimanje i dalje traži nalog (ruta `uzmi`).
+  if (!session) {
+    const dostupni = await prisma.ugovorDobra.findMany({
+      where: {
+        status: "POTPISAN",
+        vaziDo: { gt: sada },
+        vauceri: { some: { status: "SLOBODAN" } },
+        OR: [{ upisId: null }, { upis: { obrisanAt: null } }],
+      },
+      orderBy: { potpisanoAt: "desc" },
+      select: IZBOR_DOSTUPNOG,
+    });
+    return NextResponse.json({ dostupni: dostupni.map(prikazDostupnog), vauceri: [] });
+  }
+  const ja = session.user.id;
 
   const [dostupni, moji] = await Promise.all([
     prisma.ugovorDobra.findMany({
@@ -35,13 +79,7 @@ export async function GET() {
         OR: [{ upisId: null }, { upis: { obrisanAt: null, vlasnikUserId: { not: ja } } }],
       },
       orderBy: { potpisanoAt: "desc" },
-      select: {
-        id: true, opis: true, naziv: true, logoUrl: true, vrsta: true, mesto: true, adresaPredaje: true,
-        dodatnaMestaPredaje: true, dodatneAdresePredaje: true,
-        vaziDo: true, poenaPoVauceru: true, upisId: true, potpisanoAt: true,
-        upis: { select: { naziv: true, logoUrl: true } },
-        _count: { select: { vauceri: { where: { status: "SLOBODAN" } } } },
-      },
+      select: IZBOR_DOSTUPNOG,
     }),
     prisma.vaucer.findMany({
       where: { imalacId: ja },
@@ -61,25 +99,7 @@ export async function GET() {
   ]);
 
   return NextResponse.json({
-    dostupni: dostupni.map((o) => ({
-      id: o.id,
-      upisId: o.upisId,
-      opis: o.opis,
-      // Naziv i logotip iz upisa pokrovitelja (donacije čl. 26 st. 2) — logotip nikad link.
-      davalac: o.upis?.naziv ?? o.naziv,
-      logoUrl: o.upis ? o.upis.logoUrl : o.logoUrl,
-      vrsta: o.vrsta,
-      mesto: o.mesto,
-      adresaPredaje: o.adresaPredaje,
-      // Sva mesta predaje, odnosno pružanja (set 5.0.6) — imalac bira među njima.
-      mestaPrikaz: mestaPredaje(o).map(prikazMestaPredaje),
-      vaziDo: o.vaziDo?.toISOString() ?? null,
-      // Broj POEN-a po vaučeru (nabavke čl. 31) snima se pri potpisu ugovora.
-      poen: o.poenaPoVauceru ?? 0,
-      preostalo: o._count.vauceri,
-      // Za oznaku NOVO (izdato posle poslednje posete) — samo vreme izdavanja.
-      izdatoAt: o.potpisanoAt?.toISOString() ?? null,
-    })),
+    dostupni: dostupni.map(prikazDostupnog),
     vauceri: moji.map((v) => ({
       id: v.id,
       kod: v.status === "DODELJEN" ? prikazKoda(v.kod) : null,

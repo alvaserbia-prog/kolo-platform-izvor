@@ -8,7 +8,7 @@ import { porukaZauzeca, promeniPseudonim, proveriZauzece } from "@/lib/pseudonim
 
 export async function PATCH(req: NextRequest) {
   const session = await getServerSession(authOptions);
-  if (!session) return await greska("Nije prijavljen.", 401);
+  if (!session) return await greska("Nisi prijavljen. Prijavi se ponovo.", 401);
 
   const body = await req.json();
   if (!validanPseudonim(body?.pseudonim)) {
@@ -23,7 +23,7 @@ export async function PATCH(req: NextRequest) {
   if (user.pseudonimChangedAt) {
     const elapsed = Date.now() - user.pseudonimChangedAt.getTime();
     if (elapsed < 30 * 24 * 60 * 60 * 1000) {
-      return await greska("Pseudonim možete menjati jednom u 30 dana.", 400);
+      return await greska("Nadimak možeš menjati jednom u 30 dana.", 400);
     }
   }
 

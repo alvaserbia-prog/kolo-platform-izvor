@@ -9,29 +9,32 @@ import { authOptions } from "@/lib/auth";
 import { Link } from "@/i18n/navigation";
 import PublicHeader from "@/components/PublicHeader";
 import PublicFooter from "@/components/PublicFooter";
-import KomeKartice from "@/components/KomeKartice";
-import DrustveneMreze from "@/components/DrustveneMreze";
+import { KomeIkonaSvg, type KomeIkona } from "@/components/KomeKartice";
 import { prisma } from "@/lib/prisma";
-import { USLOV_RAZMENE } from "@/lib/razmena-brojac-pravila";
-import { razmeneVaucerom } from "@/lib/protokol/razmene-vaucerom";
-import { usloviVidljivostiOglasa } from "@/lib/protokol/deca";
 import { USLOV_CLANA_U_SPISKU } from "@/lib/clanovi-spisak";
 import { getTranslations, getLocale } from "next-intl/server";
 import { pageMetadata } from "@/lib/seo";
 import { formatCenaGlavni, iznosZaJedinicu, prikaziJedinicuCene } from "@/lib/cena-oglas";
 import { KATEGORIJE } from "@/lib/kategorije";
-import { PRAG_PRVE_ZADRUGE } from "@/lib/zadruga-pravila";
-import Obavestenje from "@/components/ui/Obavestenje";
 import { klaseDugmeta } from "@/components/ui/Dugme";
-import MapeKola from "@/components/MapeKola";
+import MapaNaslovne from "@/components/MapaNaslovne";
+import { KARTICA as kartica, VEZA, NaslovBloka, UvodBloka } from "@/components/strana/Blok";
+import ZavrsniPoziv, { DUGME_NA_TAMNOM, NAZOVI } from "@/components/strana/ZavrsniPoziv";
 import { mestaZaMapu } from "@/lib/mapa-korisnika-pravila";
-import { gazdinstvaZaMapu } from "@/lib/protokol/gazdinstvo";
-import { pokroviteljiZaMapu, mestaPredajeZaMapu } from "@/lib/protokol/upis-pokrovitelja";
-import { sastaviTacke } from "@/lib/mapa-pravila";
 
-/** Sekundarno dugme na tamnozelenoj podlozi (hero) — `Dugme` nema tamnu varijantu. */
-const DUGME_NA_TAMNOM =
-  "inline-flex items-center justify-center gap-2 min-h-12 px-5 rounded-kontrola border border-white/40 text-base font-semibold text-white hover:bg-white/10 transition-colors";
+/**
+ * Oglasi na naslovnoj samo iz ovih šest kategorija (novi koncept, U21, odluka vlasnika
+ * 18.12.2026). Pravilo po kategoriji, a ne ručni izbor, da niko ne odlučuje čiji oglas
+ * ide na početnu.
+ */
+const KATEGORIJE_NASLOVNE = [
+  "hrana-i-pice",
+  "za-decu",
+  "popravke-i-gradjevina",
+  "pomoc-u-kuci",
+  "znanje-i-kreativa",
+  "rucni-rad-i-pokloni",
+] as const;
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("landing");
@@ -45,12 +48,14 @@ export async function generateMetadata(): Promise<Metadata> {
 async function getPijacaPreview() {
   try {
     const listings = await prisma.marketplaceListing.findMany({
-      // Oglas maloletnog korisnika se ovde ne prikazuje nikada (Pravilnik o učešću dece čl. 24):
-      // stranica je javna i keširana, pa se služi neprijavljenom posmatraču — a njemu
-      // dečji oglas ne pripada ni uz roditeljsku saglasnost.
-      where: { status: "ACTIVE", seller: usloviVidljivostiOglasa(null) },
+      // Samo oglasi ljudi koji su u Kolu (U21).
+      where: {
+        status: "ACTIVE",
+        category: { in: [...KATEGORIJE_NASLOVNE] },
+        seller: { verified: true },
+      },
       orderBy: { createdAt: "desc" },
-      take: 12,
+      take: 60,
       select: {
         id: true,
         title: true,
@@ -61,11 +66,10 @@ async function getPijacaPreview() {
         location: true,
         createdAt: true,
         images: true,
-        seller: { select: { pseudonim: true, verified: true } },
       },
     });
 
-    // Uzmi jedan oglas iz svake kategorije (prvih 6 različitih), onda dopuni najnovijim
+    // Najnoviji oglas iz svake kategorije, pa dopuna najnovijim do šest.
     const seen = new Set<string>();
     const result = [];
     for (const l of listings) {
@@ -74,17 +78,11 @@ async function getPijacaPreview() {
         result.push(l);
       }
     }
-    // Dopuni ako ima manje od 6 različitih kategorija
-    if (result.length < 6) {
-      for (const l of listings) {
-        if (result.length >= 6) break;
-        if (!result.find((r) => r.id === l.id)) result.push(l);
-      }
+    for (const l of listings) {
+      if (result.length >= 6) break;
+      if (!result.find((r) => r.id === l.id)) result.push(l);
     }
-    // Prikaz ide redom kojim su kategorije nabrojane u `KATEGORIJE` — hrana,
-    // njiva i ručni rad na početku, znanje i kreativa (sajtovi, fotografisanje)
-    // pri kraju. Izbor oglasa i dalje bira najnovije po kategoriji; ovo menja
-    // samo redosled prikaza, da naslovnu otvara ono što se rukama pravi.
+    // Prikaz ide redom kojim su kategorije nabrojane u `KATEGORIJE`.
     const redosled = (k: string) => {
       const i = (KATEGORIJE as readonly string[]).indexOf(k);
       return i === -1 ? KATEGORIJE.length : i;
@@ -98,60 +96,21 @@ async function getPijacaPreview() {
 
 // Naslovnu vidi samo gost (prijavljeni se preusmeravaju na /dashboard). Po
 // gradiranoj vidljivosti (Politika čl. 11 st. 4), gost vidi SAMO agregate — ne
-// pojedinačne transakcije ni pseudonime. Četiri pokazatelja: verifikovani
-// članovi (poverenje), razmene (prepisi tipa TRANSFER — bez emisija Protokola, i
-// bez prepisa ispod praga iz `USLOV_RAZMENE` — i preuzeti vaučeri), aktivni
-// oglasi (pregled oglasa je ionako javan, Uslovi čl. 17 st. 2)
-// i ukupno evidentiranih POEN-a. Opticaj se računa kao zbir pozitivnih
-// stanja (pod zero-sum jednako apsolutnoj vrednosti minusa Protokola) — bez
-// zavisnosti od ID-ja Protokol novčanika. Zbir ide preko SVIH ne-Protokol
-// novčanika, uključujući negativne (nadoknada po čl. 36 dokaza stvarnosti, poništen prepis, otpis
-// prijateljstva); filtriranje na `balance > 0` bi prikazalo veći opticaj nego
-// što ga ima.
+// pojedinačne transakcije ni pseudonime. Na naslovnoj su dva broja (U23, U26):
+// korisnici i oglasi; ostali pokazatelji su na strani „KOLO u brojkama" (`/sistem`).
 async function getAgregati() {
   try {
-    const [brojClanova, brojTransfera, vauceri, brojOglasa, opticajAgg] = await Promise.all([
-      // 🔴 Samo živo stanje (CLAUDE.md, pravilo 19; `docs/merenje-stanja.md`):
-      // aktivan nalog, a razmena samo kad su obe strane aktivni nalozi. Goli
-      // `verified: true` je brojao i ugašene i isključene naloge.
-      prisma.user.count({ where: { ...USLOV_CLANA_U_SPISKU, verified: true } }),
-      prisma.transaction.count({
-        where: {
-          ...USLOV_RAZMENE,
-          fromWallet: { user: USLOV_CLANA_U_SPISKU },
-          toWallet: { user: USLOV_CLANA_U_SPISKU },
-        },
-      }),
-      // Preuzimanje vaučera je takođe razmena (odluka vlasnika 07.12.2026).
-      razmeneVaucerom(),
-      // 🔴 Isti uslov kao spisak na Pijaci za gosta (`src/app/pijaca/page.tsx`).
-      // Goli `status: "ACTIVE"` je brojao i oglase koje Pijaca ne prikazuje (oglas
-      // deteta, nalog deteta bez roditelja), pa je naslovna pokazivala više oglasa
-      // nego što ih posetilac nađe — a takav broj može da oda da dete ima oglas.
-      prisma.marketplaceListing.count({ where: { status: "ACTIVE", seller: usloviVidljivostiOglasa(null) } }),
-      prisma.wallet.aggregate({ _sum: { balance: true }, where: { type: { not: "PROTOKOL" } } }),
+    const [brojKorisnika, brojOglasa] = await Promise.all([
+      // 🔴 Samo živo stanje (CLAUDE.md, pravilo 19; `docs/merenje-stanja.md`): aktivni
+      // nalozi (U26). Ne mora da se slaže sa zbirom na mapi, jer na mapu ne
+      // staje nalog bez unetog ili prepoznatog mesta.
+      prisma.user.count({ where: USLOV_CLANA_U_SPISKU }),
+      // Isti uslov kao spisak na Pijaci (`src/lib/pijaca-spisak.ts`).
+      prisma.marketplaceListing.count({ where: { status: "ACTIVE" } }),
     ]);
-    return {
-      brojClanova,
-      brojTransfera: brojTransfera + vauceri.broj,
-      brojOglasa,
-      opticaj: Number(opticajAgg._sum.balance ?? 0),
-    };
+    return { brojKorisnika, brojOglasa };
   } catch {
-    return { brojClanova: 0, brojTransfera: 0, brojOglasa: 0, opticaj: 0 };
-  }
-}
-
-// Sekcija o domaćim proizvođačima se prikazuje tek kad na mapi ima šta da se vidi
-// — isti prag kao pregled Pijace (tri). Broje se samo odobrena gazdinstva, jedina
-// koja mapa prikazuje (Pravilnik o gazdinstvima čl. 19).
-const MIN_GAZDINSTAVA_ZA_SEKCIJU = 3;
-
-async function getBrojGazdinstava() {
-  try {
-    return await prisma.gazdinstvo.count({ where: { status: "ODOBRENO" } });
-  } catch {
-    return 0;
+    return { brojKorisnika: 0, brojOglasa: 0 };
   }
 }
 
@@ -161,56 +120,42 @@ export default async function Home() {
 
   const locale = await getLocale();
   const t = await getTranslations("landing");
-  const tPijaca = await getTranslations("pijaca");
   const tCommon = await getTranslations("common");
 
-  const [pijacaOglasi, agregati, brojGazdinstava, mestaKorisnika, gazdinstvaMapa, pokroviteljiMapa, mestaPredaje] = await Promise.all([
+  const [pijacaOglasi, agregati, mestaKorisnika] = await Promise.all([
     getPijacaPreview(),
     getAgregati(),
-    getBrojGazdinstava(),
-    // Mapa „Gde smo": samo mesto živih punoletnih naloga, sabrano po mestu na serveru —
-    // pregledaču ne ide nijedan red po licu.
-    prisma.user.findMany({ where: { ...USLOV_CLANA_U_SPISKU, maloletan: false }, select: { location: true } }),
-    gazdinstvaZaMapu(),
-    pokroviteljiZaMapu(),
-    mestaPredajeZaMapu(),
+    // Mapa „Gde smo sada": samo mesto živih naloga, sabrano po mestu na
+    // serveru — pregledaču ne ide nijedan red po licu.
+    prisma.user.findMany({ where: USLOV_CLANA_U_SPISKU, select: { location: true } }),
   ]);
   const naMapi = mestaZaMapu(mestaKorisnika).mesta;
-  const tackeMape = sastaviTacke(gazdinstvaMapa, [...pokroviteljiMapa, ...mestaPredaje]);
 
-  // Ikone su oznake iz seta u `KomeKartice` (ranije emodži — vidi komentar tamo);
-  // jezički su neutralne i ostaju u kodu, tekst dolazi iz i18n.
-  // Prva kartica govori zajednici kao celini (udruženje, mesna zajednica,
-  // zadruga), ostale pojedincu (revizija teksta 23.10.2026). Prag prve zadruge
-  // čita se iz pravila (pravilo 10).
-  const komeKartice = [
-    { ikona: "mreza", naslov: t("kome_udruzenja_naslov"), opis: t("kome_udruzenja_opis", { prag: PRAG_PRVE_ZADRUGE }), link: { href: "/zadruge", label: t("kome_udruzenja_link") } },
-    // Veze ka prijavi (odluka vlasnika, 24.10.2026): proizvođaču i domaćici gazdinstvo;
-    // firmi upis sa stranice Firme (jedini ulaz za firmu, donacije čl. 16).
-    { ikona: "klica", naslov: t("kome_1_naslov"), opis: t("kome_1_opis"), link: { href: "/gazdinstva", label: t("kome_gazdinstvo_link") } },
-    { ikona: "alat", naslov: t("kome_2_naslov"), opis: t("kome_2_opis") },
-    { ikona: "vreme", naslov: t("kome_3_naslov"), opis: t("kome_3_opis") },
-    { ikona: "kuvanje", naslov: t("kome_4_naslov"), opis: t("kome_4_opis"), link: { href: "/gazdinstva", label: t("kome_gazdinstvo_link") } },
-    { ikona: "porodica", naslov: t("kome_5_naslov"), opis: t("kome_5_opis") },
-    { ikona: "pocetak", naslov: t("kome_6_naslov"), opis: t("kome_6_opis") },
-    // Preduzetnici i lokalne firme (vlasnik, 24.10.2026) umesto „Ljudi koji drže do
-    // svog kraja": firma ulazi kao pokrovitelj, upisom sa stranice Firme. Tekst ne
-    // obećava promociju ni korist (donacije čl. 26).
-    { ikona: "firma", naslov: t("kome_firme_naslov"), opis: t("kome_firme_opis"), link: { href: "/firme", label: t("kome_firma_link") } },
+  const prica = [1, 2, 3].map((n) => ({ naslov: t(`prica_${n}_naslov`), opis: t(`prica_${n}_opis`) }));
+
+  const staKartice = [
+    { naslov: t("sta_1_naslov"), opis: <>{t("sta_1_opis")}</> },
+    {
+      naslov: t("sta_2_naslov"),
+      opis: (
+        <>
+          {t("sta_2_opis_start")}
+          <strong className="text-kolo-green-900">{t("sta_2_istakni")}</strong>
+          {t("sta_2_opis_end")}
+        </>
+      ),
+    },
+    { naslov: t("sta_3_naslov"), opis: <>{t("sta_3_opis")}</> },
   ];
 
-  const primerKoraci = [
-    { naslov: t("primer_korak_1_naslov"), opis: t("primer_korak_1_opis") },
-    { naslov: t("primer_korak_2_naslov"), opis: t("primer_korak_2_opis") },
-    { naslov: t("primer_korak_3_naslov"), opis: t("primer_korak_3_opis") },
-  ];
-
-  // `dodatak` ima samo treći korak — put za onoga ko još nikoga ne poznaje.
-  const kakoKoraci: { br: string; naslov: string; opis: string; dodatak?: string }[] = [
-    { br: "1", naslov: t("kako_funkcionise_korak_1_naslov"), opis: t("kako_funkcionise_korak_1_opis") },
-    { br: "2", naslov: t("kako_funkcionise_korak_2_naslov"), opis: t("kako_funkcionise_korak_2_opis") },
-    { br: "3", naslov: t("kako_funkcionise_korak_3_naslov"), opis: t("kako_funkcionise_korak_3_opis"), dodatak: t("kako_funkcionise_korak_3_dodatak") },
-    { br: "4", naslov: t("kako_funkcionise_korak_4_naslov"), opis: t("kako_funkcionise_korak_4_opis") },
+  // Ikone su iz seta u `KomeKartice`; jezički su neutralne i ostaju u kodu.
+  const pruzi: { ikona: KomeIkona; n: number }[] = [
+    { ikona: "vreme", n: 3 },
+    { ikona: "klica", n: 1 },
+    { ikona: "alat", n: 2 },
+    { ikona: "kuvanje", n: 4 },
+    { ikona: "porodica", n: 5 },
+    { ikona: "pocetak", n: 6 },
   ];
 
   return (
@@ -218,39 +163,37 @@ export default async function Home() {
 
       <PublicHeader />
 
-      {/* Isti okvir kao aplikacija i ostale javne stranice: široka mera, centriran,
-          sa istim razmacima kao zaglavlje (odluka vlasnika 05.12.2026). */}
-      <div className="max-w-[68rem] mx-auto px-4 md:px-8 py-8 space-y-6 pb-20">
+      {/* Isti okvir kao aplikacija i ostale javne stranice: široka mera, centriran.
+          Redosled i tekst: novi koncept sajta, stavke U1–U27 (odluke vlasnika
+          18.12.2026, `docs/novi-koncept-sajta/ocena-i-urednik-2026-12-18.md`). Između
+          blokova isti razmak. */}
+      <div className="max-w-[68rem] mx-auto px-4 md:px-8 py-8 pb-20 flex flex-col gap-[52px] md:gap-[72px]">
 
-        {/* Redosled (odluka vlasnika, 22.10.2026): šta je KOLO → problem → bunar →
-            koraci → šta se sada nudi → brojke → za koga → primer → ko je pokrenuo →
-            poziv. Pitanja su link uz poziv, napredak ka prvoj zadruzi je na /zadruge,
-            a cela priča osnivača u poglavlju „Ko stoji iza" na /kako-funkcionise. */}
-        {/* ── SEKCIJA 1 — HERO ─────────────────────────────────────── */}
-        <section className="bg-kolo-green-900 rounded-kartica p-6 md:p-12 text-white">
+        {/* ── 1. PRVI EKRAN ─────────────────────────────────────────── */}
+        <section id="pocetna-prvi-ekran" className="bg-kolo-green-900 rounded-kartica p-6 md:p-12 text-white">
           <div className="grid md:grid-cols-[1fr_360px] gap-10 items-center">
-            <div className="max-w-lg">
+            <div className="max-w-xl">
               <h1 className="text-4xl md:text-5xl font-bold leading-tight mb-4 tracking-tight">
                 {t("hero_naslov")}
               </h1>
-              <p className="text-white/90 text-lg md:text-xl leading-relaxed mb-7 whitespace-pre-line">
+              <p className="text-white/90 text-lg md:text-xl leading-relaxed mb-7">
                 {t("hero_podnaslov")}
               </p>
-              {/* Glavni poziv je pridruživanje (zlatno, puno); „Kako to radi" je
-                  sporedno (odluka vlasnika 22.10.2026 — zlatno je samo za „Pridruži se"). */}
+              {/* Glavni poziv je pridruživanje (zlatno, puno); „Kako to radi" vodi na
+                  stranu „Kako funkcioniše" (U2). */}
               <div className="flex flex-wrap gap-3">
-                <Link href="/registracija"
-                  className={klaseDugmeta({ varijanta: "zlatno", velicina: "lg" })}>
+                <Link href="/registracija" className={klaseDugmeta({ varijanta: "zlatno", velicina: "lg" })}>
                   {t("hero_cta_priduzi")}
                 </Link>
-                <Link href="/kako-funkcionise"
-                  className={DUGME_NA_TAMNOM}>
+                <Link href="/kako-funkcionise" className={DUGME_NA_TAMNOM}>
                   {t("hero_cta_saznaj")} →
                 </Link>
               </div>
-              {/* „Besplatno" stoji jednom, ovde, a ne u natpisu dugmeta (revizija 23.10.2026). */}
-              <p className="mt-3 text-sm text-white/70">{t("hero_besplatno")}</p>
+              <p className="mt-3 text-sm text-white/70 leading-relaxed">
+                {t("hero_besplatno")}
+              </p>
             </div>
+            {/* Na telefonu znak KOLA ne stoji u zelenom bloku (U5). */}
             <div className="hidden md:flex items-center justify-center">
               <Image
                 src="/kolo-hero-logo.png"
@@ -265,123 +208,132 @@ export default async function Home() {
           </div>
         </section>
 
-        {/* ── SEKCIJA 2 — PROBLEM KOJI SVI OSEĆAMO ────────────────── */}
-        <section className="border border-kolo-border bg-kolo-surface rounded-kartica shadow-kartica p-6 md:p-8">
-          <h2 className="inline-block bg-kolo-green-100 text-kolo-green-700 text-xs font-semibold px-3 py-1.5 rounded-full mb-6 tracking-wide uppercase">
-            {t("problem_naslov")}
-          </h2>
-          <div className="grid md:grid-cols-3 gap-6">
-            {[1, 2, 3].map((n) => (
-              <div key={n} className="flex flex-col gap-3 items-center text-center">
-                <p className="font-bold text-kolo-green-900 text-lg leading-snug tracking-tight">{t(`problem_${n}_naslov`)}</p>
-                <p className="text-sm text-kolo-muted leading-relaxed">{t(`problem_${n}_opis`)}</p>
-              </div>
-            ))}
-          </div>
-        </section>
+        {/* ── 2. PRIČA O ANI ────────────────────────────────────────── */}
+        <section className="flex flex-col gap-5 md:gap-7">
+          <NaslovBloka>{t("prica_naslov")}</NaslovBloka>
 
-        {/* ── SEKCIJA 3 — ŠTA KOLO MENJA ──────────────────────────────
-            Odgovor na tri problema iznad. Slika bunara je izbačena (odluka
-            vlasnika 23.10.2026); tri kartice ostaju jer jedine na naslovnoj kažu
-            šta je POEN i ko postavlja pravila. */}
-        <section className="space-y-6 text-center">
-          <h2 className="inline-block bg-kolo-green-100 text-kolo-green-700 text-sm font-bold px-4 py-2 rounded-full tracking-wide uppercase">
-            {t("alternativa_naslov")}
-          </h2>
-
-          <div className="border border-kolo-border bg-kolo-surface rounded-kartica shadow-kartica px-6 py-5 md:px-8 md:py-6 max-w-2xl mx-auto">
-            <p className="text-kolo-green-900 font-bold leading-snug text-lg md:text-xl text-balance tracking-tight">
-              {t("alternativa_podnaslov")}
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
-            <div className="border border-kolo-border bg-kolo-surface rounded-kartica shadow-kartica p-6 flex flex-col gap-3 border-t-4 border-t-kolo-green-700">
-              <h3 className="font-bold text-kolo-green-900 text-lg leading-snug tracking-tight">
-                {t("alternativa_1_naslov")}
-              </h3>
-              <p className="text-sm text-kolo-text leading-relaxed">{t("alternativa_1_opis")}</p>
-            </div>
-            <div className="border border-kolo-border bg-kolo-surface rounded-kartica shadow-kartica p-6 flex flex-col gap-3 border-t-4 border-t-kolo-green-700">
-              <h3 className="font-bold text-kolo-green-900 text-lg leading-snug tracking-tight">
-                {t("alternativa_2_naslov")}
-              </h3>
-              <p className="text-sm text-kolo-text leading-relaxed">
-                {t("alternativa_2_opis_start")}
-                <strong className="text-kolo-green-900">{t("alternativa_2_istakni_poen")}</strong>
-                {t("alternativa_2_opis_end")}
-              </p>
-            </div>
-            <div className="border border-kolo-border bg-kolo-surface rounded-kartica shadow-kartica p-6 flex flex-col gap-3 border-t-4 border-t-kolo-green-700">
-              <h3 className="font-bold text-kolo-green-900 text-lg leading-snug tracking-tight">
-                {t("alternativa_3_naslov")}
-              </h3>
-              <p className="text-sm text-kolo-text leading-relaxed">{t("alternativa_3_opis")}</p>
-            </div>
-          </div>
-        </section>
-
-        {/* ── SEKCIJA 4 — KAKO FUNKCIONIŠE UKRATKO ────────────────── */}
-        <section className="border border-kolo-border bg-kolo-surface rounded-kartica shadow-kartica p-6 md:p-8">
-          <h2 className="inline-block bg-kolo-green-100 text-kolo-green-700 text-xs font-semibold px-3 py-1.5 rounded-full mb-5 tracking-wide uppercase">
-            {t("kako_funkcionise_naslov")}
-          </h2>
-          <div className="space-y-0">
-            {kakoKoraci.map((k, i, arr) => (
-              <div key={k.br} className={`flex gap-5 items-start pt-4 ${i < arr.length - 1 ? "border-b border-kolo-border pb-4" : ""}`}>
-                <div className="w-8 h-8 rounded-full bg-kolo-green-900 text-white flex items-center justify-center text-sm font-bold shrink-0 mt-0.5">
-                  {k.br}
-                </div>
+          {/* Telefon: koraci jedan ispod drugog, sa malim brojem levo. */}
+          <ol className="md:hidden flex flex-col gap-[22px]">
+            {prica.map((k, i) => (
+              <li key={k.naslov} className="flex gap-3.5 items-start">
+                <span className="w-8 h-8 rounded-full bg-kolo-green-900 text-white inline-flex items-center justify-center text-[15px] font-bold shrink-0 mt-px">{i + 1}</span>
                 <div>
-                  <h3 className="font-semibold text-kolo-text text-sm mb-1">{k.naslov}</h3>
-                  <p className="text-sm text-kolo-muted leading-relaxed text-body">{k.opis}</p>
-                  {k.dodatak && (
-                    <p className="text-sm text-kolo-green-700 leading-relaxed text-body mt-1.5">{k.dodatak}</p>
-                  )}
+                  <h3 className="text-lg leading-snug font-bold text-kolo-green-900 tracking-tight">{k.naslov}</h3>
+                  <p className="text-base text-kolo-text leading-normal mt-1.5">{k.opis}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+
+          {/* Računar: stupci povezani strelicama. Kartice preuzimaju redove reda kroz
+              `subgrid`, pa naslovi i tekstovi počinju na istoj visini. */}
+          <div className="hidden md:grid md:grid-cols-[1fr_auto_1fr_auto_1fr] md:grid-rows-[auto_auto_1fr] gap-3">
+            {prica.map((k, i) => (
+              <div key={k.naslov} className="contents">
+                <div className={`${kartica} p-6 grid grid-rows-subgrid row-span-3 justify-items-center text-center gap-3`}>
+                  <span className="w-14 h-14 rounded-full bg-kolo-green-100 text-kolo-green-700 inline-flex items-center justify-center text-2xl font-bold">{i + 1}</span>
+                  <h3 className="text-lg leading-snug font-bold text-kolo-green-900 tracking-tight">{k.naslov}</h3>
+                  <p className="text-base text-kolo-text leading-normal">{k.opis}</p>
+                </div>
+                {i < prica.length - 1 && (
+                  <div className="flex items-center justify-center text-kolo-muted row-span-3 self-center">
+                    <svg className="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                      <line x1="5" y1="12" x2="19" y2="12" />
+                      <polyline points="12 5 19 12 12 19" />
+                    </svg>
+                  </div>
+                )}
+              </div>
+            ))}
+          </div>
+
+          <UvodBloka>{t("prica_zavrsna")}</UvodBloka>
+        </section>
+
+        {/* ── 3. ŠTA JE KOLO ────────────────────────────────────────── */}
+        <section className="flex flex-col gap-5 md:gap-7">
+          <NaslovBloka>{t("sta_naslov")}</NaslovBloka>
+          <UvodBloka>{t("sta_uvod")}</UvodBloka>
+          {/* Telefon: bez okvira, odeljeno linijom; računar: tri kartice. */}
+          <div className="flex flex-col gap-[18px] md:grid md:grid-cols-3 md:gap-4">
+            {staKartice.map((k, i) => (
+              <div
+                key={k.naslov}
+                className={`${i > 0 ? "border-t border-kolo-border pt-[18px]" : ""} md:pt-6 md:p-6 md:border md:border-kolo-border md:border-t-4 md:border-t-kolo-green-700 md:bg-kolo-surface md:rounded-kartica md:shadow-kartica md:text-center flex flex-col gap-1.5 md:gap-3`}
+              >
+                <h3 className="text-lg leading-snug font-bold text-kolo-green-900 tracking-tight">{k.naslov}</h3>
+                <p className="text-base text-kolo-text leading-normal">{k.opis}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* ── 4. KAKO SE ULAZI U KOLO ───────────────────────────────── */}
+        <section className="flex flex-col gap-5 md:gap-7">
+          <NaslovBloka>{t("ulaz_naslov")}</NaslovBloka>
+          <UvodBloka>{t("ulaz_uvod")}</UvodBloka>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            {[
+              { naslov: t("ulaz_1_naslov"), opis: t("ulaz_1_opis"), dugme: <Link href="/registracija" className={`${klaseDugmeta({ varijanta: "zlatno" })} min-h-11`}>{t("hero_cta_priduzi")}</Link> },
+              { naslov: t("ulaz_2_naslov"), opis: t("ulaz_2_opis"), dugme: <Link href={NAZOVI} className={`${klaseDugmeta({ varijanta: "sekundarno" }).replace("border-kolo-border", "border-kolo-green-700")} min-h-11`}>{t("nazove")}</Link> },
+            ].map((k) => (
+              <div key={k.naslov} className={`${kartica} border-t-4 border-t-kolo-green-700 p-6 flex flex-col gap-3 text-center`}>
+                <h3 className="text-lg leading-snug font-bold text-kolo-green-900 tracking-tight">{k.naslov}</h3>
+                <p className="text-base text-kolo-text leading-normal">{k.opis}</p>
+                <div className="mt-auto pt-4 flex justify-center">{k.dugme}</div>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* ── 5. SVAKO IMA ŠTA DA PRUŽI ─────────────────────────────── */}
+        <section className="flex flex-col gap-5 md:gap-7">
+          <NaslovBloka>{t("pruzi_naslov")}</NaslovBloka>
+          <UvodBloka>{t("pruzi_uvod")}</UvodBloka>
+          {/* Svih šest kartica vidljivo i na telefonu (U19); na telefonu bez okvira. */}
+          <div className="flex flex-col gap-4 sm:grid sm:grid-cols-2 md:grid-cols-3 sm:gap-3">
+            {pruzi.map((k, i) => (
+              <div
+                key={k.n}
+                className={`flex flex-row sm:flex-col gap-3 sm:gap-2 ${i > 0 ? "border-t border-kolo-border pt-4" : ""} sm:pt-5 sm:p-5 sm:border sm:border-kolo-border sm:bg-kolo-surface sm:rounded-kartica sm:shadow-kartica`}
+              >
+                <KomeIkonaSvg ikona={k.ikona} className="mt-0.5 sm:mt-0" />
+                <div className="flex flex-col gap-1.5 min-w-0">
+                  <h3 className="text-lg leading-snug font-bold text-kolo-green-900 tracking-tight">{t(`kome_${k.n}_naslov`)}</h3>
+                  <p className="text-base text-kolo-text leading-normal">{t(`kome_${k.n}_opis`)}</p>
                 </div>
               </div>
             ))}
           </div>
-          <div className="mt-5 pt-4 border-t border-kolo-border">
-            <Link href="/kako-funkcionise" className="text-sm font-medium text-kolo-green-700 hover:text-kolo-green-900 transition-colors">
-              {t("kako_funkcionise_link_postupak")} →
-            </Link>
-          </div>
+          <p className="flex flex-wrap items-center justify-center gap-x-[18px] gap-y-1 text-[15px] text-kolo-text">
+            <span>{t("pruzi_organizacije")}</span>
+            <Link href="/zadruge" className={VEZA}>{t("pruzi_udruzenja")} →</Link>
+            <Link href="/gazdinstva" className={VEZA}>{t("pruzi_gazdinstva")} →</Link>
+            <Link href="/podrzi-kolo#firma" className={VEZA}>{t("pruzi_firme")} →</Link>
+          </p>
         </section>
 
-        {/* ── SEKCIJA 5 — PIJACA PREVIEW ──────────────────────────── */}
+        {/* ── 6. ŠTA LJUDI U KOLU NUDE ──────────────────────────────── */}
         {pijacaOglasi.length >= 3 && (
-          <section className="space-y-4">
-            <div className="flex items-center justify-between">
-              <h2 className="text-xl font-bold text-kolo-green-900 tracking-tight">
-                {t("pijaca_naslov")}
-              </h2>
-              <div className="flex flex-wrap justify-end gap-x-4 gap-y-1">
-                <Link href="/pijaca" className="text-sm font-medium text-kolo-green-700 hover:text-kolo-green-900 transition-colors">
-                  {t("pijaca_cta")} →
-                </Link>
-              </div>
-            </div>
-            {pijacaOglasi.length < 6 && (
-              <p className="text-xs text-kolo-muted">
-                {t("pijaca_prazno")}
-              </p>
-            )}
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
+          <section className="flex flex-col gap-5 md:gap-7">
+            <NaslovBloka>{t("pijaca_naslov")}</NaslovBloka>
+            <UvodBloka>{t("pijaca_uvod")}</UvodBloka>
+            {/* Telefon: dve kolone; iznos ispod naslova. Oglas deteta se ovde ne
+                prikazuje, a oglašivač je uvek u Kolu (U21), pa oznake „Još nije u Kolu" nema. */}
+            <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
               {pijacaOglasi.map((oglas) => (
                 <Link
                   key={oglas.id}
                   href={`/pijaca/${oglas.id}`}
-                  className="border border-kolo-border bg-kolo-surface rounded-kartica shadow-kartica overflow-hidden hover:shadow-md transition-shadow flex flex-col group"
+                  className={`${kartica} overflow-hidden hover:shadow-md transition-shadow flex flex-col group min-w-0`}
                 >
-                  {/* Slika */}
-                  <div className="relative w-full h-44 bg-kolo-bg overflow-hidden">
+                  <div className="relative w-full h-28 md:h-44 bg-kolo-bg overflow-hidden">
                     {oglas.images.length > 0 ? (
                       <SlikaOglasa
                         src={`/api/pijaca/slika/${oglas.id}/0`}
                         alt={oglas.title}
                         fill
-                        sizes="(max-width: 640px) 100vw, (max-width: 768px) 50vw, 300px"
+                        sizes="(max-width: 768px) 50vw, 300px"
                         ispuna
                         className="group-hover:scale-105 transition-transform duration-300"
                         rezerva={
@@ -392,23 +344,14 @@ export default async function Home() {
                       />
                     ) : (
                       <div className="w-full h-full flex items-center justify-center text-kolo-muted/30">
-                        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75">
-                          <rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/>
+                        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" aria-hidden="true">
+                          <rect x="3" y="3" width="18" height="18" rx="2" /><circle cx="8.5" cy="8.5" r="1.5" /><path d="M21 15l-5-5L5 21" />
                         </svg>
                       </div>
                     )}
-                    {/* Oznaka da oglašivač nije u Kolu stoji svuda gde je oglas vidljiv,
-                        i neprijavljenom posetiocu (Uslovi čl. 18 st. 2) — isti natpis
-                        kao na Pijaci. Dečji oglas se ovde ne prikazuje. */}
-                    {!oglas.seller.verified && (
-                      <span className="absolute top-2 right-2 rounded-kontrola border border-kolo-border bg-kolo-surface/95 px-2 py-0.5 text-xs font-medium text-kolo-muted">
-                        {tPijaca("oznaka_neverifikovan")}
-                      </span>
-                    )}
                   </div>
-                  {/* Info */}
-                  <div className="p-4 flex items-start justify-between gap-2">
-                    <p className="font-semibold text-kolo-text text-sm leading-snug group-hover:text-kolo-green-700 transition-colors line-clamp-2">
+                  <div className="p-4 flex flex-col md:flex-row md:items-start md:justify-between gap-1 md:gap-2">
+                    <p className="font-semibold text-kolo-text text-sm leading-snug group-hover:text-kolo-green-700 transition-colors line-clamp-2 [overflow-wrap:anywhere]">
                       {oglas.title}
                     </p>
                     <span className="text-sm font-bold text-kolo-green-700 shrink-0 whitespace-nowrap">
@@ -418,171 +361,33 @@ export default async function Home() {
                 </Link>
               ))}
             </div>
-          </section>
-        )}
-
-        {/* ── SEKCIJA 5a — DOMAĆI PROIZVOĐAČI NA MAPI ───────────────
-            🔴 Uz oznaku DOMAĆE uvek stoji da je Fondacija ne jemči (Pravilnik o
-            gazdinstvima čl. 18, Uslovi čl. 20 st. 2). Bez reči „organski", „eko",
-            „zdravo" — Fondacija sama ne hvali robu (Uslovi čl. 26). */}
-        {brojGazdinstava >= MIN_GAZDINSTAVA_ZA_SEKCIJU && (
-          <section className="border border-kolo-border bg-kolo-surface rounded-kartica shadow-kartica p-6 md:p-8">
-            <h2 className="text-xl font-bold text-kolo-green-900 tracking-tight">
-              {t("domace_naslov")}
-            </h2>
-            <p className="text-sm text-kolo-text leading-relaxed mt-3 max-w-2xl">{t("domace_opis")}</p>
-            <div className="flex flex-wrap gap-3 mt-5">
-              <Link
-                href="/gazdinstva"
-                className={klaseDugmeta()}
-              >
-                {t("domace_cta_mapa")}
-              </Link>
-              <Link
-                href={`/login?callbackUrl=${encodeURIComponent("/gazdinstva/prijava")}`}
-                className={klaseDugmeta({ varijanta: "sekundarno" })}
-              >
-                {t("domace_cta_prijava")}
-              </Link>
-            </div>
-          </section>
-        )}
-
-        {/* ── SEKCIJA 6 — ŽIVI AGREGATI SISTEMA (samo ako ima ≥10 transakcija) ────────────── */}
-        {agregati.brojClanova >= 10 && (
-          <section className="border border-kolo-border bg-kolo-surface rounded-kartica shadow-kartica p-6 md:p-8">
-            <h2 className="text-xl font-bold text-kolo-green-900 mb-5 text-center tracking-tight">
-              {t("statistike_naslov")}
-            </h2>
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 text-center">
-              <div className="bg-kolo-bg rounded-kontrola py-5">
-                <div className="text-2xl md:text-3xl font-bold text-kolo-green-700 tabular-nums">
-                  {agregati.brojClanova.toLocaleString(intlTag(locale))}
-                </div>
-                <div className="text-xs text-kolo-muted mt-1">{t("statistike_clan")}</div>
-              </div>
-              <div className="bg-kolo-bg rounded-kontrola py-5">
-                <div className="text-2xl md:text-3xl font-bold text-kolo-green-700 tabular-nums">
-                  {agregati.brojOglasa.toLocaleString(intlTag(locale))}
-                </div>
-                <div className="text-xs text-kolo-muted mt-1">{t("statistike_oglas")}</div>
-              </div>
-              <div className="bg-kolo-bg rounded-kontrola py-5">
-                <div className="text-2xl md:text-3xl font-bold text-kolo-green-700 tabular-nums">
-                  {agregati.brojTransfera.toLocaleString(intlTag(locale))}
-                </div>
-                <div className="text-xs text-kolo-muted mt-1">{t("statistike_transfer")}</div>
-              </div>
-              <div className="bg-kolo-bg rounded-kontrola py-5">
-                <div className="text-2xl md:text-3xl font-bold text-kolo-green-700 tabular-nums">
-                  {agregati.opticaj.toLocaleString(intlTag(locale))}
-                </div>
-                <div className="text-xs text-kolo-muted mt-1">{t("statistike_poen_evidentirano")}</div>
-              </div>
-            </div>
-            <p className="text-xs text-kolo-muted mt-4 text-center">{t("statistike_faza")}</p>
-            {/* Ulaz u Sistem za posetioca (odluka vlasnika, 24.10.2026): iste brojke,
-                ceo pregled sa svim karticama. */}
-            <p className="mt-3 text-center">
-              <Link href="/sistem" className="inline-flex min-h-9 items-center text-sm font-semibold text-kolo-green-700 hover:text-kolo-green-900 transition-colors">
-                {t("statistike_ceo_sistem")}
-              </Link>
-            </p>
-
-          </section>
-        )}
-
-        {/* ── MAPE — gde smo, gazdinstva i firme (odluka vlasnika 30.11.2026) ── */}
-        {(naMapi.length > 0 || tackeMape.length > 0) && (
-          <section className="border border-kolo-border bg-kolo-surface rounded-kartica shadow-kartica p-4 sm:p-6 md:p-8 space-y-4">
-            <h2 className="text-xl font-bold text-kolo-green-900 tracking-tight">{t("mape_naslov")}</h2>
-            <MapeKola
-              mesta={naMapi}
-              tacke={tackeMape}
-              tekst={{
-                oznaka: t("mape_oznaka"),
-                korisnici: t("mape_gde_smo"),
-                firme: t("mape_gazdinstva_firme"),
-                korisniciOpis: t("mape_gde_smo_opis"),
-                firmeOpis: t("mape_gazdinstva_opis"),
-              }}
-            />
-            <p className="flex flex-wrap gap-x-6 gap-y-1">
-              <Link href="/sistem" className="inline-flex min-h-9 items-center text-sm font-semibold text-kolo-green-700 hover:text-kolo-green-900 transition-colors">
-                {t("mape_link_mesta")}
-              </Link>
-              <Link href="/mapa" className="inline-flex min-h-9 items-center text-sm font-semibold text-kolo-green-700 hover:text-kolo-green-900 transition-colors">
-                {t("mape_link_mapa")}
-              </Link>
+            <p className="text-center">
+              <Link href="/pijaca" className={VEZA}>{t("pijaca_cta")} →</Link>
             </p>
           </section>
         )}
 
-        {/* ── SEKCIJA 7 — ZA KOGA JE KOLO ─────────────────────────── */}
-        <section className="space-y-4">
-          <h2 className="text-xl font-bold text-kolo-green-900 tracking-tight">
-            {t("kome_naslov")}
-          </h2>
-          <KomeKartice
-            kartice={komeKartice}
-            vidljivo={komeKartice.length}
-            labelJos={t("kome_prikazi_jos")}
-            labelManje={t("kome_prikazi_manje")}
-          />
-        </section>
-
-        {/* ── SEKCIJA 8 — PRIMER IZ PRAKSE ─────────────────────────── */}
-        <section className="space-y-4">
-          <h2 className="inline-block bg-kolo-green-100 text-kolo-green-700 text-xs font-semibold px-3 py-1.5 rounded-full tracking-wide uppercase">
-            {t("primer_naslov")}
-          </h2>
-
-          {/* Stupci povezani strelicama po hronologiji.
-              Na md+ je red CSS grid sa tri reda (broj / naslov / opis), a kartice
-              preuzimaju te iste redove kroz `subgrid` — tako naslovi i tekstovi
-              počinju na istoj visini i kad naslov u jednom stupcu prelomi u dva reda. */}
-          <div className="flex flex-col gap-3 md:grid md:grid-cols-[1fr_auto_1fr_auto_1fr] md:grid-rows-[auto_auto_1fr] md:items-stretch">
-            {primerKoraci.map((k, i) => (
-              <div key={k.naslov} className="contents">
-                <div className="border border-kolo-border bg-kolo-surface rounded-kartica shadow-kartica p-5 flex flex-col gap-3 items-center text-center md:grid md:grid-rows-subgrid md:row-span-3 md:items-start md:justify-items-center">
-                  <span className="w-14 h-14 rounded-full bg-kolo-green-100 text-kolo-green-700 inline-flex items-center justify-center text-2xl font-bold">{i + 1}</span>
-                  <h3 className="font-semibold text-kolo-text text-sm">{k.naslov}</h3>
-                  <p className="text-kolo-muted leading-relaxed text-xs">{k.opis}</p>
-                </div>
-                {i < primerKoraci.length - 1 && (
-                  <div className="flex items-center justify-center text-kolo-muted shrink-0 md:row-span-3 md:self-center">
-                    <svg className="w-6 h-6 rotate-90 md:rotate-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
-                      <line x1="5" y1="12" x2="19" y2="12"/>
-                      <polyline points="12 5 19 12 12 19"/>
-                    </svg>
-                  </div>
-                )}
+        {/* ── 7. ODAKLE POLAZIMO ────────────────────────────────────── */}
+        <section className="flex flex-col gap-5 md:gap-7">
+          <NaslovBloka>{t("odakle_naslov")}</NaslovBloka>
+          <div className="max-w-[680px] w-full mx-auto border-l-4 border-kolo-green-700 pl-[18px] md:pl-[26px] py-1 flex flex-col gap-[26px] md:gap-8">
+            {[1, 2, 3, 4].map((n) => (
+              <div key={n}>
+                <p className="text-xl md:text-[22px] leading-tight font-bold text-kolo-green-900 tracking-tight">{t(`odakle_${n}_naslov`)}</p>
+                <p className="text-base text-kolo-text leading-normal mt-2">{t(`odakle_${n}_opis`)}</p>
               </div>
             ))}
           </div>
-
-          {/* Suptilan most ka zaključku — izvan stubaca */}
-          <p className="text-center text-sm text-kolo-muted italic">
-            {t("primer_most")}
-          </p>
-
-          <Obavestenje vrsta="info" className="w-fit mx-auto">
-            <p><strong className="text-kolo-green-900">{t("primer_napomena_bold")}</strong> {t("primer_napomena_1")}</p>
-            <p>{t("primer_napomena_2")}</p>
-          </Obavestenje>
         </section>
 
-        {/* ── SEKCIJA 9 — KO JE POKRENUO KOLO ──────────────────────
-            Sažeto na ime i put do cele priče (odluka vlasnika 22.10.2026): cela
-            priča je u poglavlju „Ko stoji iza" na /kako-funkcionise, a skeptiku je
-            dovoljno da odmah vidi ime i odakle je čovek. */}
-        <section className="border border-kolo-border bg-kolo-surface rounded-kartica shadow-kartica p-5 md:p-6 flex flex-col sm:flex-row items-center gap-5 text-center sm:text-left">
-          <div className="relative w-20 h-20 shrink-0 rounded-full overflow-hidden ring-4 ring-kolo-green-100">
+        {/* ── 8. KO JE POKRENUO KOLO ────────────────────────────────── */}
+        <section className={`${kartica} p-5 md:p-6 flex flex-col sm:flex-row items-center gap-5 text-center sm:text-left`}>
+          <div className="relative w-24 h-24 shrink-0 rounded-full overflow-hidden ring-4 ring-kolo-green-100">
             <Image
               src="/nikola-saric-mantil.png"
               alt="Nikola Šarić"
               fill
-              sizes="80px"
+              sizes="96px"
               className="object-cover object-top"
               style={{ transform: "scale(1.28)", transformOrigin: "center 22%" }}
             />
@@ -592,47 +397,52 @@ export default async function Home() {
             <p className="text-kolo-green-900 font-bold text-lg leading-tight mt-1">
               Nikola Šarić <span className="font-normal text-kolo-muted text-base">· {t("ko_stoji_lokacija")}</span>
             </p>
+            <p className="text-base text-kolo-text leading-normal mt-2">{t("ko_stoji_citat")}</p>
           </div>
-          <Link href="/kako-funkcionise#ko-stoji-iza" className="inline-flex min-h-9 items-center text-sm font-semibold text-kolo-green-700 hover:text-kolo-green-900 transition-colors">
+          <Link href="/kako-funkcionise#ko-stoji-iza" className={VEZA}>
             {t("ko_stoji_fondacija")} →
           </Link>
         </section>
 
-        {/* ── SEKCIJA 10 — CTA ─────────────────────────────────────── */}
-        <section className="bg-kolo-green-700 rounded-kartica p-6 md:p-10 text-center text-white">
-          <h2 className="text-2xl md:text-3xl font-bold mb-3 tracking-tight">
-            {t("cta_naslov")}
-          </h2>
-          <p className="text-white/90 text-sm md:text-base mb-7 max-w-xl mx-auto leading-relaxed">
-            {t("cta_opis")}
-          </p>
-          {/* Jedno dugme — na telefonu ide u punu širinu, da palac ne promaši. */}
-          <div className="flex justify-center">
-            <Link
-              href="/registracija"
-              className={`${klaseDugmeta({ varijanta: "zlatno", velicina: "lg" })} w-full sm:w-auto`}
-            >
-              {t("cta_priduzi")}
-            </Link>
-          </div>
-          <p className="mt-5">
-            <Link href="/cesto-postavljena-pitanja" className="text-sm text-white/80 hover:text-white underline underline-offset-4 transition-colors">
-              {t("faq_tease_cta")}
-            </Link>
-          </p>
-          <div className="mt-8 pt-6 border-t border-white/15">
-            {/* Mreže idu POSLE dugmeta za pristup, ne u hero: izlaz sa sajta se
-                nudi tek kad je poziv na registraciju već pročitan. */}
-            <div className="flex flex-col items-center gap-2">
-              <p className="text-[11px] font-semibold tracking-widest uppercase text-white/70">{t("cta_mreze")}</p>
-              <DrustveneMreze tema="tamna" />
+        {/* ── 9. GDE SMO SADA ───────────────────────────────────────────
+            Dva broja i mapa (U23); pločica broji aktivne punoletne naloge (U26).
+            Na računaru brojevi u uskoj levoj koloni, mapa široka. */}
+        <section className="flex flex-col gap-5 md:gap-7">
+          <NaslovBloka>{t("statistike_naslov")}</NaslovBloka>
+          <div className="flex flex-col gap-4 md:grid md:grid-cols-[minmax(0,1fr)_minmax(0,2.4fr)] md:gap-6 md:items-stretch">
+            <div className={`${kartica} p-5 md:p-8`}>
+              <div className="grid grid-cols-2 md:grid-cols-1 gap-4 text-center">
+                {[
+                  { broj: agregati.brojKorisnika, oznaka: t("statistike_korisnika") },
+                  { broj: agregati.brojOglasa, oznaka: t("statistike_oglas") },
+                ].map((p) => (
+                  <div key={p.oznaka} className="bg-kolo-bg rounded-kontrola py-5">
+                    <div className="text-2xl md:text-3xl font-bold text-kolo-green-700 tabular-nums">
+                      {p.broj.toLocaleString(intlTag(locale))}
+                    </div>
+                    <div className="text-sm text-kolo-text mt-1 px-2.5 leading-snug">{p.oznaka}</div>
+                  </div>
+                ))}
+              </div>
+              <p className="text-[15px] text-kolo-text leading-normal mt-4">{t("statistike_faza")}</p>
+              <p className="mt-2.5">
+                <Link href="/sistem" className={VEZA}>{t("statistike_brojke")}</Link>
+              </p>
             </div>
+            {naMapi.length > 0 && (
+              <div className={`${kartica} p-4 sm:p-6 md:p-8 flex flex-col gap-4`}>
+                <p className="text-base text-kolo-text leading-normal">{t("mape_uvod")}</p>
+                <MapaNaslovne mesta={naMapi} />
+              </div>
+            )}
           </div>
         </section>
 
+        {/* ── 10. IMA MESTA I ZA TEBE ───────────────────────────────── */}
+        <ZavrsniPoziv />
+
       </div>
 
-      {/* ── FOOTER ─────────────────────────────────────────────────── */}
       <PublicFooter />
 
     </div>

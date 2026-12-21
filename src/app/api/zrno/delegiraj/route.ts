@@ -10,25 +10,25 @@ import { smeDelegirati } from "@/lib/gornje-kolo-pravila";
 // POST /api/zrno/delegiraj — delegiraj glasove
 export async function POST(req: NextRequest) {
   const session = await getServerSession(authOptions);
-  if (!session) return await greska("Nije prijavljen.", 401);
+  if (!session) return await greska("Nisi prijavljen. Prijavi se ponovo.", 401);
   // Delegira samo čuvar Kola (Pravilnik čl. 44 st. 2; Gornje Kolo čl. 14).
   const mojStatus = await ucitajStatus(session.user.id);
   if (!mojStatus || !smeDelegirati(mojStatus, mojStatus))
-    return await greska("Glas delegira samo čuvar Kola.", 403);
+    return await greska("Glas drugom čuvaru može da da samo čuvar Kola.", 403);
 
   const body = await req.json();
   const delegatPseudonim = (body.pseudonim ?? "").trim();
   if (!delegatPseudonim)
-    return await greska("Unesite pseudonim delegata.", 400);
+    return await greska("Unesi nadimak čuvara Kola.", 400);
 
   const delegat = await prisma.user.findFirst({ where: gdePseudonim(delegatPseudonim), select: { id: true } });
   if (!delegat) return await greska("Korisnik nije pronađen.", 404);
   if (delegat.id === session.user.id)
-    return await greska("Ne možete delegirati sebi.", 400);
+    return await greska("Ne možeš dati glas sebi.", 400);
   // Delegat je takođe čuvar Kola; gost Kola glas ni ne prima (Gornje Kolo čl. 14).
   const delegatStatus = await ucitajStatus(delegat.id);
   if (!delegatStatus || !smeDelegirati(mojStatus, delegatStatus))
-    return await greska("Glas se delegira samo drugom čuvaru Kola.", 400);
+    return await greska("Glas možeš dati samo drugom čuvaru Kola.", 400);
 
   // Zakazana promena — stupa na snagu u ponoć (efektivna delegacija ostaje do tada).
   await prisma.zrnoDelegacija.upsert({
@@ -37,13 +37,13 @@ export async function POST(req: NextRequest) {
     update: { zakazaniDelegatId: delegat.id, imaZakazano: true },
   });
 
-  return NextResponse.json({ ok: true, poruka: "Delegacija primljena. Stupa na snagu u ponoć." });
+  return NextResponse.json({ ok: true, poruka: "Primljeno. Od ponoći tvoj glas nosi drugi čuvar Kola." });
 }
 
 // DELETE /api/zrno/delegiraj — zakaži opoziv delegacije (izvršava se u ponoć)
 export async function DELETE() {
   const session = await getServerSession(authOptions);
-  if (!session) return await greska("Nije prijavljen.", 401);
+  if (!session) return await greska("Nisi prijavljen. Prijavi se ponovo.", 401);
 
   const postoji = await prisma.zrnoDelegacija.findUnique({ where: { delegatorId: session.user.id } });
   if (!postoji) return NextResponse.json({ ok: true });
@@ -53,5 +53,5 @@ export async function DELETE() {
     data: { zakazaniDelegatId: null, imaZakazano: true },
   });
 
-  return NextResponse.json({ ok: true, poruka: "Opoziv primljen. Stupa na snagu u ponoć." });
+  return NextResponse.json({ ok: true, poruka: "Primljeno. Glas ti se vraća u ponoć." });
 }

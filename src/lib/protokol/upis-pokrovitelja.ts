@@ -122,11 +122,9 @@ export async function upisiPokrovitelja(
 ) {
   const korisnik = await prisma.user.findUnique({
     where: { id: userId },
-    select: { verified: true, maloletan: true, deaktiviranAt: true, email: true },
+    select: { verified: true, deaktiviranAt: true, email: true },
   });
   if (!korisnik || korisnik.deaktiviranAt) throw new UpisGreska("Korisnik nije pronađen.", 404);
-  // Maloletni korisnik upis ne vrši (čl. 16 st. 1); potvrđeno dete ima `verified`.
-  if (korisnik.maloletan) throw new UpisGreska("Upis pokrovitelja ne vrši maloletni korisnik.", 403);
   // 🔴 Potvrda stvarnosti NIJE uslov za upis (set 4.8.0): novčano pokroviteljstvo je
   // jedan od dva puta kojim nov član postaje potvrđen (dokaz stvarnosti čl. 8 st. 1 t. 3).
   // Prijavu dobara kandidat Kola podnosi samo kao lice iz registra (čl. 28 st. 1,
@@ -134,13 +132,13 @@ export async function upisiPokrovitelja(
 
   // Adresa elektronske pošte za kontakt (donacije čl. 16 st. 2 t. 2) se ne traži u formi:
   // uzima se adresa naloga, upisana pri registraciji; kasnije se menja u „Podaci" upisa.
-  if (!korisnik.email) throw new UpisGreska("Nalog nema adresu elektronske pošte — dodaj je u podešavanjima profila.");
+  if (!korisnik.email) throw new UpisGreska("Nalog nema imejl. Dodaj ga u podešavanjima profila.");
   const r = procitajUpis({ ...body, kontaktEmail: korisnik.email });
   if (!r.ok) throw new UpisGreska(r.razlog);
   const d = r.podaci;
   if (!p.mesto) throw new UpisGreska("Izaberi mesto iz spiska.");
   // Logotip nije obavezan (donacije čl. 16 st. 5, odluka vlasnika 24.10.2026): bez njega se prikazuje samo naziv.
-  if (!p.potvrdaTekst.trim()) throw new UpisGreska("Potrebna je potvrda da si upoznat sa načinom evidentiranja doprinosa.");
+  if (!p.potvrdaTekst.trim()) throw new UpisGreska("Potvrdi da si upoznat sa načinom na koji se doprinos zapisuje.");
   if (await vecUpisan(d)) throw new UpisGreska(PORUKA_VEC_UPISAN, 409);
 
   // Gazdinstvo iz modula: veza samo kad ga korisnik vodi kao nosilac i BPG se poklapa.
@@ -321,7 +319,7 @@ export async function obrisiUpis(id: string, userId: string, ukloniSaRangListe: 
 /** Na zahtev korisnika koji je vodio upis — pokrovitelj se uklanja i sa rang-liste (čl. 18 st. 4). */
 export async function ukloniUpisSaRangListe(id: string, userId: string) {
   const u = await upisVlasnika(id, userId);
-  if (!u.obrisanAt) throw new UpisGreska("Sa rang-liste se uklanja obrisan upis — prvo obriši upis.", 409);
+  if (!u.obrisanAt) throw new UpisGreska("Sa spiska se uklanja samo obrisan upis. Prvo obriši upis.", 409);
   await prisma.upisPokrovitelja.updateMany({
     where: { id, uklonjenSaRangListeAt: null },
     data: { uklonjenSaRangListeAt: new Date() },

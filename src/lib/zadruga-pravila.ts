@@ -137,7 +137,6 @@ export type Provera = { ok: true } | { ok: false; razlog: string; status: 400 | 
 /** Ono što pravila čitaju o korisniku — bez Prisme. */
 export type KandidatZadrugar = {
   tipKorisnika: string;
-  maloletan: boolean;
   status: string;
   deaktiviran: boolean;
 };
@@ -148,33 +147,26 @@ export type KandidatZadrugar = {
  * kandidata Kola (piše ga samo `preracunajStatusNaloga`).
  */
 export function smeBitiZadrugar(k: KandidatZadrugar): Provera {
-  if (k.maloletan) {
-    return { ok: false, razlog: "Dete ne može biti zadrugar.", status: 403 };
-  }
   if (k.status !== "ACTIVE" || k.deaktiviran) {
     return { ok: false, razlog: "Nalog nije aktivan.", status: 400 };
   }
   if (k.tipKorisnika === "NEVERIFIKOVAN") {
-    return { ok: false, razlog: "Sa zadrugom se povezuje samo nalog učesnika (gosta Kola ili člana Kola).", status: 403 };
+    return { ok: false, razlog: "Sa zadrugom se povezuje samo nalog onoga ko je u Kolu (gosta Kola ili člana Kola).", status: 403 };
   }
   return { ok: true };
 }
 
 /**
- * Čl. 11 st. 4 — radnje iz pravilnika ne sprovode se sa nalogom maloletnog
- * korisnika; čl. 16 st. 1 — izvršilac ne potvrđuje sopstveno izvršenje.
+ * Čl. 16 st. 1 — izvršilac ne potvrđuje sopstveno izvršenje.
  * Isto pravilo važi za svaki osnov: onaj ko radnju sprovodi u ime zadruge ne
  * prepisuje POEN iz zapisa zadruge sam sebi.
  */
-export function smePrimitiIzZapisa(primalac: { maloletan: boolean; aktivan: boolean }, jeSprovodilac: boolean): Provera {
-  if (primalac.maloletan) {
-    return { ok: false, razlog: "Radnje zadruge ne sprovode se sa nalogom deteta.", status: 403 };
-  }
+export function smePrimitiIzZapisa(primalac: { aktivan: boolean }, jeSprovodilac: boolean): Provera {
   if (!primalac.aktivan) {
     return { ok: false, razlog: "Nalog nije aktivan.", status: 400 };
   }
   if (jeSprovodilac) {
-    return { ok: false, razlog: "Ne možete prepisati POEN iz zapisa zadruge sebi.", status: 403 };
+    return { ok: false, razlog: "Ne možeš da prepišeš POENE iz zapisa zadruge sebi.", status: 403 };
   }
   return { ok: true };
 }

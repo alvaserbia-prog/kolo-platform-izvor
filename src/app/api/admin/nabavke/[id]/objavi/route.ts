@@ -20,16 +20,16 @@ import { objaviNabavku, NabavkaGreska } from "@/lib/protokol/nabavka";
  */
 export async function POST(req: Request, { params }: { params: Promise<{ id: string }> }) {
   const session = await getServerSession(authOptions);
-  if (!session) return await greska("Nije prijavljen.", 401);
+  if (!session) return await greska("Nisi prijavljen. Prijavi se ponovo.", 401);
   const me = await prisma.user.findUnique({ where: { id: session.user.id }, select: { admin: true } });
-  if (!jeAdmin(me)) return await greska("Nemate ovlašćenje.", 403);
+  if (!jeAdmin(me)) return await greska("Nemaš pristup ovome.", 403);
 
   const { id } = await params;
   const b = await req.json().catch(() => ({}));
 
   const preuzimanjeOd = typeof b.preuzimanjeOd === "string" ? new Date(b.preuzimanjeOd) : null;
   if (!preuzimanjeOd || Number.isNaN(preuzimanjeOd.getTime())) {
-    return await greska("Izaberite prvi dan preuzimanja.", 400);
+    return await greska("Izaberi prvi dan preuzimanja.", 400);
   }
   for (const polje of ["jedinicaMere", "mestoPreuzimanja"]) {
     if (!String(b[polje] ?? "").trim()) return await greska(`Polje „${polje}" je obavezno.`, 400);

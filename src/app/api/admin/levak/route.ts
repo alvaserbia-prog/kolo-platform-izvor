@@ -50,7 +50,7 @@ function upisiNajraniji(m: Map<string, Date>, id: string | null | undefined, kad
 export async function GET(req: Request) {
   const session = await getServerSession(authOptions);
   if (!session || !jeSuperadmin(session.user))
-    return NextResponse.json({ error: "Pristup odbijen." }, { status: 403 });
+    return NextResponse.json({ error: "Nemaš pristup ovome." }, { status: 403 });
 
   const url = new URL(req.url);
   const danas = beogradskiDan();
@@ -63,7 +63,6 @@ export async function GET(req: Request) {
 
   const [
     korisnici,
-    maloletni,
     vodic,
     forma,
     stranicaPoziva,
@@ -77,10 +76,9 @@ export async function GET(req: Request) {
     aktivni7,
     najstarijaAktivnost,
   ] = await Promise.all([
-    // Maloletni ne prolaze ovaj put (nalog otvara roditelj), a osnivači su koren
-    // lanca — njihove radnje bi iskrivile svaki korak.
+    // Osnivači su koren lanca — njihove radnje bi iskrivile svaki korak.
     prisma.user.findMany({
-      where: { maloletan: false, jeOsnivac: false },
+      where: { jeOsnivac: false },
       select: {
         id: true,
         createdAt: true,
@@ -94,7 +92,6 @@ export async function GET(req: Request) {
         wallet: { select: { balance: true } },
       },
     }),
-    prisma.user.findMany({ where: { maloletan: true }, select: { id: true } }),
     prisma.aktivnostLog.groupBy({
       by: ["userId"],
       where: { putanja: { startsWith: "/dobrodosli/korak-3" } },
@@ -122,7 +119,7 @@ export async function GET(req: Request) {
         location: true,
         dodatnaMesta: true,
         createdAt: true,
-        seller: { select: { status: true, deaktiviranAt: true, maloletan: true } },
+        seller: { select: { status: true, deaktiviranAt: true } },
       },
     }),
     prisma.verifikacionaVeza.findMany({
@@ -147,9 +144,8 @@ export async function GET(req: Request) {
     prisma.aktivnostLog.findFirst({ orderBy: { createdAt: "asc" }, select: { createdAt: true } }),
   ]);
 
-  const deca = new Set(maloletni.map((m) => m.id));
-  const ziv = (u: { status: string; deaktiviranAt: Date | null; maloletan?: boolean }) =>
-    u.status !== "EXCLUDED" && !u.deaktiviranAt && !u.maloletan;
+  const ziv = (u: { status: string; deaktiviranAt: Date | null }) =>
+    u.status !== "EXCLUDED" && !u.deaktiviranAt;
 
   // ── Datumi koraka po čoveku ──────────────────────────────────────────────
   const izGrupe = (redovi: { userId: string; _min: { createdAt: Date | null } }[]) => {
@@ -193,8 +189,7 @@ export async function GET(req: Request) {
     upisiNajraniji(potvrdjeni, k.id, k.potvrdjenAt);
   }
 
-  // Razgovori bez dece (deca se dopisuju samo sa prijateljima, to nije put u Kolo).
-  const konvOdraslih = konverzacije.filter((k) => !deca.has(k.user1Id) && !deca.has(k.user2Id));
+  const konvOdraslih = konverzacije;
   const razgovor = razgovoriSaOdgovorom(konvOdraslih, poruke);
 
   const { prva, druga } = prvaIDrugaRazmena(

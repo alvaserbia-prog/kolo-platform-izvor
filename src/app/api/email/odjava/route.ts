@@ -22,7 +22,7 @@ export async function POST(req: NextRequest) {
   }
 
   const token = typeof body.token === "string" ? body.token : "";
-  if (!token) return await greska("Nedostaje token.", 400);
+  if (!token) return await greska("Veza nije potpuna. Otvori je ponovo iz poruke.", 400);
 
   const user = await prisma.user.findUnique({
     where: { emailOdjavaToken: token },

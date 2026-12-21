@@ -4,7 +4,7 @@
  * Izvor: Pravilnik o pokroviteljstvu i donacijama čl. 22 st. 4–8 (koeficijent evidencije
  * hrane: mera i lokalne sirovine), čl. 28 st. 2 t. 6 i st. 3 (pitanja u prijavi); Pravilnik o projektima i
  * kolektivnim nabavkama čl. 31 st. 1 (broj POEN-a po vaučeru za hranu obuhvata koeficijent)
- * i glava X (program raspodele hrane, čl. 38–47); Pravilnik o KOLO sistemu čl. 17 st. 2 t. 9.
+ * i glava X (program raspodele hrane, čl. 38–47); Pravilnik o KOLO sistemu čl. 17 st. 2 t. 7.
  *
  * 🔴 Tabela živi SAMO ovde (pravilo 10) — ekran i servis je čitaju, ne prepisuju.
  * 🔴 Koeficijent hrane nije cena, nije kurs i ne izražava vrednost hrane u POEN-ima
@@ -251,7 +251,7 @@ export function doprinosUsluge(vrednostUsluge: number, koeficijent: number): num
 }
 
 /**
- * Nabavke čl. 46, Pravilnik čl. 17 st. 2 t. 9 (oblik B) — otpis pri preuzimanju
+ * Nabavke čl. 46, Pravilnik čl. 17 st. 2 t. 7 (oblik B) — otpis pri preuzimanju
  * nepreuzetih delova od strane objekta.
  *
  * - Za deo čiji je vaučer uzet i istekao otpis se ne vrši (POEN je već poništen).

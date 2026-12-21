@@ -17,45 +17,9 @@ export const MIN_DONACIJA_RSD = 1_000;
 /** Ponuđeni iznosi na stranici „Doniraj" (uz „Drugi iznos"). Nisu nivoi i ne nose POEN. */
 export const PONUDJENI_IZNOSI_RSD = [1_000, 2_000, 5_000, 10_000, 20_000, 50_000] as const;
 
-/**
- * Fondacija utvrđuje prijem u roku od 24 časa od kada su sredstva odobrena na njenom
- * računu (donacije čl. 6 st. 5, set 5.3.0) — svakog dana; doprinos se evidentira tek tada.
- */
-export const ROK_UTVRDJENJA_SATI = 24;
-
-/**
- * Kada ni posle ovoliko radnih dana od prihvatanja potvrde o uplati sredstva nisu odobrena,
- * Fondacija utvrđuje da donacija nije primljena (donacije čl. 6 st. 6, set 5.3.0).
- */
-export const RADNIH_DANA_DO_NIJE_PRIMLJENO = 3;
-
-/** Dan u nedelji po srpskom vremenu (0 = nedelja … 6 = subota). */
-function danUNedeljiSrbija(d: Date): number {
-  const ime = new Intl.DateTimeFormat("en-US", { timeZone: "Europe/Belgrade", weekday: "short" }).format(d);
-  return ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(ime);
-}
-
-/**
- * Trenutak od koga Fondacija sme da utvrdi da donacija nije primljena: tri radna dana
- * (ponedeljak–petak) posle prihvatanja potvrde. Subota i nedelja se ne broje; državni
- * praznici se ne vode — odluku i tada donosi čovek, a rok je samo najraniji trenutak.
- */
-export function smeNijePrimljenoOd(potvrdaAt: Date): Date {
-  let d = new Date(potvrdaAt.getTime());
-  let radnih = 0;
-  while (radnih < RADNIH_DANA_DO_NIJE_PRIMLJENO) {
-    d = new Date(d.getTime() + 24 * 3600_000);
-    const dan = danUNedeljiSrbija(d);
-    if (dan !== 0 && dan !== 6) radnih++;
-  }
-  return d;
-}
-
-/** Da li je rok iz čl. 6 st. 6 istekao. */
-export function smeNijePrimljeno(potvrdaAt: Date | null, sada = new Date()): boolean {
-  if (!potvrdaAt) return false;
-  return smeNijePrimljenoOd(potvrdaAt).getTime() <= sada.getTime();
-}
+// Rok od 24 časa za utvrđenje prijema i postupak „donacija nije primljena“ posle tri radna
+// dana ukinuti su 19.12.2026 (odluka vlasnika, Akti II br. 13): najava čeka dok novac ne stigne
+// ili je donator ne otkaže, a doprinos se evidentira tek kad Fondacija utvrdi prijem.
 
 /** Najveća potvrda o uplati koja se prima (posle smanjenja slike u pretraživaču). */
 export const MAX_POTVRDA_BAJTOVA = 5 * 1024 * 1024;

@@ -19,7 +19,7 @@ import { proveriKodZaDavaoca } from "@/lib/protokol/pokroviteljstvo-dobrima";
  */
 export async function POST(req: NextRequest) {
   const session = await getServerSession(authOptions);
-  if (!session) return await greska("Nije prijavljen.", 401);
+  if (!session) return await greska("Nisi prijavljen. Prijavi se ponovo.", 401);
   const body = await req.json().catch(() => ({}));
   const r = await proveriKodZaDavaoca(session.user.id, typeof body.kod === "string" ? body.kod : "");
   return NextResponse.json({ stanje: r.stanje, opis: r.opis, vaziDo: r.vaziDo, pseudonim: r.pseudonim });

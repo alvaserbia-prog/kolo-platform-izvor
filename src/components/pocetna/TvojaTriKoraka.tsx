@@ -24,7 +24,10 @@ export default function TvojaTriKoraka({
   prviOglas,
   zahtevOd,
   iznosOglasa,
+  pozivnicaCeka = null,
 }: {
+  /** Pozivnica (463): nadimak pozivaoca dok pozvani čeka da on označi da se poznaju. */
+  pozivnicaCeka?: string | null;
   /** Korisnik je objavio bar jedan oglas kojim nudi (u bilo kom stanju). */
   imaPonudu: boolean;
   /** Stanje doprinosa za prvi oglas (Pravilnik čl. 38), ako je zabeležen. */
@@ -34,16 +37,13 @@ export default function TvojaTriKoraka({
   iznosOglasa: string;
 }) {
   const t = useTranslations("pocetna");
+  const tp = useTranslations("pozivnica");
 
   return (
     <Kartica padding="lg">
-      <NaslovSekcije>{t("tri_koraka_naslov")}</NaslovSekcije>
+      <NaslovSekcije>{t("dva_koraka_naslov")}</NaslovSekcije>
       <ol className="mt-4 space-y-5">
-        <Korak broj={1} gotovo naslov={t("korak_nalog")}>
-          <p className="text-sm text-kolo-muted">{t("korak_nalog_opis")}</p>
-        </Korak>
-
-        <Korak broj={2} gotovo={imaPonudu} naslov={t("korak_oglas")}>
+        <Korak broj={1} gotovo={imaPonudu} naslov={t("korak_oglas")}>
           {!imaPonudu ? (
             <>
               <p className="text-sm text-kolo-text">{t("korak_oglas_opis", { iznos: iznosOglasa })}</p>
@@ -58,7 +58,7 @@ export default function TvojaTriKoraka({
           )}
         </Korak>
 
-        <Korak broj={3} gotovo={false} naslov={t("korak_upoznavanje")}>
+        <Korak broj={2} gotovo={false} naslov={t("korak_upoznavanje")}>
           {zahtevOd ? (
             <>
               <StanjeNaSpisku od={zahtevOd} />
@@ -68,7 +68,9 @@ export default function TvojaTriKoraka({
             </>
           ) : (
             <>
-              <p className="text-sm text-kolo-text">{t("korak_upoznavanje_opis")}</p>
+              <p className="text-sm text-kolo-text">
+                {pozivnicaCeka ? tp("ceka_kratko", { pseudonim: pozivnicaCeka }) : t("korak_upoznavanje_opis")}
+              </p>
               <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2">
                 <Link
                   href="/kontaktiraj-nas"

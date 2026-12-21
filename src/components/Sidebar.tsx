@@ -10,6 +10,9 @@ import JezikSvitcer from "@/components/JezikSvitcer";
 import { useMe } from "@/hooks/useMe";
 import { STRANICE_DELA } from "@/lib/drzava-pravila";
 
+/** „Korisnici" u Zajednici: spisak na strani „KOLO u brojkama" (123). */
+const HREF_KORISNICI = "/sistem?sekcija=clanovi";
+
 interface DnevniBrojevi {
   pocetna: number;
   novcanik: number;
@@ -28,8 +31,6 @@ interface SidebarProps {
   isAdmin: boolean;
   jeNadzornik?: boolean; // čuvar Kola ili osnivač (`mozeNadzor`) — vidi link „Nadzor"
   brojZaNadzor?: number; // badge na sidebar-u
-  /** Maloletni korisnik (Modul Deca) — dobija sopstvenu, kraću navigaciju. */
-  maloletan?: boolean;
   /** Ima upisano ZRNO (i zamrznuto): korisniku se ZRNO tada ne sklanja iz menija. */
   imaZrno?: boolean;
   mobileOpen?: boolean;
@@ -87,13 +88,11 @@ function NavIkona({ href, mali }: { href: string; mali?: boolean }) {
     // se ne meša ni sa jednim od ta dva.
     case "/nabavke":
       return <svg {...p}><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2" /><path d="M15 18H9" /><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.62l-3.48-4.35A1 1 0 0 0 17.52 8H14" /><circle cx="7" cy="18" r="2" /><circle cx="17" cy="18" r="2" /></svg>;
-    // Škola — zgrada sa zastavicom, ne diplomska kapa: kapa čita kao fakultet,
-    // a pregled po školama obuhvata osnovne i srednje.
-    case "/skole":
-      return <svg {...p}><path d="m4 6 7.11-3.55a2 2 0 0 1 1.78 0L20 6" /><path d="M6 5v17" /><path d="M18 5v17" /><path d="m18 10 3.45 1.72a1 1 0 0 1 .55.9V20a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-7.38a1 1 0 0 1 .55-.9L6 10" /><circle cx="12" cy="9" r="2" /><path d="M14 22v-4a2 2 0 1 0-4 0v4" /></svg>;
     // Kontaktiraj nas — slušalica: zahtev da te neko od članova pozove.
     case "/kontaktiraj-nas":
       return <svg {...p}><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92Z" /></svg>;
+    case HREF_KORISNICI:
+      return <svg {...p}><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><path d="M22 21v-2a4 4 0 0 0-3-3.87" /><path d="M16 3.13a4 4 0 0 1 0 7.75" /></svg>;
     case "/verifikacija":
       return <svg {...p}><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z" /><path d="m9 12 2 2 4-4" /></svg>;
     case "/zrno":
@@ -116,11 +115,6 @@ function NavIkona({ href, mali }: { href: string; mali?: boolean }) {
       return <svg {...p}><rect x="3" y="7" width="18" height="13" rx="2" /><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" /><path d="M3 13h18" /></svg>;
     case "/postani-pokrovitelj":
       return <svg {...p}><circle cx="12" cy="8" r="6" /><path d="M15.5 13.5 17 22l-5-3-5 3 1.5-8.5" /></svg>;
-    case "/prijatelji":
-      return <svg {...p}><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><path d="M22 21v-2a4 4 0 0 0-3-3.87" /><path d="M16 3.13a4 4 0 0 1 0 7.75" /></svg>;
-    // Kutija sa zvezdicom — želja, ne glasačka kutija (deca ne upravljaju sistemom).
-    case "/kutija-zelja":
-      return <svg {...p}><path d="M3 10h18v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1Z" /><path d="M2 7h20v3H2Z" /><path d="m12 2 1.2 2.4 2.6.4-1.9 1.8.5 2.6L12 8l-2.4 1.2.5-2.6-1.9-1.8 2.6-.4Z" /></svg>;
     // Tim Kola — tri spojene ruke u krugu: zajednica koja radi zajedno, ne radno mesto.
     case "/tim-kola":
       return <svg {...p}><circle cx="12" cy="5" r="2" /><circle cx="5" cy="17" r="2" /><circle cx="19" cy="17" r="2" /><path d="M10.3 6.3 6.5 15.3" /><path d="m13.7 6.3 3.8 9" /><path d="M7 17h10" /></svg>;
@@ -237,8 +231,6 @@ function SidebarContent({
   isAdmin,
   jeNadzornik,
   brojZaNadzor,
-  maloletan,
-  imaZrno,
   onLinkClick,
   dnevniBrojevi,
 }: {
@@ -246,7 +238,6 @@ function SidebarContent({
   isAdmin: boolean;
   jeNadzornik?: boolean;
   brojZaNadzor?: number;
-  maloletan?: boolean;
   imaZrno?: boolean;
   onLinkClick?: () => void;
   dnevniBrojevi?: DnevniBrojevi | null;
@@ -267,8 +258,9 @@ function SidebarContent({
     "/pijaca": dnevniBrojevi.pijaca,
     "/admin": dnevniBrojevi.adminCekanje,
   } : {};
+  // Nadzor je blok na strani Poznanstva (136), pa broj predmeta stoji uz tu stavku.
   if (jeNadzornik && brojZaNadzor && brojZaNadzor > 0) {
-    badge["/nadzor"] = brojZaNadzor;
+    badge["/verifikacija"] = (badge["/verifikacija"] ?? 0) + brojZaNadzor;
   }
   // Crveni krug — zakasneli pozivi sa spiska (Potvrde za člana Kola, Admin za admina).
   const hitno: Record<string, number> = {
@@ -278,102 +270,43 @@ function SidebarContent({
 
   type Grupa = { label?: string; padajuca?: "zajednica" | "zajednicko_dobro"; links: Stavka[] };
 
-  // Korisnik (nije u Kolu) dobija KRAĆI meni (odluka vlasnika 29.11.2026; ranije
-  // „isti kostur, zaključane stavke vidljive" iz 22.10.2026 time prestaje): bez
-  // ZRNA, zadruga i cele grupe „Zajedničko dobro" (Zadaci, Nabavke, Programi) —
-  // složene stvari se otvaraju tek kad uđe u Kolo. Vaučeri su mu OTVORENI za
-  // pregled: stranica sama kaže da vaučer uzima ko je u Kolu, a uzimanje odbija ruta.
-  // Pravo pristupa i dalje sprovodi server; meni je samo putokaz.
-  // Gostu Kola su sve stavke otvorene (dokaz stvarnosti čl. 6 st. 1).
+  // Meni po odlukama vlasnika od 20.12.2026 (stavke 118–125 i 133–136; ista pravila za sve):
+  //  - Početna nije u meniju: na nju vodi logo (118).
+  //  - Prva grupa bez naslova: Pijaca pa POEN (125); vaučeri su treća kartica Pijace (119).
+  //  - Zajednica (padajuća): Korisnici (samo onome ko je u Kolu, 123), Mapa, Gazdinstva,
+  //    Firme i „Brojke" na kraju (122, 133). Grupe „Razmena" i „Poverenje" nemaju naslov (120).
+  //  - Kandidat: „Uđi u Kolo" i „Želim da me neko nazove"; ko je u Kolu: Poznanstva i
+  //    „Uđi u Tim" / „Tim Kola" (135).
+  //  - „Podrži KOLO" i delovi koji nisu počeli nisu u meniju (124, Z1; `pocetak-delova-pravila.ts`).
+  //  - Nadzor nije stavka nego blok na strani Poznanstva (136); broj predmeta stoji uz Poznanstva.
+  // Pravo pristupa sprovodi server; meni je samo putokaz.
   const korisnik = !verified;
 
   // Zadružni admin (U2) dobija isti link; `/admin` ga vodi na ekran njegove zadruge.
   const adminGrupa: Grupa[] = isAdmin ? [{ links: [{ href: "/admin", label: t("admin") }] }] : [];
 
-  // Redosled grupa je isti za korisnika i za člana; korisniku samo nedostaju
-  // stavke koje mu se otvaraju ulaskom u Kolo (gore).
-  //  - Sistem: samostalna stavka odmah ispod Početne — pregled se gleda često.
-  //  - Razmena: POEN, Pijaca, Vaučeri — ono što se radi svaki dan.
-  //  - Zajednica (padajuća): oni koji su postali deo Kola i zajednice — gazdinstva,
-  //    firme, zadruge — i mapa koja ih pokazuje. Škole su ovde bile do 29.11.2026:
-  //    odraslom su bile slepa ulica (broje se samo deca Kola), pa stoje u dečjem
-  //    meniju i roditelju u „Mojoj deci" na profilu. Nije geografska
-  //    celina: tu se prikazuje i ono što je van mesta korisnika (odluka vlasnika
-  //    24.10.2026).
-  //  - Podrži KOLO: odmah ispod Zajednice; JEDNA stavka; na stranici se bira lično (donacija) ili kao
-  //    firma, udruženje ili registrovano gazdinstvo (pokroviteljstvo u novcu ili u
-  //    dobrima).
-  //  - Poverenje: put kroz Kolo — Potvrde, Nadzor (čuvari), ZRNO (zapis iz koga, aktiviranog, čuvar Kola glasa).
-  //    ZRNO stoji uz čuvanje, ne uz dobra i sredstva (ZRNO nije ulaganje, čl. 27).
-  //  - Zajedničko dobro (padajuća): ono što zajednica radi za sebe — Zadaci, Nabavke,
-  //    Programi.
-  //  - „Nadzor" vidi samo čuvar Kola (`jeNadzornik`, dokaz čl. 23).
-  const grupe: Grupa[] = maloletan
-    ? // Modul Deca — navigacija je KRAĆA VERZIJA, ne filtrirana. Filtrirana bi pri
-      // svakoj budućoj izmeni tiho propuštala nove stavke detetu. Potvrde, ZRNO,
-      // Doprinos, Programi i Donacije se ne prikazuju jer maloletni korisnik nijedno
-      // od toga ne može (deca čl. 29), a Početna nosi Pričaonicu — sobu punoletnih.
-      [
+  const grupe: Grupa[] = [
         { links: [
-          { href: "/pocetna", label: t("pocetna") },
           { href: "/pijaca", label: t("pijaca") },
           { href: "/novcanik", label: t("novcanik") },
-          // Dečja zamena za „Potvrde": dete nikoga ne potvrđuje (deca čl. 29 st. 2), pa mu
-          // na tom mestu stoje prijatelji.
-          { href: "/prijatelji", label: t("prijatelji") },
-          // Ranglista škola: detetu je to razlog da dovede druga, pa stavka stoji
-          // uz prijatelje, a ne u nekoj dubljoj grupi.
-          { href: "/skole", label: t("skole") },
-          // Kutija želja: dete predlaže i podržava predloge za dečji prostor.
-          { href: "/kutija-zelja", label: t("kutija_zelja") },
-        ] },
-      ]
-    : [
-        { links: [
-          { href: "/pocetna", label: t("pocetna") },
-          { href: "/sistem", label: t("sistem") },
-        ] },
-        { label: t("grupa_razmena"), links: [
-          { href: "/novcanik", label: t("novcanik") },
-          { href: "/pijaca", label: t("pijaca") },
-          { href: "/vauceri", label: t("vauceri") },
         ] },
         { label: t("grupa_zajednica"), padajuca: "zajednica", links: [
+          ...(korisnik ? [] : [{ href: HREF_KORISNICI, label: t("korisnici") }]),
           { href: "/mapa", label: t("mapa") },
           { href: "/gazdinstva", label: t("gazdinstva") },
           { href: "/firme", label: t("firme") },
-          // Zadruge su po lokalitetima (Pravilnik čl. 50, `docs/zadruge-model.md`).
-          ...(korisnik ? [] : [{ href: "/zadruge", label: t("zadruge") }]),
+          { href: "/sistem", label: t("sistem") },
         ] },
-        // Prijavljeni ostaje u aplikaciji: „Podrži KOLO" vodi na Donacije, ne na javnu
-        // stranicu bez menija (odluka vlasnika 05.12.2026).
-        { links: [{ href: "/donacije", label: t("podrzi") }] },
-        // Korisniku su u „Poverenju" dva puta: Potvrde („Moj kod") i „Želim da me
-        // neko nazove" — ulaz na spisak za poziv (dokaz stvarnosti čl. 8, set 4.8.2).
-        { label: t("grupa_poverenje"), links: [
-          // Korisniku ista stranica nosi ime „Ulazak u Kolo" (29.11.2026, model „Nalog →
-          // Upoznavanje → U Kolu"); ostalima ostaje „Potvrde". Ruta se ne menja (pravilo 12).
-          { href: "/verifikacija", label: korisnik ? t("verifikacija_korisnik") : t("verifikacija") },
-          ...(korisnik ? [{ href: "/kontaktiraj-nas", label: t("kontaktiraj_nas") }] : []),
-          // Bivši čuvar kome je ZRNO zamrznuto (Pravilnik čl. 29 st. 1) postaje korisnik,
-          // ali svoje ZRNO i dalje vidi u meniju (odluka vlasnika 29.11.2026). Grupu
-          // „Zajedničko dobro" korisnik ne vidi, pa mu ZRNO ostaje ovde.
-          ...(korisnik && imaZrno ? [{ href: "/zrno", label: t("zrno") }] : []),
-        ] },
-        ...(korisnik
-          ? []
-          : [{ label: t("grupa_zajednicko_dobro"), padajuca: "zajednicko_dobro" as const, links: [
-              // Redosled po odluci vlasnika 02.12.2026: Tim, Zadaci, Programi, Nabavke, Nadzor, ZRNO.
-              // Tim Kola (operativni čl. 26–31); u meniju samo „Tim".
-              { href: "/tim-kola", label: t("tim_kola") },
-              { href: "/doprinos-oglasi", label: t("doprinos") },
-              { href: "/programi", label: t("programi") },
-              // Registar predloga radi i pre ijedne nabavke — on je mapa rupa u
-              // zajednici (Pravilnik o projektima i kolektivnim nabavkama čl. 10).
-              { href: "/nabavke", label: t("nabavke") },
-              ...(jeNadzornik ? [{ href: "/nadzor", label: t("nadzor") }] : []),
-              ...(korisnik && !imaZrno ? [] : [{ href: "/zrno", label: t("zrno") }]),
-            ] }]),
+        { links: korisnik
+          ? [
+              // Korisniku ista stranica nosi ime „Uđi u Kolo" (121); ruta se ne menja (pravilo 12).
+              { href: "/verifikacija", label: t("verifikacija_korisnik") },
+              { href: "/kontaktiraj-nas", label: t("kontaktiraj_nas") },
+            ]
+          : [
+              { href: "/verifikacija", label: t("verifikacija") },
+              { href: "/tim-kola", label: me?.uTimu ? t("tim_kola") : t("tim_udji") },
+            ] },
         ...adminGrupa,
       ];
 
@@ -449,7 +382,7 @@ function SidebarContent({
   );
 }
 
-export default function Sidebar({ verified, isAdmin, jeNadzornik, brojZaNadzor, maloletan, imaZrno, mobileOpen, onMobileClose, dnevniBrojevi }: SidebarProps) {
+export default function Sidebar({ verified, isAdmin, jeNadzornik, brojZaNadzor, imaZrno, mobileOpen, onMobileClose, dnevniBrojevi }: SidebarProps) {
   // Zatvori drawer pri promeni rute
   const pathname = usePathname();
   useEffect(() => {
@@ -470,7 +403,7 @@ export default function Sidebar({ verified, isAdmin, jeNadzornik, brojZaNadzor, 
     <>
       {/* Desktop sidebar */}
       <aside className="hidden md:flex w-64 shrink-0 bg-kolo-green-900 flex-col relative self-start sticky top-0 h-[calc(100dvh-4rem)] before:absolute before:top-0 before:bottom-0 before:right-full before:w-screen before:bg-kolo-green-900 before:content-['']">
-        <SidebarContent verified={verified} isAdmin={isAdmin} jeNadzornik={jeNadzornik} brojZaNadzor={brojZaNadzor} maloletan={maloletan} imaZrno={imaZrno} dnevniBrojevi={dnevniBrojevi} />
+        <SidebarContent verified={verified} isAdmin={isAdmin} jeNadzornik={jeNadzornik} brojZaNadzor={brojZaNadzor} imaZrno={imaZrno} dnevniBrojevi={dnevniBrojevi} />
       </aside>
 
       {/* Mobile drawer overlay */}
@@ -498,7 +431,7 @@ export default function Sidebar({ verified, isAdmin, jeNadzornik, brojZaNadzor, 
           <Logo tema="tamna" velicina="md" />
           <JezikSvitcer poravnaj="levo" />
         </div>
-        <SidebarContent verified={verified} isAdmin={isAdmin} jeNadzornik={jeNadzornik} brojZaNadzor={brojZaNadzor} maloletan={maloletan} imaZrno={imaZrno} onLinkClick={onMobileClose} dnevniBrojevi={dnevniBrojevi} />
+        <SidebarContent verified={verified} isAdmin={isAdmin} jeNadzornik={jeNadzornik} brojZaNadzor={brojZaNadzor} imaZrno={imaZrno} onLinkClick={onMobileClose} dnevniBrojevi={dnevniBrojevi} />
       </aside>
     </>
   );

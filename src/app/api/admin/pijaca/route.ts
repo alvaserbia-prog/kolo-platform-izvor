@@ -23,7 +23,7 @@ const STRANA = 40;
 export async function GET(req: NextRequest) {
   const session = await getServerSession(authOptions);
   if (!session || !jeAdmin(session.user))
-    return await greska("Pristup odbijen.", 403);
+    return await greska("Nemaš pristup ovome.", 403);
 
   const { searchParams } = req.nextUrl;
   const prikaz = searchParams.get("prikaz") ?? "prijavljeni";

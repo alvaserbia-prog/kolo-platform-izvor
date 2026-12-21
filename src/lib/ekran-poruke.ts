@@ -9,7 +9,7 @@
  */
 
 /** Isti spisak kao `src/i18n/routing.ts` — kad se tamo doda jezik, dodati i ovde. */
-export type EkranJezik = "sr" | "sr-Cyrl" | "en" | "ru" | "hr" | "hu";
+export type EkranJezik = "sr" | "sr-Cyrl" | "en" | "ru" | "hr" | "hu" | "bs" | "sk";
 
 export type EkranTekst = {
   oznaka: string;
@@ -80,6 +80,22 @@ export const PAD_SISTEMA: Skup = {
     dugme: "Próbáld újra",
     pocetna: "A főoldalra",
   },
+  bs: {
+    oznaka: "Greška",
+    naslov: "Nešto nije u redu",
+    telo: "Došlo je do greške i ovaj dio trenutno nije dostupan.",
+    dopuna: "Pogledaj ponovo malo kasnije. Tvoji zapisi su sigurni.",
+    dugme: "Pokušaj ponovo",
+    pocetna: "Na početnu",
+  },
+  sk: {
+    oznaka: "Chyba",
+    naslov: "Niečo nie je v poriadku",
+    telo: "Nastala chyba a táto časť je momentálne nedostupná.",
+    dopuna: "Pozri sa sem znova o chvíľu. Tvoje záznamy sú v bezpečí.",
+    dugme: "Skúsiť znova",
+    pocetna: "Na úvodnú stránku",
+  },
 };
 
 /**
@@ -138,6 +154,22 @@ export const ODRZAVANJE: Skup = {
     dugme: "",
     pocetna: "A főoldalra",
   },
+  bs: {
+    oznaka: "Radovi u toku",
+    naslov: "Radovi na sistemu su u toku",
+    telo: "Trenutno radimo na implementaciji i unapređenju KOLO sistema, pa platforma nakratko nije dostupna.",
+    dopuna: "Pogledaj ponovo malo kasnije. Tvoji zapisi su sigurni.",
+    dugme: "",
+    pocetna: "Na početnu",
+  },
+  sk: {
+    oznaka: "Prebiehajú práce",
+    naslov: "Na systéme prebiehajú práce",
+    telo: "Práve zavádzame a vylepšujeme systém KOLO, preto je platforma nakrátko nedostupná.",
+    dopuna: "Pozri sa sem znova o chvíľu. Tvoje záznamy sú v bezpečí.",
+    dugme: "",
+    pocetna: "Na úvodnú stránku",
+  },
 };
 
 /** 404 — stranica ne postoji. Nije pad sistema, pa i poruka mora da bude druga. */
@@ -146,7 +178,7 @@ export const NEMA_STRANICE: Skup = {
     oznaka: "Greška 404",
     naslov: "Ova stranica ne postoji",
     telo: "Adresa je možda promenjena.",
-    dopuna: "Sistem radi normalno — vrati se na početnu i nastavi odatle.",
+    dopuna: "Sistem radi normalno. Vrati se na početnu i nastavi odatle.",
     dugme: "",
     pocetna: "Na početnu",
   },
@@ -154,7 +186,7 @@ export const NEMA_STRANICE: Skup = {
     oznaka: "Грешка 404",
     naslov: "Ова страница не постоји",
     telo: "Адреса је можда промењена.",
-    dopuna: "Систем ради нормално — врати се на почетну и настави одатле.",
+    dopuna: "Систем ради нормално. Врати се на почетну и настави одатле.",
     dugme: "",
     pocetna: "На почетну",
   },
@@ -162,7 +194,7 @@ export const NEMA_STRANICE: Skup = {
     oznaka: "Error 404",
     naslov: "This page does not exist",
     telo: "The address may have changed.",
-    dopuna: "The system is running normally — go back to the home page and continue from there.",
+    dopuna: "The system is running normally. Go back to the home page and continue from there.",
     dugme: "",
     pocetna: "Home page",
   },
@@ -170,7 +202,7 @@ export const NEMA_STRANICE: Skup = {
     oznaka: "Ошибка 404",
     naslov: "Этой страницы не существует",
     telo: "Возможно, адрес изменился.",
-    dopuna: "Система работает нормально — вернись на главную и продолжи оттуда.",
+    dopuna: "Система работает нормально. Вернись на главную и продолжи оттуда.",
     dugme: "",
     pocetna: "На главную",
   },
@@ -178,7 +210,7 @@ export const NEMA_STRANICE: Skup = {
     oznaka: "Pogreška 404",
     naslov: "Ova stranica ne postoji",
     telo: "Adresa je možda promijenjena.",
-    dopuna: "Sustav radi normalno — vrati se na početnu i nastavi odatle.",
+    dopuna: "Sustav radi normalno. Vrati se na početnu i nastavi odatle.",
     dugme: "",
     pocetna: "Na početnu",
   },
@@ -186,13 +218,29 @@ export const NEMA_STRANICE: Skup = {
     oznaka: "404-es hiba",
     naslov: "Ez az oldal nem létezik",
     telo: "Lehet, hogy a cím megváltozott.",
-    dopuna: "A rendszer rendben működik — térj vissza a főoldalra, és onnan folytasd.",
+    dopuna: "A rendszer rendben működik. Térj vissza a főoldalra, és onnan folytasd.",
     dugme: "",
     pocetna: "A főoldalra",
   },
+  bs: {
+    oznaka: "Greška 404",
+    naslov: "Ova stranica ne postoji",
+    telo: "Adresa je možda promijenjena.",
+    dopuna: "Sistem radi normalno. Vrati se na početnu i nastavi odatle.",
+    dugme: "",
+    pocetna: "Na početnu",
+  },
+  sk: {
+    oznaka: "Chyba 404",
+    naslov: "Táto stránka neexistuje",
+    telo: "Adresa sa možno zmenila.",
+    dopuna: "Systém funguje normálne. Vráť sa na úvodnú stránku a pokračuj odtiaľ.",
+    dugme: "",
+    pocetna: "Na úvodnú stránku",
+  },
 };
 
-export const JEZICI: EkranJezik[] = ["sr", "sr-Cyrl", "en", "ru", "hr", "hu"];
+export const JEZICI: EkranJezik[] = ["sr", "sr-Cyrl", "en", "ru", "hr", "hu", "bs", "sk"];
 
 export function normalizujJezik(vrednost: string | undefined | null): EkranJezik {
   return JEZICI.includes(vrednost as EkranJezik) ? (vrednost as EkranJezik) : "sr";
@@ -216,5 +264,7 @@ export function htmlLang(jezik: EkranJezik): string {
   if (jezik === "ru") return "ru";
   if (jezik === "hr") return "hr";
   if (jezik === "hu") return "hu";
+  if (jezik === "bs") return "bs";
+  if (jezik === "sk") return "sk";
   return "sr";
 }

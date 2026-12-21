@@ -6,6 +6,7 @@ import { proveriDeoSistema } from "@/lib/protokol/drzava";
 import { posaljiAdminAlert } from "@/lib/adminAlert";
 import { imaFunkcionalniPristup } from "@/lib/protokol/pristup";
 import { OperativniGreska, podnesiPrijavu } from "@/lib/protokol/operativni-postupak";
+import { proveriDaJeDeoPoceo } from "@/lib/protokol/pocetak-delova";
 
 /**
  * POST /api/doprinos-oglasi/[id]/prijavi — prijava učesnika za izvršenje zadatka
@@ -19,13 +20,16 @@ export async function POST(
   { params }: { params: Promise<{ id: string }> }
 ) {
   const session = await getServerSession(authOptions);
-  if (!session) return await greska("Nije autorizovano.", 401);
+  if (!session) return await greska("Nisi prijavljen. Prijavi se ponovo.", 401);
+  // Deo koji još nije počeo (Z1): radnju odbija server.
+  const nijePoceo = await proveriDaJeDeoPoceo("ZADACI");
+  if (nijePoceo) return nijePoceo;
   // Pravilnik čl. 53 st. 4: deo sistema koji licima van Srbije nije otvoren odbija server.
   const zatvoreno = await proveriDeoSistema(session.user.id, "OPERATIVNI");
   if (zatvoreno) return zatvoreno;
-  if (!session.user.verified) return await greska("Potrebna je verifikacija.", 403);
+  if (!session.user.verified) return await greska("Na zadatak se prijavljuje ko je u Kolu.", 403);
   if (!(await imaFunkcionalniPristup(session.user.id)))
-    return await greska("Potrebno je da te neko potvrdi u lancu potvrda.", 403);
+    return await greska("Na zadatak se prijavljuje ko je u Kolu.", 403);
 
   const { id } = await params;
   const body = await req.json().catch(() => ({}));

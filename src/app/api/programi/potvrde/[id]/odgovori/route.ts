@@ -20,7 +20,7 @@ export async function POST(
   { params }: { params: Promise<{ id: string }> }
 ) {
   const session = await getServerSession(authOptions);
-  if (!session) return await greska("Nije prijavljen.", 401);
+  if (!session) return await greska("Nisi prijavljen. Prijavi se ponovo.", 401);
 
   const { id } = await params;
   const body = await req.json().catch(() => ({}));
@@ -28,7 +28,7 @@ export async function POST(
   const obrazlozenje = typeof body.obrazlozenje === "string" ? body.obrazlozenje.trim() : "";
 
   if (!potvrdi && obrazlozenje.length === 0)
-    return await greska("Odbijanje zahteva obrazloženje.", 400);
+    return await greska("Napiši zašto ne možeš da potvrdiš.", 400);
 
   const potvrda = await prisma.programPotvrda.findUnique({
     where: { id },
@@ -38,9 +38,9 @@ export async function POST(
   });
   if (!potvrda) return await greska("Zahtev nije pronađen.", 404);
   if (potvrda.verifikatorId !== session.user.id)
-    return await greska("Pristup odbijen.", 403);
+    return await greska("Nemaš pristup ovome.", 403);
   if (potvrda.status !== "CEKA")
-    return await greska("Već ste odgovorili na ovaj zahtev.", 400);
+    return await greska("Već si odgovorio na ovaj zahtev.", 400);
   if (potvrda.enrollment.status !== "PENDING")
     return await greska("Prijava više nije na čekanju.", 400);
   // Ispunjenost uslova potvrđuje ČLAN KOLA, odnosno osnivač (programi čl. 5 st. 1–2;
@@ -74,7 +74,7 @@ export async function POST(
   // uneti podaci ionako otvoreni samo superadminu.
       void posaljiAdminAlert(
         "Prijava spremna za odobravanje",
-        `Verifikator je potvrdio — prijava čeka odluku Fondacije.\nDetalji su u admin panelu.`
+        `Uslov je potvrdio član Kola, pa prijava čeka odluku Fondacije.\nDetalji su u admin panelu.`
       );
       await obavesti(potvrda.enrollment.userId, {
         tip: "info",
@@ -107,7 +107,7 @@ export async function POST(
   // više nema, pa ni njihovi zahtevi nemaju svrhu. Vidi `okoncajPrijavu`.
   await okoncajPrijavu(potvrda.enrollment.id, {
     status: "REJECTED",
-    razlog: `Verifikator nije potvrdio ispunjenost uslova: ${obrazlozenje}`,
+    razlog: `Član Kola nije potvrdio da ispunjavaš uslov: ${obrazlozenje}`,
   });
 
   await obavesti(potvrda.enrollment.userId, {

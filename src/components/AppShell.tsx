@@ -13,6 +13,8 @@ import { useSkrolPamcenje } from "@/hooks/useSkrolPamcenje";
 import { useTranslations } from "next-intl";
 import DeoNijeOtvoren from "./DeoNijeOtvoren";
 import { deoStranice } from "@/lib/drzava-pravila";
+import { nepocetDeoStranice } from "@/lib/pocetak-delova-pravila";
+import DeoNijePoceo from "@/components/DeoNijePoceo";
 
 interface AppShellProps {
   verified: boolean;
@@ -43,9 +45,12 @@ export default function AppShell({ verified, isAdmin, jeNadzornik, children }: A
   // sadržaja stoji napomena. Ovo je samo objašnjenje — radnju odbija server.
   const deoOveStranice = deoStranice(pathname);
   const deoNijeOtvoren = deoOveStranice !== null && (me?.zatvoreniDelovi ?? []).includes(deoOveStranice);
+  // Deo koji još nije počeo (Z1): strana ispisuje jednu rečenicu umesto sadržaja. Admin
+  // vidi stranu kakva jeste, da deo može da pripremi i proveri pre otvaranja.
+  const nepocetDeo = isAdmin ? null : nepocetDeoStranice(pathname);
   const brojZaNadzor = me?.nadzorBroj ?? 0;
 
-  // Gejt za pristanak na nove akte (Uslovi čl. 43, Politika čl. 47).
+  // Gejt za pristanak na nove akte (Uslovi čl. 43, Politika čl. 42).
   //
   // 🔴 Prekrivač, NE preusmeravanje (izmena 11.08.2026). Ranije je gejt na svaku
   // promenu rute radio `router.replace("/politika-prihvati")`. Dve posledice, obe
@@ -122,7 +127,6 @@ export default function AppShell({ verified, isAdmin, jeNadzornik, children }: A
           brojZaNadzor={brojZaNadzor}
           mobileOpen={mobileOpen}
           onMobileClose={() => setMobileOpen(false)}
-          maloletan={me?.maloletan ?? false}
           imaZrno={me?.imaZrno ?? false}
           dnevniBrojevi={dnevniBrojevi}
         />
@@ -132,8 +136,14 @@ export default function AppShell({ verified, isAdmin, jeNadzornik, children }: A
                 (64rem), a uska stoji uz levu ivicu okvira, pa se ivica sadržaja ne
                 pomera pri prelazu između stranica. Admin radi sa tabelama i nema okvir. */}
             <div className={pathname.startsWith("/admin") ? "" : "mx-auto w-full max-w-siroka"}>
-              {deoNijeOtvoren && <DeoNijeOtvoren drzava={me?.drzava} />}
-              {children}
+              {nepocetDeo ? (
+                <DeoNijePoceo deo={nepocetDeo} />
+              ) : (
+                <>
+                  {deoNijeOtvoren && <DeoNijeOtvoren drzava={me?.drzava} />}
+                  {children}
+                </>
+              )}
             </div>
           </div>
           <AppFooter />

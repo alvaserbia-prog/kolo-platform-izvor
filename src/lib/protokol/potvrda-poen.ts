@@ -108,17 +108,11 @@ async function podaciZaUpis(vezaId: string) {
 /**
  * Pokušava da upiše POEN za JEDNU potvrdu.
  *
- * `bezUslova` se koristi ISKLJUČIVO za potvrde koje roditelji daju detetu na 18.
- * rođendan (Pravilnik o učešću dece čl. 35 st. 4). Razlog je konkretan: istog dana se
- * detetu poništava POEN evidentiran po prijateljstvima, često u minus — ako bi i te
- * potvrde čekale prvi oglas, rođendan bi se sveo na čist minus bez ijedne protivteže.
- * Ne otvarati ga ničemu drugom.
- *
  * Ne baca: potvrda je već upisana u trenutku poziva i ne sme da padne zbog ovog kanala.
  */
 export async function probajUpisatiPotvrdu(
   vezaId: string,
-  opcije?: { bezUslova?: boolean; trag?: TragUcesca },
+  opcije?: { trag?: TragUcesca },
 ): Promise<{ upisano: boolean; uslov: UslovPotvrde | null }> {
   try {
     const veza = await podaciZaUpis(vezaId);
@@ -133,8 +127,8 @@ export async function probajUpisatiPotvrdu(
     }
 
     const trag = opcije?.trag ?? (await dohvatiTragUcesca(veza.verifikovani.id));
-    const uslov = opcije?.bezUslova ? null : uslovPotvrde(trag);
-    if (!opcije?.bezUslova && !uslov) return { upisano: false, uslov: null };
+    const uslov = uslovPotvrde(trag);
+    if (!uslov) return { upisano: false, uslov: null };
 
     // Prvo REZERVIŠI prelaz (uslovan update nad statusom), pa tek onda emituj. Ako dva
     // okidača stignu istovremeno (odobren oglas i potvrđena donacija u istoj sekundi),
@@ -144,7 +138,7 @@ export async function probajUpisatiPotvrdu(
       data: {
         poenStatus: PotvrdaPoenStatus.EVIDENTIRAN,
         poenEvidentiranAt: new Date(),
-        poenUslov: uslov ? (uslov as PotvrdaPoenUslov) : null,
+        poenUslov: uslov as PotvrdaPoenUslov,
       },
     });
     if (rezervisano.count !== 1) return { upisano: false, uslov: null };
@@ -215,7 +209,7 @@ export async function probajUpisatiPotvrdu(
       veza.verifikovani.id,
       "POTVRDA_POEN_UPISAN",
       veza.verifikator.id,
-      `${POEN_VERIFIKATOR}+${POEN_VERIFIKOVANI} POEN, uslov ${uslov ?? "BEZ_USLOVA"}`,
+      `${POEN_VERIFIKATOR}+${POEN_VERIFIKOVANI} POEN, uslov ${uslov}`,
     );
 
     await javiUpisan(veza, uslov);
@@ -329,7 +323,7 @@ export async function dohvatiZabelezenePotvrde(userId: string): Promise<{
  */
 async function javiUpisan(
   veza: NonNullable<Awaited<ReturnType<typeof podaciZaUpis>>>,
-  uslov: UslovPotvrde | null,
+  uslov: UslovPotvrde,
 ): Promise<void> {
   const iznosVerifikatora = POEN_VERIFIKATOR.toLocaleString("sr-RS");
   const iznosVerifikovanog = POEN_VERIFIKOVANI.toLocaleString("sr-RS");

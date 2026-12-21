@@ -3,10 +3,8 @@
  * u setu 5.0 čl. 14). ČISTA funkcija — bez Prisme, jer tekst prikazuje i stranica u
  * pretraživaču.
  *
- * Zašto ovaj dokument postoji: donacija je ugovor o poklonu, a ceo pravni
- * položaj sistema počiva na tome da je BEZ NAKNADE — da donator ničim ne
- * pribavlja POEN. Dok se to nigde ne izjavljuje između strana, tvrdnja živi
- * samo u pravilniku koji piše Fondacija; ugovorom je izjavljuje i sam donator.
+ * Donacija je ugovor o poklonu: dobrovoljna, bez naknade, ne vraća se, a Fondacija je
+ * upotrebljava samo za svoje ciljeve (donacije čl. 14 st. 2).
  *
  * 🔴 Tekst se SNIMA na zapis donacije (`DonationRecord.ugovorTekst`) i posle
  * toga se ne menja — isti razlog kao `donatorIme` i kalkulacija nabavke:
@@ -70,20 +68,20 @@ export function generisiUgovorODonaciji(p: UlazUgovoraODonaciji): string {
         ]
       : []),
     "",
-    "Član 2 — Odsustvo protivčinidbe",
-    "Donacija je bez naknade. Donator donacijom ne pribavlja nijedno dobro, ne stiče potraživanje prema Fondaciji, pravo na povraćaj donacije, pravo na otkup POEN-a niti neposredan uticaj u odlučivanju o pravilima sistema.",
+    // Donacije čl. 14 st. 2 posle kruga 4 i 5 doktrine u aktima (odluke vlasnika 19.12.2026):
+    // dobrovoljno, bez naknade, ne vraća se, namenska upotreba. Nabrajanje onoga što donator
+    // ne stiče i izjava „upis nije protivčinidba" su izašli. Zatečeni ugovori ostaju snimljeni.
+    "Član 2 — Bez naknade",
+    "Donacija je bez naknade. Donacija se ne vraća.",
     "Fondacija se donacijom ni na šta ne obavezuje prema Donatoru osim na namensku upotrebu iz člana 1.",
     "",
-    "Član 3 — Evidentiranje doprinosa",
-    "Doprinos koji se povodom donacije evidentira po pravilima KOLO sistema ne određuje se ovim ugovorom. Taj upis nije protivčinidba za donaciju i Donator na njega nema potraživanje.",
-    "",
-    "Član 4 — Javnost donacije",
+    "Član 3 — Javnost donacije",
     clan4,
     "",
-    "Član 5 — Poreske obaveze",
+    "Član 4 — Poreske obaveze",
     "Poreske obaveze koje eventualno proizlaze iz donacije svaka strana snosi u skladu sa važećim propisima.",
     "",
-    "Član 6 — Zaključenje",
+    "Član 5 — Zaključenje",
     "Ugovor je zaključen prihvatanjem donacije od strane Fondacije. Sačinjen je u elektronskom obliku i isporučuje se Donatoru kroz Platformu.",
     "",
     `Zapis donacije: ${p.zapisId}`,

@@ -19,6 +19,8 @@ import { profilHref } from "@/lib/profil-link";
 export default function Header({ onMenuOpen }: { onMenuOpen?: () => void }) {
   const { data: session } = useSession();
   const t = useTranslations("header");
+  const { data: me } = useMe();
+  const nemaPoena = (me?.balance ?? 0) === 0;
 
   return (
     <header className="shrink-0 bg-kolo-bg flex items-center justify-center sticky top-0 z-30 md:static">
@@ -64,11 +66,12 @@ export default function Header({ onMenuOpen }: { onMenuOpen?: () => void }) {
           <div className="flex items-center gap-3 md:gap-5 md:ml-[1cm]">
             {/* Na telefonu se ne prikazuje: ista radnja stoji krupno na kartici
                 POEN, a ovde je bila pilula visoka 26 px. */}
+            {/* Dok je stanje 0, prepis nema šta da ponudi, pa ovde stoji „Objavi oglas" (126). */}
             <Link
-              href="/novcanik"
+              href={nemaPoena ? "/pijaca/novi-oglas" : "/novcanik"}
               className="hidden md:inline-flex px-4 py-1.5 bg-kolo-green-600 hover:bg-kolo-green-500 text-white text-sm font-semibold rounded-kontrola border border-white/70 transition-colors whitespace-nowrap"
             >
-              {t("upisi_poen")}
+              {nemaPoena ? t("objavi_oglas") : t("upisi_poen")}
             </Link>
           </div>
         </div>
@@ -225,28 +228,15 @@ function ProfilMeni({ userId, pseudonim }: { userId: string; pseudonim: string }
                 <circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
               </svg>
             </button>
-            {/* Moje firme — prečica na Pokroviteljstvo (upisi pokrovitelja, donacije čl. 16).
-                Maloletni korisnik upis ne vrši (čl. 16 st. 1), pa mu se prečica ne nudi. */}
-            {!me?.maloletan && <button
+            {/* Moje firme — prečica na Pokroviteljstvo (upisi pokrovitelja, donacije čl. 16);
+                samo onome ko ima firmu (177). */}
+            {me?.imaFirmu && <button
               onClick={() => { setOpen(false); router.push("/postani-pokrovitelj"); }}
               className="w-full text-right px-4 py-2.5 text-sm text-kolo-text hover:bg-kolo-bg transition-colors flex items-center justify-end gap-3"
             >
               {t("moje_firme")}
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/>
-              </svg>
-            </button>}
-            {/* Moja deca — ulaz roditelja (paket F, F1-1, F10-1): kartica na profilu, gde
-                su deca, poziv deteta i dugmad za otvaranje i preuzimanje naloga. Stoji
-                svakom punoletnom, kao „Moje firme" — inače onaj ko tek hoće da doda
-                prvo dete nema kuda da uđe. */}
-            {me && !me.maloletan && <button
-              onClick={() => { setOpen(false); router.push("/profil#moja-deca"); }}
-              className="w-full text-right px-4 py-2.5 text-sm text-kolo-text hover:bg-kolo-bg transition-colors flex items-center justify-end gap-3"
-            >
-              {t("moja_deca")}
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
-                <circle cx="9" cy="7" r="3"/><circle cx="17" cy="9" r="2"/><path d="M3 20v-1a5 5 0 0 1 5-5h2a5 5 0 0 1 5 5v1"/><path d="M15 20v-1a3.5 3.5 0 0 1 6 0v1"/>
               </svg>
             </button>}
           </div>

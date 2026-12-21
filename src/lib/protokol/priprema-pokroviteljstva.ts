@@ -109,25 +109,24 @@ export async function pripremiPokroviteljstvo(
     : null;
   if (ulaz.postojeciUpisId && (!postojeci || postojeci.obrisanAt || postojeci.status !== "ODOBREN"))
     throw new PripremaGreska("Postojeći upis nije pronađen ili nije odobren.", 404);
-  if (postojeci && !ulaz.prijava) throw new PripremaGreska("Uz postojeći upis priprema se prijava — izaberi novac ili dobra.");
+  if (postojeci && !ulaz.prijava) throw new PripremaGreska("Uz postojeći upis priprema se prijava. Izaberi novac ili robu.");
 
   const unos = ulaz.korisnik.trim();
-  if (!postojeci && !unos) throw new PripremaGreska("Izaberi nalog lica iz upisa (pseudonim ili adresa elektronske pošte).");
+  if (!postojeci && !unos) throw new PripremaGreska("Izaberi nalog lica iz upisa (nadimak ili imejl).");
   const korisnik = await prisma.user.findFirst({
     where: postojeci
       ? { id: postojeci.vlasnikUserId }
       : unos.includes("@")
         ? { email: { equals: unos, mode: "insensitive" } }
         : gdePseudonim(unos.replace(/^@/, "")),
-    select: { id: true, email: true, maloletan: true, deaktiviranAt: true, status: true, verified: true },
+    select: { id: true, email: true, deaktiviranAt: true, status: true, verified: true },
   });
   if (!korisnik || korisnik.deaktiviranAt || korisnik.status !== "ACTIVE")
     throw new PripremaGreska("Nalog nije pronađen. Lice iz upisa mora prvo samo da otvori nalog.", 404);
-  if (korisnik.maloletan) throw new PripremaGreska("Upis pokrovitelja ne vrši maloletni korisnik.", 409);
   // 🔴 Lice koje priprema ne zastupa pokrovitelja i ne prihvata umesto njega (čl. 16 st. 6).
   if (korisnik.id === adminId)
     throw new PripremaGreska("Lice koje priprema upis ne može ga pripremiti za sopstveni nalog.", 409);
-  if (!korisnik.email) throw new PripremaGreska("Nalog nema adresu elektronske pošte.", 409);
+  if (!korisnik.email) throw new PripremaGreska("Nalog nema imejl.", 409);
 
   let podaciUpisa: Record<string, unknown> | null = null;
   let naziv: string;
@@ -410,7 +409,7 @@ export async function prihvatiPripremu(
     },
     data: { prihvatanjeAt: sada },
   });
-  if (preuzet.count !== 1) throw new PripremaGreska("Prihvatanje je već u toku ili je završeno — osveži stranicu.", 409);
+  if (preuzet.count !== 1) throw new PripremaGreska("Prihvatanje je već u toku ili je završeno. Osveži stranu.", 409);
 
   try {
     // Korak 1 — upis (samo kad se ne priprema prijava iz postojećeg upisa).
@@ -498,7 +497,7 @@ export async function odbijPripremu(id: string, userId: string) {
   if (r.prihvacenoAt) throw new PripremaGreska("Pripremljen upis je već prihvaćen.", 409);
   // Kad je upis već nastao u prekinutom prihvatanju, pripremljeno se ne briše — nastavlja se.
   const d = await prisma.pripremaPokroviteljstva.deleteMany({ where: { id, prihvacenoAt: null, upisId: null, prihvatanjeAt: null } });
-  if (d.count !== 1) throw new PripremaGreska("Prihvatanje je već počelo — pripremljeno se ne može odbiti.", 409);
+  if (d.count !== 1) throw new PripremaGreska("Prihvatanje je već počelo, pa pripremljeno ne može da se odbije.", 409);
   void posaljiAdminAlert("Pripremljen upis pokrovitelja je odbijen", "Lice iz upisa je odbilo pripremljen upis; obrisan je.");
 }
 

@@ -22,7 +22,7 @@ import {
  */
 export async function POST(req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
   const session = await getServerSession(authOptions);
-  if (!session) return await greska("Nije prijavljen.", 401);
+  if (!session) return await greska("Nisi prijavljen. Prijavi se ponovo.", 401);
   // Pravilnik čl. 53 st. 4: deo sistema koji licima van Srbije nije otvoren odbija server.
   const zatvoreno = await proveriDeoSistema(session.user.id, "POKROVITELJSTVO");
   if (zatvoreno) return zatvoreno;
@@ -33,7 +33,7 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
       await odbijPripremu(id, session.user.id);
       return NextResponse.json({ ok: true });
     }
-    if (body.akcija !== "prihvati") return await greska("Neispravan zahtev.", 400);
+    if (body.akcija !== "prihvati") return await greska("Zahtev nije ispravan. Pokušaj ponovo.", 400);
     const p = await pripremaZaKorisnika(id, session.user.id);
     if (!p) return await greska("Pripremljen upis nije pronađen.", 404);
     // Tekst potvrde o evidentiranju (čl. 17 st. 2–3) — sklopljen na serveru iz istog ključa

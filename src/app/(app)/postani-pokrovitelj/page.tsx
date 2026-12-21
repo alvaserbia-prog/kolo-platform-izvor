@@ -42,11 +42,12 @@ export default async function PokroviteljstvoPage() {
   ]);
   const zivi = upisi.filter((u) => !u.obrisanAt);
   const obrisani = upisi.filter((u) => u.obrisanAt);
-  // Maloletni korisnik upis ne vrši (čl. 16 st. 1). Potvrda stvarnosti nije uslov
-  // (set 4.8.0): novčano pokroviteljstvo i samo potvrđuje podnosioca (dokaz
-  // stvarnosti čl. 8 st. 1 t. 3); prijavu dobara kandidat Kola podnosi samo kao
-  // lice iz registra (čl. 28 st. 1, set 5.1.2).
-  const smeUpis = !session.user.maloletan;
+  // Dugme „Očitaj vaučer“ (425, Z14) vide samo oni koji očitavaju: ko vodi odobren upis
+  // i zaposleni koga je pokrovitelj odredio. Ovlašćenje i dalje proverava server.
+  const ocitava = zivi.some((u) => u.status === "ODOBREN") || davaoci.length > 0;
+  // Potvrda stvarnosti nije uslov za upis (set 4.8.0): novčano pokroviteljstvo i samo
+  // potvrđuje podnosioca (dokaz stvarnosti čl. 8 st. 1 t. 3); prijavu dobara kandidat
+  // Kola podnosi samo kao lice iz registra (čl. 28 st. 1, set 5.1.2).
 
   const STATUS: Record<string, string> = {
     NA_PROVERI: t("upis_status_na_proveri"),
@@ -57,6 +58,7 @@ export default async function PokroviteljstvoPage() {
   return (
     <Stranica>
       <NaslovStranice naslov={t("naslov")} opis={t("opis")} />
+      {ocitava && <ProveraVaucera samoDugme />}
       {/* Upis koji je pripremila Fondacija (donacije čl. 16 st. 6, set 5.1.2) čeka prihvatanje. */}
       {pripreme.length > 0 && (
         <Kartica as="section" className="space-y-2">
@@ -73,11 +75,9 @@ export default async function PokroviteljstvoPage() {
         </Kartica>
       )}
       {/* Prvo radnja (odluka vlasnika 02.11.2026): upis odmah ispod uvoda. */}
-      {smeUpis && (
-        <Link href="/postani-pokrovitelj/upis" className={klaseDugmeta()}>
-          {t("upis_dugme")}
-        </Link>
-      )}
+      <Link href="/postani-pokrovitelj/upis" className={klaseDugmeta()}>
+        {t("upis_dugme")}
+      </Link>
 
       <div className="grid gap-3 sm:grid-cols-2">
         <Kartica padding="sm">
@@ -97,7 +97,7 @@ export default async function PokroviteljstvoPage() {
 
       {/* Novčano pokroviteljstvo nikad nije zaključano; prijavu dobara korisnik koji nije u
           Kolu podnosi samo kao lice iz registra (donacije čl. 28 st. 1, set 5.1.2). */}
-      {!session.user.verified && !session.user.maloletan && (
+      {!session.user.verified && (
         <ZakljucanModul poruka={t("dobra_zakljucano")} />
       )}
 
@@ -105,7 +105,7 @@ export default async function PokroviteljstvoPage() {
         <NaslovSekcije>{t("moje_firme_naslov")}</NaslovSekcije>
         {zivi.length === 0 ? (
           <Kartica>
-            <p className="text-sm text-kolo-muted">{smeUpis ? t("moje_firme_prazno") : t("upis_samo_punoletni")}</p>
+            <p className="text-sm text-kolo-muted">{t("moje_firme_prazno")}</p>
           </Kartica>
         ) : (
           <ul className="grid gap-3 sm:grid-cols-2">
@@ -168,10 +168,8 @@ export default async function PokroviteljstvoPage() {
         <Link href="/pokrovitelji" className="inline-flex min-h-10 items-center font-medium text-kolo-green-700 hover:underline">{t("ranglista_link")}</Link>
       </p>
 
-      {/* Novčano pokroviteljstvo ide po nivou pokrovitelja, po tabeli iz čl. 8 nad zbirom
-          pokrovitelja; dobra 1,00, osim hrane (donacije čl. 22, set 5.0.8). Tabela
-          nivoa se ne prepisuje ovde — živi na ekranu Donacije i čita se iz pravila. */}
-      <p className="text-xs text-kolo-muted">{t("nivoi_napomena")}</p>
+      {/* Nivoa pokrovitelja više nema (odluka vlasnika 18.12.2026): za svaki dinar jedan
+          POEN, dobra 1,00, osim hrane (donacije čl. 22). To kaže „Šta dobija“ iznad. */}
     </Stranica>
   );
 }

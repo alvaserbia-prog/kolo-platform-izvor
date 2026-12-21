@@ -17,9 +17,9 @@ import { registarPredloga, sredstvaZaProjekte, pripremiNabavku, NabavkaGreska } 
  */
 export async function GET() {
   const session = await getServerSession(authOptions);
-  if (!session) return await greska("Nije prijavljen.", 401);
+  if (!session) return await greska("Nisi prijavljen. Prijavi se ponovo.", 401);
   const me = await prisma.user.findUnique({ where: { id: session.user.id }, select: { admin: true } });
-  if (!jeAdmin(me)) return await greska("Nemate ovlašćenje.", 403);
+  if (!jeAdmin(me)) return await greska("Nemaš pristup ovome.", 403);
 
   const [sredstva, registar, nabavke] = await Promise.all([
     sredstvaZaProjekte(),
@@ -67,13 +67,13 @@ export async function GET() {
 
 export async function POST(req: Request) {
   const session = await getServerSession(authOptions);
-  if (!session) return await greska("Nije prijavljen.", 401);
+  if (!session) return await greska("Nisi prijavljen. Prijavi se ponovo.", 401);
   const me = await prisma.user.findUnique({ where: { id: session.user.id }, select: { admin: true } });
-  if (!jeAdmin(me)) return await greska("Nemate ovlašćenje.", 403);
+  if (!jeAdmin(me)) return await greska("Nemaš pristup ovome.", 403);
 
   const body = await req.json().catch(() => ({}));
   const nazivId = typeof body.nazivId === "string" ? body.nazivId : "";
-  if (!nazivId) return await greska("Izaberite naziv dobra iz registra.", 400);
+  if (!nazivId) return await greska("Izaberi naziv dobra sa spiska.", 400);
 
   try {
     const n = await pripremiNabavku(nazivId, typeof body.predlogId === "string" ? body.predlogId : undefined);

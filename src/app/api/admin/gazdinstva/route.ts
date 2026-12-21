@@ -20,9 +20,9 @@ import { IZBOR_STATUSA, statusUcesnika } from "@/lib/protokol/status";
  */
 export async function GET() {
   const session = await getServerSession(authOptions);
-  if (!session) return await greska("Nije prijavljen.", 401);
+  if (!session) return await greska("Nisi prijavljen. Prijavi se ponovo.", 401);
   const me = await prisma.user.findUnique({ where: { id: session.user.id }, select: { admin: true } });
-  if (!jeAdmin(me)) return await greska("Nemate ovlašćenje.", 403);
+  if (!jeAdmin(me)) return await greska("Nemaš pristup ovome.", 403);
 
   const [lista, pristupanja] = await Promise.all([
     prisma.gazdinstvo.findMany({
@@ -86,10 +86,9 @@ export async function GET() {
     }),
   ]);
 
-  // Članovi su punoletni (gazd. čl. 9 st. 1), pa je status izveden iz samog naloga.
+  // Status je izveden iz samog naloga.
   const prikazClana = (u: {
     pseudonim: string;
-    maloletan: boolean;
     jeOsnivac: boolean;
     verified: boolean;
     indeksStvarnosti: number;

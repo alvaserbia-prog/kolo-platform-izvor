@@ -138,7 +138,7 @@ export async function upisiZadrugu(adminId: string, p: PodaciZadruge) {
   if (!/^\d{9}$/.test(pib)) throw new ZadrugaGreska("PIB ima devet cifara.");
   const ugovorAt = typeof p.ugovorAt === "string" ? new Date(p.ugovorAt) : null;
   if (!ugovorAt || Number.isNaN(ugovorAt.getTime())) {
-    throw new ZadrugaGreska("Unesite dan zaključenja ugovora o saradnji.");
+    throw new ZadrugaGreska("Unesi dan zaključenja ugovora o saradnji.");
   }
   const adresa = typeof p.adresa === "string" && p.adresa.trim() ? p.adresa.trim() : null;
   const opis = typeof p.opis === "string" && p.opis.trim() ? p.opis.trim() : null;
@@ -159,13 +159,12 @@ export async function upisiZadrugu(adminId: string, p: PodaciZadruge) {
         // Isti brojač kao kartica lokacije (`verified`), da ekran i server ne bi
         // za isto mesto rekli dva različita broja (pravilo 14).
         verified: true,
-        maloletan: false,
         location: naLokalitetu,
       },
     });
     if (ucesnika < potrebno) {
       throw new ZadrugaGreska(
-        `Prva zadruga u mestu ${lokalitet} upisuje se kad mesto ima najmanje ${potrebno} učesnika; sada ih ima ${ucesnika}.`,
+        `Prva zadruga u mestu ${lokalitet} upisuje se kad mesto ima najmanje ${potrebno} ljudi u Kolu; sada ih ima ${ucesnika}.`,
         409,
       );
     }
@@ -199,16 +198,16 @@ export async function dodajZadrugara(
     throw new ZadrugaGreska("Zadrugar se povezuje samo uz pristanak lica.");
   }
   const ime = procitajImePrezime(p.imePrezime);
-  if (!ime.ok) throw new ZadrugaGreska("Unesite ime i prezime zadrugara.");
+  if (!ime.ok) throw new ZadrugaGreska("Unesi ime i prezime zadrugara.");
   const imePrezime = ime.imePrezime;
   if (typeof p.pseudonim !== "string" || !p.pseudonim.trim()) {
-    throw new ZadrugaGreska("Unesite pseudonim naloga.");
+    throw new ZadrugaGreska("Unesi nadimak naloga.");
   }
   const korisnik = await prisma.user.findFirst({
     where: gdePseudonim(p.pseudonim.trim()),
-    select: { id: true, pseudonim: true, tipKorisnika: true, maloletan: true, status: true, deaktiviranAt: true },
+    select: { id: true, pseudonim: true, tipKorisnika: true, status: true, deaktiviranAt: true },
   });
-  if (!korisnik) throw new ZadrugaGreska("Korisnik sa tim pseudonimom ne postoji.", 404);
+  if (!korisnik) throw new ZadrugaGreska("Korisnik sa tim nadimkom ne postoji.", 404);
   // Pravilnik čl. 53 st. 4: zadruge licima koja žive van Srbije nisu otvorene. Zadrugara
   // povezuje administrator, pa se ovde proverava država LICA koje se povezuje.
   const zatvoreno = await razlogZatvorenogDela(korisnik.id, "ZADRUGE");
@@ -216,7 +215,6 @@ export async function dodajZadrugara(
   proveri(
     smeBitiZadrugar({
       tipKorisnika: korisnik.tipKorisnika,
-      maloletan: korisnik.maloletan,
       status: korisnik.status,
       deaktiviran: korisnik.deaktiviranAt !== null,
     }),
@@ -239,7 +237,7 @@ export async function dodajZadrugara(
     // jedan nalog, jedno ime. `KrugClanstvo.imePrezime` nose samo zatečeni redovi.
     if ((await upisiIdentitet(korisnik.id, imePrezime, "ZADRUGA", tx)) === "RAZLIKUJE_SE") {
       throw new ZadrugaGreska(
-        "Uz ovaj nalog je potvrđeno drugo ime i prezime. Proverite podatke sa zadrugom.",
+        "Uz ovaj nalog je potvrđeno drugo ime i prezime. Proveri podatke sa zadrugom.",
         409,
       );
     }
@@ -344,7 +342,7 @@ async function prepisiSaOsnovom(
       where: { id: odWalletId, balance: { gte: iznos } },
       data: { balance: { decrement: iznos } },
     });
-    if (skinuto.count !== 1) throw new ZadrugaGreska("Na zapisu nema dovoljno POEN-a.");
+    if (skinuto.count !== 1) throw new ZadrugaGreska("U zapisu nema dovoljno POENA.");
     await tx.wallet.update({ where: { id: kaWalletId }, data: { balance: { increment: iznos } } });
     await tx.transaction.create({
       data: {
@@ -377,15 +375,15 @@ export async function zapisIzZadruge(
     throw new ZadrugaGreska(`Zapis zadruge se otvara sa ${MIN_ZADRUGARA} zadrugara.`, 409);
   }
   const opis = ocistiOpis(p.opis);
-  if (typeof p.pseudonim !== "string" || !p.pseudonim.trim()) throw new ZadrugaGreska("Unesite pseudonim primaoca.");
+  if (typeof p.pseudonim !== "string" || !p.pseudonim.trim()) throw new ZadrugaGreska("Unesi nadimak primaoca.");
   const primalac = await prisma.user.findFirst({
     where: gdePseudonim(p.pseudonim.trim()),
-    select: { id: true, pseudonim: true, maloletan: true, status: true, deaktiviranAt: true, wallet: { select: { id: true } } },
+    select: { id: true, pseudonim: true, status: true, deaktiviranAt: true, wallet: { select: { id: true } } },
   });
-  if (!primalac?.wallet) throw new ZadrugaGreska("Korisnik sa tim pseudonimom ne postoji.", 404);
+  if (!primalac?.wallet) throw new ZadrugaGreska("Korisnik sa tim nadimkom ne postoji.", 404);
   proveri(
     smePrimitiIzZapisa(
-      { maloletan: primalac.maloletan, aktivan: primalac.status === "ACTIVE" && primalac.deaktiviranAt === null },
+      { aktivan: primalac.status === "ACTIVE" && primalac.deaktiviranAt === null },
       primalac.id === sprovodilacId,
     ),
   );
@@ -412,7 +410,7 @@ export async function izdavanjeDrugojZadruzi(
 ) {
   const izdaje = await ucitajZadrugu(krugId, { zaPrepis: true });
   if (typeof p.primalacZadrugaId !== "string" || p.primalacZadrugaId === krugId) {
-    throw new ZadrugaGreska("Izaberite drugu zadrugu.");
+    throw new ZadrugaGreska("Izaberi drugu zadrugu.");
   }
   const prima = await ucitajZadrugu(p.primalacZadrugaId, { zaPrepis: true });
   if (!(await zapisOtvoren(krugId)) || !(await zapisOtvoren(prima.id))) {
@@ -442,7 +440,6 @@ export async function zapisUZadrugu(
       where: { id: userId },
       select: {
         tipKorisnika: true,
-        maloletan: true,
         jeOsnivac: true,
         verified: true,
         indeksStvarnosti: true,
@@ -454,12 +451,9 @@ export async function zapisUZadrugu(
     }),
     prisma.krugClanstvo.findFirst({ where: { userId, krugId, leftAt: null } }),
   ]);
-  if (!korisnik?.wallet) throw new ZadrugaGreska("Nemate zapis u Protokolu.", 500);
+  if (!korisnik?.wallet) throw new ZadrugaGreska("Nemaš zapis u Protokolu.", 500);
   // Čl. 7 — prava u okviru zadruge ima zadrugar te zadruge.
   if (!clanstvo) throw new ZadrugaGreska("Ovo mogu samo zadrugari ove zadruge.", 403);
-  if (korisnik.maloletan) {
-    throw new ZadrugaGreska("Radnje zadruge ne sprovode se sa nalogom deteta.", 403);
-  }
   // Čl. 6 st. 1 — zadrugar koji nije učesnik miruje: ne prepisuje u zapis zadruge.
   if (!jeVerifikovan(statusUcesnika(korisnik))) {
     throw new ZadrugaGreska("Dok nisi u Kolu, svojstvo zadrugara miruje i ne prepisuješ u zapis zadruge (čl. 6 st. 1).", 403);
@@ -483,7 +477,7 @@ export async function zapisUZadrugu(
  * Sprovodi samo administratorski tim (čl. 15 st. 3). Upis je jednom.
  */
 export async function zamrzniZapisZadruge(krugId: string, osnov: unknown) {
-  if (!jeOsnovZamrzavanja(osnov)) throw new ZadrugaGreska("Izaberite osnov: otkaz ugovora ili pokretanje brisanja.");
+  if (!jeOsnovZamrzavanja(osnov)) throw new ZadrugaGreska("Izaberi osnov: otkaz ugovora ili pokretanje brisanja.");
   const zadruga = await ucitajZadrugu(krugId);
   if (zapisZamrznut(zadruga)) throw new ZadrugaGreska("Zapis zadruge je već zamrznut.", 409);
   const sada = new Date();

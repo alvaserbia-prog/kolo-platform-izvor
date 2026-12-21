@@ -43,6 +43,20 @@ export function smeNovRazgovor(u: { povodOglasom: boolean; pokrenutihDanas: numb
   return { ok: true };
 }
 
+/**
+ * Sme li korisnik da POKRENE razgovor (Uslovi čl. 14 st. 2). Jedan izvor istine za
+ * rutu (`POST /api/poruke`) i za ekran oglasa, da dugme ne bi bilo strože od rute:
+ * učesnik piše kome hoće, a korisnik koga niko nije uveo u Kolo po `smeNovRazgovor`.
+ */
+export function smePokrenutiRazgovor(
+  verifikovan: boolean,
+  novClan?: { povodOglasom: boolean; pokrenutihDanas: number },
+): { ok: true } | { ok: false; razlog: string; status: 403 } {
+  if (verifikovan) return { ok: true };
+  const nov = smeNovRazgovor(novClan ?? { povodOglasom: false, pokrenutihDanas: 0 });
+  return nov.ok ? { ok: true } : { ok: false, razlog: nov.razlog, status: 403 };
+}
+
 // ── Spisak za poziv („Želim da me neko nazove", dokaz stvarnosti čl. 8) ──────────────
 
 /** Koliko dugo je poziv (ime i broj) otvoren jednom članu Kola (dokaz stvarnosti čl. 10 st. 2). */
@@ -98,7 +112,7 @@ export function proveriZahtev(u: UnosZahteva): Provera {
     };
   if (!procitajImePrezime(u.imePrezime).ok) return { ok: false, razlog: "Upiši ime i prezime.", status: 400 };
   if (!u.mesto) return { ok: false, razlog: "Izaberi mesto iz spiska.", status: 400 };
-  if (zahtev && !u.opis.trim()) return { ok: false, razlog: "Napiši ukratko šta nudiš ili tražiš.", status: 400 };
+  // „Reci nešto o sebi" je neobavezno (odluka vlasnika 20.12.2026, 165 i 167).
   if (u.opis.length > MAX_OPIS_ZAHTEVA)
     return { ok: false, razlog: `Opis može imati najviše ${MAX_OPIS_ZAHTEVA} znakova.`, status: 400 };
   if ((zahtev || radiPotvrde) && !u.dostupnost.trim())

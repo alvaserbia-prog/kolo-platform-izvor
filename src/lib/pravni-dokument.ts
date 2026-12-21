@@ -16,6 +16,10 @@ const PREVEDENI: Record<string, string> = {
   ru: "ru",
   hr: "hr",
   hu: "hu",
+  // Bosanski i slovački (21.12.2026): prevodi akata još ne postoje, pa čitalac
+  // dobija srpski original sa napomenom ispod na svom jeziku.
+  bs: "bs",
+  sk: "sk",
 };
 
 /**
@@ -37,6 +41,8 @@ const NAPOMENA_BEZ_PREVODA: Record<string, string> = {
   ru: "> **Перевод ещё не опубликован.** Перевод этой версии акта ещё не опубликован, поэтому ниже приведён сербский оригинал. Сербский оригинал в любом случае является юридически обязывающей версией.",
   hr: "> **Prijevod još nije objavljen.** Prijevod ove verzije akta još nije objavljen, pa je niže prikazan srpski izvornik. Srpski izvornik u svakom je slučaju pravno obvezujuća verzija.",
   hu: "> **A fordítás még nem jelent meg.** Az akta ezen változatának fordítása még nem jelent meg, ezért alább a szerb eredeti olvasható. Mindenképpen a szerb eredeti a jogilag kötelező változat.",
+  bs: "> **Prijevod još nije objavljen.** Prijevod ove verzije akta još nije objavljen, pa je ispod prikazan srpski original. Srpski original je u svakom slučaju pravno obavezujuća verzija.",
+  sk: "> **Preklad zatiaľ nebol zverejnený.** Preklad tejto verzie aktu zatiaľ nebol zverejnený, preto je nižšie uvedený srbský originál. Srbský originál je v každom prípade právne záväzná verzia.",
 };
 
 /**

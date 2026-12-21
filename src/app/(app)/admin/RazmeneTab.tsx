@@ -17,7 +17,7 @@
 
 import { useState, useEffect, useCallback } from "react";
 import { intlTag, poenUzBroj } from "@/lib/format";
-import { useLocale } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import Pseudonim from "@/components/Pseudonim";
 import { profilHref } from "@/lib/profil-link";
 import { iznosPovracaja, stanjePosle, idUMinus } from "@/lib/razmena-prijava";
@@ -45,8 +45,8 @@ interface Stavka {
 }
 
 const PRIKAZI: [Prikaz, string][] = [
-  ["otvorene", "Otvorene"],
-  ["resene", "Rešene"],
+  ["otvorene", "pr_otvorene"],
+  ["resene", "pr_resene"],
 ];
 
 export default function RazmeneTab({ onDone }: { onDone?: () => void }) {
@@ -64,6 +64,7 @@ export default function RazmeneTab({ onDone }: { onDone?: () => void }) {
   const [odluka, setOdluka] = useState<{ id: string; vrsta: "ponisti" | "odbaci" } | null>(null);
   const [tekst, setTekst] = useState("");
   const { dijalog, potvrdi } = useDijalog();
+  const ta = useTranslations("admin");
 
   const ucitaj = useCallback(async () => {
     setUcitava(true);
@@ -71,7 +72,7 @@ export default function RazmeneTab({ onDone }: { onDone?: () => void }) {
       const res = await fetch(`/api/admin/prijave-razmene?prikaz=${prikaz}`);
       const data = await res.json().catch(() => ({}));
       if (!res.ok) {
-        setGreska(data.error ?? "Greška pri učitavanju.");
+        setGreska(data.error ?? ta("pr_greska_ucitavanje"));
         return;
       }
       setStavke(data.stavke ?? []);
@@ -88,15 +89,15 @@ export default function RazmeneTab({ onDone }: { onDone?: () => void }) {
 
   async function posalji(s: Stavka, vrsta: "ponisti" | "odbaci") {
     if (tekst.trim().length < 10) {
-      setGreska("Obrazloženje je obavezno — ide korisniku i u revizijski dnevnik.");
+      setGreska(ta("pr_obrazlozenje_obavezno"));
       return;
     }
     if (vrsta === "ponisti") {
       const nakon = stanjePosle(s.protiv.stanje, s.prepis.iznos);
       const poruka = idUMinus(s.protiv.stanje, s.prepis.iznos)
-        ? `Poništiti prepis i vratiti ${iznosPovracaja(s.prepis.iznos).toLocaleString("sr-RS")} POEN? Zapis primaoca time ide u minus — ostaje mu nadoknada od ${Math.abs(nakon).toLocaleString("sr-RS")} POEN.`
-        : `Poništiti prepis i vratiti ${iznosPovracaja(s.prepis.iznos).toLocaleString("sr-RS")} POEN?`;
-      if (!(await potvrdi({ poruka, opasno: true, dugme: "Poništi prepis" }))) return;
+        ? ta("pr_ponisti_minus", { iznos: iznosPovracaja(s.prepis.iznos).toLocaleString("sr-RS"), nadoknada: Math.abs(nakon).toLocaleString("sr-RS") })
+        : ta("pr_ponisti", { iznos: iznosPovracaja(s.prepis.iznos).toLocaleString("sr-RS") });
+      if (!(await potvrdi({ poruka, opasno: true, dugme: ta("pr_ponisti_dugme") }))) return;
     }
     setRadiId(s.id);
     setGreska("");
@@ -108,7 +109,7 @@ export default function RazmeneTab({ onDone }: { onDone?: () => void }) {
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok) {
-        setGreska(data.error ?? "Greška pri odlučivanju.");
+        setGreska(data.error ?? ta("pr_greska_odluka"));
         return;
       }
       setOdluka(null);
@@ -131,29 +132,26 @@ export default function RazmeneTab({ onDone }: { onDone?: () => void }) {
       {dijalog}
       <div className="flex items-center justify-between gap-3 flex-wrap">
         <Segmenti
-          oznaka={PRIKAZI.map(([, labela]) => labela).join(" / ")}
+          oznaka={PRIKAZI.map(([, labela]) => ta(labela)).join(" / ")}
           vrednost={prikaz}
           onPromena={setPrikaz}
           opcije={PRIKAZI.map(([kljuc, labela]) => ({
             vrednost: kljuc,
-            oznaka: `${labela}${kljuc === "otvorene" && ukupnoOtvorenih > 0 ? ` (${ukupnoOtvorenih})` : ""}`,
+            oznaka: `${ta(labela)}${kljuc === "otvorene" && ukupnoOtvorenih > 0 ? ` (${ukupnoOtvorenih})` : ""}`,
           }))}
         />
         <p className="text-xs text-kolo-muted max-w-xl">
-          Poništenje vraća ceo prepisani iznos i zapis primaoca ume da ode u minus — tada na njemu
-          stoji nadoknada: nije dug, popunjavaju je POENI koji pristignu, a prepis drugome je
-          moguć tek preko nule. Za razmenu odgovaraju sami korisnici; ovo je odluka Fondacije o
-          prepisu, ne presuda o razmeni.
+          {ta("pr_uvod")}
         </p>
       </div>
 
       {greska && <Obavestenje vrsta="greska">{greska}</Obavestenje>}
 
       {ucitava ? (
-        <p className="text-sm text-kolo-muted">Učitavanje…</p>
+        <p className="text-sm text-kolo-muted">{ta("pr_ucitavanje")}</p>
       ) : stavke.length === 0 ? (
         <p className="text-sm text-kolo-muted">
-          {prikaz === "otvorene" ? "Nema otvorenih prijava." : "Nema rešenih prijava."}
+          {prikaz === "otvorene" ? ta("pr_nema_otvorenih") : ta("pr_nema_resenih")}
         </p>
       ) : (
         <div className="space-y-3">
@@ -166,7 +164,7 @@ export default function RazmeneTab({ onDone }: { onDone?: () => void }) {
                   <a href={profilHref(s.prijavioc)} className="font-semibold text-kolo-green-700 hover:underline">
                     <Pseudonim>{s.prijavioc.pseudonim}</Pseudonim>
                   </a>
-                  <span className="text-kolo-muted">prepisao/la</span>
+                  <span className="text-kolo-muted">{ta("pr_prepisao")}</span>
                   <span className="font-bold text-kolo-text">{s.prepis.iznos.toLocaleString("sr-RS")} {poenUzBroj(s.prepis.iznos)}</span>
                   <span className="text-kolo-muted">→</span>
                   <a href={profilHref(s.protiv)} className="font-semibold text-kolo-green-700 hover:underline">
@@ -176,22 +174,22 @@ export default function RazmeneTab({ onDone }: { onDone?: () => void }) {
                 </div>
 
                 {s.prepis.opis && (
-                  <p className="text-xs text-kolo-muted">Opis prepisa: „{s.prepis.opis}"</p>
+                  <p className="text-xs text-kolo-muted">{ta("pr_opis_prepisa", { opis: s.prepis.opis })}</p>
                 )}
 
                 <p className="text-sm text-kolo-text bg-kolo-bg rounded-kontrola px-3 py-2">{s.opis}</p>
 
                 <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-kolo-muted">
-                  <span>Prijavljeno: {datum(s.createdAt)}</span>
+                  <span>{ta("pr_prijavljeno", { datum: datum(s.createdAt) })}</span>
                   <span>
                     Stanje primaoca: <strong className="text-kolo-text">{s.protiv.stanje.toLocaleString("sr-RS")}</strong>
                   </span>
                   <span>
-                    Posle poništenja:{" "}
+                    {ta("pr_posle")}{" "}
                     <strong className={uMinus ? "text-kolo-danger" : "text-kolo-green-700"}>
                       {nakon.toLocaleString("sr-RS")} POEN
                     </strong>
-                    {uMinus && " (nadoknada)"}
+                    {uMinus && ` (${ta("pr_nadoknada")})`}
                   </span>
                 </div>
 
@@ -199,14 +197,14 @@ export default function RazmeneTab({ onDone }: { onDone?: () => void }) {
                   <div className="text-xs text-kolo-muted border-t border-kolo-border pt-2 space-y-1">
                     <p>
                       <strong className="text-kolo-text">
-                        {s.status === "PONISTENA" ? "Prepis poništen" : "Prijava odbačena"}
+                        {s.status === "PONISTENA" ? ta("pr_status_ponistena") : ta("pr_status_odbacena")}
                       </strong>
                       {s.resenAt ? ` · ${datum(s.resenAt)}` : ""}
                       {s.status === "PONISTENA" && s.vraceno !== null
-                        ? ` · vraćeno ${s.vraceno.toLocaleString("sr-RS")} ${poenUzBroj(s.vraceno)}`
+                        ? ` · ${ta("pr_vraceno", { iznos: s.vraceno.toLocaleString("sr-RS"), poen: poenUzBroj(s.vraceno) })}`
                         : ""}
                     </p>
-                    {s.odluka && <p>Obrazloženje: {s.odluka}</p>}
+                    {s.odluka && <p>{ta("pr_obrazlozenje", { tekst: s.odluka })}</p>}
                   </div>
                 ) : odluka?.id === s.id ? (
                   <div className="space-y-2 border-t border-kolo-border pt-3">
@@ -214,8 +212,8 @@ export default function RazmeneTab({ onDone }: { onDone?: () => void }) {
                       value={tekst}
                       onChange={(e) => setTekst(e.target.value)}
                       rows={3}
-                      placeholder="Obrazloženje — ide korisniku i u revizijski dnevnik."
-                      aria-label="Obrazloženje — ide korisniku i u revizijski dnevnik."
+                      placeholder={ta("pr_obrazlozenje_polje")}
+                      aria-label={ta("pr_obrazlozenje_polje")}
                       className={KLASE_UNOSA}
                     />
                     <div className="flex gap-2">
@@ -224,13 +222,13 @@ export default function RazmeneTab({ onDone }: { onDone?: () => void }) {
                         disabled={radiId === s.id}
                         className={klaseDugmeta()}
                       >
-                        {odluka.vrsta === "ponisti" ? "Poništi prepis" : "Odbaci prijavu"}
+                        {odluka.vrsta === "ponisti" ? ta("pr_ponisti_dugme") : ta("pr_odbaci_dugme")}
                       </button>
                       <button
                         onClick={() => { setOdluka(null); setTekst(""); }}
                         className={klaseDugmeta({ varijanta: "sekundarno", velicina: "md" })}
                       >
-                        Odustani
+                        {ta("pr_odustani")}
                       </button>
                     </div>
                   </div>
@@ -240,13 +238,13 @@ export default function RazmeneTab({ onDone }: { onDone?: () => void }) {
                       onClick={() => { setOdluka({ id: s.id, vrsta: "ponisti" }); setTekst(""); setGreska(""); }}
                       className={klaseDugmeta()}
                     >
-                      Poništi prepis
+                      {ta("pr_ponisti_dugme")}
                     </button>
                     <button
                       onClick={() => { setOdluka({ id: s.id, vrsta: "odbaci" }); setTekst(""); setGreska(""); }}
                       className={klaseDugmeta({ varijanta: "sekundarno", velicina: "md" })}
                     >
-                      Odbaci prijavu
+                      {ta("pr_odbaci_dugme")}
                     </button>
                   </div>
                 )}

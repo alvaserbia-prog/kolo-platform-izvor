@@ -9,7 +9,7 @@ import { dohvatiIliKreirajKanal } from "@/lib/protokol/osnivacki";
 
 async function proveriAdmin() {
   const session = await getServerSession(authOptions);
-  if (!session) return { ok: false, status: 401, error: "Nije prijavljen." } as const;
+  if (!session) return { ok: false, status: 401, error: "Nisi prijavljen. Prijavi se ponovo." } as const;
   if (!jeSuperadmin(session.user)) return { ok: false, status: 403, error: "Samo admin." } as const;
   return { ok: true, session } as const;
 }

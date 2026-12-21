@@ -25,9 +25,6 @@ export async function upisiIdentitet(
   izvor: IzvorIdentiteta,
   tx: Klijent = prisma,
 ): Promise<IshodUpisa> {
-  // 🔴 Maloletni nalog: ime se ne vodi (čl. 31 st. 7), bez obzira na izvor.
-  const nalog = await tx.user.findUnique({ where: { id: userId }, select: { maloletan: true } });
-  if (!nalog || nalog.maloletan) return "MALOLETAN";
   const p = await tx.userPodaci.findUnique({
     where: { userId },
     select: { punoIme: true, imePotvrdjenoAt: true },

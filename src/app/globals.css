@@ -247,6 +247,34 @@ body {
   animation: slide-up 0.25s ease-out;
 }
 
+/* ── Uspeh: krug koji se zatvara, pa kvačica (Z9, 20.12.2026) ────── */
+/* Obeležava ono što je čovek upravo uradio (prvi oglas, prepis POEN-a,
+   „Poznajemo se", uvođenje u Kolo). `both` drži krajnje stanje, pa uz
+   „manje pokreta" (pravilo ispod skraćuje animaciju na 0,01 ms) slika
+   odmah stoji gotova. */
+@keyframes kolo-krug-se-zatvara {
+  from { stroke-dashoffset: 189; }
+  to   { stroke-dashoffset: 0; }
+}
+@keyframes kolo-kvacica {
+  from { stroke-dashoffset: 36; }
+  to   { stroke-dashoffset: 0; }
+}
+@keyframes kolo-uspeh-pojava {
+  0%   { transform: scale(0.85); opacity: 0; }
+  60%  { transform: scale(1.04); opacity: 1; }
+  100% { transform: scale(1);    opacity: 1; }
+}
+.kolo-uspeh-znak { animation: kolo-uspeh-pojava 0.45s ease-out both; }
+.kolo-uspeh-krug {
+  stroke-dasharray: 189;
+  animation: kolo-krug-se-zatvara 0.7s ease-out 0.1s both;
+}
+.kolo-uspeh-kvacica {
+  stroke-dasharray: 36;
+  animation: kolo-kvacica 0.3s ease-out 0.75s both;
+}
+
 /* ── Vidljiv fokus ───────────────────────────────────────────────── */
 /* Polja su na više mesta imala `outline-none` uz promenu boje okvira od
    1px kao jedinu oznaku fokusa — na telefonu i na obojenoj podlozi to se

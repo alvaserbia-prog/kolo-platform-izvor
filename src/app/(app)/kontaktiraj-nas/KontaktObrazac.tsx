@@ -74,8 +74,9 @@ export default function KontaktObrazac({
 
   // Zahtev radi potvrde (dokaz čl. 8 st. 4, 16 st. 2): zove čuvar Kola.
   const radiPotvrde = osnov === "POTVRDA";
-  const opisObavezan = osnov === "ZAHTEV";
-  const dostupnostObavezna = opisObavezan || radiPotvrde;
+  // Polje „Reci nešto o sebi" je neobavezno (165, 167; odluka vlasnika 20.12.2026).
+  const opisObavezan = false;
+  const dostupnostObavezna = osnov === "ZAHTEV" || radiPotvrde;
 
   /** Sva polja odjednom — ista pravila kao `proveriZahtev`, ali bez zaustavljanja na prvom. */
   function proveri(): Greske {
@@ -179,10 +180,11 @@ export default function KontaktObrazac({
 
       {prikaziFormu && (
         <form onSubmit={posalji} noValidate className={`space-y-4 ${klaseKartice()}`}>
-          <p className="text-xs text-kolo-muted">{t("obavezno")}</p>
+          <p className="text-xs text-kolo-muted">{t("obavezno_osim_poslednjeg")}</p>
           <Polje
             oznaka={obavezno(t("ime_prezime"), !imeUpisano)}
-            pomoc={imeUpisano ? t("ime_prezime_upisano") : t("ime_prezime_opis")}
+            // Jedna napomena za ime i broj stoji uz broj telefona (166).
+            pomoc={imeUpisano ? t("ime_prezime_upisano") : undefined}
             greska={greske.imePrezime}
           >
             <input
@@ -200,7 +202,7 @@ export default function KontaktObrazac({
             <Polje oznaka={obavezno(t("mesto"), true)} pomoc={t("mesto_opis")} greska={greske.mesto}>
               <LokacijaSearch vanSrbije id="polje-kontaktirajn-1" value={p.mesto} onChange={(mesto) => postavi("mesto", mesto)} placeholder={t("mesto_placeholder")} />
             </Polje>
-            <Polje oznaka={obavezno(t("telefon"), true)} pomoc={t("telefon_opis")} greska={greske.telefon}>
+            <Polje oznaka={obavezno(t("telefon"), true)} pomoc={t("ime_i_broj_napomena")} greska={greske.telefon}>
               <input
                 id="kontakt-telefon"
                 type="tel"

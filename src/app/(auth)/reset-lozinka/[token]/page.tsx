@@ -8,6 +8,7 @@ import Kartica from "@/components/ui/Kartica";
 import Dugme from "@/components/ui/Dugme";
 import Obavestenje from "@/components/ui/Obavestenje";
 import { KLASE_UNOSA } from "@/components/ui/Polje";
+import { signIn } from "next-auth/react";
 
 function jacina(p: string, t: (k: string) => string): { nivo: number; tekst: string; boja: string } {
   if (p.length === 0) return { nivo: 0, tekst: "", boja: "" };
@@ -76,7 +77,12 @@ export default function ResetLozinkaPage({ params }: { params: Promise<{ token: 
         return;
       }
       setUspesno(true);
-      setTimeout(() => router.push("/login"), 2500);
+      // Posle izmene čovek je odmah prijavljen (Z4; odluka vlasnika 20.12.2026). Ako prijava ne
+      // uspe (npr. nalog ima dodatni korak), vodi na obrazac prijave kao ranije.
+      const prijava = typeof data.prijava === "string"
+        ? await signIn("credentials", { email: data.prijava, password: novaLozinka, redirect: false }).catch(() => null)
+        : null;
+      router.push(prijava?.ok ? "/pocetna" : "/login");
     } catch {
       setError(t("greska_zahtev"));
     } finally {

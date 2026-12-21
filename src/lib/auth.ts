@@ -98,9 +98,6 @@ export const authOptions: NextAuthOptions = {
         //
         // Bez znaka „@" unos se čita kao PSEUDONIM. Heuristika je sigurna jer
         // `validanPseudonim` ne dopušta „@" u pseudonimu, pa se ta dva skupa ne seku.
-        //
-        // Maloletni korisnik imejl NEMA — nalog mu otvara roditelj i predaje mu
-        // lozinku (Modul Deca, čl. 7), pa je ovo za njega jedini put do prijave.
         const unos = credentials.email.trim();
         const jeImejl = unos.includes("@");
         const kljuc = jeImejl ? normalizujEmail(unos) : unos.toLowerCase();
@@ -146,7 +143,6 @@ export const authOptions: NextAuthOptions = {
           verified: imaPunPristup(user.verified, user.indeksStvarnosti),
           potvrdjen: jePotvrdjenNalog(user),
           oauthPending: user.oauthPending,
-          maloletan: user.maloletan,
           lozinkaOtisak: otisakLozinke(user.passwordHash),
         };
       },
@@ -209,7 +205,6 @@ export const authOptions: NextAuthOptions = {
         user.verified = imaPunPristup(existing.verified, existing.indeksStvarnosti);
         user.potvrdjen = jePotvrdjenNalog(existing);
         user.oauthPending = existing.oauthPending;
-        user.maloletan = existing.maloletan;
         user.lozinkaOtisak = otisakLozinke(passwordHash);
         return true;
       }
@@ -246,7 +241,6 @@ export const authOptions: NextAuthOptions = {
           token.verified = user.verified;
           token.potvrdjen = user.potvrdjen ?? false;
           token.oauthPending = user.oauthPending ?? false;
-          token.maloletan = user.maloletan;
           token.lozinkaOtisak = user.lozinkaOtisak;
           token.osvezenoAt = Date.now(); // sveže iz authorize() — preskoči odmah refetch
         }
@@ -255,7 +249,7 @@ export const authOptions: NextAuthOptions = {
         const noviId = (session as { userId: string }).userId;
         const dbUser = await prisma.user.findUnique({
           where: { id: noviId },
-          select: { verified: true, indeksStvarnosti: true, potvrdjenAt: true, jeOsnivac: true, oauthPending: true, tipKorisnika: true, admin: true, pseudonim: true, maloletan: true, passwordHash: true },
+          select: { verified: true, indeksStvarnosti: true, potvrdjenAt: true, jeOsnivac: true, oauthPending: true, tipKorisnika: true, admin: true, pseudonim: true, passwordHash: true },
         });
         if (dbUser) {
           token.id = noviId;
@@ -266,7 +260,6 @@ export const authOptions: NextAuthOptions = {
           token.verified = imaPunPristup(dbUser.verified, dbUser.indeksStvarnosti);
           token.potvrdjen = jePotvrdjenNalog(dbUser);
           token.oauthPending = dbUser.oauthPending;
-          token.maloletan = dbUser.maloletan;
           token.osvezenoAt = Date.now();
           token.pendingEmail = undefined;
           token.pendingProvider = undefined;
@@ -293,7 +286,7 @@ export const authOptions: NextAuthOptions = {
           try {
             const dbUser = await prisma.user.findUnique({
               where: { id: token.id as string },
-              select: { verified: true, indeksStvarnosti: true, potvrdjenAt: true, jeOsnivac: true, oauthPending: true, tipKorisnika: true, admin: true, pseudonim: true, status: true, maloletan: true, passwordHash: true },
+              select: { verified: true, indeksStvarnosti: true, potvrdjenAt: true, jeOsnivac: true, oauthPending: true, tipKorisnika: true, admin: true, pseudonim: true, status: true, passwordHash: true },
             });
             const otisak = dbUser ? otisakLozinke(dbUser.passwordHash) : undefined;
             if (dbUser && dbUser.status !== "ACTIVE") {
@@ -318,7 +311,6 @@ export const authOptions: NextAuthOptions = {
               token.tipKorisnika = dbUser.tipKorisnika;
               token.pseudonim = dbUser.pseudonim;
               token.oauthPending = dbUser.oauthPending;
-              token.maloletan = dbUser.maloletan;
               token.osvezenoAt = sada;
             } else {
               // Token nosi `id` koga više NEMA u bazi (obrisan nalog ili je baza
@@ -353,9 +345,6 @@ export const authOptions: NextAuthOptions = {
       session.user.admin = (token.admin as string) ?? "NONE";
       session.user.verified = (token.verified as boolean) ?? false;
       session.user.potvrdjen = (token.potvrdjen as boolean) ?? false;
-      // `undefined` = token izdat pre ovog polja; tretira se kao nepoznato, pa
-      // layout do prvog osvežavanja ne učitava GA (vidi `Analitika.tsx`).
-      session.user.maloletan = token.maloletan as boolean | undefined;
       session.user.oauthPending = (token.oauthPending as boolean) ?? false;
       // Nedovršena OAuth registracija — izloži podatke koje /api/oauth/dovrsi
       // koristi za kreiranje naloga (nalog još ne postoji u bazi).

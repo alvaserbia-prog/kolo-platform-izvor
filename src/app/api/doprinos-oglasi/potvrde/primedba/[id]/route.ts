@@ -7,7 +7,7 @@ import { OperativniGreska, odluciOPrimedbi } from "@/lib/protokol/operativni-pos
 /** POST — izjašnjavanje o primedbi (čl. 18 st. 2): `{ odluka }` (obrazloženo). */
 export async function POST(req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
   const session = await getServerSession(authOptions);
-  if (!session) return await greska("Nije autorizovano.", 401);
+  if (!session) return await greska("Nisi prijavljen. Prijavi se ponovo.", 401);
   const { id } = await params;
   const body = await req.json().catch(() => ({}));
   try {

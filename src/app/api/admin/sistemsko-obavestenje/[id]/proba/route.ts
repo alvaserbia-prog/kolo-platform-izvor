@@ -18,7 +18,7 @@ import { teloObavestenja } from "@/lib/sistemsko-obavestenje";
 export async function POST(_req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
   const session = await getServerSession(authOptions);
   if (!session || !jeSuperadmin(session.user)) {
-    return await greska("Pristup odbijen.", 403);
+    return await greska("Nemaš pristup ovome.", 403);
   }
 
   const { id } = await params;
@@ -44,7 +44,7 @@ export async function POST(_req: NextRequest, { params }: { params: Promise<{ id
   );
 
   if (!poslat) {
-    return await greska("Slanje nije uspelo — proveri Resend podešavanja.", 502);
+    return await greska("Slanje nije uspelo. Proveri podešavanja Resenda.", 502);
   }
   return NextResponse.json({ ok: true, poslatoNa: ja.email });
 }

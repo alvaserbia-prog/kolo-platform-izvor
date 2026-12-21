@@ -13,7 +13,7 @@ import { OperativniGreska, opozoviOvlascenje, upisiOvlascenje } from "@/lib/prot
  */
 export async function GET() {
   const session = await getServerSession(authOptions);
-  if (!session || !jeSuperadmin(session.user)) return await greska("Pristup odbijen.", 403);
+  if (!session || !jeSuperadmin(session.user)) return await greska("Nemaš pristup ovome.", 403);
   const r = await prisma.operativnoOvlascenje.findMany({ where: { opozvanoAt: null }, orderBy: { createdAt: "desc" } });
   const korisnici = await prisma.user.findMany({ where: { id: { in: r.map((x) => x.userId) } }, select: { id: true, pseudonim: true } });
   return NextResponse.json({
@@ -29,7 +29,7 @@ export async function GET() {
 
 export async function POST(req: NextRequest) {
   const session = await getServerSession(authOptions);
-  if (!session || !jeSuperadmin(session.user)) return await greska("Pristup odbijen.", 403);
+  if (!session || !jeSuperadmin(session.user)) return await greska("Nemaš pristup ovome.", 403);
   const body = await req.json().catch(() => ({}));
   try {
     await upisiOvlascenje(session.user.id, body);
@@ -42,7 +42,7 @@ export async function POST(req: NextRequest) {
 
 export async function DELETE(req: NextRequest) {
   const session = await getServerSession(authOptions);
-  if (!session || !jeSuperadmin(session.user)) return await greska("Pristup odbijen.", 403);
+  if (!session || !jeSuperadmin(session.user)) return await greska("Nemaš pristup ovome.", 403);
   const userId = req.nextUrl.searchParams.get("userId");
   if (!userId) return await greska("Nedostaje korisnik.", 400);
   await opozoviOvlascenje(session.user.id, userId);

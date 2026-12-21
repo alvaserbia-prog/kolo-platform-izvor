@@ -18,7 +18,7 @@ import {
  */
 export async function GET() {
   const session = await getServerSession(authOptions);
-  if (!session || !jeAdmin(session.user)) return await greska("Pristup odbijen.", 403);
+  if (!session || !jeAdmin(session.user)) return await greska("Nemaš pristup ovome.", 403);
   const out: Record<string, unknown> = {};
   for (const k of PARAMETRI_UO) {
     out[k] = {

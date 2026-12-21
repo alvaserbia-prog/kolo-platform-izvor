@@ -52,7 +52,6 @@ interface Props {
   isVerified: boolean;
   imaPristupProgramima: boolean;
   /** Maloletni nalog — obrazac zaključanog modula se ne primenjuje. */
-  jeDete: boolean;
   /** Koliko će ljudi biti zamoljeno da potvrdi — ide u tekst pristanka (programi čl. 6). */
   brojVerifikatora: number;
   emisioniKontekst: EmisioniKontekst;
@@ -69,7 +68,7 @@ function useStatusBadge(): Record<EnrollmentStatus, { label: string; cls: string
 }
 
 
-export default function ProgramiKlijent({ programi, pedAktivan, brojAktivnih, isVerified, imaPristupProgramima, jeDete, brojVerifikatora, emisioniKontekst }: Props) {
+export default function ProgramiKlijent({ programi, pedAktivan, brojAktivnih, isVerified, imaPristupProgramima, brojVerifikatora, emisioniKontekst }: Props) {
   const locale = useLocale();
   const t = useTranslations("programi");
   const tc = useTranslations("common");
@@ -130,13 +129,8 @@ export default function ProgramiKlijent({ programi, pedAktivan, brojAktivnih, is
 
       {/* Ko ne može da se prijavi, to vidi PRE spiska programa. Na program se
           prijavljuje učesnik, i gost Kola (programi čl. 4) — zato „ko je u
-          Kolu". Maloletni nema pravo na programe (deca čl. 29 st. 4), pa dečji nalog
-          ne dobija poziv da uđe u Kolo (odluka vlasnika 02.11.2026). */}
-      {jeDete ? (
-        <Obavestenje vrsta="info">{t("dete_nema_programa")}</Obavestenje>
-      ) : (
-        !imaPristupProgramima && <ZakljucanModul poruka={t("zakljucano")} />
-      )}
+          Kolu". */}
+      {!imaPristupProgramima && <ZakljucanModul poruka={t("zakljucano")} />}
 
       <div className="space-y-3">
         {programi.map((p) => (
@@ -334,7 +328,7 @@ function PrijavnaForma({ type, loading, brojVerifikatora, onSubmit, onCancel }: 
       {type === "PODRSKA_STARIJIMA" && (
         /* Datum rođenja se KUCA, ne bira iz kalendara: kalendar se otvara na
             tekućem mesecu, a ovaj datum je decenijama unazad. */
-        <Polje oznaka={t("datum_rodjenja")} pomoc={t("starijima_napomena")}>
+        <Polje oznaka={t("datum_rodjenja")} pomoc={t("starijima_napomena", { godina: STARIJI_OD_GODINA })}>
           <DatumRodjenja value={datumRodjenja} onChange={setDatumRodjenja} />
         </Polje>
       )}
@@ -450,7 +444,7 @@ function PrijavnaForma({ type, loading, brojVerifikatora, onSubmit, onCancel }: 
           <Dugme varijanta="tiho" velicina="sm" onClick={() => setDeca((prev) => [...prev, { datumRodjenja: "" }])}>
             {t("dodaj_dete")}
           </Dugme>
-          <p className="text-xs text-kolo-muted">{t("majkama_napomena")}</p>
+          <p className="text-xs text-kolo-muted">{t("majkama_napomena", { osnovica: MAJKE_OSNOVICA.toLocaleString("sr-RS"), umanjenje: MAJKE_UMANJENJE_PO_GODINI })}</p>
         </div>
       )}
 

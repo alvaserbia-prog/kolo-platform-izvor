@@ -30,7 +30,12 @@ type Provera = {
   pseudonim: string | null;
 };
 
-export default function ProveraVaucera({ onRealizovano }: { onRealizovano?: () => void }) {
+/**
+ * `samoDugme` (stavka 425, Z14, odluka vlasnika 20.12.2026): samo dugme „Očitaj vaučer“ koje
+ * odmah pali kameru, a ispod poruka i rezultat — na vrhu strana Pokroviteljstvo i Vaučeri.
+ * Posle očitavanja sve ide istim putem kao u punom prikazu (stanje, imalac, potvrda).
+ */
+export default function ProveraVaucera({ onRealizovano, samoDugme = false }: { onRealizovano?: () => void; samoDugme?: boolean }) {
   const t = useTranslations("vauceri");
   const locale = useLocale();
   const [kod, setKod] = useState("");
@@ -84,28 +89,9 @@ export default function ProveraVaucera({ onRealizovano }: { onRealizovano?: () =
     NEPOZNAT: t("stanje_nepoznat"),
   };
 
-  return (
-    <Kartica as="section" className="space-y-3">
-      {dijalog}
-      <NaslovSekcije opis={t("provera_opis")}>{t("provera_naslov")}</NaslovSekcije>
-      {poruka && (
-        <Obavestenje vrsta={poruka.ok ? "uspeh" : "greska"}>{poruka.tekst}</Obavestenje>
-      )}
-      <div className="flex flex-wrap gap-2">
-        <input
-          value={kod}
-          onChange={(e) => setKod(e.target.value.toUpperCase())}
-          placeholder={t("kod_placeholder")}
-          aria-label={t("kod_placeholder")}
-          className={`${KLASE_UNOSA} min-w-0 flex-1 sm:w-auto font-mono`}
-        />
-        <Dugme onClick={() => proveri()} disabled={radi === "provera" || !kod.trim()}>
-          {t("proveri")}
-        </Dugme>
-        <Dugme varijanta="sekundarno" onClick={() => setSkener(true)}>
-          {t("skeniraj")}
-        </Dugme>
-      </div>
+  // Skener i rezultat su isti u oba prikaza.
+  const skenerIRezultat = (
+    <>
       {skener && (
         <QrSkener
           uputstvo={t("skener_uputstvo")}
@@ -135,6 +121,47 @@ export default function ProveraVaucera({ onRealizovano }: { onRealizovano?: () =
           )}
         </div>
       )}
+    </>
+  );
+
+  if (samoDugme) {
+    return (
+      <div className="space-y-3">
+        {dijalog}
+        <Dugme onClick={() => { setPoruka(null); setProvera(null); setSkener(true); }}>
+          {t("ocitaj_dugme")}
+        </Dugme>
+        {poruka && (
+          <Obavestenje vrsta={poruka.ok ? "uspeh" : "greska"}>{poruka.tekst}</Obavestenje>
+        )}
+        {skenerIRezultat}
+      </div>
+    );
+  }
+
+  return (
+    <Kartica as="section" className="space-y-3">
+      {dijalog}
+      <NaslovSekcije opis={t("provera_opis")}>{t("provera_naslov")}</NaslovSekcije>
+      {poruka && (
+        <Obavestenje vrsta={poruka.ok ? "uspeh" : "greska"}>{poruka.tekst}</Obavestenje>
+      )}
+      <div className="flex flex-wrap gap-2">
+        <input
+          value={kod}
+          onChange={(e) => setKod(e.target.value.toUpperCase())}
+          placeholder={t("kod_placeholder")}
+          aria-label={t("kod_placeholder")}
+          className={`${KLASE_UNOSA} min-w-0 flex-1 sm:w-auto font-mono`}
+        />
+        <Dugme onClick={() => proveri()} disabled={radi === "provera" || !kod.trim()}>
+          {t("proveri")}
+        </Dugme>
+        <Dugme varijanta="sekundarno" onClick={() => setSkener(true)}>
+          {t("skeniraj")}
+        </Dugme>
+      </div>
+      {skenerIRezultat}
     </Kartica>
   );
 }

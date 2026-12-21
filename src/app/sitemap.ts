@@ -18,6 +18,11 @@ const MAX_OGLASA = 5000;
 const JAVNE_PUTANJE: { path: string; priority: number; changeFrequency: MetadataRoute.Sitemap[number]["changeFrequency"] }[] = [
   { path: "/", priority: 1.0, changeFrequency: "weekly" },
   { path: "/kako-funkcionise", priority: 0.9, changeFrequency: "monthly" },
+  // Strane koje su do novog koncepta sajta (18.12.2026) preusmeravale na poglavlja
+  // strane „Kako funkcioniše".
+  { path: "/kako-sistem-radi", priority: 0.7, changeFrequency: "monthly" },
+  { path: "/o-nama", priority: 0.7, changeFrequency: "monthly" },
+  { path: "/pravna-pozicija", priority: 0.6, changeFrequency: "monthly" },
   { path: "/vesti", priority: 0.6, changeFrequency: "weekly" },
   { path: "/cesto-postavljena-pitanja", priority: 0.8, changeFrequency: "monthly" },
   { path: "/pijaca", priority: 0.7, changeFrequency: "daily" },
@@ -69,9 +74,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   let oglasi: MetadataRoute.Sitemap = [];
   try {
     const listings = await prisma.marketplaceListing.findMany({
-      // Oglas maloletnog korisnika se ne indeksira (Pravilnik o učešću dece čl. 24 st. 2) —
-      // on nije javno dostupan, pa u sitemap-u nema šta da traži.
-      where: { status: "ACTIVE", seller: { maloletan: false } },
+      where: { status: "ACTIVE" },
       select: { id: true, updatedAt: true },
       orderBy: { createdAt: "desc" },
       take: MAX_OGLASA,

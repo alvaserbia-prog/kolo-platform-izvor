@@ -18,7 +18,7 @@ interface Verzija {
 }
 
 /**
- * Ekran za pristanak na nove akte (Uslovi čl. 43, Politika čl. 47).
+ * Ekran za pristanak na nove akte (Uslovi čl. 43, Politika čl. 42).
  *
  * Koristi se na DVA mesta i namerno je jedna komponenta:
  *   1. kao prekrivač preko app-a (`AppShell`) — redovan put,

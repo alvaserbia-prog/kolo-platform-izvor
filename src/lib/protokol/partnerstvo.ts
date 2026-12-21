@@ -71,14 +71,13 @@ export async function podnesiPrijavuPartnerstva(
 ) {
   const korisnik = await prisma.user.findUnique({
     where: { id: userId },
-    select: { verified: true, maloletan: true, deaktiviranAt: true },
+    select: { verified: true, deaktiviranAt: true },
   });
   if (!korisnik || korisnik.deaktiviranAt) throw new PartnerstvoGreska("Korisnik nije pronađen.", 404);
-  if (korisnik.maloletan) throw new PartnerstvoGreska("Prijavu partnerstva ne može podneti maloletni korisnik.", 403);
   if (dokazi.length === 0) throw new PartnerstvoGreska("Priloži fotografiju cenovnika iz koje se vidi cena.");
 
   const upis = upisId ? await prisma.upisPokrovitelja.findUnique({ where: { id: upisId } }) : null;
-  if (!upis) throw new PartnerstvoGreska("Prijava se podnosi iz upisa pokrovitelja u evidenciju.", 400);
+  if (!upis) throw new PartnerstvoGreska("Prijava se podnosi iz upisa pokrovitelja.", 400);
   const spreman = upisSpremanZaPrijavu(upis, {
     userId, vrstaPrijave: "PARTNERSTVO", naListiZabrane: false, ucesnik: korisnik.verified,
   });
@@ -284,7 +283,7 @@ export async function prihvatiPartnerstvo(id: string, adminId: string, p: { izja
   if (!u) throw new PartnerstvoGreska("Prijava nije pronađena.", 404);
   if (u.status !== "NA_PREGLEDU") throw new PartnerstvoGreska("Prijava je već obrađena.", 409);
   if (u.upis.status !== "ODOBREN" || u.upis.obrisanAt)
-    throw new PartnerstvoGreska("Upis pokrovitelja nije odobren — prvo odobri upis.", 409);
+    throw new PartnerstvoGreska("Upis pokrovitelja nije odobren. Prvo odobri upis.", 409);
   if (u._count.dokazi === 0) throw new PartnerstvoGreska("Uz prijavu nije priložena fotografija cenovnika.", 409);
   if (ishodUpisa(await potvrdjenoIme(u.podnosilacId), u.zastupnikImePrezime) === "RAZLIKUJE_SE")
     throw new PartnerstvoGreska(PORUKA_DRUGO_IME, 409);
@@ -365,7 +364,7 @@ export async function zabeleziUgovorOObradi(id: string, adminId: string) {
     where: { id, obradaPodataka: true, dpaZabelezenAt: null, status: { in: ["NA_PREGLEDU", "PRIHVACENO"] } },
     data: { dpaZabelezenAt: new Date(), dpaZabelezioId: adminId },
   });
-  if (r.count === 0) throw new PartnerstvoGreska("Ugovor o obradi je već zabeležen ili nije potreban.", 409);
+  if (r.count === 0) throw new PartnerstvoGreska("Ugovor o obradi je već upisan ili nije potreban.", 409);
   await logAdminAkcija(adminId, "PARTNERSTVO_UGOVOR_O_OBRADI", id);
 }
 
@@ -420,10 +419,9 @@ export async function odrediOvlascenoLice(id: string, adminId: string, pseudonim
   }
   const nalog = await prisma.user.findFirst({
     where: gdePseudonim(pseudonim),
-    select: { id: true, maloletan: true, deaktiviranAt: true, status: true },
+    select: { id: true, deaktiviranAt: true, status: true },
   });
-  if (!nalog || nalog.deaktiviranAt || nalog.status !== "ACTIVE") throw new PartnerstvoGreska("Korisnik sa tim pseudonimom nije pronađen.", 404);
-  if (nalog.maloletan) throw new PartnerstvoGreska("Maloletni korisnik ne može biti ovlašćen.");
+  if (!nalog || nalog.deaktiviranAt || nalog.status !== "ACTIVE") throw new PartnerstvoGreska("Korisnik sa tim nadimkom nije pronađen.", 404);
   if (nalog.id === u.podnosilacId || jePovezanoLice(nalog.id, await povezanaLica(u)))
     throw new PartnerstvoGreska("Ovlašćeno lice ne sme biti podnosilac prijave ni lice povezano sa partnerom.");
   await prisma.partnerstvo.update({ where: { id }, data: { ovlascenoLiceId: nalog.id } });

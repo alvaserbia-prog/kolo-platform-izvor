@@ -13,7 +13,6 @@
  * statusa učesnika (`status-ucesnika-pravila.ts`) i `smeClanoveOd`, ne čuva se.
  */
 import {
-  jeDete,
   jePotvrdjen,
   type StatusUcesnika,
 } from "@/lib/status-ucesnika-pravila";
@@ -51,20 +50,16 @@ export function ukupnoZaBrojClanova(n: number): number {
 }
 
 export type KandidatClan = {
-  maloletan: boolean;
   status: string;
   deaktiviran: boolean;
 };
 
 /**
- * Pravilnik o gazdinstvima čl. 9 st. 1 i Pravilnik o učešću dece čl. 29 st. 3 — član
- * gazdinstva može biti isključivo punoletan nalog. Potvrđenost NIJE uslov za
- * pristupanje; ona je uslov za evidentiranje doprinosa (gazd. čl. 16 st. 1 t. 2).
+ * Pravilnik o gazdinstvima čl. 9 st. 1 — član gazdinstva je nalog koji radi.
+ * Potvrđenost NIJE uslov za pristupanje; ona je uslov za evidentiranje doprinosa
+ * (gazd. čl. 16 st. 1 t. 2).
  */
 export function smeBitiClan(k: KandidatClan): Provera {
-  if (k.maloletan) {
-    return { ok: false, razlog: "Maloletan korisnik ne može biti član gazdinstva.", status: 403 };
-  }
   if (k.status !== "ACTIVE" || k.deaktiviran) {
     return { ok: false, razlog: "Nalog nije aktivan.", status: 400 };
   }
@@ -79,13 +74,12 @@ export type UslovEvidentiranja = {
   verifikovan: boolean;
   /** Ima objavljen oglas kojim nudi dobro, uz sadržinski minimum. */
   imaOglas: boolean;
-  maloletan: boolean;
   aktivan: boolean;
 };
 
 /** Gazd. čl. 16 st. 1 — oba uslova, za sve članove podjednako. */
 export function smeSeEvidentirati(u: UslovEvidentiranja): boolean {
-  return u.verifikovan && u.imaOglas && !u.maloletan && u.aktivan;
+  return u.verifikovan && u.imaOglas && u.aktivan;
 }
 
 /**
@@ -181,9 +175,8 @@ export function tekstIzjave(naziv: string): string {
 const AKTIVNO_CLANSTVO_STATUSI = ["PRISTUPIO", "ODOBREN"];
 
 /** Korisnik ili gost Kola — prijavljuje samo kao nosilac, bez članova (čl. 4 st. 1 t. 2–3). */
-const jeNepotvrdjenOdrasli = (s: StatusUcesnika) => s === "KORISNIK" || s === "CLAN_BEZ_POTVRDE";
+const jeNepotvrdjen = (s: StatusUcesnika) => s === "KORISNIK" || s === "CLAN_BEZ_POTVRDE";
 
-export const PORUKA_PRIJAVA_DETE = "Maloletni učesnik ne može prijaviti gazdinstvo.";
 export const PORUKA_PRIJAVA_SAMO_NOSILAC =
   "Dok te ne potvrdi član Kola, gazdinstvo možeš da prijaviš samo kao nosilac. Kao član gazdinstva prijavu podnosi član Kola.";
 
@@ -192,15 +185,13 @@ export const PORUKA_PRIJAVA_SAMO_NOSILAC =
  * Registar, svejedno:
  *  1) član Kola, čuvar i osnivač — kao nosilac ili kao član;
  *  2) gost Kola i korisnik — samo kao NOSILAC (članove gazdinstvo dobija kad
- *     podnosilac bude potvrđen, `smeClanoveOd`);
- *  3) maloletni učesnik — ne može.
+ *     podnosilac bude potvrđen, `smeClanoveOd`).
  */
 export function smePrijaviti(u: {
   status: StatusUcesnika;
   registrovano: boolean;
   uloga: "NOSILAC" | "CLAN";
 }): Provera {
-  if (jeDete(u.status)) return { ok: false, razlog: PORUKA_PRIJAVA_DETE, status: 403 };
   if (jePotvrdjen(u.status)) return { ok: true };
   if (u.uloga === "NOSILAC") return { ok: true };
   return { ok: false, razlog: PORUKA_PRIJAVA_SAMO_NOSILAC, status: 403 };
@@ -267,7 +258,7 @@ export function smeUpravljati(u: {
 }): boolean {
   if (!AKTIVNO_CLANSTVO_STATUSI.includes(u.clanStatus)) return false;
   if (jePotvrdjen(u.statusUcesnika)) return true;
-  return u.jePodnosilac && !u.smeClanove && jeNepotvrdjenOdrasli(u.statusUcesnika);
+  return u.jePodnosilac && !u.smeClanove && jeNepotvrdjen(u.statusUcesnika);
 }
 
 /**

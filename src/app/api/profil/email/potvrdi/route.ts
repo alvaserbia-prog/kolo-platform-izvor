@@ -12,16 +12,14 @@ import { PotvrdaGreska, potvrdiAdresu } from "@/lib/protokol/potvrda-adrese";
  * Sam token je dokaz da je onaj ko ga drži pristupio toj adresi.
  */
 export async function POST(req: NextRequest) {
-  // 🔴 Bez gejta za Modul Deca. Do R-06 je potvrda služila samo nalogu deteta, pa
-  // je ruta padala na 410 kad je modul ugašen; sada se istim linkom potvrđuje i
-  // adresa punoletnog naloga pri registraciji (Uslovi čl. 9), što sa modulom nema
-  // veze. Sam tok i dalje odbija nalog koji ne odgovara tokenu.
+  // Istim linkom se potvrđuje adresa naloga pri registraciji (Uslovi čl. 9). Sam tok
+  // odbija nalog koji ne odgovara tokenu.
 
   let body: { token?: unknown };
   try {
     body = await req.json();
   } catch {
-    return await greska("Neispravan zahtev.", 400);
+    return await greska("Zahtev nije ispravan. Pokušaj ponovo.", 400);
   }
 
   try {

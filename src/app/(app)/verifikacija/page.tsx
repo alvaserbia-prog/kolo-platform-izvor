@@ -24,17 +24,19 @@ import { prisma } from "@/lib/prisma";
 import { getTranslations } from "next-intl/server";
 import { jePotvrdjen, jeVerifikovan, potvrdjenIzPolja } from "@/lib/status-ucesnika-pravila";
 import { prikazStatusa } from "@/lib/status-prikaz";
-import { jeAdmin } from "@/lib/dozvole";
+import { jeAdmin, mozeNadzor } from "@/lib/dozvole";
+import { izracunajNadzorBroj } from "@/lib/chrome-podaci";
+import Link from "next/link";
+import PokaziKodDugme from "@/components/verifikacija/PokaziKodDugme";
 import { brojVerifikacijaDanas } from "@/lib/protokol/verifikacija-service";
 import { mojZahtev, osnoviZaSpisak, upisaoZrno, uslovRazgovoraRadiPotvrde } from "@/lib/protokol/zahtev-razgovor";
 import OznakaStatusa from "@/components/OznakaStatusa";
 import { dohvatiZabelezenePotvrde } from "@/lib/protokol/potvrda-poen";
 import SpisakCekanja from "@/components/SpisakCekanja";
 import SpisakZaPoziv from "@/components/verifikacija/SpisakZaPoziv";
-import ZelimDaMeNekoNazove, { type MojZahtevNaSpisku, type UslovPrikaz } from "@/components/verifikacija/ZelimDaMeNekoNazove";
+import ZelimDaMeNekoNazove, { StanjeNaSpisku, type MojZahtevNaSpisku, type UslovPrikaz } from "@/components/verifikacija/ZelimDaMeNekoNazove";
 import SpisakRazmena from "@/components/verifikacija/SpisakRazmena";
 import SpisakPovezanih from "@/components/verifikacija/SpisakPovezanih";
-import ZahteviPostojanjaDeteta from "@/components/verifikacija/ZahteviPostojanjaDeteta";
 import { POEN_VERIFIKATOR } from "@/lib/protokol/dokaz-stvarnosti";
 import { PotvrdaPoenStatus } from "@/generated/prisma/client";
 import MiniStablo, {
@@ -46,10 +48,14 @@ import MojeOznake, { type VerifikovanaOsoba } from "@/components/verifikacija/Mo
 import PrijaviVerifikaciju from "@/components/verifikacija/PrijaviVerifikaciju";
 import NaslovStranice from "@/components/ui/NaslovStranice";
 import { klaseDugmeta } from "@/components/ui/Dugme";
-import Kartica from "@/components/ui/Kartica";
+import Kartica, { klaseKartice } from "@/components/ui/Kartica";
 import NaslovSekcije from "@/components/ui/NaslovSekcije";
 import Stranica from "@/components/ui/Stranica";
 import KrugoviKola, { type Dugme, type KodKruga, type Krug } from "@/components/verifikacija/KrugoviKola";
+import { mojKodPozivnice, stanjePozvanog } from "@/lib/protokol/pozivnica";
+import PozivnicaBlok from "@/components/pozivnica/PozivnicaBlok";
+import StigliPrekoPozivnice from "@/components/pozivnica/StigliPrekoPozivnice";
+import PozivnicaStanjePozvanog from "@/components/pozivnica/PozivnicaStanjePozvanog";
 
 // Naslov kartice pregledača (iza „ — KOLO" iz korenskog šablona); tekst iz prevoda.
 export async function generateMetadata(): Promise<Metadata> {
@@ -58,7 +64,6 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 const POLJA_POTVRDJENOSTI = {
-  maloletan: true,
   jeOsnivac: true,
   verified: true,
   indeksStvarnosti: true,
@@ -70,6 +75,7 @@ export default async function VerifikacijaPage() {
   const session = await getServerSession(authOptions);
   if (!session) redirect("/login");
   const userId = session.user.id;
+  const tVodic = await getTranslations("dobrodosli");
 
   const prikaz = await prikazStatusa(userId);
   if (!prikaz) redirect("/login");
@@ -77,11 +83,6 @@ export default async function VerifikacijaPage() {
   // 🔴 Podaci o nadzoru ne prikazuju se ni verifikatoru ni verifikovanom (Politika
   // čl. 15 st. 7) — samo administratorskom timu, isto kao u ruti lanca potvrda.
   const admin = jeAdmin(session.user);
-
-  // 🔴 Dete ne ulazi u lanac potvrda ni kao meta (Pravilnik o učešću dece čl. 29 st. 2):
-  // nikoga ne potvrđuje i njega niko ne potvrđuje. Njegovo mesto u mreži su
-  // prijatelji, pa se sa ove stranice šalje tamo.
-  if (status.startsWith("DETE_")) redirect("/prijatelji");
 
   const user = await prisma.user.findUnique({
     where: { id: userId },
@@ -124,7 +125,6 @@ export default async function VerifikacijaPage() {
   // verifikovanog) i gost Kola (samo potvrdu člana Kola). Osnivač nikad.
 
   // Ko je ovog učesnika verifikovao — jedna verifikacija (dokaz stvarnosti čl. 15).
-  const mojVerifikator = user.verifikacijeKojeSuMeVerifikovale[0] ?? null;
 
   const verifikatorCvorovi: CvorVerifikator[] = user.verifikacijeKojeSuMeVerifikovale.map((v) => ({
     id: v.verifikator.id,
@@ -224,54 +224,87 @@ export default async function VerifikacijaPage() {
         // Član Kola nema „sledeći korak" ka ZRNU: krugovi nose jedan tekst po
         // nazivu (CLAUDE.md, 01.12.2026; odluka vlasnika 05.12.2026).
         : [];
-  // Sledeći korak ide kao poslednji stav opisa tvog kruga; čuvar ga nema, jer bi
-  // ponovio ono što opis njegovog kruga već kaže.
-  const sledece = { dugmad, naSpisku };
+
+  // Pozivnica (stavke 444–468): kandidat vidi stanje svoje pozivnice, a ko je u Kolu
+  // svoj link i one koji su stigli preko njega.
+  const pozivnicaPozvanog = korisnik ? await stanjePozvanog(userId) : null;
+  const kodPozivnice = mozeDaVerifikuje ? await mojKodPozivnice(userId) : null;
+
+  // Nadzor kao blok na Poznanstvima (141): broj predmeta, isti izvor kao u meniju.
+  const jeNadzornik = mozeNadzor(session.user);
+  const brojZaNadzor = jeNadzornik ? await izracunajNadzorBroj(userId, session.user) : 0;
 
   return (
     <Stranica sirina="siroka">
       {/* Zeleno zaglavlje (odluka vlasnika 02.11.2026): rečenica, brojke koliko ih
           podaci daju; od 29.11.2026 krugovi Kola sa strelicom „Ti si ovde" i poljem
           sa opisom tvog kruga i sledećim korakom (sa „Pokaži svoj kod" onome ko verifikaciju još može da primi). */}
+      {/* Zeleno zaglavlje (140, 163; odluke vlasnika 20.12.2026). Kandidatu: „Uđi u Kolo" sa
+          četiri rečenice iz vodiča i dva dugmeta. Ostalima: oznaka statusa pored naslova i
+          jedan red sa brojevima; bez „Tvoj status", „Uveo te", „Potvrdio te". Crtež krugova i
+          opisi statusa su u sklopljenom bloku „Vrste statusa" na dnu strane. */}
       <NaslovStranice
         varijanta="istaknuto"
-        // Korisniku ista stranica nosi ime „Ulazak u Kolo" (29.11.2026), kao i u meniju.
-        naslov={korisnik ? t("page_naslov_korisnik") : t("page_naslov")}
-        // Status i današnji broj stoje u redu brojki, pored ukupnog — zasebne kartice
-        // statusa ispod zaglavlja više nema (odluka vlasnika 29.11.2026).
-        brojke={[
-          { vrednost: <OznakaStatusa status={status} />, oznaka: t("zaglavlje_status"), oznakaIspred: true },
-          ...(mojVerifikator
-            ? [{
-                vrednost: mojVerifikator.verifikator.pseudonim,
-                oznaka: mojVerifikator.vrsta === "UVODJENJE" ? t("zaglavlje_uveo_te") : t("zaglavlje_potvrdio_te"),
-                oznakaIspred: true,
-              }]
-            : []),
-          ...(mozeDaVerifikuje
-            ? [{
-                vrednost: user.verifikacijeKojeSamObavio.length.toLocaleString("sr-RS"),
-                oznaka: t(bezPotvrde ? "zaglavlje_uveo_si" : "zaglavlje_potvrdio_si", { broj: user.verifikacijeKojeSamObavio.length }),
-              },
-              {
-                vrednost: potvrdaDanas.toLocaleString("sr-RS"),
-                oznaka: t(bezPotvrde ? "zaglavlje_danas_uvodjenja" : "zaglavlje_danas_potvrda", { broj: potvrdaDanas }),
-              }]
-            : []),
-        ]}
+        naslov={korisnik ? t("page_naslov_korisnik") : (
+          <span className="inline-flex flex-wrap items-center gap-3">
+            {t("page_naslov")} <OznakaStatusa status={status} />
+          </span>
+        )}
+        opis={mozeDaVerifikuje
+          ? t(bezPotvrde ? "zaglavlje_red_uvodjenja" : "zaglavlje_red_potvrda", {
+              n: user.verifikacijeKojeSamObavio.length,
+              danas: potvrdaDanas,
+            })
+          : undefined}
       >
-        <KrugoviKola
-          krugovi={krugovi}
-          tvoj={tvojKrug}
-          sledece={sledece}
-          tekstovi={{
-            oznaka: t("krugovi_oznaka"),
-            tiSiOvde: t("krugovi_ti_si_ovde"),
-            savet: t("krugovi_savet"),
-          }}
-          obaveze={status === "CLAN_BEZ_POTVRDE" ? <OznakaStatusa status={status} varijanta="obaveze" zrno={prikaz.zrno} /> : undefined}
-        />
+        {korisnik ? (
+          <div className="space-y-2 text-sm leading-relaxed text-white/90">
+            {/* Pozivnica (463): pitanje, čekanje ili „ne važi" stoji na vrhu; dok pozvani
+                čeka pozivaoca, rečenica o čekanju zamenjuje uputstvo, a dugmad ostaju. */}
+            {pozivnicaPozvanog && <PozivnicaStanjePozvanog stanje={pozivnicaPozvanog} />}
+            {pozivnicaPozvanog?.stanje !== "CEKA_POZIVAOCA" &&
+              (["vodic2_p1", "vodic2_p2", "vodic2_p3", "vodic2_p4"] as const).map((k) => (
+                <p key={k}>{tVodic(k)}</p>
+              ))}
+            {naSpisku && (
+              <StanjeNaSpisku od={naSpisku.od} radiPotvrde={false} upisnikZrna={naSpisku.upisnikZrna} className="text-white" />
+            )}
+            <div className="flex flex-col gap-2 pt-2 sm:flex-row sm:flex-wrap">
+              <PokaziKodDugme tekst={t("zaglavlje_pokazi_kod")} className="w-full sm:w-auto" />
+              {!naSpisku && (
+                <Link href={nazoveHref} className={`${klaseDugmeta({ varijanta: "sekundarno" })} w-full sm:w-auto`}>
+                  {t("krugovi_dugme_nazove")}
+                </Link>
+              )}
+            </div>
+          </div>
+        ) : dugmad.length > 0 || naSpisku ? (
+          <div className="space-y-2">
+            {naSpisku && (
+              <StanjeNaSpisku od={naSpisku.od} radiPotvrde={naSpisku.radiPotvrde} upisnikZrna={naSpisku.upisnikZrna} className="text-sm text-white" />
+            )}
+            <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap">
+              {dugmad.map((d) =>
+                "pokaziKod" in d ? (
+                  <PokaziKodDugme key="kod" tekst={d.tekst} zaClanaBezPotvrde={d.pokaziKod.zaClanaBezPotvrde} className="w-full sm:w-auto" />
+                ) : (
+                  <Link key={d.href} href={d.href} className={`${klaseDugmeta({ varijanta: "sekundarno" })} w-full sm:w-auto`}>
+                    {d.tekst}
+                  </Link>
+                ),
+              )}
+            </div>
+          </div>
+        ) : null}
       </NaslovStranice>
+
+      {/* Nadzor (136, 141): blok odmah ispod zelenog, samo kad ima predmeta. */}
+      {jeNadzornik && brojZaNadzor > 0 && (
+        <Kartica className="flex flex-wrap items-center justify-between gap-3">
+          <p className="text-sm font-medium text-kolo-text">{t("nadzor_blok", { n: brojZaNadzor })}</p>
+          <Link href="/nadzor" className={klaseDugmeta()}>{t("nadzor_otvori")}</Link>
+        </Kartica>
+      )}
 
       {/* Dve kolone samo kad postoji lanac (kandidat ga nema), poravnate gore, da se
           kraća kolona ne rasteže u praznu karticu (pregled izgleda 05.12.2026). */}
@@ -292,13 +325,15 @@ export default async function VerifikacijaPage() {
 
           {/* „Čeka na tebe" ide pre obrasca (odluka vlasnika, 24.10.2026): tuđi zahtevi
               koji čekaju — spisak za poziv (crveni krug kad rok prođe, dokaz čl. 8
-              i 11), zahtevi za potvrdu postojanja deteta (deca čl. 13)
-              i spisak povezanih (dokaz čl. 17). Samo član Kola, čuvar Kola i osnivač. Sidra
-              `#zahtevi`, `#postojanje-deteta` i `#povezani` nose same komponente. */}
+              i 11) i spisak povezanih (dokaz čl. 17). Samo član Kola, čuvar Kola i osnivač.
+              Sidra `#zahtevi` i `#povezani` nose same komponente. */}
           {potvrdjen && <SpisakZaPoziv />}
-          {potvrdjen && <ZahteviPostojanjaDeteta />}
           {potvrdjen && <SpisakRazmena />}
           {potvrdjen && <SpisakPovezanih />}
+
+          {/* Pozivnica (453, 456): ko je stigao preko pozivnice, pa link, iznad „Poznajemo se". */}
+          {mozeDaVerifikuje && <StigliPrekoPozivnice uvodjenje={bezPotvrde} />}
+          {kodPozivnice && <PozivnicaBlok kod={kodPozivnice} />}
 
           {mozeDaVerifikuje && (
             <VerifikujNekoga
@@ -372,6 +407,25 @@ export default async function VerifikacijaPage() {
 
       {/* Diskretna prijava pogrešne/neželjene verifikacije (hrani nadzor integriteta). */}
       {mozeDaVerifikuje && verifikatorCvorovi.length > 0 && <PrijaviVerifikaciju uvodjenje={bezPotvrde} />}
+      {/* Vrste statusa (137, 163): crtež krugova i opisi, sklopljeno na dnu strane. */}
+      <details className={`group ${klaseKartice({ padding: "nema" })}`}>
+        <summary className="cursor-pointer list-none px-5 py-3.5 text-sm font-semibold text-kolo-text">
+          {t("vrste_statusa")} <span aria-hidden className="ml-1 inline-block transition-transform group-open:rotate-180">▾</span>
+        </summary>
+        <div className="m-3 mt-0 rounded-kontrola bg-linear-to-br from-kolo-green-900 to-kolo-green-800 p-4 text-white">
+          <KrugoviKola
+            krugovi={krugovi}
+            tvoj={tvojKrug}
+            sledece={{ dugmad: [], naSpisku: null }}
+            tekstovi={{
+              oznaka: t("krugovi_oznaka"),
+              tiSiOvde: t("krugovi_ti_si_ovde"),
+              savet: t("krugovi_savet"),
+            }}
+            obaveze={status === "CLAN_BEZ_POTVRDE" ? <OznakaStatusa status={status} varijanta="obaveze" zrno={prikaz.zrno} /> : undefined}
+          />
+        </div>
+      </details>
     </Stranica>
   );
 }

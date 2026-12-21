@@ -5,8 +5,7 @@
  * Do ove izmene je Protokol upisivao 1.000 + 1.000 **odmah po potvrdi**, automatski,
  * bez ijedne ljudske odluke i bez ijednog traga da je potvrđeni išta uradio. To je bio
  * jedini kanal u sistemu koji tako radi: donaciju potvrđuje čovek iz izvoda, prvi oglas
- * naloga bez potvrde ide kroz odobrenje, dečji kanal traži roditelja koji je redovan
- * član, osnivački je vezan za opticaj. Potvrda — ništa.
+ * naloga bez potvrde ide kroz odobrenje, osnivački je vezan za opticaj. Potvrda — ništa.
  *
  * Sada POEN čeka **trag stvarnog učešća** potvrđenog korisnika. Pravilo je isto ono
  * koje Pravilnik čl. 38 već nosi za nalog bez potvrde („da nalozi čija stvarnost nije potvrđena
@@ -17,8 +16,7 @@
  * redovan član istog časa, pun pristup odmah. Čeka **samo zapis POEN-a**. Pristup ide
  * iz poverenja (ko je stao iza tebe), POEN iz doprinosa (šta si dao) — ta dva se ne
  * spajaju. Da su spojena, čovek koji tek uđe ne bi mogao ni da se javi nekome kako bi
- * dogovorio razmenu kojom bi uslov ispunio, a socijalni programi i dečji nalozi (koji
- * traže roditelja koji je REDOVAN član) bi stali.
+ * dogovorio razmenu kojom bi uslov ispunio, a socijalni programi bi stali.
  *
  * 🔴 ZAŠTO USLOV NIJE „evidentiran doprinos po čl. 40a" u ranijem obliku: čl. 40a je do
  * ove izmene imao i okidače VERIFIKACIJA i PRIMLJEN_POEN, pa bi potvrda otključavala

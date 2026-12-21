@@ -1,5 +1,5 @@
 /**
- * Potvrda elektronske adrese — zajednički tok za punoletan i maloletan nalog.
+ * Potvrda elektronske adrese.
  *
  * ─── Zašto postoji (R-06) ───────────────────────────────────────────────────
  *
@@ -31,7 +31,7 @@ import { prevedi } from "@/lib/prevod-servera";
 
 const TOKEN_BYTES = 32;
 
-/** Koliko važi link za potvrdu adrese (isto kao kod naloga deteta). */
+/** Koliko važi link za potvrdu adrese. */
 export const ROK_POTVRDE_SATI = 24;
 
 export class PotvrdaGreska extends Error {
@@ -61,7 +61,7 @@ export async function posaljiPotvrduAdrese(userId: string, requestOrigin?: strin
     });
     if (!u?.email || u.emailPotvrdjenAt) return;
 
-    // Jedan živ link po nalogu — isti razlog kao kod naloga deteta.
+    // Jedan živ link po nalogu.
     await prisma.emailPotvrda.updateMany({
       where: { userId, usedAt: null },
       data: { usedAt: new Date() },
@@ -101,14 +101,9 @@ export async function posaljiPotvrduAdrese(userId: string, requestOrigin?: strin
 }
 
 /**
- * Potvrđuje adresu linkom iz poruke. Radi za OBA slučaja, i razlika je bitna:
- *
- *  - **maloletan nalog** je adresu tek prijavio i ona se upisuje TEK OVDE
- *    (`dete-email.ts`), uz `emailObavestenja: false` — adresa je data radi povratka
- *    u nalog, ne radi pošte;
- *  - **punoletan nalog** adresu već ima od registracije, pa se upisuje samo
- *    `emailPotvrdjenAt` i ništa drugo se ne dira — naročito ne `emailObavestenja`,
- *    koja su mu podrazumevano uključena i nisu predmet ove potvrde.
+ * Potvrđuje adresu linkom iz poruke. Nalog adresu već ima od registracije, pa se
+ * upisuje samo `emailPotvrdjenAt` i ništa drugo se ne dira — naročito ne
+ * `emailObavestenja`, koja su podrazumevano uključena i nisu predmet ove potvrde.
  */
 export async function potvrdiAdresu(token: unknown): Promise<{ pseudonim: string; email: string }> {
   if (typeof token !== "string" || token.length < 32) {
@@ -121,7 +116,7 @@ export async function potvrdiAdresu(token: unknown): Promise<{ pseudonim: string
       email: true,
       usedAt: true,
       expiresAt: true,
-      user: { select: { id: true, pseudonim: true, maloletan: true, deaktiviranAt: true } },
+      user: { select: { id: true, pseudonim: true, deaktiviranAt: true } },
     },
   });
   if (!zapis || zapis.usedAt || zapis.expiresAt < new Date()) {
@@ -137,8 +132,6 @@ export async function potvrdiAdresu(token: unknown): Promise<{ pseudonim: string
     throw new PotvrdaGreska("Ta adresa se u međuvremenu upisala na drugi nalog.", 409);
   }
 
-  const maloletan = zapis.user.maloletan;
-
   await prisma.$transaction(async (tx) => {
     // Rezerviši token pre upisa: dva klika na isti link ne smeju da prođu oba.
     const uzeto = await tx.emailPotvrda.updateMany({
@@ -149,9 +142,7 @@ export async function potvrdiAdresu(token: unknown): Promise<{ pseudonim: string
 
     await tx.user.update({
       where: { id: zapis.user.id },
-      data: maloletan
-        ? { email: zapis.email, emailObavestenja: false, emailPotvrdjenAt: new Date() }
-        : { emailPotvrdjenAt: new Date() },
+      data: { emailPotvrdjenAt: new Date() },
     });
   });
 

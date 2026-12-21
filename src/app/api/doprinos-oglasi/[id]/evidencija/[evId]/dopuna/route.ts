@@ -15,16 +15,16 @@ const DOKAZ_TIPOVI = ["image/jpeg", "image/jpg", "image/png", "image/webp"];
  */
 export async function POST(req: NextRequest, { params }: { params: Promise<{ id: string; evId: string }> }) {
   const session = await getServerSession(authOptions);
-  if (!session) return await greska("Nije autorizovano.", 401);
+  if (!session) return await greska("Nisi prijavljen. Prijavi se ponovo.", 401);
   const { id: oglasId, evId } = await params;
   const fd = await req.formData().catch(() => null);
-  if (!fd) return await greska("Neispravan zahtev.", 400);
+  if (!fd) return await greska("Zahtev nije ispravan. Pokušaj ponovo.", 400);
   const f = fd.get("dokazSlika");
   let dokaz: string | null = null;
   if (f instanceof File && f.size > 0) {
-    if (f.size > DOKAZ_MAX_SIZE) return await greska("Screenshot dokaza može biti najviše 5MB.", 400);
+    if (f.size > DOKAZ_MAX_SIZE) return await greska("Slika može imati najviše 5 MB.", 400);
     if (!DOKAZ_TIPOVI.includes(f.type)) return await greska("Dozvoljeni formati dokaza: JPG, PNG, WebP.", 400);
-    if (!r2Konfigurisan()) return await greska("Skladište slika nije konfigurisano — dokaz trenutno nije moguće priložiti.", 503);
+    if (!r2Konfigurisan()) return await greska("Dokaz trenutno ne može da se priloži. Pokušaj kasnije.", 503);
     const ext = f.type === "image/png" ? ".png" : f.type === "image/webp" ? ".webp" : ".jpg";
     dokaz = await sacuvajNaR2(`dokazi/${oglasId}/${randomUUID()}${ext}`, Buffer.from(await f.arrayBuffer()), f.type);
   }

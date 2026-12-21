@@ -15,10 +15,10 @@ import { OperativniGreska, objaviZadruzniZadatak } from "@/lib/protokol/operativ
  */
 export async function POST(req: Request, { params }: { params: Promise<{ id: string }> }) {
   const session = await getServerSession(authOptions);
-  if (!session) return await greska("Nije prijavljen.", 401);
+  if (!session) return await greska("Nisi prijavljen. Prijavi se ponovo.", 401);
   const me = await prisma.user.findUnique({ where: { id: session.user.id }, select: { admin: true, adminZadrugaId: true } });
   const { id } = await params;
-  if (!smeRaditiZaZadrugu(me, id)) return await greska("Nemate ovlašćenje.", 403);
+  if (!smeRaditiZaZadrugu(me, id)) return await greska("Nemaš pristup ovome.", 403);
   const body = await req.json().catch(() => ({}));
   try {
     const r = await objaviZadruzniZadatak(session.user.id, id, body);

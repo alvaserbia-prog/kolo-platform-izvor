@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from "react";
 import dynamic from "next/dynamic";
 import Link from "next/link";
-import { useSearchParams } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { useTranslations, useLocale } from "next-intl";
 import { intlTag } from "@/lib/format";
 import { koordinateZaMesto, udaljenostKm, type Koordinate } from "@/lib/udaljenost";
@@ -13,6 +13,7 @@ import IkonaVaucera from "@/components/IkonaVaucera";
 import Dugme, { klaseDugmeta } from "@/components/ui/Dugme";
 import { klaseKartice } from "@/components/ui/Kartica";
 import NaslovStranice from "@/components/ui/NaslovStranice";
+import ProveraVaucera from "@/components/pokroviteljstvo/ProveraVaucera";
 import Stranica from "@/components/ui/Stranica";
 import Filter from "@/components/ui/Filter";
 import Pecat from "@/components/ui/Pecat";
@@ -94,8 +95,19 @@ const PECAT_PREOSTALO = 3;
 const NOVO_DANA = 7;
 const KLJUC_POSETE = "kolo-vauceri-poseta";
 
-export default function VauceriKlijent({ mojaLokacija = null }: { mojaLokacija?: string | null }) {
+export default function VauceriKlijent({
+  mojaLokacija = null,
+  ocitava = false,
+  prijavljen = true,
+}: {
+  mojaLokacija?: string | null;
+  ocitava?: boolean;
+  /** Bez prijave (`/pijaca/vauceri`): samo ponuda; uzimanje vodi na otvaranje naloga. */
+  prijavljen?: boolean;
+}) {
   const t = useTranslations("vauceri");
+  const tp = useTranslations("pijaca");
+  const router = useRouter();
   const tz = useTranslations("transakcije");
   const locale = useLocale();
   const { dijalog } = useDijalog();
@@ -199,6 +211,18 @@ export default function VauceriKlijent({ mojaLokacija = null }: { mojaLokacija?:
     <Stranica sirina="siroka">
       {dijalog}
 
+      {/* Iste kartice kao na Pijaci (119): Ponude, Potražnja, Vaučeri. */}
+      <Segmenti
+        oznaka={tp("naslov")}
+        vrednost={"VAUCERI" as "PONUDA" | "POTRAZNJA" | "VAUCERI"}
+        onPromena={(v) => { if (v !== "VAUCERI") router.push(v === "POTRAZNJA" ? "/pijaca?tip=POTRAZNJA" : "/pijaca"); }}
+        opcije={[
+          { vrednost: "PONUDA" as const, oznaka: tp("tab_ponude") },
+          { vrednost: "POTRAZNJA" as const, oznaka: tp("tab_potraznja") },
+          { vrednost: "VAUCERI" as const, oznaka: tp("tab_vauceri") },
+        ]}
+      />
+
       {/* Zeleno zaglavlje (odluka vlasnika 02.11.2026): rečenica i dve brojke, bez
           serifa i bez kosog pečata. Brojke su komadi, nikad POEN uz dinar. */}
       <NaslovStranice
@@ -207,10 +231,10 @@ export default function VauceriKlijent({ mojaLokacija = null }: { mojaLokacija?:
         opis={t("uvod")}
         brojke={ucitava ? undefined : [
           { vrednost: broj(ukupnoDostupno), oznaka: t("zaglavlje_dostupno_kod", { n: ukupnoDostupno, p: pokroviteljaDostupno }) },
-          { vrednost: broj(vazeci), oznaka: t("zaglavlje_moji"), oznakaIspred: true },
+          ...(prijavljen ? [{ vrednost: broj(vazeci), oznaka: t("zaglavlje_moji"), oznakaIspred: true }] : []),
         ]}
       />
-
+      {ocitava && <ProveraVaucera samoDugme />}
 
       {poruka && (
         <Obavestenje vrsta={poruka.ok ? "uspeh" : "greska"}>
@@ -218,7 +242,7 @@ export default function VauceriKlijent({ mojaLokacija = null }: { mojaLokacija?:
         </Obavestenje>
       )}
 
-      <Segmenti
+      {prijavljen && <Segmenti
         oznaka={t("naslov")}
         punaSirina
         vrednost={pogled}
@@ -227,7 +251,7 @@ export default function VauceriKlijent({ mojaLokacija = null }: { mojaLokacija?:
           { vrednost: "DOSTUPNI", oznaka: t("tab_dostupni") },
           { vrednost: "MOJI", oznaka: t("tab_moji", { broj: vazeci }) },
         ]}
-      />
+      />}
 
       {pogled === "DOSTUPNI" ? (
         <section className="space-y-4">
@@ -235,13 +259,13 @@ export default function VauceriKlijent({ mojaLokacija = null }: { mojaLokacija?:
             <Filter ukljucen={blizu} onClick={() => setBlizu((b) => !b)} disabled={!refKoord}>
               <Pin /> {t("filter_blizu", { km: BLIZU_KM })}
             </Filter>
-            {!refKoord && (
+            {!refKoord && prijavljen && (
               <Link href="/profil" className="inline-flex min-h-10 items-center text-xs text-kolo-muted underline">{t("filter_blizu_bez_mesta")}</Link>
             )}
             {upisFilter && (
               <span className="text-sm text-kolo-muted">
                 {t("filter_pokrovitelj")}{" "}
-                <Link href="/vauceri" className="font-medium text-kolo-green-700 underline">{t("filter_sve")}</Link>
+                <Link href={prijavljen ? "/vauceri" : "/pijaca/vauceri"} className="font-medium text-kolo-green-700 underline">{t("filter_sve")}</Link>
               </span>
             )}
           </div>
@@ -391,6 +415,14 @@ export default function VauceriKlijent({ mojaLokacija = null }: { mojaLokacija?:
 
           <p className="text-sm text-kolo-text">{t("tacka_najvise_dva")}</p>
 
+          {!prijavljen ? (
+            // Bez naloga vaučer se ne uzima: dugme vodi na otvaranje naloga.
+            <div className="border-t border-kolo-border pt-4">
+              <Link href="/registracija" className={klaseDugmeta({ velicina: "lg", punaSirina: true })}>
+                {tp("registruj_se")}
+              </Link>
+            </div>
+          ) : (
           <div className="space-y-3 border-t border-kolo-border pt-4">
             <SklopivaIzjava
               naslov={t("izjava_nepovezan_naslov")}
@@ -415,6 +447,7 @@ export default function VauceriKlijent({ mojaLokacija = null }: { mojaLokacija?:
               <p className="text-center text-xs text-kolo-muted">{t("uzmi_zakljucano")}</p>
             )}
           </div>
+          )}
         </Fioka>
       )}
 

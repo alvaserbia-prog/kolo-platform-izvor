@@ -9,7 +9,7 @@ import { opisTransakcije } from "@/lib/prevod-servera";
 export async function GET(req: NextRequest) {
   const session = await getServerSession(authOptions);
   if (!session || !jeSuperadmin(session.user))
-    return await greska("Pristup odbijen.", 403);
+    return await greska("Nemaš pristup ovome.", 403);
 
   const offset = Number(req.nextUrl.searchParams.get("offset") ?? "0");
   const take = 50;

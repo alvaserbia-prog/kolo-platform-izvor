@@ -3,7 +3,7 @@
  *
  * Osnov: Pravilnik o projektima i kolektivnim nabavkama Glava X (čl. 38–47) i Glava XI
  * (čl. 48–52); Pravilnik o pokroviteljstvu i donacijama čl. 22 st. 4–8 i Glava VI; Pravilnik o
- * KOLO sistemu čl. 17 st. 2 t. 9, čl. 18, čl. 37 st. 4, čl. 39 st. 5.
+ * KOLO sistemu čl. 17 st. 2 t. 7, čl. 18, čl. 37 st. 4, čl. 39 st. 5.
  *
  * Program (Glava X) = lanac sa dve karike:
  *   javni poziv → prijave gazdinstava (RPG) i objekata → Fondacija prihvata → partija (za
@@ -22,7 +22,7 @@
  *   potvrđuje svaku kariku → doprinos se BELEŽI (sirovina pri predaji, usluga po utvrđenom
  *   izvršenju, dodatak po utvrđenom izdavanju) → Protokol ga evidentira u NAREDNOM obračunskom
  *   periodu (noćni obračun, `evidentirajZabelezenoLanac`) → posle evidentiranja sirovine vaučeri
- *   → po isteku roka nepreuzeto AUTOMATSKI preuzima poslednji partner, uz otpis po devetom osnovu
+ *   → po isteku roka nepreuzeto AUTOMATSKI preuzima poslednji partner, uz otpis po sedmom osnovu
  *   do njegovog doprinosa po tom lancu (čl. 52 st. 3–4) → ostatak Fondacija predaje (st. 6).
  *
  * 🔴 `emitujPoen()` otvara sopstvenu transakciju i zove se VAN `$transaction` (pravilo 8).
@@ -155,7 +155,7 @@ async function upisiParLanca(
     },
   });
   const posle = await Promise.all(korisnicki.map((id) => razlikaStanjaIIstorije(tx, id)));
-  if (posle.some((v, i) => v !== pre[i])) throw new LanacGreska("Stanje zapisa se ne slaže sa istorijom — radnja je poništena.", 500);
+  if (posle.some((v, i) => v !== pre[i])) throw new LanacGreska("Stanje zapisa se ne slaže sa istorijom, pa je radnja poništena.", 500);
   return t.id;
 }
 
@@ -167,12 +167,12 @@ async function walletKarike(k: { userId: string; zadrugaId: string | null }): Pr
   return w?.id ?? null;
 }
 
-async function punoletanAktivan(userId: string) {
+async function aktivanNalog(userId: string) {
   const u = await prisma.user.findUnique({
     where: { id: userId },
-    select: { id: true, maloletan: true, status: true, deaktiviranAt: true, pseudonim: true },
+    select: { id: true, status: true, deaktiviranAt: true, pseudonim: true },
   });
-  if (!u || u.maloletan || u.status !== "ACTIVE" || u.deaktiviranAt) return null;
+  if (!u || u.status !== "ACTIVE" || u.deaktiviranAt) return null;
   return u;
 }
 
@@ -214,8 +214,8 @@ export async function prijaviNaPoziv(
   body: Record<string, unknown>,
   izjavaTekst: string,
 ) {
-  const u = await punoletanAktivan(userId);
-  if (!u) throw new LanacGreska("Prijavu podnosi punoletni korisnik sa aktivnim nalogom.", 403);
+  const u = await aktivanNalog(userId);
+  if (!u) throw new LanacGreska("Prijavu podnosi korisnik sa aktivnim nalogom.", 403);
   const poziv = await prisma.lanacPoziv.findUnique({ where: { id: pozivId }, select: { zatvorenAt: true } });
   if (!poziv || poziv.zatvorenAt) throw new LanacGreska("Poziv nije otvoren.", 404);
   const mesto = razresiNaseljeUSrbiji(body.mesto);
@@ -413,8 +413,8 @@ export async function upisiOdlukuLanca(adminId: string, body: Record<string, unk
   const korisnici: { id: string; pseudonim: string }[] = [];
   for (const k of od.karike) {
     const u = await prisma.user.findFirst({ where: gdePseudonim(k.pseudonim), select: { id: true } });
-    const ok = u ? await punoletanAktivan(u.id) : null;
-    if (!ok) throw new LanacGreska(`Korisnik „${k.pseudonim}" nije pronađen ili nema aktivan punoletan nalog.`, 404);
+    const ok = u ? await aktivanNalog(u.id) : null;
+    if (!ok) throw new LanacGreska(`Korisnik „${k.pseudonim}" nije pronađen ili nema aktivan nalog.`, 404);
     if (ok.id === adminId) throw new LanacGreska("Ne upisuješ lanac u kome učestvuješ.", 403);
     korisnici.push({ id: ok.id, pseudonim: ok.pseudonim });
   }
@@ -495,7 +495,7 @@ export async function zabeleziPredaju(userId: string, lanacId: string, body: Rec
   const predaje = await prisma.lanacPredaja.findMany({ where: { lanacId }, select: { odKarikaId: true } });
   const zabelezene = new Set(predaje.map((p) => p.odKarikaId));
   const i = karike.findIndex((k, idx) => idx < karike.length - 1 && !zabelezene.has(k.id));
-  if (i < 0) throw new LanacGreska("Sve predaje u lancu su zabeležene.", 409);
+  if (i < 0) throw new LanacGreska("Sve predaje u lancu su upisane.", 409);
   const od = karike[i];
   const doK = karike[i + 1];
   if (doK.userId !== userId) throw new LanacGreska("Predaju beleži karika koja robu prima.", 403);
@@ -523,7 +523,7 @@ export async function zabeleziPredaju(userId: string, lanacId: string, body: Rec
     } else if (od.cenaPoJedinici != null && Number(od.cenaPoJedinici) > 0) {
       cena = { izvor: "CENOVNIK", cena: Number(od.cenaPoJedinici), biltenId: null, snimak: null };
     } else {
-      throw new LanacGreska("Nema STIPS cene za kategoriju, a davalac nema cenu iz cenovnika — predaja se ne može vrednovati.", 409);
+      throw new LanacGreska("Nema STIPS cene za kategoriju, a davalac nema cenu iz cenovnika, pa predaja ne može da se vrednuje.", 409);
     }
     if (!(cena.cena > 0)) throw new LanacGreska("Cena za vrednovanje predaje nije ispravna.", 409);
   }
@@ -862,7 +862,7 @@ export async function uzmiVaucerLanca(
   const ishod = await prisma.$transaction(async (tx) => {
     const korisnik = await tx.user.findUnique({
       where: { id: userId },
-      select: { maloletan: true, deaktiviranAt: true, status: true, wallet: { select: { id: true } } },
+      select: { deaktiviranAt: true, status: true, wallet: { select: { id: true } } },
     });
     if (!korisnik || !korisnik.wallet) throw new LanacGreska("Korisnik nije pronađen.", 404);
     const walletId = korisnik.wallet.id;
@@ -1168,7 +1168,7 @@ export async function preuzmiNepreuzeteDelove(lanacId: string, sada = new Date()
     for (const d of zabelezeni) {
       if (zaZabelezeno <= 0) break;
       const r = await tx.lanacDoprinos.updateMany({ where: { id: d.id, status: "ZABELEZEN", evidentiranAt: null }, data: { status: "PONISTEN" } });
-      if (r.count !== 1) throw new LanacGreska("Zabeleženi doprinos je u međuvremenu evidentiran — preuzimanje se ponavlja u narednom prolazu.", 409);
+      if (r.count !== 1) throw new LanacGreska("Doprinos na čekanju je u međuvremenu zapisan, pa se preuzimanje ponavlja u narednom prolazu.", 409);
       const uzeto = Math.min(d.iznos, zaZabelezeno);
       zaZabelezeno -= uzeto;
       const ostatak = d.iznos - uzeto;
@@ -1184,7 +1184,7 @@ export async function preuzmiNepreuzeteDelove(lanacId: string, sada = new Date()
 
     let otpisTxId: string | null = null;
     if (o.otpis > 0) {
-      // 🔴 Deveti osnov (Pravilnik čl. 17 st. 2 t. 9): zapis SME u minus — bez kapiranja na nulu.
+      // 🔴 Sedmi osnov (Pravilnik čl. 17 st. 2 t. 7): zapis SME u minus — bez kapiranja na nulu.
       otpisTxId = await upisiParLanca(tx, {
         fromWalletId: walletId,
         toWalletId: PROTOKOL_WALLET_ID,
@@ -1212,7 +1212,7 @@ export async function preuzmiNepreuzeteDelove(lanacId: string, sada = new Date()
         where: { id: preuzeti[i].id, status: "SLOBODAN" },
         data: { status: "NEPREUZET", nepreuzetIshod: ishodPreuzimanja, nepreuzetAt: sada, otpisano: otpisDela || null, otpisTxId: otpisDela ? otpisTxId : null },
       });
-      if (r.count !== 1) throw new LanacGreska("Deo je u međuvremenu promenio stanje — preuzimanje se ponavlja u narednom prolazu.", 409);
+      if (r.count !== 1) throw new LanacGreska("Deo je u međuvremenu promenio stanje, pa se preuzimanje ponavlja u narednom prolazu.", 409);
     }
     const stanje = await tx.wallet.findUniqueOrThrow({ where: { id: walletId }, select: { balance: true } });
     return { ...o, istekliPreuzeto: istekli.count, stanjePosle: stanje.balance };
@@ -1230,7 +1230,7 @@ export async function preuzmiNepreuzeteDelove(lanacId: string, sada = new Date()
       parametri: { naziv: l.naziv, delova, otpis: ishod.otpis, ponisteno: ishod.ponistenje, zabelezeno: ishod.zabelezenoPonisteno, stanje: ishod.stanjePosle, clan: program ? "46" : "52" },
       naslov: minus ? "Zapis je otpisom postao negativan" : "Preuzeti su nepreuzeti delovi",
       tekst:
-        `Po isteku roka preuzeto je ${delova} nepreuzetih delova iz „${l.naziv}" (${osnov}). Otpisano je ${ishod.otpis} POEN po devetom osnovu (Pravilnik o KOLO sistemu, čl. 17 st. 2 t. 9)` +
+        `Po isteku roka preuzeto je ${delova} nepreuzetih delova iz „${l.naziv}" (${osnov}). Otpisano je ${ishod.otpis} POEN po sedmom osnovu (Pravilnik o KOLO sistemu, čl. 17 st. 2 t. 7)` +
         `, poništeno iz zapisa ${ishod.ponistenje} POEN, a od zabeleženog doprinosa poništeno je ${ishod.zabelezenoPonisteno} POEN.` +
         (minus ? ` Tvoj zapis je sada negativan (${ishod.stanjePosle} POEN); POEN koji pristigne prvo popunjava taj iznos.` : ""),
       link: "/novcanik",

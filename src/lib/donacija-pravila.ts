@@ -1,27 +1,12 @@
 /**
- * Nivoi donacija i koeficijent evidencije — ČISTE funkcije, bez Prisme.
+ * Donacije i novčano pokroviteljstvo — ČISTE funkcije, bez Prisme.
  *
- * Zaseban fajl zato što ovu tabelu čita i admin ekran u pretraživaču. Dok je
- * stajala uz servisne funkcije (`protokol/donacija.ts`, koji uvozi Prismu),
- * klijent nije mogao da je uveze, pa je admin panel držao SOPSTVENU prepisanu
- * tabelu — i ta prepisana tabela je bila pogrešna: nosila je nivoe
- * POKROVITELJSTVA (7 nivoa, fiksan bonus) pod naslovom „Pragovi donacija".
- * Zato se sada čita odavde i ne može da odluta.
- *
- * `protokol/donacija.ts` sve ovo re-eksportuje, pa server ima jedan ulaz.
+ * Zaseban fajl zato što ova pravila čita i ekran u pretraživaču. `protokol/donacija.ts`
+ * ih re-eksportuje, pa server ima jedan ulaz.
  */
 
 import { procitajImePrezime } from "@/lib/identitet-pravila";
 
-/**
- * Jedanaest nivoa, koeficijent od 1,00 do 2,00 (Pravilnik o pokroviteljstvu i
- * donacijama, čl. 8). Nivo 1 nema donji prag: pokriva svaku donaciju ispod
- * 5.000 RSD; Nivo 2 počinje na 5.000 RSD.
- *
- * Broj evidentiranih POENA = iznos donacije (RSD) × koeficijent evidencije
- * novodostignutog nivoa, primenjen na CELU novu donaciju. Nivo je kumulativan i
- * trajan. `do` je donji prag kumulativne donacije (RSD) za dati nivo.
- */
 /*
  * 🔴 Prag provere porekla sredstava je UKINUT (registar 2026-10, mera N2-M1;
  * odluka vlasnika 24.10.2026): identifikaciju uplatioca i proveru porekla
@@ -31,14 +16,6 @@ import { procitajImePrezime } from "@/lib/identitet-pravila";
 
 // Kapa na kartičnoj uplati i brzinska kočnica (mera M-11) prestale su setom 5.0.9:
 // kartično plaćanje je uklonjeno (donacije čl. 4 st. 1).
-
-/**
- * 🔴 Maloletni korisnik ne donira (odluka vlasnika, 26.10.2026). Ekran `/donacije`
- * dete vraća na početnu, ali ekran nije poslednja reč: istu poruku vraćaju
- * kartična i IPS ruta, a `evidentirajDonaciju` je baca za svaki put evidentiranja
- * (i ručni, iz izvoda po pozivu na broj). Brana `donacija-dete-izvor.test.ts`.
- */
-export const PORUKA_DETE_NE_DONIRA = "Maloletni korisnik ne može da donira.";
 
 /**
  * Normalizuje ime uplatioca u ključ za poređenje (mera C-1 uz R-01).
@@ -65,33 +42,30 @@ export function normalizujUplatioca(ime: string | null | undefined): string | nu
   return kljuc.length >= 3 ? kljuc : null;
 }
 
-export const RANG_TABELA: { nivo: number; do: number; kurs: number }[] = [
-  { nivo: 1,  do:               0, kurs: 1.00 },
-  { nivo: 2,  do:           5_000, kurs: 1.10 },
-  { nivo: 3,  do:          10_000, kurs: 1.20 },
-  { nivo: 4,  do:          20_000, kurs: 1.30 },
-  { nivo: 5,  do:          50_000, kurs: 1.40 },
-  { nivo: 6,  do:         100_000, kurs: 1.50 },
-  { nivo: 7,  do:         200_000, kurs: 1.60 },
-  { nivo: 8,  do:         500_000, kurs: 1.70 },
-  { nivo: 9,  do:       1_000_000, kurs: 1.80 },
-  { nivo: 10, do:       2_000_000, kurs: 1.90 },
-  { nivo: 11, do:       5_000_000, kurs: 2.00 },
-];
 /**
- * 🔴 Tabela ima JEDANAEST nivoa i staje na koeficijentu 2,00 (odluka vlasnika
- * 25.10.2026). Od 28.10.2026 važi samo za donaciju fizičkog lica. Svaki kumulativ od
- * 5.000.000 RSD naviše ostaje na nivou 11. Do tada se tabela nastavljala bez
- * kraja (odluka 2026-09-08); zatečeni zapisi sa višim nivoom ostaju kakvi jesu.
+ * 🔴 Za svaki dinar jedan POEN (Pravilnik o pokroviteljstvu i donacijama čl. 8 i čl. 22
+ * st. 1; odluka vlasnika 18.12.2026 „donacije 1:1“): i za donaciju fizičkog lica i za
+ * novčano pokroviteljstvo. Nivoa donacija i koeficijenta evidencije donacije više nema —
+ * ni u obračunu ni kao oznaka (profil, liste, uz pokrovitelja). Broj POEN-a ne zavisi od
+ * ranijih donacija ni od pravnog oblika. Koeficijent ostaje samo za hranu (donacije čl. 22
+ * st. 4) i za obračunski koeficijent ZRNA — oni ne žive ovde.
  *
- * Prag se računa (`pragZaNivo`), a `RANG_TABELA` služi kao provera.
+ * Istorija: do 18.12.2026 jedanaest nivoa sa koeficijentom od 1,00 do 2,00 (`RANG_TABELA`),
+ * i za pokrovitelja nad njegovim kumulativom. Već evidentiran POEN se ne ispravlja (čl. 55
+ * Pravilnika o KOLO sistemu); snimljeni `DonationRecord.level` zatečenih zapisa ostaje.
  */
+export function poenZaIznos(rsd: number): number {
+  if (!Number.isFinite(rsd) || rsd <= 0) return 0;
+  return Math.round(rsd);
+}
 
-/** Najviši nivo tabele (čl. 8 st. 3); njegov koeficijent je 2,00. */
-export const NAJVISI_NIVO = 11;
-
-/** Korak koeficijenta po nivou (čl. 8 st. 2). */
-export const KORAK_KOEFICIJENTA = 0.1;
+/**
+ * Vrednost koja se od 18.12.2026 upisuje u kolone koje su nosile nivo
+ * (`DonationRecord.level`, `PokroviteljBonusEmisija.nivo`). Kolone ostaju zbog zatečenih
+ * zapisa (istorija se ne prepravlja, pravilo 6 i 11); nov zapis nosi 0 — „bez nivoa“, kao
+ * što je i zapis na čekanju (IPS ruta) uvek nosio 0. Kod ih više ne čita.
+ */
+export const BEZ_NIVOA = 0;
 
 /** Najmanji iznos prijave pokroviteljstva (čl. 19 st. 2) — ispod toga ugovor košta više. */
 export const MINIMUM_PRIJAVE_POKROVITELJSTVA = 10_000;
@@ -141,89 +115,27 @@ export function procitajPrijavuPokroviteljstva(
 }
 
 /**
- * Donji prag kumulativa (RSD) za dati nivo. Nivo 1 nema prag (svaka donacija
- * nosi POEN), nivo 2 je 5.000, a od nivoa 3 naviše niz je 1–2–5 počev od 10.000.
- */
-export function pragZaNivo(nivo: number): number {
-  if (nivo <= 1) return 0;
-  if (nivo === 2) return 5_000;
-  const j = nivo - 3;
-  const mantisa = [1, 2, 5][j % 3];
-  return mantisa * Math.pow(10, 4 + Math.floor(j / 3));
-}
-
-/**
- * Koeficijent za dati nivo, najviše 2,00 (nivo 11). Računa se u celim brojevima
- * (stotinkama) — sa `1 + (n-1) * 0.1` jedanaesti nivo daje 2.0000000000000004.
- */
-export function koeficijentZaNivo(nivo: number): number {
-  return (100 + (Math.min(NAJVISI_NIVO, Math.max(1, nivo)) - 1) * 10) / 100;
-}
-
-
-
-/**
- * Vraća nivo i koeficijent evidencije za dati kumulativni RSD iznos.
- * Svaki iznos (uključujući 0) je bar Nivo 1 (koeficijent 1,00).
- */
-export function nivoZaKumulativ(kumulativRSD: number): { nivo: number; kurs: number } {
-  // Penjanje po pragovima do najvišeg nivoa. Besmislen unos (Infinity, NaN,
-  // negativan) pada na nivo 1.
-  if (!Number.isFinite(kumulativRSD) || kumulativRSD < 0) return { nivo: 1, kurs: 1.0 };
-  let nivo = 1;
-  while (nivo < NAJVISI_NIVO && kumulativRSD >= pragZaNivo(nivo + 1)) nivo++;
-  return { nivo, kurs: koeficijentZaNivo(nivo) };
-}
-
-/**
- * 🔴 Novčano pokroviteljstvo ide po NIVOU POKROVITELJA (donacije čl. 22 st. 1, set 5.0.8;
- * odluka vlasnika 04.11.2026): ista tabela iz čl. 8 (`nivoZaKumulativ`), ali nad
- * kumulativnim doprinosom POKROVITELJA (firma po PIB-u, gazdinstvo po BPG-u), koji se
- * vodi odvojeno od lične kumulativne donacije podnosioca i ne sabira se sa njom (čl. 22
- * st. 3). Pravni oblik ne utiče na koeficijent; tabela pokrovitelja nikad nije viša od
- * tabele za fizička lica (inače bi put preko firme bio jeftiniji i davao više — razlog
- * zbog kog je ×1,20 pao 17.10.2026).
- *
- * Istorija: ×1,20 do 17.10.2026, ista tabela nad zbirom firme do 28.10.2026, pa
- * koeficijent 1,00 bez nivoa do 04.11.2026. Zatečeni zapisi se ne diraju (čl. 55);
- * kumulativ zatečenih pokrovitelja ulazi u nivo (čl. 22 st. 1).
+ * Novčano pokroviteljstvo (donacije čl. 22 st. 1): za svaki dinar jedan POEN, kao i lična
+ * donacija. Kumulativ pokrovitelja (firma po PIB-u, gazdinstvo po BPG-u) i dalje se vodi,
+ * jer po njemu ide spisak pokrovitelja (čl. 21 st. 2, čl. 25), ali na broj POEN-a ne utiče.
  */
 export function poenZaPokroviteljstvo(
   kumulativPokroviteljaRSD: number,
   rsdIznos: number,
-): { nivo: number; kurs: number; poen: number; noviKumulativ: number } {
+): { poen: number; noviKumulativ: number } {
   const dosada = Number.isFinite(kumulativPokroviteljaRSD) && kumulativPokroviteljaRSD > 0 ? kumulativPokroviteljaRSD : 0;
-  if (!Number.isFinite(rsdIznos) || rsdIznos <= 0) {
-    const { nivo, kurs } = nivoZaKumulativ(dosada);
-    return { nivo, kurs, poen: 0, noviKumulativ: dosada };
-  }
-  const r = izracunajPoenZaDonaciju(dosada, rsdIznos);
-  return { nivo: r.noviNivo, kurs: r.kurs, poen: r.poen, noviKumulativ: r.noviKumulativ };
+  if (!Number.isFinite(rsdIznos) || rsdIznos <= 0) return { poen: 0, noviKumulativ: dosada };
+  return { poen: poenZaIznos(rsdIznos), noviKumulativ: dosada + rsdIznos };
 }
 
 /**
- * Redovi za prikaz — svih jedanaest nivoa. Prikaz, ne pravilo: obračun ide kroz
- * `nivoZaKumulativ`.
- */
-export function tabelaZaPrikaz(doNivoa = NAJVISI_NIVO): { nivo: number; do: number; kurs: number }[] {
-  return Array.from({ length: doNivoa }, (_, i) => ({
-    nivo: i + 1,
-    do: pragZaNivo(i + 1),
-    kurs: koeficijentZaNivo(i + 1),
-  }));
-}
-
-/**
- * Izračunava POEN za novu donaciju po koeficijentnom modelu (čl. 8):
- * koeficijent novodostignutog nivoa (na osnovu novog kumulativa) primenjuje se
- * na celu novu donaciju. Zaokruživanje: Math.round() (POEN je ceo broj).
+ * POEN za novu donaciju (čl. 8): iznos donacije u dinarima, zaokružen `Math.round()`
+ * (POEN je ceo broj). Kumulativ javnih donacija se i dalje vodi (`cumulativeRSD`), ali na
+ * broj POEN-a ne utiče.
  */
 export function izracunajPoenZaDonaciju(
   dosadaRSD: number,
   novaRSD: number
-): { noviKumulativ: number; noviNivo: number; kurs: number; poen: number } {
-  const noviKumulativ = dosadaRSD + novaRSD;
-  const { nivo, kurs } = nivoZaKumulativ(noviKumulativ);
-  const poen = Math.round(novaRSD * kurs);
-  return { noviKumulativ, noviNivo: nivo, kurs, poen };
+): { noviKumulativ: number; poen: number } {
+  return { noviKumulativ: dosadaRSD + novaRSD, poen: poenZaIznos(novaRSD) };
 }

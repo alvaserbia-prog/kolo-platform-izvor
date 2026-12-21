@@ -7,7 +7,7 @@ import { OperativniGreska, odluciOPrijavi } from "@/lib/protokol/operativni-post
 /** POST — odluka o prijavi u zadatku sa odobravanjem (čl. 12 st. 3–5): `{ odobri, razlog }`. */
 export async function POST(req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
   const session = await getServerSession(authOptions);
-  if (!session) return await greska("Nije autorizovano.", 401);
+  if (!session) return await greska("Nisi prijavljen. Prijavi se ponovo.", 401);
   const { id } = await params;
   const body = await req.json().catch(() => ({}));
   try {

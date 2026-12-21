@@ -73,7 +73,8 @@ export default function PrijavaForma({
   const [naziv, setNaziv] = useState(pocetno?.naziv ?? "");
   const [opis, setOpis] = useState(pocetno?.opis ?? "");
   const [bpg, setBpg] = useState(pocetno?.bpg ?? "");
-  const [neregistrovano, setNeregistrovano] = useState(pocetno?.neregistrovano ?? false);
+  // BPG je jedno neobavezno polje, bez kućice (217): bez broja gazdinstvo je neregistrovano.
+  const neregistrovano = bpg.trim().length === 0;
   const [naselje, setNaselje] = useState(pocetno?.naselje ?? "");
   const [tacka, setTacka] = useState<{ lat: number; lng: number } | null>(
     pocetno?.lat != null && pocetno?.lng != null ? { lat: pocetno.lat, lng: pocetno.lng } : null,
@@ -127,7 +128,6 @@ export default function PrijavaForma({
     (!trebaTelefon || ispravanTelefon(telefon)) &&
     naziv.trim().length >= 2 &&
     opis.trim().length > 0 &&
-    (!uSrbiji || neregistrovano || bpg.trim().length > 0) &&
     naselje.trim().length > 0 &&
     adresa.trim().length >= 3 &&
     tacka !== null &&
@@ -140,7 +140,18 @@ export default function PrijavaForma({
     if (radi) return;
     // Dugme se ne gasi zbog nepotpunog obrasca: klik kaže šta fali (dizajn-sistem.md).
     if (!spremno || !tacka) {
-      setGreska(t("prijava_fali"));
+      // Obrazac imenuje polja koja fale (220), ne samo da nešto fali.
+      const fale = [
+        !(upisanoIme !== null || procitajImePrezime(imePrezime).ok) && t("polje_ime_prezime"),
+        trebaTelefon && !ispravanTelefon(telefon) && t("polje_telefon"),
+        naziv.trim().length < 2 && t("polje_naziv"),
+        !opis.trim() && t("polje_opis"),
+        !naselje.trim() && t("polje_naselje"),
+        adresa.trim().length < 3 && t("polje_adresa"),
+        (tacka === null || !tackaUDrzavi(tacka.lat, tacka.lng, drzava)) && t("polje_lokacija"),
+        (!izjava || (trebaIzjavaAdrese && !izjavaAdresa)) && t("prijava_fali_izjava"),
+      ].filter(Boolean);
+      setGreska(t("prijava_fali_polja", { polja: fale.join(", ") }));
       return;
     }
     setRadi(true);
@@ -224,13 +235,8 @@ export default function PrijavaForma({
           className={polje}
           inputMode="numeric"
           value={bpg}
-          disabled={neregistrovano}
           onChange={(e) => setBpg(e.target.value)}
         />
-        <label className="mt-2 flex min-h-9 items-center gap-2 text-sm">
-          <input type="checkbox" checked={neregistrovano} onChange={(e) => setNeregistrovano(e.target.checked)} />
-          {t("polje_neregistrovano")}
-        </label>
         <p className="mt-1 text-xs text-kolo-muted">{t("polje_bpg_napomena")}</p>
       </div>}
 

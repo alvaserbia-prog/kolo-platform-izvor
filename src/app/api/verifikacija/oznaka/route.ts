@@ -33,7 +33,7 @@ export async function PATCH(req: NextRequest) {
   const verifikacijaId = typeof body.verifikacijaId === "string" ? body.verifikacijaId : "";
   const oznaka = typeof body.oznaka === "string" ? body.oznaka : "";
   if (!verifikacijaId) {
-    return await greska("verifikacijaId je obavezan.", 400);
+    return await greska("Zahtev nije potpun. Osveži stranu i pokušaj ponovo.", 400);
   }
 
   try {
@@ -48,6 +48,6 @@ export async function PATCH(req: NextRequest) {
       return await greska(e.message, e.statusCode);
     }
     console.error("[PATCH /api/verifikacija/oznaka]", e);
-    return await greska("Greška servera", 500);
+    return await greska("Nešto nije uspelo kod nas. Pokušaj ponovo za koji minut.", 500);
   }
 }

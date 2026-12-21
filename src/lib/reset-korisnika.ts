@@ -87,35 +87,14 @@ export async function resetujNalogNaPrviDan(userId: string): Promise<ResetRezult
     throw new ResetGreska("Nalog početnog člana (osnivača) se ne resetuje.", 400);
   }
   if (user.deaktiviranAt) {
-    throw new ResetGreska("Nalog je ugašen — reset ne oživljava obrisan nalog.", 409);
-  }
-
-  // Reset obara sve potvrde stvarnosti naloga. Kod roditelja bi to njegovo dete
-  // vratilo iz stanja `AKTIVNO` u `POVEZANO` (Modul Deca, čl. 6) — prestao bi upis
-  // POEN-a po prijateljstvima — a postupak potvrde iz čl. 13 ostao bi da visi nad
-  // potvrđivačima koji sa detetom nemaju veze. Nalog deteta se briše preko
-  // roditeljskog ekrana, ne ovim alatom.
-  const brojDece = await prisma.roditeljstvo.count({
-    where: { roditeljId: userId, dete: { deaktiviranAt: null } },
-  });
-  if (brojDece > 0) {
-    throw new ResetGreska(
-      "Nalog ima povezano dete — reset bi mu oborio potvrde i zaustavio upis POENA na detetovom nalogu.",
-      400,
-    );
-  }
-  if (user.maloletan) {
-    throw new ResetGreska(
-      "Nalog deteta se ne resetuje — briše ga roditelj sa svog profila.",
-      400,
-    );
+    throw new ResetGreska("Nalog je ugašen, a reset ne oživljava obrisan nalog.", 409);
   }
 
   const brojPokrovitelja =
     (await prisma.pokrovitelj.count({ where: { vlasnikId: userId } })) +
     (await prisma.upisPokrovitelja.count({ where: { vlasnikUserId: userId } }));
   if (brojPokrovitelja > 0) {
-    throw new ResetGreska("Nalog je vlasnik pokrovitelja — reset bi pokidao evidenciju pokroviteljstva.", 400);
+    throw new ResetGreska("Nalog je vlasnik pokrovitelja, a reset bi pokidao zapis o pokroviteljstvu.", 400);
   }
 
   // Registar odluka Gornjeg Kola je nepromenljiv (Pravilnik o Gornjem Kolu čl. 19),
@@ -125,7 +104,7 @@ export async function resetujNalogNaPrviDan(userId: string): Promise<ResetRezult
   });
   if (zatvoreniPredlozi > 0) {
     throw new ResetGreska(
-      "Nalog je autor predloga koji je već u registru odluka — registar je nepromenljiv, pa se ovaj nalog ne resetuje.",
+      "Nalog je autor predloga koji je već u registru odluka. Registar se ne menja, pa se ovaj nalog ne resetuje.",
       400,
     );
   }
@@ -138,7 +117,7 @@ export async function resetujNalogNaPrviDan(userId: string): Promise<ResetRezult
 
   // ── 1. Graf verifikacija ───────────────────────────────────────────────────
   // Nalog izlazi iz lanca potvrda sa svim posledicama po druge ljude — vidi
-  // `verifikacije-naloga.ts` (isti postupak koristi i prevođenje u maloletni).
+  // `verifikacije-naloga.ts`.
   const { ponisteno: ponistenoVerifikacija, poenVracenOdDrugih } =
     await oboriVerifikacijeNaloga(userId);
 
@@ -162,8 +141,6 @@ export async function resetujNalogNaPrviDan(userId: string): Promise<ResetRezult
     const p = await prisma.$transaction((tx) => preracunajStatusNaloga(tx, potvrdjeniId));
     promeneDrugih.push({ id: potvrdjeniId, p });
   }
-  // Potvrde postojanja deteta koje je ovaj nalog dao (deca čl. 13, set 4.8.2).
-  prebroj(await prisma.potvrdaPostojanjaDeteta.deleteMany({ where: { potvrdioId: userId } }));
 
   // Nadzori nad tuđim verifikacijama koje ovaj nalog nije dodirivao kao strana
   // (veze su ostale, otpada samo zapis nadzora).
@@ -301,8 +278,6 @@ export async function resetujNalogNaPrviDan(userId: string): Promise<ResetRezult
   // kojima je OVAJ nalog otvarao tuđe podatke pripadaju pozvanima i ostaju.
   prebroj(await prisma.zahtevZaRazgovor.deleteMany({ where: { userId } }));
   prebroj(await prisma.zapisOtvaranjaPoziva.deleteMany({ where: { pozvaniId: userId } }));
-  // Prijave lažnog roditeljstva koje je nalog podneo (deca čl. 17).
-  prebroj(await prisma.prijavaRoditeljstva.deleteMany({ where: { podnosilacId: userId } }));
 
   // ── 10. Sam nalog ──────────────────────────────────────────────────────────
   // Ostaju: id, email, lozinka, pseudonim, memberHash, donatorskiBroj i wallet —
@@ -331,11 +306,6 @@ export async function resetujNalogNaPrviDan(userId: string): Promise<ResetRezult
       vodicVidjenAt: null,
       pseudonimChangedAt: null,
       emailObavestenja: true,
-      // Nalog treba da zatekne stanje sa dana registracije, a nov nalog školu nema.
-      // Uz to se briše i rok od 30 dana — inače bi resetovan nalog nasledio čekanje
-      // koje ničim nije zaslužio.
-      skolaSifra: null,
-      skolaPromenjenaAt: null,
       createdAt: new Date(),
     },
   });

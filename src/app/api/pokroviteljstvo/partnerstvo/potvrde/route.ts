@@ -8,6 +8,6 @@ import { izvrsenjaZaOvlascenog } from "@/lib/protokol/partnerstvo";
 // direktor ovlastio (donacije čl. 40 st. 1). Prazno za svakog drugog.
 export async function GET() {
   const session = await getServerSession(authOptions);
-  if (!session) return await greska("Nije prijavljen.", 401);
+  if (!session) return await greska("Nisi prijavljen. Prijavi se ponovo.", 401);
   return NextResponse.json({ izvrsenja: await izvrsenjaZaOvlascenog(session.user.id) });
 }

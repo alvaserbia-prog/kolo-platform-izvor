@@ -28,7 +28,7 @@ export async function GET() {
     },
   });
   if (!user) {
-    return await greska("Korisnik ne postoji.", 404);
+    return await greska("Korisnik nije pronađen.", 404);
   }
 
 

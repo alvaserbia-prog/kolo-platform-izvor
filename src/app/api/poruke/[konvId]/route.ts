@@ -3,8 +3,6 @@ import { greska } from "@/lib/greska-api";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
-import { smeDaKomunicira, ucitajUcesnika } from "@/lib/protokol/deca";
-import { PORUKA_RASKINUTO, raskinutoIzmedju, suPrijatelji } from "@/lib/protokol/prijateljstva";
 import { posleNovePoruke } from "@/lib/poruka-obavestenja";
 
 async function getKonv(konvId: string, meId: string) {
@@ -29,24 +27,13 @@ export async function GET(
   const [drugiUser, jaUser] = await Promise.all([
     prisma.user.findUnique({
       where: { id: drugiId },
-      select: { id: true, pseudonim: true, avatar: true, maloletan: true },
+      select: { id: true, pseudonim: true, avatar: true },
     }),
     prisma.user.findUnique({
       where: { id: session.user.id },
-      select: { avatar: true, maloletan: true },
+      select: { avatar: true },
     }),
   ]);
-
-  // Modul Deca, deca čl. 19 st. 3: kad punoletni korisnik piše detetu, u razgovoru mu
-  // stoji vidljiv natpis da razgovor čita roditelj. To je i odvraćanje i poštenje —
-  // ko piše detetu, treba da zna pred kim piše.
-  const roditeljCita = (drugiUser?.maloletan ?? false) && !(jaUser?.maloletan ?? false);
-
-  // Razgovor ugašen raskidom prijateljstva — polje za pisanje se ne prikazuje.
-  const razgovorZatvoren =
-    (drugiUser?.maloletan ?? false) &&
-    (jaUser?.maloletan ?? false) &&
-    (await raskinutoIzmedju(session.user.id, drugiId));
 
   const poruke = await prisma.poruka.findMany({
     where: { konverzacijaId: konvId },
@@ -82,8 +69,6 @@ export async function GET(
 
   return NextResponse.json({
     drugiUser,
-    roditeljCita,
-    razgovorZatvoren,
     povod,
     mojAvatar: jaUser?.avatar ?? null,
     mojPseudonim: session.user.pseudonim,
@@ -113,42 +98,11 @@ export async function POST(
   const k = await getKonv(konvId, session.user.id);
   if (!k) return await greska("Konverzacija nije pronađena.", 404);
 
-  // ── Modul Deca (deca čl. 22) ───────────────────────────────────────────────────
-  //
-  // 🔴 Ovlašćenje za pisanje se proverava PRI SVAKOJ PORUCI, ne samo pri otvaranju
-  // razgovora. Bez toga bi zatečen razgovor nastavio da radi i pošto roditelj povuče
-  // saglasnost — pravila bi važila samo dok neko ne otvori staru prepisku.
   const drugiUcesnikId = k.user1Id === session.user.id ? k.user2Id : k.user1Id;
-  const [jaUcesnik, drugiUcesnik] = await Promise.all([
-    ucitajUcesnika(session.user.id),
-    ucitajUcesnika(drugiUcesnikId),
-  ]);
-  if (!jaUcesnik || !drugiUcesnik) return await greska("Konverzacija nije pronađena.", 404);
-  if (jaUcesnik.maloletan || drugiUcesnik.maloletan) {
-    // `smeDaKomunicira` sam odbija nalog koji još čeka roditelja (čl. 5 st. 1 t. 1), a dete
-    // sa roditeljem pušta samo prema prijatelju (čl. 5 st. 1 t. 2, 22 st. 6).
-    const prijatelji =
-      jaUcesnik.maloletan && drugiUcesnik.maloletan
-        ? await suPrijatelji(jaUcesnik.id, drugiUcesnik.id)
-        : false;
-    const dozvoljeno = smeDaKomunicira(jaUcesnik, drugiUcesnik, prijatelji);
-    if (!dozvoljeno.ok) return await greska(dozvoljeno.razlog, dozvoljeno.status);
-  }
-
-  // Raskid prijateljstva gasi i zatečeni razgovor (odluka vlasnika, 31.08.2026).
-  // Bez ovoga je jedini potez kojim se dete povlači od nekoga koštao 500 POENA i
-  // nije prekidao ono zbog čega se povlači.
-  if (
-    jaUcesnik.maloletan &&
-    drugiUcesnik.maloletan &&
-    (await raskinutoIzmedju(jaUcesnik.id, drugiUcesnik.id))
-  ) {
-    return await greska(PORUKA_RASKINUTO, 403);
-  }
 
   const { tekst } = await req.json();
   if (!tekst?.trim()) return await greska("Poruka ne sme biti prazna.", 400);
-  if (tekst.trim().length > 1000) return await greska("Poruka je predugačka (max 1000 znakova).", 400);
+  if (tekst.trim().length > 1000) return await greska("Poruka je predugačka. Najviše 1000 znakova.", 400);
 
   // Povod čeka otkad je kliknuto „Kontaktiraj". Troši ga PRVA poruka onoga ko
   // nije vlasnik oglasa — vlasnik odgovara na svoj oglas, njemu kartica ne treba.
@@ -179,15 +133,13 @@ export async function POST(
 
   // Nove poruke se NE evidentiraju kao notifikacije (zvonce) — nepročitane poruke
   // se broje crvenim badge-om na ikonici "Poruke" (GET /api/poruke/brojac).
-  // Push, mejl primaocu i zvonce roditelju idu kroz `posleNovePoruke`, isto kao
+  // Push i mejl primaocu idu kroz `posleNovePoruke`, isto kao
   // prva poruka sa stranice oglasa (`POST /api/poruke`).
   posleNovePoruke({
     konvId,
     poruka: { id: poruka.id, tekst: poruka.tekst },
     posiljac: { id: session.user.id, pseudonim: session.user.pseudonim },
     primalacId: drugiUcesnikId,
-    ja: jaUcesnik,
-    drugi: drugiUcesnik,
   });
 
   return NextResponse.json({

@@ -22,7 +22,7 @@ import {
 
 export async function POST(req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
   const session = await getServerSession(authOptions);
-  if (!session || !jeSuperadmin(session.user)) return await greska("Pristup odbijen.", 403);
+  if (!session || !jeSuperadmin(session.user)) return await greska("Nemaš pristup ovome.", 403);
 
   const { id } = await params;
   let body: { obrazlozenje?: unknown } = {};
@@ -51,6 +51,6 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
   } catch (e) {
     if (e instanceof VerifikacijaGreska) return await greska(e.message, e.statusCode);
     console.error("[POST /api/admin/korisnici/[id]/potvrdi]", e);
-    return await greska("Greška servera", 500);
+    return await greska("Nešto nije uspelo kod nas. Pokušaj ponovo za koji minut.", 500);
   }
 }

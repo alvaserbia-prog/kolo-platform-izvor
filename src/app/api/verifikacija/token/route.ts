@@ -49,6 +49,6 @@ export async function POST() {
       return await greska(e.message, e.statusCode);
     }
     console.error("[POST /api/verifikacija/token]", e);
-    return await greska("Greška servera", 500);
+    return await greska("Nešto nije uspelo kod nas. Pokušaj ponovo za koji minut.", 500);
   }
 }

@@ -40,7 +40,7 @@ export function jeOsnovSpiska(x: unknown): x is OsnovSpiska {
 /**
  * Na spisak dolazi samo KORISNIK (Uslovi čl. 14 st. 5; dokaz čl. 8; tabela dozvola
  * `ULAZ_NA_SPISAK`). Gost Kola je već uveden u Kolo i spisak ne vidi ni kao
- * pozvani; dete ne dolazi na spisak (čl. 8 st. 5).
+ * pozvani.
  */
 export function smeNaSpisak(status: string): boolean {
   return (SVI_STATUSI as readonly string[]).includes(status) && sme("ULAZ_NA_SPISAK", status as StatusUcesnika);
@@ -71,14 +71,12 @@ export type DonacijaZaSpisak = {
   imeSePoklapa: boolean;
   /** Uplatilac ne stoji uz drugi nalog (mera C-1). */
   uplatilacJedinstven: boolean;
-  maloletan: boolean;
 };
 
 /** Da li javna donacija vodi korisnika na spisak (čl. 8 st. 1 t. 2, st. 3). */
 export function donacijaVodiNaSpisak(u: DonacijaZaSpisak): boolean {
   return (
     u.javno &&
-    !u.maloletan &&
     u.imeSePoklapa &&
     u.uplatilacJedinstven &&
     u.iznosRsd >= PRAG_POTVRDE_UPLATOM_RSD
@@ -89,8 +87,8 @@ export function donacijaVodiNaSpisak(u: DonacijaZaSpisak): boolean {
  * Da li pokroviteljstvo vodi podnosioca na spisak (čl. 8 st. 1 t. 3). Samo novac:
  * pokroviteljstvo dobrima ne vodi na spisak (st. 3).
  */
-export function pokroviteljstvoVodiNaSpisak(p: { novcano: boolean; maloletan: boolean }): boolean {
-  return p.novcano && !p.maloletan;
+export function pokroviteljstvoVodiNaSpisak(p: { novcano: boolean }): boolean {
+  return p.novcano;
 }
 
 /**
@@ -98,6 +96,6 @@ export function pokroviteljstvoVodiNaSpisak(p: { novcano: boolean; maloletan: bo
  * on je nosilac, a status mu je korisnik — bez obzira na to da li je gazdinstvo
  * upisano u Registar.
  */
-export function gazdinstvoVodiNaSpisak(g: { nosilac: boolean; status: string; maloletan: boolean }): boolean {
-  return g.nosilac && !g.maloletan && smeNaSpisak(g.status);
+export function gazdinstvoVodiNaSpisak(g: { nosilac: boolean; status: string }): boolean {
+  return g.nosilac && smeNaSpisak(g.status);
 }

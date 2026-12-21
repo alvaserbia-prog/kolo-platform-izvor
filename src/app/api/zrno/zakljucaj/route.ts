@@ -11,7 +11,7 @@ import { smeAktiviratiZrno } from "@/lib/gornje-kolo-pravila";
 // POST /api/zrno/zakljucaj — SLOBODNO → AKTIVNO (period čekanja 1 dan)
 export async function POST(req: NextRequest) {
   const session = await getServerSession(authOptions);
-  if (!session) return await greska("Nije prijavljen.", 401);
+  if (!session) return await greska("Nisi prijavljen. Prijavi se ponovo.", 401);
   // Aktivira samo čuvar Kola (Pravilnik čl. 23 st. 2, 28 st. 3): gost Kola
   // upisano ZRNO ne aktivira dok ne bude potvrđen (čl. 22 st. 3), a korisniku je ZRNO
   // zamrznuto (čl. 29 st. 1). Provera se ponavlja i pri izvršenju u ponoć.
@@ -21,14 +21,14 @@ export async function POST(req: NextRequest) {
 
   const stanje = await prisma.zrnoStanje.findUnique({ where: { userId: session.user.id } });
   if (!stanje || stanje.slobodno <= 0)
-    return await greska("Nemate slobodnih ZRNA.", 400);
+    return await greska("Nemaš slobodnog ZRNA za aktiviranje.", 400);
 
   const body = await req.json();
   const kolicina = Number(body.kolicina);
   if (!kolicina || kolicina <= 0 || !Number.isInteger(kolicina))
-    return await greska("Unesite pozitivan ceo broj ZRNA.", 400);
+    return await greska("Unesi pozitivan ceo broj ZRNA.", 400);
   if (kolicina > stanje.slobodno)
-    return await greska(`Imate ${stanje.slobodno} slobodnih ZRNA.`, 400);
+    return await greska(`Imaš ${stanje.slobodno} slobodnih ZRNA.`, 400);
 
   const danas = beogradskiDan();
 
@@ -41,7 +41,7 @@ export async function POST(req: NextRequest) {
     `Korisnik: ${session.user.pseudonim}\nKoličina: ${kolicina.toLocaleString("sr-RS")} ZRNA`
   );
 
-  return NextResponse.json({ ok: true, poruka: "Zahtev primljen. Zaključavanje se izvršava u ponoć." });
+  return NextResponse.json({ ok: true, poruka: "Zahtev je primljen. ZRNO se aktivira u ponoć." });
 }
 
 // DELETE /api/zrno/zakljucaj — povlačenje današnjeg zahteva (aktiviranje) pre ponoći (05.11.2026).
@@ -50,7 +50,7 @@ export async function POST(req: NextRequest) {
 // obrada izvršava zahteve do prethodnog dana, pa se povlačenje nikad ne sudara sa njom.
 export async function DELETE() {
   const session = await getServerSession(authOptions);
-  if (!session) return await greska("Nije prijavljen.", 401);
+  if (!session) return await greska("Nisi prijavljen. Prijavi se ponovo.", 401);
   const r = await prisma.zrnoStatusZahtev.updateMany({
     where: { userId: session.user.id, date: beogradskiDan(), status: "PENDING", akcija: "ZAKLJUCAJ" },
     data: { status: "CANCELLED" },

@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
-import { redirect } from "next/navigation";
 import { sesija } from "@/lib/sesija";
 import { gazdinstvaZaMapu } from "@/lib/protokol/gazdinstvo";
 import { pokroviteljiZaMapu, mestaPredajeZaMapu } from "@/lib/protokol/upis-pokrovitelja";
@@ -14,7 +13,7 @@ import NaslovStranice from "@/components/ui/NaslovStranice";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("mapa");
-  return { title: `${t("naslov")} — KOLO`, description: t("meta_opis") };
+  return { title: t("naslov"), description: t("meta_opis") }; // „— KOLO" dodaje šablon iz layout.tsx (M10)
 }
 
 /**
@@ -22,13 +21,9 @@ export async function generateMetadata(): Promise<Metadata> {
  * donacije čl. 26 st. 2), sa sopstvenim mestom u meniju odmah ispod Pijace i
  * Vaučera (odluka vlasnika 20.10.2026). Spisak gazdinstava i prijava ostaju na
  * `/gazdinstva`, koja mapu više ne ponavlja.
- *
- * Maloletni nalog se vraća na početnu iz istog razloga kao kod gazdinstava:
- * kartice vode na oglase i vaučere punoletnih.
  */
 export default async function MapaPage({ searchParams }: { searchParams: Promise<{ prikaz?: string }> }) {
   const session = await sesija();
-  if (session?.user.maloletan) redirect("/pocetna");
   const t = await getTranslations("mapa");
   const tg = await getTranslations("gazdinstva");
   // Natpisi dugmadi su isti kao na naslovnoj; namespace `landing` se ne šalje
@@ -42,18 +37,18 @@ export default async function MapaPage({ searchParams }: { searchParams: Promise
   // naloga, sabran na serveru — pregledaču ne ide nijedan red po licu.
   const [gazdinstva, pokrovitelji, mestaPredaje, ljudi] = await Promise.all([
     gazdinstvaZaMapu(), pokroviteljiZaMapu(), mestaPredajeZaMapu(),
-    prisma.user.findMany({ where: { ...USLOV_CLANA_U_SPISKU, maloletan: false }, select: { location: true } }),
+    prisma.user.findMany({ where: USLOV_CLANA_U_SPISKU, select: { location: true } }),
   ]);
 
   return (
     <div className="max-w-siroka mx-auto w-full pb-16 space-y-4">
       <NaslovStranice naslov={t("naslov")} opis={t("uvod")} />
-      {/* Stranica otvara firme i gazdinstva (na nju vode veze sa naslovne, Vaučera i
-          gazdinstava); `?prikaz=korisnici` otvara mapu korisnika. */}
+      {/* Stranica otvara mapu korisnika (odluka vlasnika 21.12.2026); `?prikaz=firme`
+          otvara firme i gazdinstva (veze sa strana Gazdinstva i Firme). */}
       <MapeKola
         mesta={mestaZaMapu(ljudi).mesta}
         tacke={sastaviTacke(gazdinstva, [...pokrovitelji, ...mestaPredaje])}
-        pocetni={prikaz === "korisnici" ? "KORISNICI" : "GAZDINSTVA"}
+        pocetni={prikaz === "firme" ? "GAZDINSTVA" : "KORISNICI"}
         filterFirmi
         prijavljen={!!session}
         tekst={{

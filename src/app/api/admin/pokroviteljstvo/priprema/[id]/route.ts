@@ -9,7 +9,7 @@ import { povuciPripremu, odgovorNaGreskuPripreme } from "@/lib/protokol/priprema
 // još nije prihvatilo (donacije čl. 16 st. 6). Samo superadmin.
 export async function DELETE(_req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
   const session = await getServerSession(authOptions);
-  if (!session || !jeSuperadmin(session.user)) return await greska("Pristup odbijen.", 403);
+  if (!session || !jeSuperadmin(session.user)) return await greska("Nemaš pristup ovome.", 403);
   const { id } = await params;
   try {
     await povuciPripremu(id, session.user.id);

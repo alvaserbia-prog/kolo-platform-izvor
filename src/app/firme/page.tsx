@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
-import { redirect } from "next/navigation";
 import { sesija } from "@/lib/sesija";
 import { pokroviteljiZaMapu } from "@/lib/protokol/upis-pokrovitelja";
 import LogotipPokrovitelja from "@/components/LogotipPokrovitelja";
@@ -28,7 +27,6 @@ export async function generateMetadata(): Promise<Metadata> {
  */
 export default async function FirmePage() {
   const session = await sesija();
-  if (session?.user.maloletan) redirect("/pocetna");
   const t = await getTranslations("firme");
 
   const firme = (await pokroviteljiZaMapu())
@@ -79,7 +77,7 @@ export default async function FirmePage() {
       )}
 
       <p className="text-sm flex flex-wrap gap-x-5 gap-y-1">
-        <Link href="/mapa" className="font-medium text-kolo-green-700 hover:underline">{t("link_mapa")}</Link>
+        <Link href="/mapa?prikaz=firme" className="font-medium text-kolo-green-700 hover:underline">{t("link_mapa")}</Link>
         <Link href="/pokrovitelji" className="font-medium text-kolo-green-700 hover:underline">{t("link_rang_lista")}</Link>
       </p>
     </div>

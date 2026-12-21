@@ -62,7 +62,7 @@ export async function POST(req: NextRequest) {
   // Novi tok: nalog se kreira tek sada (do ovog koraka ničega nije bilo u bazi).
   const email = normalizujEmail(session.user.pendingEmail);
   if (!email) {
-    return await greska("Nedostaju podaci o nalogu. Prijavite se ponovo.", 400);
+    return await greska("Nedostaju podaci o nalogu. Prijavi se ponovo.", 400);
   }
 
   // Idempotentno: ako je nalog s ovim email-om u međuvremenu nastao (dupli submit),

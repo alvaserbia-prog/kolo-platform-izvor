@@ -23,7 +23,7 @@ import { anonimizujPseudonime } from "@/lib/protokol/anonimizacija";
  * (AuditLog) starije od 12 meseci — Politika čl. 9 st. 3 i 6 (set 5.0).
  *
  * Anonimizuje pseudonim naloga kome je od prestanka statusa prošlo 10 godina
- * (Pravilnik čl. 55 st. 3, Politika čl. 42 st. 6; `protokol/anonimizacija.ts`).
+ * (Pravilnik čl. 55 st. 3, Politika čl. 37 st. 6; `protokol/anonimizacija.ts`).
  * Numerička istorija ostaje trajno.
  */
 export async function POST(req: NextRequest) {

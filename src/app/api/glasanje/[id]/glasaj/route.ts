@@ -8,6 +8,7 @@ import { izracunajGlasove } from "@/lib/protokol/zrno";
 import { IZBOR_STATUSA } from "@/lib/protokol/status";
 import { fazaPredloga } from "@/lib/protokol/glasanje";
 import { dohvatiFazuStatus } from "@/lib/protokol/faza-sistema";
+import { proveriDaJeDeoPoceo } from "@/lib/protokol/pocetak-delova";
 
 // POST /api/glasanje/[id]/glasaj — glasa ZA ili PROTIV, odnosno za jednu mogućnost
 export async function POST(
@@ -15,12 +16,15 @@ export async function POST(
   { params }: { params: Promise<{ id: string }> }
 ) {
   const session = await getServerSession(authOptions);
-  if (!session) return await greska("Nije prijavljen.", 401);
+  if (!session) return await greska("Nisi prijavljen. Prijavi se ponovo.", 401);
+  // Deo koji još nije počeo (Z1): radnju odbija server.
+  const nijePoceo = await proveriDaJeDeoPoceo("GORNJE_KOLO");
+  if (nijePoceo) return nijePoceo;
 
   // Glasanje Gornjeg Kola je operativno tek u Fazi 2 (Gornje Kolo čl. 3; Pravilnik čl. 41)
   const fazaSistema = await dohvatiFazuStatus();
   if (fazaSistema.faza !== "FAZA_2")
-    return await greska("Glasanje Gornjeg Kola je operativno tek u Fazi 2.", 403);
+    return await greska("Gornje Kolo još nije počelo.", 403);
 
   const { id } = await params;
   const predlog = await prisma.glasanjePredlog.findUnique({
@@ -48,11 +52,11 @@ export async function POST(
     select: { ...IZBOR_STATUSA, zrnoStanje: { select: { aktivno: true } } },
   });
   if (!glasac || !smeGlasati(glasac, glasac.zrnoStanje?.aktivno ?? 0))
-    return await greska("Glasa čuvar Kola sa aktiviranim ZRNOM.", 403);
+    return await greska("Glasa čuvar Kola sa aktivnim ZRNOM.", 403);
 
   const glasovi = await izracunajGlasove(session.user.id);
   if (glasovi <= 0)
-    return await greska("Nemate glasačku moć (potrebno aktivno ZRNO).", 403);
+    return await greska("Nemaš glas: za glas treba aktivno ZRNO.", 403);
 
   const body = await req.json();
 
@@ -62,13 +66,13 @@ export async function POST(
   // šta je klijent poslao.
   if (predlog.vrsta === "IZBOR_NABAVKE") {
     const izbor = typeof body.izbor === "string" ? body.izbor : "";
-    if (!izbor) return await greska("Izaberite jednu mogućnost sa liste.", 400);
+    if (!izbor) return await greska("Izaberi jednu mogućnost sa liste.", 400);
 
     const postoji = await prisma.predlogNabavke.findFirst({
       where: { nazivId: izbor },
       select: { id: true },
     });
-    if (!postoji) return await greska("Ta mogućnost nije u registru predloga.", 400);
+    if (!postoji) return await greska("Ta mogućnost nije na spisku.", 400);
 
     await prisma.glasanjeGlas.upsert({
       where: { predlogId_userId: { predlogId: id, userId: session.user.id } },

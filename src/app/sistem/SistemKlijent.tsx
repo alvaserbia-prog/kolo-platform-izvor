@@ -2,7 +2,6 @@
 
 import { useState, useEffect, useMemo } from "react";
 import { intlTag } from "@/lib/format";
-import type { StatusUcesnika } from "@/lib/status-ucesnika-pravila";
 import Link from "next/link";
 import { klaseDugmeta } from "@/components/ui/Dugme";
 import { klaseKartice } from "@/components/ui/Kartica";
@@ -15,7 +14,6 @@ import Pseudonim from "@/components/Pseudonim";
 import {
   ClanoviSekcija,
   ProtokolLista,
-  TransakcijeSekcija,
   DrugaStranaRazmene,
   Ucesnik,
   type Clan,
@@ -23,6 +21,7 @@ import {
 } from "@/components/SistemListe";
 
 import { SEKCIJE, type Sekcija } from "./sekcije";
+import { PRAG_FAZE_2_POEN } from "@/lib/faza-sistema-pravila";
 import { pocetnoIzAdrese } from "@/hooks/useStanjeUAdresi";
 import { profilHref } from "@/lib/profil-link";
 import { PRAG_PRVE_ZADRUGE } from "@/lib/zadruga-pravila";
@@ -86,12 +85,8 @@ interface Props {
   protokolBalance: number;
   ukupnoKorisnika: number;
   verifikovanih: number;
-  /** Maloletni nalozi u stanju AKTIVNO (dete Kola) — nikad `verified`. */
-  aktivneDece: number;
-  /** Korisnici: punoletni živi nalozi koji nisu u Kolu (dete se ovde ne broji). */
+  /** Korisnici: živi nalozi koji nisu u Kolu. */
   korisnika: number;
-  /** Status posmatrača (set 4.8.2) — određuje šta se sme videti (deca), ne crta se. */
-  status?: StatusUcesnika | null;
   ukupnoTransakcija: number;
   danasEmitovano: number;
   danasLimit: number;
@@ -135,10 +130,8 @@ export interface Pokazatelji {
   clanovaGazdinstava: number;
   firmi: number;
   firmiSaVaucerima: number;
-  skola: number;
 }
 
-const CILJ_OPTICAJ = 1_000_000;
 
 export default function SistemKlijent({
   pseudonim,
@@ -149,7 +142,6 @@ export default function SistemKlijent({
   ukupnoKorisnika,
   verifikovanih,
   korisnika,
-  status = null,
   ukupnoTransakcija,
   danasEmitovano,
   danasLimit,
@@ -160,7 +152,6 @@ export default function SistemKlijent({
   danasDonacija,
   ukupanIznosTx,
   danasIznosTx,
-  donacije,
   emisijeChart,
   protokolTx,
   programiPregled,
@@ -170,6 +161,7 @@ export default function SistemKlijent({
   zadruge,
   pokazatelji: pk,
   pokazateljiSistema,
+  pokrovitelji,
 }: Props) {
   const locale = useLocale();
   // Adresa je merodavna i pri povratku (back) — vidi `pocetnoIzAdrese`.
@@ -183,18 +175,20 @@ export default function SistemKlijent({
   // „Pregled". replaceState — promena sekcije ne pravi novi unos u istoriji.
   const setSekcija = (s: Sekcija) => {
     postaviSekciju(s);
-    window.history.replaceState(null, "", s === "pregled" ? "/sistem" : `/sistem?sekcija=${s}`);
+    window.history.replaceState(null, "", s === "nijedan" ? "/sistem" : `/sistem?sekcija=${s}`);
+  };
+  // Kartica otvara svoj spisak na dnu strane i spušta pogled do njega.
+  const otvoriSpisak = (s: Sekcija) => {
+    setSekcija(s);
+    requestAnimationFrame(() => document.getElementById(`spisak-${s}`)?.scrollIntoView({ behavior: "smooth", block: "start" }));
   };
 
   // Kartica „Učesnici" (24.10.2026): veliki broj su verifikovani punoletni (član
   // bez potvrde, član Kola, čuvar, osnivač); ispod je ukupno korisnika — učesnici
-  // i korisnici van Kola, prebrojani zasebno. 🔴 Deca nisu ni u jednom od ta dva
-  // broja (dete nikad nije „korisnik"); deca Kola se broje zasebno (`aktivneDece`).
+  // i korisnici van Kola, prebrojani zasebno.
   const ukupnoKorisnikaBezDece = verifikovanih + korisnika;
 
   const zeroSum = opticaj + protokolBalance === 0;
-  const faza2 = opticaj >= CILJ_OPTICAJ;
-  const fazaPct = Math.min((opticaj / CILJ_OPTICAJ) * 100, 100);
 
   const brojLokacija = useMemo(() => {
     const skup = new Set<string>();
@@ -211,7 +205,7 @@ export default function SistemKlijent({
     const po = new Map<string, number>();
     for (const c of clanovi) {
       const kljuc = normalizujLokaciju(c.location);
-      if (kljuc && c.verified && !c.maloletan) po.set(kljuc, (po.get(kljuc) ?? 0) + 1);
+      if (kljuc && c.verified) po.set(kljuc, (po.get(kljuc) ?? 0) + 1);
     }
     return Math.max(0, ...po.values());
   }, [clanovi]);
@@ -230,25 +224,23 @@ export default function SistemKlijent({
       {/* Bez kartice statusa (odluka vlasnika 02.11.2026): status stoji na Profilu,
           Početnoj i Potvrdama; ovde bi samo gurao brojke ispod prvog ekrana. */}
 
-      {/* Kartice pokazatelja (odluka vlasnika, 24.10.2026): četiri reda po četiri,
-          naslovi redova idu redom bočnog menija. Kartica sa nulom zadržava mesto i
-          naslov, a umesto nule nosi rečenicu i vezu — kad stigne prvi zapis, sama
-          prelazi na broj. Račun Fondacije je izuzetak: stanje novca stoji kao broj
-          i kad je nula. Ukupno POENA i Račun Fondacije su na suprotnim krajevima
-          poslednjeg reda — iz dva broja jedan do drugog čitalo bi se „pokriće". */}
+      {/* Kartice pokazatelja (odluka vlasnika 20.12.2026, krug 8): tri grupe po četiri.
+          Kartica sa nulom zadržava mesto i naslov, a umesto nule nosi rečenicu i vezu.
+          Račun Fondacije stoji kao broj i kad je nula. Ukupno POENA i Račun Fondacije su u
+          različitim grupama — iz dva broja jedan do drugog čitalo bi se „pokriće". */}
       <RedPokazatelja naslov={t("red_kolo")}>
         <Pokazatelj
-          aktivan={sekcija === "clanovi"} onClick={() => setSekcija("clanovi")}
+          onClick={() => otvoriSpisak("clanovi")}
           label={t("kartica_ucesnici")} broj={verifikovanih}
-          podnaslov={t("ucesnici_ukupno", { n: ukupnoKorisnikaBezDece.toLocaleString(intlTag(locale)) })}
+          podnaslov={t("ucesnici_ukupno", { n: ukupnoKorisnikaBezDece })}
         />
         <Pokazatelj
           label={t("kartica_aktivni")} broj={pk.aktivni7}
-          podnaslov={t("aktivni_30", { n: pk.aktivni30.toLocaleString(intlTag(locale)) })}
+          podnaslov={t("aktivni_30", { n: pk.aktivni30 })}
         />
         <Pokazatelj label={t("kartica_cuvari")} broj={pk.cuvara} />
         <Pokazatelj
-          aktivan={sekcija === "lokacije"} onClick={() => setSekcija("lokacije")}
+          onClick={() => otvoriSpisak("lokacije")}
           label={t("kartica_lokacije")} broj={brojLokacija} podnaslov={t("kartica_lokacije_opis")}
         />
       </RedPokazatelja>
@@ -259,21 +251,28 @@ export default function SistemKlijent({
           podnaslov={t("oglasi_tip", { ponuda: pk.ponuda, potraznja: pk.potraznja })}
         />
         <Pokazatelj
-          aktivan={sekcija === "transakcije"} onClick={() => setSekcija("transakcije")}
+          onClick={() => otvoriSpisak("transakcije")}
           label={t("kartica_razmene")} broj={ukupnoTransakcija} danas={danasTransakcija}
         />
         <Pokazatelj
-          aktivan={sekcija === "iznos"} onClick={() => setSekcija("iznos")}
+          onClick={() => otvoriSpisak("transakcije")}
           label={t("kartica_razmenjeno")} broj={ukupanIznosTx} danas={danasIznosTx}
         />
-        {pk.vauceraPreuzeto > 0 ? (
-          <Pokazatelj
-            href="/vauceri" label={t("kartica_vauceri")} broj={pk.vauceraPreuzeto}
-            podnaslov={t("vauceri_iskorisceno", { n: pk.vauceraIskorisceno })}
-          />
-        ) : (
-          <Pokazatelj href="/firme" label={t("kartica_vauceri")} tekst={t("nula_vauceri")} />
-        )}
+        <Pokazatelj
+          onClick={() => otvoriSpisak("pregled")}
+          label={<Pojam termin={t("kartica_opticaj")} objasnjenje={t("kartica_opticaj_opis")} />}
+          broj={opticaj} danas={danasEmitovano}
+          podnaslov={
+            zeroSum ? (
+              <span className="inline-flex items-center gap-1.5">
+                <span>✓</span>
+                <Pojam termin={<span>{t("zero_sum_ok")}</span>} objasnjenje={t("zero_sum_ok_opis")} />
+              </span>
+            ) : (
+              <span>✗ {t("zero_sum_greska")}</span>
+            )
+          }
+        />
       </RedPokazatelja>
 
       <RedPokazatelja naslov={t("red_zajednica")}>
@@ -293,104 +292,62 @@ export default function SistemKlijent({
         ) : (
           <Pokazatelj href="/firme" label={t("kartica_firme")} tekst={t("nula_firme")} />
         )}
-        {zadruge.length > 0 ? (
-          <Pokazatelj href="/zadruge" label={t("kartica_zadruge")} broj={zadruge.length} />
-        ) : (
+        {pk.vauceraPreuzeto > 0 || pk.vauceraIskorisceno > 0 ? (
           <Pokazatelj
-            href="/zadruge" label={t("kartica_zadruge")}
-            tekst={t("nula_zadruge", { n: najviseUMestu, prag: PRAG_PRVE_ZADRUGE })}
-          />
-        )}
-        {/* Kartica „Škole" uklonjena 29.11.2026 (odluka vlasnika): odraslom je bila
-            slepa ulica; škole su u dečjem meniju i u „Mojoj deci" roditelja. */}
-      </RedPokazatelja>
-
-      <RedPokazatelja naslov={t("red_evidencija")}>
-        <Pokazatelj
-          aktivan={sekcija === "pregled"} onClick={() => setSekcija("pregled")}
-          label={<Pojam termin={t("kartica_opticaj")} objasnjenje={t("kartica_opticaj_opis")} />}
-          broj={opticaj} danas={danasEmitovano}
-          podnaslov={
-            zeroSum ? (
-              <span className="inline-flex items-center gap-1.5">
-                <span>✓</span>
-                <Pojam termin={<span>{t("zero_sum_ok")}</span>} objasnjenje={t("zero_sum_ok_opis")} />
-              </span>
-            ) : (
-              <span>✗ {t("zero_sum_greska")}</span>
-            )
-          }
-        />
-        <Pokazatelj
-          aktivan={sekcija === "faza"} onClick={() => setSekcija("faza")}
-          label={<Pojam termin={t("faza_sistema")} objasnjenje={t("faza_sistema_opis")} />}
-          tekstVelik={faza2 ? t("faza_2") : t("faza_1")}
-          traka={fazaPct}
-          podnaslov={faza2 ? t("gornje_kolo_aktivno") : t("do_gornjeg_kola", { pct: fazaPct.toFixed(1) })}
-        />
-        {ukupnoDonacija > 0 ? (
-          <Pokazatelj
-            aktivan={sekcija === "donacije"} onClick={() => setSekcija("donacije")}
-            label={t("kartica_donacije")} broj={ukupnoDonacija} danas={danasDonacija}
+            href="/vauceri" label={t("kartica_vauceri")} broj={pk.vauceraPreuzeto}
+            podnaslov={t("vauceri_iskorisceno", { n: pk.vauceraIskorisceno })}
           />
         ) : (
-          <Pokazatelj href="/podrzi-kolo" label={t("kartica_donacije")} tekst={t("nula_donacije")} />
+          <Pokazatelj href="/firme" label={t("kartica_vauceri")} tekst={t("nula_vauceri")} />
         )}
         <Pokazatelj
-          aktivan={sekcija === "fondacija"} onClick={() => setSekcija("fondacija")}
+          onClick={() => otvoriSpisak("fondacija")}
           label={<Pojam termin={t("kartica_racun_fondacije")} objasnjenje={t("kartica_racun_fondacije_opis")} />}
           broj={racunFondacije} podnaslov={t("racun_dinara")}
         />
       </RedPokazatelja>
 
-      {/* Separator */}
-      <div className="border-t border-kolo-border" />
+      {/* Put Kola (K4, krug 11): naslov i traka do praga uvek; tri stanice dodirom. */}
+      <PutKola opticaj={opticaj} najviseUMestu={najviseUMestu} />
 
-      {/* Sekcija sadržaj */}
-      {/* Gost: spiskovi su zatvoreni (Politika privatnosti čl. 11 st. 4) — server ih za njega
-          ni ne čita, a ovde stoji jedna rečenica i put unutra. */}
-      {gost && (sekcija === "clanovi" || sekcija === "transakcije" || sekcija === "iznos" || sekcija === "donacije") && (
-        <ZatvorenoGostu />
-      )}
-      {sekcija === "pregled" && (
-        <PregledSekcija
-          gost={gost}
-          verified={verified}
-          danasEmitovano={danasEmitovano}
-          danasLimit={danasLimit}
-          emisijeChart={emisijeChart}
-          protokolTx={protokolTx}
-          programiPregled={programiPregled}
-        />
-      )}
-      {!gost && sekcija === "clanovi" && (
-        <ClanoviSekcija clanovi={clanovi} verified={verified} />
-      )}
-      {sekcija === "lokacije" && (
-        <LokacijeSekcija clanovi={clanovi} verified={verified} zadruge={zadruge} bezRangListe={gost} saMapom />
-      )}
-      {!gost && sekcija === "transakcije" && (
-        <TransakcijeSekcija razmene={razmene} verified={verified} />
-      )}
-      {!gost && sekcija === "donacije" && (
-        <DonacijeSekcija donacije={donacije} verified={!status?.startsWith("DETE_")} />
-      )}
-      {!gost && sekcija === "iznos" && (
-        <IznosSekcija
-          ukupanIznosTx={ukupanIznosTx}
-          danasIznosTx={danasIznosTx}
-          razmene={razmene}
-          verified={verified}
-        />
-      )}
-      {sekcija === "faza" && <FazaSekcija opticaj={opticaj} />}
-      {sekcija === "fondacija" && (
-        <>
-          <FondacijaSekcija />
-          {/* Dinarska strana projekata, odvojeno od kalkulacije nabavke (nabavke čl. 37 st. 2). */}
-          <DinarskaStranaProjekata />
-        </>
-      )}
+      {/* Spiskovi, sklopljeni (krug 8): otvara ih dodir na naslov ili na karticu iznad. */}
+      <section className="space-y-2">
+        {(gost ? SPISKOVI_GOST : SPISKOVI).map((s) => (
+          <div key={s} id={`spisak-${s}`} className="scroll-mt-20"><Spisak naslov={t(`spisak_${s}`)} otvoren={sekcija === s} onToggle={() => setSekcija(sekcija === s ? "nijedan" : s)}>
+            {s === "clanovi" && (gost ? <ZatvorenoGostu /> : <ClanoviSekcija clanovi={clanovi} verified={verified} />)}
+            {s === "lokacije" && (
+              <LokacijeSekcija clanovi={clanovi} verified={verified} zadruge={zadruge} bezRangListe={gost} saMapom />
+            )}
+            {s === "pregled" && (
+              <PregledSekcija
+                gost={gost}
+                verified={verified}
+                danasEmitovano={danasEmitovano}
+                danasLimit={danasLimit}
+                emisijeChart={emisijeChart}
+                protokolTx={protokolTx}
+                programiPregled={programiPregled}
+              />
+            )}
+            {s === "transakcije" && (gost ? <ZatvorenoGostu /> : (
+              <IznosSekcija
+                ukupanIznosTx={ukupanIznosTx}
+                danasIznosTx={danasIznosTx}
+                razmene={razmene}
+                verified={verified}
+              />
+            ))}
+            {s === "pokrovitelji" && <PokroviteljiSpisak broj={pokrovitelji.length} />}
+            {s === "fondacija" && (
+              <>
+                <FondacijaSekcija />
+                {/* Dinarska strana projekata, odvojeno od kalkulacije nabavke (nabavke čl. 37 st. 2). */}
+                <DinarskaStranaProjekata />
+              </>
+            )}
+          </Spisak></div>
+        ))}
+      </section>
     </div>
   );
 }
@@ -492,169 +449,6 @@ function FondacijaSekcija() {
  * 2026-09-03 stajala uz spisak zapisa Protokola. Prag JESTE prelaz iz Faze 1
  * u Fazu 2, pa mu je mesto ovde.
  */
-function FazaSekcija({ opticaj }: { opticaj: number }) {
-  const locale = useLocale();
-  const t = useTranslations("oNama");
-  const ts = useTranslations("sistem");
-  const tc = useTranslations("common");
-  const opticajPct = Math.min((opticaj / CILJ_OPTICAJ) * 100, 100);
-  const uFazi2 = opticaj >= CILJ_OPTICAJ;
-
-  const faze = [
-    { r1: t("faza1"), r2: t("faza1b"), opis: t("faza1_opis"), aktivan: false, grupa: 1 },
-    { r1: t("faza2"), r2: t("faza2b"), opis: t("faza2_opis"), aktivan: true, grupa: 1 },
-    { r1: t("faza3"), r2: t("faza3b"), opis: t("faza3_opis"), aktivan: false, grupa: 1 },
-    { r1: t("faza4"), r2: t("faza4b"), opis: t("faza4_opis"), aktivan: false, grupa: 2 },
-    { r1: t("faza5"), r2: t("faza5b"), opis: t("faza5_opis"), aktivan: false, grupa: 2 },
-    { r1: t("faza6"), r2: t("faza6b"), opis: t("faza6_opis"), aktivan: false, grupa: 2 },
-    { r1: t("faza7"), r2: t("faza7b"), opis: t("faza7_opis"), aktivan: false, grupa: 2 },
-  ];
-
-  const grupe = [
-    { broj: 1, naslov: ts("faza_1"), span: "col-span-3" },
-    { broj: 2, naslov: ts("faza_2"), span: "col-span-4" },
-  ];
-
-  return (
-    <div className="space-y-5">
-      <div className={`${klaseKartice({ padding: "nema" })} p-5 md:p-6`}>
-        <span className="text-xs text-kolo-muted font-medium tracking-wide">{t("status_datum")}</span>
-        <h2 className="mt-1 mb-3 text-lg font-semibold leading-snug text-kolo-text">
-          {t("status_naslov")}
-        </h2>
-        {/* Rečenica „Prva je iza nas, u drugoj smo sada" (`oNama.status_opis`) je
-            uklonjena 2026-09-03: otkako su koraci grupisani u Fazu 1 i Fazu 2,
-            ona govori o KORACIMA, a čita se kao da govori o fazama — a mi smo u
-            drugom koraku, dakle i dalje u Fazi 1. Na `/o-nama` rečenica ostaje:
-            tamo grupisanja nema, pa nema ni dvosmislenosti. */}
-
-        {/* Timeline */}
-        <div className="relative mt-8">
-          {/* Mobilni — vertikalni redosled, jedan blok po fazi */}
-          <div className="md:hidden space-y-5">
-            {grupe.map((grupa) => (
-              <div key={grupa.broj}>
-                <div
-                  className={`rounded-xl px-3 py-2.5 mb-3 ${
-                    uFazi2 === (grupa.broj === 2)
-                      ? "bg-kolo-green-100 text-kolo-green-700"
-                      : "bg-kolo-bg text-kolo-muted"
-                  }`}
-                >
-                  <p className="text-sm font-bold tracking-wide">{grupa.naslov}</p>
-                </div>
-                <div className="relative">
-                  <div
-                    className="absolute w-0.5 bg-kolo-border"
-                    style={{ top: "0.5rem", bottom: "0.5rem", left: "6px" }}
-                  />
-                  <div className="flex flex-col gap-3">
-                    {faze.filter((f) => f.grupa === grupa.broj).map((faza) => (
-                      <div key={faza.r1 + faza.r2} className="relative flex items-start gap-3">
-                        <div className={`w-3.5 h-3.5 rounded-full border-2 relative z-10 shrink-0 mt-1 ${faza.aktivan ? "bg-kolo-green-700 border-kolo-green-700" : "bg-white border-kolo-border"}`} />
-                        <div className="min-w-0">
-                          <p className={`text-sm leading-tight ${faza.aktivan ? "text-kolo-green-700 font-semibold" : "text-kolo-muted"}`}>
-                            {faza.r1} {faza.r2}
-                            {faza.aktivan && (
-                              <span className="ml-2 text-[11px] font-bold text-kolo-green-700">{t("faza_tu_smo_mobilni")}</span>
-                            )}
-                          </p>
-                          <p className="text-xs text-kolo-muted leading-relaxed mt-0.5">{faza.opis}</p>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-
-          {/* Desktop — horizontalni redosled */}
-          <div className="hidden md:block relative">
-            {/* Zaglavlje grupa — ista mreža od sedam kolona, pa se granica
-                između 3. i 4. koraka poklapa sa granicom između faza. */}
-            <div className="grid grid-cols-7 mb-4">
-              {grupe.map((grupa) => (
-                <div
-                  key={grupa.broj}
-                  className={`${grupa.span} mx-1 rounded-xl px-3 py-2.5 text-center ${
-                    uFazi2 === (grupa.broj === 2)
-                      ? "bg-kolo-green-100 text-kolo-green-700"
-                      : "bg-kolo-bg text-kolo-muted"
-                  }`}
-                >
-                  <p className="text-sm font-bold tracking-wide">{grupa.naslov}</p>
-                </div>
-              ))}
-            </div>
-            {/* pt-5 drži prostor za oznaku „tu smo" iznad prvog kruga; linija ide
-                kroz sredinu krugova, pa se meri od vrha OVOG omotača, ne od
-                zaglavlja grupa iznad njega. */}
-            <div className="relative pt-5">
-              <div
-                className="absolute h-0.5 bg-kolo-border"
-                style={{ top: "calc(1.25rem + 6px)", left: "7.14%", right: "7.14%" }}
-              />
-              <div className="relative grid grid-cols-7">
-                {faze.map((faza) => (
-                  <div key={faza.r1 + faza.r2} className="group relative flex flex-col items-center gap-1.5 px-1 cursor-help">
-                    {faza.aktivan && (
-                      <span className="absolute -top-5 text-[11px] font-bold text-kolo-green-700 whitespace-nowrap">
-                        {t("faza_tu_smo_desktop")}
-                      </span>
-                    )}
-                    <div className={`w-3.5 h-3.5 rounded-full border-2 relative z-10 ${faza.aktivan ? "bg-kolo-green-700 border-kolo-green-700" : "bg-white border-kolo-border"}`} />
-                    <p className={`text-[11px] leading-tight text-center ${faza.aktivan ? "text-kolo-green-700 font-semibold" : "text-kolo-muted"}`}>
-                      {faza.r1}<br />{faza.r2}
-                    </p>
-                    <span className="pointer-events-none absolute top-full mt-2 left-1/2 -translate-x-1/2 hidden group-hover:block w-48 z-50 rounded-xl bg-kolo-text text-white text-xs leading-relaxed font-normal text-left p-3 shadow-xl">
-                      {faza.opis}
-                    </span>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* Napredak do Faze 2 — prag iz Pravilnika (1.000.000 evidentiranih
-            POENA) je granica između dve grupe koraka iznad, pa traka stoji
-            odmah ispod njih. */}
-        <div className="mt-8 pt-5 border-t border-kolo-border">
-          <div className="flex justify-between items-center mb-3">
-            <p className="text-sm font-semibold text-kolo-text">
-              <Pojam
-                termin={ts("rast_opticaja")}
-                objasnjenje={ts("rast_opticaja_objasnjenje")}
-              />
-            </p>
-            <p className="text-xs text-kolo-muted">
-              {ts("rast_opticaja_cilj", { cilj: CILJ_OPTICAJ.toLocaleString(intlTag(locale)) })}
-            </p>
-          </div>
-          <div className="w-full h-3 bg-kolo-bg rounded-full overflow-hidden mb-2">
-            <div
-              className="h-full bg-kolo-green-500 rounded-full transition-all"
-              style={{ width: `${opticajPct}%` }}
-            />
-          </div>
-          <div className="flex justify-between text-xs text-kolo-muted">
-            <span>
-              {ts("rast_opticaja_trenutno")}{" "}
-              <strong className="text-kolo-text">
-                {tc("poen_n", { n: opticaj })}
-              </strong>
-            </span>
-            <span className="font-medium text-kolo-green-700">
-              {opticajPct.toFixed(1)}%
-            </span>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
-
 // ── Kartica pokazatelja ───────────────────────────────────────────────────────
 
 /** Red kartica sa malim naslovom: četiri kolone na računaru, dve na telefonu. */
@@ -879,101 +673,6 @@ function PregledSekcija({
 
 // ── Donacije ──────────────────────────────────────────────────────────────────
 
-function DonacijeSekcija({
-  donacije,
-  verified,
-}: {
-  donacije: DonacijaItem[];
-  verified: boolean;
-}) {
-  const locale = useLocale();
-  const t = useTranslations("sistem");
-
-  // Lista donacija je ista korisniku i verifikovanom (set 4.8.2; donacije čl. 11
-  // st. 1); zaključana je samo detetu (`verified` ovde znači „nije dete").
-  if (!verified) {
-    return (
-      <div className={`${klaseKartice({ padding: "nema" })} p-8 text-center`}>
-        <p className="text-sm text-kolo-muted">
-          {t("donacije_pregled_blokiran")}
-        </p>
-      </div>
-    );
-  }
-
-  return (
-    <div className="space-y-4">
-      {donacije.length === 0 ? (
-        <div className={`${klaseKartice({ padding: "nema" })} p-8 text-center text-sm text-kolo-muted`}>
-          {t("nema_donacija")}
-        </div>
-      ) : (<>
-      <p className="text-xs text-kolo-muted">{t("prikazanih_donacija", { count: donacije.length })}</p>
-      <div className={`${klaseKartice({ padding: "nema" })} overflow-hidden`}>
-        <div className="hidden sm:grid grid-cols-[1fr_120px_110px] gap-4 px-5 py-2.5 bg-kolo-bg border-b border-kolo-border text-xs font-semibold text-kolo-muted">
-          <span>{t("col_donator")}</span>
-          <span className="text-right">RSD</span>
-          <span className="text-right">{t("col_datum")}</span>
-        </div>
-        {donacije.map((d, i) => (
-          <div key={d.id} className={i < donacije.length - 1 ? "border-b border-kolo-border/30" : ""}>
-            {/* Desktop */}
-            <div className="hidden sm:grid grid-cols-[1fr_120px_110px] gap-4 px-5 py-3 items-center text-sm">
-              {d.anonimno ? (
-                <span className="font-medium text-kolo-muted truncate">{t("donacija_anonimna")}</span>
-              ) : (
-                <span className="font-medium text-kolo-text truncate">{d.ime ?? "—"}</span>
-              )}
-              <span className="text-right">
-                {d.amountRSD.toLocaleString(intlTag(locale))}
-              </span>
-              <span className="text-right text-kolo-muted">
-                {new Date(d.confirmedAt).toLocaleDateString(intlTag(locale), {
-                  day: "2-digit",
-                  month: "2-digit",
-                  year: "2-digit",
-                })}
-              </span>
-            </div>
-            {/* Mobilna kartica */}
-            <div className="sm:hidden px-4 py-3 space-y-1">
-              <div className="flex items-center justify-between">
-                {d.anonimno ? (
-                  <span className="font-semibold text-kolo-muted">{t("donacija_anonimna")}</span>
-                ) : (
-                  <span className="font-semibold text-kolo-text">{d.ime ?? "—"}</span>
-                )}
-                <span className="text-sm font-bold text-kolo-text">
-                  {d.amountRSD.toLocaleString(intlTag(locale))} RSD
-                </span>
-              </div>
-              <div className="flex items-center gap-3 text-xs text-kolo-muted">
-                <span className="ml-auto">
-                  {new Date(d.confirmedAt).toLocaleDateString(intlTag(locale), {
-                    day: "2-digit",
-                    month: "2-digit",
-                    year: "2-digit",
-                  })}
-                </span>
-              </div>
-            </div>
-          </div>
-        ))}
-      </div>
-
-      </>)}
-
-      {/* Rang-lista pokrovitelja ima jedan dom, `/pokrovitelji`; ovde stoji samo
-          veza (revizija teksta, uloga 1, 23.10.2026). */}
-      <div className="text-center">
-        <Link href="/pokrovitelji" className="text-sm font-medium text-kolo-green-700 hover:underline">
-          {t("ranglista_pokrovitelja")} →
-        </Link>
-      </div>
-    </div>
-  );
-}
-
 // ── Iznos transakcija ─────────────────────────────────────────────────────────
 
 function IznosSekcija({
@@ -1070,3 +769,117 @@ function IznosSekcija({
   );
 }
 
+// ── Put Kola (K4; krug 11, prvi deo) ──────────────────────────────────────────
+
+/** Spiskovi na dnu strane, redom (krug 8). Gost ne vidi Račun Fondacije kao spisak. */
+const SPISKOVI: Sekcija[] = ["clanovi", "lokacije", "pregled", "transakcije", "pokrovitelji", "fondacija"];
+const SPISKOVI_GOST: Sekcija[] = ["clanovi", "lokacije", "pregled", "transakcije", "pokrovitelji"];
+
+const RADI_DANAS = ["radi_1", "radi_2", "radi_3", "radi_4", "radi_5"] as const;
+const SLEDI = ["sledi_1", "sledi_2", "sledi_3", "sledi_4", "sledi_5"] as const;
+const NA_PRAGU = ["prag_1", "prag_2"] as const;
+
+/**
+ * Put Kola: uvek naslov i traka do praga Faze 2 (Pravilnik čl. 41 st. 1), a tri stanice
+ * („Radi danas", „Sledi", „Kad ukupan zapisan doprinos dostigne…") otvara dugme. Na ovaj blok
+ * vodi veza sa strane svakog dela koji još nije počeo (`PUT_KOLA_HREF`).
+ */
+function PutKola({ opticaj, najviseUMestu }: { opticaj: number; najviseUMestu: number }) {
+  const t = useTranslations("sistem");
+  const locale = useLocale();
+  const [otvoreno, setOtvoreno] = useState(false);
+  const procenat = Math.min((opticaj / PRAG_FAZE_2_POEN) * 100, 100);
+  const prag = PRAG_FAZE_2_POEN.toLocaleString(intlTag(locale));
+  return (
+    <section id="put-kola" className={`${klaseKartice({ padding: "nema" })} scroll-mt-20 p-5 md:p-6`}>
+      <h2 className="text-lg font-semibold text-kolo-text">{t("put_kola_naslov")}</h2>
+      <div className="mt-3 h-3 w-full overflow-hidden rounded-full bg-kolo-bg">
+        <div className="h-full rounded-full bg-kolo-green-500 transition-all" style={{ width: `${procenat}%` }} />
+      </div>
+      <p className="mt-2 text-sm text-kolo-muted">
+        {t("put_kola_traka", {
+          zapisano: opticaj.toLocaleString(intlTag(locale)),
+          prag,
+          procenat: `${procenat.toLocaleString(intlTag(locale), { maximumFractionDigits: 1 })}%`,
+        })}
+      </p>
+      <button
+        type="button"
+        onClick={() => setOtvoreno((o) => !o)}
+        aria-expanded={otvoreno}
+        className={`${klaseDugmeta({ varijanta: "sekundarno", velicina: "sm" })} mt-4`}
+      >
+        {t("put_kola_dugme")}
+      </button>
+      {otvoreno && (
+        <ol className="mt-5 space-y-5 border-l-2 border-kolo-border pl-5">
+          <Stanica naslov={t("put_radi_naslov")} aktivna>
+            {RADI_DANAS.map((k) => <li key={k}>{t(`put_${k}`)}</li>)}
+          </Stanica>
+          <Stanica naslov={t("put_sledi_naslov")}>
+            {SLEDI.map((k) => (
+              <li key={k}>
+                {t(`put_${k}`)}
+                {k === "sledi_5" && (
+                  <span className="text-kolo-muted"> {t("nula_zadruge", { n: najviseUMestu, prag: PRAG_PRVE_ZADRUGE })}</span>
+                )}
+              </li>
+            ))}
+          </Stanica>
+          <Stanica naslov={t("put_prag_naslov", { prag })}>
+            {NA_PRAGU.map((k) => <li key={k}>{t(`put_${k}`)}</li>)}
+          </Stanica>
+        </ol>
+      )}
+    </section>
+  );
+}
+
+function Stanica({ naslov, aktivna = false, children }: { naslov: string; aktivna?: boolean; children: React.ReactNode }) {
+  return (
+    <li className="relative">
+      <span
+        className={`absolute -left-[27px] top-1 h-3.5 w-3.5 rounded-full border-2 ${aktivna ? "border-kolo-green-700 bg-kolo-green-700" : "border-kolo-border bg-white"}`}
+        aria-hidden
+      />
+      <p className={`text-sm font-semibold ${aktivna ? "text-kolo-green-700" : "text-kolo-text"}`}>{naslov}</p>
+      <ul className="mt-1.5 list-disc space-y-1 pl-4 text-sm text-kolo-text">{children}</ul>
+    </li>
+  );
+}
+
+/** Sklopljen spisak na dnu strane: naslov je dugme, sadržaj se crta tek kad je otvoren. */
+function Spisak({ naslov, otvoren, onToggle, children }: {
+  naslov: string; otvoren: boolean; onToggle: () => void; children: React.ReactNode;
+}) {
+  return (
+    <div className={`${klaseKartice({ padding: "nema" })} overflow-hidden`}>
+      <button
+        type="button"
+        onClick={onToggle}
+        aria-expanded={otvoren}
+        className="flex w-full items-center justify-between px-5 py-3.5 text-left text-sm font-semibold text-kolo-text hover:bg-kolo-bg"
+      >
+        {naslov}
+        <span aria-hidden className={`transition-transform ${otvoren ? "rotate-180" : ""}`}>▾</span>
+      </button>
+      {otvoren && <div className="border-t border-kolo-border p-4 md:p-5">{children}</div>}
+    </div>
+  );
+}
+
+/**
+ * Pokrovitelji: rang-lista ima jedan dom, `/pokrovitelji`, sa logotipom iz upisa (donacije čl. 13
+ * st. 4); ovde stoji samo broj i veza (brana `logotip-pokrovitelja-izvor.test.ts`).
+ */
+function PokroviteljiSpisak({ broj }: { broj: number }) {
+  const t = useTranslations("sistem");
+  return (
+    <div className="space-y-2">
+      {broj === 0 && <p className="text-sm text-kolo-muted">{t("pokrovitelji_nema")}</p>}
+      <Link href="/pokrovitelji" className="text-sm font-medium text-kolo-green-700 hover:underline">
+        {t("ranglista_pokrovitelja")} →
+      </Link>
+    </div>
+  );
+}

@@ -25,8 +25,6 @@ import { useState, useEffect, useCallback } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { intlTag } from "@/lib/format";
 import Pseudonim from "@/components/Pseudonim";
-// Prijave lažnog roditeljstva (deca čl. 17) — odluka ovlašćenog lica, isti tab.
-import PrijaveRoditeljstva from "./PrijaveRoditeljstva";
 import NaslovSekcije from "@/components/ui/NaslovSekcije";
 import { klaseKartice } from "@/components/ui/Kartica";
 import { klaseDugmeta } from "@/components/ui/Dugme";
@@ -79,8 +77,8 @@ interface Predmet {
 }
 
 const PRIKAZI: [Prikaz, string][] = [
-  ["otvoreni", "Otvoreni"],
-  ["reseni", "Rešeni"],
+  ["otvoreni", "np_otvoreni"],
+  ["reseni", "np_reseni"],
 ];
 
 // Šifarnik se NE prepisuje ovde — čita se iz `messages.nadzor`, isto odakle ga
@@ -116,9 +114,9 @@ const ISHOD_KLJUC: Record<string, string> = {
 };
 
 const STATUS_TEKST: Record<string, string> = {
-  OTVOREN: "Otvoren",
-  UTVRDJENA_LAZNA: "Utvrđena lažna potvrda",
-  NEMA_OSNOVA: "Nema osnova",
+  OTVOREN: "np_status_otvoren",
+  UTVRDJENA_LAZNA: "np_status_lazna",
+  NEMA_OSNOVA: "np_status_nema_osnova",
 };
 
 function vrstaKljuc(p: Predmet): string {
@@ -152,7 +150,7 @@ export default function OdlukeTab() {
       const res = await fetch(`/api/admin/nadzor/predmeti?prikaz=${prikaz}`);
       const data = await res.json().catch(() => ({}));
       if (!res.ok) {
-        setGreska(data.error ?? "Greška pri učitavanju.");
+        setGreska(data.error ?? ta("np_greska_ucitavanje"));
         return;
       }
       setPredmeti(data.predmeti ?? []);
@@ -183,7 +181,7 @@ export default function OdlukeTab() {
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok) {
-        setGreska(data.error ?? "Greška.");
+        setGreska(data.error ?? ta("np_greska"));
         return;
       }
       zatvoriFormu();
@@ -194,21 +192,21 @@ export default function OdlukeTab() {
   }
 
   async function nemaOsnova(id: string) {
-    if (!(await potvrdi({ poruka: "Zatvoriti predmet nalazom da za sumnju nema osnova? Potvrda ostaje na snazi.", dugme: "Nema osnova" }))) return;
+    if (!(await potvrdi({ poruka: ta("np_nema_osnova_potvrda"), dugme: ta("np_status_nema_osnova") }))) return;
     await posalji(id, "nema-osnova", { beleska: beleska.trim() || null });
   }
 
   async function utvrdi(p: Predmet) {
     const opseg = nepostojeci
-      ? `Padaju SVE potvrde koje nalog ${p.verifikovani.pseudonim} dodiruje.`
+      ? ta("np_padaju_sve", { nadimak: p.verifikovani.pseudonim })
       : p.vrstaPredmeta === "POTVRDA_CLANA"
-        ? `Poništava se samo ova potvrda; ${p.verifikovani.pseudonim} ostaje gost Kola.`
-        : "Poništava se samo ova potvrda.";
+        ? ta("np_samo_ova_gost", { nadimak: p.verifikovani.pseudonim })
+        : ta("np_samo_ova");
     if (
       !(await potvrdi({
-        poruka: <span className="whitespace-pre-line">{`Utvrditi lažnu potvrdu?\n\n${opseg}\n\nOvo se ne može poništiti.`}</span>,
+        poruka: <span className="whitespace-pre-line">{`${ta("np_utvrditi_pitanje")}\n\n${opseg}\n\n${ta("np_ne_moze_ponistiti")}`}</span>,
         opasno: true,
-        dugme: "Utvrdi lažnu potvrdu",
+        dugme: ta("np_utvrdi"),
       }))
     )
       return;
@@ -224,11 +222,9 @@ export default function OdlukeTab() {
     <div className="space-y-4">
       {dijalog}
       <div>
-        <NaslovSekcije>Odluke o spornim potvrdama</NaslovSekcije>
+        <NaslovSekcije>{ta("np_naslov")}</NaslovSekcije>
         <p className="text-sm text-kolo-muted">
-          Predmeti koje su otvorili nadzornici ishodom „za proveru" ili „sporno" (čl. 27).
-          Predmet sam po sebi ne proizvodi dejstvo prema članu — lažnu potvrdu
-          utvrđuje Fondacija (čl. 32).
+          {ta("np_uvod")}
         </p>
       </div>
 
@@ -245,11 +241,11 @@ export default function OdlukeTab() {
 
       {ucitava ? (
         <div className={`${klaseKartice({ padding: "nema" })} p-8 text-center text-kolo-muted`}>
-          Učitavanje…
+          {ta("np_ucitavanje")}
         </div>
       ) : predmeti.length === 0 ? (
         <div className={klaseKartice({ padding: "nema" })}>
-          <PraznoStanje naslov="Nema predmeta." />
+          <PraznoStanje naslov={ta("np_nema")} />
         </div>
       ) : (
         <div className="space-y-3">
@@ -308,7 +304,7 @@ export default function OdlukeTab() {
 
               {p.status !== "OTVOREN" ? (
                 <div className="text-xs text-kolo-muted">
-                  {STATUS_TEKST[p.status] ?? p.status}
+                  {STATUS_TEKST[p.status] ? ta(STATUS_TEKST[p.status]) : p.status}
                   {p.resenBy && ` · ${p.resenBy}`}
                   {p.resenAt && ` · ${dat(p.resenAt)}`}
                   {p.beleska && ` — ${p.beleska}`}
@@ -318,8 +314,8 @@ export default function OdlukeTab() {
                   <textarea
                     value={beleska}
                     onChange={(e) => setBeleska(e.target.value)}
-                    placeholder="Beleška uz odluku (opciono) — ide u audit log."
-                    aria-label="Beleška uz odluku (opciono) — ide u audit log."
+                    placeholder={ta("np_beleska")}
+                    aria-label={ta("np_beleska")}
                     rows={2}
                     className={KLASE_UNOSA}
                   />
@@ -332,12 +328,9 @@ export default function OdlukeTab() {
                       className="mt-1"
                     />
                     <span>
-                      Utvrđeno je i da iza naloga <strong>{p.verifikovani.pseudonim}</strong> ne
-                      stoji stvarna osoba, odnosno da nalog nije jedinstven.
+                      {ta.rich("np_nepostojeci", { nadimak: p.verifikovani.pseudonim, b: (c) => <strong>{c}</strong> })}
                       <span className="block text-xs text-kolo-muted">
-                        Bez ovoga pada samo ova potvrda, a onaj koga su potvrdili zadržava
-                        status i potvrde koje je sam dao (čl. 33). Sa ovim padaju sve potvrde
-                        koje nalog dodiruje, a kaskada staje na prvom stvarnom čoveku (čl. 34).
+                        {ta("np_nepostojeci_opis")}
                       </span>
                     </span>
                   </label>
@@ -348,20 +341,20 @@ export default function OdlukeTab() {
                       disabled={radiId === p.id}
                       className={klaseDugmeta({ varijanta: "opasno", velicina: "sm" })}
                     >
-                      Utvrdi lažnu potvrdu
+                      {ta("np_utvrdi")}
                     </button>
                     <button
                       onClick={() => nemaOsnova(p.id)}
                       disabled={radiId === p.id}
                       className={klaseDugmeta({ varijanta: "sekundarno", velicina: "sm" })}
                     >
-                      Nema osnova
+                      {ta("np_status_nema_osnova")}
                     </button>
                     <button
                       onClick={zatvoriFormu}
                       className={klaseDugmeta({ varijanta: "tiho", velicina: "sm" })}
                     >
-                      Odustani
+                      {ta("np_odustani")}
                     </button>
                   </div>
                 </div>
@@ -382,7 +375,6 @@ export default function OdlukeTab() {
         </div>
       )}
 
-      <PrijaveRoditeljstva />
     </div>
   );
 }

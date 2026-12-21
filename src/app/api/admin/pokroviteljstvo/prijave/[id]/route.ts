@@ -10,7 +10,7 @@ import { upisOdobrenZaPotvrdu } from "@/lib/upis-pokrovitelja-pravila";
 export async function GET(_req: Request, { params }: { params: Promise<{ id: string }> }) {
   const session = await getServerSession(authOptions);
   if (!session || !jeAdmin(session.user))
-    return await greska("Pristup odbijen.", 403);
+    return await greska("Nemaš pristup ovome.", 403);
 
   const { id } = await params;
   const p = await prisma.pokroviteljPrijava.findUnique({

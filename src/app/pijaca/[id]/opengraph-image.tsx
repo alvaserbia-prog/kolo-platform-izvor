@@ -226,17 +226,10 @@ export default async function OpengraphImage({
       tip: true,
       category: true,
       location: true,
-      seller: { select: { maloletan: true } },
     },
   });
 
-  // 🔴 Oglas maloletnog korisnika (Pravilnik o učešću dece čl. 24) NE sme ni naslovom ni
-  // fotografijom u OG karticu. Ova ruta je javna i nema sesiju — ko zna `id`,
-  // dobija sliku, a Gugl i svaki program za poruke je pokupe sami. Zato ovde
-  // ide ista brendirana kartica kao za nepostojeći oglas: potvrđuje samo da
-  // adresa vodi na Pijacu, ništa o detetu. Isti izbor kao prazan `{}` iz
-  // `generateMetadata` i `notFound()` na samoj stranici.
-  if (!listing || listing.seller.maloletan) return brendiranaKartica(null);
+  if (!listing) return brendiranaKartica(null);
 
   const foto = await ucitajFotografiju(listing.images);
   if (!foto) {

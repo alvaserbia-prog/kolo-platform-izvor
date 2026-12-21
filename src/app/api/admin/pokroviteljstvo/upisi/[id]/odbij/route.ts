@@ -9,7 +9,7 @@ import { odbijUpis, odgovorNaGreskuUpisa } from "@/lib/protokol/upis-pokrovitelj
 // (donacije čl. 18 st. 1).
 export async function POST(req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
   const session = await getServerSession(authOptions);
-  if (!session || !jeAdmin(session.user)) return await greska("Pristup odbijen.", 403);
+  if (!session || !jeAdmin(session.user)) return await greska("Nemaš pristup ovome.", 403);
   const { id } = await params;
   const body = await req.json().catch(() => ({}));
   try {

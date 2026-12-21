@@ -62,15 +62,8 @@ interface OglasProps {
   status: string;
   createdAt: string;
   sellerId: string;
-  /**
-   * `null` kad posmatrač pseudonim ne sme da vidi — dete sa roditeljem oglase vidi
-   * bez pseudonima oglašivača, osim oglasa prijatelja (Pravilnik o učešću dece
-   * čl. 5 st. 1 t. 2). Odluku donosi server.
-   */
-  sellerPseudonim: string | null;
+  sellerPseudonim: string;
   sellerVerified: boolean;
-  /** Oglašivač je maloletan korisnik — pečat i objašnjenje su drugi (deca čl. 19, 24). */
-  sellerMaloletan: boolean;
   /** Oglas u ime odobrenog gazdinstva (Pravilnik o gazdinstvima čl. 18 st. 2) — vodi na profil. */
   domace?: { gazdinstvoId: string; naziv: string } | null;
   isMine: boolean;
@@ -86,30 +79,15 @@ interface Props {
   /** Prijavljen posetilac sme da prijavi sporan oglas; gost ne. */
   jePrijavljen: boolean;
   /**
-   * Da li je i sam posmatrač maloletan.
-   *
-   * 🔴 Odlučuje SAMO da li se pominje roditeljsko čitanje. Roditelj čita razgovor
-   * deteta sa PUNOLETNIM licem (deca čl. 19 st. 3); razgovore između dece ne čita niko. Detetu
-   * koje gleda tuđi dečji oglas ta rečenica bi bila neistinita.
-   */
-  posmatracMaloletan?: boolean;
-  /**
    * Sme li posmatrač da POKRENE razgovor povodom oglasa — izračunato na serveru
    * (`smePokrenutiRazgovor`), istom funkcijom koju zove i `POST /api/poruke`.
-   *
-   * 🔴 Ne izvodi se iz `isVerified`. Maloletni nalog je trajno neverifikovan
-   * (deca čl. 29 st. 2), pa je dete na svakom oglasu dobijalo poziv da postane redovan član
-   * i link na `/verifikacija` — stranicu koju ne sme ni da otvori — dok mu je ruta
-   * razgovor sve vreme dozvoljavala. `isVerified` od sada odlučuje samo o
-   * prikazu telefona (Politika čl. 12 st. 2).
+   * `isVerified` odlučuje samo o prikazu telefona (Politika čl. 12 st. 2).
    */
   smePisati?: boolean;
-  /** Zašto dete ne može da piše; `null` za punoletnog posmatrača. */
-  razlogZabrane?: "ceka_odobrenje" | "odrasli_zabranjeni" | "samo_prijatelji" | null;
   /**
    * Sme li posmatrač da prepiše POEN oglašivaču — izračunato na serveru istim
-   * pravilima kao `/api/transfer` (`smeDaPrepise` za dečji par, `smeDaSalje`,
-   * nadoknada). Dugme je samo prečica; prepis i dalje odlučuje ruta.
+   * pravilima kao `/api/transfer` (`smeDaSalje`, nadoknada). Dugme je samo prečica;
+   * prepis i dalje odlučuje ruta.
    */
   smePrepisati?: boolean;
 }
@@ -118,9 +96,7 @@ export default function OglasDetalj({
   oglas,
   isVerified,
   jePrijavljen,
-  posmatracMaloletan = false,
   smePisati = false,
-  razlogZabrane = null,
   smePrepisati = false,
 }: Props) {
   const locale = useLocale();
@@ -146,11 +122,9 @@ export default function OglasDetalj({
   const pisiOdmah = useSearchParams().get(PISI_PARAM) === "1";
   const [pisanje, setPisanje] = useState(pisiOdmah);
   const [tekstPoruke, setTekstPoruke] = useState(() =>
-    posmatracMaloletan
-      ? t("kontakt_predlog_dete", { naslov: oglas.title })
-      : jePotraznja
-        ? t("kontakt_predlog_potraznja", { naslov: oglas.title })
-        : t("kontakt_predlog", { naslov: oglas.title }),
+    jePotraznja
+      ? t("kontakt_predlog_potraznja", { naslov: oglas.title })
+      : t("kontakt_predlog", { naslov: oglas.title }),
   );
   /** Id razgovora u koji je poruka otišla — posle slanja stoji potvrda. */
   const [poslato, setPoslato] = useState<string | null>(null);
@@ -208,12 +182,9 @@ export default function OglasDetalj({
     }
   }
 
-  /** Glavno dugme kontakta i dugme „Pošalji poruku" — za dete u dečjoj paleti. */
-  const klasaKontaktDugmeta = `rounded-kontrola font-semibold text-white transition-colors disabled:opacity-50 ${
-    posmatracMaloletan
-      ? "min-h-[3.25rem] bg-deca-korala-600 py-3.5 text-base hover:opacity-90"
-      : "min-h-12 bg-kolo-green-700 px-5 text-base hover:bg-kolo-green-800"
-  }`;
+  /** Glavno dugme kontakta i dugme „Pošalji poruku". */
+  const klasaKontaktDugmeta =
+    "rounded-kontrola font-semibold text-white transition-colors disabled:opacity-50 min-h-12 bg-kolo-green-700 px-5 text-base hover:bg-kolo-green-800";
 
   const imaSlika = oglas.images.length > 0 && !slikaPala;
   const dostupan = oglas.status === "ACTIVE";
@@ -329,22 +300,18 @@ export default function OglasDetalj({
               {smePisati ? (
                 poslato ? (
                   <Obavestenje vrsta="uspeh">
-                    <p>{posmatracMaloletan ? t("kontakt_poslato_dete") : t("kontakt_poslato")}</p>
+                    <p>{t("kontakt_poslato")}</p>
                     <Link href={`/poruke?k=${poslato}`} className={klaseDugmeta({ varijanta: "sekundarno" })}>
                       {t("kontakt_idi_na_poruke")}
                     </Link>
                     {/* Odgovor stiže u Poruke — ko uključi obaveštenja na telefonu, sazna
-                        čim stigne. Detetu se ne nudi. */}
-                    {!posmatracMaloletan && <PushObavestenja varijanta="profil" />}
+                        čim stigne. */}
+                    <PushObavestenja varijanta="profil" />
                   </Obavestenje>
                 ) : pisanje ? (
                   <div className="space-y-3">
                     <Polje
-                      oznaka={
-                        oglas.sellerPseudonim
-                          ? t("kontakt_poruka_oznaka", { pseudonim: oglas.sellerPseudonim })
-                          : t("kontakt_poruka_oznaka_opste")
-                      }
+                      oznaka={t("kontakt_poruka_oznaka", { pseudonim: oglas.sellerPseudonim })}
                       pomoc={t("kontakt_poruka_pomoc")}
                     >
                       <textarea
@@ -353,7 +320,7 @@ export default function OglasDetalj({
                         onChange={(e) => setTekstPoruke(e.target.value)}
                         rows={4}
                         maxLength={1000}
-                        className={`${KLASE_UNOSA} resize-y ${posmatracMaloletan ? "text-base" : ""}`}
+                        className={`${KLASE_UNOSA} resize-y`}
                       />
                     </Polje>
                     <div className="flex gap-2">
@@ -377,7 +344,7 @@ export default function OglasDetalj({
                       </button>
                     </div>
                     {/* Razgovor ne traži POEN — ko ga nema, ne treba da misli da ne sme da piše. */}
-                    <p className={`text-center text-kolo-muted ${posmatracMaloletan ? "text-base" : "text-sm"}`}>
+                    <p className="text-center text-sm text-kolo-muted">
                       {t("kontakt_bez_poena")}
                     </p>
                     {kontaktGreska && <Obavestenje vrsta="greska">{kontaktGreska}</Obavestenje>}
@@ -389,45 +356,26 @@ export default function OglasDetalj({
                       onClick={() => setPisanje(true)}
                       className={`w-full ${klasaKontaktDugmeta}`}
                     >
-                      {posmatracMaloletan
-                        ? /* Detetu se dugme imenuje pseudonimom: sedmogodišnjak ne
-                             zna reč „oglašivač", ali zna ime. */
-                          t("pisi_detetu", { pseudonim: oglas.sellerPseudonim ?? "" })
-                        : jePotraznja
-                          ? t("javi_se_narucilac")
-                          : t("kontaktiraj_prodavca")}
+                      {jePotraznja ? t("javi_se_narucilac") : t("kontaktiraj_prodavca")}
                     </button>
                     {/* Razgovor ne traži POEN — ko ga nema, ne treba da misli da ne sme da piše. */}
-                    <p className={`text-center text-kolo-muted ${posmatracMaloletan ? "text-base" : "text-sm"}`}>
+                    <p className="text-center text-sm text-kolo-muted">
                       {t("kontakt_bez_poena")}
                     </p>
                   </>
                 )
               ) : null}
               {/* Prepis oglašivaču — samo uz ponudu (kod potražnje POEN ide u
-                  drugom smeru) i samo kad je pseudonim posmatraču vidljiv. Server
-                  ga nudi samo kad posmatrač ima šta da prepiše (`smePrepisati`). */}
-              {smePrepisati && !jePotraznja && oglas.sellerPseudonim && (
+                  drugom smeru). Server ga nudi samo kad posmatrač ima šta da
+                  prepiše (`smePrepisati`). */}
+              {smePrepisati && !jePotraznja && (
                 <PrepisPovodomOglasa
                   pseudonim={oglas.sellerPseudonim}
                   naslov={oglas.title}
                   iznos={oglas.cenaTip === "FIKSNA" && oglas.price != null ? oglas.price : null}
                 />
               )}
-              {smePisati ? null : posmatracMaloletan ? (
-                /* Dete koje ne može da piše dobija ISTINIT razlog i kraj koji se
-                   vidi — nikad poziv da postane redovan član, jer to za maloletni
-                   nalog nije put (deca čl. 29 st. 2). */
-                <div className="rounded-kontrola border border-deca-sunce-400 bg-deca-sunce-100 px-4 py-3">
-                  <p className="text-base text-deca-sunce-ink">
-                    {razlogZabrane === "ceka_odobrenje"
-                      ? t("dete_ceka_odobrenje")
-                      : razlogZabrane === "samo_prijatelji"
-                        ? t("dete_samo_prijatelji")
-                        : t("dete_odrasli_zabranjeni")}
-                  </p>
-                </div>
-              ) : !jePrijavljen ? (
+              {smePisati ? null : !jePrijavljen ? (
                 /* Gost: potvrdu ne može ni da zatraži dok nema nalog, pa mu se
                    nudi korak koji je na njemu — otvaranje naloga. */
                 <Obavestenje vrsta="info">
@@ -470,27 +418,8 @@ export default function OglasDetalj({
               mora biti. Za razmenu odgovaraju sami korisnici (Pravilnik čl. 20 st. 2).
               Stoji ISPOD dugmeta za kontakt i kao informacija, ne upozorenje
               („informacija nije upozorenje", dizajn-sistem.md): kao zlatno upozorenje
-              iznad dugmeta čitala se kao zabrana da se oglašivaču piše.
-
-              🔴 Oglas deteta nosi SVOJU oznaku umesto „bez potvrde": maloletni
-              nalog u lanac potvrda ne ulazi (deca čl. 29 st. 2), pa mu manjak potvrde nije
-              stanje koje prolazi nego trajno svojstvo — a rečenica o tome ništa
-              ne govori onome ko treba da zna da je sa druge strane dete i da
-              razgovor čita njegov roditelj (deca čl. 19 st. 3). */}
-          {oglas.sellerMaloletan ? (
-            // Detetu koje gleda tuđi dečji oglas ostaje sam pečat: ceo tekst nosi
-            // napomenu o roditeljskom uvidu, a nju roditelj ima nad razgovorom
-            // deteta sa PUNOLETNIM licem (deca čl. 19 st. 3) — razgovore između dece ne čita
-            // niko, pa bi ista rečenica detetu bila neistinita.
-            posmatracMaloletan ? null : (
-              <Obavestenje vrsta="info">
-                <div className="flex items-start gap-2">
-                  <Pecat ton="zeleni" className="shrink-0">{t("oznaka_dete")}</Pecat>
-                  <span>{t("oznaka_dete_opis")}</span>
-                </div>
-              </Obavestenje>
-            )
-          ) : !oglas.sellerVerified ? (
+              iznad dugmeta čitala se kao zabrana da se oglašivaču piše. */}
+          {!oglas.sellerVerified ? (
             // Oznaka mora da ostane i da je vidi i sam oglašivač (Uslovi čl. 18 st. 2).
             // Na SOPSTVENOM oglasu kaže kako nestaje i vodi na „Želim da me neko nazove"
             // (29.11.2026: niko od simuliranih korisnika nije shvatio da je to put).
@@ -536,19 +465,12 @@ export default function OglasDetalj({
           <div className="flex flex-wrap gap-4 text-xs text-kolo-muted pt-1 border-t border-kolo-border">
             <span>
               {jePotraznja ? t("narucilac") : t("prodavac")}:{" "}
-              {/* Profil maloletnog naloga se punoletnima ne otvara, pa ga ne nudimo kao link. */}
-              {oglas.sellerPseudonim === null ? (
-                <strong className="text-kolo-muted">{t("oglasivac_skriven")}</strong>
-              ) : oglas.sellerMaloletan && !posmatracMaloletan ? (
-                <strong className="text-kolo-muted"><Pseudonim>{oglas.sellerPseudonim}</Pseudonim></strong>
-              ) : (
-                <Link
-                  href={profilHref({ id: oglas.sellerId, pseudonim: oglas.sellerPseudonim })}
-                  className="font-bold text-kolo-green-700 hover:underline"
-                >
-                  <Pseudonim>{oglas.sellerPseudonim}</Pseudonim>
-                </Link>
-              )}
+              <Link
+                href={profilHref({ id: oglas.sellerId, pseudonim: oglas.sellerPseudonim })}
+                className="font-bold text-kolo-green-700 hover:underline"
+              >
+                <Pseudonim>{oglas.sellerPseudonim}</Pseudonim>
+              </Link>
             </span>
             {/* Naselje vodi na Pijacu suženu na to mesto (isti `?mesto=` koji čita filter lokacije). */}
             {oglas.location && (

@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { getServerSession } from "next-auth";
-import { redirect } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { authOptions } from "@/lib/auth";
 import { pageMetadata } from "@/lib/seo";
@@ -32,12 +31,9 @@ export async function generateMetadata(): Promise<Metadata> {
  * 🔴 Javna je (odluka vlasnika, 18.10.2026), ali gost vidi samo ZBIR po mestu:
  * upit za njega ne čita pseudonim, avatar ni stanje, pa rang-lista lokacije ne
  * može da procuri ni greškom u prikazu. Vidljivost sprovodi server, ne ekran.
- *
- * Dete ne osniva zadrugu i nije zadrugar, pa mu se stranica ne otvara.
  */
 export default async function ZadrugePage() {
   const session = await getServerSession(authOptions);
-  if (session?.user.maloletan) redirect("/pocetna");
 
   const t = await getTranslations("zadruge");
 
@@ -48,18 +44,16 @@ export default async function ZadrugePage() {
   if (!session || !session.user.verified) {
     const mesta = await prisma.user.findMany({
       where: USLOV_CLANA_U_SPISKU,
-      select: { verified: true, maloletan: true, location: true },
+      select: { verified: true, location: true },
     });
     // Samo ono što zbir traži; identifikator je redni broj, ne id naloga.
     const anonimni: Clan[] = mesta.map((u, i) => ({
       id: String(i),
       pseudonim: "",
       verified: u.verified,
-      maloletan: u.maloletan,
       avatar: null,
       balance: 0,
       krug: null,
-      rangDonacije: 0,
       location: u.location ?? null,
       createdAt: "",
     }));
@@ -80,7 +74,6 @@ export default async function ZadrugePage() {
       avatar: true,
       location: true,
       createdAt: true,
-      maloletan: true,
       wallet: { select: { balance: true } },
     },
   });
@@ -91,11 +84,9 @@ export default async function ZadrugePage() {
     id: u.id,
     pseudonim: u.pseudonim,
     verified: u.verified,
-    maloletan: u.maloletan,
     avatar: u.avatar,
     balance: u.wallet?.balance ?? 0,
     krug: null,
-    rangDonacije: 0,
     location: u.location ?? null,
     createdAt: u.createdAt.toISOString(),
   }));

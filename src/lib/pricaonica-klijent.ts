@@ -1,6 +1,6 @@
 /**
- * Izmena i brisanje sopstvene poruke u Pričaonici — zajedničko za sobu odraslih
- * i dečju sobu (obe idu kroz `/api/chat/[id]`). Vraća `null` kad je uspelo,
+ * Izmena i brisanje sopstvene poruke u Pričaonici (`/api/chat/[id]`). Vraća `null`
+ * kad je uspelo,
  * inače poruku o grešci sa servera (već prevedenu), odnosno `rezervna`.
  */
 export async function izmeniPorukuPricaonice(

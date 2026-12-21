@@ -71,8 +71,8 @@ export function signaliPotvrde(u: UlazSignala): SignalNadzora[] {
 }
 
 /**
- * Signali uz potvrdu gosta Kola i uz potvrdu postojanja deteta (čl. 23 st. 4,
- * čl. 25; otvoreno pitanje 20): koja je po redu u danu (za potvrdu koju je dao
+ * Signali uz potvrdu gosta Kola (čl. 23 st. 4, čl. 25; otvoreno pitanje 20):
+ * koja je po redu u danu (za potvrdu koju je dao
  * čovek), potvrda posle razgovora telefonom (čl. 16), potvrda uvodioca sa spiska
  * povezanih (čl. 17 st. 3) i korak automatske potvrde lanca (stari zapisi).
  */

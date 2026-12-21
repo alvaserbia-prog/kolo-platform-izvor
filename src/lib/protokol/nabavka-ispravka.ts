@@ -36,7 +36,7 @@ export async function ispraviEvidencijuNabavke(
   obrazlozenje: string,
 ): Promise<IshodIspravke> {
   if (obrazlozenje.trim().length < 10)
-    return { ok: false, razlog: "Obrazloženje je obavezno — ide korisniku i u revizijski dnevnik." };
+    return { ok: false, razlog: "Upiši obrazloženje; ide korisniku i u dnevnik izmena." };
 
   const p = await prisma.nabavkaPrijava.findUnique({
     where: { id: prijavaId },
@@ -53,14 +53,14 @@ export async function ispraviEvidencijuNabavke(
   if (!p) return { ok: false, razlog: "Prijava na nabavku ne postoji." };
   if (p.status !== "PREUZEO")
     return { ok: false, razlog: "Ispravlja se samo poništenje izvršeno pri preuzimanju." };
-  if (p.ispravljenoAt) return { ok: false, razlog: "Evidencija je već ispravljena." };
-  if (!p.user.wallet) return { ok: false, razlog: "Član nema zapis u Protokolu." };
+  if (p.ispravljenoAt) return { ok: false, razlog: "Zapis je već ispravljen." };
+  if (!p.user.wallet) return { ok: false, razlog: "Korisnik nema zapis u Protokolu." };
 
   // Iznos je SNIMAK sa same nabavke: `rezervisano` je pri preuzimanju vraćeno na
   // nulu, a `poenPoDelu` je broj koji je odluka utvrdila i koji se po čl. 18 st. 3
   // posle objave ne menja.
   const poen = p.nabavka.poenPoDelu;
-  if (!poen || poen <= 0) return { ok: false, razlog: "Nabavka nema utvrđen broj POEN-a po delu." };
+  if (!poen || poen <= 0) return { ok: false, razlog: "Nabavka nema utvrđen broj POENA po delu." };
 
   const dobro = p.nabavka.naziv.naziv;
   const walletId = p.user.wallet.id;
@@ -94,7 +94,7 @@ export async function ispraviEvidencijuNabavke(
     return true;
   });
 
-  if (!upisano) return { ok: false, razlog: "Evidencija je već ispravljena." };
+  if (!upisano) return { ok: false, razlog: "Zapis je već ispravljen." };
 
   try {
     await obavesti(p.userId, {

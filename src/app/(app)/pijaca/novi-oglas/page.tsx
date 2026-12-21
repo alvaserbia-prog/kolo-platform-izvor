@@ -40,13 +40,9 @@ export default async function NoviOglasPage({
   // pa bi tek verifikovan korisnik još neko vreme gledao zaključan izbor tipa oglasa.
   const korisnik = await prisma.user.findUnique({
     where: { id: session.user.id },
-    select: { location: true, telefon: true, verified: true, maloletan: true },
+    select: { location: true, telefon: true, verified: true },
   });
-  // Za oglas maloletnog korisnika važe isti uslovi objave kao za svaki drugi —
-  // razlikuje se samo vidljivost (Pravilnik o učešću dece čl. 24 st. 1). Ograničenja za
-  // nepotvrđen nalog postoje zbog naloga iza kog niko ne stoji; iza deteta stoje
-  // roditelj i svi koji su roditelja potvrdili.
-  const verifikovan = (korisnik?.verified ?? false) || (korisnik?.maloletan ?? false);
+  const verifikovan = korisnik?.verified ?? false;
 
   // Doprinos za prvi oglas (Pravilnik čl. 38) je jednokratan: kad zapis postoji
   // (zabeležen, evidentiran ili poništen), kanal je iskorišćen i obrazac ga više
@@ -79,8 +75,6 @@ export default async function NoviOglasPage({
       verifikovan={verifikovan}
       ponudiDoprinos={!doprinos}
       naSpisku={naSpisku}
-      // R-07 M-5″: napomena o dobrima koja dete ne sme da nudi (Uslovi čl. 23 st. 3).
-      maloletan={korisnik?.maloletan ?? false}
     />
   );
 }

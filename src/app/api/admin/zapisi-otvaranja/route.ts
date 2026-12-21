@@ -13,7 +13,7 @@ import { zapisiOtvaranja } from "@/lib/protokol/zahtev-razgovor";
  */
 export async function GET(req: NextRequest) {
   const session = await getServerSession(authOptions);
-  if (!session || !jeSuperadmin(session.user)) return await greska("Pristup odbijen.", 403);
+  if (!session || !jeSuperadmin(session.user)) return await greska("Nemaš pristup ovome.", 403);
   const pseudonim = req.nextUrl.searchParams.get("pseudonim") ?? undefined;
   return NextResponse.json({ zapisi: await zapisiOtvaranja({ pseudonim }) });
 }

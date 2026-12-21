@@ -4,7 +4,7 @@
  * `src/lib/razmena-brojac-pravila.ts`; ovde se samo broji.
  *
  * 🔴 Meri se samo živo (CLAUDE.md pravilo 19, `docs/merenje-stanja.md`): imalac je
- * punoletan, aktivan nalog. Druga strana je Protokol (POEN se poništava), pa se kod
+ * aktivan nalog. Druga strana je Protokol (POEN se poništava), pa se kod
  * vaučera proverava samo imalac. 🔴 Samo zbir: ništa odavde ne vraća identifikator lica
  * ni broj po licu, i upit ne grupiše po imaocu ni po davaocu. Izuzetak je spisak
  * razmena (`idZapisaRazmenaVaucerom`): on vraća zapise o poništenju, koje prikaz nosi
@@ -22,8 +22,6 @@ import {
   USLOV_RAZMENE_VAUCEROM_LANCA,
 } from "@/lib/razmena-brojac-pravila";
 
-const ZIV_PUNOLETAN = { ...USLOV_CLANA_U_SPISKU, maloletan: false } as const;
-
 /** Najviše identifikatora u jednom `IN` upitu. */
 const PAKET = 5000;
 
@@ -38,7 +36,7 @@ export async function razmeneVaucerom(od?: Date): Promise<RazmeneVaucerom> {
     prisma.vaucer.aggregate({
       where: {
         ...USLOV_RAZMENE_VAUCEROM,
-        imalac: { is: ZIV_PUNOLETAN },
+        imalac: { is: USLOV_CLANA_U_SPISKU },
         ...(od ? { dodeljenAt: { gte: od } } : {}),
       },
       _count: { _all: true },
@@ -69,7 +67,7 @@ async function razmeneVaucerimaLanca(od?: Date): Promise<RazmeneVaucerom> {
     const a = await prisma.transaction.aggregate({
       where: {
         id: { in: ids.slice(i, i + PAKET) },
-        fromWallet: { user: ZIV_PUNOLETAN },
+        fromWallet: { user: USLOV_CLANA_U_SPISKU },
         ...(od ? { createdAt: { gte: od } } : {}),
       },
       _count: { _all: true },
@@ -86,13 +84,13 @@ async function razmeneVaucerimaLanca(od?: Date): Promise<RazmeneVaucerom> {
  * spisak razmena ispod kartice. Pozivalac ih spaja sa prepisima u jednom upitu
  * (`OR`), pa redosled i broj stavki drži upit spiska.
  *
- * Kandidati su najnoviji zapisi tipova uzimanja vaučera čiji je imalac živ i
- * punoletan; od njih ostaju samo oni koje nosi vaučer po istom uslovu kao brojač
+ * Kandidati su najnoviji zapisi tipova uzimanja vaučera čiji je imalac živ;
+ * od njih ostaju samo oni koje nosi vaučer po istom uslovu kao brojač
  * (neispravljen, bez prenetog vaučera lanca, bez poništenja za nepreuzete delove).
  */
 export async function idZapisaRazmenaVaucerom(koliko: number): Promise<string[]> {
   const kandidati = await prisma.transaction.findMany({
-    where: { type: { in: [...TIPOVI_RAZMENE_VAUCEROM] }, fromWallet: { user: ZIV_PUNOLETAN } },
+    where: { type: { in: [...TIPOVI_RAZMENE_VAUCEROM] }, fromWallet: { user: USLOV_CLANA_U_SPISKU } },
     orderBy: { createdAt: "desc" },
     take: koliko * 3,
     select: { id: true },

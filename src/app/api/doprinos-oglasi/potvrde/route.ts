@@ -13,7 +13,7 @@ import { imaUlazZaPotvrde, pregledZaPotvrdu } from "@/lib/protokol/operativni-po
  */
 export async function GET(_req: NextRequest) {
   const session = await getServerSession(authOptions);
-  if (!session) return await greska("Nije autorizovano.", 401);
+  if (!session) return await greska("Nisi prijavljen. Prijavi se ponovo.", 401);
   if (!(await imaUlazZaPotvrde(session.user.id)))
     return await greska("Izvršenje potvrđuju čuvari Kola i lice koje Upravni odbor ovlasti.", 403);
   return NextResponse.json(await pregledZaPotvrdu(session.user.id));

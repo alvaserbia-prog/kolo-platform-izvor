@@ -4,7 +4,6 @@ import { authOptions } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { dnevniPregledPrograma } from "@/lib/protokol/programi";
 import { uslovZapisaProtokola, opisZapisaProtokola, VEZA_PROGRAMA } from "@/lib/protokol/program-prikaz";
-import { BEZ_DECE } from "@/lib/protokol/deca";
 import { straneVidiKandidat } from "@/lib/razmena-brojac-pravila";
 
 /**
@@ -40,16 +39,9 @@ export async function GET(req: NextRequest) {
   const offset = Number.isInteger(sirovOffset) && sirovOffset > 0 ? Math.min(sirovOffset, 100_000) : 0;
   const take = 50;
 
-  // Transakcije u kojima je bilo koja strana maloletna se NE prikazuju — ni
-  // verifikovanom posmatraču, kome bi feed inače otkrio pseudonim deteta
-  // (Politika privatnosti čl. 11 st. 5 t. 1; dečji prostor nije javan).
-  // Zapis Protokola i zapis Kruga nemaju korisnika — njih uslov mora da propusti,
-  // inače bi svaka emisija ispala iz feeda.
   const transakcije = await prisma.transaction.findMany({
     where: {
       AND: [
-        { OR: [{ fromWalletId: null }, { fromWallet: { is: BEZ_DECE } }] },
-        { toWallet: { is: BEZ_DECE } },
         // 🔴 Zapis socijalnog programa izlazi pojedinačno SAMO verifikovanom
         // posmatraču (programi čl. 20 st. 1–2, set 4.6.7), i uslov za to stoji na jednom
         // mestu — `uslovZapisaProtokola`. Isti koriste `/sistem` i

@@ -11,7 +11,7 @@ import { ucitajStatus, sme } from "@/lib/protokol/status";
 // programa i pseudonim podnosioca, koga lično poznaje kao svog verifikovanog.
 export async function GET() {
   const session = await getServerSession(authOptions);
-  if (!session) return await greska("Nije prijavljen.", 401);
+  if (!session) return await greska("Nisi prijavljen. Prijavi se ponovo.", 401);
   // Spisak vidi samo član Kola, odnosno osnivač (programi čl. 5 st. 1).
   const status = await ucitajStatus(session.user.id);
   if (!status || !sme("POTVRDJUJE_USLOVE_PROGRAMA", status)) return NextResponse.json({ potvrde: [] });

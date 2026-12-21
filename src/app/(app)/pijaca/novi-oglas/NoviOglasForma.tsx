@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState, useRef, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
@@ -27,6 +28,7 @@ import Polje, { KLASE_UNOSA } from "@/components/ui/Polje";
 import Obavestenje from "@/components/ui/Obavestenje";
 import NaslovStranice from "@/components/ui/NaslovStranice";
 import Stranica from "@/components/ui/Stranica";
+import PokaziKodDugme from "@/components/verifikacija/PokaziKodDugme";
 import UspehKartica from "@/components/UspehKartica";
 
 const MAX_IMAGES = MAX_SLIKA;
@@ -120,7 +122,6 @@ export default function NoviOglasForma({
   initialTip = "PONUDA",
   verifikovan = true,
   ponudiDoprinos = true,
-  maloletan = false,
   gazdinstvo = null,
   uImeGazdinstva = false,
   naSpisku = false,
@@ -136,13 +137,6 @@ export default function NoviOglasForma({
    * poništen (`DoprinosSadrzaju` postoji).
    */
   ponudiDoprinos?: boolean;
-  /**
-   * 🔴 Maloletnom nalogu se iznad izbora kategorije prikazuje šta ne sme da nudi
-   * (Uslovi čl. 23 st. 3, R-07 mera M-5″). Njegov oglas vide pretežno ili isključivo
-   * druga deca, pa je to jedino mesto na kome ta zabrana stiže do publike koju
-   * štiti. Deklarativno — filtera reči nema i ne uvodi se (Uslovi čl. 29 st. 2).
-   */
-  maloletan?: boolean;
   /** Gazdinstvo čiji je korisnik član — nudi se izbor „u ime gazdinstva" (gazdinstva čl. 18 st. 1). */
   gazdinstvo?: { id: string; naziv: string } | null;
   /** Početni izbor: „u ime gazdinstva" kad korisnik ima gazdinstvo (i u pripremi), osim kad link kaže drugo. */
@@ -458,6 +452,7 @@ export default function NoviOglasForma({
     // Kandidatu Kola (i nije na spisku) potvrda kaže i SLEDEĆI korak —
     // upoznavanje — sa glavnim dugmetom „Želim da me neko nazove" (29.11.2026; ranije
     // posle objave nije pisalo šta dalje). Obrazac za poziv popunjava se iz oglasa.
+    // Uz poziv ide i „Pokaži svoj kod", za onoga ko u Kolu već ima poznanika (196).
     if (!verifikovan && !naSpisku) {
       const nazove = `/kontaktiraj-nas${uspeh.id ? `?oglas=${encodeURIComponent(uspeh.id)}` : ""}`;
       return (
@@ -473,6 +468,7 @@ export default function NoviOglasForma({
             dugmeTekst={t("uspeh_nazove")}
             onDugme={() => router.push(nazove)}
             drugoDugme={oglas ? { tekst: t("uspeh_pogledaj"), onKlik: () => router.push(oglas) } : undefined}
+            dodatak={<PokaziKodDugme tekst={t("uspeh_pokazi_kod")} velicina="lg" />}
           />
         </Stranica>
       );
@@ -518,8 +514,8 @@ export default function NoviOglasForma({
           kao kod Greca) — i kako se piše oglas. Zatvoreno dok ga čovek ne otvori, da
           obrazac ostane kratak (29.11.2026). Merenje 26–30.11: ko nije objavio, otvorio je
           obrazac odmah posle registracije i izašao, jer nije znao šta da ponudi. Samo uz
-          ponudu i ne za dete — primeri (prevoz, alat) nisu za dečji nalog. */}
-      {!jePotraznja && !maloletan && (
+          ponudu. */}
+      {!jePotraznja && (
         <details className="group mb-5 rounded-kontrola border border-kolo-border bg-kolo-surface px-4 py-3">
           <summary className="cursor-pointer list-none text-sm font-semibold text-kolo-green-700 [&::-webkit-details-marker]:hidden">
             {t("uputstvo_naslov")}
@@ -722,11 +718,6 @@ export default function NoviOglasForma({
             sopstveno hvatanje klika izvan panela. Čipovi ostaju na Pijaci i u
             profilu, gde je izbor višestruk. */}
         <div>
-          {maloletan && (
-            <Obavestenje vrsta="greska" className="mb-3">
-              {t("dete_zabranjeno")}
-            </Obavestenje>
-          )}
           <Polje
             oznaka={t("kategorija_label")}
             greska={greske.kategorija}
@@ -757,6 +748,16 @@ export default function NoviOglasForma({
               ))}
             </select>
           </Polje>
+          {/* Poziv za gazdinstvo (117): stoji ovde, a ne u vodiču — kad čovek bez gazdinstva
+              izabere kategoriju hrane ili njive. */}
+          {!gazdinstvo && !jePotraznja && (category === "hrana-i-pice" || category === "njiva-basta-zivotinje") && (
+            <p className="mt-2 text-sm text-kolo-text">
+              {t("gazdinstvo_poziv")}{" "}
+              <Link href="/gazdinstva/prijava" className="font-semibold text-kolo-green-700 hover:underline">
+                {t("gazdinstvo_poziv_veza")} →
+              </Link>
+            </p>
+          )}
         </div>
 
         {/* Lokacija — obavezna samo nepotvrđenom; kad je upisana, mora biti
@@ -792,7 +793,7 @@ export default function NoviOglasForma({
 
         {/* Kontakt telefon — popunjava se iz profila, bez dodatnog objašnjenja (odluke
             vlasnika 29.11.2026; pravni čitač je prijavio rizik iz Uslova čl. 16 st. 6). */}
-        <Polje oznaka={t("kontakt_telefon")} opciono={t("lokacija_opciono")}>
+        <Polje oznaka={t("kontakt_telefon")} opciono={t("lokacija_opciono")} pomoc={t("kontakt_telefon_pomoc")}>
           <input id="polje-novioglas-4"
             type="tel"
             maxLength={20}

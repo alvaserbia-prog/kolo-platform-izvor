@@ -1,6 +1,6 @@
 /**
  * Višestruki nalog istog lica (Pravilnik o dokazu stvarnosti čl. 13 i 14; Pravilnik
- * o KOLO sistemu čl. 17 st. 2 t. 8; Uslovi korišćenja čl. 8 i 32; set 4.8.4;
+ * o KOLO sistemu čl. 17 st. 2 t. 6; Uslovi korišćenja čl. 8 i 32; set 4.8.4;
  * registar 2026-10, N4-M2 i N4-M3).
  *
  * Tri dela:
@@ -10,7 +10,7 @@
  *  2. `moguciVisestrukiNalozi` — isti podatak za superadmina, sa oba naloga.
  *  3. `utvrdiVisestrukiNalog` — odluka Fondacije (samo superadmin, obrazloženje):
  *     ugašeni nalog prestaje, njegov zapis se poništava, neto prepis sa njega na
- *     zadržani nalog otpisuje se tipom `OTPIS_VISESTRUKI_NALOG` (osmi osnov; zapis
+ *     zadržani nalog otpisuje se tipom `OTPIS_VISESTRUKI_NALOG` (šesti osnov; zapis
  *     SME u minus) i otvara se JEDAN nadzorni predmet nad primaocima prepisa sa
  *     ugašenog naloga.
  *
@@ -47,14 +47,13 @@ export class VisestrukiGreska extends Error {
   }
 }
 
-/** Živi punoletni nalozi koji nose broj telefona ili upisano ime (osim datog). */
+/** Živi nalozi koji nose broj telefona ili upisano ime (osim datog). */
 async function drugiNalozi(osimId: string): Promise<(DrugiNalog & { id: string; pseudonim: string })[]> {
   const nalozi = await prisma.user.findMany({
     where: {
       id: { not: osimId },
       deaktiviranAt: null,
       status: { not: "EXCLUDED" },
-      maloletan: false,
       OR: [{ telefon: { not: null } }, { podaci: { is: { punoIme: { not: null } } } }],
     },
     select: { id: true, pseudonim: true, telefon: true, location: true, podaci: { select: { punoIme: true } } },
@@ -142,7 +141,7 @@ async function otpisiUProtokol(tx: Tx, walletId: string, iznos: number, opis: st
     },
   });
   if ((await razlikaStanjaIIstorije(tx, walletId)) !== pre)
-    throw new VisestrukiGreska("Stanje zapisa se ne slaže sa istorijom — radnja je poništena.", 500);
+    throw new VisestrukiGreska("Stanje zapisa se ne slaže sa istorijom, pa je radnja poništena.", 500);
   return t.id;
 }
 
@@ -164,12 +163,11 @@ export async function utvrdiVisestrukiNalog(
     [p.zadrzaniId, p.ugaseniId].map((id) =>
       prisma.user.findUnique({
         where: { id },
-        select: { id: true, pseudonim: true, maloletan: true, deaktiviranAt: true, status: true, wallet: { select: { id: true } } },
+        select: { id: true, pseudonim: true, deaktiviranAt: true, status: true, wallet: { select: { id: true } } },
       }),
     ),
   );
   if (!zadrzani || !ugaseni) throw new VisestrukiGreska("Nalog nije pronađen.", 404);
-  if (zadrzani.maloletan || ugaseni.maloletan) throw new VisestrukiGreska("Utvrđenje se ne odnosi na maloletni nalog.", 409);
   if (zadrzani.deaktiviranAt || zadrzani.status === "EXCLUDED")
     throw new VisestrukiGreska("Nalog koji ostaje mora biti živ.", 409);
   if (await prisma.utvrdjenjeVisestrukogNaloga.findUnique({ where: { ugaseniId: ugaseni.id }, select: { id: true } }))

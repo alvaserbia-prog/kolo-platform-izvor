@@ -26,8 +26,7 @@ interface Bag {
   odgovor: string | null;
   resenoAt: string | null;
   createdAt: string;
-  /** `null` kad je prijavilac maloletan, a posmatrač nije on sam ni admin. */
-  prijavio: string | null;
+  prijavio: string;
   mojBag: boolean;
 }
 
@@ -53,8 +52,6 @@ export default function BagoviKlijent() {
   const tc = useTranslations("common");
   const { data: session } = useSession();
   const jeAdmin = session?.user.admin === "ADMIN" || session?.user.admin === "SUPERADMIN";
-  // Maloletni korisnik vidi samo svoje prijave (server ih tako i vraća).
-  const samoMoje = session?.user.maloletan === true && !jeAdmin;
 
   const [naslov, setNaslov] = useState("");
   const [opis, setOpis] = useState("");
@@ -158,7 +155,7 @@ export default function BagoviKlijent() {
 
       {/* Lista prijava */}
       <div>
-        <h2 className="text-base font-semibold text-kolo-text mb-3">{samoMoje ? t("lista_naslov_moje") : t("lista_naslov")}</h2>
+        <h2 className="text-base font-semibold text-kolo-text mb-3">{t("lista_naslov")}</h2>
         {bagovi === null ? (
           <div className="bg-kolo-surface rounded-kartica shadow-kartica border border-kolo-border p-6 text-center text-sm text-kolo-muted">
             {tc("ucitavanje")}

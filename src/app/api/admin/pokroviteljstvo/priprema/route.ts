@@ -28,7 +28,7 @@ import {
  */
 export async function GET() {
   const session = await getServerSession(authOptions);
-  if (!session || !jeSuperadmin(session.user)) return await greska("Pristup odbijen.", 403);
+  if (!session || !jeSuperadmin(session.user)) return await greska("Nemaš pristup ovome.", 403);
   return NextResponse.json({ pripreme: await listaPripremaZaAdmina() });
 }
 
@@ -44,9 +44,9 @@ function json(v: FormDataEntryValue | null): Record<string, unknown> | null {
 
 export async function POST(req: NextRequest) {
   const session = await getServerSession(authOptions);
-  if (!session || !jeSuperadmin(session.user)) return await greska("Pristup odbijen.", 403);
+  if (!session || !jeSuperadmin(session.user)) return await greska("Nemaš pristup ovome.", 403);
   const fd = await req.formData().catch(() => null);
-  if (!fd) return await greska("Neispravan zahtev.", 400);
+  if (!fd) return await greska("Zahtev nije ispravan. Pokušaj ponovo.", 400);
 
   const postojeciUpisId = typeof fd.get("postojeciUpisId") === "string" ? String(fd.get("postojeciUpisId")).trim() || null : null;
   const upis = json(fd.get("upis"));

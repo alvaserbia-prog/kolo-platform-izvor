@@ -14,6 +14,7 @@ export default function UspehKartica({
   dugmeTekst,
   onDugme,
   drugoDugme,
+  dodatak,
 }: {
   naslov: string;
   opis: React.ReactNode;
@@ -21,23 +22,13 @@ export default function UspehKartica({
   onDugme: () => void;
   /** Sporedno dugme (npr. „Zatvori"), ispod glavnog. */
   drugoDugme?: { tekst: string; onKlik: () => void };
+  /** Još jedno dugme u istom redu, kad radnja nije prelazak na drugu stranu (npr. „Pokaži svoj kod"). */
+  dodatak?: React.ReactNode;
 }) {
   return (
     <Kartica padding="lg">
       <div className="text-center space-y-4 py-6">
-        <div className="mx-auto w-16 h-16 rounded-full bg-kolo-green-100 flex items-center justify-center">
-          <svg
-            className="w-8 h-8 text-kolo-green-700"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth={1.75}
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          >
-            <path d="M20 6 9 17l-5-5" />
-          </svg>
-        </div>
+        <ZnakUspeha />
         <h2 className="kolo-naslov">{naslov}</h2>
         <p className="text-sm text-kolo-muted max-w-sm mx-auto">{opis}</p>
         <div className="flex flex-wrap justify-center gap-3">
@@ -49,8 +40,25 @@ export default function UspehKartica({
               {drugoDugme.tekst}
             </Dugme>
           )}
+          {dodatak}
         </div>
       </div>
     </Kartica>
+  );
+}
+
+/**
+ * Krug koji se zatvara, pa kvačica (Z9, 20.12.2026): isti znak za svaki trenutak
+ * uspeha (nalog otvoren, prvi oglas, prepis POEN-a, „Poznajemo se", uvođenje u Kolo).
+ * Animacija je u `globals.css` i poštuje podešavanje „manje pokreta".
+ */
+export function ZnakUspeha({ className = "mx-auto" }: { className?: string }) {
+  return (
+    <div className={`kolo-uspeh-znak flex size-16 items-center justify-center rounded-full bg-kolo-green-100 ${className}`} aria-hidden="true">
+      <svg className="size-16 text-kolo-green-700" viewBox="0 0 64 64" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round">
+        <circle className="kolo-uspeh-krug" cx="32" cy="32" r="30" strokeWidth={2.5} transform="rotate(-90 32 32)" />
+        <path className="kolo-uspeh-kvacica" d="M20 33l8 8 16-18" strokeWidth={3.5} />
+      </svg>
+    </div>
   );
 }

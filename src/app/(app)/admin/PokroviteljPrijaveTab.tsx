@@ -80,7 +80,7 @@ export default function PokroviteljPrijaveTab({ onDone }: { onDone: () => void }
     });
     const d = await res.json().catch(() => ({}));
     setRadnja(null);
-    await obavesti(res.ok ? t("pokr_prijave_potvrdjeno_msg", { bonus: (d.bonus ?? 0).toLocaleString(intlTag(locale)), koeficijent: Number(d.koeficijent ?? 1).toFixed(2).replace(".", ",") }) : (d.error ?? t("greska_generalna")));
+    await obavesti(res.ok ? t("pokr_prijave_potvrdjeno_msg", { bonus: (d.bonus ?? 0).toLocaleString(intlTag(locale)) }) : (d.error ?? t("greska_generalna")));
     if (res.ok) { setDetalji(null); await refetch(); onDone(); }
   }
 

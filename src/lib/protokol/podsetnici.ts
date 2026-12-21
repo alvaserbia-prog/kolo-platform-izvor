@@ -58,10 +58,9 @@ export async function podsetiNaNeprocitanePoruke(sada = new Date()): Promise<num
     const primalacId = p.konverzacija.user1Id === p.posiljacId ? p.konverzacija.user2Id : p.konverzacija.user1Id;
     const primalac = await prisma.user.findUnique({
       where: { id: primalacId },
-      select: { status: true, deaktiviranAt: true, maloletan: true },
+      select: { status: true, deaktiviranAt: true },
     });
-    // Detetu se podsetnik ne šalje: prva poruka mu već javlja, a roditelj prati razgovor.
-    if (!primalac || primalac.status !== "ACTIVE" || primalac.deaktiviranAt || primalac.maloletan) continue;
+    if (!primalac || primalac.status !== "ACTIVE" || primalac.deaktiviranAt) continue;
     try {
       await javi(
         primalacId,
@@ -86,7 +85,7 @@ export async function podsetiNaNeprocitanePoruke(sada = new Date()): Promise<num
 /** Pitanje „Da li tvoji oglasi još važe?" oglašivaču koji ne dolazi 30 dana. */
 export async function pitajDaLiOglasiVaze(sada = new Date()): Promise<number> {
   const oglasivaci = await prisma.marketplaceListing.findMany({
-    where: { status: "ACTIVE", seller: { status: "ACTIVE", deaktiviranAt: null, maloletan: false } },
+    where: { status: "ACTIVE", seller: { status: "ACTIVE", deaktiviranAt: null } },
     distinct: ["sellerId"],
     select: { sellerId: true, seller: { select: { createdAt: true } } },
   });

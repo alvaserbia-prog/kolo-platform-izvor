@@ -7,5 +7,5 @@ import { permanentRedirect } from "next/navigation";
  * obaveštenja, akata i sa mreža (CLAUDE.md pravilo 12).
  */
 export default function Preusmerenje() {
-  permanentRedirect("/kako-funkcionise#ko-stoji-iza");
+  permanentRedirect("/o-nama");
 }

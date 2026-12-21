@@ -130,7 +130,7 @@ export async function ukloniParovePotvrde(opcije: {
   ]);
   const zeroSum = zbirSvih._sum.balance ?? 0;
   const opticaj = Math.abs(protokol?.balance ?? 0);
-  if (zeroSum !== 0) prepreke.push(`Zero-sum nije nula (${zeroSum}) — to je teži problem od ovoga.`);
+  if (zeroSum !== 0) prepreke.push(`Zero-sum nije nula (${zeroSum}), a to je teži problem od ovoga.`);
 
   const povlacenja = await prisma.transaction.findMany({
     where: { type: TransactionType.USKLADJIVANJE_POTVRDE },
@@ -261,7 +261,7 @@ export async function ukloniParovePotvrde(opcije: {
       const uklonjeno = await tx.transaction.deleteMany({ where: { id: { in: zaUklanjanje } } });
       if (uklonjeno.count !== zaUklanjanje.length) {
         throw new Error(
-          `Uklonjeno ${uklonjeno.count}, očekivano ${zaUklanjanje.length} — radnja je poništena.`,
+          `Uklonjeno ${uklonjeno.count}, očekivano ${zaUklanjanje.length}, pa je radnja poništena.`,
         );
       }
 
@@ -271,12 +271,12 @@ export async function ukloniParovePotvrde(opcije: {
         if ((istorijaPosle.get(w.id) ?? 0) !== w.balance) {
           throw new Error(
             `Nalog ${w.user?.pseudonim ?? w.id}: stanje ${w.balance} se razišlo sa istorijom ` +
-              `${istorijaPosle.get(w.id) ?? 0} — radnja je poništena.`,
+              `${istorijaPosle.get(w.id) ?? 0}, pa je radnja poništena.`,
           );
         }
       }
       const z = await tx.wallet.aggregate({ _sum: { balance: true } });
-      if ((z._sum.balance ?? 0) !== 0) throw new Error("Zero-sum narušen — radnja je poništena.");
+      if ((z._sum.balance ?? 0) !== 0) throw new Error("Zero-sum narušen, pa je radnja poništena.");
     },
     { timeout: 120_000 },
   );

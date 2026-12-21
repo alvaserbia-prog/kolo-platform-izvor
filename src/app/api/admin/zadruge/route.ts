@@ -26,11 +26,11 @@ import { PARAMETAR_IZNOS_JEDINICE, vazeciParametar } from "@/lib/protokol/operat
  */
 export async function GET() {
   const session = await getServerSession(authOptions);
-  if (!session) return await greska("Nije prijavljen.", 401);
+  if (!session) return await greska("Nisi prijavljen. Prijavi se ponovo.", 401);
   const me = await prisma.user.findUnique({ where: { id: session.user.id }, select: { admin: true, adminZadrugaId: true } });
   // Zadružni admin (U2) vidi samo svoju zadrugu; bez dodeljene zadruge ne vidi ništa.
   const samoSvoja = jeZadruzniAdmin(me);
-  if (!jeAdmin(me) && !(samoSvoja && me?.adminZadrugaId)) return await greska("Nemate ovlašćenje.", 403);
+  if (!jeAdmin(me) && !(samoSvoja && me?.adminZadrugaId)) return await greska("Nemaš pristup ovome.", 403);
 
   const [zadruge, iznosJedinice] = await Promise.all([
     prisma.krug.findMany({
@@ -119,14 +119,14 @@ export async function GET() {
 
 export async function POST(req: Request) {
   const session = await getServerSession(authOptions);
-  if (!session) return await greska("Nije prijavljen.", 401);
+  if (!session) return await greska("Nisi prijavljen. Prijavi se ponovo.", 401);
   const me = await prisma.user.findUnique({ where: { id: session.user.id }, select: { admin: true } });
-  if (!jeAdmin(me)) return await greska("Nemate ovlašćenje.", 403);
+  if (!jeAdmin(me)) return await greska("Nemaš pristup ovome.", 403);
   let body: PodaciZadruge;
   try {
     body = await req.json();
   } catch {
-    return await greska("Neispravan zahtev.", 400);
+    return await greska("Zahtev nije ispravan. Pokušaj ponovo.", 400);
   }
   try {
     const { id } = await upisiZadrugu(session.user.id, body);

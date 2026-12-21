@@ -5,7 +5,9 @@ import Logo from "@/components/ui/Logo";
 import { klaseDugmeta } from "@/components/ui/Dugme";
 import JezikSvitcer from "@/components/JezikSvitcer";
 import PublicNav from "@/components/PublicNav";
+import ZlatnoUZaglavlju from "@/components/ZlatnoUZaglavlju";
 import { getTranslations } from "next-intl/server";
+import PridruziSeZaglavlje from "@/components/PridruziSeZaglavlje";
 
 export default async function PublicHeader() {
   const session = await getServerSession(authOptions);
@@ -23,17 +25,9 @@ export default async function PublicHeader() {
           </div>
         </div>
 
-        {/* Gost na telefonu: „Pridruži se" uvek u zaglavlju. Do sada je stajalo
-            samo u otvorenom meniju i u heroju naslovne, pa na ostalim javnim
-            stranicama nije bilo ulaza u registraciju iznad prvog ekrana. */}
-        {!session && (
-          <Link
-            href="/registracija"
-            className={klaseDugmeta({ varijanta: "zlatno" }) + " md:hidden ml-auto mr-1 px-3"}
-          >
-            {t("header_priduzi_se")}
-          </Link>
-        )}
+        {/* Gost na telefonu: „Pridruži se" u zaglavlju. Na naslovnoj se pojavljuje
+            tek kad prvi ekran, koji nosi isto dugme, izađe iz ekrana. */}
+        {!session && <ZlatnoUZaglavlju natpis={t("header_priduzi_se")} />}
 
         <PublicNav isLoggedIn={!!session} />
 
@@ -53,12 +47,7 @@ export default async function PublicHeader() {
               >
                 {t("header_prijavi_se")}
               </Link>
-              <Link
-                href="/registracija"
-                className={klaseDugmeta({ varijanta: "zlatno" })}
-              >
-                {t("header_priduzi_se")}
-              </Link>
+              <PridruziSeZaglavlje natpis={t("header_priduzi_se")} />
             </>
           )}
         </div>

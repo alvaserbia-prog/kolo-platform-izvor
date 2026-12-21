@@ -48,7 +48,7 @@ export function proveriCelineZadatka(u: UnosCelina): ProveraCelina {
   if (po * broj > MAX_POEN_ZADATKA)
     return { ok: false, greska: `Predloženi POEN za ceo zadatak ne može preći ${MAX_POEN_ZADATKA.toLocaleString("sr-RS")}.` };
   if (opis.length < MIN_DUZINA_OPISA)
-    return { ok: false, greska: "Opiši šta je jedna celina — deo posla, ne vreme." };
+    return { ok: false, greska: "Opiši šta je jedna celina: deo posla, a ne vreme." };
   if (procena.length < MIN_DUZINA_OPISA)
     return { ok: false, greska: "Procena obima rada je obavezna." };
   return { ok: true, poenPoCelini: po, brojCelina: broj, opisCeline: opis, procenaObima: procena, predlozeniPoen: po * broj };

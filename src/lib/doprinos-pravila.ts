@@ -108,8 +108,7 @@ export function smeDaPostaviOglas(input: {
  * (Uslovi čl. 14 st. 3): prepis samo seli zapis koji već postoji i ukupan broj
  * POEN-a ne menja (Pravilnik čl. 17 st. 5). Ono što čeka potvrdu je NASTANAK zapisa — POEN po
  * potvrdi (dokaz stvarnosti čl. 19) i doprinos gazdinstva (Pravilnik čl. 39) — a ne njegovo
- * kretanje. Dečji parovi idu kroz `smeDaPrepise` (Modul Deca) pre ove provere, a
- * nadoknada kroz `jeNadoknada`.
+ * kretanje. Nadoknada ide kroz `jeNadoknada`.
  *
  * Argumenti ostaju da bi odluka i dalje stajala na jednom mestu i da bi pozivna
  * mesta (prepis, gašenje naloga, zadruga, ekran POEN) ostala ista ako se pravilo

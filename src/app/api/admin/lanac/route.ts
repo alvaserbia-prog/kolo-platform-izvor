@@ -33,7 +33,7 @@ import {
  */
 export async function GET(req: NextRequest) {
   const session = await getServerSession(authOptions);
-  if (!session || !jeAdmin(session.user)) return await greska("Pristup odbijen.", 403);
+  if (!session || !jeAdmin(session.user)) return await greska("Nemaš pristup ovome.", 403);
   try {
     const izvestaj = req.nextUrl.searchParams.get("izvestaj");
     if (izvestaj) return NextResponse.json(await izvestajLanca(izvestaj));
@@ -47,7 +47,7 @@ export async function GET(req: NextRequest) {
 
 export async function POST(req: NextRequest) {
   const session = await getServerSession(authOptions);
-  if (!session || !jeAdmin(session.user)) return await greska("Pristup odbijen.", 403);
+  if (!session || !jeAdmin(session.user)) return await greska("Nemaš pristup ovome.", 403);
   const adminId = session.user.id;
   const b = (await req.json().catch(() => ({}))) as Record<string, unknown>;
   const id = typeof b.id === "string" ? b.id : "";
@@ -89,7 +89,7 @@ export async function POST(req: NextRequest) {
       case "ustanova":
         return NextResponse.json({ ok: true, ...(await predajNepreuzeteUstanovi(adminId, id, typeof b.napomena === "string" ? b.napomena : "")) });
       default:
-        return await greska("Nepoznata radnja.", 400);
+        return await greska("Zahtev nije ispravan. Pokušaj ponovo.", 400);
     }
   } catch (e) {
     return await odgovorNaGreskuLanca(e);

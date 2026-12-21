@@ -17,9 +17,9 @@ import { utvrdiIzborNabavke, pripremiNabavku, NabavkaGreska } from "@/lib/protok
  */
 export async function POST(req: Request) {
   const session = await getServerSession(authOptions);
-  if (!session) return await greska("Nije prijavljen.", 401);
+  if (!session) return await greska("Nisi prijavljen. Prijavi se ponovo.", 401);
   const me = await prisma.user.findUnique({ where: { id: session.user.id }, select: { admin: true } });
-  if (!jeAdmin(me)) return await greska("Nemate ovlašćenje.", 403);
+  if (!jeAdmin(me)) return await greska("Nemaš pristup ovome.", 403);
 
   const b = await req.json().catch(() => ({}));
   const predlogId = String(b.predlogId ?? "");
@@ -35,7 +35,7 @@ export async function POST(req: Request) {
   if (p.nabavka) return await greska("Nabavka po ovom glasanju je već otvorena.", 409);
 
   const izbor = await utvrdiIzborNabavke(predlogId);
-  if (!izbor) return await greska("Nijedan glas nije dat — izbor se ne vrši (čl. 8 st. 2 Pravilnika o Gornjem Kolu).", 409);
+  if (!izbor) return await greska("Nijedan glas nije dat, pa se izbor ne vrši (čl. 8 st. 2 Pravilnika o Gornjem Kolu).", 409);
 
   try {
     const n = await pripremiNabavku(izbor.kljuc, predlogId);

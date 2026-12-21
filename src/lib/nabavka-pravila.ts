@@ -467,7 +467,6 @@ export function predlogIstice(upisanAt: Date): Date {
 export const FUNKCIONALNI_PRAG_INDEKSA_NABAVKA = 10;
 
 export interface UcesnikProvera {
-  maloletan: boolean;
   deaktiviranAt: Date | null;
   status: string;
   /**
@@ -480,11 +479,8 @@ export interface UcesnikProvera {
 }
 
 /**
- * Čl. 4 — u nabavci učestvuju punoletni korisnici sa aktivnim nalogom i
+ * Čl. 4 — u nabavci učestvuju korisnici sa aktivnim nalogom i
  * POTVRĐENOM STVARNOŠĆU (indeks ≥ 10%).
- *
- * 🔴 Maloletni nalog je isključen izričito, a ne posredno preko indeksa: dete sme
- * da ima POEN i ušlo bi u red, a ne sme da bude strana u preuzimanju robe.
  *
  * 🔴 Uslov potvrde je dodat merom P-1 uz R-01. Bez njega bi POEN pribavljen
  * PREPISOM na svež nepotvrđen nalog vodio do robe — novac → POEN → roba, bez
@@ -492,7 +488,6 @@ export interface UcesnikProvera {
  */
 
 export function smeUcestvovati(u: UcesnikProvera): boolean {
-  if (u.maloletan) return false;
   if (u.deaktiviranAt) return false;
   if (!u.verified || u.indeksStvarnosti < FUNKCIONALNI_PRAG_INDEKSA_NABAVKA) return false;
   return u.status === "ACTIVE";

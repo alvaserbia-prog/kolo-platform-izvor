@@ -38,7 +38,7 @@ export async function POST(req: NextRequest) {
     // Rate-limit: najviše 10 registracija po IP-u na sat (anti-spam).
     const rl = await rateLimitDeljen(`registracija:${klijentIP(req)}`, 10, 60 * 60 * 1000);
     if (!rl.ok) {
-      return await greska("Previše pokušaja. Pokušajte kasnije.", 429);
+      return await greska("Previše pokušaja. Pokušaj kasnije.", 429);
     }
 
     const body = await req.json();
@@ -51,7 +51,7 @@ export async function POST(req: NextRequest) {
       return await greska("Sva obavezna polja moraju biti popunjena.", 400);
     }
     if (!validanEmail(email)) {
-      return await greska("Unesite ispravnu email adresu.", 400);
+      return await greska("Upiši ispravan imejl.", 400);
     }
     if (password.length < 8 || password.length > 200) {
       return await greska("Lozinka mora imati između 8 i 200 znakova.", 400);
@@ -151,6 +151,6 @@ export async function POST(req: NextRequest) {
 
     return NextResponse.json({ ok: true, id: user.id }, { status: 201 });
   } catch {
-    return await greska("Interna greška servera.", 500);
+    return await greska("Nešto nije uspelo kod nas. Pokušaj ponovo za koji minut.", 500);
   }
 }

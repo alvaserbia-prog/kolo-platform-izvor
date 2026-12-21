@@ -27,13 +27,13 @@ export async function GET(
   ctx: { params: Promise<{ korisnikId: string }> }
 ) {
   const session = await getServerSession(authOptions);
-  if (!session) return await greska("Nije prijavljen.", 401);
+  if (!session) return await greska("Nisi prijavljen. Prijavi se ponovo.", 401);
 
   const { korisnikId } = await ctx.params;
   const admin = jeAdmin(session.user);
   // Samo sopstveni lanac (i administratorski tim) — Politika čl. 15 st. 7.
   if (korisnikId !== session.user.id && !admin) {
-    return await greska("Evidencija lanca potvrda nije dostupna drugim korisnicima.", 403);
+    return await greska("Lanac poznanstava drugog korisnika ne možeš da vidiš.", 403);
   }
 
   const user = await prisma.user.findUnique({
@@ -70,7 +70,7 @@ export async function GET(
   });
 
   if (!user) {
-    return await greska("Korisnik ne postoji.", 404);
+    return await greska("Korisnik nije pronađen.", 404);
   }
 
   const verifikatori = user.verifikacijeKojeSuMeVerifikovale.map((v) => ({

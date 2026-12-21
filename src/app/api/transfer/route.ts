@@ -6,20 +6,18 @@ import { prisma } from "@/lib/prisma";
 import { gdePseudonim } from "@/lib/pseudonim";
 import { smeDaSalje } from "@/lib/protokol/doprinos-sadrzaju";
 import { jeNadoknada, iznosNadoknade } from "@/lib/protokol/nadoknada";
-import { smeDaPrepise, trebaOdobrenjeRoditelja, ucitajUcesnika } from "@/lib/protokol/deca";
 import { izvrsiPrepis, PrepisGreska } from "@/lib/protokol/prepis";
-import { zatraziOdobrenje } from "@/lib/protokol/prepis-odobrenje";
 import { javiRazmenuSaGostom } from "@/lib/protokol/verifikacija-service";
 
 export async function POST(req: NextRequest) {
   const session = await getServerSession(authOptions);
-  if (!session) return await greska("Nije prijavljen.", 401);
+  if (!session) return await greska("Nisi prijavljen. Prijavi se ponovo.", 401);
 
   let body: { pseudonim?: string; amount?: unknown; description?: string };
   try {
     body = await req.json();
   } catch {
-    return await greska("Neispravan zahtev.", 400);
+    return await greska("Zahtev nije ispravan. Pokušaj ponovo.", 400);
   }
   const { pseudonim, amount, description } = body;
 
@@ -40,7 +38,7 @@ export async function POST(req: NextRequest) {
     include: { wallet: true },
   });
   if (!primalac) {
-    return await greska("Korisnik sa tim pseudonimom ne postoji.", 404);
+    return await greska("Korisnik sa tim nadimkom ne postoji.", 404);
   }
   if (primalac.id === session.user.id) {
     return await greska("Ne možete prepisati POEN samom sebi.", 400);
@@ -55,33 +53,14 @@ export async function POST(req: NextRequest) {
     include: { wallet: true },
   });
   if (!posiljac?.wallet) {
-    return await greska("Nemate zapis u Protokolu.", 500);
+    return await greska("Nemaš zapis u Protokolu.", 500);
   }
   // Neverifikovani korisnik u ažuriranju evidencije učestvuje ISKLJUČIVO kao
   // primalac (Pravilnik 4.1.1 čl. 28 st. 2). Uslov se vezuje za tip naloga, ne za
   // indeks stvarnosti: ko je jednom verifikovan sme da prepisuje POEN i ako mu indeks
   // kasnije padne. Čita se iz baze, ne iz sesije — token se osvežava sa zakašnjenjem,
   // pa bi tek verifikovan korisnik još neko vreme bio odbijan.
-  // ── Modul Deca (deca čl. 30) ────────────────────────────────────────────────────
-  //
-  // Kad je bar jedna strana maloletna, o prepisu odlučuje `smeDaPrepise`, a ne opšte
-  // pravilo o neverifikovanom nalogu: maloletni korisnik jeste NEVERIFIKOVAN u smislu
-  // šeme, ali u dečjem prostoru sme da prepisuje. Zato ova provera ide PRE
-  // `smeDaSalje`, i preuzima odluku za sve parove u kojima ima deteta.
-  const [odUcesnik, kaUcesnik] = await Promise.all([
-    ucitajUcesnika(posiljac.id),
-    ucitajUcesnika(primalac.id),
-  ]);
-  if (!odUcesnik || !kaUcesnik) return await greska("Nalog ne postoji.", 401);
-  const jeDecjiPar = odUcesnik.maloletan || kaUcesnik.maloletan;
-
-  if (jeDecjiPar) {
-    // `smeDaPrepise` sam odbija nalog koji još čeka roditelja (deca čl. 30 st. 6) i par u kome
-    // je dete mlađe od 15 a druga strana punoletna (deca čl. 22 st. 4) — oba uslova su deo
-    // `Ucesnik`-a, pa nema odvojene provere.
-    const dozvoljeno = smeDaPrepise(odUcesnik, kaUcesnik);
-    if (!dozvoljeno.ok) return await greska(dozvoljeno.razlog, dozvoljeno.status);
-  } else if (!smeDaSalje(posiljac.tipKorisnika)) {
+  if (!smeDaSalje(posiljac.tipKorisnika)) {
     return await greska(
       "Dok si nov član, POEN može da se prepisuje u tvoj zapis. Prepis u tuđi zapis otvara se po potvrdi.",
       403,
@@ -99,30 +78,11 @@ export async function POST(req: NextRequest) {
     );
   }
   if (posiljac.wallet.balance < iznos) {
-    return await greska(`Nemate dovoljno POENA. Stanje: ${posiljac.wallet.balance}.`, 400);
-  }
-
-  // Prepis iz dečjeg zapisa iznad praga NE ide odmah nego čeka roditelja (Pravilnik
-  // o učešću dece, čl. 30 st. 3–4). Provera stoji POSLE pokrića — nema smisla tražiti
-  // odobrenje za iznos koji ionako ne postoji na zapisu.
-  if (trebaOdobrenjeRoditelja(odUcesnik, kaUcesnik, iznos)) {
-    return NextResponse.json(
-      await zatraziOdobrenje({
-        deteId: posiljac.id,
-        detePseudonim: posiljac.pseudonim,
-        primalacId: primalac.id,
-        primalacPseudonim: primalac.pseudonim,
-        iznos,
-        opis: description,
-        godine: odUcesnik.godine,
-      })
-    );
+    return await greska(`Nemaš dovoljno POENA. Stanje: ${posiljac.wallet.balance}.`, 400);
   }
 
   // Ažuriranje evidencije 1:1 — bez posrednika, bez provizije; nije prenos monetarne
-  // vrednosti (Pravilnik čl. 20 st. 2). Sam posao živi u `izvrsiPrepis`, jer isti prepis
-  // kreće i odavde i iz odluke roditelja danima kasnije (čl. 30 Pravilnika o učešću
-  // dece) — dve kopije bi se razišle, a razlaz znači pokvaren zero-sum.
+  // vrednosti (Pravilnik čl. 20 st. 2). Sam posao živi u `izvrsiPrepis`.
   try {
     await izvrsiPrepis(
       { id: posiljac.id, pseudonim: posiljac.pseudonim, walletId: posiljac.wallet.id },
@@ -131,7 +91,7 @@ export async function POST(req: NextRequest) {
       description
     );
   } catch (e) {
-    if (e instanceof PrepisGreska) return await greska("Nemate dovoljno POENA.", 400);
+    if (e instanceof PrepisGreska) return await greska("Nemaš dovoljno POENA.", 400);
     throw e;
   }
 

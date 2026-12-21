@@ -8,7 +8,7 @@ import { odgovoriNaPoziv, GazdinstvoGreska } from "@/lib/protokol/gazdinstvo";
 /** POST — prihvatanje (uz izjavu o tačnosti i sopstveno ime i prezime) ili odbijanje poziva u gazdinstvo (čl. 9 st. 3). Broj telefona se ne traži — razgovor je samo sa nosiocem (čl. 8). */
 export async function POST(req: Request, { params }: { params: Promise<{ clanId: string }> }) {
   const session = await getServerSession(authOptions);
-  if (!session) return await greska("Nije prijavljen.", 401);
+  if (!session) return await greska("Nisi prijavljen. Prijavi se ponovo.", 401);
   const { clanId } = await params;
   const body = await req.json().catch(() => ({}));
   // Odbijanje poziva ostaje svakome; proverava se samo pristupanje gazdinstvu.

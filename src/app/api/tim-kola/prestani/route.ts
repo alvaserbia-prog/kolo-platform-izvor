@@ -7,7 +7,7 @@ import { TimGreska, prestani } from "@/lib/protokol/tim-kola";
 /** POST /api/tim-kola/prestani — volonter prestaje kad hoće, bez obrazloženja (operativni čl. 29 st. 2). */
 export async function POST() {
   const session = await getServerSession(authOptions);
-  if (!session) return await greska("Nije prijavljen.", 401);
+  if (!session) return await greska("Nisi prijavljen. Prijavi se ponovo.", 401);
   try {
     return NextResponse.json(await prestani(session.user.id));
   } catch (e) {

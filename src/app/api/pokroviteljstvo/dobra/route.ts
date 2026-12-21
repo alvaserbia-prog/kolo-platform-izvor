@@ -31,7 +31,7 @@ import {
  */
 export async function GET(req: NextRequest) {
   const session = await getServerSession(authOptions);
-  if (!session) return await greska("Nije prijavljen.", 401);
+  if (!session) return await greska("Nisi prijavljen. Prijavi se ponovo.", 401);
   const upisId = req.nextUrl.searchParams.get("upisId") ?? "";
   const upis = upisId
     ? await prisma.upisPokrovitelja.findUnique({ where: { id: upisId }, select: { vlasnikUserId: true } })
@@ -92,7 +92,7 @@ export async function GET(req: NextRequest) {
 
 export async function POST(req: NextRequest) {
   const session = await getServerSession(authOptions);
-  if (!session) return await greska("Nije prijavljen.", 401);
+  if (!session) return await greska("Nisi prijavljen. Prijavi se ponovo.", 401);
   // Pravilnik čl. 53 st. 4: deo sistema koji licima van Srbije nije otvoren odbija server.
   const zatvoreno = await proveriDeoSistema(session.user.id, "POKROVITELJSTVO");
   if (zatvoreno) return zatvoreno;
@@ -100,7 +100,7 @@ export async function POST(req: NextRequest) {
   // Kolu podnosi prijavu kao zakonski zastupnik, preduzetnik ili nosilac gazdinstva iz upisa.
 
   const fd = await req.formData().catch(() => null);
-  if (!fd) return await greska("Neispravan zahtev.", 400);
+  if (!fd) return await greska("Zahtev nije ispravan. Pokušaj ponovo.", 400);
 
   const polja: Record<string, unknown> = {};
   for (const k of ["vrsta", "opis", "brojVaucera", "cenaPoJedinici", "adresaPredaje", "izjavaPropisi", "jeHrana", "vrstaHrane", "opisProizvodnje", "stalnihRadnika", "vrstaGrla", "brojGrla", "povrsinaHa", "plastenikHa", "udeoHrane", "ishranaKrava", "kavezi", "organskiSertifikat", "djubrenje", "zastita", "izjavaPodataka"]) {
@@ -108,7 +108,7 @@ export async function POST(req: NextRequest) {
     if (typeof v === "string") polja[k] = v;
   }
   const upisId = fd.get("upisId");
-  if (typeof upisId !== "string" || !upisId) return await greska("Prijava se podnosi iz upisa pokrovitelja u evidenciju.", 400);
+  if (typeof upisId !== "string" || !upisId) return await greska("Prijava se podnosi iz upisa pokrovitelja.", 400);
 
   const mesto = razresiNaseljeUSrbiji(fd.get("mesto"));
   if (!mesto) return await greska(PORUKA_MESTO_IZ_SPISKA, 400);

@@ -12,7 +12,7 @@ import { dozvoliNaredniUgovor, odgovorNaGresku } from "@/lib/protokol/pokrovitel
  */
 export async function POST(req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
   const session = await getServerSession(authOptions);
-  if (!session || !jeSuperadmin(session.user)) return await greska("Pristup odbijen.", 403);
+  if (!session || !jeSuperadmin(session.user)) return await greska("Nemaš pristup ovome.", 403);
   const { id } = await params;
   const body = await req.json().catch(() => ({}));
   try {

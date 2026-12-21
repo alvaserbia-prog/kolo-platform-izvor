@@ -12,7 +12,7 @@ import { cenaStipsZa } from "@/lib/protokol/stips";
  */
 export async function GET(req: NextRequest) {
   const session = await getServerSession(authOptions);
-  if (!session || !jeAdmin(session.user)) return await greska("Pristup odbijen.", 403);
+  if (!session || !jeAdmin(session.user)) return await greska("Nemaš pristup ovome.", 403);
   const kategorija = req.nextUrl.searchParams.get("kategorija") ?? "";
   const c = await cenaStipsZa(kategorija, new Date());
   return NextResponse.json({ cena: c ? { ...c, datumObjave: c.datumObjave.toISOString() } : null });

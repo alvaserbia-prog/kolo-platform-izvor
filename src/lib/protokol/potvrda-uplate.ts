@@ -5,7 +5,6 @@ import { logAdminAkcija } from "@/lib/audit";
 import { imeNaloga } from "./identitet";
 import {
   uporediPotvrdu,
-  smeNijePrimljeno,
   MAX_POTVRDA_BAJTOVA,
   DOZVOLJENI_TIPOVI_POTVRDE,
 } from "@/lib/potvrda-uplate-pravila";
@@ -23,11 +22,9 @@ import { RACUN_FONDACIJE } from "@/lib/placanje/racun-fondacije";
  *  2. Uplati sa računa i pošalje potvrdu o uplati (`prihvatiPotvrdu`). Platforma je čita na
  *     našem serveru i poredi sa najavom. 🔴 Potvrda NIŠTA ne evidentira: ona samo pomaže da
  *     se uplata pronađe na izvodu.
- *  3. Fondacija utvrđuje prijem u roku od 24 časa od priliva (`/api/admin/donacija`), i tek
- *     tada Protokol evidentira doprinos.
- *  4. Ako ni posle tri radna dana od potvrde sredstva nisu odobrena, Fondacija utvrđuje da
- *     donacija nije primljena (`nijePrimljeno`) i obaveštava donatora. Ništa se ne poništava,
- *     jer ništa nije evidentirano; ako novac stigne kasnije, prijem se i dalje utvrđuje.
+ *  3. Fondacija utvrđuje prijem kad novac stigne (`/api/admin/donacija`), i tek tada Protokol
+ *     evidentira doprinos. Rok od 24 časa i postupak „nije primljena“ ukinuti su 19.12.2026;
+ *     zatečeni zapisi sa stanjem NIJE_PRIMLJENA i dalje mogu da se potvrde kad novac stigne.
  *
  * 🔴 Donacija unapred (evidentiranje po potvrdi), poništenje i ograničenje primljenog su
  * ukinuti setom 5.3.0 — deseti osnov negativnog zapisa više ne postoji. Ne vraćati ih.
@@ -74,11 +71,10 @@ export async function prihvatiPotvrdu(
     select: {
       id: true, userId: true, status: true, amountRSD: true, pozivBroj: true,
       referenceNumber: true, createdAt: true,
-      user: { select: { maloletan: true, podaci: { select: { punoIme: true } } } },
+      user: { select: { podaci: { select: { punoIme: true } } } },
     },
   });
   if (!d || d.userId !== userId) throw new PotvrdaUplateGreska("Donacija nije pronađena.", 404);
-  if (d.user.maloletan) throw new PotvrdaUplateGreska("Maloletni korisnik ne donira.", 403);
   if (d.status !== DonationStatus.PENDING && d.status !== DonationStatus.NIJE_PRIMLJENA)
     throw new PotvrdaUplateGreska("Za ovu donaciju potvrda više ne može da se pošalje.", 409);
 
@@ -196,46 +192,6 @@ export async function otkaziNajavu(userId: string, donationId: string): Promise<
   });
   if (r.count !== 1)
     throw new PotvrdaUplateGreska("Otkazuje se samo sopstvena najava za koju još nije poslata potvrda o uplati.", 409);
-}
-
-/**
- * Fondacija utvrđuje da donacija nije primljena (donacije čl. 6 st. 6, set 5.3.0): ni posle
- * tri radna dana od prihvatanja potvrde o uplati sredstva nisu odobrena na računu. Ništa se
- * ne poništava i ne otpisuje — doprinos nije ni bio evidentiran. Potvrda se briše, pročitani
- * podaci ostaju. Donator se obaveštava; ako novac kasnije stigne, prijem se i dalje utvrđuje.
- */
-export async function nijePrimljeno(adminId: string, donationId: string, obrazlozenjeUnos: string): Promise<void> {
-  const obrazlozenje = obrazlozenjeUnos.trim();
-  if (obrazlozenje.length < 5) throw new PotvrdaUplateGreska("Obrazloženje je obavezno.");
-  const d = await prisma.donationRecord.findUnique({
-    where: { id: donationId },
-    select: { id: true, userId: true, status: true, potvrdaPoslataAt: true, amountRSD: true },
-  });
-  if (!d) throw new PotvrdaUplateGreska("Donacija nije pronađena.", 404);
-  if (d.status !== DonationStatus.PENDING || !d.potvrdaPoslataAt)
-    throw new PotvrdaUplateGreska("Ovo se utvrđuje samo za najavu uz koju je poslata potvrda o uplati.", 409);
-  if (!smeNijePrimljeno(d.potvrdaPoslataAt))
-    throw new PotvrdaUplateGreska("Još nisu prošla tri radna dana od potvrde o uplati.", 409);
-
-  await prisma.$transaction(async (tx) => {
-    const r = await tx.donationRecord.updateMany({
-      where: { id: d.id, status: DonationStatus.PENDING },
-      data: { status: DonationStatus.NIJE_PRIMLJENA, ponistenoAt: new Date(), ponistenoById: adminId, ponistenoRazlog: obrazlozenje },
-    });
-    if (r.count !== 1) throw new PotvrdaUplateGreska("Donacija je u međuvremenu obrađena.", 409);
-    await tx.potvrdaUplate.deleteMany({ where: { donationId: d.id } });
-  });
-  await logAdminAkcija(adminId, "DONACIJA_NIJE_PRIMLJENA", d.userId, JSON.stringify({ donationId: d.id, obrazlozenje }));
-  await obavesti(d.userId, {
-    tip: "donacija_nije_primljena",
-    kljuc: "notifikacije.donacija_nije_primljena",
-    parametri: { iznos: Number(d.amountRSD) },
-    naslov: "Uplata nije stigla",
-    tekst:
-      `Ni posle tri radna dana od potvrde o uplati ${Number(d.amountRSD).toLocaleString("sr-RS")} RSD sredstva nisu stigla na račun Fondacije. ` +
-      "Ako je novac ipak poslat, Fondacija će utvrditi prijem čim stigne, a potvrdu možeš da pošalješ ponovo.",
-    link: "/donacije",
-  }).catch(() => {});
 }
 
 function proveriObrazlozenje(unos: string): string {

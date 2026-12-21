@@ -98,7 +98,7 @@ export async function upisiParametar(superadminId: string, p: { kljuc: unknown; 
   if (typeof p.kljuc !== "string" || !(PARAMETRI_UO as readonly string[]).includes(p.kljuc))
     throw new OperativniGreska("Nepoznat parametar.");
   const v = Number(p.vrednost);
-  if (!Number.isInteger(v) || v < 1) throw new OperativniGreska("Vrednost je ceo broj POEN-a veći od nule.");
+  if (!Number.isInteger(v) || v < 1) throw new OperativniGreska("Vrednost je ceo broj POENA veći od nule.");
   const odluka = tekst(p.odluka);
   if (odluka.length < 5) throw new OperativniGreska("Navedi odluku Upravnog odbora (broj i datum).");
   const vaziOd = vaziOdZa(p.kljuc, beogradskiDan());
@@ -245,10 +245,10 @@ export async function podnesiPrijavu(
   p: { planIzvrsenja: unknown; izjavaPotvrdjena: unknown; ispunjenostUslova?: unknown },
 ) {
   const status = await ucitajStatus(userId);
-  if (!status || !jeVerifikovan(status)) throw new OperativniGreska("Za izvršenje zadatka prijavljuje se učesnik (čl. 9 st. 1–2).", 403);
+  if (!status || !jeVerifikovan(status)) throw new OperativniGreska("Na zadatak se prijavljuje ko je u Kolu (čl. 9 st. 1–2).", 403);
   const plan = tekst(p.planIzvrsenja);
   if (plan.length < 10) throw new OperativniGreska("Plan izvršenja je obavezan (najmanje 10 znakova).");
-  if (p.izjavaPotvrdjena !== true) throw new OperativniGreska("Potrebna je potvrda izjave o pravnoj prirodi operativnog doprinosa.");
+  if (p.izjavaPotvrdjena !== true) throw new OperativniGreska("Potrebna je potvrda izjave uz prijavu.");
   if (await osnivacBezPrijave(userId)) throw new OperativniGreska(PORUKA_OSNIVAC_PRIJAVA, 403);
 
   const oglas = await prisma.doprinosOglas.findUnique({ where: { id: oglasId } });
@@ -256,7 +256,7 @@ export async function podnesiPrijavu(
   if (oglas.status !== "ACTIVE") throw new OperativniGreska("Zadatak više nije otvoren.");
   if (oglas.zadruzni) {
     const z = oglas.krugId ? await prisma.krug.findUnique({ where: { id: oglas.krugId } }) : null;
-    if (!z || z.prestanakAt || zapisZamrznut(z)) throw new OperativniGreska("Zadruga ne evidentira zadružni doprinos.", 409);
+    if (!z || z.prestanakAt || zapisZamrznut(z)) throw new OperativniGreska("Zadruga ne zapisuje zadružni doprinos.", 409);
     const jeZadrugar = (await prisma.krugClanstvo.count({ where: { krugId: z.id, userId, ...USLOV_ZADRUGARA_UCESNIKA } })) > 0;
     if (!ispunjavaUslovZadrugara({ samoZadrugari: oglas.samoZadrugari, jeZadrugar }))
       throw new OperativniGreska("Za ovu celinu prijavljuju se samo zadrugari zadruge koja ju je objavila (čl. 9 st. 3).", 403);
@@ -298,7 +298,7 @@ export async function podnesiPrijavu(
     );
   } catch (e) {
     if (e instanceof Prisma.PrismaClientKnownRequestError && (e.code === "P2002" || e.code === "P2034"))
-      throw new OperativniGreska("Prijava je upravo podneta; osveži stranicu.", 409);
+      throw new OperativniGreska("Prijava je upravo podneta. Osveži stranu.", 409);
     throw e;
   }
   return { primljen: autoPrijem, naslov: oglas.title };
@@ -336,7 +336,7 @@ export async function odluciOPrijavi(liceId: string, prijavaId: string, p: { odo
       async (tx) => {
         const sve = await tx.oglasPrijava.findMany({ where: { oglasId: prijava.oglasId }, select: { status: true, odustaoAt: true } });
         if (sve.filter(zauzimaMesto).length >= prijava.oglas.positions)
-          throw new OperativniGreska(`Zadatak je popunjen — sva mesta su zauzeta (${prijava.oglas.positions}).`);
+          throw new OperativniGreska(`Zadatak je popunjen: sva mesta su zauzeta (${prijava.oglas.positions}).`);
         await tx.oglasPrijava.update({
           where: { id: prijavaId },
           data: { status: "APPROVED", approvedById: liceId, approvedAt: new Date(), rejectionReason: razlog || null },
@@ -417,7 +417,7 @@ export async function odluciOCelinama(liceId: string, evidencijaId: string, p: {
   if (ev.oglas.zadruzni) {
     const z = ev.oglas.krugId ? await prisma.krug.findUnique({ where: { id: ev.oglas.krugId } }) : null;
     if (!z || z.prestanakAt) throw new OperativniGreska("Učešće zadruge je prestalo.", 409);
-    if (zapisZamrznut(z)) throw new OperativniGreska("Od otkaza ugovora, odnosno pokretanja brisanja zadruge, zadružni doprinos se ne evidentira (zadruge čl. 22 st. 2).", 409);
+    if (zapisZamrznut(z)) throw new OperativniGreska("Od otkaza ugovora, odnosno pokretanja brisanja zadruge, zadružni doprinos se ne zapisuje (zadruge čl. 22 st. 2).", 409);
     const najveci = najveciDnevniIznos(await brojZadrugaraUcesnika(z.id), await vazeciParametar(PARAMETAR_IZNOS_JEDINICE, sada));
     if (najveci == null) throw new OperativniGreska("Iznos jedinice zadružnog doprinosa još nije utvrđen odlukom Upravnog odbora.", 409);
     await prisma.$transaction(
@@ -600,7 +600,7 @@ export async function podnesiPrimedbu(
   p: { predmet: unknown; tekst: unknown; prijavaId?: unknown; evidencijaId?: unknown },
 ) {
   const status = await ucitajStatus(userId);
-  if (!status || !jeVerifikovan(status)) throw new OperativniGreska("Primedbu podnosi učesnik (čl. 18 st. 1).", 403);
+  if (!status || !jeVerifikovan(status)) throw new OperativniGreska("Primedbu podnosi ko je u Kolu (čl. 18 st. 1).", 403);
   const oglas = await prisma.doprinosOglas.findUnique({ where: { id: oglasId }, select: { id: true, status: true } });
   if (!oglas) throw new OperativniGreska("Zadatak nije pronađen.", 404);
   const r = proveriPrimedbu({ predmet: p.predmet, tekst: p.tekst, zadatakTraje: oglas.status === "ACTIVE" });
@@ -692,11 +692,11 @@ export async function obustaviZadatak(superadminId: string, oglasId: string, obr
 // ── Ovlašćenje UO (čl. 13 st. 1, 4) ──────────────────────────────────────────
 
 export async function upisiOvlascenje(superadminId: string, p: { pseudonim: unknown; odluka: unknown; izuzetakPredlagaca?: unknown }) {
-  if (typeof p.pseudonim !== "string" || !p.pseudonim.trim()) throw new OperativniGreska("Unesi pseudonim.");
+  if (typeof p.pseudonim !== "string" || !p.pseudonim.trim()) throw new OperativniGreska("Unesi nadimak.");
   const odluka = tekst(p.odluka);
   if (odluka.length < 5) throw new OperativniGreska("Navedi odluku Upravnog odbora.");
-  const u = await prisma.user.findFirst({ where: gdePseudonim(p.pseudonim.trim()), select: { id: true, maloletan: true } });
-  if (!u || u.maloletan) throw new OperativniGreska("Nalog nije pronađen.", 404);
+  const u = await prisma.user.findFirst({ where: gdePseudonim(p.pseudonim.trim()), select: { id: true } });
+  if (!u) throw new OperativniGreska("Nalog nije pronađen.", 404);
   await prisma.operativnoOvlascenje.upsert({
     where: { userId: u.id },
     create: { userId: u.id, odluka, izuzetakPredlagaca: p.izuzetakPredlagaca === true, upisaoId: superadminId },
@@ -729,7 +729,7 @@ export async function objaviZadruzniZadatak(
   const z = await prisma.krug.findUnique({ where: { id: krugId } });
   if (!z || !z.zadruga) throw new OperativniGreska("Zadruga ne postoji.", 404);
   if (z.prestanakAt || z.status !== "ACTIVE") throw new OperativniGreska("Učešće zadruge je prestalo.", 409);
-  if (zapisZamrznut(z)) throw new OperativniGreska("Od otkaza ugovora, odnosno pokretanja brisanja, zadružni doprinos se ne evidentira (zadruge čl. 22 st. 2).", 409);
+  if (zapisZamrznut(z)) throw new OperativniGreska("Od otkaza ugovora, odnosno pokretanja brisanja, zadružni doprinos se ne zapisuje (zadruge čl. 22 st. 2).", 409);
   if ((await vazeciParametar(PARAMETAR_IZNOS_JEDINICE)) == null)
     throw new OperativniGreska("Iznos jedinice zadružnog doprinosa još nije utvrđen odlukom Upravnog odbora; zadružni doprinos se ne objavljuje.", 409);
   const uslov = proveriUslovZadrugara({ samoZadrugari: u.samoZadrugari, obrazlozenje: u.samoZadrugariObrazlozenje });

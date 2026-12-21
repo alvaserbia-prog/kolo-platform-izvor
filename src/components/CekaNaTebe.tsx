@@ -9,39 +9,23 @@ import { useMe } from "@/hooks/useMe";
  * (odluka vlasnika 22.10.2026). Ono što čeka baš njega bilo je duboko na
  * Potvrdama i u Nadzoru, pa Početna nije imala nijedan zadatak.
  *
- * Brojeve spiska za poziv i potvrda postojanja deteta daje server; nadzor
- * stiže iz `useMe` (isti broj kao uz stavku u meniju). Bez ičega na čekanju
- * kartica se ne crta.
- *
- * Roditelju (bilo kog statusa) kartica nosi i ono što čeka njega kao roditelja
- * (paket F, F1-2): prepis deteta iznad praga, koji posle sedam dana propada
- * (deca čl. 30), i poziv u kome je dete navelo njegovu adresu (čl. 10).
+ * Broj spiska za poziv daje server; nadzor stiže iz `useMe` (isti broj kao uz
+ * stavku u meniju). Bez ičega na čekanju kartica se ne crta.
  */
-export default function CekaNaTebe({
-  spisak = 0,
-  postojanjeDeteta = 0,
-  roditelj,
-}: {
-  spisak?: number;
-  postojanjeDeteta?: number;
-  roditelj?: { prepisi: number; prepisiHref: string; pozivi: number };
-}) {
+export default function CekaNaTebe({ spisak = 0, pozivnica = 0 }: { spisak?: number; pozivnica?: number }) {
   const t = useTranslations("pocetna");
   const { data: me } = useMe();
   const nadzor = me?.nadzorBroj ?? 0;
   // Zakasneli zahtevi: isti broj kao crveni krug uz Poznanstva u meniju.
   const zakasnelih = me?.dnevniBrojevi?.hitnoPozivi ?? 0;
-  const prepisi = roditelj?.prepisi ?? 0;
-  const pozivi = roditelj?.pozivi ?? 0;
-  const ukupno = spisak + postojanjeDeteta + nadzor + prepisi + pozivi;
+  const ukupno = spisak + nadzor + pozivnica;
   if (ukupno === 0) return null;
 
   const redovi = [
-    { broj: prepisi, href: roditelj?.prepisiHref ?? "/profil#moja-deca", kljuc: "ceka_prepis_deteta" },
-    { broj: pozivi, href: "/profil#moja-deca", kljuc: "ceka_poziv_deteta" },
     { broj: spisak, href: "/verifikacija#zahtevi", kljuc: "ceka_spisak", hitno: Math.min(zakasnelih, spisak) },
-    { broj: postojanjeDeteta, href: "/verifikacija#postojanje-deteta", kljuc: "ceka_postojanje" },
     { broj: nadzor, href: "/nadzor", kljuc: "ceka_nadzor" },
+    // Pozivnica (459): oni koji su stigli preko tvoje pozivnice i rekli „Poznajemo se".
+    { broj: pozivnica, href: "/verifikacija#pozivnica-stigli", kljuc: "ceka_pozivnica" },
   ].filter((r) => r.broj > 0) as { broj: number; href: string; kljuc: string; hitno?: number }[];
 
   return (

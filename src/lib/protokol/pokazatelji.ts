@@ -3,7 +3,7 @@
  * u `src/lib/pokazatelji-pravila.ts`; ovde se samo čita baza.
  *
  * 🔴 Merenje samo nad živim (CLAUDE.md pravilo 19, `docs/merenje-stanja.md`):
- * punoletni, aktivni nalozi; dete ne ulazi ni u jedan broj. 🔴 Ništa odavde ne vraća
+ * aktivni nalozi. 🔴 Ništa odavde ne vraća
  * identifikator lica ni broj po licu, i nijedan upit ne grupiše prepise po paru
  * strana (praćenje obrazaca prepisa je odbijena mera). 🔴 Pokazatelji nemaju dejstvo:
  * ovaj modul ne poziva nijedan servis koji menja stanje; piše samo sopstveni snimak
@@ -29,23 +29,22 @@ export * from "@/lib/pokazatelji-pravila";
 
 const PROTOKOL_WALLET_ID = "banka-singleton";
 
-const ZIV_PUNOLETAN = { ...USLOV_CLANA_U_SPISKU, maloletan: false } as const;
 const PONUDA = { status: "ACTIVE" as const, tip: "PONUDA" as const };
 
 /** Zbirni brojevi u ovom trenutku. Isto brojanje kao upit u `docs/merenje-stanja.md`. */
 export async function izmeriStanje(): Promise<SirovoStanje> {
   const [korisnici, ucesnici, ponude, ponudeHrane, saPonudom, razmene, vauceri, protokol, glasovi] = await Promise.all([
-    prisma.user.count({ where: ZIV_PUNOLETAN }),
-    // U Kolu: gost Kola, član Kola, čuvar Kola, osnivač (`USLOVI_STATUSA` nosi `maloletan: false`).
+    prisma.user.count({ where: USLOV_CLANA_U_SPISKU }),
+    // U Kolu: gost Kola, član Kola, čuvar Kola, osnivač.
     prisma.user.count({ where: { AND: [USLOV_CLANA_U_SPISKU, USLOVI_STATUSA.verifikovan] } }),
-    prisma.marketplaceListing.count({ where: { ...PONUDA, seller: ZIV_PUNOLETAN } }),
+    prisma.marketplaceListing.count({ where: { ...PONUDA, seller: USLOV_CLANA_U_SPISKU } }),
     prisma.marketplaceListing.count({
-      where: { ...PONUDA, category: { in: [...KATEGORIJE_HRANE] }, seller: ZIV_PUNOLETAN },
+      where: { ...PONUDA, category: { in: [...KATEGORIJE_HRANE] }, seller: USLOV_CLANA_U_SPISKU },
     }),
     // Ko nudi: čita se samo da li je ponuđač član odobrenog gazdinstva — radi brojanja
     // gazdinstva jednom; identifikator lica se ne čita.
     prisma.user.findMany({
-      where: { ...ZIV_PUNOLETAN, listings: { some: PONUDA } },
+      where: { ...USLOV_CLANA_U_SPISKU, listings: { some: PONUDA } },
       select: {
         clanstvaGazdinstva: {
           where: { status: "ODOBREN", istupioAt: null, gazdinstvo: { status: "ODOBRENO", obrisanoAt: null } },
@@ -53,13 +52,13 @@ export async function izmeriStanje(): Promise<SirovoStanje> {
         },
       },
     }),
-    // Razmene od početka: obe strane žive i punoletne. Samo broj i zbir.
+    // Razmene od početka: obe strane žive. Samo broj i zbir.
     prisma.transaction.aggregate({
-      where: { ...USLOV_RAZMENE, fromWallet: { user: ZIV_PUNOLETAN }, toWallet: { user: ZIV_PUNOLETAN } },
+      where: { ...USLOV_RAZMENE, fromWallet: { user: USLOV_CLANA_U_SPISKU }, toWallet: { user: USLOV_CLANA_U_SPISKU } },
       _count: { _all: true },
       _sum: { amount: true },
     }),
-    // Preuzimanje vaučera je takođe razmena (odluka vlasnika 07.12.2026); imalac živ i punoletan.
+    // Preuzimanje vaučera je takođe razmena (odluka vlasnika 07.12.2026); imalac živ.
     razmeneVaucerom(),
     prisma.wallet.findUnique({ where: { id: PROTOKOL_WALLET_ID }, select: { balance: true } }),
     glasoviPerioda(),
@@ -98,7 +97,7 @@ async function glasoviPerioda(): Promise<Pick<SirovoStanje, "faza2" | "glasoviOs
   if (!kanal?.isActive) return { faza2: false, glasoviOsnivaca: 0, glasoviOstalih: 0 };
 
   const stanja = await prisma.zrnoStanje.findMany({
-    where: { aktivno: { gt: 0 }, user: ZIV_PUNOLETAN },
+    where: { aktivno: { gt: 0 }, user: USLOV_CLANA_U_SPISKU },
     select: { aktivno: true, user: { select: IZBOR_STATUSA } },
   });
   let glasoviOsnivaca = 0;

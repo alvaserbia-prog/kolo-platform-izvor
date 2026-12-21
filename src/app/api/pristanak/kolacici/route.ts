@@ -27,7 +27,7 @@ export async function POST(req: Request) {
   try {
     body = await req.json();
   } catch {
-    return await greska("Neispravan zahtev.", 400);
+    return await greska("Zahtev nije ispravan. Pokušaj ponovo.", 400);
   }
 
   const jezik = await getLocale();
@@ -36,7 +36,7 @@ export async function POST(req: Request) {
   } else if (body.pristanak === "odbijeno") {
     await povuciPristanak(session.user.id, "KOLACICI_ANALITIKA");
   } else {
-    return await greska("Neispravan zahtev.", 400);
+    return await greska("Zahtev nije ispravan. Pokušaj ponovo.", 400);
   }
 
   return NextResponse.json({ ok: true, zabelezeno: true });

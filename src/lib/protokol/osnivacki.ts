@@ -115,7 +115,7 @@ export async function proveriIEvidentirajKorak(): Promise<{
     return {
       evidentiranoKoraka: 0,
       zatvoren: false,
-      poruka: "Odluka o raspodeli nije objavljena (lista osnivača nije zaključana) — koraci se ne evidentiraju.",
+      poruka: "Odluka o raspodeli nije objavljena (spisak osnivača nije zaključan), pa se koraci ne zapisuju.",
     };
   }
 

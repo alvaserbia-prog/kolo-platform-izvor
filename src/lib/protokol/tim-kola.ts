@@ -14,6 +14,8 @@
  * bazu; beleži se samo datum zaključenja i prestanka. Izmene idu u `prisma.$transaction()`;
  * obaveštenja idu posle nje i ne bacaju.
  */
+import { procitajImePrezime } from "@/lib/identitet-pravila";
+import { ispravanTelefon } from "@/lib/nov-clan-pravila";
 import { prisma } from "@/lib/prisma";
 import { Prisma } from "@/generated/prisma/client";
 import { obavesti } from "@/lib/notifikacije";
@@ -68,9 +70,9 @@ function odsekIliBaci(kod: unknown) {
 
 async function statusIliBaci(userId: string) {
   const u = await prisma.user.findUnique({ where: { id: userId }, select: { status: true, deaktiviranAt: true } });
-  if (!u || u.status !== "ACTIVE" || u.deaktiviranAt) throw new TimGreska("Pristup odbijen.", 403);
+  if (!u || u.status !== "ACTIVE" || u.deaktiviranAt) throw new TimGreska("Nemaš pristup ovome.", 403);
   const s = await ucitajStatus(userId);
-  if (!s) throw new TimGreska("Pristup odbijen.", 403);
+  if (!s) throw new TimGreska("Nemaš pristup ovome.", 403);
   return s;
 }
 
@@ -194,6 +196,8 @@ export async function javiSe(userId: string, odsekKod: unknown, poverljivost: un
  */
 async function zavrsiVolontera(tx: Tx, v: { id: string; userId: string; odsekKod: string; ugovorZakljucenAt: Date | null }, sada: Date) {
   await tx.timPrijavaTermina.deleteMany({ where: { userId: v.userId, termin: { odsekKod: v.odsekKod } } });
+  // Prijava za Tim (ime, telefon, odgovori) briše se kad čovek prestane da volontira (Politika čl. 30 st. 6).
+  await tx.timPrijava.deleteMany({ where: { userId: v.userId } });
   if (!v.ugovorZakljucenAt) {
     await tx.timVolonter.delete({ where: { id: v.id } });
     return;
@@ -222,6 +226,7 @@ export async function prestani(userId: string) {
  */
 export async function zatvoriTimKolaPriIzlazu(tx: Tx, userId: string) {
   const sada = new Date();
+  await tx.timPrijava.deleteMany({ where: { userId } });
   const zivi = await tx.timVolonter.findMany({ where: { userId, ...ZIV } });
   for (const v of zivi) await zavrsiVolontera(tx, v, sada);
   // Prijave na termine iz ranijih odseka (posle prestanka ih ne bi trebalo biti).
@@ -440,7 +445,7 @@ const OBAVESTENJE_POSLEDICE: Record<Posledica, { naslov: string; tekst: string }
  * buduće prijave na termine tog odseka se povlače.
  */
 export async function zabeleziDolazak(beleziId: string, admin: boolean, terminId: string, volonterId: unknown, dosao: unknown) {
-  if (typeof volonterId !== "string" || typeof dosao !== "boolean") throw new TimGreska("Neispravan zahtev.", 400);
+  if (typeof volonterId !== "string" || typeof dosao !== "boolean") throw new TimGreska("Zahtev nije ispravan. Pokušaj ponovo.", 400);
   const t = await prisma.timTermin.findUnique({ where: { id: terminId }, select: { odsekKod: true } });
   if (!t) throw new TimGreska("Termin ne postoji.", 404);
   await koordinatorIliAdmin(beleziId, admin, t.odsekKod);
@@ -590,7 +595,7 @@ export async function prestanakOdAdmina(volonterId: string) {
 
 /** Koordinatora određuju volonteri dogovorom, a upisuje ga admin. */
 export async function postaviKoordinatora(volonterId: string, da: unknown) {
-  if (typeof da !== "boolean") throw new TimGreska("Neispravan zahtev.", 400);
+  if (typeof da !== "boolean") throw new TimGreska("Zahtev nije ispravan. Pokušaj ponovo.", 400);
   return prisma.$transaction(async (tx) => {
     const v = await tx.timVolonter.findUnique({ where: { id: volonterId } });
     if (!v || v.status !== "AKTIVAN") throw new TimGreska("Koordinator može biti samo aktivan volonter.", 409);
@@ -612,4 +617,39 @@ export async function izvozTimKola(userId: string) {
     }),
   ]);
   return { volonter, prijave };
+}
+
+// ─── Prijava za Tim Kola (139; operativni čl. 28 st. 6; set 5.3.7) ──────────────
+
+export const MAX_ODGOVOR_TIM = 600;
+
+export type UlazPrijaveTim = {
+  imePrezime: string; telefon: string; mesto: string; cimeSeBavi: string; doprinos: string; zasto: string;
+};
+
+/** Provera prijave; vraća očišćen ulaz ili baca `TimGreska`. */
+export function proveriPrijavuTim(b: Record<string, unknown>): UlazPrijaveTim {
+  const str = (v: unknown) => (typeof v === "string" ? v.trim() : "");
+  const u = {
+    imePrezime: str(b.imePrezime), telefon: str(b.telefon), mesto: str(b.mesto),
+    cimeSeBavi: str(b.cimeSeBavi), doprinos: str(b.doprinos), zasto: str(b.zasto),
+  };
+  if (!procitajImePrezime(u.imePrezime).ok) throw new TimGreska("Upiši ime i prezime.", 400);
+  if (!ispravanTelefon(u.telefon)) throw new TimGreska("Upiši ispravan broj telefona.", 400);
+  if (!u.mesto) throw new TimGreska("Izaberi mesto sa spiska.", 400);
+  if (!u.cimeSeBavi || !u.doprinos || !u.zasto) throw new TimGreska("Odgovori na sva tri pitanja.", 400);
+  for (const v of [u.cimeSeBavi, u.doprinos, u.zasto]) {
+    if (v.length > MAX_ODGOVOR_TIM) throw new TimGreska(`Odgovor može imati najviše ${MAX_ODGOVOR_TIM} znakova.`, 400);
+  }
+  return u;
+}
+
+/** Čovek šalje (ili menja) prijavu za Tim. Samo onaj ko je u Kolu (čl. 28 st. 1). */
+export async function posaljiPrijavuTim(userId: string, ulaz: UlazPrijaveTim) {
+  return prisma.timPrijava.upsert({ where: { userId }, create: { userId, ...ulaz }, update: { ...ulaz } });
+}
+
+/** Povlačenje prijave (čovek) ili neprihvatanje (admin): red se briše. */
+export async function obrisiPrijavuTim(userId: string) {
+  await prisma.timPrijava.deleteMany({ where: { userId } });
 }

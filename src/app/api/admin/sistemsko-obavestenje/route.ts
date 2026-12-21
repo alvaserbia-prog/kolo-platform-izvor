@@ -19,7 +19,7 @@ import { prebrojPrimaoce } from "@/lib/sistemsko-obavestenje";
 export async function GET() {
   const session = await getServerSession(authOptions);
   if (!session || !jeSuperadmin(session.user)) {
-    return await greska("Pristup odbijen.", 403);
+    return await greska("Nemaš pristup ovome.", 403);
   }
 
   const [obavestenja, primalaca] = await Promise.all([
@@ -58,7 +58,7 @@ export async function GET() {
 export async function POST(req: NextRequest) {
   const session = await getServerSession(authOptions);
   if (!session || !jeSuperadmin(session.user)) {
-    return await greska("Pristup odbijen.", 403);
+    return await greska("Nemaš pristup ovome.", 403);
   }
 
   let body: { naslov?: unknown; tekst?: unknown; link?: unknown; pravniOsnov?: unknown };

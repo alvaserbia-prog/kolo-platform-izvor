@@ -38,7 +38,6 @@ export function normalizujTekstPreporuke(ulaz: unknown): TekstPreporuke {
 
 export type UcesnikPreporuke = {
   id: string;
-  maloletan: boolean;
   /** Nalog je aktivan (status ACTIVE, bez `deaktiviranAt`). */
   aktivan: boolean;
   /**
@@ -53,15 +52,13 @@ export type OdlukaPreporuke = { ok: true } | { ok: false; razlog: string };
 
 /**
  * Sme li `od` da preporuči `za` (dokaz stvarnosti čl. 20 st. 1). Da li je posmatraču profil
- * dostupan odlučuje kapija profila (`smeProsireno`, `pristupProfiluDeteta`), ne ovo.
+ * dostupan odlučuje kapija profila (`smeProsireno`), ne ovo.
  *
- * Daje: punoletni član Kola, odnosno osnivač. Prima: punoletan učesnik.
+ * Daje: član Kola, odnosno osnivač.
  */
 export function smePreporuciti(od: UcesnikPreporuke, za: UcesnikPreporuke): OdlukaPreporuke {
   if (od.id === za.id) return { ok: false, razlog: "Ne možeš da preporučiš sebe." };
-  if (od.maloletan) return { ok: false, razlog: "Dete ne daje preporuke." };
   if (!od.potvrdjen) return { ok: false, razlog: "Preporuku daje član Kola." };
-  if (za.maloletan) return { ok: false, razlog: "Preporučuje se samo punoletan član." };
   if (!od.aktivan || !za.aktivan) return { ok: false, razlog: "Nalog nije aktivan." };
   return { ok: true };
 }

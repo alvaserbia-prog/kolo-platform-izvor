@@ -24,7 +24,7 @@ export async function PATCH(req: Request) {
   }
 
   if (!r2Konfigurisan()) {
-    return await greska("Skladište slika nije konfigurisano (Cloudflare R2).", 500);
+    return await greska("Slika trenutno ne može da se sačuva. Pokušaj kasnije.", 500);
   }
 
   const mime = match[1];

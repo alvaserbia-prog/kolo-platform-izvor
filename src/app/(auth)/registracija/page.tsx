@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
-import { AKT_POLITIKA, AKT_RIZICI, AKT_USLOVI } from "@/lib/verzije-akata";
+import { AKT_POLITIKA, AKT_USLOVI } from "@/lib/verzije-akata";
 import { useRouter, useSearchParams } from "next/navigation";
 import { signIn, useSession } from "next-auth/react";
 import Link from "next/link";
@@ -15,6 +15,7 @@ import PrikaziLozinkuDugme from "@/components/PrikaziLozinkuDugme";
 import { dogadjaj } from "@/lib/analitika";
 import { ocistiOdrediste } from "@/lib/prijava-pravila";
 import { useUgradjeniPregledac } from "@/hooks/useUgradjeniPregledac";
+import { zapamtiKodPozivnice } from "@/lib/pozivnica-klijent";
 
 function jacina(p: string, t: (k: string) => string): { nivo: number; tekst: string; boja: string } {
   if (p.length === 0) return { nivo: 0, tekst: "", boja: "" };
@@ -32,8 +33,7 @@ function jacina(p: string, t: (k: string) => string): { nivo: number; tekst: str
 
 export default function RegistracijaPage() {
   const router = useRouter();
-  // Odakle je čovek došao (npr. poziv za nalog deteta). Bez ovoga bi ga
-  // registracija odvela na vodič i poziv bi ostao samo u mejlu.
+  // Odakle je čovek došao. Bez ovoga bi ga registracija uvek odvela na vodič.
   // Očišćeno (`ocistiOdrediste`): korak Google registracije, prijava i adresa
   // sajta nisu odredište.
   const searchParams = useSearchParams();
@@ -44,7 +44,20 @@ export default function RegistracijaPage() {
   const ugradjeni = useUgradjeniPregledac();
   const mejlPrvi = ugradjeni || !!oauthGreska;
   const t = useTranslations("registracija");
+  const tp = useTranslations("pozivnica");
   const { data: session, status } = useSession();
+  // Pozivnica (stavka 461): ko je došao preko linka vidi ko ga poziva, a kod čeka u
+  // kolačiću dok se nalog ne otvori (i preko Google prijave).
+  const kodPozivnice = searchParams.get("pozivnica");
+  const [pozivnica, setPozivnica] = useState<{ vazi: boolean; pseudonim?: string } | null>(null);
+  useEffect(() => {
+    if (!kodPozivnice) return;
+    zapamtiKodPozivnice(kodPozivnice);
+    fetch(`/api/pozivnica/javno?kod=${encodeURIComponent(kodPozivnice)}`)
+      .then((r) => r.json())
+      .then((d) => setPozivnica({ vazi: d?.vazi === true, pseudonim: d?.pseudonim }))
+      .catch(() => setPozivnica(null));
+  }, [kodPozivnice]);
   // Registracija koja je u toku sama bira odredište — efekat ispod je ne sme preteći.
   const zavrsava = useRef(false);
   const [form, setForm] = useState({ email: "", pseudonim: "", password: "" });
@@ -56,10 +69,10 @@ export default function RegistracijaPage() {
   // Razlog odbijanja sa servera — „zauzet" i „nedozvoljeni znakovi" su različite
   // stvari otkad pseudonim stoji u adresi profila, pa generička poruka zbunjuje.
   const [pseudonimGreska, setPseudonimGreska] = useState<string>("");
-  const [uslovi, setUslovi] = useState(false);
-  const [privatnost, setPrivatnost] = useState(false);
-  // D2-M1: izričita izjava o punoletstvu (snima se uz pristanak na Uslove).
-  const [punoletan, setPunoletan] = useState(false);
+  // Jedno polje (odluka vlasnika 18.12.2026; Uslovi čl. 6 st. 1): izjava o punoletstvu i
+  // prihvatanje Uslova i Politike. Server i dalje proverava sve tri izjave i beleži
+  // prihvatanje svakog akta kao zaseban zapis.
+  const [prihvatam, setPrihvatam] = useState(false);
   const debounceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   // Već prijavljen nalog ne ostaje na obrascu za registraciju (zapisi aktivnosti
@@ -114,8 +127,7 @@ export default function RegistracijaPage() {
     if (pseudonimStatus === "zauzet") { setError(t("greska_pseudonim_zauzet")); return; }
     if (pseudonimStatus === "checking") return;
     if (form.password.length < 8) { setError(t("greska_lozinka_duljina")); return; }
-    if (!uslovi || !privatnost) { setError(t("greska_uslovi")); return; }
-    if (!punoletan) { setError(t("greska_punoletan")); return; }
+    if (!prihvatam) { setError(t("greska_uslovi")); return; }
 
     setLoading(true);
     const res = await fetch("/api/registracija", {
@@ -123,7 +135,7 @@ export default function RegistracijaPage() {
       headers: { "Content-Type": "application/json" },
       // 🔴 Pristanak se šalje serveru i tamo se proverava ponovo (R-06). Kvačica u
       // pretraživaču je obaveštenje čoveku, ne brana — brana je na serveru.
-      body: JSON.stringify({ email: form.email, pseudonim: form.pseudonim, password: form.password, location: mesto.trim() || undefined, prihvatamUslove: uslovi, prihvatamPolitiku: privatnost, punoletan }),
+      body: JSON.stringify({ email: form.email, pseudonim: form.pseudonim, password: form.password, location: mesto.trim() || undefined, prihvatamUslove: prihvatam, prihvatamPolitiku: prihvatam, punoletan: prihvatam }),
     });
     const data = await res.json();
     setLoading(false);
@@ -182,21 +194,18 @@ export default function RegistracijaPage() {
       <Kartica padding="lg">
         <h1 className="kolo-naslov mb-5 text-kolo-text">{t("naslov")}</h1>
 
-        {/* Pravilnik o učešću dece čl. 8: dete se registruje samo, pre nego što je iko od
-            njegovih roditelja na platformi. Zaseban obrazac — traži imejl RODITELJA,
-            a ne svoj, i ne traži datum rođenja.
+        {/* Veza „Otvori dečji nalog" je izašla sa javnog dela (vlasnik 18.12.2026: deca su
+            uklonjena iz sistema; o deci se na sajtu ne govori). Kad čovek dođe preko
+            „Želim da me neko nazove", kaže mu se šta sledi (M8). */}
+        {pozivnica && (
+          <p className="mb-5 rounded-kontrola bg-kolo-green-50 px-4 py-3 text-sm text-kolo-text">
+            {pozivnica.vazi && pozivnica.pseudonim ? tp("ulaz_poziva", { pseudonim: pozivnica.pseudonim }) : tp("ulaz_ne_vazi")}
+          </p>
+        )}
 
-            Stoji PRE obrasca i istaknuto je namerno: ovo nije „još jedan link"
-            nego skretnica. Dete koje ga ne primeti prođe kroz punoletni obrazac
-            i dobije nalog bez roditeljske veze, bez pristanka i van režima iz
-            Pravilnika o učešću dece — a to se posle ne ispravlja samo od sebe. */}
-          <Link
-            href="/registracija/dete"
-            className="mb-5 flex min-h-11 items-center justify-between gap-3 rounded-kontrola border border-kolo-green-500 bg-kolo-green-100 px-4 py-3 transition-colors hover:bg-kolo-surface"
-          >
-            <span className="text-sm text-kolo-text">{t("dete_pitanje")}</span>
-            <span className="shrink-0 text-sm font-semibold text-kolo-green-700">{t("dete_link")} →</span>
-          </Link>
+        {callbackUrl === "/kontaktiraj-nas" && (
+          <p className="mb-5 rounded-kontrola bg-kolo-green-50 px-4 py-3 text-sm text-kolo-text">{t("nazove_napomena")}</p>
+        )}
 
         {/* Izbor načina pristupanja: Google pre obrasca, osim kad ovde verovatno
             ne radi (ugrađeni pregledač, greška Google prijave) — tada obrazac
@@ -273,34 +282,17 @@ export default function RegistracijaPage() {
             <LokacijaSearch vanSrbije value={mesto} onChange={setMesto} placeholder={t("mesto_primer")} />
           </Polje>
 
-          {/* Kvačice.
-              🔴 Uz svaki akt stoji i VERZIJA (R-06). Bez nje čovek ne zna na šta
-              pristaje, a mi u zapisu pristanka ne bismo mogli da pokažemo da smo
-              mu to rekli. Verzija se čita iz `verzije-akata.ts` — istog izvora iz
-              kog je čita i zapis, pa se to dvoje ne može razići. */}
-          <div className="space-y-1 pt-1">
+          {/* Jedno polje za potvrdu (odluka vlasnika 18.12.2026). Uz svaki akt stoji i
+              verzija, iz `verzije-akata.ts` — istog izvora iz kog je čita i zapis. */}
+          <div className="pt-1">
             <label className="flex items-start gap-3 cursor-pointer py-2 min-h-11">
-              <input type="checkbox" checked={punoletan} onChange={(e) => setPunoletan(e.target.checked)}
-                className="mt-0.5 accent-kolo-green-700 w-5 h-5 shrink-0" />
-              <span className="text-sm text-kolo-text">{t("punoletan")}</span>
-            </label>
-            <label className="flex items-start gap-3 cursor-pointer py-2 min-h-11">
-              <input type="checkbox" checked={uslovi} onChange={(e) => setUslovi(e.target.checked)}
+              <input type="checkbox" checked={prihvatam} onChange={(e) => setPrihvatam(e.target.checked)}
                 className="mt-0.5 accent-kolo-green-700 w-5 h-5 shrink-0" />
               <span className="text-sm text-kolo-text">
-                {t("uslovi")} <Link href="/uslovi" target="_blank" className="text-kolo-green-700 underline">{t("uslovi_link")}</Link>{" "}
+                {t("potvrda_registracijom")} <Link href="/uslovi" target="_blank" className="text-kolo-green-700 underline">{t("uslovi_link")}</Link>{" "}
                 <span className="text-kolo-muted">(v{AKT_USLOVI.verzija})</span>{" "}
-                {/* Izjava o rizicima: ista kvačica kao Uslovi (rizici čl. 2 st. 1; odluka vlasnika 12). */}
-                {t("i_veznik")} <Link href="/rizici" target="_blank" className="text-kolo-green-700 underline">{t("rizici_link")}</Link>{" "}
-                <span className="text-kolo-muted">(v{AKT_RIZICI.verzija})</span>
-              </span>
-            </label>
-            <label className="flex items-start gap-3 cursor-pointer py-2 min-h-11">
-              <input type="checkbox" checked={privatnost} onChange={(e) => setPrivatnost(e.target.checked)}
-                className="mt-0.5 accent-kolo-green-700 w-5 h-5 shrink-0" />
-              <span className="text-sm text-kolo-text">
-                {t("uslovi")} <Link href="/privatnost" target="_blank" className="text-kolo-green-700 underline">{t("privatnost_link")}</Link>{" "}
-                <span className="text-kolo-muted">(v{AKT_POLITIKA.verzija})</span>
+                {t("i_veznik")} <Link href="/privatnost" target="_blank" className="text-kolo-green-700 underline">{t("privatnost_link")}</Link>{" "}
+                <span className="text-kolo-muted">(v{AKT_POLITIKA.verzija})</span>.
               </span>
             </label>
           </div>

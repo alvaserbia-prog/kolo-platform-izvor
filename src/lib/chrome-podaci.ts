@@ -2,8 +2,7 @@ import { prisma } from "@/lib/prisma";
 import { jeAdmin, jeSuperadmin, mozeNadzor, type KorisnikDozvole } from "@/lib/dozvole";
 import { brojeviCekanjaAdmina, zbirCekanja } from "@/lib/admin-cekanje";
 import { brojVerifikacijaZaNadzor } from "@/lib/protokol/nadzor-service";
-import { ChatSoba } from "@/generated/prisma/client";
-import { usloviSobe, usloviSobeOdraslih } from "@/lib/protokol/pricaonica";
+import { usloviSobeOdraslih } from "@/lib/protokol/pricaonica";
 import { brojZakasnelihPoziva } from "@/lib/protokol/zahtev-razgovor";
 
 /**
@@ -32,29 +31,13 @@ export interface DnevniBrojevi {
  * Badge uz „Početna" — šta je novo na tom ekranu od poslednjeg otvaranja.
  *
  * Ekran nosi Pričaonicu i Vesti Fondacije, pa se broji tačno to što se na njemu
- * vidi. 🔴 Soba se izvodi iz uzrasta, kao u `GET /api/chat` (Modul Deca, čl. 22):
- * dete broji SAMO dečju sobu i u njoj samo poruke svojih prijatelja (čl. 27
- * st. 3), a dečja Početna nema Vesti pa se Blog ne broji. Brojanje šire od
- * vidljivog dalo bi badge koji se ne može spustiti — otvoriš ekran, a poruke
- * koja ga je podigla nema.
+ * vidi. Brojanje šire od vidljivog dalo bi badge koji se ne može spustiti —
+ * otvoriš ekran, a poruke koja ga je podigla nema.
  *
- * Nalog koji još čeka roditelja (čl. 5) sobu uopšte ne vidi, pa mu je badge 0.
  * Uklonjene poruke (Uslovi čl. 29 st. 2) i sopstvene poruke se ne broje.
  */
-async function brojNovoNaPocetnoj(
-  userId: string,
-  maloletan: boolean,
-  od: Date,
-): Promise<number> {
-  // Isti uslov koji sprovode i ruta i ekran (`protokol/pricaonica.ts`) — badge
-  // koji broji šire od vidljivog ne može se spustiti.
-  if (maloletan) {
-    // Dečja Početna nema Vesti, pa se Blog ne broji.
-    const uslovi = await usloviSobe(userId, ChatSoba.DECA, { bezSvojih: true });
-    if (!uslovi) return 0;
-    return prisma.chatMessage.count({ where: { ...uslovi, createdAt: { gt: od } } });
-  }
-
+async function brojNovoNaPocetnoj(userId: string, od: Date): Promise<number> {
+  // Isti uslov koji sprovode i ruta i ekran (`protokol/pricaonica.ts`).
   const uslovi = usloviSobeOdraslih(userId, { bezSvojih: true });
   const [chatNove, blogNove] = await Promise.all([
     prisma.chatMessage.count({ where: { ...uslovi, createdAt: { gt: od } } }),
@@ -79,7 +62,6 @@ export async function izracunajDnevniBrojeve(
       vidjenoNovcanikAt: true,
       vidjenoPijacaAt: true,
       vidjenoPocetnaAt: true,
-      maloletan: true,
     },
   });
   const odNovcanik = meUser?.vidjenoNovcanikAt ?? danas;
@@ -90,7 +72,7 @@ export async function izracunajDnevniBrojeve(
   const [wallet, pijaca, pocetna] = await Promise.all([
     prisma.wallet.findUnique({ where: { userId }, select: { id: true } }),
     prisma.marketplaceListing.count({ where: { createdAt: { gt: odPijaca } } }),
-    brojNovoNaPocetnoj(userId, Boolean(meUser?.maloletan), odPocetna),
+    brojNovoNaPocetnoj(userId, odPocetna),
   ]);
 
   const novcanik = wallet
@@ -103,13 +85,10 @@ export async function izracunajDnevniBrojeve(
     ? zbirCekanja(await brojeviCekanjaAdmina(jeSuperadmin(korisnik)))
     : 0;
 
-  // Dete nikoga ne poziva i ne vidi spisak — upit se za njega ni ne pravi.
-  const [hitnoPozivi, hitnoAdmin] = meUser?.maloletan
-    ? [0, 0]
-    : await Promise.all([
-        brojZakasnelihPoziva(userId, false),
-        jeAdmin(korisnik) ? brojZakasnelihPoziva(userId, true) : Promise.resolve(0),
-      ]);
+  const [hitnoPozivi, hitnoAdmin] = await Promise.all([
+    brojZakasnelihPoziva(userId, false),
+    jeAdmin(korisnik) ? brojZakasnelihPoziva(userId, true) : Promise.resolve(0),
+  ]);
 
   return { pocetna, novcanik, pijaca, adminCekanje, hitnoPozivi, hitnoAdmin };
 }

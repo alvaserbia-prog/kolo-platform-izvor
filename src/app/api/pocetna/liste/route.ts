@@ -3,8 +3,6 @@ import { getLocale } from "next-intl/server";
 import { greska } from "@/lib/greska-api";
 import { sesija } from "@/lib/sesija";
 import { prisma } from "@/lib/prisma";
-import { nivoZaKumulativ } from "@/lib/protokol/donacija";
-import { BEZ_DECE } from "@/lib/protokol/deca";
 import { USLOV_RAZMENE, jeRazmenaVaucerom, straneVidiKandidat } from "@/lib/razmena-brojac-pravila";
 import { idZapisaRazmenaVaucerom } from "@/lib/protokol/razmene-vaucerom";
 import { uslovZapisaProtokola, opisZapisaProtokola, VEZA_PROGRAMA } from "@/lib/protokol/program-prikaz";
@@ -17,7 +15,7 @@ import { uslovZapisaProtokola, opisZapisaProtokola, VEZA_PROGRAMA } from "@/lib/
  * otvara klikom, pa se i podaci dižu tek tada — zatvorena kartica ne sme da
  * košta nijedan upit.
  *
- * 🔴 Upiti su ISTI kao na `/sistem` (isti `USLOV_RAZMENE`, isti `BEZ_DECE`,
+ * 🔴 Upiti su ISTI kao na `/sistem` (isti `USLOV_RAZMENE`,
  * ista podela na zapise Protokola i prepise između korisnika). Dve kartice sa
  * istim imenom ne smeju da mere dva različita skupa.
  *
@@ -38,8 +36,6 @@ export async function GET(req: Request) {
   const sekcija = new URL(req.url).searchParams.get("sekcija");
   const verified = session.user.verified;
 
-  // Dete ima svoju početnu (`DecjaPocetna`) i do ovih spiskova ne dolazi; ako
-  // ipak dođe, dečji prostor nije javan — isto kao da nije potvrđen član.
   if (sekcija === "clanovi") {
     if (!verified) return NextResponse.json({ clanovi: [] });
     const korisnici = await prisma.user.findMany({
@@ -52,30 +48,25 @@ export async function GET(req: Request) {
         avatar: true,
         location: true,
         createdAt: true,
-        maloletan: true,
         wallet: { select: { balance: true } },
         krugClanstva: {
           where: { leftAt: null },
           select: { krug: { select: { name: true } } },
           take: 1,
         },
-        donations: { where: { status: "CONFIRMED" }, select: { amountRSD: true } },
       },
     });
 
     return NextResponse.json({
       clanovi: korisnici.map((u) => {
-        const donacijeRSD = u.donations.reduce((s, d) => s + Number(d.amountRSD), 0);
         return {
           id: u.id,
           pseudonim: u.pseudonim,
           verified: u.verified,
-          maloletan: u.maloletan,
           avatar: u.avatar,
           balance: u.wallet?.balance ?? 0,
           krug: u.krugClanstva[0]?.krug?.name ?? null,
-          // 🔴 Samo nivo, bez dinarskog zbira (odluka vlasnika 25.10.2026).
-          rangDonacije: donacijeRSD > 0 ? nivoZaKumulativ(donacijeRSD).nivo : 0,
+          // 🔴 Bez nivoa i bez zbira donacija (odluka vlasnika 18.12.2026: nivoa više nema).
           location: u.location ?? null,
           createdAt: u.createdAt.toISOString(),
         };
@@ -87,20 +78,12 @@ export async function GET(req: Request) {
     return await greska("Nepoznata sekcija.", 400);
   }
 
-  // Dečji prostor izlazi iz oba spiska (Politika privatnosti čl. 11 st. 5 t. 1) — uslov
-  // je onaj isti iz `protokol/deca.ts`, ne njegova kopija.
-  const bezDece = [
-    { OR: [{ fromWalletId: null }, { fromWallet: { is: BEZ_DECE } }] },
-    { toWallet: { is: BEZ_DECE } },
-  ];
-
   const zapisi = await prisma.transaction.findMany({
     where:
       sekcija === "razmene"
         ? {
             // Prepisi i uzeti vaučeri (odluka vlasnika 07.12.2026), isto kao `/sistem`.
             OR: [{ ...USLOV_RAZMENE }, { id: { in: await idZapisaRazmenaVaucerom(KOLIKO_ZAPISA) } }],
-            AND: bezDece,
           }
         : {
             // Zapisi Protokola = sve što nije prepis između korisnika.
@@ -110,7 +93,6 @@ export async function GET(req: Request) {
             // kopija — razlaz dva takva upita je već jednom proizveo kvar.
             // Osnov po kome je pravo ostvareno se ne prikazuje nikome (čl. 20 st. 3).
             ...uslovZapisaProtokola(verified),
-            AND: bezDece,
           },
     orderBy: { createdAt: "desc" },
     take: KOLIKO_ZAPISA,

@@ -37,7 +37,14 @@ type Podaci = { sektori: { kod: string; odseci: OdsekPrikaz[] }[]; moj: Moj | nu
  * POEN, sate ni kvotu. Nazivi sektora i odseka su iz `messages` (`timKola.sektor`,
  * `timKola.odsek`), isti kao u Prilogu 1 akta.
  */
-export default function TimKolaKlijent({ vrsta }: { vrsta: "ucesnik" | "kandidat" | "dete" }) {
+/**
+ * Spisak „Sektori i odseci" (sektori na rasklapanje) je za sada sklonjen sa strane
+ * (odluka vlasnika 21.12.2026). Podaci i prijava u odsek ostaju u kodu; spisak se vraća
+ * ovim jednim prekidačem.
+ */
+const PRIKAZI_SEKTORE = false as boolean;
+
+export default function TimKolaKlijent({ vrsta }: { vrsta: "ucesnik" | "kandidat" }) {
   const t = useTranslations("timKola");
   const locale = useLocale();
   const [podaci, setPodaci] = useState<Podaci | null>(null);
@@ -60,8 +67,8 @@ export default function TimKolaKlijent({ vrsta }: { vrsta: "ucesnik" | "kandidat
   }, [t]);
 
   useEffect(() => {
-    if (vrsta !== "dete") void ucitaj();
-  }, [vrsta, ucitaj]);
+    void ucitaj();
+  }, [ucitaj]);
 
   const javiSe = async (o: OdsekPrikaz) => {
     setGreska(null);
@@ -98,21 +105,21 @@ export default function TimKolaKlijent({ vrsta }: { vrsta: "ucesnik" | "kandidat
     await ucitaj();
   };
 
-  // Dok nijedan odsek nije otvoren, ekran to kaže jednom, na vrhu.
-  const nijedanOtvoren = !!podaci && podaci.sektori.every((s) => s.odseci.every((o) => !o.otvoren));
+  // Dok nijedan odsek nije otvoren, ekran to kaže jednom, na vrhu. Dok je spisak
+  // sektora sklonjen, uvod uvek kaže da prijave počinju uskoro.
+  const nijedanOtvoren = !PRIKAZI_SEKTORE || (!!podaci && podaci.sektori.every((s) => s.odseci.every((o) => !o.otvoren)));
 
   return (
     <Stranica>
       {dijalog}
       <NaslovStranice naslov={t("naslov")} opis={nijedanOtvoren ? t("uvod_uskoro") : t("uvod")} />
 
-      {vrsta === "dete" && <Obavestenje vrsta="info">{t("dete")}</Obavestenje>}
       {vrsta === "kandidat" && <Obavestenje vrsta="info">{t("kandidat")}</Obavestenje>}
-      {vrsta === "ucesnik" && nijedanOtvoren && <Obavestenje vrsta="info">{t("prijave_uskoro")}</Obavestenje>}
+      {PRIKAZI_SEKTORE && vrsta === "ucesnik" && nijedanOtvoren && <Obavestenje vrsta="info">{t("prijave_uskoro")}</Obavestenje>}
       {poruka && <Obavestenje vrsta="uspeh">{poruka}</Obavestenje>}
       {greska && <Obavestenje vrsta="greska">{greska}</Obavestenje>}
 
-      {vrsta !== "dete" && podaci === null && !greska && <Ucitavanje />}
+      {podaci === null && !greska && <Ucitavanje />}
 
       {podaci?.moj && (
         <section className="space-y-3">
@@ -157,7 +164,7 @@ export default function TimKolaKlijent({ vrsta }: { vrsta: "ucesnik" | "kandidat
         </section>
       )}
 
-      {podaci && (
+      {PRIKAZI_SEKTORE && podaci && (
         <section className="space-y-3">
           <NaslovSekcije>{t("sektori_naslov")}</NaslovSekcije>
           {/* Sektori su sklopljeni (odluka vlasnika 05.12.2026): ekran ne ponavlja isti

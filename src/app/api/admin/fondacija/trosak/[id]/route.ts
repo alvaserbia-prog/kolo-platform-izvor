@@ -13,7 +13,7 @@ import { logAdminAkcija } from "@/lib/audit";
  */
 export async function DELETE(_req: Request, { params }: { params: Promise<{ id: string }> }) {
   const session = await getServerSession(authOptions);
-  if (!session) return await greska("Nije prijavljen.", 401);
+  if (!session) return await greska("Nisi prijavljen. Prijavi se ponovo.", 401);
   if (!jeAdmin(session.user)) return await greska("Samo admin.", 403);
 
   const { id } = await params;

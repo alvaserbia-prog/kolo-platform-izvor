@@ -21,9 +21,9 @@ export async function POST(
   { params }: { params: Promise<{ id: string }> }
 ) {
   const session = await getServerSession(authOptions);
-  if (!session) return await greska("Nije autorizovano.", 401);
+  if (!session) return await greska("Nisi prijavljen. Prijavi se ponovo.", 401);
   if (!(await imaFunkcionalniPristup(session.user.id)))
-    return await greska("Potrebno je da te neko potvrdi u lancu potvrda.", 403);
+    return await greska("Na zadatak se prijavljuje ko je u Kolu.", 403);
 
   const { id: oglasId } = await params;
 
@@ -31,7 +31,7 @@ export async function POST(
   let dokazSlika: File | null = null;
   if ((req.headers.get("content-type") ?? "").includes("multipart/form-data")) {
     const fd = await req.formData().catch(() => null);
-    if (!fd) return await greska("Neispravan zahtev.", 400);
+    if (!fd) return await greska("Zahtev nije ispravan. Pokušaj ponovo.", 400);
     date = fd.get("date");
     predlozeniPoen = fd.get("predlozeniPoen");
     celina = fd.get("celina");
@@ -45,15 +45,15 @@ export async function POST(
 
   if (dokazSlika) {
     if (dokazSlika.size > DOKAZ_MAX_SIZE)
-      return await greska("Screenshot dokaza može biti najviše 5MB.", 400);
+      return await greska("Slika može imati najviše 5 MB.", 400);
     if (!DOKAZ_TIPOVI.includes(dokazSlika.type))
       return await greska("Dozvoljeni formati dokaza: JPG, PNG, WebP.", 400);
     if (!r2Konfigurisan())
-      return await greska("Skladište slika nije konfigurisano — dokaz trenutno nije moguće priložiti.", 503);
+      return await greska("Dokaz trenutno ne može da se priloži. Pokušaj kasnije.", 503);
   }
 
   // Validacije
-  if (!date || !description) return await greska("Nedostaju podaci.", 400);
+  if (!date || !description) return await greska("Zahtev nije potpun. Osveži stranu i pokušaj ponovo.", 400);
   if (typeof description !== "string" || description.trim().length < 10) return await greska("Opis mora imati najmanje 10 znakova.", 400);
 
   // Datum — max 3 dana unazad
@@ -62,7 +62,7 @@ export async function POST(
   const danas = new Date(); danas.setHours(0, 0, 0, 0);
   const razlikaMs = danas.getTime() - datumEv.getTime();
   const razlikaDana = Math.floor(razlikaMs / (1000 * 60 * 60 * 24));
-  if (razlikaDana < 0 || razlikaDana > 3) return await greska("Evidencija moguća max 3 dana unazad.", 400);
+  if (razlikaDana < 0 || razlikaDana > 3) return await greska("Izvršenje se prijavljuje najviše 3 dana unazad.", 400);
 
   // Oglas i primljena prijava
   const oglas = await prisma.doprinosOglas.findUnique({ where: { id: oglasId } });
@@ -71,14 +71,14 @@ export async function POST(
   // Živa primljena prijava (čl. 11): ne posle odustanka (čl. 17) ni posle prijave
   // završetka (čl. 16) — tada se o ostatku izjašnjava završnom potvrdom.
   const prijava = await zivaPrijava(oglasId, session.user.id);
-  if (!prijava || prijava.status !== "APPROVED") return await greska("Vaša prijava za ovaj zadatak nije primljena.", 403);
-  if (prijava.zavrsetakAt) return await greska("Završetak je prijavljen; o ostatku se odlučuje završnom potvrdom (čl. 16).", 400);
+  if (!prijava || prijava.status !== "APPROVED") return await greska("Tvoja prijava za ovaj zadatak nije primljena.", 403);
+  if (prijava.zavrsetakAt) return await greska("Završetak je prijavljen, pa nova izvršenja ne mogu da se prijave. O ostatku se odlučuje završnom potvrdom.", 400);
 
   // Dokaz se podnosi jednom za obračunski period (čl. 15 st. 1).
   const postoji = await prisma.oglasEvidencija.findUnique({
     where: { userId_oglasId_date_zavrsna: { userId: session.user.id, oglasId, date: datumEv, zavrsna: false } },
   });
-  if (postoji) return await greska("Evidencija za taj dan je već uneta.", 400);
+  if (postoji) return await greska("Izvršenje za taj dan je već prijavljeno.", 400);
 
   // Predloženi POEN zapisa (čl. 15 st. 1; S1). Zadatak sa celinama: izvršilac navodi samo
   // broj izvršenih celina, a iznos je broj celina × POEN po celini utvrđen uz
@@ -114,7 +114,7 @@ export async function POST(
       });
       const dosadasnji = agg._sum.predlozeniPoen ?? 0;
       if (dosadasnji + predlozeni > oglas.predlozeniPoen)
-        return await greska(`Zbir predloženog POENA po dnevnim izvršenjima (${(dosadasnji + predlozeni).toLocaleString("sr-RS")}) prelazi maksimalni POEN zadatka (${oglas.predlozeniPoen.toLocaleString("sr-RS")}).`, 400);
+        return await greska(`Zbir predloženog POENA po dnevnim izvršenjima (${(dosadasnji + predlozeni).toLocaleString("sr-RS")}) prelazi najviše POENA za zadatak (${oglas.predlozeniPoen.toLocaleString("sr-RS")}).`, 400);
     }
   }
 

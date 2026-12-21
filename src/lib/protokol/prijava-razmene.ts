@@ -43,8 +43,8 @@ export async function ponistiPrepis(
     where: { id: prijavaId },
     include: {
       transakcija: true,
-      prijavioc: { select: { id: true, pseudonim: true, maloletan: true, wallet: { select: { id: true } } } },
-      protiv: { select: { id: true, pseudonim: true, maloletan: true, wallet: { select: { id: true, balance: true } } } },
+      prijavioc: { select: { id: true, pseudonim: true, wallet: { select: { id: true } } } },
+      protiv: { select: { id: true, pseudonim: true, wallet: { select: { id: true, balance: true } } } },
     },
   });
 
@@ -52,18 +52,6 @@ export async function ponistiPrepis(
   if (prijava.status !== "OTVORENA") return { ok: false, razlog: "O prijavi je već odlučeno." };
   if (!prijava.prijavioc.wallet || !prijava.protiv.wallet)
     return { ok: false, razlog: "Jedna od strana nema zapis u Protokolu." };
-
-  // 🔴 Maloletnost se proverava PONOVO pri odluci, kao u `smePrijaviti` (Pravilnik o
-  // učešću dece čl. 23 st. 3: Platforma ne obara ažuriranje evidencije POEN-a kad je
-  // strana u razmeni maloletni korisnik). Između prijave i odluke nalog je mogao biti
-  // preveden u maloletni (deca čl. 15–16), a minus primaoca bi tada bio van osnova iz
-  // Pravilnika čl. 17 st. 2.
-  if (prijava.prijavioc.maloletan || prijava.protiv.maloletan)
-    return {
-      ok: false,
-      razlog:
-        "Prepis u kome je strana maloletni korisnik se ne poništava kroz Platformu; poništenje posla ostvaruje se između strana, uz roditelja.",
-    };
 
   // 🔴 Druga strana se izjašnjava PRE odluke (Uslovi čl. 40 st. 5, set 4.5.4).
   // Odluka gura tuđi zapis u minus; postupak u kome se čuje samo jedna strana za

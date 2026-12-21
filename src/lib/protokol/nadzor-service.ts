@@ -1,11 +1,10 @@
 /**
  * Servis za nadzor (Pravilnik o dokazu stvarnosti čl. 22–27; set 4.8.2).
  *
- * Predmet nadzora je jedno od tri (čl. 22, 23 st. 4):
+ * Predmet nadzora je jedno od dva (čl. 22, 23 st. 4):
  *  - VERIFIKACIJA — potvrda ili uvođenje u Kolo (`VerifikacionaVeza`);
  *  - POTVRDA_CLANA — potvrda gosta Kola, uključujući automatsku potvrdu lanca
- *    (`PotvrdaClana`);
- *  - POTVRDA_POSTOJANJA — potvrda postojanja deteta (`PotvrdaPostojanjaDeteta`).
+ *    (`PotvrdaClana`).
  *
  * Nadzornik je svaki čuvar Kola (čl. 23 st. 1; `mozeNadzor`). On evidentira ISHOD:
  * uredno / za proveru / sporno (čl. 24).
@@ -15,8 +14,7 @@
  *  2. Nadzor se ne plaća (set 4.7.5): POEN nadzorniku ne nastaje ni za jednu vrstu.
  *  3. Ishod ne dira mogućnost verifikatora da potvrđuje; roka za nadzor nema.
  *  4. Ne nadzire onaj ko je u predmetu učestvovao (čl. 23 st. 3): verifikator i
- *     verifikovani; davalac potvrde, potvrđeni i onaj ko ga je uveo; potvrdilac,
- *     roditelj i dete.
+ *     verifikovani; davalac potvrde, potvrđeni i onaj ko ga je uveo.
  *  5. Verifikacije koje je obavio gost Kola idu PRVE u redu (čl. 25 st. 1).
  *
  * Pattern: DB promene u prisma.$transaction.
@@ -60,8 +58,8 @@ export class NadzorGreska extends Error {
 }
 
 /** Vrsta predmeta nadzora (čl. 22, 23 st. 4). */
-export type VrstaPredmeta = "VERIFIKACIJA" | "POTVRDA_CLANA" | "POTVRDA_POSTOJANJA";
-export const VRSTE_PREDMETA: VrstaPredmeta[] = ["VERIFIKACIJA", "POTVRDA_CLANA", "POTVRDA_POSTOJANJA"];
+export type VrstaPredmeta = "VERIFIKACIJA" | "POTVRDA_CLANA";
+export const VRSTE_PREDMETA: VrstaPredmeta[] = ["VERIFIKACIJA", "POTVRDA_CLANA"];
 
 export function jeVrstaPredmeta(v: unknown): v is VrstaPredmeta {
   return typeof v === "string" && (VRSTE_PREDMETA as string[]).includes(v);
@@ -69,14 +67,14 @@ export function jeVrstaPredmeta(v: unknown): v is VrstaPredmeta {
 
 type Osoba = { id: string; pseudonim: string };
 
-/** Jedna stavka koja čeka nadzor — zajednički oblik za sve tri vrste. */
+/** Jedna stavka koja čeka nadzor — zajednički oblik za obe vrste. */
 export type StavkaNadzora = {
   vrstaPredmeta: VrstaPredmeta;
   id: string;
   datum: Date;
   /** Verifikator / ko je potvrdio. `null` kod automatske potvrde lanca. */
   davalac: Osoba | null;
-  /** Verifikovani / potvrđeni / roditelj (za potvrdu postojanja deteta). */
+  /** Verifikovani / potvrđeni. */
   primalac: Osoba;
   /** Samo VERIFIKACIJA. */
   vrstaVerifikacije: "POTVRDA" | "UVODJENJE" | null;
@@ -123,10 +121,7 @@ function nijeOn(nadzornikId: string) {
 
 const LANAC_PSEUDONIM = "lanac";
 
-/**
- * Nadzornik evidentira ishod nadzora nad verifikacijom, potvrdom gosta Kola
- * ili potvrdom postojanja deteta.
- */
+/** Nadzornik evidentira ishod nadzora nad verifikacijom ili potvrdom gosta Kola. */
 export async function obaviNadzor(input: {
   /** Podrazumevano VERIFIKACIJA (stari pozivaoci). */
   vrstaPredmeta?: VrstaPredmeta;
@@ -182,7 +177,7 @@ export async function obaviNadzor(input: {
       ucesnici = [v.verifikatorId, v.verifikovaniId];
       davalacPseudonim = v.verifikator.pseudonim;
       primalacPseudonim = v.verifikovani.pseudonim;
-    } else if (vrstaPredmeta === "POTVRDA_CLANA") {
+    } else {
       const p = await tx.potvrdaClana.findUnique({
         where: { id },
         include: {
@@ -197,20 +192,6 @@ export async function obaviNadzor(input: {
       ucesnici = [p.potvrdjeniId, p.verifikacija.verifikatorId, ...(p.potvrdioId ? [p.potvrdioId] : [])];
       davalacPseudonim = p.potvrdio?.pseudonim ?? LANAC_PSEUDONIM;
       primalacPseudonim = p.potvrdjeni.pseudonim;
-    } else {
-      const p = await tx.potvrdaPostojanjaDeteta.findUnique({
-        where: { id },
-        include: {
-          potvrdio: { select: { pseudonim: true } },
-          roditelj: { select: { pseudonim: true } },
-        },
-      });
-      if (!p || p.ponistenaAt || !p.potvrdjenoAt) throw new NadzorGreska("Potvrda ne postoji.", 404);
-      podleze = p.podlezeNadzoru;
-      poslednjiIshod = p.nadzorIshod;
-      ucesnici = [p.roditeljId, p.deteId, ...(p.potvrdioId ? [p.potvrdioId] : [])];
-      davalacPseudonim = p.potvrdio?.pseudonim ?? "—";
-      primalacPseudonim = p.roditelj.pseudonim;
     }
 
     if (!podleze) {
@@ -226,7 +207,7 @@ export async function obaviNadzor(input: {
 
     const nadzornik = await tx.user.findUnique({
       where: { id: nadzornikId },
-      select: { id: true, pseudonim: true, tipKorisnika: true, admin: true, maloletan: true, jeOsnivac: true, verified: true, indeksStvarnosti: true, potvrdjenAt: true },
+      select: { id: true, pseudonim: true, tipKorisnika: true, admin: true, jeOsnivac: true, verified: true, indeksStvarnosti: true, potvrdjenAt: true },
     });
     if (!nadzornik) throw new NadzorGreska("Nadzornik ne postoji.", 404);
     if (!mozeNadzor(nadzornik)) {
@@ -234,12 +215,7 @@ export async function obaviNadzor(input: {
     }
 
     // ── Zapis ishoda: jedan po nadzorniku po predmetu (čl. 23 st. 3) ─────────
-    const fk =
-      vrstaPredmeta === "VERIFIKACIJA"
-        ? { verifikacijaId: id }
-        : vrstaPredmeta === "POTVRDA_CLANA"
-          ? { potvrdaClanaId: id }
-          : { potvrdaPostojanjaId: id };
+    const fk = vrstaPredmeta === "VERIFIKACIJA" ? { verifikacijaId: id } : { potvrdaClanaId: id };
     const vecGledao = await tx.nadzorZapis.findFirst({ where: { ...fk, nadzornikId }, select: { id: true } });
     if (vecGledao) {
       throw new NadzorGreska("Tvoj ishod nad ovom potvrdom je već upisan.", 409);
@@ -258,23 +234,15 @@ export async function obaviNadzor(input: {
         // `PONISTEN`: nadzor se više ne plaća (4.7.5), pa za ovu vezu 500 nikad ne nastaje.
         data: { ...trag, nadzorPoenStatus: PotvrdaPoenStatus.PONISTEN },
       });
-    } else if (vrstaPredmeta === "POTVRDA_CLANA") {
-      await tx.potvrdaClana.update({ where: { id }, data: trag });
     } else {
-      await tx.potvrdaPostojanjaDeteta.update({ where: { id }, data: trag });
+      await tx.potvrdaClana.update({ where: { id }, data: trag });
     }
 
     if (sumnja) {
       // Jedan predmet po zapisu (čl. 27 st. 1): drugi nadzornik koji doda ishod
       // ažurira postojeći. Predmet koji je UO već rešio se NE vraća u OTVOREN.
-      const kljuc =
-        vrstaPredmeta === "VERIFIKACIJA"
-          ? { verifikacijaId: id }
-          : vrstaPredmeta === "POTVRDA_CLANA"
-            ? { potvrdaClanaId: id }
-            : { potvrdaPostojanjaId: id };
       await tx.nadzorniPredmet.upsert({
-        where: kljuc,
+        where: fk,
         create: { ...fk, subjekt: subjekt!, razlog: razlog!, opis },
         update: { subjekt: subjekt!, razlog: razlog!, opis },
       });
@@ -302,7 +270,7 @@ export async function obaviNadzor(input: {
 }
 
 /**
- * Sve što čeka nadzor ovog nadzornika, iz tri tabele (čl. 22, 23 st. 4).
+ * Sve što čeka nadzor ovog nadzornika, iz dve tabele (čl. 22, 23 st. 4).
  *
  * Zapis izlazi sa spiska tek kad neko evidentira „uredno" — dok stoji „za proveru"
  * ostaje vidljiv OSTALIM nadzornicima (čl. 24 st. 2). Ne prikazuju se predmeti u kojima je
@@ -327,7 +295,7 @@ export async function listajZaNadzorSaSignalima(
 }
 
 async function stavkeZaNadzor(nadzornikId: string): Promise<StavkaNadzora[]> {
-  const [veze, potvrde, postojanja] = await Promise.all([
+  const [veze, potvrde] = await Promise.all([
     prisma.verifikacionaVeza.findMany({
       where: {
         podlezeNadzoru: true,
@@ -357,24 +325,6 @@ async function stavkeZaNadzor(nadzornikId: string): Promise<StavkaNadzora[]> {
         potvrdio: { select: { id: true, pseudonim: true } },
         potvrdjeni: { select: { id: true, pseudonim: true } },
         verifikacija: { select: { verifikator: { select: { id: true, pseudonim: true } } } },
-        nadzorZapisi: { select: { id: true, ishod: true, razlog: true, createdAt: true }, orderBy: { createdAt: "asc" } },
-      },
-    }),
-    prisma.potvrdaPostojanjaDeteta.findMany({
-      where: {
-        podlezeNadzoru: true,
-        potvrdjenoAt: { not: null },
-        ponistenaAt: null,
-        roditeljId: { not: nadzornikId },
-        deteId: { not: nadzornikId },
-        nadzorZapisi: { none: { nadzornikId } },
-        AND: [nijeOn(nadzornikId), { OR: OTVOREN_ISHOD }],
-      },
-      orderBy: { potvrdjenoAt: "asc" },
-      include: {
-        potvrdio: { select: { id: true, pseudonim: true } },
-        // Samo pseudonim roditelja — dete se nadzorniku ne prikazuje (deca čl. 13 st. 2).
-        roditelj: { select: { id: true, pseudonim: true } },
         nadzorZapisi: { select: { id: true, ishod: true, razlog: true, createdAt: true }, orderBy: { createdAt: "asc" } },
       },
     }),
@@ -412,27 +362,12 @@ async function stavkeZaNadzor(nadzornikId: string): Promise<StavkaNadzora[]> {
       uveo: p.verifikacija.verifikator,
       ranijiZapisi: p.nadzorZapisi,
     })),
-    ...postojanja.map((p) => ({
-      vrstaPredmeta: "POTVRDA_POSTOJANJA" as const,
-      id: p.id,
-      datum: p.potvrdjenoAt!,
-      davalac: p.potvrdio,
-      primalac: p.roditelj,
-      vrstaVerifikacije: null,
-      poPozivu: false,
-      verifikatorBezPotvrde: false,
-      izvor: null,
-      korak: null,
-      premaUvodiocu: false,
-      uveo: null,
-      ranijiZapisi: p.nadzorZapisi,
-    })),
   ];
   return stavke;
 }
 
 /**
- * @deprecated Stari naziv (do seta 4.8.2 samo verifikacije). Vraća sve tri vrste;
+ * @deprecated Stari naziv (do seta 4.8.2 samo verifikacije). Vraća obe vrste;
  * koristiti `listajZaNadzor` ili, za broj, `brojVerifikacijaZaNadzor`.
  */
 export const listajVerifikacijeZaNadzor = listajZaNadzor;
@@ -450,7 +385,7 @@ export async function signaliZaNadzor(stavke: StavkaNadzora[]): Promise<Map<stri
   const davaoci = [...new Set(stavke.flatMap((s) => (s.davalac ? [s.davalac.id] : [])))];
   const ljudi = [...new Set([...davaoci, ...veze.map((v) => v.primalac.id)])];
 
-  const [sveVeze, svePotvrde, svaPostojanja, korisnici] = await Promise.all([
+  const [sveVeze, svePotvrde, korisnici] = await Promise.all([
     prisma.verifikacionaVeza.findMany({
       where: { verifikatorId: { in: davaoci } },
       select: { verifikatorId: true, vremenskiZig: true },
@@ -458,10 +393,6 @@ export async function signaliZaNadzor(stavke: StavkaNadzora[]): Promise<Map<stri
     prisma.potvrdaClana.findMany({
       where: { potvrdioId: { in: davaoci }, izvor: "CLAN_KOLA" },
       select: { potvrdioId: true, createdAt: true },
-    }),
-    prisma.potvrdaPostojanjaDeteta.findMany({
-      where: { potvrdioId: { in: davaoci }, potvrdjenoAt: { not: null } },
-      select: { potvrdioId: true, potvrdjenoAt: true },
     }),
     prisma.user.findMany({
       where: { id: { in: ljudi } },
@@ -471,15 +402,13 @@ export async function signaliZaNadzor(stavke: StavkaNadzora[]): Promise<Map<stri
   const korisnik = new Map(korisnici.map((k) => [k.id, k]));
 
   /** Koja je ovo po redu verifikacija ili potvrda davaoca u istom danu (čl. 21 st. 1). */
-  const redniUDanu = (davalacId: string, trenutak: Date, saPostojanjem: boolean) => {
+  const redniUDanu = (davalacId: string, trenutak: Date) => {
     const dan = beogradskiDan(trenutak).getTime();
     const isti = (t: Date) => beogradskiDan(t).getTime() === dan && t <= trenutak;
-    let n = sveVeze.filter((x) => x.verifikatorId === davalacId && isti(x.vremenskiZig)).length;
-    n += svePotvrde.filter((x) => x.potvrdioId === davalacId && isti(x.createdAt)).length;
-    if (saPostojanjem) {
-      n += svaPostojanja.filter((x) => x.potvrdioId === davalacId && x.potvrdjenoAt && isti(x.potvrdjenoAt)).length;
-    }
-    return n;
+    return (
+      sveVeze.filter((x) => x.verifikatorId === davalacId && isti(x.vremenskiZig)).length +
+      svePotvrde.filter((x) => x.potvrdioId === davalacId && isti(x.createdAt)).length
+    );
   };
 
   for (const s of stavke) {
@@ -487,25 +416,12 @@ export async function signaliZaNadzor(stavke: StavkaNadzora[]): Promise<Map<stri
       rezultat.set(
         s.id,
         signaliPotvrdeClana({
-          redniUDanu: s.izvor === "CLAN_KOLA" && s.davalac ? redniUDanu(s.davalac.id, s.datum, false) : null,
+          redniUDanu: s.izvor === "CLAN_KOLA" && s.davalac ? redniUDanu(s.davalac.id, s.datum) : null,
           korakLanca: s.izvor === "LANAC" ? s.korak : null,
           telefonom: s.poPozivu,
           premaUvodiocu: s.premaUvodiocu,
         }),
       );
-      continue;
-    }
-    if (s.vrstaPredmeta === "POTVRDA_POSTOJANJA") {
-      const n = s.davalac
-        ? svaPostojanja.filter(
-            (x) =>
-              x.potvrdioId === s.davalac!.id &&
-              x.potvrdjenoAt &&
-              beogradskiDan(x.potvrdjenoAt).getTime() === beogradskiDan(s.datum).getTime() &&
-              x.potvrdjenoAt <= s.datum,
-          ).length
-        : null;
-      rezultat.set(s.id, signaliPotvrdeClana({ redniUDanu: n, korakLanca: null }));
       continue;
     }
 
@@ -539,7 +455,7 @@ export async function signaliZaNadzor(stavke: StavkaNadzora[]): Promise<Map<stri
     rezultat.set(
       s.id,
       signaliPotvrde({
-        redniUDanu: s.davalac ? redniUDanu(s.davalac.id, s.datum, false) : 1,
+        redniUDanu: s.davalac ? redniUDanu(s.davalac.id, s.datum) : 1,
         verifikatorBezPotvrde: s.verifikatorBezPotvrde,
         uvodjenjeSaSpiska: s.vrstaVerifikacije === "UVODJENJE" && s.poPozivu,
         danaOdPotvrde: Math.floor((Date.now() - s.datum.getTime()) / 86_400_000),
@@ -554,10 +470,10 @@ export async function signaliZaNadzor(stavke: StavkaNadzora[]): Promise<Map<stri
 }
 
 /**
- * Broj stavki koje čekaju nadzor (za badge u sidebar-u) — sve tri vrste.
+ * Broj stavki koje čekaju nadzor (za badge u sidebar-u) — obe vrste.
  */
 export async function brojVerifikacijaZaNadzor(nadzornikId: string): Promise<number> {
-  const [veze, potvrde, postojanja] = await Promise.all([
+  const [veze, potvrde] = await Promise.all([
     prisma.verifikacionaVeza.count({
       where: {
         podlezeNadzoru: true,
@@ -577,17 +493,6 @@ export async function brojVerifikacijaZaNadzor(nadzornikId: string): Promise<num
         AND: [nijeOn(nadzornikId), { OR: OTVOREN_ISHOD }],
       },
     }),
-    prisma.potvrdaPostojanjaDeteta.count({
-      where: {
-        podlezeNadzoru: true,
-        potvrdjenoAt: { not: null },
-        ponistenaAt: null,
-        roditeljId: { not: nadzornikId },
-        deteId: { not: nadzornikId },
-        nadzorZapisi: { none: { nadzornikId } },
-        AND: [nijeOn(nadzornikId), { OR: OTVOREN_ISHOD }],
-      },
-    }),
   ]);
-  return veze + potvrde + postojanja;
+  return veze + potvrde;
 }

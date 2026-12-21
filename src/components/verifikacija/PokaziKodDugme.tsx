@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useTranslations } from "next-intl";
-import { klaseDugmeta } from "@/components/ui/Dugme";
+import { klaseDugmeta, type DugmeVelicina } from "@/components/ui/Dugme";
 import Fioka from "@/components/ui/Fioka";
 import MojQrKod from "./MojQrKod";
 
@@ -15,16 +15,18 @@ export default function PokaziKodDugme({
   tekst,
   zaClanaBezPotvrde = false,
   className = "",
+  velicina,
 }: {
   tekst: string;
   zaClanaBezPotvrde?: boolean;
   className?: string;
+  velicina?: DugmeVelicina;
 }) {
   const t = useTranslations("verifikacija");
   const [otvoreno, setOtvoreno] = useState(false);
   return (
     <>
-      <button type="button" onClick={() => setOtvoreno(true)} className={`${klaseDugmeta({ varijanta: "sekundarno" })} ${className}`.trim()}>
+      <button type="button" onClick={() => setOtvoreno(true)} className={`${klaseDugmeta({ varijanta: "sekundarno", velicina })} ${className}`.trim()}>
         {tekst}
       </button>
       {otvoreno && (

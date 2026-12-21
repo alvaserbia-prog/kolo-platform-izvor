@@ -9,7 +9,7 @@ import { odbijPrijavuDobra, odgovorNaGresku } from "@/lib/protokol/pokroviteljst
 // (donacije čl. 29 st. 2: nema fotografije cenovnika, ili podaci ne odgovaraju APR-u).
 export async function POST(req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
   const session = await getServerSession(authOptions);
-  if (!session || !jeAdmin(session.user)) return await greska("Pristup odbijen.", 403);
+  if (!session || !jeAdmin(session.user)) return await greska("Nemaš pristup ovome.", 403);
   const { id } = await params;
   const body = await req.json().catch(() => ({}));
   try {

@@ -13,7 +13,7 @@ import { vazeciParametar } from "@/lib/protokol/operativni-postupak";
 export async function POST(req: NextRequest) {
   const session = await getServerSession(authOptions);
   if (!session || !jeAdmin(session.user))
-    return await greska("Pristup odbijen.", 403);
+    return await greska("Nemaš pristup ovome.", 403);
 
   const body = await req.json().catch(() => ({}));
   const { title, description, poenPoCelini, brojCelina, opisCeline, procenaObima, obrazlozenje, saOdobravanjem, positions, deadline, rokIzvrsenja, kvalifikacioniUslov, kvalifikacioniObrazlozenje } = body;
@@ -71,7 +71,7 @@ export async function POST(req: NextRequest) {
 export async function GET(_req: NextRequest) {
   const session = await getServerSession(authOptions);
   if (!session || !jeAdmin(session.user))
-    return await greska("Pristup odbijen.", 403);
+    return await greska("Nemaš pristup ovome.", 403);
 
   const oglasi = await prisma.doprinosOglas.findMany({
     include: {

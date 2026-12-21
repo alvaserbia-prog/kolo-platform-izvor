@@ -5,10 +5,9 @@
  * statusa ni bilo kog podatka po licu; bliska mesta se pri manjem uvećanju sabiraju
  * u jedan krug (isti poluprečnik grupisanja kao mapa gazdinstava, `grupisi`).
  *
- * 🔴 Dete se ne broji uz punoletne (CLAUDE.md, „Deca"): u zbir ulaze samo
- * punoletni nalozi. Mesto se grupiše istim ključem kao spisak lokacija
- * (`normalizujLokaciju`), a tačka se traži kao i udaljenost na Pijaci
- * (`koordinateZaMesto`: naselje, inače centar opštine).
+ * Mesto se grupiše istim ključem kao spisak lokacija (`normalizujLokaciju`), a tačka
+ * se traži kao i udaljenost na Pijaci (`koordinateZaMesto`: naselje, inače centar
+ * opštine).
  */
 import { koordinateZaMesto } from "./udaljenost";
 import { normalizujLokaciju } from "./lokacija-kljuc";
@@ -16,14 +15,13 @@ import { drzavaMesta } from "./drzava-pravila";
 
 export type MestoNaMapi = { kljuc: string; naziv: string; broj: number; lat: number; lng: number };
 
-export function mestaZaMapu(ljudi: { location: string | null; maloletan?: boolean }[]): {
+export function mestaZaMapu(ljudi: { location: string | null }[]): {
   mesta: MestoNaMapi[];
-  /** Punoletni korisnici čije mesto nije prepoznato u šifarniku (nemaju tačku); mesto van Srbije i BiH se ne broji. */
+  /** Korisnici čije mesto nije prepoznato u šifarniku (nemaju tačku); mesto van Srbije i BiH se ne broji. */
   bezTacke: number;
 } {
   const po = new Map<string, { broj: number; oblici: Map<string, number> }>();
   for (const c of ljudi) {
-    if (c.maloletan) continue;
     const kljuc = normalizujLokaciju(c.location);
     if (!kljuc) continue;
     let e = po.get(kljuc);

@@ -7,11 +7,12 @@ import { prisma } from "@/lib/prisma";
 import { podnesiNovcanuPrijavu, PrijavaPokroviteljstvaGreska } from "@/lib/protokol/pokrovitelj";
 import { dohvatiIpsConfig, pozivNaBrojPrijave, prikazPozivNaBroj } from "@/lib/placanje/ips-qr";
 import { RACUN_FONDACIJE } from "@/lib/placanje/racun-fondacije";
+import { proveriDaJeDeoPoceo } from "@/lib/protokol/pocetak-delova";
 
 // GET /api/pokroviteljstvo/prijava[?upisId=] — sopstvene prijave (po upisu, ako je dat)
 export async function GET(req: NextRequest) {
   const session = await getServerSession(authOptions);
-  if (!session) return await greska("Nije prijavljen.", 401);
+  if (!session) return await greska("Nisi prijavljen. Prijavi se ponovo.", 401);
   const upisId = req.nextUrl.searchParams.get("upisId");
 
   const prijave = await prisma.pokroviteljPrijava.findMany({
@@ -68,7 +69,10 @@ export async function GET(req: NextRequest) {
 // poziv (dokaz stvarnosti čl. 8 st. 1 t. 3). 🔴 Maloletni nalog ne podnosi prijavu (čl. 16 st. 1).
 export async function POST(req: NextRequest) {
   const session = await getServerSession(authOptions);
-  if (!session) return await greska("Nije prijavljen.", 401);
+  if (!session) return await greska("Nisi prijavljen. Prijavi se ponovo.", 401);
+  // Deo koji još nije počeo (Z1): radnju odbija server.
+  const nijePoceo = await proveriDaJeDeoPoceo("DONACIJE");
+  if (nijePoceo) return nijePoceo;
   // Pravilnik čl. 53 st. 4: deo sistema koji licima van Srbije nije otvoren odbija server.
   const zatvoreno = await proveriDeoSistema(session.user.id, "POKROVITELJSTVO");
   if (zatvoreno) return zatvoreno;

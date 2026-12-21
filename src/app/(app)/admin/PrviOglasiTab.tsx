@@ -29,6 +29,7 @@ import Obavestenje from "@/components/ui/Obavestenje";
 import PraznoStanje from "@/components/ui/PraznoStanje";
 import Segmenti from "@/components/ui/Segmenti";
 import { useDijalog } from "@/components/ui/Dijalog";
+import { IZNOS as IZNOS_PRVOG_OGLASA } from "@/lib/doprinos-pravila";
 
 type Prikaz = "cekanje" | "odobreni";
 
@@ -53,13 +54,15 @@ interface Stavka {
 }
 
 const PRIKAZI: [Prikaz, string][] = [
-  ["cekanje", "Na čekanju"],
-  ["odobreni", "Odobreni"],
+  ["cekanje", "po_prikaz_cekanje"],
+  ["odobreni", "po_prikaz_odobreni"],
 ];
 
 export default function PrviOglasiTab({ onDone }: { onDone?: () => void }) {
   const locale = useLocale();
   const ta = useTranslations("admin");
+  // Broj POENA za prvi oglas čita se iz pravila (CLAUDE.md pravilo 10; stavka 377).
+  const iznosPrvog = IZNOS_PRVOG_OGLASA.toLocaleString(intlTag(useLocale()));
   // Pod-prikaz živi u adresi, da „nazad" sa oglasa ili profila
   // vrati na isti spisak.
   const [prikazIzAdrese, setPrikaz] = useStanjeUAdresi("prikaz", "cekanje");
@@ -80,7 +83,7 @@ export default function PrviOglasiTab({ onDone }: { onDone?: () => void }) {
       const res = await fetch(`/api/admin/prvi-oglasi?prikaz=${prikaz}`);
       const data = await res.json().catch(() => ({}));
       if (!res.ok) {
-        setGreska(data.error ?? "Greška pri učitavanju.");
+        setGreska(data.error ?? ta("po_greska_ucitavanje"));
         return;
       }
       setStavke(data.stavke ?? []);
@@ -96,13 +99,13 @@ export default function PrviOglasiTab({ onDone }: { onDone?: () => void }) {
   }, [ucitaj]);
 
   async function odobri(id: string) {
-    if (!(await potvrdi({ poruka: "Odobriti doprinos od 1.000 POEN za ovaj oglas? POEN ulazi u opticaj.", dugme: "Odobri 1.000 POEN" }))) return;
+    if (!(await potvrdi({ poruka: ta("po_odobri_potvrda", { iznos: iznosPrvog }), dugme: ta("po_odobri", { iznos: iznosPrvog }) }))) return;
     setRadiId(id);
     setGreska("");
     try {
       const res = await fetch(`/api/admin/prvi-oglasi/${id}/odobri`, { method: "POST" });
       const data = await res.json().catch(() => ({}));
-      if (!res.ok) setGreska(data.error ?? "Greška pri odobravanju.");
+      if (!res.ok) setGreska(data.error ?? ta("po_greska_odobravanje"));
       else {
         await ucitaj();
         onDone?.();
@@ -132,7 +135,7 @@ export default function PrviOglasiTab({ onDone }: { onDone?: () => void }) {
 
   async function odbij(id: string) {
     if (!razlog.trim()) {
-      setGreska("Razlog je obavezan — šalje se korisniku.");
+      setGreska(ta("po_razlog_obavezan"));
       return;
     }
     setRadiId(id);
@@ -145,7 +148,7 @@ export default function PrviOglasiTab({ onDone }: { onDone?: () => void }) {
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok) {
-        setGreska(data.error ?? "Greška pri odbijanju.");
+        setGreska(data.error ?? ta("po_greska_odbijanje"));
         return;
       }
       setOdbijaId(null);
@@ -163,20 +166,16 @@ export default function PrviOglasiTab({ onDone }: { onDone?: () => void }) {
       {/* Registar 2026-10, P3-M1: odobrenje proverava i zabranjena dobra (Uslovi čl. 19 st. 2). */}
       <p className="text-xs text-kolo-muted">{ta("zabranjeno_dobro_podsetnik")}</p>
       <Obavestenje vrsta="info">
-        Prvi oglas članova <strong>bez potvrde</strong>. Oglas je već na Pijaci — ovde se odlučuje
-        samo o doprinosu od 1.000 POEN (Pravilnik čl. 38). Odobrenjem POEN ulazi u opticaj, a
-        opticaj okida osnivački korak, pa se odobrava oglas koji je stvarna ponuda. Odbijanje ne
-        uklanja oglas; korisnik dobija razlog i može da objavi bolji oglas. Potvrđenim članovima
-        doprinos se evidentira sam, pri objavi, i ovde se ne pojavljuje.
+        {ta.rich("po_uvod", { iznos: iznosPrvog, b: (c) => <strong>{c}</strong> })}
       </Obavestenje>
 
       <Segmenti
-        oznaka={PRIKAZI.map(([, labela]) => labela).join(" / ")}
+        oznaka={PRIKAZI.map(([, labela]) => ta(labela)).join(" / ")}
         vrednost={prikaz}
         onPromena={setPrikaz}
         opcije={PRIKAZI.map(([kljuc, labela]) => ({
           vrednost: kljuc,
-          oznaka: `${labela}${kljuc === "cekanje" && ukupnoNaCekanju > 0 ? ` (${ukupnoNaCekanju})` : ""}`,
+          oznaka: `${ta(labela)}${kljuc === "cekanje" && ukupnoNaCekanju > 0 ? ` (${ukupnoNaCekanju})` : ""}`,
         }))}
       />
 
@@ -185,10 +184,10 @@ export default function PrviOglasiTab({ onDone }: { onDone?: () => void }) {
       )}
 
       {ucitava ? (
-        <div className="text-sm text-kolo-muted py-8 text-center">Učitavanje…</div>
+        <div className="text-sm text-kolo-muted py-8 text-center">{ta("po_ucitavanje")}</div>
       ) : stavke.length === 0 ? (
         <PraznoStanje
-          naslov={prikaz === "cekanje" ? "Nema oglasa koji čekaju odobrenje." : "Još nema odobrenih doprinosa."}
+          naslov={prikaz === "cekanje" ? ta("po_nema_cekanje") : ta("po_nema_odobrenih")}
         />
       ) : (
         <div className="space-y-3">
@@ -211,7 +210,7 @@ export default function PrviOglasiTab({ onDone }: { onDone?: () => void }) {
                   </Link>
                 ) : (
                   <div className="shrink-0 w-24 h-24 rounded-lg bg-kolo-bg flex items-center justify-center text-xs text-kolo-muted text-center px-1">
-                    bez slike
+                    {ta("po_bez_slike")}
                   </div>
                 )}
 
@@ -226,7 +225,7 @@ export default function PrviOglasiTab({ onDone }: { onDone?: () => void }) {
                           {s.oglas.title}
                         </Link>
                       ) : (
-                        <span className="text-sm font-semibold text-kolo-muted">Oglas je obrisan</span>
+                        <span className="text-sm font-semibold text-kolo-muted">{ta("po_obrisan")}</span>
                       )}
                       <div className="text-xs text-kolo-muted mt-0.5">
                         <Link href={profilHref(s.korisnik)} className="hover:underline">
@@ -251,15 +250,14 @@ export default function PrviOglasiTab({ onDone }: { onDone?: () => void }) {
 
                   {s.oglas?.status === "UKLONJEN" && (
                     <Obavestenje vrsta="upozorenje">
-                      Oglas je uklonjen sa Pijace — doprinos se po pravilu ne odobrava.
+                      {ta("po_uklonjen")}
                     </Obavestenje>
                   )}
 
                   {prikaz === "odobreni" ? (
                     <div className="text-xs text-kolo-muted">
-                      Evidentirano{" "}
-                      {s.evidentiranAt ? new Date(s.evidentiranAt).toLocaleString(intlTag(locale)) : "—"}
-                      {s.okidac ? ` · okidač: ${s.okidac}` : ""}
+                      {ta("po_evidentirano", { vreme: s.evidentiranAt ? new Date(s.evidentiranAt).toLocaleString(intlTag(locale)) : "—" })}
+                      {s.okidac ? ` · ${ta("po_okidac", { okidac: s.okidac })}` : ""}
                     </div>
                   ) : odbijaId === s.id ? (
                     <div className="space-y-2">
@@ -267,8 +265,8 @@ export default function PrviOglasiTab({ onDone }: { onDone?: () => void }) {
                         value={razlog}
                         onChange={(e) => setRazlog(e.target.value)}
                         rows={2}
-                        placeholder="Razlog odbijanja — ide korisniku…"
-                        aria-label="Razlog odbijanja — ide korisniku…"
+                        placeholder={ta("po_razlog_placeholder")}
+                        aria-label={ta("po_razlog_placeholder")}
                         className={KLASE_UNOSA}
                       />
                       <div className="flex gap-2">
@@ -277,7 +275,7 @@ export default function PrviOglasiTab({ onDone }: { onDone?: () => void }) {
                           disabled={radiId === s.id}
                           className={klaseDugmeta({ varijanta: "opasno", velicina: "sm" })}
                         >
-                          {radiId === s.id ? "Šaljem…" : "Potvrdi odbijanje"}
+                          {radiId === s.id ? ta("po_saljem") : ta("po_potvrdi_odbijanje")}
                         </button>
                         <button
                           onClick={() => {
@@ -286,7 +284,7 @@ export default function PrviOglasiTab({ onDone }: { onDone?: () => void }) {
                           }}
                           className={klaseDugmeta({ varijanta: "sekundarno", velicina: "sm" })}
                         >
-                          Odustani
+                          {ta("po_odustani")}
                         </button>
                       </div>
                     </div>
@@ -297,7 +295,7 @@ export default function PrviOglasiTab({ onDone }: { onDone?: () => void }) {
                         disabled={radiId === s.id}
                         className={klaseDugmeta({ varijanta: "primarno", velicina: "sm" })}
                       >
-                        {radiId === s.id ? "Evidentiram…" : "Odobri 1.000 POEN"}
+                        {radiId === s.id ? ta("po_zapisujem") : ta("po_odobri", { iznos: iznosPrvog })}
                       </button>
                       <button
                         onClick={() => {
@@ -307,7 +305,7 @@ export default function PrviOglasiTab({ onDone }: { onDone?: () => void }) {
                         }}
                         className={klaseDugmeta({ varijanta: "sekundarno", velicina: "sm" })}
                       >
-                        Odbij
+                        {ta("po_odbij")}
                       </button>
                       {s.oglas && (
                         <button
@@ -323,7 +321,7 @@ export default function PrviOglasiTab({ onDone }: { onDone?: () => void }) {
                           href={izAdmina(`/pijaca/${s.oglas.id}`)}
                           className={klaseDugmeta({ varijanta: "sekundarno", velicina: "sm" })}
                         >
-                          Otvori oglas →
+                          {ta("po_otvori_oglas")} →
                         </Link>
                       )}
                     </div>

@@ -51,9 +51,9 @@ export async function posaljiKodZaPotpisNovca(id: string, userId: string) {
     },
   });
   if (!p) throw new PotpisGreska("Prijava nije pronađena.", 404);
-  if (p.podnosilacId !== userId) throw new PotpisGreska("Nije vaša prijava.", 403);
+  if (p.podnosilacId !== userId) throw new PotpisGreska("Nije tvoja prijava.", 403);
   if (p.status !== "CEKA_POTPIS") throw new PotpisGreska("Prijava nije u stanju čekanja potpisa.", 409);
-  if (!p.podnosilac.email) throw new PotpisGreska("Nalog nema adresu elektronske pošte na koju bi kod stigao.", 409);
+  if (!p.podnosilac.email) throw new PotpisGreska("Nalog nema imejl na koji bi kod stigao.", 409);
   const sada = new Date();
   if (p.potpisKodPoslatAt && sada.getTime() - p.potpisKodPoslatAt.getTime() < POTPIS_KOD_RAZMAK_SEKUNDI * 1000)
     throw new PotpisGreska("Kod je upravo poslat. Novi kod možeš zatražiti za minut.", 429);
@@ -100,14 +100,13 @@ export async function potpisiPrijavuNovca(
     select: {
       podnosilacId: true, status: true, ugovorTekst: true,
       potpisKodHash: true, potpisKodIstice: true, potpisKodPokusaja: true,
-      podnosilac: { select: { email: true, jezik: true, pseudonim: true, maloletan: true } },
+      podnosilac: { select: { email: true, jezik: true, pseudonim: true } },
       upis: { select: { kontaktEmail: true } },
     },
   });
   if (!p) throw new PotpisGreska("Prijava nije pronađena.", 404);
-  if (p.podnosilacId !== userId) throw new PotpisGreska("Nije vaša prijava.", 403);
+  if (p.podnosilacId !== userId) throw new PotpisGreska("Nije tvoja prijava.", 403);
   if (p.status !== "CEKA_POTPIS") throw new PotpisGreska("Prijava nije u stanju čekanja potpisa.", 409);
-  if (p.podnosilac.maloletan) throw new PotpisGreska("Ugovor ne može potpisati ovaj nalog.", 403);
 
   const sada = new Date();
   const smeKod = kodSmeDaSeProveri({ hash: p.potpisKodHash, istice: p.potpisKodIstice, pokusaja: p.potpisKodPokusaja }, sada);

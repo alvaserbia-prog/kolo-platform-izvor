@@ -645,9 +645,14 @@ model User {
   odgovoriNaZelje                  OdgovorNaZelju[]               @relation("ZeljaOdgovorio")
   // Tim Kola (operativni čl. 26–31, set 5.2.4)
   timVolonter                      TimVolonter[]                  @relation("TimVolonter")
+  timPrijava                       TimPrijava?                    @relation("TimPrijava")
   timTerminiNapravljeni            TimTermin[]                    @relation("TimTerminAutor")
   timPrijave                       TimPrijavaTermina[]            @relation("TimPrijava")
   timDolasciZabelezeni             TimPrijavaTermina[]            @relation("TimPrijavaBelezio")
+  // Pozivnica (dokaz stvarnosti čl. 15 st. 4, stavke 444–468): zapis gde je nalog pozvani,
+  // odnosno pozivalac.
+  pozivnicaPrimljena               Pozivnica?                     @relation("PozivnicaPozvani")
+  pozivniceDate                    Pozivnica[]                    @relation("PozivnicaPozivalac")
   memberHash                       String                         @unique
   location                         String?
   telefon                          String?
@@ -655,9 +660,14 @@ model User {
   /// i broj telefona se na profilu menjaju, ali ne brišu: porede se sa drugim
   /// nalozima radi sprečavanja višestrukih naloga, a brišu se gašenjem naloga.
   telefonZaPozivAt                 DateTime?
+  /// Lični kod linka pozivnice (jedan po nalogu, ne ističe; pravi se pri prvom prikazu).
+  pozivnicaKod                     String?                        @unique
+  /// Pozivnica ovog naloga je prestala da važi (pozivalac je rekao „Ne poznajem" ili više
+  /// nije u Kolu). Samo trenutak, bez pozivaoca; briše se kad čovek zatvori obaveštenje.
+  pozivnicaNevaziAt                DateTime?
   poverljivostPozivaAt             DateTime? // izjava o poverljivosti pre prvog otvaranja poziva (dokaz stvarnosti čl. 10 st. 3, S2-M1); samo trenutak
   avatar                           String?
-  // Izabrani jezik korisnika (next-intl locale): "sr" | "sr-Cyrl" | "en" | "hu".
+  // Izabrani jezik korisnika (next-intl locale): "sr" | "sr-Cyrl" | "en" | "ru" | "hr" | "hu" | "bs" | "sk".
   // Koristi se za jezik notifikacija/email-ova i podrazumevani prikaz po prijavi.
   jezik                            String                         @default("sr")
   // Email obaveštenja o događajima koji traže pažnju (verifikacija, odluke o
@@ -1194,7 +1204,8 @@ model UserPodaci {
   prikaziTelefon      Boolean @default(false)
   prikaziBilans       Boolean @default(true)
   prikaziZrno         Boolean @default(true)
-  /// Ne čita se: rang donacija se na profilu prikazuje uvek, bez prekidača (odluka vlasnika 10.12.2026).
+  /// Ne čita se: nivoa ni ranga donacija više nema, ni na profilu (odluka vlasnika 18.12.2026).
+  /// Kolona ostaje zbog zatečenih redova.
   prikaziRangDonacija Boolean @default(true)
   prikaziOglase       Boolean @default(true)
 }
@@ -1857,7 +1868,7 @@ model OglasPrijava {
   userId              String
   user                User                 @relation("OglasPrijave", fields: [userId], references: [id])
   planIzvrsenja       String? // plan izvršenja (čl. 10) — obavezan uz svaku prijavu
-  // Izjava izvršioca o pravnoj prirodi operativnog doprinosa (čl. 10 st. 1 t. 3).
+  // Izjava izvršioca uz prijavu (operativni čl. 10 st. 1 t. 3); briše se pri prestanku statusa (Politika čl. 30 st. 5).
   // Tekst se SNIMA i posle toga se ne menja — dokument mora da govori ono što je
   // govorio u trenutku prijave. Zatečene prijave ostaju bez izjave (null): za njih
   // izjava nije ni data, a retroaktivno „data" izjava bila bi netačan dokument.
@@ -2187,6 +2198,8 @@ model DonationRecord {
   user            User           @relation(fields: [userId], references: [id])
   amountRSD       Decimal        @db.Decimal(12, 2)
   cumulativeRSD   Decimal        @db.Decimal(12, 2)
+  /// Nivo donacije, samo kod zatečenih zapisa. Od 18.12.2026 (odluka vlasnika „donacije 1:1“)
+  /// nivoa nema i nov zapis nosi 0 (`BEZ_NIVOA`); kod kolonu ne čita.
   level           Int
   poenEmitted     Int
   status          DonationStatus @default(PENDING)
@@ -2244,8 +2257,8 @@ model DonationRecord {
   // Null = istorijska donacija (pre uvodjenja pravila).
   uplatilac String?
 
-  // Uplata sa racuna otvorenog u inostranstvu (cl. 13b t. 4) — evidentira se
-  // pošto UO utvrdi identitet donatora i osnov uplate. Oznaka sluzi izvestavanju.
+  // Uplata sa racuna otvorenog u inostranstvu. Od 19.12.2026 se ne upisuje (Registar br. 5):
+  // kolona ostaje zbog zatecenih zapisa, nov zapis nosi false.
   straniPriliv Boolean @default(false)
 
   // Normalizovan ključ uplatioca (mera C-1 uz R-01) — mala slova, bez dijakritike,
@@ -2381,6 +2394,7 @@ model Pokrovitelj {
   /// pokrovitelja (čl. 26 st. 3). Moderacija ga samo uklanja, nikad ne menja.
   logoUrl        String?
   rsdKumulativ   Decimal                   @default(0) @db.Decimal(12, 2)
+  /// Ne upisuje se i ne čita od 18.12.2026 (nivoa pokrovitelja nema); ostaje zbog zatečenih redova.
   trenutniNivo   Int                       @default(0)
   /// Upis u evidenciju pokrovitelja (donacije čl. 16) — odatle se čitaju naziv i
   /// logotip za rang-listu. Zatečeni redovi su povezani migracijom po PIB-u.
@@ -2478,9 +2492,8 @@ model PokroviteljPrijava {
 // ne stiče svojinu ni državinu dobara; vaučer glasi na tačno određeno dobro odnosno
 // uslugu, NE na iznos (donacije čl. 27, 29).
 //
-// 🔴 Vrednost ugovora NE ulazi u `Pokrovitelj.rsdKumulativ` i ne utiče na nivo ni na
-// rang-listu (donacije čl. 33 st. 3, čl. 25 st. 1). Zato ovaj model ne pravi red `Pokrovitelj`
-// — samo čita kumulativ novčanog doprinosa po PIB-u, odnosno BPG-u gazdinstva, ako ga ima.
+// 🔴 Vrednost ugovora NE ulazi u `Pokrovitelj.rsdKumulativ` ni u novčani deo rang-liste
+// (donacije čl. 33 st. 3, čl. 25 st. 1). Zato ovaj model ne pravi red `Pokrovitelj`.
 model UgovorDobra {
   id                        String                 @id @default(uuid())
   /// Upis iz koga je prijava podneta (donacije čl. 18 st. 3, čl. 28 st. 1). Podaci o
@@ -2583,8 +2596,9 @@ model UgovorDobra {
   ugovorTekst               String?
   potpisanoAt               DateTime?
   vaziDo                    DateTime?
-  /// Snimci pri potpisu: koeficijent iz NOVČANOG kumulativa (čl. 33 st. 2) i broj
-  /// evidentiranih POEN-a. Otpis po neizvršenju čita ove snimke, ne računa ponovo.
+  /// Snimci pri potpisu: koeficijent (1,00, a za hranu koeficijent hrane; donacije čl. 22
+  /// st. 2 i 4, čl. 33 st. 2) i broj evidentiranih POEN-a. Zatečeni ugovori mogu nositi
+  /// koeficijent iz ranijeg pravila. Otpis po neizvršenju čita ove snimke, ne računa ponovo.
   koeficijent               Decimal?               @db.Decimal(4, 2)
   poenEvidentirano          Int?
   emisijaTxId               String?
@@ -3126,6 +3140,7 @@ model PokroviteljBonusEmisija {
   pokrovitelj   Pokrovitelj @relation(fields: [pokroviteljId], references: [id])
   vlasnikId     String
   vlasnik       User        @relation("PrimalacBonusa", fields: [vlasnikId], references: [id])
+  /// Nivo pokrovitelja, samo kod zatečenih redova; od 18.12.2026 nov red nosi 0 (`BEZ_NIVOA`).
   nivo          Int
   bonusPoen     Int
   transactionId String?
@@ -3703,6 +3718,26 @@ model PotvrdaClana {
 /// `BROJ_OTVOREN_MINUTA`. Red se BRIŠE pri verifikaciji korisnika, povlačenjem i
 /// gašenjem naloga. `otvorioId` i `otvorenDo` nose samo TEKUĆE otvaranje; trajan
 /// zapis o tome ko je otvorio podatke je `ZapisOtvaranjaPoziva`.
+/// Pozivnica (dokaz stvarnosti čl. 15 st. 4; Politika čl. 15 st. 2; stavke 444–468).
+/// Jedan zapis po pozvanom: ko ga poziva, kad je nalog otvoren preko linka i kad je
+/// pozvani rekao „Poznajemo se". Briše se kad pozvani uđe u Kolo, kad je ukloni bilo ko
+/// od njih dvoje i kad jedan od naloga prestane ili pozivalac izađe iz Kola.
+/// 🔴 Upis u lanac ide samo kroz `izvrsiVerifikacijuPozivnicom` (isti servis kao kod).
+model Pozivnica {
+  id            String    @id @default(uuid())
+  pozvaniId     String    @unique
+  pozvani       User      @relation("PozivnicaPozvani", fields: [pozvaniId], references: [id], onDelete: Cascade)
+  pozivalacId   String
+  pozivalac     User      @relation("PozivnicaPozivalac", fields: [pozivalacId], references: [id], onDelete: Cascade)
+  otvorenaAt    DateTime  @default(now())
+  /// Pristanak pozvanog (dokaz stvarnosti čl. 15 st. 4): tek tada ga pozivalac vidi.
+  poznajemoSeAt DateTime?
+  /// Jedan podsetnik pozivaocu posle tri dana (stavka 452).
+  podsetnikAt   DateTime?
+
+  @@index([pozivalacId])
+}
+
 model ZahtevZaRazgovor {
   id             String      @id @default(uuid())
   userId         String      @unique
@@ -5103,4 +5138,21 @@ model TimPrijavaTermina {
 
   @@unique([terminId, userId])
   @@index([userId, status])
+}
+
+/// Prijava za Tim Kola (operativni čl. 28 st. 6; Politika čl. 30 st. 6; radnja br. 30; set 5.3.7).
+/// Ime, telefon, mesto i odgovori na tri pitanja; vide ih samo administratorski tim i
+/// koordinator odseka. 🔴 Red se BRIŠE kad čovek povuče prijavu, kad je Fondacija ne prihvati
+/// i kad prestane da volontira — ništa se ne zadržava (Politika čl. 30 st. 6).
+model TimPrijava {
+  id         String   @id @default(uuid())
+  userId     String   @unique
+  user       User     @relation("TimPrijava", fields: [userId], references: [id], onDelete: Cascade)
+  imePrezime String
+  telefon    String
+  mesto      String
+  cimeSeBavi String
+  doprinos   String
+  zasto      String
+  createdAt  DateTime @default(now())
 }

@@ -21,7 +21,7 @@ export async function GET() {
 
   const user = await prisma.user.findUnique({
     where: { id: session.user.id },
-    select: { tipKorisnika: true, maloletan: true, jeOsnivac: true, verified: true, indeksStvarnosti: true, potvrdjenAt: true },
+    select: { tipKorisnika: true, jeOsnivac: true, verified: true, indeksStvarnosti: true, potvrdjenAt: true },
   });
   if (!user || !mozeNadzor(user)) {
     return await greska("Nemaš ovlašćenje za nadzor (čl. 23 Pravilnika o dokazu stvarnosti).", 403);

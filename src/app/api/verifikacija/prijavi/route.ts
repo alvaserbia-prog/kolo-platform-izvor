@@ -21,7 +21,7 @@ const MAX_RAZLOG = 500;
 
 export async function POST(req: NextRequest) {
   const session = await getServerSession(authOptions);
-  if (!session) return await greska("Nije prijavljen.", 401);
+  if (!session) return await greska("Nisi prijavljen. Prijavi se ponovo.", 401);
 
   const rl = await rateLimitDeljen(`prijava-verifikacije:${session.user.id}`, 5, 60 * 60_000);
   if (!rl.ok) {

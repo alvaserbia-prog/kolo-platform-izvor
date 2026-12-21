@@ -3,19 +3,15 @@ import { greska } from "@/lib/greska-api";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
-import { nivoZaKumulativ, tabelaZaPrikaz } from "@/lib/protokol/donacija";
 import { dohvatiIpsConfig, jePozivDonacije, prikazPozivNaBroj } from "@/lib/placanje/ips-qr";
-import { smeNijePrimljenoOd } from "@/lib/potvrda-uplate-pravila";
 
 export async function GET() {
   const session = await getServerSession(authOptions);
-  if (!session) return await greska("Nije prijavljen.", 401);
+  if (!session) return await greska("Nisi prijavljen. Prijavi se ponovo.", 401);
   // Donirati sme i korisnik (donacije čl. 3 st. 1). Lista TUĐIH donacija (čl. 11; Uslovi
   // čl. 16 st. 5; Pravilnik čl. 56 st. 2) ide korisniku i verifikovanom učesniku
   // ISTO: ime i prezime donatora javne donacije, iznos i datum — BEZ pseudonima.
-  // 🔴 Dete listu ne dobija (dečji prostor nije javan; tabela dozvola br. 9).
   // Sopstvene donacije vidi svako — to je njegov podatak.
-  const dete = session.user.maloletan === true;
 
   const user = await prisma.user.findUnique({
     where: { id: session.user.id },
@@ -27,7 +23,6 @@ export async function GET() {
           id: true,
           amountRSD: true,
           cumulativeRSD: true,
-          level: true,
           poenEmitted: true,
           status: true,
           javno: true,
@@ -50,11 +45,11 @@ export async function GET() {
 
   if (!user) return await greska("Korisnik nije pronađen.", 404);
 
-  // Rang/nivo se računa samo iz javnih donacija (anonimne ne nose POEN).
+  // Zbir javnih donacija (anonimne ne nose POEN). Nivoa donacija više nema (odluka
+  // vlasnika 18.12.2026): za svaki dinar jedan POEN, pa se ni nivo ni koeficijent ne šalju.
   const totalRSD = user.donations
     .filter((d) => d.status === "CONFIRMED" && d.javno)
     .reduce((s, d) => s + Number(d.amountRSD), 0);
-  const { nivo, kurs } = nivoZaKumulativ(totalRSD);
 
   // ── Lista donacija ──────────────────────────────────────────────────────────
   //
@@ -77,7 +72,7 @@ export async function GET() {
   // naloga ga briše. Donacija kojoj je ime povučeno OSTAJE u listi — iznosom i
   // datumom — jer je upis POEN-a i dalje pripisan nalogu. Ispadanje iz liste bi
   // menjalo zbir koji lista pokazuje.
-  const javneDonacije = dete ? [] : await prisma.donationRecord.findMany({
+  const javneDonacije = await prisma.donationRecord.findMany({
         where: {
           status: "CONFIRMED",
           // Anonimne prolaze; ime im je null i ne prikazuje se.
@@ -89,7 +84,7 @@ export async function GET() {
         },
         orderBy: [{ confirmedAt: "desc" }, { createdAt: "desc" }],
         take: 50,
-        // 🔴 Bez broja POEN-a i bez nivoa (odluka vlasnika 25.10.2026): iznos u
+        // 🔴 Bez broja POEN-a (odluka vlasnika 25.10.2026): iznos u
         // dinarima i broj POEN-a u istom redu daju odnos deljenjem (R-01) — isto
         // zbog čega ugovor o donaciji ne nosi broj POEN-a. Donator svoj broj vidi
         // u sopstvenoj evidenciji. Brana: `koncentracija-izvor.test.ts`.
@@ -110,15 +105,12 @@ export async function GET() {
   const ipsCfg = dohvatiIpsConfig();
 
   return NextResponse.json({
-    trenutniNivo: nivo,
-    trenutniKurs: kurs,
     kumulativRSD: totalRSD,
     racun: ipsCfg?.racun ?? null,
     donacije: user.donations.map((d) => ({
       id: d.id,
       amountRSD: Number(d.amountRSD),
       cumulativeRSD: Number(d.cumulativeRSD),
-      level: d.level,
       poenEmitted: d.poenEmitted,
       status: d.status,
       javno: d.javno,
@@ -136,14 +128,9 @@ export async function GET() {
       potvrdaPoslata: d.potvrdaPoslataAt !== null,
       // Najavu bez potvrde donator sme da otkaže (set 5.3.0); najava ne ističe.
       smeOtkazati: d.status === "PENDING" && d.potvrdaPoslataAt === null,
-      // Za najavu uz potvrdu: od kada Fondacija sme da utvrdi da donacija nije primljena
-      // (tri radna dana, donacije čl. 6 st. 6) — samo radi objašnjenja na ekranu.
-      nijePrimljenoOd:
-        d.status === "PENDING" && d.potvrdaPoslataAt ? smeNijePrimljenoOd(d.potvrdaPoslataAt).toISOString() : null,
     })),
     // Nepotvrđenom članu lista ne stiže prazna nego ZAKLJUČANA — prazan spisak bi
     // rekao da donacija nema, što nije isto.
-    listaZakljucana: dete,
     listaDonacija: javneDonacije.map((d) => ({
       id: d.id,
       // Ime, iznos i datum — isto korisniku i verifikovanom (čl. 11 st. 1).
@@ -156,8 +143,5 @@ export async function GET() {
       amountRSD: Number(d.amountRSD),
       createdAt: (d.confirmedAt ?? d.createdAt).toISOString(),
     })),
-    // Tabela staje na nivou 11 (čl. 8 st. 3) — šalju se svi redovi do
-    // `NAJVISI_NIVO`.
-    rangTabela: tabelaZaPrikaz(),
   });
 }

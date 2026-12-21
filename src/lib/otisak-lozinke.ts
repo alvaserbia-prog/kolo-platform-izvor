@@ -3,8 +3,8 @@ import { createHash } from "crypto";
 /**
  * Otisak heša lozinke koji sesija nosi u JWT-u (`token.lozinkaOtisak`).
  *
- * Svaka promena lozinke (promena na profilu, reset preko mejla, roditelj menja
- * lozinku deteta, brisanje lozinke pri Google povezivanju) menja heš, pa i
+ * Svaka promena lozinke (promena na profilu, reset preko mejla, brisanje lozinke
+ * pri Google povezivanju) menja heš, pa i
  * otisak. `jwt` callback pri osvežavanju iz baze poredi otisak iz tokena sa
  * trenutnim i gasi sesiju koja ga ne nosi — tako promena lozinke odjavljuje
  * svaki drugi uređaj, a ukraden kolačić prestaje da važi.

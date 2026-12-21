@@ -63,30 +63,14 @@ function PorukeContent() {
 
   const [konverzacije, setKonverzacije] = useState<Konverzacija[]>([]);
   const [verified, setVerified] = useState(true);
-  /**
-   * Maloletni nalog. Njemu se NE prikazuje rečenica o „redovnim članovima":
-   * ona je za dete neistinita na svakoj reči — ono nije „nov član" koji čeka
-   * potvrdu (u lanac potvrda ne ulazi, deca čl. 29 st. 2), sme da piše svakom svom
-   * prijatelju, a punoletni članovi mu se po pravilu i ne javljaju jer je
-   * roditeljski prekidač podrazumevano isključen. Umesto toga dobija spisak
-   * svojih prijatelja kao dugmad — što je i najbolji mogući sadržaj tog mesta.
-   */
-  const [maloletan, setMaloletan] = useState(false);
   /** Punoletan, niko ga nije uveo u Kolo: pretrage nema, razgovor kreće sa oglasa. */
-  const korisnik = !verified && !maloletan;
-  const [prijatelji, setPrijatelji] = useState<{ korisnikId: string; pseudonim: string }[]>([]);
+  const korisnik = !verified;
   const [poruke, setPoruke] = useState<Poruka[]>([]);
   const [drugiPseudonim, setDrugiPseudonim] = useState("");
   const [drugiId, setDrugiId] = useState("");
   const [drugiAvatar, setDrugiAvatar] = useState<string | null>(null);
   // Oglas povodom kog je razgovor otvoren, a poruka još nije napisana.
   const [povod, setPovod] = useState<{ id: string; naslov: string; imaSliku: boolean } | null>(null);
-  // Pravilnik o učešću dece čl. 19 st. 3: sa druge strane je dete, a razgovor čita njegov
-  // roditelj. Natpis je i odvraćanje i poštenje — ko piše detetu, treba da zna
-  // pred kim piše. Server ga postavlja samo punoletnom sagovorniku.
-  const [roditeljCita, setRoditeljCita] = useState(false);
-  /** Razgovor ugašen raskidom prijateljstva (deca čl. 34) — polje za pisanje otpada. */
-  const [razgovorZatvoren, setRazgovorZatvoren] = useState(false);
   const [mojAvatar, setMojAvatar] = useState<string | null>(null);
   const [mojPseudonim, setMojPseudonim] = useState("");
   const [mobilniPrikaz, setMobilniPrikaz] = useState<"lista" | "chat">("lista");
@@ -113,21 +97,8 @@ function PorukeContent() {
       // inače bi se cela lista konverzacija re-renderovala svakih 5s bez razloga.
       setKonverzacije((prev) => (istiKonv(prev, nove) ? prev : nove));
       if (typeof data.verified === "boolean") setVerified(data.verified);
-      if (typeof data.maloletan === "boolean") setMaloletan(data.maloletan);
     }
   }, []);
-
-  useEffect(() => {
-    if (!maloletan) return;
-    void (async () => {
-      try {
-        const res = await fetch("/api/deca/prijatelji", { cache: "no-store" });
-        if (res.ok) setPrijatelji((await res.json()).prijatelji ?? []);
-      } catch {
-        /* tiho — spisak je prečica, razgovori rade i bez njega */
-      }
-    })();
-  }, [maloletan]);
 
   const ucitajPoruke = useCallback(async (konvId: string) => {
     const res = await fetch(`/api/poruke/${konvId}`);
@@ -142,8 +113,6 @@ function PorukeContent() {
     setDrugiAvatar(data.drugiUser?.avatar ?? null);
     setMojAvatar(data.mojAvatar ?? null);
     setPovod(data.povod ?? null);
-    setRoditeljCita(Boolean(data.roditeljCita));
-    setRazgovorZatvoren(Boolean(data.razgovorZatvoren));
     setMojPseudonim(data.mojPseudonim ?? "");
     // GET je upravo označio primljene poruke pročitanim — osveži badge u zaglavlju.
     window.dispatchEvent(new Event("poruke-procitane"));
@@ -329,28 +298,7 @@ function PorukeContent() {
         </div>
 
         {/* Nova konverzacija — pretraga (samo verifikovani mogu da iniciraju) */}
-        {maloletan ? (
-          <div className="px-3 py-3 border-b border-kolo-border">
-            <p className="text-sm font-semibold text-kolo-text">{t("dete_prijatelji_naslov")}</p>
-            {prijatelji.length === 0 ? (
-              <p className="mt-1 text-sm text-kolo-muted">{t("dete_prijatelji_prazno")}</p>
-            ) : (
-              <ul className="mt-2 flex flex-wrap gap-2">
-                {prijatelji.map((p) => (
-                  <li key={p.korisnikId}>
-                    <button
-                      type="button"
-                      onClick={() => otvoriKonverzaciju(p.korisnikId)}
-                      className="meta-dete rounded-full bg-deca-slezova-600 px-4 text-sm font-bold text-white transition hover:opacity-90"
-                    >
-                      {p.pseudonim}
-                    </button>
-                  </li>
-                ))}
-              </ul>
-            )}
-          </div>
-        ) : !verified ? (
+        {!verified ? (
           <div className="px-3 py-2 border-b border-kolo-border">
             <p className="text-xs text-kolo-muted leading-relaxed">
               {t("neverifikovan_info")}
@@ -411,7 +359,7 @@ function PorukeContent() {
                   }
                 />
               ) : (
-                <PraznoStanje naslov={<span className="whitespace-pre-line">{t(maloletan ? "nema_konverzacija_dete" : "nema_konverzacija")}</span>} />
+                <PraznoStanje naslov={<span className="whitespace-pre-line">{t("nema_konverzacija")}</span>} />
               )}
             </div>
           ) : (
@@ -483,11 +431,6 @@ function PorukeContent() {
             <div className="px-4 py-3 border-t border-kolo-border">
               {/* Povodom čega je razgovor otvoren. Stoji dok se ne napiše prva
                   poruka — tada prelazi na nju, kao kartica iznad teksta. */}
-              {roditeljCita && (
-                <p className="mb-2 rounded-kontrola border-l-4 border-kolo-gold-400 bg-kolo-bg px-3 py-2 text-xs text-kolo-text">
-                  {t("roditelj_cita")}
-                </p>
-              )}
               {povod && (
                 <a
                   href={`/pijaca/${povod.id}`}
@@ -502,14 +445,6 @@ function PorukeContent() {
                   <span className="text-xs font-semibold text-kolo-green-700 underline truncate">{povod.naslov}</span>
                 </a>
               )}
-              {/* Raskid gasi razgovor. Poruke ostaju — trag deteta se ne briše —
-                  ali se polje za pisanje ne prikazuje, umesto da dete piše u
-                  prazno i dobije grešku tek na „Pošalji". */}
-              {razgovorZatvoren ? (
-                <p className="rounded-kontrola bg-kolo-bg px-4 py-3 text-sm text-kolo-muted">
-                  {t("razgovor_zatvoren")}
-                </p>
-              ) : (
               <>
               {greskaSlanja && <Obavestenje vrsta="greska" className="mb-2">{greskaSlanja}</Obavestenje>}
               <form onSubmit={posalji} className="flex items-end gap-2">
@@ -534,7 +469,6 @@ function PorukeContent() {
                 </button>
               </form>
               </>
-              )}
             </div>
           </>
         )}
