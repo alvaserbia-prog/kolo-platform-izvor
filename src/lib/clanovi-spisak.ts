@@ -12,3 +12,16 @@ export const USLOV_CLANA_U_SPISKU = {
   deaktiviranAt: null,
   status: "ACTIVE",
 } as const;
+
+/**
+ * Red koji ulazi samo u zbir po mestu: bez imena, slike i stanja, sa rednim brojem umesto
+ * id-ja. Dobijaju ga gost i kandidat za sve, a ko je u Kolu za one koji su mesto na profilu
+ * sakrili (Uslovi čl. 16) — inače bi ih rang-lista mesta otkrila.
+ */
+export function bezImena(u: { verified: boolean; location: string | null }, i: number) {
+  return {
+    id: String(i), pseudonim: "", verified: u.verified,
+    avatar: null as string | null, balance: 0, krug: null as string | null,
+    location: u.location ?? null, createdAt: "",
+  };
+}

@@ -91,7 +91,8 @@ export default function LokacijeSekcija({
       if (c.verified) e.verifikovanih++;
       // Članovi stižu sortirani po stanju POEN-a (server), pa je redosled
       // dodavanja ujedno i rang lista lokacije.
-      e.clanovi.push(c);
+      // Bez imena (gost, ili je mesto sakriveno): samo zbir.
+      if (c.pseudonim) e.clanovi.push(c);
       // Zabeleži originalno napisan oblik (npr. „Beograd" vs „beograd") radi prikaza.
       const prikaz = (c.location ?? "").trim().replace(/\s+/g, " ");
       e.varijante.set(prikaz, (e.varijante.get(prikaz) ?? 0) + 1);
@@ -184,7 +185,7 @@ export default function LokacijeSekcija({
                 l={l}
                 t={t}
                 verified={verified}
-                bezRangListe={bezRangListe}
+                bezRangListe={bezRangListe || (verified && l.clanovi.length === 0)}
                 zadruge={zadruge.filter((z) => normalizujLokaciju(z.lokalitet) === l.kljuc)}
               />
             ))}

@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * Spiskovi koje dele /sistem i /pocetna — članovi, razmene i zapisi Protokola.
+ * Spiskovi koje dele /sistem i /pocetna — razmene i zapisi Protokola.
  *
  * 🔴 Jedna komponenta, ne dve kopije. Početna od 2026-09-22 otvara iste spiskove
  * ispod svojih kartica; prepisan spisak bi se razišao sa ovim pri prvoj sledećoj
@@ -10,15 +10,12 @@
  * potvrđen član (Pravilnik čl. 56, Politika čl. 11 st. 4), i to pravilo nosi `Ucesnik`.
  */
 
-import { memo, useMemo, useState } from "react";
 import Link from "next/link";
 import { useLocale, useTranslations } from "next-intl";
 import { intlTag } from "@/lib/format";
 import Pseudonim from "@/components/Pseudonim";
 import KorisnikAvatar from "@/components/KorisnikAvatar";
 import { profilHref } from "@/lib/profil-link";
-import { klaseDugmeta } from "@/components/ui/Dugme";
-import { KLASE_UNOSA } from "@/components/ui/Polje";
 import Kartica, { klaseKartice } from "@/components/ui/Kartica";
 import PraznoStanje from "@/components/ui/PraznoStanje";
 
@@ -204,151 +201,6 @@ export function ProtokolLista({
           ))}
         </>
       )}
-    </div>
-  );
-}
-
-// ── Članovi ───────────────────────────────────────────────────────────────────
-
-const ClanRed = memo(function ClanRed({
-  c,
-  t,
-  jeZadnji,
-}: {
-  c: Clan;
-  t: ReturnType<typeof useTranslations>;
-  jeZadnji: boolean;
-}) {
-  const tc = useTranslations("common");
-  const locale = useLocale();
-  return (
-    <div className={!jeZadnji ? "border-b border-kolo-border/30" : ""}>
-      {/* Desktop red */}
-      <div className="hidden sm:grid grid-cols-[1fr_1fr_90px_100px] gap-4 px-5 py-3 items-center text-sm">
-        <div className="flex items-center gap-2 min-w-0">
-          <KorisnikAvatar avatar={c.avatar} pseudonim={c.pseudonim} userId={c.id} size={28} />
-          <Link
-            href={profilHref(c)}
-            className="font-medium text-kolo-green-700 hover:underline truncate"
-          >
-            <Pseudonim>{c.pseudonim}</Pseudonim>
-          </Link>
-          {c.verified ? (
-            <span className="shrink-0 text-xs bg-kolo-green-100 text-kolo-green-700 px-1.5 py-0.5 rounded font-medium">✓</span>
-          ) : (
-            <span className="shrink-0 text-xs bg-kolo-bg text-kolo-muted px-1.5 py-0.5 rounded font-medium">?</span>
-          )}
-        </div>
-        <span className="text-sm text-kolo-muted truncate">{c.location ?? "—"}</span>
-        <span className="text-right text-sm font-semibold text-kolo-text">
-          {c.balance.toLocaleString(intlTag(locale))}
-        </span>
-        <span className="text-right text-sm text-kolo-muted">
-          {new Date(c.createdAt).toLocaleDateString(intlTag(locale), {
-            day: "2-digit", month: "2-digit", year: "2-digit",
-          })}
-        </span>
-      </div>
-      {/* Mobilna kartica */}
-      <div className="sm:hidden px-4 py-3 space-y-1">
-        <div className="flex items-center justify-between">
-          <div className="flex items-center gap-2 min-w-0">
-            <KorisnikAvatar avatar={c.avatar} pseudonim={c.pseudonim} userId={c.id} size={28} />
-            <Link href={profilHref(c)} className="font-semibold text-kolo-green-700 hover:underline truncate">
-              <Pseudonim>{c.pseudonim}</Pseudonim>
-            </Link>
-            {c.verified ? (
-              <span className="text-xs bg-kolo-green-100 text-kolo-green-700 px-1.5 py-0.5 rounded font-medium">✓</span>
-            ) : (
-              <span className="text-xs bg-kolo-bg text-kolo-muted px-1.5 py-0.5 rounded font-medium">?</span>
-            )}
-          </div>
-          <span className="text-sm font-bold text-kolo-text">
-            {tc("poen_n", { n: c.balance })}
-          </span>
-        </div>
-        <div className="flex items-center gap-3 text-xs text-kolo-muted">
-          <span className="ml-auto">
-            {new Date(c.createdAt).toLocaleDateString(intlTag(locale), {
-              day: "2-digit", month: "2-digit", year: "2-digit",
-            })}
-          </span>
-        </div>
-      </div>
-    </div>
-  );
-});
-
-export function ClanoviSekcija({
-  clanovi,
-  verified,
-}: {
-  clanovi: Clan[];
-  verified: boolean;
-}) {
-  const t = useTranslations("sistem");
-  const [pretraga, setPretraga] = useState("");
-
-  const filtrirani = useMemo(
-    () =>
-      clanovi.filter((c) =>
-        c.pseudonim.toLowerCase().includes(pretraga.toLowerCase())
-      ),
-    [clanovi, pretraga]
-  );
-
-  if (!verified) {
-    return (
-      <div className={`${klaseKartice({ padding: "nema" })} p-8 text-center`}>
-        <p className="text-sm text-kolo-muted mb-3">
-          {t("clanovi_pregled_blokiran")}
-        </p>
-        <Link
-          href="/verifikacija"
-          className={klaseDugmeta()}
-        >
-          {t("verifikuj_dugme_link")}
-        </Link>
-      </div>
-    );
-  }
-
-  return (
-    <div className="space-y-4">
-      <input
-        type="text"
-        value={pretraga}
-        onChange={(e) => setPretraga(e.target.value)}
-        placeholder={t("pretrazi_pseudonim")}
-        aria-label={t("pretrazi_pseudonim")}
-        className={KLASE_UNOSA}
-      />
-      <div className="text-xs text-kolo-muted">
-        {filtrirani.length} {filtrirani.length === 1 ? t("clan_count_1") : t("clan_count_vise")}
-      </div>
-      <div className={`${klaseKartice({ padding: "nema" })} overflow-hidden`}>
-        {/* Desktop header */}
-        <div className="hidden sm:grid grid-cols-[1fr_1fr_90px_100px] gap-4 px-5 py-2.5 bg-kolo-bg border-b border-kolo-border text-xs font-semibold text-kolo-muted">
-          <span>{t("col_pseudonim")}</span>
-          <span>{t("col_lokacija")}</span>
-          <span className="text-right">{t("col_balans")}</span>
-          <span className="text-right">{t("col_registracija")}</span>
-        </div>
-        {filtrirani.length === 0 ? (
-          <div className="p-6 text-center text-sm text-kolo-muted">
-            {t("nema_rezultata")}
-          </div>
-        ) : (
-          filtrirani.map((c, i) => (
-            <ClanRed
-              key={c.id}
-              c={c}
-              t={t}
-              jeZadnji={i === filtrirani.length - 1}
-            />
-          ))
-        )}
-      </div>
     </div>
   );
 }

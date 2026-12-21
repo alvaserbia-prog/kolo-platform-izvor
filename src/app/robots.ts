@@ -42,6 +42,7 @@ export default function robots(): MetadataRoute.Robots {
         // Prijavljeni deo koji je do sada bio izostavljen iz spiska.
         "/pocetna",
         "/sistem",
+        "/korisnici",
         // Javna je samo `/zadruge` (zbir po mestima); stranica zadruge traži prijavu.
         "/zadruge/",
         "/zrno",

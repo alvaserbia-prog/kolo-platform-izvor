@@ -12,7 +12,6 @@ import Pojam from "@/components/Pojam";
 import Pseudonim from "@/components/Pseudonim";
 
 import {
-  ClanoviSekcija,
   ProtokolLista,
   DrugaStranaRazmene,
   Ucesnik,
@@ -230,7 +229,7 @@ export default function SistemKlijent({
           različitim grupama — iz dva broja jedan do drugog čitalo bi se „pokriće". */}
       <RedPokazatelja naslov={t("red_kolo")}>
         <Pokazatelj
-          onClick={() => otvoriSpisak("clanovi")}
+          href={verified ? "/korisnici" : undefined}
           label={t("kartica_ucesnici")} broj={verifikovanih}
           podnaslov={t("ucesnici_ukupno", { n: ukupnoKorisnikaBezDece })}
         />
@@ -314,7 +313,6 @@ export default function SistemKlijent({
       <section className="space-y-2">
         {(gost ? SPISKOVI_GOST : SPISKOVI).map((s) => (
           <div key={s} id={`spisak-${s}`} className="scroll-mt-20"><Spisak naslov={t(`spisak_${s}`)} otvoren={sekcija === s} onToggle={() => setSekcija(sekcija === s ? "nijedan" : s)}>
-            {s === "clanovi" && (gost ? <ZatvorenoGostu /> : <ClanoviSekcija clanovi={clanovi} verified={verified} />)}
             {s === "lokacije" && (
               <LokacijeSekcija clanovi={clanovi} verified={verified} zadruge={zadruge} bezRangListe={gost} saMapom />
             )}
@@ -772,8 +770,8 @@ function IznosSekcija({
 // ── Put Kola (K4; krug 11, prvi deo) ──────────────────────────────────────────
 
 /** Spiskovi na dnu strane, redom (krug 8). Gost ne vidi Račun Fondacije kao spisak. */
-const SPISKOVI: Sekcija[] = ["clanovi", "lokacije", "pregled", "transakcije", "pokrovitelji", "fondacija"];
-const SPISKOVI_GOST: Sekcija[] = ["clanovi", "lokacije", "pregled", "transakcije", "pokrovitelji"];
+const SPISKOVI: Sekcija[] = ["lokacije", "pregled", "transakcije", "pokrovitelji", "fondacija"];
+const SPISKOVI_GOST: Sekcija[] = ["lokacije", "pregled", "transakcije", "pokrovitelji"];
 
 const RADI_DANAS = ["radi_1", "radi_2", "radi_3", "radi_4", "radi_5"] as const;
 const SLEDI = ["sledi_1", "sledi_2", "sledi_3", "sledi_4", "sledi_5"] as const;

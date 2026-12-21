@@ -10,8 +10,8 @@ import JezikSvitcer from "@/components/JezikSvitcer";
 import { useMe } from "@/hooks/useMe";
 import { STRANICE_DELA } from "@/lib/drzava-pravila";
 
-/** „Korisnici" u Zajednici: spisak na strani „KOLO u brojkama" (123). */
-const HREF_KORISNICI = "/sistem?sekcija=clanovi";
+/** „Korisnici" u Zajednici (123): sopstvena strana sa spiskom (odluka vlasnika 21.12.2026). */
+const HREF_KORISNICI = "/korisnici";
 
 interface DnevniBrojevi {
   pocetna: number;

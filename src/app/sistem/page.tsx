@@ -1,4 +1,5 @@
 import { getServerSession } from "next-auth";
+import { redirect } from "next/navigation";
 import { javnaRangListaNovca } from "@/lib/protokol/pokrovitelj";
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
@@ -12,7 +13,7 @@ import { uslovZapisaProtokola, opisZapisaProtokola, VEZA_PROGRAMA } from "@/lib/
 import { USLOV_RAZMENE, jeRazmenaVaucerom, straneVidiKandidat } from "@/lib/razmena-brojac-pravila";
 import { idZapisaRazmenaVaucerom, razmeneVaucerom } from "@/lib/protokol/razmene-vaucerom";
 import { dnevniLimitDanas } from "@/lib/protokol/dnevni-limit";
-import { USLOV_CLANA_U_SPISKU } from "@/lib/clanovi-spisak";
+import { USLOV_CLANA_U_SPISKU, bezImena } from "@/lib/clanovi-spisak";
 import { zadrugeZaPrikaz } from "@/lib/protokol/zadruga";
 import SistemKlijent from "./SistemKlijent";
 import { danasnjeStanje } from "@/lib/protokol/pokazatelji";
@@ -48,8 +49,10 @@ export default async function SistemPage({
   const session = await getServerSession(authOptions);
   const gost = !session;
 
-  // Sekcija iz URL-a (?sekcija=clanovi) — back navigacija vraća na istu sekciju.
+  // Sekcija iz URL-a (npr. ?sekcija=lokacije) — back navigacija vraća na istu sekciju.
   const { sekcija } = await searchParams;
+  // Spisak korisnika ima svoju stranu (21.12.2026); stara adresa vodi na nju.
+  if (sekcija === "clanovi" && session?.user.verified) redirect("/korisnici");
   const pocetnaSekcija: Sekcija = (SEKCIJE as readonly string[]).includes(sekcija ?? "")
     ? (sekcija as Sekcija)
     : (STARE_SEKCIJE[sekcija ?? ""] ?? "nijedan");
@@ -166,6 +169,7 @@ export default async function SistemPage({
         avatar: true,
         location: true,
         createdAt: true,
+        podaci: { select: { prikaziLokaciju: true } },
         wallet: { select: { balance: true } },
         krugClanstva: {
           where: { leftAt: null },
@@ -370,12 +374,10 @@ export default async function SistemPage({
 
   // Bez spiska (korisnik van Kola): samo mesto i potvrđenost, a
   // identifikator je redni broj, ne id naloga — kao gost na `/zadruge`.
-  const anonimni = mesta.map((u, i) => ({
-    id: String(i), pseudonim: "", verified: u.verified,
-    avatar: null, balance: 0, krug: null,
-    location: u.location ?? null, createdAt: "",
-  }));
-  const clanovi = verified ? korisnici.map((u) => {
+  const anonimni = mesta.map(bezImena);
+  const clanovi = verified ? korisnici.map((u, i) => {
+    // Ko je mesto sakrio ulazi samo u zbir mesta, bez imena.
+    if (u.podaci?.prikaziLokaciju === false) return bezImena(u, i);
     return {
       id: u.id,
       pseudonim: u.pseudonim,

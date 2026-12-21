@@ -63,7 +63,7 @@ export const JAVNE_TACNE_RUTE = ["/zadruge", "/sistem", "/sistem/zdravlje"];
 export const POZNATI_SEGMENTI = [
   "admin", "bagovi", "cesto-postavljena-pitanja", "dashboard",
   "dobrodosli", "donacije", "doniraj", "doprinos-oglasi", "dpia", "firme", "gazdinstva",
-  "glasanje", "kako-funkcionise", "kako-sistem-radi", "kontaktiraj-nas", "login", "m",
+  "glasanje", "kako-funkcionise", "kako-sistem-radi", "kontaktiraj-nas", "korisnici", "login", "m",
   "mapa", "nabavke", "nadzor", "novcanik", "o-nama", "o-sistemu", "oauth",
   "odjava-obavestenja", "odluke", "odrzavanje", "osnivacki-doprinos", "pijaca", "pocetna",
   "podrzi-kolo", "pokrovitelji", "politika-prihvati", "pomoc", "poruke", "postani-pokrovitelj", "potvrdi-email", "pozivnica",

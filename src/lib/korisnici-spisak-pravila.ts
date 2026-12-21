@@ -1,0 +1,95 @@
+/**
+ * Spisak korisnika (`/korisnici`) — čista pravila redosleda i filtera, bez Prisme
+ * (odluka vlasnika 21.12.2026). Stranu vidi samo ko je u Kolu, a podatke bira server.
+ *
+ * 🔴 `mesto` je `null` i kad ga je korisnik na profilu sakrio, a `vidjen` nosi samo grubo
+ * vreme (`grubaStarost`; Politika čl. 9 st. 2). Zato se po poseti ređa po stepenicama, pa
+ * po POEN-ima: redosled ne sme da otkrije tačan trenutak.
+ */
+import type { StatusUcesnika } from "./status-ucesnika-pravila";
+import type { GrubaStarost } from "./profil-aktivnost-pravila";
+import { normalizujLokaciju } from "./lokacija-kljuc";
+
+export type KorisnikUSpisku = {
+  id: string;
+  pseudonim: string;
+  avatar: string | null;
+  status: StatusUcesnika;
+  mesto: string | null;
+  /** Udaljenost od mesta posmatrača; `null` kad se ne zna. */
+  km: number | null;
+  poen: number;
+  razmena: number;
+  vidjen: GrubaStarost | null;
+  imaOglas: boolean;
+  createdAt: string;
+};
+
+export const REDOSLEDI = ["poen", "mesto", "blizu", "razmene", "aktivni", "novi"] as const;
+export type Redosled = (typeof REDOSLEDI)[number];
+/** Strana se otvara po POEN-ima (odluka vlasnika 21.12.2026). */
+export const PODRAZUMEVAN_REDOSLED: Redosled = "poen";
+
+export function redosledIz(v: string): Redosled {
+  return (REDOSLEDI as readonly string[]).includes(v) ? (v as Redosled) : PODRAZUMEVAN_REDOSLED;
+}
+
+const STEPENICE = ["danas", "juce", "dana", "nedelja", "meseci", "godina"] as const;
+
+function rangPosete(g: GrubaStarost | null): number {
+  return g ? STEPENICE.indexOf(g.jedinica) * 100 + g.n : Number.MAX_SAFE_INTEGER;
+}
+
+export type MestoUSpisku = { kljuc: string; naziv: string; broj: number };
+
+/** Mesta sa brojem korisnika, od najbrojnijeg; naziv je najčešće napisan oblik. */
+export function mestaUSpisku(spisak: { mesto: string | null }[]): MestoUSpisku[] {
+  const po = new Map<string, Map<string, number>>();
+  for (const { mesto } of spisak) {
+    const kljuc = normalizujLokaciju(mesto);
+    if (!kljuc) continue;
+    const oblici = po.get(kljuc) ?? new Map<string, number>();
+    const oblik = (mesto ?? "").trim().replace(/\s+/g, " ");
+    oblici.set(oblik, (oblici.get(oblik) ?? 0) + 1);
+    po.set(kljuc, oblici);
+  }
+  return [...po]
+    .map(([kljuc, oblici]) => ({
+      kljuc,
+      naziv: [...oblici].sort((a, b) => b[1] - a[1])[0][0],
+      broj: [...oblici.values()].reduce((s, n) => s + n, 0),
+    }))
+    .sort((a, b) => b.broj - a.broj || a.naziv.localeCompare(b.naziv, "sr-Latn-RS"));
+}
+
+export function filtriraj(
+  spisak: KorisnikUSpisku[],
+  { trazi = "", mesto = "", saOglasom = false }: { trazi?: string; mesto?: string; saOglasom?: boolean },
+): KorisnikUSpisku[] {
+  const q = trazi.trim().toLowerCase();
+  return spisak.filter(
+    (k) =>
+      (!q || k.pseudonim.toLowerCase().includes(q)) &&
+      (!mesto || normalizujLokaciju(k.mesto) === mesto) &&
+      (!saOglasom || k.imaOglas),
+  );
+}
+
+export function poredjaj(spisak: KorisnikUSpisku[], redosled: Redosled): KorisnikUSpisku[] {
+  const poPoenu = (a: KorisnikUSpisku, b: KorisnikUSpisku) =>
+    b.poen - a.poen || a.pseudonim.localeCompare(b.pseudonim, "sr-Latn-RS");
+  const rangMesta =
+    redosled === "mesto" ? new Map(mestaUSpisku(spisak).map((m, i) => [m.kljuc, i])) : new Map<string, number>();
+  const mesto = (k: KorisnikUSpisku) => rangMesta.get(normalizujLokaciju(k.mesto)) ?? Number.MAX_SAFE_INTEGER;
+  const km = (k: KorisnikUSpisku) => k.km ?? Number.MAX_SAFE_INTEGER;
+
+  const prvo: Record<Redosled, (a: KorisnikUSpisku, b: KorisnikUSpisku) => number> = {
+    poen: () => 0,
+    mesto: (a, b) => mesto(a) - mesto(b),
+    blizu: (a, b) => km(a) - km(b),
+    razmene: (a, b) => b.razmena - a.razmena,
+    aktivni: (a, b) => rangPosete(a.vidjen) - rangPosete(b.vidjen),
+    novi: (a, b) => b.createdAt.localeCompare(a.createdAt),
+  };
+  return [...spisak].sort((a, b) => prvo[redosled](a, b) || poPoenu(a, b));
+}

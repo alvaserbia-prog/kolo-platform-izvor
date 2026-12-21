@@ -4,7 +4,7 @@ import { getTranslations } from "next-intl/server";
 import { authOptions } from "@/lib/auth";
 import { pageMetadata } from "@/lib/seo";
 import { prisma } from "@/lib/prisma";
-import { USLOV_CLANA_U_SPISKU } from "@/lib/clanovi-spisak";
+import { USLOV_CLANA_U_SPISKU, bezImena } from "@/lib/clanovi-spisak";
 import NaslovStranice from "@/components/ui/NaslovStranice";
 import Kartica from "@/components/ui/Kartica";
 import NaslovSekcije from "@/components/ui/NaslovSekcije";
@@ -47,16 +47,7 @@ export default async function ZadrugePage() {
       select: { verified: true, location: true },
     });
     // Samo ono što zbir traži; identifikator je redni broj, ne id naloga.
-    const anonimni: Clan[] = mesta.map((u, i) => ({
-      id: String(i),
-      pseudonim: "",
-      verified: u.verified,
-      avatar: null,
-      balance: 0,
-      krug: null,
-      location: u.location ?? null,
-      createdAt: "",
-    }));
+    const anonimni: Clan[] = mesta.map(bezImena);
     return (
       <Sadrzaj t={t} zadruge={zadruge} zakljucano={!!session}>
         <LokacijeSekcija clanovi={anonimni} verified={false} zadruge={zadruge} bezRangListe={!session} bezUvoda />
@@ -74,13 +65,14 @@ export default async function ZadrugePage() {
       avatar: true,
       location: true,
       createdAt: true,
+      podaci: { select: { prikaziLokaciju: true } },
       wallet: { select: { balance: true } },
     },
   });
 
   // Prikaz lokacija čita samo lokaciju, potvrđenost i stanje za rang-listu;
   // polja koja `Clan` nosi za druge kartice `/sistem` ovde ostaju prazna.
-  const clanovi: Clan[] = korisnici.map((u) => ({
+  const clanovi: Clan[] = korisnici.map((u, i) => u.podaci?.prikaziLokaciju === false ? bezImena(u, i) : ({
     id: u.id,
     pseudonim: u.pseudonim,
     verified: u.verified,
