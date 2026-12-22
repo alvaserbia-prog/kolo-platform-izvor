@@ -2,9 +2,8 @@
 
 import { useState, useRef, useEffect } from "react";
 import { useTranslations } from "next-intl";
-import { SVA_NASELJA, NASELJA_BIH_SA_OZNAKOM, MAX_MESTO_VAN_SRBIJE, goloIme, jeBeogradBezOpstine, jeViseznacno, normalizujNaselje as normalizuj, opstinaMesta, oznakaMesta, razresiMestoVanSrbije, razresiNaselje, razresiNaseljeUBiH, razresiNaseljeUSrbiji } from "@/lib/naselje";
+import { SVA_NASELJA, PONUDA_BIH, PONUDA_SRBIJE, MAX_MESTO_VAN_SRBIJE, goloIme, jeBeogradBezOpstine, jeNejasno, normalizujNaselje as normalizuj, opstinaMesta, oznakaMesta, razresiMestoVanSrbije, razresiNaselje, razresiNaseljeUBiH, razresiNaseljeUSrbiji } from "@/lib/naselje";
 import { GRAD_BEOGRAD, OPSTINE_BEOGRADA } from "@/lib/beograd-pravila";
-import { NASELJA_SRBIJE } from "@/lib/naselja-srbije";
 import { DRZAVE_SVETA } from "@/lib/drzave-sveta";
 import { bezOznakeDrzave, drzavaMesta, drzavaSaSpiska, mestoVanSrbije } from "@/lib/drzava-pravila";
 
@@ -42,9 +41,9 @@ interface Props {
   drzava?: "BA";
 }
 
-/** Ceo naziv mesta za prikaz u polju; slobodan (zatečen) tekst ostaje kakav jeste. */
+/** Ceo naziv mesta za prikaz u polju; slobodan i nejasan (zatečen) zapis ostaje kakav jeste. */
 function uPolju(v: string): string {
-  return v && POZNATA.has(v) ? oznakaMesta(v) : v;
+  return v && POZNATA.has(v) && !jeNejasno(v) ? oznakaMesta(v) : v;
 }
 const POZNATA = new Set(SVA_NASELJA);
 
@@ -54,7 +53,7 @@ const POZNATA = new Set(SVA_NASELJA);
  */
 function predlozi(unos: string, samoSrbija: boolean, drzava?: "BA"): string[] {
   const q = normalizuj(unos.trim());
-  const izvor = drzava === "BA" ? NASELJA_BIH_SA_OZNAKOM : samoSrbija ? NASELJA_SRBIJE : SVA_NASELJA;
+  const izvor = drzava === "BA" ? PONUDA_BIH : samoSrbija ? PONUDA_SRBIJE : [...PONUDA_SRBIJE, ...PONUDA_BIH];
   // Beograd je krovno mesto (`beograd-pravila.ts`): ko kuca „Beograd” dobija opštine, a
   // ispod njih ostala mesta sa istim početkom („beo” → i Beočin).
   const opstine = drzava !== "BA" && q.length >= 3 && normalizuj(GRAD_BEOGRAD).startsWith(q) ? OPSTINE_BEOGRADA : [];
@@ -193,7 +192,8 @@ function IzborNaselja({ value, onChange, placeholder = "npr. Sombor", className 
   const [sugestije, setSugestije] = useState<string[]>([]);
   const [showSugestije, setShowSugestije] = useState(false);
   const [aktivniIndex, setAktivniIndex] = useState(-1);
-  const [greska, setGreska] = useState(false);
+  // Zatečen goli naziv koji nose dva mesta: polje odmah traži izbor sa spiska.
+  const [greska, setGreska] = useState(() => jeNejasno(value));
   // „Beograd” bez opštine: ista greška, ali sa sopstvenom rečenicom.
   const [beograd, setBeograd] = useState(false);
   const wrapperRef = useRef<HTMLDivElement>(null);
@@ -210,6 +210,7 @@ function IzborNaselja({ value, onChange, placeholder = "npr. Sombor", className 
     if (value === poslato.current) return;
     poslato.current = value;
     setQuery(uPolju(value));
+    setGreska(jeNejasno(value));
   }, [value]);
 
   useEffect(() => {
@@ -236,14 +237,12 @@ function IzborNaselja({ value, onChange, placeholder = "npr. Sombor", className 
       return;
     }
     // Polje koje već pokazuje sačuvano mesto ne razrešava se ponovo.
-    if (POZNATA.has(value) && s === oznakaMesta(value)) {
-      setGreska(false);
+    if (POZNATA.has(value) && s === uPolju(value)) {
+      setGreska(jeNejasno(value));
       return;
     }
-    const naselje = jeViseznacno(s, drzava)
-      ? null
-      : drzava === "BA" ? razresiNaseljeUBiH(s) : samoSrbija ? razresiNaseljeUSrbiji(s) : razresiNaselje(s);
-    if (naselje) {
+    const naselje = drzava === "BA" ? razresiNaseljeUBiH(s) : samoSrbija ? razresiNaseljeUSrbiji(s) : razresiNaselje(s);
+    if (naselje && !jeNejasno(naselje)) {
       setGreska(false);
       setQuery(oznakaMesta(naselje));
       if (naselje !== value) javi(naselje);
@@ -259,7 +258,8 @@ function IzborNaselja({ value, onChange, placeholder = "npr. Sombor", className 
     setQuery(val);
     // Enter šalje obrazac bez napuštanja polja: roditelj ne sme da dobije goli naziv
     // koji nose dva mesta, ni (uz izabranu BiH) mesto u Srbiji.
-    javi(jeViseznacno(val, drzava) ? "" : drzava === "BA" ? (razresiNaseljeUBiH(val) ?? "") : val);
+    const naselje = drzava === "BA" ? razresiNaseljeUBiH(val) : razresiNaselje(val);
+    javi(jeNejasno(naselje) ? "" : drzava === "BA" ? (naselje ?? "") : val);
     setAktivniIndex(-1);
     setGreska(false);
     if (val.trim().length < 2) {

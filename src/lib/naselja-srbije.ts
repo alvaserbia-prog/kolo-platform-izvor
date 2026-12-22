@@ -246,7 +246,7 @@ const RAW: string[] = [
   "Gornji Milanovac", "Brđani", "Grabovica",
   "Konjević", "Rudnik",
   // Lučani
-  "Lučani", "Gučа", "Kotraža",
+  "Lučani", "Guča", "Kotraža",
   // Ivanjica (Moravički deo)
   "Šume",
 
@@ -409,11 +409,11 @@ const RAW: string[] = [
   // Aleksinac
   "Aleksinac", "Aleksinački Bujmir",
   "Biljeg", "Bukovče",
-  "Čukurovac", "Donja Petrušа", "Katun",
+  "Čukurovac", "Donja Petruša", "Katun",
   "Moravac", "Mozgovo",
   "Subotinac", "Šurovina",
   // Gadžin Han
-  "Gadžin Han", "Gornji Barbеš",
+  "Gadžin Han", "Gornji Barbeš",
   "Toponica",
   // Doljevac
   "Doljevac", "Klisura", "Orljane",
@@ -806,7 +806,7 @@ const RAW: string[] = [
   // Aleksinac opština
   "Aleksinački Bujmir",
   "Biljeg", "Bukovče",
-  "Čukurovac", "Donja Petrušа", "Katun",
+  "Čukurovac", "Donja Petruša", "Katun",
   "Moravac", "Mozgovo",
   "Subotinac", "Šurovina",
   // Svrljig opština

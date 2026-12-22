@@ -626,8 +626,8 @@ export default function ProfilKlijent({ user, praceneKategorije, status = null, 
               {renderSwitch("prikaziOpis")}
             </div>
           </div>
-          {/* Mesto / lokacija */}
-          <div>
+          {/* Mesto / lokacija; `#mesto` je veza iz obaveštenja o izboru mesta. */}
+          <div id="mesto" className="scroll-mt-24">
             <label htmlFor="polje2-profil-3" className="block text-sm text-kolo-muted mb-1.5">{t("mesto")} <span className="text-kolo-muted">({tc("opciono")})</span></label>
             <div className="flex items-center gap-3">
               <div className="flex-1 min-w-0">

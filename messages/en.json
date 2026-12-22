@@ -2980,6 +2980,8 @@
     "podnaslov": "Choose a nickname for your account."
   },
   "notifikacije": {
+    "mesto_vise_istih_naslov": "Choose your place again",
+    "mesto_vise_istih_tekst": "Several places are called “{mesto}”. Open your profile and pick yours from the list, so others see you in the right place.",
     "status_novi_korisnik_naslov": "Your status is now: Kolo candidate",
     "status_novi_korisnik_tekst": "Your account is no longer brought into the Kolo or confirmed, so you are now a Kolo candidate. Listings and re-registering POEN remain available to you. A Kolo member who knows you personally can bring you in again: show them your code.",
     "status_novi_clan_bez_potvrde_naslov": "Your status is now: Kolo guest",

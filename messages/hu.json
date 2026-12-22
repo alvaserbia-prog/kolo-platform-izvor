@@ -2980,6 +2980,8 @@
     "podnaslov": "Válassz becenevet a fiókodhoz."
   },
   "notifikacije": {
+    "mesto_vise_istih_naslov": "Válaszd ki újra a településedet",
+    "mesto_vise_istih_tekst": "Több települést is „{mesto}” néven hívnak. Nyisd meg a profilodat, és válaszd ki a sajátodat a listából, hogy mások a megfelelő helyen lássanak.",
     "status_novi_korisnik_naslov": "A státuszod mostantól: Kolo-jelölt",
     "status_novi_korisnik_tekst": "A fiókod már sem bevezetett, sem megerősített, ezért most Kolo-jelölt vagy. A hirdetések és a POEN átírása továbbra is elérhetők számodra. Egy Kolo-tag, aki személyesen ismer, újra bevezethet: mutasd meg neki a kódodat.",
     "status_novi_clan_bez_potvrde_naslov": "A státuszod mostantól: Kolo-vendég",

@@ -2980,6 +2980,8 @@
     "podnaslov": "Izaberi nadimak za svoj nalog."
   },
   "notifikacije": {
+    "mesto_vise_istih_naslov": "Ponovo odaberi svoje mjesto",
+    "mesto_vise_istih_tekst": "Više mjesta se zove „{mesto}“. Otvori profil i odaberi svoje sa spiska, da te drugi vide na pravom mjestu.",
     "status_novi_korisnik_naslov": "Tvoj status je sada: kandidat Kola",
     "status_novi_korisnik_tekst": "Tvoj nalog više nije ni uveden u Kolo ni potvrđen, pa si sada kandidat Kola. Oglasi i prepis POENA ostaju ti dostupni. Član Kola koji te lično poznaje može te ponovo uvesti: pokaži mu svoj kod.",
     "status_novi_clan_bez_potvrde_naslov": "Tvoj status je sada: gost Kola",

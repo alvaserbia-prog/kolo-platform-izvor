@@ -2980,6 +2980,8 @@
     "podnaslov": "Vyber si prezývku pre svoj účet."
   },
   "notifikacije": {
+    "mesto_vise_istih_naslov": "Vyber si svoju obec znova",
+    "mesto_vise_istih_tekst": "Viac obcí sa volá „{mesto}“. Otvor profil a vyber si svoju zo zoznamu, aby ťa ostatní videli na správnom mieste.",
     "status_novi_korisnik_naslov": "Tvoj status je teraz: kandidát Kola",
     "status_novi_korisnik_tekst": "Tvoj účet už nie je uvedený do Kola ani potvrdený, takže si teraz kandidát Kola. Inzeráty a prepis POENOV ti zostávajú dostupné. Člen Kola, ktorý ťa osobne pozná, ťa môže znova uviesť do Kola: ukáž mu svoj kód.",
     "status_novi_clan_bez_potvrde_naslov": "Tvoj status je teraz: hosť Kola",
