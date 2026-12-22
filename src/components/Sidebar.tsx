@@ -301,6 +301,8 @@ function SidebarContent({
 
   // Meni po odlukama vlasnika od 20.12.2026 (stavke 118–125 i 133–136; ista pravila za sve):
   //  - Početna nije u meniju: na nju vodi logo (118).
+  //  - Raspored (odluka vlasnika 22.12.2026): Pijaca, POEN │ Zajednica │ Poznanstva,
+  //    Pozovi u Kolo │ Uđi u Tim, Admin.
   //  - Prva grupa bez naslova: Pijaca pa POEN (125); vaučeri su treća kartica Pijace (119).
   //  - Zajednica (padajuća): Korisnici (samo onome ko je u Kolu, 123), Mapa, Gazdinstva,
   //    Firme i „Brojke" na kraju (122, 133). Grupe „Razmena" i „Poverenje" nemaju naslov (120).
@@ -312,14 +314,12 @@ function SidebarContent({
   const korisnik = !verified;
 
   // Zadružni admin (U2) dobija isti link; `/admin` ga vodi na ekran njegove zadruge.
-  const adminGrupa: Grupa[] = isAdmin ? [{ links: [{ href: "/admin", label: t("admin") }] }] : [];
+  const adminLink: Stavka[] = isAdmin ? [{ href: "/admin", label: t("admin") }] : [];
 
   const grupe: Grupa[] = [
         { links: [
           { href: "/pijaca", label: t("pijaca") },
           { href: "/novcanik", label: t("novcanik") },
-          // Ima ga samo ko je u Kolu (tada postoji kod).
-          ...(kodPozivnice ? [{ href: HREF_POZOVI, label: tPozivnica("dugme_posalji") }] : []),
         ] },
         { label: t("grupa_zajednica"), padajuca: "zajednica", links: [
           ...(korisnik ? [] : [{ href: HREF_KORISNICI, label: t("korisnici") }]),
@@ -328,17 +328,26 @@ function SidebarContent({
           { href: "/firme", label: t("firme") },
           { href: "/sistem", label: t("sistem") },
         ] },
-        { links: korisnik
+        ...(korisnik
           ? [
-              // Korisniku ista stranica nosi ime „Uđi u Kolo" (121); ruta se ne menja (pravilo 12).
-              { href: "/verifikacija", label: t("verifikacija_korisnik") },
-              { href: "/kontaktiraj-nas", label: t("kontaktiraj_nas") },
+              { links: [
+                // Korisniku ista stranica nosi ime „Uđi u Kolo" (121); ruta se ne menja (pravilo 12).
+                { href: "/verifikacija", label: t("verifikacija_korisnik") },
+                { href: "/kontaktiraj-nas", label: t("kontaktiraj_nas") },
+              ] },
+              ...(adminLink.length > 0 ? [{ links: adminLink }] : []),
             ]
           : [
-              { href: "/verifikacija", label: t("verifikacija") },
-              { href: "/tim-kola", label: me?.uTimu ? t("tim_kola") : t("tim_udji") },
-            ] },
-        ...adminGrupa,
+              { links: [
+                { href: "/verifikacija", label: t("verifikacija") },
+                // „Pozovi u Kolo" ima samo ko je u Kolu (tada postoji kod).
+                ...(kodPozivnice ? [{ href: HREF_POZOVI, label: tPozivnica("dugme_posalji") }] : []),
+              ] },
+              { links: [
+                { href: "/tim-kola", label: me?.uTimu ? t("tim_kola") : t("tim_udji") },
+                ...adminLink,
+              ] },
+            ]),
       ];
 
   // Lice koje živi u državi kojoj je sistem otvoren samo delom (Pravilnik čl. 53 st. 4)
