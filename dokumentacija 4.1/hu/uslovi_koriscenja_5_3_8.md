@@ -466,7 +466,7 @@ Ha a jelen Feltételek bármely rendelkezése semmisnek vagy végrehajthatatlann
 
 ### 46. cikk — Nyelv
 
-(1) A jelen Feltételek szerb nyelven készültek, amely az irányadó. A könnyebb megértés érdekében a Platformon angol, orosz, horvát és magyar nyelvű fordítások érhetők el. A fordítás és a szerb szöveg közötti eltérés esetén a szerb szöveg az irányadó.
+(1) A jelen Feltételek szerb nyelven készültek, amely az irányadó. A könnyebb megértés érdekében a Platformon angol, orosz, horvát, magyar, bosnyák és szlovák nyelvű fordítások érhetők el. A fordítás és a szerb szöveg közötti eltérés esetén a szerb szöveg az irányadó.
 
 (2) Ugyanez vonatkozik a KOLO rendszer többi aktusára is: kizárólag a szerb szöveg irányadó, a fordítások tájékoztató jellegűek.
 

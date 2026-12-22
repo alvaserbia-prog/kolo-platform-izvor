@@ -245,8 +245,9 @@ const PRAVILNICI: Record<string, { fajl: string; verzija: string }> = {
   // umesto 10% ukupnog broja POEN-a; čl. 25: učesnici vide brojeve iz kojih je izračunat.
   // 5.2.5 — Glava VIII: Tim Kola, sektori, volontiranje po ugovoru o volontiranju,
   // bez POEN-a po samom volontiranju (čl. 26–31, prilozi 1 i 2).
-    fajl: "operativni_5_3_7.md",
-    verzija: "5.3.7",
+    // 5.3.8 — Prilog 1: među prevodima i bosanski i slovački (odluka vlasnika 22.12.2026).
+    fajl: "operativni_5_3_8.md",
+    verzija: "5.3.8",
   },
   // 4.4.5 — osnov gornje granice (čl. 5): utrošena sopstvena sredstva i vreme, uz
   // aritmetički razlog zašto taj rad operativni kanal ne može da evidentira (limit

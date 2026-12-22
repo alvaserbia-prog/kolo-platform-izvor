@@ -466,7 +466,7 @@ Ak sa niektoré ustanovenie týchto Podmienok ukáže ako neplatné alebo nevyko
 
 ### Článok 46 — Jazyk
 
-(1) Tieto Podmienky sú vyhotovené v srbskom jazyku, ktorý je rozhodujúci. Preklady do anglického, ruského, chorvátskeho a maďarského jazyka sú dostupné na Platforme na uľahčenie porozumenia. V prípade nesúladu prekladu so srbským textom je rozhodujúci srbský text.
+(1) Tieto Podmienky sú vyhotovené v srbskom jazyku, ktorý je rozhodujúci. Preklady do anglického, ruského, chorvátskeho, maďarského, bosnianskeho a slovenského jazyka sú dostupné na Platforme na uľahčenie porozumenia. V prípade nesúladu prekladu so srbským textom je rozhodujúci srbský text.
 
 (2) To isté platí aj pre ostatné akty systému KOLO: srbský text je jediný záväzný a preklady majú informatívny charakter.
 

@@ -464,7 +464,7 @@ Ako se bilo koja odredba ovih Uslova utvrdi kao ništava ili neizvršiva, preost
 
 ### Član 46 — Jezik
 
-(1) Ovi Uslovi sačinjeni su na srpskom jeziku, koji je merodavan. Prevodi na engleski, ruski, hrvatski i mađarski jezik dostupni su na Platformi radi lakšeg razumevanja. U slučaju neslaganja prevoda sa srpskim tekstom, merodavan je srpski tekst.
+(1) Ovi Uslovi sačinjeni su na srpskom jeziku, koji je merodavan. Prevodi na engleski, ruski, hrvatski, mađarski, bosanski i slovački jezik dostupni su na Platformi radi lakšeg razumevanja. U slučaju neslaganja prevoda sa srpskim tekstom, merodavan je srpski tekst.
 
 (2) Isto važi i za ostale akte KOLO sistema: srpski tekst je jedini merodavan, a prevodi imaju informativni karakter.
 

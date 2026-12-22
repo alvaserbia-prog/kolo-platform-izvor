@@ -432,7 +432,7 @@ Oznake za to tko može obavljati poslove odjela (članak 28.): U — svaki punol
 | --- | --- | --- | --- |
 | Razvoj | programiranje; testovi; pregled koda | U | programiranje (TypeScript, Next.js, PostgreSQL) |
 | Dizajn i tekstovi | izgled zaslona; jednostavni tekstovi; provjera razumljivosti | U | dizajn, uredništvo ili lektura |
-| Prijevodi | prijevod web-mjesta i akata na engleski, ruski, hrvatski i mađarski jezik | U | izvrsno znanje jezika; za akte, iskustvo s pravnim tekstom |
+| Prijevodi | prijevod web-mjesta i akata na engleski, ruski, hrvatski, mađarski, bosanski i slovački jezik | U | izvrsno znanje jezika; za akte, iskustvo s pravnim tekstom |
 | Korisnička podrška | odgovori na pitanja; pomoć pri objavi oglasa i prepisu POEN-a; upute | K | rad s ljudima ili korisnička služba; poznavanje platforme |
 | Red na platformi | uočavanje oglasa i sadržaja koji krše Uvjete korištenja i obavještavanje Zaklade, koja odlučuje | K | nepristranost; poznavanje Uvjeta korištenja |
 

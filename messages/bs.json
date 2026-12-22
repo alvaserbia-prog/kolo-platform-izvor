@@ -1434,7 +1434,7 @@
     "otvoriDokument": "Otvori dokument →",
     "uslovi": {
       "naslov": "Uslovi korištenja KOLO platforme",
-      "ver": "5.3.7"
+      "ver": "5.3.8"
     },
     "privatnost": {
       "naslov": "Politika privatnosti KOLO platforme",
@@ -1483,7 +1483,7 @@
       "odluke": "Odluke Fondacije"
     },
     "meta_uslovi_title": "Uslovi korištenja · KOLO",
-    "meta_uslovi_desc": "Uslovi korištenja KOLO platforme, verzija 5.3.7",
+    "meta_uslovi_desc": "Uslovi korištenja KOLO platforme, verzija 5.3.8",
     "meta_privatnost_title": "Politika privatnosti · KOLO",
     "meta_privatnost_desc": "Politika privatnosti KOLO platforme, verzija 5.3.7",
     "meta_statut_title": "Statut KOLO Fondacije · KOLO",
@@ -4552,7 +4552,7 @@
       },
       "PREVODI": {
         "naziv": "Prijevodi",
-        "poslovi": "prijevod sajta i akata na engleski, ruski, hrvatski i mađarski jezik",
+        "poslovi": "prijevod sajta i akata na engleski, ruski, hrvatski, mađarski, bosanski i slovački jezik",
         "znanje": "odlično znanje jezika; za akte, iskustvo s pravnim tekstom"
       },
       "KORISNICKA_PODRSKA": {

@@ -432,7 +432,7 @@ Označenia toho, kto môže vykonávať práce sekcie (článok 28): U — každ
 | --- | --- | --- | --- |
 | Vývoj | programovanie; testy; kontrola kódu | U | programovanie (TypeScript, Next.js, PostgreSQL) |
 | Dizajn a texty | vzhľad obrazoviek; jednoduché texty; overovanie zrozumiteľnosti | U | dizajn, redakčná práca alebo korektúry |
-| Preklady | preklad webu a aktov do angličtiny, ruštiny, chorvátčiny a maďarčiny | U | výborná znalosť jazyka; pre akty skúsenosť s právnym textom |
+| Preklady | preklad webu a aktov do angličtiny, ruštiny, chorvátčiny, maďarčiny, bosniančiny a slovenčiny | U | výborná znalosť jazyka; pre akty skúsenosť s právnym textom |
 | Podpora používateľov | odpovede na otázky; pomoc pri zverejnení inzerátu a prepise POENOV; návody | K | práca s ľuďmi alebo zákaznícky servis; znalosť platformy |
 | Poriadok na platforme | zisťovanie inzerátov a obsahu, ktoré porušujú Podmienky používania, a upovedomovanie Fondácie, ktorá rozhoduje | K | nestrannosť; znalosť Podmienok používania |
 

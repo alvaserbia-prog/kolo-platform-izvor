@@ -1434,7 +1434,7 @@
     "otvoriDokument": "Otvoriť dokument →",
     "uslovi": {
       "naslov": "Podmienky používania platformy KOLO",
-      "ver": "5.3.7"
+      "ver": "5.3.8"
     },
     "privatnost": {
       "naslov": "Zásady ochrany súkromia platformy KOLO",
@@ -1483,7 +1483,7 @@
       "odluke": "Rozhodnutia Fondácie"
     },
     "meta_uslovi_title": "Podmienky používania · KOLO",
-    "meta_uslovi_desc": "Podmienky používania platformy KOLO, verzia 5.3.7",
+    "meta_uslovi_desc": "Podmienky používania platformy KOLO, verzia 5.3.8",
     "meta_privatnost_title": "Zásady ochrany súkromia · KOLO",
     "meta_privatnost_desc": "Zásady ochrany súkromia platformy KOLO, verzia 5.3.7",
     "meta_statut_title": "Štatút KOLO Fondácie · KOLO",
@@ -4552,7 +4552,7 @@
       },
       "PREVODI": {
         "naziv": "Preklady",
-        "poslovi": "preklad stránky a aktov do angličtiny, ruštiny, chorvátčiny a maďarčiny",
+        "poslovi": "preklad stránky a aktov do angličtiny, ruštiny, chorvátčiny, maďarčiny, bosniančiny a slovenčiny",
         "znanje": "výborná znalosť jazyka; pre akty skúsenosť s právnym textom"
       },
       "KORISNICKA_PODRSKA": {

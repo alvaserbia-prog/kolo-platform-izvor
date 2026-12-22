@@ -432,7 +432,7 @@ Oznake za to ko može da obavlja poslove odsjeka (član 28): U — svaki punolje
 | --- | --- | --- | --- |
 | Razvoj | programiranje; testovi; pregled koda | U | programiranje (TypeScript, Next.js, PostgreSQL) |
 | Dizajn i tekstovi | izgled ekrana; jednostavni tekstovi; provjera razumljivosti | U | dizajn, uredništvo ili lektura |
-| Prijevodi | prijevod sajta i akata na engleski, ruski, hrvatski i mađarski jezik | U | odlično znanje jezika; za akte, iskustvo sa pravnim tekstom |
+| Prijevodi | prijevod sajta i akata na engleski, ruski, hrvatski, mađarski, bosanski i slovački jezik | U | odlično znanje jezika; za akte, iskustvo sa pravnim tekstom |
 | Korisnička podrška | odgovori na pitanja; pomoć pri objavi oglasa i prepisu POEN-a; uputstva | K | rad sa ljudima ili korisnički servis; poznavanje platforme |
 | Red na platformi | uočavanje oglasa i sadržaja koji krše Uslove korištenja i obavještavanje Fondacije, koja odlučuje | K | nepristrasnost; poznavanje Uslova korištenja |
 

@@ -432,7 +432,7 @@ Jelölések arra vonatkozóan, hogy ki láthatja el a részleg feladatait (28. c
 | --- | --- | --- | --- |
 | Fejlesztés | programozás; tesztek; kódáttekintés | U | programozás (TypeScript, Next.js, PostgreSQL) |
 | Dizájn és szövegek | a képernyők megjelenése; egyszerű szövegek; az érthetőség ellenőrzése | U | dizájn, szerkesztés vagy korrektúra |
-| Fordítások | a weboldal és az aktusok fordítása angol, orosz, horvát és magyar nyelvre | U | kiváló nyelvtudás; aktusok esetében jogi szövegekkel kapcsolatos tapasztalat |
+| Fordítások | a weboldal és az aktusok fordítása angol, orosz, horvát, magyar, bosnyák és szlovák nyelvre | U | kiváló nyelvtudás; aktusok esetében jogi szövegekkel kapcsolatos tapasztalat |
 | Felhasználótámogatás | válaszok a kérdésekre; segítség a hirdetés közzétételében és a POEN átírásában; útmutatók | K | emberekkel végzett munka vagy ügyfélszolgálat; a platform ismerete |
 | Rend a platformon | a Felhasználási feltételeket sértő hirdetések és tartalmak felismerése és az Alapítvány értesítése, amely dönt | K | pártatlanság; a Felhasználási feltételek ismerete |
 

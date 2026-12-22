@@ -89,8 +89,9 @@ export const AKT_USLOVI: Akt = {
   // 5.3.6 — čl. 6: Uslovi i Politika prihvataju se jednim poljem, kojim lice potvrđuje i da je
   // navršilo 18 godina; čl. 7 st. 2: nalog koji je otvorilo maloletno lice se gasi; odredbe o
   // maloletnom korisniku brisane (odluka vlasnika 18.12.2026: učešće dece se ukida).
-  verzija: "5.3.7",
-  fajl: "uslovi_koriscenja_5_3_7.md",
+  // 5.3.8 — čl. 46 st. 1: spisak prevoda dopunjen bosanskim i slovačkim (odluka vlasnika 22.12.2026).
+  verzija: "5.3.8",
+  fajl: "uslovi_koriscenja_5_3_8.md",
 };
 
 export const AKT_POLITIKA: Akt = {

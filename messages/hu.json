@@ -1434,7 +1434,7 @@
     "otvoriDokument": "Dokumentum megnyitása →",
     "uslovi": {
       "naslov": "A KOLO platform felhasználási feltételei",
-      "ver": "5.3.7"
+      "ver": "5.3.8"
     },
     "privatnost": {
       "naslov": "A KOLO platform adatvédelmi szabályzata",
@@ -1483,7 +1483,7 @@
       "odluke": "Az Alapítvány határozatai"
     },
     "meta_uslovi_title": "Felhasználási feltételek · KOLO",
-    "meta_uslovi_desc": "A KOLO platform felhasználási feltételei, 5.3.7-os verzió",
+    "meta_uslovi_desc": "A KOLO platform felhasználási feltételei, 5.3.8-os verzió",
     "meta_privatnost_title": "Adatvédelmi szabályzat · KOLO",
     "meta_privatnost_desc": "A KOLO platform adatvédelmi szabályzata, 5.3.7-os verzió",
     "meta_statut_title": "A KOLO Alapítvány alapszabálya · KOLO",
@@ -4552,7 +4552,7 @@
       },
       "PREVODI": {
         "naziv": "Fordítások",
-        "poslovi": "a weboldal és az aktusok fordítása angol, orosz, horvát és magyar nyelvre",
+        "poslovi": "a weboldal és az aktusok fordítása angol, orosz, horvát, magyar, bosnyák és szlovák nyelvre",
         "znanje": "kiváló nyelvtudás; aktusok esetében jogi szövegekkel kapcsolatos tapasztalat"
       },
       "KORISNICKA_PODRSKA": {
