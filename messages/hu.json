@@ -314,7 +314,7 @@
     "mesto_iz_spiska": "Válassz települést a listából.",
     "beograd_opstina": "Belgrád esetében válassz községet vagy elővárosi települést, pl. Újbelgrád, Zimony vagy Obrenovac.",
     "mesto_van_srbije_oglas": "A helység Szerbián kívül van",
-    "van_srbije_bih": "A bosznia-hercegovinai települést válaszd a listából.",
+    "van_srbije_bih": "A települést a listából válaszd ki.",
     "van_srbije_napomena": "Válaszd ki az államot, és írd be a helységet. A Szerbián kívüli helység nem jelenik meg a térképen. Számodra nyitva állnak a hirdetések és a csere, a Beszélgető és az üzenetek és az ismeretségek, a rendszer többi része egyelőre nem nyílt meg.",
     "drzava_label": "Állam",
     "drzava_izaberi": "Válassz államot",
@@ -327,7 +327,9 @@
     "poen_iznos": "{n, plural, other {<broj>#</broj> POEN}}",
     "drzava_zivim": "Az ország, ahol élsz",
     "drzava_srbija": "Szerbia",
-    "drzava_bih": "Bosznia-Hercegovina",
+    "drzava_fbih": "Bosznia-Hercegovinai Föderáció",
+    "drzava_srpska": "Boszniai Szerb Köztársaság",
+    "drzava_brcko": "Brčkói körzet",
     "drzava_druga": "Más ország"
   },
   "status": {
@@ -2980,6 +2982,8 @@
     "podnaslov": "Válassz becenevet a fiókodhoz."
   },
   "notifikacije": {
+    "mesto_sarajevo_naslov": "Ellenőrizd a településedet",
+    "mesto_sarajevo_tekst": "A település mellett mostantól az entitás is szerepel. Ha Kelet-Szarajevóban élsz, nyisd meg a profilodat, és válaszd ki.",
     "mesto_vise_istih_naslov": "Válaszd ki újra a településedet",
     "mesto_vise_istih_tekst": "Több települést is „{mesto}” néven hívnak. Nyisd meg a profilodat, és válaszd ki a sajátodat a listából, hogy mások a megfelelő helyen lássanak.",
     "status_novi_korisnik_naslov": "A státuszod mostantól: Kolo-jelölt",

@@ -10,9 +10,9 @@ import { NASELJE_KOORDINATE } from "./naselja-koordinate";
 import { BEOGRAD, opstinaUBeogradu } from "./beograd-pravila";
 import { NASELJA_BIH_KOORDINATE } from "./naselja-bih";
 import { NASELJA_KIM_KOORDINATE } from "./naselja-kim";
-import { DODATA_BIH_KOORDINATE, DODATA_SRBIJA_KOORDINATE } from "./naselja-dodatna";
+import { BIH_KOORDINATE, DODATA_SRBIJA_KOORDINATE, ISPRAVKE_SRBIJA_KOORDINATE } from "./naselja-dodatna";
 import { drzavaMesta, saOznakomDrzave } from "./drzava-pravila";
-import { normalizujNaselje as normalizuj, razresiNaseljeIliGrad } from "./naselje";
+import { jeNejasno, normalizujNaselje as normalizuj, razresiNaseljeIliGrad } from "./naselje";
 
 export type Koordinate = readonly [number, number];
 
@@ -52,18 +52,24 @@ const INDEKS: Map<string, Koordinate> = (() => {
   for (const [naselje, koord] of Object.entries(NASELJA_KIM_KOORDINATE)) {
     m.set(normalizuj(naselje), koord);
   }
-  // Naselja Bosne i Hercegovine: ključ je naziv sa oznakom države („sarajevo (bih)”),
-  // pa se istoimeno naselje u Srbiji ne pregazi.
+  // Naselja Bosne i Hercegovine: ključ nosi entitet („pale (rs)”), pa se istoimeno
+  // naselje u Srbiji ne pregazi.
+  for (const [naselje, koord] of Object.entries(BIH_KOORDINATE)) {
+    m.set(normalizuj(naselje), koord);
+  }
+  // Raniji nejasan zapis („Lukavica (BiH)”) zadržava tačku koju je imao; ostali
+  // raniji zapisi se razrešavaju u nov naziv (`koordinateZaMesto`).
   for (const [naselje, koord] of Object.entries(NASELJA_BIH_KOORDINATE)) {
-    m.set(normalizuj(saOznakomDrzave(naselje, "BA")), koord);
+    const stari = saOznakomDrzave(naselje, "BA");
+    if (jeNejasno(stari)) m.set(normalizuj(stari), koord);
   }
   // Naselja dodata uz opštine (`naselja-opstine.ts`): ne pregaze nijednu raniju tačku.
   for (const [naselje, koord] of Object.entries(DODATA_SRBIJA_KOORDINATE)) {
     const kljuc = normalizuj(naselje);
     if (!m.has(kljuc)) m.set(kljuc, koord);
   }
-  for (const [naselje, koord] of Object.entries(DODATA_BIH_KOORDINATE)) {
-    m.set(normalizuj(saOznakomDrzave(naselje, "BA")), koord);
+  for (const [naselje, koord] of Object.entries(ISPRAVKE_SRBIJA_KOORDINATE)) {
+    m.set(normalizuj(naselje), koord);
   }
   return m;
 })();

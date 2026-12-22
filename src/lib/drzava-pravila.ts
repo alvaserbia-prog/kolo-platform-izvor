@@ -46,7 +46,19 @@ export type Drzava = "RS" | "BA" | "OSTALE";
 /** Država sa sopstvenim šifarnikom naselja: mesto se bira sa spiska i ima tačku. */
 export type DrzavaSaSifarnikom = Exclude<Drzava, "OSTALE">;
 
-/** Oznaka države u nazivu mesta: „Sarajevo (BiH)”. Srbija nema oznaku. */
+/** Delovi BiH koji stoje uz mesto umesto naziva države (odluka vlasnika 22.12.2026). */
+export type Entitet = "FBiH" | "RS" | "BD";
+
+// „Pale (RS)”, „Lukavica (Gračanica, FBiH)” i raniji zapis „Pale (BiH)”.
+const OZNAKA_BIH = /( \((?:FBiH|RS|BD|BiH)\)|, (?:FBiH|RS|BD|BiH)\))$/;
+
+/** Entitet iz naziva mesta u BiH; `null` za Srbiju, druge države i raniji zapis „(BiH)”. */
+export function entitetMesta(mesto: string | null | undefined): Entitet | null {
+  const m = /(?: \(|, )(FBiH|RS|BD)\)$/.exec((mesto ?? "").trim());
+  return (m?.[1] as Entitet) ?? null;
+}
+
+/** Raniji oblik oznake BiH u nazivu mesta. Srbija nema oznaku. */
 export const OZNAKE: Record<Exclude<DrzavaSaSifarnikom, "RS">, string> = { BA: "BiH" };
 
 /** Pun naziv države, za tekst na ekranu i u poruci servera. */
@@ -94,9 +106,7 @@ export function saOznakomDrzave(naziv: string, drzava: DrzavaSaSifarnikom): stri
 /** Država mesta po oznaci u nazivu. Prazno, nepoznato i mesto bez oznake → Srbija. */
 export function drzavaMesta(mesto: string | null | undefined): Drzava {
   const s = (mesto ?? "").trim();
-  for (const [drzava, oznaka] of Object.entries(OZNAKE) as [Exclude<Drzava, "RS">, string][]) {
-    if (s.endsWith(` (${oznaka})`)) return drzava;
-  }
+  if (OZNAKA_BIH.test(s)) return "BA";
   if (drzavaSaSpiska(s)) return "OSTALE";
   return "RS";
 }
@@ -114,12 +124,13 @@ export function mestoVanSrbije(mesto: string, drzava: string): string {
   return `${mesto.trim().replace(/\s+/g, " ")} (${drzava})`;
 }
 
-/** Naziv mesta bez oznake države („Sarajevo (BiH)” → „Sarajevo”, „Minhen (Nemačka)” → „Minhen”). */
+/** Naziv mesta bez oznake države („Pale (RS)” → „Pale”, „Minhen (Nemačka)” → „Minhen”). */
 export function bezOznakeDrzave(mesto: string): string {
   const drzava = drzavaMesta(mesto);
   if (drzava === "RS") return mesto;
-  const oznaka = drzava === "OSTALE" ? drzavaSaSpiska(mesto)! : OZNAKE[drzava];
-  return mesto.trim().slice(0, -` (${oznaka})`.length);
+  // „Lukavica (Gračanica, FBiH)” → „Lukavica (Gračanica)”
+  if (drzava === "BA") return mesto.trim().replace(OZNAKA_BIH, (o) => (o.startsWith(",") ? ")" : ""));
+  return mesto.trim().slice(0, -` (${drzavaSaSpiska(mesto)!})`.length);
 }
 
 /** Delovi sistema koji se licima van Srbije otvaraju posebnom odlukom. */

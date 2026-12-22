@@ -314,7 +314,7 @@
     "mesto_iz_spiska": "Odaberi mjesto s popisa.",
     "beograd_opstina": "Za Beograd odaberi općinu ili prigradsko naselje, npr. Novi Beograd, Zemun ili Obrenovac.",
     "mesto_van_srbije_oglas": "Mjesto je izvan Srbije",
-    "van_srbije_bih": "Mjesto u Bosni i Hercegovini odaberi s popisa.",
+    "van_srbije_bih": "Mjesto odaberi s popisa.",
     "van_srbije_napomena": "Odaberi državu i upiši mjesto. Mjesto izvan Srbije ne prikazuje se na karti. Otvoreni su ti oglasi i razmjena, Pričaonica i poruke i poznanstva, a ostali dijelovi sustava zasad nisu otvoreni.",
     "drzava_label": "Država",
     "drzava_izaberi": "Odaberi državu",
@@ -327,7 +327,9 @@
     "poen_iznos": "{n, plural, one {<broj>#</broj> POEN} other {<broj>#</broj> POENA}}",
     "drzava_zivim": "Država u kojoj živiš",
     "drzava_srbija": "Srbija",
-    "drzava_bih": "Bosna i Hercegovina",
+    "drzava_fbih": "Federacija BiH",
+    "drzava_srpska": "Republika Srpska",
+    "drzava_brcko": "Brčko distrikt",
     "drzava_druga": "Druga država"
   },
   "status": {
@@ -2980,6 +2982,8 @@
     "podnaslov": "Odaberi nadimak za svoj račun."
   },
   "notifikacije": {
+    "mesto_sarajevo_naslov": "Provjeri svoje mjesto",
+    "mesto_sarajevo_tekst": "Uz mjesto sada piše entitet. Ako živiš u Istočnom Sarajevu, otvori profil i odaberi ga.",
     "mesto_vise_istih_naslov": "Ponovno odaberi svoje mjesto",
     "mesto_vise_istih_tekst": "Više mjesta zove se „{mesto}“. Otvori profil i odaberi svoje s popisa, da te drugi vide na pravom mjestu.",
     "status_novi_korisnik_naslov": "Tvoj status je sada: kandidat Kola",

@@ -2,10 +2,12 @@
 
 import { useState, useRef, useEffect } from "react";
 import { useTranslations } from "next-intl";
-import { SVA_NASELJA, PONUDA_BIH, PONUDA_SRBIJE, MAX_MESTO_VAN_SRBIJE, goloIme, jeBeogradBezOpstine, jeNejasno, normalizujNaselje as normalizuj, opstinaMesta, oznakaMesta, razresiMestoVanSrbije, razresiNaselje, razresiNaseljeUBiH, razresiNaseljeUSrbiji } from "@/lib/naselje";
+import { SVA_NASELJA, PONUDA_BIH, PONUDA_SRBIJE, MAX_MESTO_VAN_SRBIJE, goloIme, jeBeogradBezOpstine, jeNejasno, normalizujNaselje as normalizuj, opstinaMesta, oznakaMesta, razresiMestoVanSrbije, razresiNaselje, razresiNaseljeUEntitetu, razresiNaseljeUSrbiji } from "@/lib/naselje";
 import { GRAD_BEOGRAD, OPSTINE_BEOGRADA } from "@/lib/beograd-pravila";
 import { DRZAVE_SVETA } from "@/lib/drzave-sveta";
-import { bezOznakeDrzave, drzavaMesta, drzavaSaSpiska, mestoVanSrbije } from "@/lib/drzava-pravila";
+import { bezOznakeDrzave, drzavaSaSpiska, entitetMesta, mestoVanSrbije, type Entitet } from "@/lib/drzava-pravila";
+
+type Izbor = "SRB" | Entitet | "DRUGA";
 
 /** Države za izbor, redom po srpskoj abecedi (naziv se čuva u nazivu mesta, na srpskom). */
 const DRZAVE = [...DRZAVE_SVETA].sort((a, b) => a.localeCompare(b, "sr-Latn"));
@@ -37,8 +39,8 @@ interface Props {
   vanSrbije?: boolean;
   /** Tekst kućice; podrazumevano „Živim van Srbije”. */
   oznakaVanSrbije?: string;
-  /** Izabrana država BiH: nude se i upisuju samo mesta iz BiH. */
-  drzava?: "BA";
+  /** Izabran deo BiH: nude se i upisuju samo mesta iz njega. */
+  entitet?: Entitet;
 }
 
 /** Ceo naziv mesta za prikaz u polju; slobodan i nejasan (zatečen) zapis ostaje kakav jeste. */
@@ -51,12 +53,12 @@ const POZNATA = new Set(SVA_NASELJA);
  * Predlozi za uneti tekst: prvo SVA mesta baš tog imena (da se vidi svaka „Lukavica”),
  * pa do ukupno deset onih koja počinju unetim tekstom ili ga sadrže.
  */
-function predlozi(unos: string, samoSrbija: boolean, drzava?: "BA"): string[] {
+function predlozi(unos: string, samoSrbija: boolean, entitet?: Entitet): string[] {
   const q = normalizuj(unos.trim());
-  const izvor = drzava === "BA" ? PONUDA_BIH : samoSrbija ? PONUDA_SRBIJE : [...PONUDA_SRBIJE, ...PONUDA_BIH];
+  const izvor = entitet ? PONUDA_BIH.filter((n) => entitetMesta(n) === entitet) : samoSrbija ? PONUDA_SRBIJE : [...PONUDA_SRBIJE, ...PONUDA_BIH];
   // Beograd je krovno mesto (`beograd-pravila.ts`): ko kuca „Beograd” dobija opštine, a
   // ispod njih ostala mesta sa istim početkom („beo” → i Beočin).
-  const opstine = drzava !== "BA" && q.length >= 3 && normalizuj(GRAD_BEOGRAD).startsWith(q) ? OPSTINE_BEOGRADA : [];
+  const opstine = !entitet && q.length >= 3 && normalizuj(GRAD_BEOGRAD).startsWith(q) ? OPSTINE_BEOGRADA : [];
   const isti: string[] = [];
   const pocinju: string[] = [];
   const sadrze: string[] = [];
@@ -86,9 +88,10 @@ export default function LokacijaSearch(props: Props) {
   const { value, vanSrbije = false } = props;
   const tc = useTranslations("common");
   // Izbor države umesto kućice „Živim van Srbije" (131, 168; odluka vlasnika 20.12.2026):
-  // Srbija je podrazumevana; Srbija i BiH biraju mesto iz šifarnika, druga država ga upisuje.
-  const pocetna = (v: string) => (drzavaSaSpiska(v) !== null ? "DRUGA" : drzavaMesta(v) === "BA" ? "BA" : "RS");
-  const [izbor, setIzbor] = useState<"RS" | "BA" | "DRUGA">(() => (vanSrbije ? pocetna(value) : "RS"));
+  // Srbija je podrazumevana; Srbija i delovi BiH biraju mesto iz šifarnika (BiH po
+  // entitetima, odluka vlasnika 22.12.2026), druga država ga upisuje.
+  const pocetna = (v: string): Izbor => (drzavaSaSpiska(v) !== null ? "DRUGA" : entitetMesta(v) ?? "SRB");
+  const [izbor, setIzbor] = useState<Izbor>(() => (vanSrbije ? pocetna(value) : "SRB"));
   // Mesto sa naloga ume da stigne posle prvog prikaza (profil ga učitava sa servera).
   // Ono što je poslalo samo polje ne menja državu: inače bi prvo otkucano slovo uz
   // izabranu BiH vratilo izbor na Srbiju.
@@ -107,21 +110,23 @@ export default function LokacijaSearch(props: Props) {
         aria-label={tc("drzava_zivim")}
         value={izbor}
         onChange={(e) => {
-          setIzbor(e.target.value as "RS" | "BA" | "DRUGA");
+          setIzbor(e.target.value as Izbor);
           props.onChange("");
         }}
         className="mb-2 w-full min-h-11 px-3 py-2.5 rounded-kontrola border border-kolo-border bg-kolo-surface text-base text-kolo-text outline-none focus:border-kolo-green-600"
       >
-        <option value="RS">{tc("drzava_srbija")}</option>
-        <option value="BA">{tc("drzava_bih")}</option>
+        <option value="SRB">{tc("drzava_srbija")}</option>
+        <option value="FBiH">{tc("drzava_fbih")}</option>
+        <option value="RS">{tc("drzava_srpska")}</option>
+        <option value="BD">{tc("drzava_brcko")}</option>
         <option value="DRUGA">{tc("drzava_druga")}</option>
       </select>
       {izbor === "DRUGA" ? (
         <MestoVanSrbije value={value} onChange={javiIzPolja} id={props.id} />
       ) : (
-        <IzborNaselja key={izbor} {...props} onChange={javiIzPolja} drzava={izbor === "BA" ? "BA" : undefined} className="" />
+        <IzborNaselja key={izbor} {...props} onChange={javiIzPolja} entitet={izbor === "SRB" ? undefined : izbor} className="" />
       )}
-      {izbor !== "RS" && (
+      {izbor !== "SRB" && (
         <p className="mt-1 text-xs text-kolo-muted">{izbor === "DRUGA" ? tc("van_srbije_napomena") : tc("van_srbije_bih")}</p>
       )}
     </div>
@@ -186,7 +191,7 @@ function MestoVanSrbije({ value, onChange, id }: { value: string; onChange: (v: 
 }
 
 /** Izbor jednog naselja iz šifarnika (Srbija, BiH). */
-function IzborNaselja({ value, onChange, placeholder = "npr. Sombor", className = "", id, "aria-describedby": opisano, "aria-invalid": spoljnaGreska, samoSrbija = false, drzava }: Props) {
+function IzborNaselja({ value, onChange, placeholder = "npr. Sombor", className = "", id, "aria-describedby": opisano, "aria-invalid": spoljnaGreska, samoSrbija = false, entitet }: Props) {
   const tc = useTranslations("common");
   const [query, setQuery] = useState(() => uPolju(value));
   const [sugestije, setSugestije] = useState<string[]>([]);
@@ -241,7 +246,7 @@ function IzborNaselja({ value, onChange, placeholder = "npr. Sombor", className 
       setGreska(jeNejasno(value));
       return;
     }
-    const naselje = drzava === "BA" ? razresiNaseljeUBiH(s) : samoSrbija ? razresiNaseljeUSrbiji(s) : razresiNaselje(s);
+    const naselje = entitet ? razresiNaseljeUEntitetu(s, entitet) : samoSrbija ? razresiNaseljeUSrbiji(s) : razresiNaselje(s);
     if (naselje && !jeNejasno(naselje)) {
       setGreska(false);
       setQuery(oznakaMesta(naselje));
@@ -258,8 +263,8 @@ function IzborNaselja({ value, onChange, placeholder = "npr. Sombor", className 
     setQuery(val);
     // Enter šalje obrazac bez napuštanja polja: roditelj ne sme da dobije goli naziv
     // koji nose dva mesta, ni (uz izabranu BiH) mesto u Srbiji.
-    const naselje = drzava === "BA" ? razresiNaseljeUBiH(val) : razresiNaselje(val);
-    javi(jeNejasno(naselje) ? "" : drzava === "BA" ? (naselje ?? "") : val);
+    const naselje = entitet ? razresiNaseljeUEntitetu(val, entitet) : razresiNaselje(val);
+    javi(jeNejasno(naselje) ? "" : entitet ? (naselje ?? "") : val);
     setAktivniIndex(-1);
     setGreska(false);
     if (val.trim().length < 2) {
@@ -267,7 +272,7 @@ function IzborNaselja({ value, onChange, placeholder = "npr. Sombor", className 
       setShowSugestije(false);
       return;
     }
-    setSugestije(predlozi(val, samoSrbija, drzava));
+    setSugestije(predlozi(val, samoSrbija, entitet));
     setShowSugestije(true);
   }
 
@@ -315,7 +320,7 @@ function IzborNaselja({ value, onChange, placeholder = "npr. Sombor", className 
         onFocus={() => {
           if (query.trim().length >= 2) {
             // Posle izbora fokus nudi sva mesta istog imena, da se lako zameni.
-            setSugestije(predlozi(value && query === uPolju(value) ? goloIme(value) : query, samoSrbija, drzava));
+            setSugestije(predlozi(value && query === uPolju(value) ? goloIme(value) : query, samoSrbija, entitet));
             setShowSugestije(true);
           }
         }}

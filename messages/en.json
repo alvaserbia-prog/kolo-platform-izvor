@@ -314,7 +314,7 @@
     "mesto_iz_spiska": "Choose a place from the list.",
     "beograd_opstina": "For Belgrade, choose a municipality or a suburban settlement, e.g. Novi Beograd, Zemun or Obrenovac.",
     "mesto_van_srbije_oglas": "The place is outside Serbia",
-    "van_srbije_bih": "Choose a place in Bosnia and Herzegovina from the list.",
+    "van_srbije_bih": "Pick your place from the list.",
     "van_srbije_napomena": "Choose the country and enter the place. A place outside Serbia is not shown on the map. Listings and exchange, the Chat room and messages, and acquaintances are open to you; the other parts of the system are not open yet.",
     "drzava_label": "Country",
     "drzava_izaberi": "Choose a country",
@@ -327,7 +327,9 @@
     "poen_iznos": "{n, plural, other {<broj>#</broj> POEN}}",
     "drzava_zivim": "Country you live in",
     "drzava_srbija": "Serbia",
-    "drzava_bih": "Bosnia and Herzegovina",
+    "drzava_fbih": "Federation of BiH",
+    "drzava_srpska": "Republika Srpska",
+    "drzava_brcko": "Brčko District",
     "drzava_druga": "Another country"
   },
   "status": {
@@ -2980,6 +2982,8 @@
     "podnaslov": "Choose a nickname for your account."
   },
   "notifikacije": {
+    "mesto_sarajevo_naslov": "Check your place",
+    "mesto_sarajevo_tekst": "The entity now appears next to your place. If you live in East Sarajevo, open your profile and choose it.",
     "mesto_vise_istih_naslov": "Choose your place again",
     "mesto_vise_istih_tekst": "Several places are called “{mesto}”. Open your profile and pick yours from the list, so others see you in the right place.",
     "status_novi_korisnik_naslov": "Your status is now: Kolo candidate",

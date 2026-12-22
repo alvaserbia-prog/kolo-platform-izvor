@@ -314,7 +314,7 @@
     "mesto_iz_spiska": "Vyber miesto zo zoznamu.",
     "beograd_opstina": "Pri Belehrade vyber obec alebo prímestskú osadu, napr. Novi Beograd, Zemun alebo Obrenovac.",
     "mesto_van_srbije_oglas": "Miesto je mimo Srbska",
-    "van_srbije_bih": "Miesto v Bosne a Hercegovine vyber zo zoznamu.",
+    "van_srbije_bih": "Obec vyber zo zoznamu.",
     "van_srbije_napomena": "Vyber štát a zadaj miesto. Miesto mimo Srbska sa na mape nezobrazuje. Máš otvorené inzeráty a výmenu, Pričaonicu, správy a známosti, ostatné časti systému zatiaľ otvorené nie sú.",
     "drzava_label": "Štát",
     "drzava_izaberi": "Vyber štát",
@@ -327,7 +327,9 @@
     "poen_iznos": "{n, plural, one {<broj>#</broj> POEN} other {<broj>#</broj> {n, plural, few {POENY} many {POENU} other {POENOV}}}}",
     "drzava_zivim": "Štát, v ktorom žiješ",
     "drzava_srbija": "Srbsko",
-    "drzava_bih": "Bosna a Hercegovina",
+    "drzava_fbih": "Federácia BaH",
+    "drzava_srpska": "Republika srbská",
+    "drzava_brcko": "Dištrikt Brčko",
     "drzava_druga": "Iný štát"
   },
   "status": {
@@ -2980,6 +2982,8 @@
     "podnaslov": "Vyber si prezývku pre svoj účet."
   },
   "notifikacije": {
+    "mesto_sarajevo_naslov": "Skontroluj svoju obec",
+    "mesto_sarajevo_tekst": "Pri obci je teraz uvedená aj entita. Ak žiješ vo Východnom Sarajeve, otvor profil a vyber ho.",
     "mesto_vise_istih_naslov": "Vyber si svoju obec znova",
     "mesto_vise_istih_tekst": "Viac obcí sa volá „{mesto}“. Otvor profil a vyber si svoju zo zoznamu, aby ťa ostatní videli na správnom mieste.",
     "status_novi_korisnik_naslov": "Tvoj status je teraz: kandidát Kola",
