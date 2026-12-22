@@ -37,7 +37,7 @@ import {
   type NacinPotvrdeClana,
   type VrstaVerifikacije,
 } from "@/lib/protokol/dokaz-stvarnosti";
-import { dnevniTempo, pocetakDana, PRAG_ZAUSTAVLJANJA } from "@/lib/potvrde-dnevno-pravila";
+import { dnevniTempo, pocetakProzora, MAKS_POTVRDA } from "@/lib/potvrde-dnevno-pravila";
 import { posaljiAdminAlert } from "@/lib/adminAlert";
 import { logAdminAkcija } from "@/lib/audit";
 import { obavesti } from "@/lib/notifikacije";
@@ -70,7 +70,7 @@ export class VerifikacijaGreska extends Error {
   constructor(
     message: string,
     public statusCode: number = 400,
-    /** Peta potvrda u danu — potvrđivanje je zaustavljeno (dokaz stvarnosti čl. 21). */
+    /** Šesta potvrda u 24 časa — potvrđivanje je zaustavljeno (dokaz stvarnosti čl. 21). */
     public zaustavljeno: boolean = false
   ) {
     super(message);
@@ -209,34 +209,38 @@ const IZBOR_UCESNIKA = {
 } as const;
 
 /**
- * Broj verifikacija koje je verifikator obavio danas, za dnevni tempo (čl. 21 st. 1):
- * verifikacije (potvrde i uvođenja) i potvrde gosta Kola koje je on dao — lično,
- * telefonom i sa spiska povezanih (sve su `izvor: CLAN_KOLA`). Odluka Fondacije i
+ * Vremena verifikacija koje je verifikator obavio u poslednja 24 časa, za dnevni tempo
+ * (čl. 21 st. 1): verifikacije (potvrde i uvođenja) i potvrde gosta Kola koje je on dao —
+ * lično, telefonom i sa spiska povezanih (sve su `izvor: CLAN_KOLA`). Odluka Fondacije i
  * stari zapisi automatske potvrde lanca se ne broje. Ekran `/verifikacija`
- * koristi isti broj, da upozorenje stoji PRE unosa koda.
+ * koristi isti spisak, da upozorenje stoji PRE unosa koda.
  */
-export async function brojVerifikacijaDanas(
+export async function vremenaPotvrdaUProzoru(
   verifikatorId: string,
   db: Tx | typeof prisma = prisma,
-): Promise<number> {
-  const od = pocetakDana();
+): Promise<Date[]> {
+  const od = pocetakProzora();
   const [veze, potvrde] = await Promise.all([
-    db.verifikacionaVeza.count({ where: { verifikatorId, vremenskiZig: { gte: od } } }),
-    db.potvrdaClana.count({
-      where: { potvrdioId: verifikatorId, izvor: "CLAN_KOLA", ponistenaAt: null, createdAt: { gte: od } },
+    db.verifikacionaVeza.findMany({
+      where: { verifikatorId, vremenskiZig: { gt: od } },
+      select: { vremenskiZig: true },
+    }),
+    db.potvrdaClana.findMany({
+      where: { potvrdioId: verifikatorId, izvor: "CLAN_KOLA", ponistenaAt: null, createdAt: { gt: od } },
+      select: { createdAt: true },
     }),
   ]);
-  return veze + potvrde;
+  return [...veze.map((v) => v.vremenskiZig), ...potvrde.map((p) => p.createdAt)];
 }
 
-/** Dnevni tempo (čl. 21): baca na petoj, vraća redni broj uz 3. i 4. */
+/** Dnevni tempo (čl. 21): baca na šestoj, vraća redni broj uz 3, 4. i 5. */
 async function proveriTempo(tx: Tx, verifikatorId: string): Promise<number | null> {
-  const tempo = dnevniTempo(await brojVerifikacijaDanas(verifikatorId, tx));
+  const tempo = dnevniTempo((await vremenaPotvrdaUProzoru(verifikatorId, tx)).length);
   if (!tempo.sme) {
     throw new VerifikacijaGreska(
-      // Tekst bez broja: srpska rečenica je ključ prevoda (`kljucGreske`), pa
-      // promenljiv deo ne sme da uđe u nju.
-      "Peta potvrda u istom danu se ne upisuje. Potvrđivanje ti je zaustavljeno do ponoći, a Fondacija je obaveštena. Sve ostalo na platformi radi kao i do sada.",
+      // Tekst bez promenljivih: srpska rečenica je ključ prevoda (`kljucGreske`), pa
+      // trenutak od kog je moguća sledeća potvrda pokazuje ekran, ne poruka.
+      "Najviše pet potvrda može da se upiše u 24 časa. Sledeća je moguća kad istekne 24 časa od ranije potvrde. Fondacija je obaveštena, a sve ostalo na platformi radi kao i do sada.",
       429,
       true
     );
@@ -641,8 +645,8 @@ async function dovrsiVerifikaciju(fazaJedan: FazaJedan): Promise<IzvrsiVerifikac
 }
 
 /**
- * Peta potvrda u danu je odbijena (čl. 21 st. 3): Fondacija se obaveštava. Jednom
- * dnevno po članu — ponovljeni pokušaji istog dana ne šalju novo obaveštenje.
+ * Šesta potvrda u 24 časa je odbijena (čl. 21 st. 3): Fondacija se obaveštava. Jednom
+ * u 24 časa po članu — ponovljeni pokušaji ne šalju novo obaveštenje.
  * Ne baca: obaveštenje ne sme da pokvari odgovor korisniku.
  */
 async function javiZaustavljanje(verifikatorId: string): Promise<void> {
@@ -651,16 +655,16 @@ async function javiZaustavljanje(verifikatorId: string): Promise<void> {
       where: {
         akcija: "POTVRDJIVANJE_ZAUSTAVLJENO",
         targetId: verifikatorId,
-        createdAt: { gte: pocetakDana() },
+        createdAt: { gt: pocetakProzora() },
       },
       select: { id: true },
     });
     if (vec) return;
     const u = await prisma.user.findUnique({ where: { id: verifikatorId }, select: { pseudonim: true } });
-    await logAdminAkcija(verifikatorId, "POTVRDJIVANJE_ZAUSTAVLJENO", verifikatorId, `pokušaj ${PRAG_ZAUSTAVLJANJA}. potvrde u danu`);
+    await logAdminAkcija(verifikatorId, "POTVRDJIVANJE_ZAUSTAVLJENO", verifikatorId, `pokušaj ${MAKS_POTVRDA + 1}. potvrde u 24 časa`);
     await posaljiAdminAlert(
-      "Potvrđivanje zaustavljeno do ponoći",
-      `Član „${u?.pseudonim ?? verifikatorId}" je pokušao ${PRAG_ZAUSTAVLJANJA}. potvrdu u istom danu (dokaz stvarnosti čl. 21). Potvrđivanje mu je zaustavljeno do ponoći; ostalo radi. Proceniti da li treba pokrenuti postupak iz Glave IX ili suspenziju po Uslovima.`
+      "Potvrđivanje zaustavljeno: dostignuta granica u 24 časa",
+      `Član „${u?.pseudonim ?? verifikatorId}" je pokušao ${MAKS_POTVRDA + 1}. potvrdu u 24 časa (dokaz stvarnosti čl. 21). Potvrđivanje mu stoji dok ne istekne 24 časa od ranije potvrde; ostalo radi. Proceniti da li treba pokrenuti postupak iz Glave IX ili suspenziju po Uslovima.`
     );
   } catch (e) {
     console.error("[verifikacija] obaveštenje o zaustavljanju nije poslato", e);

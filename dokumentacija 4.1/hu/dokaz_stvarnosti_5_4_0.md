@@ -274,13 +274,13 @@
 
 ### 21. cikk — A megerősítés napi üteme
 
-(1) A hitelesítő által elvégezhető hitelesítések száma nem korlátozott. Az ütem korlátozott: a hitelesítő által egy naptári napon, szerbiai idő szerint elvégzett hitelesítéseket kell számolni, ideértve a Kolo-vendégek megerősítését, a kapcsolódók listájáról adott megerősítéseket és a telefonos beszélgetés alapján történő megerősítéseket is.
+(1) A hitelesítő által elvégezhető hitelesítések száma nem korlátozott. Az ütem korlátozott: 24 órán belül ugyanazon hitelesítőtől legfeljebb öt hitelesítés kerül nyilvántartásba, ideértve a Kolo-vendégek megerősítését, a kapcsolódók listájáról adott megerősítéseket és a telefonos beszélgetés alapján történő megerősítéseket is. Minden hitelesítés nem számít többé, amint az elvégzése óta 24 óra eltelt.
 
-(2) Az ugyanazon a napon végzett harmadik és negyedik hitelesítés előtt a hitelesítőt figyelmeztetni kell arra, hogy nagyobb számú személy gyors megerősítése az ismeretségi lánccal való esetleges visszaélés jelének minősül, és hogy ha folytatja, a megerősítés lehetőségét leállítják számára.
+(2) A 24 órán belüli harmadik, negyedik és ötödik hitelesítés előtt a hitelesítőt figyelmeztetni kell arra, hogy nagyobb számú személy gyors megerősítése az ismeretségi lánccal való esetleges visszaélés jelének minősül.
 
-(3) Az ugyanazon a napon végzett ötödik hitelesítés nem kerül nyilvántartásba. A hitelesítő hitelesítési lehetőségét az adott nap végéig leállítják, és erről az Alapítványt értesítik. A leállítás kizárólag más felhasználók hitelesítésére vonatkozik; a platform többi funkciója továbbra is elérhető marad.
+(3) A 24 órán belüli hatodik hitelesítés nem kerül nyilvántartásba. A hitelesítő akkor hitelesíthet ismét, amikor az elmúlt 24 órában végzett hitelesítéseinek száma öt alá csökken. A hatodik hitelesítés kísérletéről az Alapítványt értesítik. A leállítás kizárólag más felhasználók hitelesítésére vonatkozik; a platform többi funkciója továbbra is elérhető marad.
 
-(4) A hitelesítés leállítása előre meghatározott, mindenki számára azonos napi korlát: nem döntéssel szabják ki, nem kerül jogsértésként rögzítésre, és a nap leteltével megszűnik. Az értesítés alapján az Alapítvány megindíthatja a IX. fejezet szerinti eljárást, vagy a Felhasználási feltételek szerinti felfüggesztési eljárást.
+(4) A hitelesítés leállítása előre meghatározott, mindenki számára azonos korlát: nem döntéssel szabják ki, nem kerül jogsértésként rögzítésre, és az e cikk (3) bekezdése szerinti feltétel teljesülésével magától megszűnik. Az értesítés alapján az Alapítvány megindíthatja a IX. fejezet szerinti eljárást, vagy a Felhasználási feltételek szerinti felfüggesztési eljárást.
 
 (5) Az e cikkben foglalt szabály minden hitelesítőre vonatkozik, ideértve az alapítókat, a Kolo-őrzőket és a Kolo-vendégeket is.
 

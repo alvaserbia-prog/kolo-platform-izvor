@@ -274,13 +274,13 @@
 
 ### Článok 21 — Denné tempo potvrdzovania
 
-(1) Počet verifikácií, ktoré verifikátor môže vykonať, nie je obmedzený. Obmedzuje sa tempo: počítajú sa verifikácie, ktoré verifikátor vykonal v priebehu jedného kalendárneho dňa podľa času v Srbsku, vrátane potvrdení hosťa Kola, potvrdení zo zoznamu prepojených a potvrdení na základe telefonického rozhovoru.
+(1) Počet verifikácií, ktoré verifikátor môže vykonať, nie je obmedzený. Obmedzuje sa tempo: za 24 hodín sa eviduje najviac päť verifikácií toho istého verifikátora, vrátane potvrdení hosťa Kola, potvrdení zo zoznamu prepojených a potvrdení na základe telefonického rozhovoru. Každá verifikácia sa prestáva počítať, keď od jej vykonania uplynie 24 hodín.
 
-(2) Pred treťou a pred štvrtou verifikáciou v ten istý deň je verifikátor upozornený, že rýchle potvrdzovanie väčšieho počtu osôb sa považuje za znak možného zneužívania reťaze známostí a že ak bude pokračovať, potvrdzovanie mu bude zastavené.
+(2) Pred treťou, štvrtou a piatou verifikáciou v priebehu 24 hodín je verifikátor upozornený, že rýchle potvrdzovanie väčšieho počtu osôb sa považuje za znak možného zneužívania reťaze známostí.
 
-(3) Piata verifikácia v ten istý deň sa neeviduje. Verifikátorovi sa možnosť verifikovania zastaví do uplynutia tohto dňa a Fondácia je o tom upovedomená. Zastavenie sa vzťahuje výlučne na verifikovanie iných používateľov; ostatné funkcie platformy zostávajú dostupné.
+(3) Šiesta verifikácia v priebehu 24 hodín sa neeviduje. Verifikátor môže opäť verifikovať, keď počet jeho verifikácií za posledných 24 hodín klesne pod päť. O pokuse o šiestu verifikáciu je upovedomená Fondácia. Zastavenie sa vzťahuje výlučne na verifikovanie iných používateľov; ostatné funkcie platformy zostávajú dostupné.
 
-(4) Zastavenie verifikovania je vopred určená denná hranica, rovnaká pre každého: neukladá sa rozhodnutím, nezaznamenáva sa ako porušenie a zaniká uplynutím dňa. Na základe upovedomenia môže Fondácia začať konanie podľa Hlavy IX alebo konanie o pozastavení podľa Podmienok používania.
+(4) Zastavenie verifikovania je vopred určená hranica, rovnaká pre každého: neukladá sa rozhodnutím, nezaznamenáva sa ako porušenie a zaniká samo, za podmienky podľa odseku 3 tohto článku. Na základe upovedomenia môže Fondácia začať konanie podľa Hlavy IX alebo konanie o pozastavení podľa Podmienok používania.
 
 (5) Pravidlo podľa tohto článku platí pre všetkých verifikátorov vrátane zakladateľov, strážcov Kola a hostí Kola.
 

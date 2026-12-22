@@ -108,7 +108,7 @@ A Kolo guest is later confirmed by a Kolo member who knows them personally. Unli
       {
         id: 118,
         pitanje: `How many people can I confirm or bring in?`,
-        odgovor: `The number is not limited; the pace is. In one day all your confirmations and introductions are counted, including those from the list of connections. With the third and fourth you get a warning, and the fifth is not recorded and your confirming stops until midnight. Everything else works as usual. If you are bringing in several people, spread the confirmations over several days.`,
+        odgovor: `The number is not limited; the pace is: no more than five confirmations within 24 hours. All your confirmations and introductions are counted, including those from the list of connections. Each one stops counting 24 hours after it was given, and only then can you give the next one. With the third, fourth and fifth you get a warning. Everything else works as usual. If you are bringing in several people, spread the confirmations over several days.`,
       },
       {
         id: 119,

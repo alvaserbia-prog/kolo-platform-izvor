@@ -274,13 +274,13 @@
 
 ### Article 21 — Daily pace of confirming
 
-(1) The number of verifications a verifier may perform is not limited. What is limited is the pace: the verifications the verifier has performed in the course of one calendar day according to Serbian time are counted, including confirmations of Kolo guests, confirmations from the list of linked users and confirmations on the basis of a telephone conversation.
+(1) The number of verifications a verifier may perform is not limited. What is limited is the pace: no more than five verifications by the same verifier are recorded within 24 hours, including confirmations of Kolo guests, confirmations from the list of linked users and confirmations on the basis of a telephone conversation. Each verification stops counting once 24 hours have passed since it was performed.
 
-(2) Before the third and before the fourth verification on the same day, the verifier is warned that rapidly confirming a larger number of persons is regarded as a sign of possible abuse of the chain of acquaintances and that, if they continue, their confirming will be stopped.
+(2) Before the third, fourth and fifth verification within 24 hours, the verifier is warned that rapidly confirming a larger number of persons is regarded as a sign of possible abuse of the chain of acquaintances.
 
-(3) The fifth verification on the same day is not recorded. The verifier's ability to verify is stopped until the end of that day, and the Foundation is notified thereof. The stop applies exclusively to verifying other users; other platform functions remain available.
+(3) A sixth verification within 24 hours is not recorded. The verifier may verify again once the number of their verifications in the last 24 hours falls below five. The Foundation is notified of an attempted sixth verification. The stop applies exclusively to verifying other users; other platform functions remain available.
 
-(4) Stopping verifying is a daily limit set in advance, the same for everyone: it is not imposed by a decision, is not recorded as a breach and ceases at the end of the day. On the occasion of the notification, the Foundation may initiate the procedure under Chapter IX or the suspension procedure under the Terms of Use.
+(4) Stopping verifying is a limit set in advance, the same for everyone: it is not imposed by a decision, is not recorded as a breach and ceases by itself, on the condition set out in paragraph 3 of this Article. On the occasion of the notification, the Foundation may initiate the procedure under Chapter IX or the suspension procedure under the Terms of Use.
 
 (5) The rule in this Article applies to all verifiers, including founders, Kolo keepers and Kolo guests.
 

@@ -274,13 +274,13 @@
 
 ### Članak 21. — Dnevni tempo potvrđivanja
 
-(1) Broj verifikacija koje verifikator može obaviti nije ograničen. Ograničava se tempo: broje se verifikacije koje je verifikator obavio tijekom jednoga kalendarskog dana po vremenu u Srbiji, uključujući potvrde gosta Kola, potvrde s popisa povezanih i potvrde na temelju telefonskog razgovora.
+(1) Broj verifikacija koje verifikator može obaviti nije ograničen. Ograničava se tempo: u 24 sata evidentira se najviše pet verifikacija istoga verifikatora, uključujući potvrde gosta Kola, potvrde s popisa povezanih i potvrde na temelju telefonskog razgovora. Svaka se verifikacija prestaje brojiti kada protekne 24 sata od kada je obavljena.
 
-(2) Prije treće i prije četvrte verifikacije u istom danu verifikator se upozorava da se brzo potvrđivanje većeg broja osoba smatra znakom moguće zlouporabe lanca poznanstava i da će mu, ako nastavi, potvrđivanje biti zaustavljeno.
+(2) Prije treće, četvrte i pete verifikacije u 24 sata verifikator se upozorava da se brzo potvrđivanje većeg broja osoba smatra znakom moguće zlouporabe lanca poznanstava.
 
-(3) Peta verifikacija u istom danu ne evidentira se. Verifikatoru se mogućnost verificiranja zaustavlja do isteka toga dana, a Zaklada se o tome obavještava. Zaustavljanje se odnosi isključivo na verificiranje drugih korisnika; ostale funkcije platforme ostaju dostupne.
+(3) Šesta verifikacija u 24 sata ne evidentira se. Verifikator ponovno može verificirati kada broj njegovih verifikacija u posljednja 24 sata padne ispod pet. O pokušaju šeste verifikacije obavještava se Zaklada. Zaustavljanje se odnosi isključivo na verificiranje drugih korisnika; ostale funkcije platforme ostaju dostupne.
 
-(4) Zaustavljanje verificiranja unaprijed je određena dnevna granica, jednaka za svakoga: ne izriče se odlukom, ne bilježi se kao povreda i prestaje istekom dana. Povodom obavijesti Zaklada može pokrenuti postupak iz Glave IX. ili postupak suspenzije prema Uvjetima korištenja.
+(4) Zaustavljanje verificiranja unaprijed je određena granica, jednaka za svakoga: ne izriče se odlukom, ne bilježi se kao povreda i prestaje samo po sebi, uz uvjet iz stavka 3. ovoga članka. Povodom obavijesti Zaklada može pokrenuti postupak iz Glave IX. ili postupak suspenzije prema Uvjetima korištenja.
 
 (5) Pravilo iz ovoga članka vrijedi za sve verifikatore, uključujući osnivače, čuvare Kola i goste Kola.
 

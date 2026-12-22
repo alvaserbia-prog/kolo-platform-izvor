@@ -28,7 +28,8 @@ import { jeAdmin, mozeNadzor } from "@/lib/dozvole";
 import { izracunajNadzorBroj } from "@/lib/chrome-podaci";
 import Link from "next/link";
 import PokaziKodDugme from "@/components/verifikacija/PokaziKodDugme";
-import { brojVerifikacijaDanas } from "@/lib/protokol/verifikacija-service";
+import { sledecaMogucaOd } from "@/lib/potvrde-dnevno-pravila";
+import { vremenaPotvrdaUProzoru } from "@/lib/protokol/verifikacija-service";
 import { mojZahtev, osnoviZaSpisak, upisaoZrno, uslovRazgovoraRadiPotvrde } from "@/lib/protokol/zahtev-razgovor";
 import OznakaStatusa from "@/components/OznakaStatusa";
 import { dohvatiZabelezenePotvrde } from "@/lib/protokol/potvrda-poen";
@@ -118,9 +119,10 @@ export default async function VerifikacijaPage() {
   const potvrdjen = jePotvrdjen(status);
   // Verifikuje svaki verifikovan učesnik: gost Kola UVODI (čl. 4 st. 2),
   // član Kola, čuvar i osnivač POTVRĐUJU. Kočnica je dnevni tempo (čl. 21), a broj
-  // današnjih verifikacija ide formi, koja sama pokazuje upozorenje.
+  // verifikacija u poslednja 24 časa ide formi, koja sama pokazuje upozorenje.
   const mozeDaVerifikuje = jeVerifikovan(status);
-  const potvrdaDanas = mozeDaVerifikuje ? await brojVerifikacijaDanas(userId) : 0;
+  const vremenaPotvrda = mozeDaVerifikuje ? await vremenaPotvrdaUProzoru(userId) : [];
+  const sledecaOd = sledecaMogucaOd(vremenaPotvrda);
   // „Moj kod" služi onome ko verifikaciju još može da primi: korisnik (od bilo kog
   // verifikovanog) i gost Kola (samo potvrdu člana Kola). Osnivač nikad.
 
@@ -253,7 +255,7 @@ export default async function VerifikacijaPage() {
         opis={mozeDaVerifikuje
           ? t(bezPotvrde ? "zaglavlje_red_uvodjenja" : "zaglavlje_red_potvrda", {
               n: user.verifikacijeKojeSamObavio.length,
-              danas: potvrdaDanas,
+              danas: vremenaPotvrda.length,
             })
           : undefined}
       >
@@ -338,7 +340,8 @@ export default async function VerifikacijaPage() {
           {mozeDaVerifikuje && (
             <VerifikujNekoga
               mozeDaVerifikuje={mozeDaVerifikuje}
-              potvrdaDanas={potvrdaDanas}
+              potvrdaUProzoru={vremenaPotvrda.length}
+              sledecaOd={sledecaOd?.toISOString() ?? null}
               rezim={bezPotvrde ? "UVODJENJE" : "POTVRDA"}
             />
           )}

@@ -2,12 +2,13 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
 import dynamic from "next/dynamic";
 import UspehKartica from "@/components/UspehKartica";
 import { dogadjaj } from "@/lib/analitika";
-import { dnevniTempo, PRAG_ZAUSTAVLJANJA } from "@/lib/potvrde-dnevno-pravila";
+import { dnevniTempo, MAKS_POTVRDA } from "@/lib/potvrde-dnevno-pravila";
+import { fmtDatumVreme } from "@/lib/format";
 import Dugme from "@/components/ui/Dugme";
 import Obavestenje from "@/components/ui/Obavestenje";
 import { KLASE_UNOSA } from "@/components/ui/Polje";
@@ -31,21 +32,26 @@ type Rezim = "POTVRDA" | "UVODJENJE";
  *    Istim kodom potvrđuje i gosta Kola koga lično zna.
  *  - `UVODJENJE` — gost Kola: „Uvedi u Kolo" poznanika (čl. 4 st. 2).
  *
- * 🔴 Upozorenje iz dokaza stvarnosti čl. 21 („PRE treće i pre četvrte potvrde u
- * danu") stoji IZNAD forme, pre unosa koda — ne tek u odgovoru posle upisa.
- * `potvrdaDanas` dolazi sa servera; posle svake potvrde `router.refresh()` ga osveži.
+ * 🔴 Upozorenje iz dokaza stvarnosti čl. 21 (pre treće, četvrte i pete potvrde u
+ * 24 časa) stoji IZNAD forme, pre unosa koda — ne tek u odgovoru posle upisa.
+ * `potvrdaUProzoru` i `sledecaOd` dolaze sa servera; posle svake potvrde
+ * `router.refresh()` ih osveži.
  */
 export default function VerifikujNekoga({
   mozeDaVerifikuje,
-  potvrdaDanas,
+  potvrdaUProzoru,
+  sledecaOd,
   rezim = "POTVRDA",
 }: {
   mozeDaVerifikuje: boolean;
-  potvrdaDanas: number;
+  potvrdaUProzoru: number;
+  /** Od kada je moguća sledeća (ISO), kad je granica dostignuta. */
+  sledecaOd: string | null;
   /** `UVODJENJE` za gosta Kola (čl. 4 st. 2); podrazumevano `POTVRDA`. */
   rezim?: Rezim;
 }) {
   const t = useTranslations("verifikacija");
+  const locale = useLocale();
   const router = useRouter();
   const [mod, setMod] = useState<Mod>("izbor");
   const [tokenIliBroj, setTokenIliBroj] = useState("");
@@ -57,7 +63,7 @@ export default function VerifikujNekoga({
   const [uspehUpozorenje, setUspehUpozorenje] = useState<number | null>(null);
   const [uspehVrsta, setUspehVrsta] = useState<string | null>(null);
   const [nacin, setNacin] = useState<Nacin>("LICNO");
-  const tempo = dnevniTempo(potvrdaDanas);
+  const tempo = dnevniTempo(potvrdaUProzoru);
   const uvodjenje = rezim === "UVODJENJE";
   const naslov = uvodjenje ? t("vn_naslov_uvodjenje") : t("vn_naslov");
 
@@ -79,7 +85,18 @@ export default function VerifikujNekoga({
           <NaslovSekcije>{naslov}</NaslovSekcije>
         </div>
         <Obavestenje vrsta="upozorenje">
-          {t("vn_zaustavljeno_n", { danas: potvrdaDanas })}{" "}
+          {t("vn_zaustavljeno_n", {
+            broj: potvrdaUProzoru,
+            vreme: sledecaOd
+              ? fmtDatumVreme(sledecaOd, locale, {
+                  timeZone: "Europe/Belgrade",
+                  day: "numeric",
+                  month: "numeric",
+                  hour: "2-digit",
+                  minute: "2-digit",
+                })
+              : "",
+          })}{" "}
           <Link href="/cesto-postavljena-pitanja#ukljucivanje" className="font-semibold underline">
             {t("vn_vise_ljudi")}
           </Link>
@@ -145,7 +162,7 @@ export default function VerifikujNekoga({
                 : t("vn_uspeh_opis")}
             {uspehUpozorenje !== null && (
               <span className="block mt-2 text-kolo-gold-700">
-                {t("vn_upozorenje_posle", { redni: uspehUpozorenje, prag: PRAG_ZAUSTAVLJANJA })}
+                {t("vn_upozorenje_posle", { redni: uspehUpozorenje, maks: MAKS_POTVRDA })}
               </span>
             )}
           </>
@@ -169,7 +186,7 @@ export default function VerifikujNekoga({
 
       {tempo.upozorenje && (
         <Obavestenje vrsta="upozorenje" className="mb-3">
-          {t("vn_upozorenje_dnevno", { redni: tempo.sledeca, prag: PRAG_ZAUSTAVLJANJA })}
+          {t("vn_upozorenje_dnevno", { redni: tempo.sledeca, maks: MAKS_POTVRDA })}
         </Obavestenje>
       )}
 

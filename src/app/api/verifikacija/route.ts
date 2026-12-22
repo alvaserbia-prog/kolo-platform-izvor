@@ -11,8 +11,8 @@
  * Ishod (`vrsta`): POTVRDA (član Kola) · UVODJENJE (gost Kola) ·
  * POTVRDA_CLANA (gost Kola je potvrđen; bez POEN-a; potvrđeni dobija spisak
  * povezanih, čl. 17 — automatske potvrde lanca nema od seta 4.8.3). Kod verifikacije se POEN beleži za oba (upis čeka prvi doprinos).
- * Dnevni tempo (dokaz stvarnosti čl. 21): uz 3. i 4. potvrdu u danu vraća
- * `upozorenjeDnevno`; peta se odbija sa 429.
+ * Dnevni tempo (dokaz stvarnosti čl. 21): uz 3, 4. i 5. potvrdu u 24 časa vraća
+ * `upozorenjeDnevno`; šesta se odbija sa 429.
  */
 import { NextRequest, NextResponse } from "next/server";
 import { greska } from "@/lib/greska-api";
@@ -82,8 +82,8 @@ export async function POST(req: NextRequest) {
       vrsta: rez.vrsta,
       // Koliko ljudi ima na spisku povezanih onaj ko je sada postao član Kola (čl. 17).
       povezani: rez.povezani,
-      // 3. ili 4. potvrda u danu (dokaz stvarnosti čl. 21) — ekran uz uspeh pokazuje
-      // i upozorenje da peta zaustavlja potvrđivanje do ponoći.
+      // 3, 4. ili 5. potvrda u 24 časa (dokaz stvarnosti čl. 21) — ekran uz uspeh pokazuje
+      // i upozorenje da je najviše pet potvrda u 24 časa.
       upozorenjeDnevno: rez.upozorenjeDnevno,
     });
   } catch (e) {

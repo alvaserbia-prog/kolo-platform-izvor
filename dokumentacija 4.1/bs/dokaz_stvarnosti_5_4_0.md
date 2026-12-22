@@ -274,13 +274,13 @@
 
 ### Član 21 — Dnevni tempo potvrđivanja
 
-(1) Broj verifikacija koje verifikator može da obavi nije ograničen. Ograničava se tempo: broje se verifikacije koje je verifikator obavio u toku jednog kalendarskog dana po vremenu u Srbiji, uključujući potvrde gosta Kola, potvrde sa spiska povezanih i potvrde na osnovu razgovora telefonom.
+(1) Broj verifikacija koje verifikator može da obavi nije ograničen. Ograničava se tempo: u 24 sata evidentira se najviše pet verifikacija istog verifikatora, uključujući potvrde gosta Kola, potvrde sa spiska povezanih i potvrde na osnovu razgovora telefonom. Svaka verifikacija prestaje da se broji kada protekne 24 sata od kada je obavljena.
 
-(2) Prije treće i prije četvrte verifikacije u istom danu verifikator se upozorava da se brzo potvrđivanje većeg broja lica smatra znakom moguće zloupotrebe lanca poznanstava i da će mu, ako nastavi, potvrđivanje biti zaustavljeno.
+(2) Prije treće, četvrte i pete verifikacije u 24 sata verifikator se upozorava da se brzo potvrđivanje većeg broja lica smatra znakom moguće zloupotrebe lanca poznanstava.
 
-(3) Peta verifikacija u istom danu se ne evidentira. Verifikatoru se mogućnost verifikovanja zaustavlja do isteka tog dana, a Fondacija se o tome obavještava. Zaustavljanje se odnosi isključivo na verifikovanje drugih korisnika; ostale funkcije platforme ostaju dostupne.
+(3) Šesta verifikacija u 24 sata se ne evidentira. Verifikator ponovo može da verifikuje kada broj njegovih verifikacija u posljednja 24 sata padne ispod pet. O pokušaju šeste verifikacije obavještava se Fondacija. Zaustavljanje se odnosi isključivo na verifikovanje drugih korisnika; ostale funkcije platforme ostaju dostupne.
 
-(4) Zaustavljanje verifikovanja je unaprijed određena dnevna granica, ista za svakoga: ne izriče se odlukom, ne bilježi se kao povreda i prestaje istekom dana. Povodom obavještenja Fondacija može pokrenuti postupak iz Glave IX ili postupak suspenzije po Uslovima korištenja.
+(4) Zaustavljanje verifikovanja je unaprijed određena granica, ista za svakoga: ne izriče se odlukom, ne bilježi se kao povreda i prestaje samo po sebi, pod uslovom iz stava 3 ovog člana. Povodom obavještenja Fondacija može pokrenuti postupak iz Glave IX ili postupak suspenzije po Uslovima korištenja.
 
 (5) Pravilo iz ovog člana važi za sve verifikatore, uključujući osnivače, čuvare Kola i goste Kola.
 

@@ -176,8 +176,10 @@ const PRAVILNICI: Record<string, { fajl: string; verzija: string }> = {
     // potvrde postojanja deteta (odluka vlasnika 18.12.2026).
     // 5.3.9 — čl. 12 st. 3 i 5: po isteku roka za poziv član Kola koji je poziv otvorio može
     // korisnika skinuti sa spiska; korisnik se obaveštava i može ponovo (odluka vlasnika 22.12.2026).
-    fajl: "dokaz_stvarnosti_5_3_9.md",
-    verzija: "5.3.9",
+    // 5.4.0 — čl. 21: najviše pet verifikacija u kliznih 24 časa, ne po kalendarskom danu
+    // (odluka vlasnika 22.12.2026).
+    fajl: "dokaz_stvarnosti_5_4_0.md",
+    verzija: "5.4.0",
   },
   // 4.4.3 — obrazloženje koeficijenta evidencije (čl. 4) i definicija koeficijenta
   // bez jedinične formulacije „po jednom dinaru" (čl. 2).

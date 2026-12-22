@@ -8,7 +8,7 @@ import NaslovSekcije from "@/components/ui/NaslovSekcije";
 import Dugme from "@/components/ui/Dugme";
 import Obavestenje from "@/components/ui/Obavestenje";
 import { KLASE_UNOSA } from "@/components/ui/Polje";
-import { PRAG_ZAUSTAVLJANJA } from "@/lib/potvrde-dnevno-pravila";
+import { MAKS_POTVRDA } from "@/lib/potvrde-dnevno-pravila";
 
 type Red = { pozvaniId: string; pseudonim: string; mesto: string | null; datum: string };
 type Uspeh = { pseudonim: string; vrsta: string | null; upozorenje: number | null; verifikacijaId: string };
@@ -108,7 +108,7 @@ export default function StigliPrekoPozivnice({ uvodjenje }: { uvodjenje: boolean
           <span className="font-semibold">@{uspeh.pseudonim}</span>{" "}
           {uspeh.vrsta === "UVODJENJE" ? tv("vn_uspeh_opis_uvodjenje") : tv("vn_uspeh_opis")}
           {uspeh.upozorenje !== null && (
-            <span className="mt-2 block">{tv("vn_upozorenje_posle", { redni: uspeh.upozorenje, prag: PRAG_ZAUSTAVLJANJA })}</span>
+            <span className="mt-2 block">{tv("vn_upozorenje_posle", { redni: uspeh.upozorenje, maks: MAKS_POTVRDA })}</span>
           )}
         </Obavestenje>
       )}

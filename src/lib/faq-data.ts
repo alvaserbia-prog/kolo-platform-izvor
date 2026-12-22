@@ -126,7 +126,7 @@ Gosta Kola kasnije potvrđuje član Kola koji ga lično zna. Član Kola, za razl
       {
         id: 118,
         pitanje: `Koliko ljudi mogu da potvrdim ili uvedem?`,
-        odgovor: `Broj nije ograničen, ograničen je tempo. U jednom danu se broje sve tvoje potvrde i uvođenja, i one sa spiska povezanih. Uz treću i četvrtu stiže upozorenje, a peta se ne upisuje i potvrđivanje ti staje do ponoći. Sve ostalo radi kao i inače. Ako uvodiš više ljudi, rasporedi potvrde kroz nekoliko dana.`,
+        odgovor: `Broj nije ograničen, ograničen je tempo: najviše pet potvrda u 24 časa. Broje se sve tvoje potvrde i uvođenja, i one sa spiska povezanih. Svaka prestaje da se broji 24 časa pošto je data, pa tek tada možeš sledeću. Uz treću, četvrtu i petu stiže upozorenje. Sve ostalo radi kao i inače. Ako uvodiš više ljudi, rasporedi potvrde kroz nekoliko dana.`,
       },
       {
         id: 119,
