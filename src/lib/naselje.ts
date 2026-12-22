@@ -15,7 +15,8 @@
 import { NASELJA_SRBIJE } from "./naselja-srbije";
 import { NASELJA_BIH } from "./naselja-bih";
 import { DRUGI_ZAPISI_BIH, DRUGI_ZAPISI_SRBIJA, MESTA_BIH, NEJASNA_SRBIJA, OPSTINE_SRBIJE } from "./naselja-opstine";
-import { bezOznakeDrzave, drzavaMesta, drzavaSaSpiska, entitetMesta, mestoVanSrbije, saOznakomDrzave, type Entitet } from "./drzava-pravila";
+import { MESTA_PO_VELICINI } from "./naselja-velicina";
+import { bezOznakeDrzave, drzavaMesta, drzavaSaSpiska, mestoVanSrbije, saOznakomDrzave } from "./drzava-pravila";
 import { GRAD_BEOGRAD, opstinaUBeogradu } from "./beograd-pravila";
 
 type MestoBiH = { vrednost: string; ime: string; opstina: string; entitet: string; saOpstinom: boolean };
@@ -182,13 +183,14 @@ export function oznakaMesta(mesto: string): string {
     : `${ime} (Srbija)`;
 }
 
-/** Kao `razresiNaselje`, ali samo u izabranom delu BiH. */
-export function razresiNaseljeUEntitetu(unos: string, entitet: Entitet): string | null {
-  for (const kandidat of [`${unos} (${entitet})`, unos, `${unos}, BiH`]) {
-    const naselje = razresiNaselje(kandidat);
-    if (naselje && entitetMesta(naselje) === entitet) return naselje;
-  }
-  return null;
+let razredi: Map<string, number> | undefined;
+
+/** Razred po broju stanovnika: veći broj je veće mesto, 0 je ispod 1.000 ili nepoznato. */
+export function razredMesta(mesto: string): number {
+  razredi ??= new Map(
+    Object.entries(MESTA_PO_VELICINI).flatMap(([r, spisak]) => spisak.split("|").map((m) => [m, Number(r)] as const)),
+  );
+  return razredi.get(mesto) ?? 0;
 }
 
 /**

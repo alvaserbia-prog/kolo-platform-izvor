@@ -314,8 +314,9 @@
     "mesto_iz_spiska": "Vyber miesto zo zoznamu.",
     "beograd_opstina": "Pri Belehrade vyber obec alebo prímestskú osadu, napr. Novi Beograd, Zemun alebo Obrenovac.",
     "mesto_van_srbije_oglas": "Miesto je mimo Srbska",
-    "van_srbije_bih": "Obec vyber zo zoznamu.",
     "van_srbije_napomena": "Vyber štát a zadaj miesto. Miesto mimo Srbska sa na mape nezobrazuje. Máš otvorené inzeráty a výmenu, Pričaonicu, správy a známosti, ostatné časti systému zatiaľ otvorené nie sú.",
+    "zivim_u_drugoj_drzavi": "Žijem v inom štáte",
+    "nazad_na_mesta": "Späť na zoznam obcí",
     "drzava_label": "Štát",
     "drzava_izaberi": "Vyber štát",
     "mesto_van_srbije_label": "Miesto",
@@ -324,13 +325,7 @@
     "kako_u_kolo": "Ako vstúpiť do Kola",
     "poen_n": "{n, plural, one {# POEN} few {# POENY} many {# POENU} other {# POENOV}}",
     "poen_jedinica": "{n, plural, one {POEN} few {POENY} many {POENU} other {POENOV}}",
-    "poen_iznos": "{n, plural, one {<broj>#</broj> POEN} other {<broj>#</broj> {n, plural, few {POENY} many {POENU} other {POENOV}}}}",
-    "drzava_zivim": "Štát, v ktorom žiješ",
-    "drzava_srbija": "Srbsko",
-    "drzava_fbih": "Federácia BaH",
-    "drzava_srpska": "Republika srbská",
-    "drzava_brcko": "Dištrikt Brčko",
-    "drzava_druga": "Iný štát"
+    "poen_iznos": "{n, plural, one {<broj>#</broj> POEN} other {<broj>#</broj> {n, plural, few {POENY} many {POENU} other {POENOV}}}}"
   },
   "status": {
     "vise_o_statusu": "Čo to znamená",

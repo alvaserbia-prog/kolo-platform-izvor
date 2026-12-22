@@ -314,8 +314,9 @@
     "mesto_iz_spiska": "Izaberi mjesto sa spiska.",
     "beograd_opstina": "Za Beograd izaberi općinu ili prigradsko naselje, npr. Novi Beograd, Zemun ili Obrenovac.",
     "mesto_van_srbije_oglas": "Mjesto je van Srbije",
-    "van_srbije_bih": "Mjesto izaberi sa spiska.",
     "van_srbije_napomena": "Izaberi državu i upiši mjesto. Mjesto van Srbije se ne prikazuje na mapi. Otvoreni su ti oglasi i razmjena, Pričaonica i poruke i poznanstva, a ostali dijelovi sistema za sada nisu otvoreni.",
+    "zivim_u_drugoj_drzavi": "Živim u drugoj državi",
+    "nazad_na_mesta": "Nazad na spisak mjesta",
     "drzava_label": "Država",
     "drzava_izaberi": "Izaberi državu",
     "mesto_van_srbije_label": "Mjesto",
@@ -324,13 +325,7 @@
     "kako_u_kolo": "Kako da uđem u Kolo",
     "poen_n": "{n, plural, one {# POEN} other {# POENA}}",
     "poen_jedinica": "{n, plural, one {POEN} other {POENA}}",
-    "poen_iznos": "{n, plural, one {<broj>#</broj> POEN} other {<broj>#</broj> POENA}}",
-    "drzava_zivim": "Država u kojoj živiš",
-    "drzava_srbija": "Srbija",
-    "drzava_fbih": "Federacija BiH",
-    "drzava_srpska": "Republika Srpska",
-    "drzava_brcko": "Brčko distrikt",
-    "drzava_druga": "Druga država"
+    "poen_iznos": "{n, plural, one {<broj>#</broj> POEN} other {<broj>#</broj> POENA}}"
   },
   "status": {
     "vise_o_statusu": "Šta to znači",

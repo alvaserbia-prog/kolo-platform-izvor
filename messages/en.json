@@ -314,8 +314,9 @@
     "mesto_iz_spiska": "Choose a place from the list.",
     "beograd_opstina": "For Belgrade, choose a municipality or a suburban settlement, e.g. Novi Beograd, Zemun or Obrenovac.",
     "mesto_van_srbije_oglas": "The place is outside Serbia",
-    "van_srbije_bih": "Pick your place from the list.",
     "van_srbije_napomena": "Choose the country and enter the place. A place outside Serbia is not shown on the map. Listings and exchange, the Chat room and messages, and acquaintances are open to you; the other parts of the system are not open yet.",
+    "zivim_u_drugoj_drzavi": "I live in another country",
+    "nazad_na_mesta": "Back to the list of places",
     "drzava_label": "Country",
     "drzava_izaberi": "Choose a country",
     "mesto_van_srbije_label": "Place",
@@ -324,13 +325,7 @@
     "kako_u_kolo": "How do I get into the Kolo",
     "poen_n": "{n, plural, other {# POEN}}",
     "poen_jedinica": "{n, plural, one {POEN} other {POEN}}",
-    "poen_iznos": "{n, plural, other {<broj>#</broj> POEN}}",
-    "drzava_zivim": "Country you live in",
-    "drzava_srbija": "Serbia",
-    "drzava_fbih": "Federation of BiH",
-    "drzava_srpska": "Republika Srpska",
-    "drzava_brcko": "Brčko District",
-    "drzava_druga": "Another country"
+    "poen_iznos": "{n, plural, other {<broj>#</broj> POEN}}"
   },
   "status": {
     "vise_o_statusu": "What this means",
