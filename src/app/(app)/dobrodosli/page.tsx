@@ -61,7 +61,7 @@ const EKRANI_ODRASLI: Ekran[] = [
   // rok poziva se ovde više ne pominje.
   {
     key: "vodic2",
-    pasusi: ["vodic2_p1", "vodic2_p2", "vodic2_p3", "vodic2_p4"],
+    pasusi: ["vodic2_p1", "vodic2_p3", "vodic2_p4"],
     akcije: [
       // Kod se otvara na mestu, u prozoru (isto dugme kao u zaglavlju Potvrda).
       { href: "/verifikacija", ctaKey: "vodic2_cta_kod", pokaziKod: true },

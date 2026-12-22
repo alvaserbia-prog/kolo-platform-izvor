@@ -263,7 +263,7 @@ export default async function VerifikacijaPage() {
                 čeka pozivaoca, rečenica o čekanju zamenjuje uputstvo, a dugmad ostaju. */}
             {pozivnicaPozvanog && <PozivnicaStanjePozvanog stanje={pozivnicaPozvanog} />}
             {pozivnicaPozvanog?.stanje !== "CEKA_POZIVAOCA" &&
-              (["vodic2_p1", "vodic2_p2", "vodic2_p3", "vodic2_p4"] as const).map((k) => (
+              (["vodic2_p1", "vodic2_p3", "vodic2_p4"] as const).map((k) => (
                 <p key={k}>{tVodic(k)}</p>
               ))}
             {naSpisku && (
