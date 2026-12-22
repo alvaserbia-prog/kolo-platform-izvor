@@ -26,7 +26,7 @@ import Pecat from "@/components/ui/Pecat";
 import Ucitavanje from "@/components/ui/Ucitavanje";
 import PraznoStanje from "@/components/ui/PraznoStanje";
 import { BLIZU_KM, kategorijaVaucera, mestaVaucera, type VaucerZaFilter } from "@/lib/vaucer-filter-pravila";
-import { DRZAVE_U_FILTERU, NAZIV_DRZAVE, drzavaMesta, type Drzava } from "@/lib/drzava-pravila";
+import { DRZAVE_U_FILTERU, NAZIV_DRZAVE, OZNAKE, drzavaMesta, type Drzava } from "@/lib/drzava-pravila";
 
 // Treći tab; kod se učitava tek kad se otvori.
 const VauceriKlijent = dynamic(() => import("@/app/(app)/vauceri/VauceriKlijent"), {
@@ -516,7 +516,7 @@ export default function PijacaKlijent({
                   aria-expanded={showDrzava}
                   className={klaseFiltera(!!drzava)}
                 >
-                  {drzava ? NAZIV_DRZAVE[drzava] : t("drzava_sve")}
+                  {drzava ? nazivUFilteru(drzava) : t("drzava_sve")}
                 </button>
                 {showDrzava && (
                   <div className="absolute z-20 left-0 mt-1 min-w-[12rem] bg-kolo-surface rounded-kontrola border border-kolo-border shadow-lg p-1">
@@ -529,7 +529,7 @@ export default function PijacaKlijent({
                           drzava === d ? "bg-kolo-green-100 text-kolo-green-900 font-medium" : "text-kolo-text hover:bg-kolo-bg"
                         }`}
                       >
-                        {d ? NAZIV_DRZAVE[d] : t("drzava_sve")}
+                        {d ? nazivUFilteru(d) : t("drzava_sve")}
                       </button>
                     ))}
                   </div>
@@ -740,6 +740,9 @@ export default function PijacaKlijent({
     </div>
   );
 }
+
+/** U filteru države BiH piše „RS/BiH” (odluka vlasnika 22.12.2026) i obuhvata celu BiH. */
+const nazivUFilteru = (d: (typeof DRZAVE_U_FILTERU)[number]) => (d === "RS" ? NAZIV_DRZAVE.RS : `RS/${OZNAKE[d]}`);
 
 /** „Novi Sad, Liman” → „Novi Sad”; zarez unutar zagrade („Grab (Bijelo Polje, Crna Gora)”) ostaje. */
 const bezDodatka = (mesto: string) => mesto.replace(/,(?![^(]*\)).*$/, "").trim();
