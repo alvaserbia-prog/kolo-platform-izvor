@@ -5,8 +5,9 @@ import { useLocale, useTranslations } from "next-intl";
 import Link from "next/link";
 import { BROJ_OTVOREN_MINUTA } from "@/lib/nov-clan-pravila";
 import { profilHref } from "@/lib/profil-link";
+import { vezeInostranogPoziva } from "@/lib/telefon-pravila";
 import { intlTag } from "@/lib/format";
-import Dugme from "@/components/ui/Dugme";
+import Dugme, { klaseDugmeta } from "@/components/ui/Dugme";
 import Obavestenje from "@/components/ui/Obavestenje";
 import Kartica from "@/components/ui/Kartica";
 import NaslovSekcije from "@/components/ui/NaslovSekcije";
@@ -185,6 +186,7 @@ export default function SpisakZaPoziv() {
         <ul className="divide-y divide-kolo-border">
           {(sviVidljivi ? redovi : redovi.slice(0, PRVIH)).map((z) => {
             const o = otvoreno[z.id];
+            const inostrani = o ? vezeInostranogPoziva(o.telefon, z.mesto) : null;
             return (
               <li key={z.id} className="py-3 space-y-1.5">
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
@@ -221,6 +223,12 @@ export default function SpisakZaPoziv() {
                       >
                         {o.telefon}
                       </a>
+                      {inostrani && (
+                        <>
+                          <a href={inostrani.viber} className={klaseDugmeta({ velicina: "sm" })}>Viber</a>
+                          <a href={inostrani.whatsapp} target="_blank" rel="noopener noreferrer" className={klaseDugmeta({ velicina: "sm" })}>WhatsApp</a>
+                        </>
+                      )}
                       <span className="text-xs text-kolo-muted tabular-nums">
                         {t("otvoreno_do", {
                           vreme: new Date(o.otvorenDo).toLocaleTimeString(intlTag(locale), {

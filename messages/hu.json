@@ -4092,7 +4092,8 @@
     "pristanak_prikazi": "A teljes szöveg megjelenítése",
     "izmeni_podatke": "Adatok szerkesztése",
     "obavezno_osim_poslednjeg": "Az utolsó mező kivételével minden kötelező.",
-    "ime_i_broj_napomena": "A nevedet és a telefonszámodat a téged hívó Kolo-tag látja. A profilodon csak akkor látszanak, ha ezt bekapcsolod."
+    "ime_i_broj_napomena": "A nevedet és a telefonszámodat a téged hívó Kolo-tag látja. A profilodon csak akkor látszanak, ha ezt bekapcsolod.",
+    "broj_inostranstvo": "Ha külföldről vagy, olyan számot adj meg, amelyen van Vibered vagy WhatsAppod. Viberen vagy WhatsAppon hívunk majd."
   },
   "spisak": {
     "naslov": "Szeretnék, ha valaki felhívná őket",

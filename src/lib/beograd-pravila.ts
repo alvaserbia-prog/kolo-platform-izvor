@@ -83,7 +83,11 @@ const OPSTINA_MESTA: ReadonlyMap<string, string> = (() => {
   const istoimena = new Set(ISTOIMENA_VAN_BEOGRADA);
   const m = new Map<string, string>();
   for (const [opstina, naselja] of Object.entries(BEOGRAD)) {
-    for (const n of naselja) if (n === opstina || !istoimena.has(n)) m.set(n, opstina);
+    for (const n of naselja) {
+      if (n === opstina || !istoimena.has(n)) m.set(n, opstina);
+      // istoimeno selo izabrano sa opštinom: „Dren (Obrenovac)”
+      m.set(`${n} (${opstina})`, opstina);
+    }
   }
   return m;
 })();

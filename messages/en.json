@@ -4092,7 +4092,8 @@
     "pristanak_prikazi": "Show the full text",
     "izmeni_podatke": "Edit details",
     "obavezno_osim_poslednjeg": "All fields except the last one are required.",
-    "ime_i_broj_napomena": "Your name and phone number are seen by the Kolo member who calls you. They are shown on your profile only if you turn that on."
+    "ime_i_broj_napomena": "Your name and phone number are seen by the Kolo member who calls you. They are shown on your profile only if you turn that on.",
+    "broj_inostranstvo": "If you are from abroad, enter a number where you use Viber or WhatsApp. We will call you via Viber or WhatsApp."
   },
   "spisak": {
     "naslov": "They'd like someone to call them",

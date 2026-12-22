@@ -5372,7 +5372,8 @@
     "pristanak_prikazi": "Prikaži ceo tekst",
     "izmeni_podatke": "Izmeni podatke",
     "obavezno_osim_poslednjeg": "Obavezno je sve osim poslednjeg polja.",
-    "ime_i_broj_napomena": "Ime i broj telefona vidi član Kola koji te zove. Na profilu se vide samo ako to uključiš."
+    "ime_i_broj_napomena": "Ime i broj telefona vidi član Kola koji te zove. Na profilu se vide samo ako to uključiš.",
+    "broj_inostranstvo": "Ako si iz inostranstva, upiši broj na kome imaš Viber ili WhatsApp. Zvaćemo te Viberom ili WhatsAppom."
   },
   "spisak": {
     "naslov": "Žele da ih neko nazove",

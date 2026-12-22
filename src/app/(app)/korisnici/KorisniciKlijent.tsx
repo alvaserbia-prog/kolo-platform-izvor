@@ -1,16 +1,16 @@
 "use client";
 
-import { Fragment, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import Link from "next/link";
 import { useLocale, useTranslations } from "next-intl";
 import { intlTag } from "@/lib/format";
 import { profilHref } from "@/lib/profil-link";
-import { normalizujLokaciju } from "@/lib/lokacija-kljuc";
 import {
   REDOSLEDI,
   PODRAZUMEVAN_REDOSLED,
   filtriraj,
   mestaUSpisku,
+  grupisiPoMestu,
   poredjaj,
   redosledIz,
   type KorisnikUSpisku,
@@ -51,10 +51,18 @@ export default function KorisniciKlijent({
     () => poredjaj(filtriraj(spisak, { trazi, mesto, saOglasom: oglas === "1" }), redosled),
     [spisak, trazi, mesto, oglas, redosled],
   );
-  const grupe = useMemo(
-    () => new Map(redosled === "mesto" ? mestaUSpisku(prikazani).map((m) => [m.kljuc, m]) : []),
-    [prikazani, redosled],
-  );
+  // Prikaz „Po mestu”: sva mesta su zatvorena i otvaraju se klikom (odluka vlasnika
+  // 22.12.2026). Otvorena žive u adresi, kao i ostali izbor na ovom ekranu.
+  const grupe = useMemo(() => (redosled === "mesto" ? grupisiPoMestu(prikazani) : null), [prikazani, redosled]);
+  const [otvorenaMesta, setOtvorenaMesta] = useStanjeUAdresi("otvorena");
+  const otvorena = new Set(otvorenaMesta.split("|").filter(Boolean));
+  // Ko traži nadimak ili bira jedno mesto, rezultat vidi odmah, bez klika.
+  const svaOtvorena = trazi.trim() !== "" || mesto !== "";
+  const otvoriZatvori = (kljuc: string) => {
+    const nova = new Set(otvorena);
+    if (!nova.delete(kljuc)) nova.add(kljuc);
+    setOtvorenaMesta([...nova].join("|"));
+  };
 
   const menja = (postavi: (v: string) => void) => (v: string) => {
     postavi(v);
@@ -81,6 +89,30 @@ export default function KorisniciKlijent({
         ? "border-kolo-green-700 bg-kolo-green-700 text-white"
         : "border-kolo-border bg-kolo-surface text-kolo-text hover:border-kolo-green-700"
     }`;
+
+  const redKorisnika = (k: KorisnikUSpisku, rang?: number) => {
+    const opis = [redosled === "mesto" ? null : k.mesto, detalj(k)].filter(Boolean).join(" · ");
+    return (
+      <li key={k.id} className="flex items-center gap-3 border-b border-kolo-border/40 px-4 py-3 last:border-b-0">
+        {rang !== undefined && (
+          <span className="w-6 shrink-0 text-right text-xs font-semibold tabular-nums text-kolo-muted">{rang}.</span>
+        )}
+        <KorisnikAvatar avatar={k.avatar} pseudonim={k.pseudonim} userId={k.id} size={40} />
+        <div className="min-w-0 flex-1">
+          <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+            <Link href={profilHref(k)} className="min-w-0 truncate font-semibold text-kolo-green-700 hover:underline">
+              <Pseudonim>{k.pseudonim}</Pseudonim>
+            </Link>
+            <OznakaStatusa status={k.status} />
+          </div>
+          {opis && <p className="mt-0.5 text-sm text-kolo-muted">{opis}</p>}
+        </div>
+        <span className="shrink-0 text-right text-sm font-bold tabular-nums text-kolo-text">
+          {tc("poen_n", { n: k.poen })}
+        </span>
+      </li>
+    );
+  };
 
   return (
     <div className="space-y-4">
@@ -141,42 +173,37 @@ export default function KorisniciKlijent({
           <PraznoStanje naslov={t("nema")} />
         ) : (
           <ul>
-            {prikazani.slice(0, koliko).map((k, i) => {
-              const kljuc = normalizujLokaciju(k.mesto);
-              const novaGrupa =
-                redosled === "mesto" && (i === 0 || normalizujLokaciju(prikazani[i - 1].mesto) !== kljuc);
-              const grupa = grupe.get(kljuc);
-              const opis = [redosled === "mesto" ? null : k.mesto, detalj(k)].filter(Boolean).join(" · ");
-              return (
-                <Fragment key={k.id}>
-                  {novaGrupa && (
-                    <li className="border-b border-kolo-border bg-kolo-bg px-4 py-2 text-sm font-semibold text-kolo-text">
-                      {grupa ? `${grupa.naziv} (${grupa.broj})` : t("bez_mesta")}
+            {grupe
+              ? grupe.map((g) => {
+                  const otvoreno = svaOtvorena || otvorena.has(g.kljuc);
+                  const naslov = `${g.naziv ?? t("bez_mesta")} (${g.korisnici.length})`;
+                  return (
+                    <li key={g.kljuc} className="border-b border-kolo-border last:border-b-0">
+                      {svaOtvorena ? (
+                        <p className="bg-kolo-bg px-4 py-2 text-sm font-semibold text-kolo-text">{naslov}</p>
+                      ) : (
+                        <button
+                          type="button"
+                          aria-expanded={otvoreno}
+                          onClick={() => otvoriZatvori(g.kljuc)}
+                          className="flex min-h-12 w-full cursor-pointer items-center justify-between gap-3 px-4 py-3 text-left text-sm font-semibold text-kolo-text transition-colors hover:bg-kolo-bg aria-expanded:bg-kolo-bg"
+                        >
+                          <span className="min-w-0 truncate">{naslov}</span>
+                          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true" className={`shrink-0 text-kolo-green-700 transition-transform ${otvoreno ? "rotate-180" : ""}`}>
+                            <path d="m6 9 6 6 6-6" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" />
+                          </svg>
+                        </button>
+                      )}
+                      {otvoreno && <ul>{g.korisnici.map((k, i) => redKorisnika(k, i + 1))}</ul>}
                     </li>
-                  )}
-                  <li className="flex items-center gap-3 border-b border-kolo-border/40 px-4 py-3 last:border-b-0">
-                    <KorisnikAvatar avatar={k.avatar} pseudonim={k.pseudonim} userId={k.id} size={40} />
-                    <div className="min-w-0 flex-1">
-                      <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-                        <Link href={profilHref(k)} className="min-w-0 truncate font-semibold text-kolo-green-700 hover:underline">
-                          <Pseudonim>{k.pseudonim}</Pseudonim>
-                        </Link>
-                        <OznakaStatusa status={k.status} />
-                      </div>
-                      {opis && <p className="mt-0.5 text-sm text-kolo-muted">{opis}</p>}
-                    </div>
-                    <span className="shrink-0 text-right text-sm font-bold tabular-nums text-kolo-text">
-                      {tc("poen_n", { n: k.poen })}
-                    </span>
-                  </li>
-                </Fragment>
-              );
-            })}
+                  );
+                })
+              : prikazani.slice(0, koliko).map((k) => redKorisnika(k))}
           </ul>
         )}
       </div>
 
-      {prikazani.length > koliko && (
+      {!grupe && prikazani.length > koliko && (
         <div className="text-center">
           <button type="button" onClick={() => setKoliko((n) => n + PO_STRANI)} className={klaseDugmeta({ varijanta: "sekundarno" })}>
             {t("jos")}

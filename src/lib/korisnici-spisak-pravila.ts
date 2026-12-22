@@ -62,6 +62,24 @@ export function mestaUSpisku(spisak: { mesto: string | null }[]): MestoUSpisku[]
     .sort((a, b) => b.broj - a.broj || a.naziv.localeCompare(b.naziv, "sr-Latn-RS"));
 }
 
+/** Kod grupe „bez mesta” u adresi: prazan ključ se ne može zapisati u spisak otvorenih. */
+export const BEZ_MESTA = "-";
+
+export type GrupaMesta = { kljuc: string; naziv: string | null; korisnici: KorisnikUSpisku[] };
+
+/** Već poređan spisak deli po mestima, istim redom; `naziv` je `null` za one bez mesta. */
+export function grupisiPoMestu(poredjani: KorisnikUSpisku[]): GrupaMesta[] {
+  const nazivi = new Map(mestaUSpisku(poredjani).map((m) => [m.kljuc, m.naziv]));
+  const grupe = new Map<string, GrupaMesta>();
+  for (const k of poredjani) {
+    const kljuc = normalizujLokaciju(k.mesto) || BEZ_MESTA;
+    const grupa = grupe.get(kljuc) ?? { kljuc, naziv: nazivi.get(kljuc) ?? null, korisnici: [] };
+    grupa.korisnici.push(k);
+    grupe.set(kljuc, grupa);
+  }
+  return [...grupe.values()];
+}
+
 export function filtriraj(
   spisak: KorisnikUSpisku[],
   { trazi = "", mesto = "", saOglasom = false }: { trazi?: string; mesto?: string; saOglasom?: boolean },

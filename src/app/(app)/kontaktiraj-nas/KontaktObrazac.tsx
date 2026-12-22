@@ -8,6 +8,7 @@ import SklopivaIzjava from "@/components/SklopivaIzjava";
 import { StanjeNaSpisku } from "@/components/verifikacija/ZelimDaMeNekoNazove";
 import { MAX_DOSTUPNOST, MAX_OPIS_ZAHTEVA, ispravanTelefon } from "@/lib/nov-clan-pravila";
 import { procitajImePrezime } from "@/lib/identitet-pravila";
+import { drzavaMesta } from "@/lib/drzava-pravila";
 import Dugme from "@/components/ui/Dugme";
 import PokaziKodDugme from "@/components/verifikacija/PokaziKodDugme";
 import Obavestenje from "@/components/ui/Obavestenje";
@@ -202,7 +203,21 @@ export default function KontaktObrazac({
             <Polje oznaka={obavezno(t("mesto"), true)} pomoc={t("mesto_opis")} greska={greske.mesto}>
               <LokacijaSearch vanSrbije id="polje-kontaktirajn-1" value={p.mesto} onChange={(mesto) => postavi("mesto", mesto)} placeholder={t("mesto_placeholder")} />
             </Polje>
-            <Polje oznaka={obavezno(t("telefon"), true)} pomoc={t("ime_i_broj_napomena")} greska={greske.telefon}>
+            <Polje
+              oznaka={obavezno(t("telefon"), true)}
+              pomoc={
+                drzavaMesta(p.mesto) === "RS" ? (
+                  t("ime_i_broj_napomena")
+                ) : (
+                  // Van Srbije se zove Viberom ili WhatsAppom (odluka vlasnika 22.12.2026).
+                  <>
+                    <span className="block font-semibold text-kolo-text">{t("broj_inostranstvo")}</span>
+                    <span className="block">{t("ime_i_broj_napomena")}</span>
+                  </>
+                )
+              }
+              greska={greske.telefon}
+            >
               <input
                 id="kontakt-telefon"
                 type="tel"

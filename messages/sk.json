@@ -4092,7 +4092,8 @@
     "pristanak_prikazi": "Zobraziť celý text",
     "izmeni_podatke": "Upraviť údaje",
     "obavezno_osim_poslednjeg": "Povinné je všetko okrem posledného poľa.",
-    "ime_i_broj_napomena": "Meno a telefónne číslo vidí člen Kola, ktorý ti volá. Na profile sú viditeľné iba vtedy, ak to zapneš."
+    "ime_i_broj_napomena": "Meno a telefónne číslo vidí člen Kola, ktorý ti volá. Na profile sú viditeľné iba vtedy, ak to zapneš.",
+    "broj_inostranstvo": "Ak si zo zahraničia, uveď číslo, na ktorom máš Viber alebo WhatsApp. Zavoláme ti cez Viber alebo WhatsApp."
   },
   "spisak": {
     "naslov": "Chcú, aby im niekto zavolal",

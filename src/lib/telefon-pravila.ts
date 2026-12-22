@@ -7,6 +7,8 @@
  * broj iz druge države upisuje se sa „+" ili „00".
  */
 
+import { drzavaMesta } from "./drzava-pravila";
+
 /** Međunarodni oblik („+381641234567") ili `null` kad broj nije prepoznat. */
 export function medjunarodniBroj(upisan: string): string | null {
   const s = upisan.trim().replace(/[\s\-./()]/g, "");
@@ -17,6 +19,21 @@ export function medjunarodniBroj(upisan: string): string | null {
   else if (/^381\d+$/.test(s)) broj = `+${s}`;
   else return null;
   return broj.length >= 9 && broj.length <= 16 ? broj : null;
+}
+
+/**
+ * Viber i WhatsApp uz spisak za poziv (odluka vlasnika 22.12.2026): za brojeve iz
+ * Hrvatske (+385) i BiH (+387), gde je običan poziv iz Srbije međunarodni. Broj u
+ * domaćem obliku („065…”) uz mesto u BiH čita se kao +387.
+ */
+export function vezeInostranogPoziva(upisan: string, mesto?: string | null): { viber: string; whatsapp: string } | null {
+  const s = upisan.trim().replace(/[\s\-./()]/g, "");
+  const domaciBiH = drzavaMesta(mesto) === "BA" && /^0[1-9]\d+$/.test(s);
+  const broj = domaciBiH ? `+387${s.slice(1)}` : /^38[57]\d+$/.test(s) ? `+${s}` : medjunarodniBroj(s);
+  if (!broj || !/^\+38[57]/.test(broj)) return null;
+  // „+387 (0)65…” — nula iz domaćeg oblika ne ide uz pozivni broj
+  const veze = vezePoziva(broj.replace(/^(\+38[57])0/, "$1"));
+  return veze && { viber: veze.viber, whatsapp: veze.whatsapp };
 }
 
 /** Veze za „Pozovi": telefon, Viber i WhatsApp. `null` kad broj nije prepoznat. */
