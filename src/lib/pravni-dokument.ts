@@ -16,8 +16,8 @@ const PREVEDENI: Record<string, string> = {
   ru: "ru",
   hr: "hr",
   hu: "hu",
-  // Slovački prevodi akata postoje od 22.12.2026. Bosanskih još nema, pa čitalac
-  // dobija srpski original sa napomenom na svom jeziku.
+  // Slovački prevodi akata postoje od 22.12.2026. Bosanske akte pravi
+  // `scripts/akti-bosanski.mjs` iz srpskog originala.
   bs: "bs",
   sk: "sk",
 };
