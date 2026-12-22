@@ -18,6 +18,10 @@
  * „Minhen (Nemačka)”. Za sistem je to jedna grupa, `OSTALE`: mesto nema tačku na
  * mapi, a otvoreno joj je isto što i licima iz BiH, osim gazdinstava.
  *
+ * Za Crnu Goru važe ista pravila kao za BiH (odluka vlasnika 22.12.2026): ima šifarnik
+ * (`naselja-cg.ts`), pa se mesto bira sa spiska i ima tačku — „Bar (Crna Gora)”, „Grab
+ * (Bijelo Polje, Crna Gora)” — a otvoreno joj je isto što i BiH.
+ *
  * ─── Šta je otvoreno ────────────────────────────────────────────────────────
  *
  * Odluka iz čl. 53 st. 4 određuje koji se delovi sistema otvaraju licima koja žive
@@ -25,7 +29,7 @@
  * (nalog, oglasi, razmena, Pričaonica i poruke, lanac poznanstava, gazdinstva,
  * prigovor, izvoz i brisanje podataka) isto kao za lice koje živi u Srbiji.
  *
- * Bosna i Hercegovina (odluke vlasnika 03. i 05.12.2026): otvara se odmah, a sve
+ * Bosna i Hercegovina (odluke vlasnika 03. i 05.12.2026), a od 22.12.2026. i Crna Gora: otvara se, a sve
  * što ide preko ugovora sa Fondacijom ili traži poseban tok čeka kasniju odluku —
  * donacije, vaučeri, pokroviteljstvo i partnerstvo, nabavke, operativni doprinos,
  * Tim Kola, zadruge, programi podrške i nalozi dece.
@@ -40,8 +44,8 @@
 
 import { DRZAVE_SVETA } from "./drzave-sveta";
 
-/** Srbija, BiH (sopstveni šifarnik naselja) i sve ostale države (mesto upisuje lice). */
-export type Drzava = "RS" | "BA" | "OSTALE";
+/** Srbija, BiH i Crna Gora (sopstveni šifarnik naselja) i sve ostale države (mesto upisuje lice). */
+export type Drzava = "RS" | "BA" | "ME" | "OSTALE";
 
 /** Država sa sopstvenim šifarnikom naselja: mesto se bira sa spiska i ima tačku. */
 export type DrzavaSaSifarnikom = Exclude<Drzava, "OSTALE">;
@@ -51,6 +55,8 @@ export type Entitet = "FBiH" | "RS" | "BD";
 
 // „Pale (RS)”, „Lukavica (Gračanica, FBiH)” i raniji zapis „Pale (BiH)”.
 const OZNAKA_BIH = /( \((?:FBiH|RS|BD|BiH)\)|, (?:FBiH|RS|BD|BiH)\))$/;
+// „Bar (Crna Gora)” i „Grab (Bijelo Polje, Crna Gora)”.
+const OZNAKA_CG = /( \(Crna Gora\)|, Crna Gora\))$/;
 
 /** Entitet iz naziva mesta u BiH; `null` za Srbiju, druge države i raniji zapis „(BiH)”. */
 export function entitetMesta(mesto: string | null | undefined): Entitet | null {
@@ -59,24 +65,25 @@ export function entitetMesta(mesto: string | null | undefined): Entitet | null {
 }
 
 /** Raniji oblik oznake BiH u nazivu mesta. Srbija nema oznaku. */
-export const OZNAKE: Record<Exclude<DrzavaSaSifarnikom, "RS">, string> = { BA: "BiH" };
+export const OZNAKE: Record<Exclude<DrzavaSaSifarnikom, "RS">, string> = { BA: "BiH", ME: "Crna Gora" };
 
 /** Pun naziv države, za tekst na ekranu i u poruci servera. */
 export const NAZIV_DRZAVE: Record<Drzava, string> = {
   RS: "Srbija",
   BA: "Bosna i Hercegovina",
+  ME: "Crna Gora",
   OSTALE: "druga država",
 };
 
 /** Međunarodni pozivni broj — za čitanje broja telefona upisanog u domaćem obliku. */
-export const POZIVNI_BROJ: Partial<Record<Drzava, string>> = { RS: "381", BA: "387" };
+export const POZIVNI_BROJ: Partial<Record<Drzava, string>> = { RS: "381", BA: "387", ME: "382" };
 
 /**
  * Oznake za pretragu adrese (`countrycodes` Nominatim-a, mala slova). Nominatim
  * (OpenStreetMap) vodi Kosovo i Metohiju pod zasebnom oznakom, a naselja KiM su u
  * šifarniku Srbije (`naselja-kim.ts`), pa se za Srbiju traži pod obe.
  */
-export const KOD_DRZAVE: Record<DrzavaSaSifarnikom, string> = { RS: "rs,xk", BA: "ba" };
+export const KOD_DRZAVE: Record<DrzavaSaSifarnikom, string> = { RS: "rs,xk", BA: "ba", ME: "me" };
 
 /**
  * Granice države sa malim pojasom — tačka van njih je greška unosa, ne provera
@@ -86,6 +93,7 @@ export const KOD_DRZAVE: Record<DrzavaSaSifarnikom, string> = { RS: "rs,xk", BA:
 const GRANICE: Record<DrzavaSaSifarnikom, { latOd: number; latDo: number; lngOd: number; lngDo: number }> = {
   RS: { latOd: 41.8, latDo: 46.3, lngOd: 18.7, lngDo: 23.1 },
   BA: { latOd: 42.5, latDo: 45.3, lngOd: 15.7, lngDo: 19.7 },
+  ME: { latOd: 41.8, latDo: 43.6, lngOd: 18.4, lngDo: 20.4 },
 };
 
 /** Da li je tačka unutar granica države. */
@@ -107,6 +115,7 @@ export function saOznakomDrzave(naziv: string, drzava: DrzavaSaSifarnikom): stri
 export function drzavaMesta(mesto: string | null | undefined): Drzava {
   const s = (mesto ?? "").trim();
   if (OZNAKA_BIH.test(s)) return "BA";
+  if (OZNAKA_CG.test(s)) return "ME"; // pre spiska država: „Crna Gora” je i na njemu
   if (drzavaSaSpiska(s)) return "OSTALE";
   return "RS";
 }
@@ -130,6 +139,8 @@ export function bezOznakeDrzave(mesto: string): string {
   if (drzava === "RS") return mesto;
   // „Lukavica (Gračanica, FBiH)” → „Lukavica (Gračanica)”
   if (drzava === "BA") return mesto.trim().replace(OZNAKA_BIH, (o) => (o.startsWith(",") ? ")" : ""));
+  // „Grab (Bijelo Polje, Crna Gora)” → „Grab (Bijelo Polje)”
+  if (drzava === "ME") return mesto.trim().replace(OZNAKA_CG, (o) => (o.startsWith(",") ? ")" : ""));
   return mesto.trim().slice(0, -` (${drzavaSaSpiska(mesto)!})`.length);
 }
 
@@ -157,6 +168,7 @@ export type DeoSistema = (typeof DELOVI_SISTEMA)[number];
 export const ZATVORENO_ZA_DRZAVU: Record<Drzava, readonly DeoSistema[]> = {
   RS: [],
   BA: DELOVI_SISTEMA.filter((d) => d !== "GAZDINSTVA"),
+  ME: DELOVI_SISTEMA.filter((d) => d !== "GAZDINSTVA"),
   OSTALE: DELOVI_SISTEMA,
 };
 
@@ -207,5 +219,7 @@ export function deoOtvorenZaMesto(deo: DeoSistema, mesto: string | null | undefi
  */
 export const PORUKA_DEO_NIJE_OTVOREN: Record<Exclude<Drzava, "RS">, string> = {
   BA: "Ovaj deo sistema još nije otvoren za ljude koji žive u Bosni i Hercegovini.",
+  // Crna Gora nema sopstvenu rečenicu: tačna je i ova, a šta je otvoreno kaže tekst za BiH.
+  ME: "Ovaj deo sistema još nije otvoren za ljude koji žive van Srbije.",
   OSTALE: "Ovaj deo sistema još nije otvoren za ljude koji žive van Srbije.",
 };

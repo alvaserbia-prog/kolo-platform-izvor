@@ -2,13 +2,16 @@
 
 import { useState, useRef, useEffect } from "react";
 import { useTranslations } from "next-intl";
-import { SVA_NASELJA, PONUDA_BIH, PONUDA_SRBIJE, MAX_MESTO_VAN_SRBIJE, goloIme, jeBeogradBezOpstine, jeNejasno, normalizujNaselje as normalizuj, opstinaMesta, oznakaMesta, razredMesta, razresiMestoVanSrbije, razresiNaselje, razresiNaseljeUSrbiji } from "@/lib/naselje";
+import { SVA_NASELJA, PONUDA_BIH, PONUDA_CG, PONUDA_SRBIJE, MAX_MESTO_VAN_SRBIJE, NEIZABRANO, goloIme, jeBeogradBezOpstine, jeNejasno, normalizujNaselje, opstinaMesta, oznakaMesta, razredMesta, razresiMestoVanSrbije } from "@/lib/naselje";
 import { GRAD_BEOGRAD, OPSTINE_BEOGRADA } from "@/lib/beograd-pravila";
 import { DRZAVE_SVETA } from "@/lib/drzave-sveta";
 import { bezOznakeDrzave, drzavaSaSpiska, mestoVanSrbije } from "@/lib/drzava-pravila";
 
-/** Države za izbor, redom po srpskoj abecedi (naziv se čuva u nazivu mesta, na srpskom). */
-const DRZAVE = [...DRZAVE_SVETA].sort((a, b) => a.localeCompare(b, "sr-Latn"));
+/**
+ * Države za izbor, redom po srpskoj abecedi (naziv se čuva u nazivu mesta, na srpskom).
+ * Crne Gore nema: njena mesta se biraju u glavnom polju, kao i mesta BiH.
+ */
+const DRZAVE = DRZAVE_SVETA.filter((d) => d !== "Crna Gora").sort((a, b) => a.localeCompare(b, "sr-Latn"));
 
 interface Props {
   value: string;
@@ -43,9 +46,20 @@ interface Props {
 
 /** Ceo naziv mesta za prikaz u polju; slobodan i nejasan (zatečen) zapis ostaje kakav jeste. */
 function uPolju(v: string): string {
+  if (v.startsWith(NEIZABRANO)) return v.slice(NEIZABRANO.length);
   return v && POZNATA.has(v) && !jeNejasno(v) ? oznakaMesta(v) : v;
 }
 const POZNATA = new Set(SVA_NASELJA);
+
+/** Mesto upisano slobodnim tekstom uz državu sa spiska. Crna Gora nije: ima šifarnik. */
+function slobodanUnos(v: string): boolean {
+  if (v.startsWith(NEIZABRANO)) return false;
+  const drzava = drzavaSaSpiska(v);
+  return drzava !== null && drzava !== "Crna Gora";
+}
+
+/** Za pretragu su crtica i razmak isto: „Herceg-Novi” nalazi „Herceg Novi”. */
+const normalizuj = (s: string) => normalizujNaselje(s).replace(/-/g, " ");
 
 /** Veća mesta gore (razred po broju stanovnika), a u istom razredu po abecedi. */
 const poVelicini = (a: string, b: string) => razredMesta(b) - razredMesta(a) || a.localeCompare(b, "sr-Latn");
@@ -57,7 +71,7 @@ const poVelicini = (a: string, b: string) => razredMesta(b) - razredMesta(a) || 
  */
 function predlozi(unos: string, samoSrbija: boolean): string[] {
   const q = normalizuj(unos.trim());
-  const izvor = samoSrbija ? PONUDA_SRBIJE : [...PONUDA_SRBIJE, ...PONUDA_BIH];
+  const izvor = samoSrbija ? PONUDA_SRBIJE : [...PONUDA_SRBIJE, ...PONUDA_BIH, ...PONUDA_CG];
   // Beograd je krovno mesto (`beograd-pravila.ts`): ko kuca „Beograd” dobija opštine, a
   // ispod njih ostala mesta sa istim početkom („beo” → i Beočin).
   const opstine = q.length >= 3 && normalizuj(GRAD_BEOGRAD).startsWith(q) ? OPSTINE_BEOGRADA : [];
@@ -92,8 +106,8 @@ export default function LokacijaSearch(props: Props) {
   const { value, vanSrbije = false } = props;
   const tc = useTranslations("common");
   // Jedno polje (odluka vlasnika 22.12.2026): država se određuje iz izabranog mesta. Samo
-  // ko živi van Srbije i BiH bira „Živim u drugoj državi” i upisuje mesto i državu.
-  const [druga, setDruga] = useState(() => vanSrbije && drzavaSaSpiska(value) !== null);
+  // ko živi van Srbije, BiH i Crne Gore bira „Živim u drugoj državi” i upisuje mesto i državu.
+  const [druga, setDruga] = useState(() => vanSrbije && slobodanUnos(value));
   const [otkucano, setOtkucano] = useState("");
   // Mesto sa naloga ume da stigne posle prvog prikaza (profil ga učitava sa servera).
   // Ono što je poslalo samo polje ne menja prikaz.
@@ -103,7 +117,7 @@ export default function LokacijaSearch(props: Props) {
     props.onChange(v);
   };
   useEffect(() => {
-    if (vanSrbije && value && value !== izPolja.current) setDruga(drzavaSaSpiska(value) !== null);
+    if (vanSrbije && value && value !== izPolja.current) setDruga(slobodanUnos(value));
   }, [vanSrbije, value]);
   if (!vanSrbije) return <IzborNaselja {...props} />;
   const prebaci = (naDrugu: boolean, otkucano = "") => {
@@ -180,7 +194,11 @@ function MestoVanSrbije({ value, otkucano, onChange, id }: { value: string; otku
   );
 }
 
-/** Izbor jednog naselja iz šifarnika (Srbija, BiH). */
+/**
+ * Izbor jednog naselja iz šifarnika (Srbija, BiH, Crna Gora). Mesto se bira KLIKOM na
+ * spisak (odluka vlasnika 22.12.2026): otkucan tekst se ne razrešava sam, ni na Enter ni
+ * na napuštanje polja.
+ */
 function IzborNaselja({ value, onChange, placeholder = "npr. Sombor", className = "", id, "aria-describedby": opisano, "aria-invalid": spoljnaGreska, samoSrbija = false, naDrugu, oznakaVanSrbije }: Props) {
   const tc = useTranslations("common");
   const [query, setQuery] = useState(() => uPolju(value));
@@ -222,42 +240,32 @@ function IzborNaselja({ value, onChange, placeholder = "npr. Sombor", className 
     return () => document.removeEventListener("mousedown", handleClick);
   }, []);
 
-  /**
-   * Unos se zaključuje na napuštanju polja: ono što pogađa naselje iz šifarnika
-   * upisuje se u KANONSKOM obliku („stanisic" → „Stanišić", „Stanišić (Sombor)"
-   * → „Stanišić"), a ono što ne pogađa nijedno naselje dobija vidljivu grešku.
-   * Bez ovoga je polje bilo slobodan tekst — padajuća lista je samo predlagala.
-   */
+  /** Polje pokazuje mesto kliknuto na spisku ili ono koje već stoji uz nalog ili oglas. */
+  const izabrano = (s: string) => !!value && !value.startsWith(NEIZABRANO) && s === uPolju(value);
+
+  function traziIzbor(s: string) {
+    setGreska(true);
+    setBeograd(jeBeogradBezOpstine(s));
+  }
+
+  /** Na napuštanju polja: otkucano, a neizabrano dobija vidljivu grešku. */
   function zakljuciUnos() {
     const s = query.trim();
     if (!s) {
       setGreska(false);
       if (value !== "") javi("");
-      return;
-    }
-    // Polje koje već pokazuje sačuvano mesto ne razrešava se ponovo.
-    if (POZNATA.has(value) && s === uPolju(value)) {
+    } else if (izabrano(s)) {
       setGreska(jeNejasno(value));
-      return;
-    }
-    const naselje = samoSrbija ? razresiNaseljeUSrbiji(s) : razresiNaselje(s);
-    if (naselje && !jeNejasno(naselje)) {
-      setGreska(false);
-      setQuery(oznakaMesta(naselje));
-      if (naselje !== value) javi(naselje);
     } else {
-      // Vrednost se NE briše — čovek vidi šta je otkucao i može da ispravi;
-      // isti uslov proverava i server, pa neispravno mesto ne može da se sačuva.
-      setGreska(true);
-      setBeograd(jeBeogradBezOpstine(s));
+      // Tekst se NE briše — čovek vidi šta je otkucao i bira iz spiska.
+      traziIzbor(s);
     }
   }
 
   function handleInput(val: string) {
     setQuery(val);
-    // Enter šalje obrazac bez napuštanja polja: roditelj ne sme da dobije goli naziv
-    // koji nose dva mesta.
-    javi(jeNejasno(razresiNaselje(val)) ? "" : val);
+    // Dok se mesto ne klikne, obrazac dobija tekst koji se ne razrešava (`NEIZABRANO`).
+    javi(val.trim() ? NEIZABRANO + val : "");
     setAktivniIndex(-1);
     setGreska(false);
     if (val.trim().length < 2) {
@@ -279,6 +287,15 @@ function IzborNaselja({ value, onChange, placeholder = "npr. Sombor", className 
   }
 
   function handleKeyDown(e: React.KeyboardEvent<HTMLInputElement>) {
+    // Enter bez izabrane stavke ne šalje obrazac: mesto se bira sa spiska.
+    if (e.key === "Enter" && !(otvoreno && aktivniIndex >= 0 && aktivniIndex < brojStavki)) {
+      const s = query.trim();
+      if (s && !izabrano(s)) {
+        e.preventDefault();
+        traziIzbor(s);
+      }
+      return;
+    }
     if (!otvoreno) return;
 
     if (e.key === "ArrowDown") {
@@ -292,11 +309,10 @@ function IzborNaselja({ value, onChange, placeholder = "npr. Sombor", className 
       setAktivniIndex(novi);
       listaRef.current?.children[novi]?.scrollIntoView({ block: "nearest" });
     } else if (e.key === "Enter") {
-      if (aktivniIndex >= 0 && aktivniIndex < brojStavki) {
-        e.preventDefault();
-        if (aktivniIndex < sugestije.length) odaberi(sugestije[aktivniIndex]);
-        else naDrugu?.(query.trim());
-      }
+      // stavka izabrana strelicama na spisku
+      e.preventDefault();
+      if (aktivniIndex < sugestije.length) odaberi(sugestije[aktivniIndex]);
+      else naDrugu?.(query.trim());
     } else if (e.key === "Escape") {
       setShowSugestije(false);
       setAktivniIndex(-1);
@@ -314,7 +330,7 @@ function IzborNaselja({ value, onChange, placeholder = "npr. Sombor", className 
         onFocus={() => {
           if (query.trim().length >= 2) {
             // Posle izbora fokus nudi sva mesta istog imena, da se lako zameni.
-            setSugestije(predlozi(value && query === uPolju(value) ? goloIme(value) : query, samoSrbija));
+            setSugestije(predlozi(izabrano(query.trim()) ? goloIme(value) : query, samoSrbija));
             setShowSugestije(true);
           }
         }}
@@ -335,6 +351,11 @@ function IzborNaselja({ value, onChange, placeholder = "npr. Sombor", className 
             : "border-kolo-border focus:border-kolo-green-600"
         }`}
       />
+      {greska && !spoljnaGreska && (
+        <p role="alert" className="mt-1 text-xs text-kolo-danger">
+          {beograd ? tc("beograd_opstina") : tc("mesto_iz_spiska")}
+        </p>
+      )}
       {otvoreno && (
         <ul ref={listaRef} className="absolute z-20 left-0 right-0 mt-1 bg-white border border-kolo-border rounded-xl shadow-lg overflow-y-auto max-h-60">
           {sugestije.map((naziv, i) => (
@@ -372,11 +393,6 @@ function IzborNaselja({ value, onChange, placeholder = "npr. Sombor", className 
             </li>
           )}
         </ul>
-      )}
-      {greska && !spoljnaGreska && (
-        <p role="alert" className="mt-1 text-xs text-kolo-danger">
-          {beograd ? tc("beograd_opstina") : tc("mesto_iz_spiska")}
-        </p>
       )}
       {/* Ko kuca mesto kog nema na spisku možda živi drugde. */}
       {(greska || !!spoljnaGreska) && naDrugu && (

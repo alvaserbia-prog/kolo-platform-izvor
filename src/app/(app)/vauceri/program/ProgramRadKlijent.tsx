@@ -9,6 +9,7 @@ import NaslovSekcije from "@/components/ui/NaslovSekcije";
 import Kartica from "@/components/ui/Kartica";
 import Dugme from "@/components/ui/Dugme";
 import Polje, { KLASE_UNOSA } from "@/components/ui/Polje";
+import LokacijaSearch from "@/components/LokacijaSearch";
 import Obavestenje from "@/components/ui/Obavestenje";
 import Fioka from "@/components/ui/Fioka";
 import Ucitavanje from "@/components/ui/Ucitavanje";
@@ -183,7 +184,7 @@ export default function ProgramRadKlijent() {
               <input className={KLASE_UNOSA} value={f("naziv")} onChange={(e) => setF("naziv", e.target.value)} />
             </Polje>
             <Polje oznaka={t("mesto")} pomoc={t("mesto_pomoc")}>
-              <input className={KLASE_UNOSA} value={f("mesto")} onChange={(e) => setF("mesto", e.target.value)} />
+              <LokacijaSearch samoSrbija value={f("mesto")} onChange={(v) => setF("mesto", v)} />
             </Polje>
             <Polje oznaka={t("adresa")}>
               <input className={KLASE_UNOSA} value={f("adresa")} onChange={(e) => setF("adresa", e.target.value)} />

@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { greska } from "@/lib/greska-api";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
-import { razresiNaseljeUSrbiji } from "@/lib/naselje";
+import { razresiNaseljeUSrbiji, PORUKA_MESTO_IZ_SPISKA } from "@/lib/naselje";
 import { procitajLogoUrl } from "@/lib/protokol/logotip-pokrovitelja";
 import { izmeniUpis, obrisiUpis, odgovorNaGreskuUpisa } from "@/lib/protokol/upis-pokrovitelja";
 
@@ -27,7 +27,10 @@ export async function PATCH(req: NextRequest, { params }: { params: Promise<{ id
     if (!logo.ok) return await greska(logo.razlog, 400);
   }
   try {
-    await izmeniUpis(id, session.user.id, body, razresiNaseljeUSrbiji(body.mapaMesto));
+    const mesto = razresiNaseljeUSrbiji(body.mapaMesto);
+    // Samo otkucano mesto se ne prima (odluka vlasnika 22.12.2026), ni ćutke preskače.
+    if (body.mapaMesto && !mesto) return await greska(PORUKA_MESTO_IZ_SPISKA, 400);
+    await izmeniUpis(id, session.user.id, body, mesto);
     return NextResponse.json({ ok: true });
   } catch (e) {
     return await odgovorNaGreskuUpisa(e);

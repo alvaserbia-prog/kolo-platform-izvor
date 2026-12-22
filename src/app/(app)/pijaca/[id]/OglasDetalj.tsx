@@ -1,6 +1,7 @@
 "use client";
 
 import DodatnaMestaPolje from "@/components/DodatnaMestaPolje";
+import LokacijaSearch from "@/components/LokacijaSearch";
 import { MAX_MESTA_OGLASA, mestaOglasa } from "@/lib/mesta-pravila";
 import { NOVIH_RAZGOVORA_DNEVNO } from "@/lib/nov-clan-pravila";
 import { useState, useRef, useEffect } from "react";
@@ -685,6 +686,7 @@ function IzmeniOglas({
   onSuccess: () => void;
 }) {
   const t = useTranslations("pijaca");
+  const tc = useTranslations("common");
   const jePotraznja = oglas.tip === "POTRAZNJA";
   const [title, setTitle] = useState(oglas.title);
   const [description, setDescription] = useState(oglas.description);
@@ -845,9 +847,8 @@ function IzmeniOglas({
         />
 
         <Polje oznaka={<>{t("lokacija_label")} <span className="text-kolo-muted font-normal">{t("lokacija_opciono")}</span></>}>
-          <input type="text" maxLength={60} value={location} onChange={(e) => setLocation(e.target.value)}
-            placeholder={t("lokacija_placeholder")}
-            className={KLASE_UNOSA} />
+          <LokacijaSearch vanSrbije oznakaVanSrbije={tc("mesto_van_srbije_oglas")} value={location} onChange={setLocation}
+            placeholder={t("lokacija_placeholder")} />
         </Polje>
         {location.trim() && (
           <DodatnaMestaPolje mesta={dodatnaMesta} onChange={setDodatnaMesta} max={MAX_MESTA_OGLASA} />

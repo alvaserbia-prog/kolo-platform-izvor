@@ -16,6 +16,7 @@
  */
 import { procitajImePrezime } from "@/lib/identitet-pravila";
 import { ispravanTelefon } from "@/lib/nov-clan-pravila";
+import { razresiMesto } from "@/lib/naselje";
 import { prisma } from "@/lib/prisma";
 import { Prisma } from "@/generated/prisma/client";
 import { obavesti } from "@/lib/notifikacije";
@@ -636,7 +637,10 @@ export function proveriPrijavuTim(b: Record<string, unknown>): UlazPrijaveTim {
   };
   if (!procitajImePrezime(u.imePrezime).ok) throw new TimGreska("Upiši ime i prezime.", 400);
   if (!ispravanTelefon(u.telefon)) throw new TimGreska("Upiši ispravan broj telefona.", 400);
-  if (!u.mesto) throw new TimGreska("Izaberi mesto sa spiska.", 400);
+  // Mesto sa spiska (odluka vlasnika 22.12.2026): samo otkucan tekst se ne prima.
+  const mesto = razresiMesto(u.mesto);
+  if (!mesto) throw new TimGreska("Izaberi mesto sa spiska.", 400);
+  u.mesto = mesto;
   if (!u.cimeSeBavi || !u.doprinos || !u.zasto) throw new TimGreska("Odgovori na sva tri pitanja.", 400);
   for (const v of [u.cimeSeBavi, u.doprinos, u.zasto]) {
     if (v.length > MAX_ODGOVOR_TIM) throw new TimGreska(`Odgovor može imati najviše ${MAX_ODGOVOR_TIM} znakova.`, 400);

@@ -503,8 +503,8 @@ export default function PijacaKlijent({
                 {lokacijeIzabrane.length === 0
                   ? t("lokacija_sve")
                   : lokacijeIzabrane.length === 1
-                    ? lokacijeIzabrane[0].split(",")[0].trim()
-                    : `${lokacijeIzabrane[0].split(",")[0].trim()} +${lokacijeIzabrane.length - 1}`}
+                    ? bezDodatka(lokacijeIzabrane[0])
+                    : `${bezDodatka(lokacijeIzabrane[0])} +${lokacijeIzabrane.length - 1}`}
               </button>
               {showLokacija && (
                 <div className="absolute z-20 left-0 mt-1 min-w-[14rem] max-h-72 overflow-y-auto bg-kolo-surface rounded-kontrola border border-kolo-border shadow-lg p-1">
@@ -694,6 +694,9 @@ export default function PijacaKlijent({
     </div>
   );
 }
+
+/** „Novi Sad, Liman” → „Novi Sad”; zarez unutar zagrade („Grab (Bijelo Polje, Crna Gora)”) ostaje. */
+const bezDodatka = (mesto: string) => mesto.replace(/,(?![^(]*\)).*$/, "").trim();
 
 // Zaokružena udaljenost (km) od referentnog mesta do NAJBLIŽEG mesta oglasa;
 // null kad referenca nije zadata ili nijedno mesto oglasa nije prepoznato.

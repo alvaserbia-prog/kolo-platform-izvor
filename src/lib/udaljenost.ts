@@ -11,8 +11,9 @@ import { BEOGRAD, opstinaUBeogradu } from "./beograd-pravila";
 import { NASELJA_BIH_KOORDINATE } from "./naselja-bih";
 import { NASELJA_KIM_KOORDINATE } from "./naselja-kim";
 import { BIH_KOORDINATE, DODATA_SRBIJA_KOORDINATE, ISPRAVKE_SRBIJA_KOORDINATE } from "./naselja-dodatna";
+import { CG_KOORDINATE } from "./naselja-cg";
 import { drzavaMesta, saOznakomDrzave } from "./drzava-pravila";
-import { jeNejasno, normalizujNaselje as normalizuj, razresiNaseljeIliGrad } from "./naselje";
+import { NASELJA_CG, PONUDA_CG, goloIme, jeNejasno, normalizujNaselje as normalizuj, razredMesta, razresiNaseljeIliGrad } from "./naselje";
 
 export type Koordinate = readonly [number, number];
 
@@ -70,6 +71,16 @@ const INDEKS: Map<string, Koordinate> = (() => {
   }
   for (const [naselje, koord] of Object.entries(ISPRAVKE_SRBIJA_KOORDINATE)) {
     m.set(normalizuj(naselje), koord);
+  }
+  // Naselja Crne Gore: ključ nosi državu („bar (crna gora)”).
+  for (const [naselje, koord] of Object.entries(CG_KOORDINATE)) {
+    m.set(normalizuj(naselje), koord);
+  }
+  // Goli zapis imena koje nose dva mesta dobija tačku prvog od njih po veličini.
+  for (const naselje of NASELJA_CG) {
+    if (m.has(normalizuj(naselje))) continue;
+    const isti = PONUDA_CG.filter((v) => goloIme(v) === goloIme(naselje)).sort((a, b) => razredMesta(b) - razredMesta(a));
+    if (isti.length > 0) m.set(normalizuj(naselje), CG_KOORDINATE[isti[0]]);
   }
   return m;
 })();
