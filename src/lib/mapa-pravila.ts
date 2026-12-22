@@ -128,7 +128,7 @@ export function pijacaHref(t: TackaMape): string | null {
   return t.vrsta === "GAZDINSTVO" ? `/pijaca?gazdinstvo=${encodeURIComponent(t.id)}` : null;
 }
 
-/** Veza ka ponudi vaučera pokrovitelja na ekranu Vaučeri. */
+/** Veza ka ponudi vaučera pokrovitelja na tabu Vaučeri Pijace. */
 export function vauceriHref(t: TackaMape): string | null {
-  return t.upisId ? `/vauceri?upis=${encodeURIComponent(t.upisId)}` : null;
+  return t.upisId ? `/pijaca?tip=VAUCERI&upis=${encodeURIComponent(t.upisId)}` : null;
 }

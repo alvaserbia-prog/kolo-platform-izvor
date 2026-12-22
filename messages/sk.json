@@ -3911,9 +3911,6 @@
   "vauceri": {
     "ocitaj_dugme": "Načítať poukážku",
     "naslov": "Poukážky",
-    "uvod": "Firmy a usadlosti dávajú tovar a služby bezodplatne. Vezmi si poukážku a ukáž ju patrónovi, keď prídeš po tovar alebo službu. Keď si vezmeš poukážku, z tvojho záznamu sa zruší toľko POENOV, koľko je pri nej uvedené.",
-    "zaglavlje_dostupno_kod": "{n, plural, one {poukážka} few {poukážky} many {poukážky} other {poukážok}} u {p} patrónov",
-    "zaglavlje_moji": "máš",
     "ucitavanje": "Načítava sa…",
     "greska": "Nastala chyba. Skús to znova.",
     "davalac_mesto": "{davalac} · {mesto}",
@@ -3923,7 +3920,6 @@
     "prikaz_obavestenje": "Prevzatie poukážky je viditeľné v knihe záznamov pri tvojej prezývke, ako každý prepis: „{zapis}“. Patrón vidí tvoju prezývku, keď poukážku overuje.",
     "izjava_nepovezan_naslov": "Nie som spojený s týmto patrónom",
     "moji_naslov": "Moje poukážky",
-    "moji_prazno": "Tu budú poukážky, ktoré si vezmeš, s QR kódom.",
     "moji_napomena": "U patróna ukáž QR kód alebo mu prečítaj kód a on ho potvrdí v aplikácii. Odovzdanie na poukážku je bezodplatné, preto sa doklad nevydáva.",
     "poen_vaucera": "{poen} POEN",
     "status_iskoriscen": "Využitá",
@@ -4032,17 +4028,16 @@
     "ugovor_naslov": "Zmluva o darovaní tovaru a služieb",
     "oznaka_novo": "NOVÉ",
     "pecat_jos": "ešte {broj}",
-    "tab_dostupni": "Dostupné",
-    "tab_moji": "Moje ({broj})",
     "filter_blizu": "Blízko mňa (do {km} km)",
     "filter_blizu_bez_mesta": "Zapíš si miesto v profile, aby si videl poukážky blízko seba.",
     "blizu_prazno": "V blízkosti momentálne nie sú žiadne poukážky.",
     "dostupni_prazno_opis": "Objavia sa tu, hneď ako ich patróni ponúknu.",
-    "pogledaj_dostupne": "Pozrieť dostupné",
     "detalj_mesta": "Kde sa tovar odovzdáva, resp. služba poskytuje",
     "tacka_ponistenje": "Počet POENOV za poukážku sa v tvojom zázname zruší, hneď ako si ju vezmeš.",
     "tacka_najvise_dva": "Súčasne môžeš mať najviac dve nevyužité poukážky a z tej istej zmluvy najviac jednu. Keď ju využiješ, môžeš si vziať ďalšiu.",
-    "uzmi_zakljucano": "Označ vyhlásenie, aby si si mohol vziať poukážku."
+    "uzmi_zakljucano": "Označ vyhlásenie, aby si si mohol vziať poukážku.",
+    "moji_dugme": "Moje poukážky ({broj})",
+    "uzimanje_ponistava": "Keď si vezmeš poukážku, z tvojho záznamu sa zruší {poen, plural, one {# POEN} few {# POENY} many {# POENU} other {# POENOV}}."
   },
   "kontakt": {
     "fali_pristanak": "Označ, že súhlasíš.",

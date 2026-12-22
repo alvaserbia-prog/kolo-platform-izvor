@@ -995,7 +995,7 @@ export async function uzmiVaucer(
       parametri: { opis: ishod.opis, davalac: ishod.davalac, poen: ishod.poen },
       naslov: "Uzeo si vaučer",
       tekst: `Uzeo si vaučer: ${ishod.opis} (${ishod.davalac}). Poništeno je ${ishod.poen} POEN.`,
-      link: "/vauceri",
+      link: "/pijaca?tip=VAUCERI",
     });
   } catch (e) {
     console.error("[vaucer] obaveštenje o uzimanju nije poslato", userId, e);
@@ -1088,7 +1088,7 @@ export async function potvrdiRealizaciju(korisnikId: string, kodUnos: string) {
       tekst:
         `Davalac je potvrdio da je vaučer „${opis}" iskorišćen. ` +
         "Ako dobro nisi primio, odnosno usluga nije pružena, možeš da podneseš prigovor sa svog profila.",
-      link: "/vauceri",
+      link: "/pijaca?tip=VAUCERI",
     });
   } catch (e) {
     console.error("[vaucer] obaveštenje o realizaciji nije poslato", v.imalacId, e);
@@ -1542,7 +1542,7 @@ export async function raskiniUgovorDobra(
         parametri: { opis, poen: i.poen },
         naslov: "Vaučer je prestao, poništenje je ispravljeno",
         tekst: `Ugovor za vaučer „${opis}" je raskinut jer davalac nije izvršio obavezu. Vaučer je prestao, a u tvoj zapis je vraćeno ${i.poen} POEN.`,
-        link: "/vauceri",
+        link: "/pijaca?tip=VAUCERI",
       });
     } catch (e) {
       console.error("[vaucer] obaveštenje imaocu nije poslato", i.userId, e);

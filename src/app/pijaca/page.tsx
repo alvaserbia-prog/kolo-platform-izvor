@@ -7,6 +7,10 @@ import { pageMetadata } from "@/lib/seo";
 import { parsirajKatParam } from "@/lib/kategorije";
 import PijacaKlijent from "@/app/(app)/pijaca/PijacaKlijent";
 import { odobrenoGazdinstvo, ucitajOglasePijace, vidljivOglasivac } from "@/lib/pijaca-spisak";
+import { brojVauceraUPonudi } from "@/lib/protokol/ponuda-vaucera";
+import { mojiUpisi } from "@/lib/protokol/upis-pokrovitelja";
+import { davaociZaposlenog } from "@/lib/protokol/pokroviteljstvo-dobrima";
+import { deoOtvorenZaMesto, drzavaMesta } from "@/lib/drzava-pravila";
 import Link from "next/link";
 import Dugme from "@/components/ui/Dugme";
 import Kartica from "@/components/ui/Kartica";
@@ -53,10 +57,21 @@ export default async function PijacaPage({
   // ovog korisnika" sa profila (09.12.2026). Proveru (`vidljivOglasivac`) deli sa „Pokaži još".
   const oglasivacFilter = gazdinstvoFilter ? null : await vidljivOglasivac(oglasivacParam);
 
-  const { oglasi, imaJos, ukupno } = await ucitajOglasePijace({
-    gazdinstvoId: gazdinstvoFilter?.id ?? null,
-    oglasivacId: oglasivacFilter?.id ?? null,
-  });
+  const [{ oglasi, imaJos, ukupno }, brojVaucera, upisi, davaoci] = await Promise.all([
+    ucitajOglasePijace({
+      gazdinstvoId: gazdinstvoFilter?.id ?? null,
+      oglasivacId: oglasivacFilter?.id ?? null,
+    }),
+    brojVauceraUPonudi(session?.user.id ?? null),
+    session ? mojiUpisi(session.user.id) : [],
+    session ? davaociZaposlenog(session.user.id) : [],
+  ]);
+  // Dugme „Očitaj vaučer“ (425, Z14) vide samo oni koji očitavaju: ko vodi odobren upis
+  // pokrovitelja i zaposleni koga je pokrovitelj odredio. Ovlašćenje i dalje proverava server.
+  const ocitavaVaucere = upisi.some((u) => u.status === "ODOBREN" && !u.obrisanAt) || davaoci.length > 0;
+  // Lice iz države kojoj vaučeri nisu otvoreni vidi napomenu na tabu (Pravilnik čl. 53 st. 4).
+  const vauceriZatvoreni =
+    session && !deoOtvorenZaMesto("VAUCERI", korisnik?.location) ? drzavaMesta(korisnik?.location) : null;
 
   const isVerified = session?.user?.verified ?? false;
   // Traka „Postavi svoj prvi oglas" stoji samo dok korisnik nema nijedan oglas
@@ -101,6 +116,9 @@ export default async function PijacaPage({
         listings={oglasi}
         imaJos={imaJos}
         ukupno={ukupno}
+        brojVaucera={brojVaucera}
+        ocitavaVaucere={ocitavaVaucere}
+        vauceriZatvoreni={vauceriZatvoreni}
         gazdinstvoId={gazdinstvoFilter?.id ?? null}
         oglasivacId={oglasivacFilter?.id ?? null}
         isVerified={isVerified}

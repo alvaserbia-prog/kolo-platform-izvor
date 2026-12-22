@@ -12,14 +12,13 @@ import LogotipPokrovitelja from "@/components/LogotipPokrovitelja";
 import IkonaVaucera from "@/components/IkonaVaucera";
 import Dugme, { klaseDugmeta } from "@/components/ui/Dugme";
 import { klaseKartice } from "@/components/ui/Kartica";
-import NaslovStranice from "@/components/ui/NaslovStranice";
 import ProveraVaucera from "@/components/pokroviteljstvo/ProveraVaucera";
-import Stranica from "@/components/ui/Stranica";
+import DeoNijeOtvoren from "@/components/DeoNijeOtvoren";
+import type { Drzava } from "@/lib/drzava-pravila";
 import Filter from "@/components/ui/Filter";
 import Pecat from "@/components/ui/Pecat";
 import Fioka from "@/components/ui/Fioka";
 import Obavestenje from "@/components/ui/Obavestenje";
-import Segmenti from "@/components/ui/Segmenti";
 import PraznoStanje from "@/components/ui/PraznoStanje";
 import { useDijalog } from "@/components/ui/Dijalog";
 import Ucitavanje from "@/components/ui/Ucitavanje";
@@ -30,7 +29,9 @@ import VauceriPrograma from "@/components/lanac/VauceriPrograma";
 const QRCodeSVG = dynamic(() => import("qrcode.react").then((m) => m.QRCodeSVG), { ssr: false });
 
 /**
- * Vaučeri iz pokroviteljstva dobrima (nabavke Glava VII).
+ * Vaučeri iz pokroviteljstva dobrima (nabavke Glava VII) — sadržaj trećeg taba Pijace
+ * (`PijacaKlijent`, `?tip=VAUCERI`; odluka vlasnika 22.12.2026). Sopstvena strana i zeleno
+ * zaglavlje su ukinuti; da uzimanje poništava POEN piše u fioci, iznad dugmeta.
  *
  * Vaučeri su dostupni od izdavanja; reda i roka za prijavu nema — vaučer uzima
  * korisnik koji ga prvi zatraži (čl. 32). Za uzimanje je obavezna izjava o
@@ -99,15 +100,18 @@ export default function VauceriKlijent({
   mojaLokacija = null,
   ocitava = false,
   prijavljen = true,
+  zatvoreno = null,
 }: {
   mojaLokacija?: string | null;
   ocitava?: boolean;
-  /** Bez prijave (`/pijaca/vauceri`): samo ponuda; uzimanje vodi na otvaranje naloga. */
+  /** Država iz koje vaučeri još nisu otvoreni (napomena iznad spiska); radnju odbija server. */
+  zatvoreno?: Drzava | null;
+  /** Bez prijave: samo ponuda; uzimanje vodi na otvaranje naloga. */
   prijavljen?: boolean;
 }) {
   const t = useTranslations("vauceri");
-  const tp = useTranslations("pijaca");
   const router = useRouter();
+  const tp = useTranslations("pijaca");
   const tz = useTranslations("transakcije");
   const locale = useLocale();
   const { dijalog } = useDijalog();
@@ -168,10 +172,8 @@ export default function VauceriKlijent({
   }, [dostupni, upisFilter, blizu, refKoord]);
 
   const vazeci = vauceri.filter((v) => v.status === "DODELJEN").length;
-  // Zbir preostalih vaučera u celoj ponudi (ne samo u filteru „Blizu mene").
-  const ukupnoDostupno = dostupni.reduce((z, d) => z + d.preostalo, 0);
-  // Kod koliko pokrovitelja su ti vaučeri (upis = jedan pokrovitelj).
-  const pokroviteljaDostupno = new Set(dostupni.filter((d) => d.preostalo > 0).map((d) => d.upisId ?? d.davalac)).size;
+  // Prazno „Moji" ne postoji: dok nema vaučera, stoji ponuda.
+  const uMojima = pogled === "MOJI" && vauceri.length > 0;
 
   const datum = (d: string | null) =>
     d ? new Date(d).toLocaleDateString(intlTag(locale), { day: "2-digit", month: "2-digit", year: "numeric" }) : "";
@@ -192,6 +194,7 @@ export default function VauceriKlijent({
       setIzjave((s) => ({ ...s, [id]: false }));
       setIzabran(null);
       setPogled("MOJI");
+      router.refresh(); // broj na tabu Pijace
     }
     await ucitaj();
   }
@@ -208,32 +211,9 @@ export default function VauceriKlijent({
   const qrVaucer = otvorenQr ? vauceri.find((v) => v.id === otvorenQr) ?? null : null;
 
   return (
-    <Stranica sirina="siroka">
+    <div className="space-y-5">
       {dijalog}
-
-      {/* Iste kartice kao na Pijaci (119): Ponude, Potražnja, Vaučeri. */}
-      <Segmenti
-        oznaka={tp("naslov")}
-        vrednost={"VAUCERI" as "PONUDA" | "POTRAZNJA" | "VAUCERI"}
-        onPromena={(v) => { if (v !== "VAUCERI") router.push(v === "POTRAZNJA" ? "/pijaca?tip=POTRAZNJA" : "/pijaca"); }}
-        opcije={[
-          { vrednost: "PONUDA" as const, oznaka: tp("tab_ponude") },
-          { vrednost: "POTRAZNJA" as const, oznaka: tp("tab_potraznja") },
-          { vrednost: "VAUCERI" as const, oznaka: tp("tab_vauceri") },
-        ]}
-      />
-
-      {/* Zeleno zaglavlje (odluka vlasnika 02.11.2026): rečenica i dve brojke, bez
-          serifa i bez kosog pečata. Brojke su komadi, nikad POEN uz dinar. */}
-      <NaslovStranice
-        varijanta="istaknuto"
-        naslov={t("naslov")}
-        opis={t("uvod")}
-        brojke={ucitava ? undefined : [
-          { vrednost: broj(ukupnoDostupno), oznaka: t("zaglavlje_dostupno_kod", { n: ukupnoDostupno, p: pokroviteljaDostupno }) },
-          ...(prijavljen ? [{ vrednost: broj(vazeci), oznaka: t("zaglavlje_moji"), oznakaIspred: true }] : []),
-        ]}
-      />
+      {zatvoreno && <DeoNijeOtvoren drzava={zatvoreno} />}
       {ocitava && <ProveraVaucera samoDugme />}
 
       {poruka && (
@@ -242,34 +222,32 @@ export default function VauceriKlijent({
         </Obavestenje>
       )}
 
-      {prijavljen && <Segmenti
-        oznaka={t("naslov")}
-        punaSirina
-        vrednost={pogled}
-        onPromena={setPogled}
-        opcije={[
-          { vrednost: "DOSTUPNI", oznaka: t("tab_dostupni") },
-          { vrednost: "MOJI", oznaka: t("tab_moji", { broj: vazeci }) },
-        ]}
-      />}
-
-      {pogled === "DOSTUPNI" ? (
-        <section className="space-y-4">
-          <div className="flex flex-wrap items-center gap-2">
+      <div className="flex flex-wrap items-center gap-2">
+        {!uMojima && (
+          <>
             <Filter ukljucen={blizu} onClick={() => setBlizu((b) => !b)} disabled={!refKoord}>
               <Pin /> {t("filter_blizu", { km: BLIZU_KM })}
             </Filter>
             {!refKoord && prijavljen && (
               <Link href="/profil" className="inline-flex min-h-10 items-center text-xs text-kolo-muted underline">{t("filter_blizu_bez_mesta")}</Link>
             )}
-            {upisFilter && (
-              <span className="text-sm text-kolo-muted">
-                {t("filter_pokrovitelj")}{" "}
-                <Link href={prijavljen ? "/vauceri" : "/pijaca/vauceri"} className="font-medium text-kolo-green-700 underline">{t("filter_sve")}</Link>
-              </span>
-            )}
-          </div>
+          </>
+        )}
+        {vauceri.length > 0 && (
+          <Filter ukljucen={uMojima} onClick={() => setPogled(uMojima ? "DOSTUPNI" : "MOJI")}>
+            {vazeci > 0 ? t("moji_dugme", { broj: vazeci }) : t("moji_naslov")}
+          </Filter>
+        )}
+        {!uMojima && upisFilter && (
+          <span className="text-sm text-kolo-muted">
+            {t("filter_pokrovitelj")}{" "}
+            <Link href="/pijaca?tip=VAUCERI" className="font-medium text-kolo-green-700 underline">{t("filter_sve")}</Link>
+          </span>
+        )}
+      </div>
 
+      {!uMojima ? (
+        <section className="space-y-4">
           {ucitava ? (
             <Ucitavanje />
           ) : prikazani.length === 0 ? (
@@ -312,17 +290,6 @@ export default function VauceriKlijent({
         </section>
       ) : (
         <section className="space-y-4">
-          {!ucitava && vauceri.length === 0 ? (
-            <PraznoStanje
-              ikona={<IkonaVaucera ikona={IKONA_DOBRO} velicina={36} />}
-              naslov={t("moji_prazno")}
-              radnja={
-                <Dugme varijanta="sekundarno" velicina="sm" onClick={() => setPogled("DOSTUPNI")}>
-                  {t("pogledaj_dostupne")}
-                </Dugme>
-              }
-            />
-          ) : (
             <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-2">
               {vauceri.map((v) => {
                 const vazi = v.status === "DODELJEN";
@@ -365,7 +332,6 @@ export default function VauceriKlijent({
                 );
               })}
             </div>
-          )}
           <p className="text-sm text-kolo-muted">{t("moji_napomena")}</p>
         </section>
       )}
@@ -435,6 +401,9 @@ export default function VauceriKlijent({
             <p className="text-xs text-kolo-muted">
               {t("prikaz_obavestenje", { zapis: tz("vaucer_uzet", { opis: r.opis, davalac: r.davalac }) })}
             </p>
+            {r.poen > 0 && (
+              <p className="text-sm font-semibold text-kolo-text">{t("uzimanje_ponistava", { poen: r.poen })}</p>
+            )}
             <Dugme
               velicina="lg"
               punaSirina
@@ -468,7 +437,7 @@ export default function VauceriKlijent({
           </div>
         </Fioka>
       )}
-    </Stranica>
+    </div>
   );
 }
 

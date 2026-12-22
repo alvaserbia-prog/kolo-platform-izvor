@@ -5191,9 +5191,6 @@
   "vauceri": {
     "ocitaj_dugme": "Očitaj vaučer",
     "naslov": "Vaučeri",
-    "uvod": "Firme i gazdinstva daju robu i usluge bez naknade. Uzmi vaučer i pokaži ga pokrovitelju kad dođeš po robu ili uslugu. Kad uzmeš vaučer, sa tvog zapisa se poništava onoliko POENA koliko uz njega piše.",
-    "zaglavlje_dostupno_kod": "{n, plural, one {vaučer} few {vaučera} other {vaučera}} kod {p} pokrovitelja",
-    "zaglavlje_moji": "imaš",
     "ucitavanje": "Učitavanje…",
     "greska": "Došlo je do greške. Pokušaj ponovo.",
     "davalac_mesto": "{davalac} · {mesto}",
@@ -5203,7 +5200,6 @@
     "prikaz_obavestenje": "Uzimanje vaučera vidi se u knjizi zapisa uz tvoj nadimak, kao svaki prepis: „{zapis}“. Pokrovitelj vidi tvoj nadimak kad proverava vaučer.",
     "izjava_nepovezan_naslov": "Nisam povezan sa ovim pokroviteljem",
     "moji_naslov": "Moji vaučeri",
-    "moji_prazno": "Ovde će stajati vaučeri koje uzmeš, sa QR kodom.",
     "moji_napomena": "Kod pokrovitelja pokaži QR kod ili mu pročitaj kod, a on ga potvrđuje u aplikaciji. Predaja po vaučeru je bez naknade, pa se račun ne izdaje.",
     "poen_vaucera": "{poen} POEN",
     "status_iskoriscen": "Iskorišćen",
@@ -5312,17 +5308,16 @@
     "ugovor_naslov": "Ugovor o donaciji dobara",
     "oznaka_novo": "NOVO",
     "pecat_jos": "još {broj}",
-    "tab_dostupni": "Dostupni",
-    "tab_moji": "Moji ({broj})",
     "filter_blizu": "Blizu mene (do {km} km)",
     "filter_blizu_bez_mesta": "Upiši svoje mesto na profilu da vidiš vaučere blizu sebe.",
     "blizu_prazno": "U blizini trenutno nema vaučera.",
     "dostupni_prazno_opis": "Pojaviće se ovde čim ih pokrovitelji ponude.",
-    "pogledaj_dostupne": "Pogledaj dostupne",
     "detalj_mesta": "Gde se roba predaje, odnosno usluga pruža",
     "tacka_ponistenje": "Broj POEN-a za vaučer poništava se u tvom zapisu čim ga uzmeš.",
     "tacka_najvise_dva": "Istovremeno možeš imati najviše dva neiskorišćena vaučera, a iz istog ugovora najviše jedan. Kad ga iskoristiš, možeš da uzmeš sledeći.",
-    "uzmi_zakljucano": "Označi izjavu da bi uzeo vaučer."
+    "uzmi_zakljucano": "Označi izjavu da bi uzeo vaučer.",
+    "moji_dugme": "Moji vaučeri ({broj})",
+    "uzimanje_ponistava": "Kad uzmeš vaučer, sa tvog zapisa se poništava {poen, plural, one {# POEN} other {# POENA}}."
   },
   "kontakt": {
     "fali_pristanak": "Označi da pristaješ.",

@@ -61,7 +61,7 @@ export default async function FirmePage() {
           {firme.map((f) => (
             <li key={f.id}>
               <Link
-                href={`/vauceri?upis=${encodeURIComponent(f.id)}`}
+                href={`/pijaca?tip=VAUCERI&upis=${encodeURIComponent(f.id)}`}
                 className="flex items-start gap-3 rounded-kartica border border-kolo-border bg-kolo-surface shadow-kartica p-4 hover:border-kolo-green-500 transition-colors"
               >
                 <LogotipPokrovitelja url={f.logoUrl} />

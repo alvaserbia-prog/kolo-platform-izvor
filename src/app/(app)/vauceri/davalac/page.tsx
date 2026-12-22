@@ -34,7 +34,7 @@ export default async function DavalacPage() {
 
   return (
     <Stranica>
-      <NaslovStranice nazad={{ href: "/vauceri", oznaka: t("naslov") }} naslov={t("davalac_naslov")} opis={t("davalac_uvod")} />
+      <NaslovStranice nazad={{ href: "/pijaca?tip=VAUCERI", oznaka: t("naslov") }} naslov={t("davalac_naslov")} opis={t("davalac_uvod")} />
 
       {moji.length > 0 && (
         <Kartica as="section" className="space-y-2">

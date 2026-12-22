@@ -293,7 +293,7 @@ export default function SistemKlijent({
         )}
         {pk.vauceraPreuzeto > 0 || pk.vauceraIskorisceno > 0 ? (
           <Pokazatelj
-            href="/vauceri" label={t("kartica_vauceri")} broj={pk.vauceraPreuzeto}
+            href="/pijaca?tip=VAUCERI" label={t("kartica_vauceri")} broj={pk.vauceraPreuzeto}
             podnaslov={t("vauceri_iskorisceno", { n: pk.vauceraIskorisceno })}
           />
         ) : (

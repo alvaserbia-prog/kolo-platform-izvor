@@ -921,7 +921,7 @@ export async function uzmiVaucerLanca(
     parametri: { naziv: ishod.naziv, poen: ishod.poen },
     naslov: "Uzeo si vaučer",
     tekst: `Uzeo si vaučer: ${ishod.naziv}. Poništeno je ${ishod.poen} POEN. Obavestićemo te kada je hrana spremna za preuzimanje.`,
-    link: "/vauceri",
+    link: "/pijaca?tip=VAUCERI",
   });
   return ishod;
 }
@@ -947,7 +947,7 @@ export async function oznaciSpremno(userId: string, lanacId: string) {
       parametri: { naziv: k.lanac.naziv, objekat: k.naziv, dana: 15 },
       naslov: "Hrana je spremna za preuzimanje",
       tekst: `Hrana po tvom vaučeru („${k.lanac.naziv}") spremna je za preuzimanje u objektu „${k.naziv}". Preuzmi je u roku od 15 dana.`,
-      link: "/vauceri",
+      link: "/pijaca?tip=VAUCERI",
     });
   }
 }
@@ -978,7 +978,7 @@ export async function potvrdiPreuzimanje(userId: string, kodUnos: string) {
     parametri: { naziv: v.lanac.naziv },
     naslov: "Hrana je preuzeta",
     tekst: `Objekat je potvrdio da si preuzeo hranu po vaučeru „${v.lanac.naziv}".`,
-    link: "/vauceri",
+    link: "/pijaca?tip=VAUCERI",
   });
   return { naziv: v.lanac.naziv };
 }
@@ -1059,7 +1059,7 @@ export async function oznaciNeispravno(adminId: string, lanacId: string, razlog:
         parametri: { naziv: l.naziv },
         naslov: "Vaučer je prenet na drugu partiju",
         tekst: `Hrana iz partije „${l.naziv}" nije ispravna. Tvoj vaučer je prenet na drugu partiju iste vrste.`,
-        link: "/vauceri",
+        link: "/pijaca?tip=VAUCERI",
       });
       continue;
     }

@@ -4,6 +4,7 @@ import { authOptions } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { mestaPredaje, prikazMestaPredaje } from "@/lib/mesta-pravila";
 import { prikazKoda } from "@/lib/protokol/pokroviteljstvo-dobrima";
+import { uslovPonudeVaucera } from "@/lib/protokol/ponuda-vaucera";
 import type { Prisma } from "@/generated/prisma/client";
 
 const IZBOR_DOSTUPNOG = {
@@ -49,17 +50,11 @@ function prikazDostupnog(o: Prisma.UgovorDobraGetPayload<{ select: typeof IZBOR_
  */
 export async function GET() {
   const session = await getServerSession(authOptions);
-  const sada = new Date();
   // Bez prijave (Pijaca, kartica Vaučeri; odluka vlasnika 21.12.2026): samo ponuda, bez
   // „Moji vaučeri". Uzimanje i dalje traži nalog (ruta `uzmi`).
   if (!session) {
     const dostupni = await prisma.ugovorDobra.findMany({
-      where: {
-        status: "POTPISAN",
-        vaziDo: { gt: sada },
-        vauceri: { some: { status: "SLOBODAN" } },
-        OR: [{ upisId: null }, { upis: { obrisanAt: null } }],
-      },
+      where: uslovPonudeVaucera(null),
       orderBy: { potpisanoAt: "desc" },
       select: IZBOR_DOSTUPNOG,
     });
@@ -69,15 +64,7 @@ export async function GET() {
 
   const [dostupni, moji] = await Promise.all([
     prisma.ugovorDobra.findMany({
-      where: {
-        status: "POTPISAN",
-        podnosilacId: { not: ja },
-        vaziDo: { gt: sada },
-        vauceri: { some: { status: "SLOBODAN" } },
-        // Obrisan upis: prestaje ponuda vaučera (donacije čl. 18 st. 4). Korisnik koji
-        // vodi upis ne vidi vaučere svog pokrovitelja kao dostupne (čl. 36).
-        OR: [{ upisId: null }, { upis: { obrisanAt: null, vlasnikUserId: { not: ja } } }],
-      },
+      where: uslovPonudeVaucera(ja),
       orderBy: { potpisanoAt: "desc" },
       select: IZBOR_DOSTUPNOG,
     }),

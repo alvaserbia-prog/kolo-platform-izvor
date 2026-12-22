@@ -83,7 +83,7 @@ export default function ProgramRadKlijent() {
 
   return (
     <Stranica>
-      <NaslovStranice naslov={t("rad_naslov")} opis={t("rad_opis")} nazad={{ href: "/vauceri", oznaka: t("nazad") }} />
+      <NaslovStranice naslov={t("rad_naslov")} opis={t("rad_opis")} nazad={{ href: "/pijaca?tip=VAUCERI", oznaka: t("nazad") }} />
       {poruka && <Obavestenje vrsta={poruka.vrsta}>{poruka.tekst}</Obavestenje>}
       {!rad ? (
         <Ucitavanje />

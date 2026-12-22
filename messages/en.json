@@ -3911,9 +3911,6 @@
   "vauceri": {
     "ocitaj_dugme": "Scan voucher",
     "naslov": "Vouchers",
-    "uvod": "Companies and farms give goods and services without compensation. Take a voucher and show it to the sponsor when you come for the goods or service. When you take a voucher, as many POEN as it states are cancelled from your record.",
-    "zaglavlje_dostupno_kod": "{n, plural, one {voucher} other {vouchers}} from {p, plural, one {# sponsor} other {# sponsors}}",
-    "zaglavlje_moji": "you have",
     "ucitavanje": "Loading…",
     "greska": "Something went wrong. Try again.",
     "davalac_mesto": "{davalac} · {mesto}",
@@ -3923,7 +3920,6 @@
     "prikaz_obavestenje": "Taking a voucher is shown in the ledger with your nickname, like any re-registration: “{zapis}”. The sponsor sees your nickname when checking the voucher.",
     "izjava_nepovezan_naslov": "I am not connected with this sponsor",
     "moji_naslov": "My vouchers",
-    "moji_prazno": "Vouchers you take will appear here, with a QR code.",
     "moji_napomena": "Show the QR code at the sponsor or read the code out, and the sponsor confirms it in the app. Handover under a voucher is without payment, so no receipt is issued.",
     "poen_vaucera": "{poen} POEN",
     "status_iskoriscen": "Used",
@@ -4032,17 +4028,16 @@
     "ugovor_naslov": "Agreement on the donation of goods or services",
     "oznaka_novo": "NEW",
     "pecat_jos": "{broj} left",
-    "tab_dostupni": "Available",
-    "tab_moji": "Mine ({broj})",
     "filter_blizu": "Near me (up to {km} km)",
     "filter_blizu_bez_mesta": "Enter your place in your profile to see vouchers near you.",
     "blizu_prazno": "There are no vouchers nearby right now.",
     "dostupni_prazno_opis": "They will appear here as soon as sponsors offer them.",
-    "pogledaj_dostupne": "See available",
     "detalj_mesta": "Where the goods are handed over or the service is provided",
     "tacka_ponistenje": "The number of POEN for the voucher is cancelled in your record as soon as you take it.",
     "tacka_najvise_dva": "You can hold at most two unused vouchers at a time, and at most one from the same agreement. Once you use it, you can take the next one.",
-    "uzmi_zakljucano": "Tick the declaration to take the voucher."
+    "uzmi_zakljucano": "Tick the declaration to take the voucher.",
+    "moji_dugme": "My vouchers ({broj})",
+    "uzimanje_ponistava": "When you take the voucher, {poen, plural, other {# POEN}} will be cancelled from your record."
   },
   "kontakt": {
     "fali_pristanak": "Tick that you agree.",

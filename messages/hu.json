@@ -3911,9 +3911,6 @@
   "vauceri": {
     "ocitaj_dugme": "Utalvány beolvasása",
     "naslov": "Utalványok",
-    "uvod": "Cégek és gazdaságok ellenérték nélkül adnak árut és szolgáltatást. Vegyél fel egy utalványt, és mutasd meg a pártfogónak, amikor az áruért vagy a szolgáltatásért mész. Amikor felveszel egy utalványt, a bejegyzésedről annyi POEN-t érvénytelenítünk, amennyi rajta szerepel.",
-    "zaglavlje_dostupno_kod": "{n, plural, one {utalvány} other {utalvány}} {p} pártfogónál",
-    "zaglavlje_moji": "nálad",
     "ucitavanje": "Betöltés…",
     "greska": "Hiba történt. Próbáld újra.",
     "davalac_mesto": "{davalac} · {mesto}",
@@ -3923,7 +3920,6 @@
     "prikaz_obavestenje": "Az utalvány felvétele a bejegyzések könyvében a beceneved mellett látszik, mint minden átírás: „{zapis}”. A pártfogó látja a becenevedet, amikor ellenőrzi az utalványt.",
     "izjava_nepovezan_naslov": "Nem állok kapcsolatban ezzel a pártfogóval",
     "moji_naslov": "Utalványaim",
-    "moji_prazno": "Itt jelennek meg az általad elvett utalványok, QR-kóddal.",
     "moji_napomena": "Mutasd fel a QR-kódot a pártfogónál, vagy olvasd fel a kódot, ő pedig megerősíti az alkalmazásban. Az utalvány szerinti átadás ellenérték nélküli, ezért nyugta nem jár.",
     "poen_vaucera": "{poen} POEN",
     "status_iskoriscen": "Felhasználva",
@@ -4032,17 +4028,16 @@
     "ugovor_naslov": "Szerződés javak, illetve szolgáltatások adományozásáról",
     "oznaka_novo": "ÚJ",
     "pecat_jos": "még {broj}",
-    "tab_dostupni": "Elérhető",
-    "tab_moji": "Enyéim ({broj})",
     "filter_blizu": "A közelemben ({km} km-en belül)",
     "filter_blizu_bez_mesta": "Add meg a településedet a profilodban, hogy lásd a közeli utalványokat.",
     "blizu_prazno": "A közelben jelenleg nincs utalvány.",
     "dostupni_prazno_opis": "Itt jelennek meg, amint a pártfogók felkínálják őket.",
-    "pogledaj_dostupne": "Elérhetők megtekintése",
     "detalj_mesta": "Hol adják át a terméket, illetve nyújtják a szolgáltatást",
     "tacka_ponistenje": "Az utalványhoz tartozó POEN a nyilvántartásodban azonnal törlődik, amint elveszed.",
     "tacka_najvise_dva": "Egyszerre legfeljebb két fel nem használt utalványod lehet, ugyanabból a szerződésből pedig legfeljebb egy. Ha felhasználtad, felveheted a következőt.",
-    "uzmi_zakljucano": "Jelöld be a nyilatkozatot az utalvány felvételéhez."
+    "uzmi_zakljucano": "Jelöld be a nyilatkozatot az utalvány felvételéhez.",
+    "moji_dugme": "Utalványaim ({broj})",
+    "uzimanje_ponistava": "Amikor felveszed az utalványt, a bejegyzésedről {poen, plural, other {# POEN-t}} érvénytelenítünk."
   },
   "kontakt": {
     "fali_pristanak": "Jelöld be, hogy hozzájárulsz.",

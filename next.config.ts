@@ -112,6 +112,10 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       { source: "/pijaca/novi", destination: "/pijaca/novi-oglas", permanent: false },
+      // Vaučeri su treći tab Pijace (odluka vlasnika 22.12.2026). Obaveštenja i stare veze nose
+      // `/vauceri`, neke i `?upis=`, koji Next prenosi. Podstrane `/vauceri/...` ostaju.
+      { source: "/vauceri", destination: "/pijaca?tip=VAUCERI", permanent: false },
+      { source: "/pijaca/vauceri", destination: "/pijaca?tip=VAUCERI", permanent: false },
       // Modul Krug je uklonjen (zadruge rade na istoj tabeli `Krug`). Zatečena
       // obaveštenja nose `/krug/<id>` (pravilo 12: stari linkovi moraju da rade).
       { source: "/krug", destination: "/zadruge", permanent: false },
