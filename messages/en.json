@@ -2337,7 +2337,10 @@
     "tab_vauceri": "Vouchers",
     "kontakt_telefon_pomoc": "Only those in the Kolo can see it.",
     "gazdinstvo_poziv": "Do you produce food?",
-    "gazdinstvo_poziv_veza": "Register a farm"
+    "gazdinstvo_poziv_veza": "Register a farm",
+    "pretrazi_vaucere": "Search vouchers…",
+    "ponudi_vaucer": "+ Offer a voucher",
+    "filter_blizu": "Near me (up to {km} km)"
   },
   "pocetna": {
     "chat_ukloni_razlog": "Reason for removal (the author of the message will see it):",
@@ -3928,7 +3931,6 @@
     "prikazi_qr": "Show QR code",
     "qr_uputstvo": "The sponsor scans the code and confirms handover of the good or provision of the service.",
     "prigovor_link": "The sponsor did not perform the obligation? Lodge a complaint",
-    "davalac_link": "Do you offer vouchers? Sponsorship →",
     "davalac_naslov": "Voucher check",
     "davalac_uvod": "Checking and confirming vouchers at handover. Agreements, signing and employees are on the sponsor page (Sponsorship).",
     "provera_naslov": "Voucher check",
@@ -4028,16 +4030,14 @@
     "ugovor_naslov": "Agreement on the donation of goods or services",
     "oznaka_novo": "NEW",
     "pecat_jos": "{broj} left",
-    "filter_blizu": "Near me (up to {km} km)",
-    "filter_blizu_bez_mesta": "Enter your place in your profile to see vouchers near you.",
-    "blizu_prazno": "There are no vouchers nearby right now.",
     "dostupni_prazno_opis": "They will appear here as soon as sponsors offer them.",
     "detalj_mesta": "Where the goods are handed over or the service is provided",
     "tacka_ponistenje": "The number of POEN for the voucher is cancelled in your record as soon as you take it.",
     "tacka_najvise_dva": "You can hold at most two unused vouchers at a time, and at most one from the same agreement. Once you use it, you can take the next one.",
     "uzmi_zakljucano": "Tick the declaration to take the voucher.",
     "moji_dugme": "My vouchers ({broj})",
-    "uzimanje_ponistava": "When you take the voucher, {poen, plural, other {# POEN}} will be cancelled from your record."
+    "uzimanje_ponistava": "When you take the voucher, {poen, plural, other {# POEN}} will be cancelled from your record.",
+    "nema_rezultata": "No vouchers match your search"
   },
   "kontakt": {
     "fali_pristanak": "Tick that you agree.",

@@ -2337,7 +2337,10 @@
     "tab_vauceri": "Vaučeri",
     "kontakt_telefon_pomoc": "Vide ga samo oni koji su u Kolu.",
     "gazdinstvo_poziv": "Proizvodiš hranu?",
-    "gazdinstvo_poziv_veza": "Prijavi gospodarstvo"
+    "gazdinstvo_poziv_veza": "Prijavi gospodarstvo",
+    "pretrazi_vaucere": "Pretraži vaučere…",
+    "ponudi_vaucer": "+ Ponudi vaučer",
+    "filter_blizu": "Blizu mene (do {km} km)"
   },
   "pocetna": {
     "chat_ukloni_razlog": "Razlog uklanjanja (vidi ga autor poruke):",
@@ -3928,7 +3931,6 @@
     "prikazi_qr": "Prikaži QR kod",
     "qr_uputstvo": "Pokrovitelj skenira kod i potvrđuje predaju dobra, odnosno pružanje usluge.",
     "prigovor_link": "Pokrovitelj nije izvršio obvezu? Podnesi prigovor",
-    "davalac_link": "Nudiš vaučere? Pokroviteljstvo →",
     "davalac_naslov": "Provjera vaučera",
     "davalac_uvod": "Provjera i potvrda vaučera pri predaji. Ugovori, potpis i zaposlenici nalaze se na stranici pokrovitelja (Pokroviteljstvo).",
     "provera_naslov": "Provjera vaučera",
@@ -4028,16 +4030,14 @@
     "ugovor_naslov": "Ugovor o donaciji dobara",
     "oznaka_novo": "NOVO",
     "pecat_jos": "još {broj}",
-    "filter_blizu": "Blizu mene (do {km} km)",
-    "filter_blizu_bez_mesta": "Upiši svoje mjesto na profilu da vidiš vaučere blizu sebe.",
-    "blizu_prazno": "U blizini trenutačno nema vaučera.",
     "dostupni_prazno_opis": "Pojavit će se ovdje čim ih pokrovitelji ponude.",
     "detalj_mesta": "Gdje se dobro predaje, odnosno usluga pruža",
     "tacka_ponistenje": "Broj POEN-a za vaučer poništava se u tvom zapisu čim ga uzmeš.",
     "tacka_najvise_dva": "Istodobno možeš imati najviše dva neiskorištena vaučera, a iz istog ugovora najviše jedan. Kad ga iskoristiš, možeš uzeti sljedeći.",
     "uzmi_zakljucano": "Označi izjavu da bi uzeo vaučer.",
     "moji_dugme": "Moji vaučeri ({broj})",
-    "uzimanje_ponistava": "Kad uzmeš vaučer, s tvog zapisa se poništava {poen, plural, one {# POEN} other {# POENA}}."
+    "uzimanje_ponistava": "Kad uzmeš vaučer, s tvog zapisa se poništava {poen, plural, one {# POEN} other {# POENA}}.",
+    "nema_rezultata": "Nema vaučera koji odgovaraju pretrazi"
   },
   "kontakt": {
     "fali_pristanak": "Označi da pristaješ.",

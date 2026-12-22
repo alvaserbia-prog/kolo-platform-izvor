@@ -2337,7 +2337,10 @@
     "tab_vauceri": "Utalványok",
     "kontakt_telefon_pomoc": "Csak azok látják, akik a Kolóban vannak.",
     "gazdinstvo_poziv": "Élelmiszert termelsz?",
-    "gazdinstvo_poziv_veza": "Gazdaság bejelentése"
+    "gazdinstvo_poziv_veza": "Gazdaság bejelentése",
+    "pretrazi_vaucere": "Utalványok keresése…",
+    "ponudi_vaucer": "+ Utalvány felajánlása",
+    "filter_blizu": "A közelemben ({km} km-en belül)"
   },
   "pocetna": {
     "chat_ukloni_razlog": "Az eltávolítás oka (az üzenet szerzője látni fogja):",
@@ -3928,7 +3931,6 @@
     "prikazi_qr": "QR-kód megjelenítése",
     "qr_uputstvo": "A pártfogó beolvassa a kódot, és megerősíti a jószág átadását, illetve a szolgáltatás nyújtását.",
     "prigovor_link": "A pártfogó nem teljesítette a kötelezettségét? Nyújts be kifogást",
-    "davalac_link": "Utalványt kínálsz? Pártfogás →",
     "davalac_naslov": "Utalvány ellenőrzése",
     "davalac_uvod": "Az utalványok ellenőrzése és megerősítése átadáskor. A szerződések, az aláírás és a munkatársak a pártfogó oldalán találhatók (Pártfogás).",
     "provera_naslov": "Utalvány ellenőrzése",
@@ -4028,16 +4030,14 @@
     "ugovor_naslov": "Szerződés javak, illetve szolgáltatások adományozásáról",
     "oznaka_novo": "ÚJ",
     "pecat_jos": "még {broj}",
-    "filter_blizu": "A közelemben ({km} km-en belül)",
-    "filter_blizu_bez_mesta": "Add meg a településedet a profilodban, hogy lásd a közeli utalványokat.",
-    "blizu_prazno": "A közelben jelenleg nincs utalvány.",
     "dostupni_prazno_opis": "Itt jelennek meg, amint a pártfogók felkínálják őket.",
     "detalj_mesta": "Hol adják át a terméket, illetve nyújtják a szolgáltatást",
     "tacka_ponistenje": "Az utalványhoz tartozó POEN a nyilvántartásodban azonnal törlődik, amint elveszed.",
     "tacka_najvise_dva": "Egyszerre legfeljebb két fel nem használt utalványod lehet, ugyanabból a szerződésből pedig legfeljebb egy. Ha felhasználtad, felveheted a következőt.",
     "uzmi_zakljucano": "Jelöld be a nyilatkozatot az utalvány felvételéhez.",
     "moji_dugme": "Utalványaim ({broj})",
-    "uzimanje_ponistava": "Amikor felveszed az utalványt, a bejegyzésedről {poen, plural, other {# POEN-t}} érvénytelenítünk."
+    "uzimanje_ponistava": "Amikor felveszed az utalványt, a bejegyzésedről {poen, plural, other {# POEN-t}} érvénytelenítünk.",
+    "nema_rezultata": "Nincs a keresésnek megfelelő utalvány"
   },
   "kontakt": {
     "fali_pristanak": "Jelöld be, hogy hozzájárulsz.",

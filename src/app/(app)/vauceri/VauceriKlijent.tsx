@@ -8,6 +8,7 @@ import { useTranslations, useLocale } from "next-intl";
 import { intlTag } from "@/lib/format";
 import { koordinateZaMesto, udaljenostKm, type Koordinate } from "@/lib/udaljenost";
 import { ikonaVaucera, IKONA_DOBRO } from "@/lib/vaucer-ikona-pravila";
+import { filtrirajVaucere, imaFiltera, type FilterVaucera, type VaucerZaFilter } from "@/lib/vaucer-filter-pravila";
 import LogotipPokrovitelja from "@/components/LogotipPokrovitelja";
 import IkonaVaucera from "@/components/IkonaVaucera";
 import Dugme, { klaseDugmeta } from "@/components/ui/Dugme";
@@ -62,6 +63,7 @@ type Dostupan = {
   davalac: string;
   logoUrl: string | null;
   vrsta: "DOBRO" | "USLUGA";
+  hrana?: boolean;
   mesto: string;
   adresaPredaje: string | null;
   /** Sva mesta predaje, odnosno pružanja (set 5.0.6). */
@@ -88,8 +90,6 @@ type MojVaucer = {
   poen: number;
 };
 
-/** „Blizu mene" — vaučeri sa bar jednim mestom predaje do ove udaljenosti. */
-const BLIZU_KM = 30;
 /** Zlatni pečat sa brojem preostalih — kad ih je ovoliko ili manje. */
 const PECAT_PREOSTALO = 3;
 /** Bez zapamćene posete: NOVO je ono što je izdato u poslednjih toliko dana. */
@@ -101,7 +101,13 @@ export default function VauceriKlijent({
   ocitava = false,
   prijavljen = true,
   zatvoreno = null,
+  filter,
+  onPonuda,
 }: {
+  /** Pretraga, kategorije i filteri sa forme Pijace (`PijacaKlijent`). */
+  filter: FilterVaucera;
+  /** Javlja celu ponudu, da forma zna mesta i broj po kategoriji. */
+  onPonuda: (ponuda: VaucerZaFilter[]) => void;
   mojaLokacija?: string | null;
   ocitava?: boolean;
   /** Država iz koje vaučeri još nisu otvoreni (napomena iznad spiska); radnju odbija server. */
@@ -124,7 +130,6 @@ export default function VauceriKlijent({
   const [izabran, setIzabran] = useState<string | null>(null);
   const [otvorenQr, setOtvorenQr] = useState<string | null>(null);
   const [pogled, setPogled] = useState<"DOSTUPNI" | "MOJI">("DOSTUPNI");
-  const [blizu, setBlizu] = useState(false);
   const [prethodnaPoseta, setPrethodnaPoseta] = useState<number | null>(null);
   const upisFilter = useSearchParams().get("upis");
   // Vaučer uzima svaki punoletni korisnik koji ima dovoljno POEN-a, i kad nije u Kolu
@@ -160,16 +165,18 @@ export default function VauceriKlijent({
 
   const refKoord = useMemo(() => koordinateZaMesto(mojaLokacija), [mojaLokacija]);
 
-  const prikazani = useMemo(() => {
-    const sa = (upisFilter ? dostupni.filter((d) => d.upisId === upisFilter) : dostupni).map((d) => ({
-      ...d,
-      km: najblizeKm(refKoord, d.mestaPrikaz),
-    }));
-    if (!blizu) return sa;
-    return sa
-      .filter((d) => d.km !== null && d.km <= BLIZU_KM)
-      .sort((a, b) => (a.km ?? 0) - (b.km ?? 0));
-  }, [dostupni, upisFilter, blizu, refKoord]);
+  const ponuda = useMemo(
+    () =>
+      (upisFilter ? dostupni.filter((d) => d.upisId === upisFilter) : dostupni).map((d) => ({
+        ...d,
+        km: najblizeKm(refKoord, d.mestaPrikaz),
+      })),
+    [dostupni, upisFilter, refKoord],
+  );
+  useEffect(() => onPonuda(ponuda), [ponuda, onPonuda]);
+  const prikazani = useMemo(() => filtrirajVaucere(ponuda, filter), [ponuda, filter]);
+  // Forma pretražuje ponudu: ko promeni filter dok gleda svoje vaučere, vraća se na nju.
+  useEffect(() => setPogled("DOSTUPNI"), [filter]);
 
   const vazeci = vauceri.filter((v) => v.status === "DODELJEN").length;
   // Prazno „Moji" ne postoji: dok nema vaučera, stoji ponuda.
@@ -222,17 +229,7 @@ export default function VauceriKlijent({
         </Obavestenje>
       )}
 
-      <div className="flex flex-wrap items-center gap-2">
-        {!uMojima && (
-          <>
-            <Filter ukljucen={blizu} onClick={() => setBlizu((b) => !b)} disabled={!refKoord}>
-              <Pin /> {t("filter_blizu", { km: BLIZU_KM })}
-            </Filter>
-            {!refKoord && prijavljen && (
-              <Link href="/profil" className="inline-flex min-h-10 items-center text-xs text-kolo-muted underline">{t("filter_blizu_bez_mesta")}</Link>
-            )}
-          </>
-        )}
+      {(vauceri.length > 0 || upisFilter) && <div className="flex flex-wrap items-center gap-2">
         {vauceri.length > 0 && (
           <Filter ukljucen={uMojima} onClick={() => setPogled(uMojima ? "DOSTUPNI" : "MOJI")}>
             {vazeci > 0 ? t("moji_dugme", { broj: vazeci }) : t("moji_naslov")}
@@ -244,7 +241,7 @@ export default function VauceriKlijent({
             <Link href="/pijaca?tip=VAUCERI" className="font-medium text-kolo-green-700 underline">{t("filter_sve")}</Link>
           </span>
         )}
-      </div>
+      </div>}
 
       {!uMojima ? (
         <section className="space-y-4">
@@ -253,8 +250,8 @@ export default function VauceriKlijent({
           ) : prikazani.length === 0 ? (
             <PraznoStanje
               ikona={<IkonaVaucera ikona={IKONA_DOBRO} velicina={36} />}
-              naslov={blizu ? t("blizu_prazno") : t("dostupni_prazno")}
-              opis={t("dostupni_prazno_opis")}
+              naslov={imaFiltera(filter) ? t("nema_rezultata") : t("dostupni_prazno")}
+              opis={imaFiltera(filter) ? tp("nema_rezultata_opis") : t("dostupni_prazno_opis")}
             />
           ) : (
             <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-2">
@@ -338,10 +335,6 @@ export default function VauceriKlijent({
 
       {/* Program raspodele hrane i lanac (nabavke Glave X i XI) — isti ekran, zasebna sekcija. */}
       <VauceriPrograma />
-
-      <p className="text-sm text-kolo-muted">
-        <Link href="/postani-pokrovitelj" className="inline-flex min-h-10 items-center font-medium text-kolo-green-700 underline">{t("davalac_link")}</Link>
-      </p>
 
       {/* ── Fioka: detalj vaučera, izjava, pristanak, „Uzmi vaučer" ─────────── */}
       {r && (

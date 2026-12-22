@@ -2337,7 +2337,10 @@
     "tab_vauceri": "Poukážky",
     "kontakt_telefon_pomoc": "Vidia ho iba tí, ktorí sú v Kole.",
     "gazdinstvo_poziv": "Vyrábaš potraviny?",
-    "gazdinstvo_poziv_veza": "Prihlás usadlosť"
+    "gazdinstvo_poziv_veza": "Prihlás usadlosť",
+    "pretrazi_vaucere": "Hľadať poukážky…",
+    "ponudi_vaucer": "+ Ponúknuť poukážku",
+    "filter_blizu": "Blízko mňa (do {km} km)"
   },
   "pocetna": {
     "chat_ukloni_razlog": "Dôvod odstránenia (vidí ho autor správy):",
@@ -3928,7 +3931,6 @@
     "prikazi_qr": "Zobraziť QR kód",
     "qr_uputstvo": "Patrón naskenuje kód a potvrdí odovzdanie tovaru, resp. poskytnutie služby.",
     "prigovor_link": "Patrón nesplnil povinnosť? Podaj námietku",
-    "davalac_link": "Ponúkaš poukážky? Patronát →",
     "davalac_naslov": "Overenie poukážky",
     "davalac_uvod": "Overenie a potvrdenie poukážky pri odovzdaní. Zmluvy, podpis a zamestnanci sú na stránke patróna (Patronát).",
     "provera_naslov": "Overenie poukážky",
@@ -4028,16 +4030,14 @@
     "ugovor_naslov": "Zmluva o darovaní tovaru a služieb",
     "oznaka_novo": "NOVÉ",
     "pecat_jos": "ešte {broj}",
-    "filter_blizu": "Blízko mňa (do {km} km)",
-    "filter_blizu_bez_mesta": "Zapíš si miesto v profile, aby si videl poukážky blízko seba.",
-    "blizu_prazno": "V blízkosti momentálne nie sú žiadne poukážky.",
     "dostupni_prazno_opis": "Objavia sa tu, hneď ako ich patróni ponúknu.",
     "detalj_mesta": "Kde sa tovar odovzdáva, resp. služba poskytuje",
     "tacka_ponistenje": "Počet POENOV za poukážku sa v tvojom zázname zruší, hneď ako si ju vezmeš.",
     "tacka_najvise_dva": "Súčasne môžeš mať najviac dve nevyužité poukážky a z tej istej zmluvy najviac jednu. Keď ju využiješ, môžeš si vziať ďalšiu.",
     "uzmi_zakljucano": "Označ vyhlásenie, aby si si mohol vziať poukážku.",
     "moji_dugme": "Moje poukážky ({broj})",
-    "uzimanje_ponistava": "Keď si vezmeš poukážku, z tvojho záznamu sa zruší {poen, plural, one {# POEN} few {# POENY} many {# POENU} other {# POENOV}}."
+    "uzimanje_ponistava": "Keď si vezmeš poukážku, z tvojho záznamu sa zruší {poen, plural, one {# POEN} few {# POENY} many {# POENU} other {# POENOV}}.",
+    "nema_rezultata": "Žiadne poukážky nezodpovedajú hľadaniu"
   },
   "kontakt": {
     "fali_pristanak": "Označ, že súhlasíš.",

@@ -25,6 +25,7 @@ import Filter, { klaseFiltera } from "@/components/ui/Filter";
 import Pecat from "@/components/ui/Pecat";
 import Ucitavanje from "@/components/ui/Ucitavanje";
 import PraznoStanje from "@/components/ui/PraznoStanje";
+import { BLIZU_KM, kategorijaVaucera, mestaVaucera, type VaucerZaFilter } from "@/lib/vaucer-filter-pravila";
 import type { Drzava } from "@/lib/drzava-pravila";
 
 // Treći tab; kod se učitava tek kad se otvori.
@@ -166,6 +167,12 @@ export default function PijacaKlijent({
   // isti izbor — tab, pretragu, sort, cenu i mesta — a ne celu Pijacu iznova.
   const [tipIzAdrese, postaviTip] = useStanjeUAdresi("tip", "PONUDA");
   const tipPrikaza: TabPijace = tipIzAdrese === "POTRAZNJA" || tipIzAdrese === "VAUCERI" ? tipIzAdrese : "PONUDA";
+  const jePotraznja = tipPrikaza === "POTRAZNJA";
+  // Treći tab ima istu formu (pretraga, kategorije, filteri), samo rade nad vaučerima
+  // (odluka vlasnika 22.12.2026). Vaučere učitava `VauceriKlijent` i javlja ih ovde.
+  const jeVauceri = tipPrikaza === "VAUCERI";
+  const [vauceri, setVauceri] = useState<VaucerZaFilter[]>([]);
+  const [blizu, setBlizu] = useState(false);
   const setTipPrikaza = (v: TabPijace) => {
     // Spisak jednog gazdinstva ili oglašivača nema svoje vaučere: tab otvara celu ponudu.
     if (v === "VAUCERI" && (gazdinstvoId || oglasivacId)) router.push("/pijaca?tip=VAUCERI");
@@ -175,10 +182,10 @@ export default function PijacaKlijent({
   const [pretraga, setPretraga] = useStanjeUAdresi("q");
   useEffect(() => {
     const q = (pretraga ?? "").trim();
-    if (!imaJos || q.length < 2) return;
+    if (jeVauceri || !imaJos || q.length < 2) return;
     const tajmer = setTimeout(() => void pretragaNaServeru(q), 350);
     return () => clearTimeout(tajmer);
-  }, [pretraga, imaJos, pretragaNaServeru]);
+  }, [pretraga, imaJos, pretragaNaServeru, jeVauceri]);
   const [sort, setSort] = useStanjeUAdresi("sort", "novo");
   const [minCena, setMinCena] = useStanjeUAdresi("od");
   const [maxCena, setMaxCena] = useStanjeUAdresi("do");
@@ -243,30 +250,34 @@ export default function PijacaKlijent({
   // nisu svi učitani, broj daje server; kad jesu, učitani spisak je i tačan i svež.
   const ukupnoPonuda = imaJos && ukupno ? Math.max(ukupno.ponuda, brojPonuda) : brojPonuda;
   const ukupnoPotraznja = imaJos && ukupno ? Math.max(ukupno.potraznja, brojPotraznja) : brojPotraznja;
-  const jePotraznja = tipPrikaza === "POTRAZNJA";
-  const jeVauceri = tipPrikaza === "VAUCERI";
 
-  // Brojači po kategoriji za čipove — aktivni oglasi tekućeg taba (Ponude/Potražnja).
+  // Kategorija i mesta stavki tekućeg taba — izvor za čipove i za padajući meni mesta.
+  const stavkeTaba = useMemo(
+    () =>
+      jeVauceri
+        ? vauceri.map((v) => ({ category: kategorijaVaucera(v) as string, mesta: mestaVaucera(v) }))
+        : listings
+            .filter((l) => (l.tip === "POTRAZNJA") === jePotraznja)
+            .map((l) => ({ category: l.category, mesta: mestaOglasa(l) })),
+    [listings, vauceri, jePotraznja, jeVauceri],
+  );
+
+  // Brojači po kategoriji za čipove.
   const brojaciKat = useMemo(() => {
     const brojaci: Record<string, number> = Object.fromEntries(KATEGORIJE.map((k) => [k, 0]));
-    for (const l of listings) {
-      if (jePotraznja ? l.tip !== "POTRAZNJA" : l.tip === "POTRAZNJA") continue;
-      brojaci[l.category] = (brojaci[l.category] ?? 0) + 1;
-    }
+    for (const { category } of stavkeTaba) brojaci[category] = (brojaci[category] ?? 0) + 1;
     return brojaci;
-  }, [listings, jePotraznja]);
+  }, [stavkeTaba]);
 
   // Koordinate lokacije iz profila (centar opštine) — samo za informativni
   // prikaz udaljenosti na kartici; null kad lokacija nije zadata/prepoznata.
   const refKoord = useMemo(() => koordinateZaMesto(mojaLokacija), [mojaLokacija]);
 
-  // Lokacije za padajući meni — izvedene iz aktivnih oglasa tekućeg taba,
-  // sa brojem oglasa po lokaciji, sortirane abecedno.
+  // Lokacije za padajući meni — izvedene iz stavki tekućeg taba,
+  // sa brojem stavki po lokaciji, sortirane abecedno.
   const lokacijeOpcije = useMemo(() => {
     const brojaci = new Map<string, number>();
-    for (const l of listings) {
-      if (jePotraznja ? l.tip !== "POTRAZNJA" : l.tip === "POTRAZNJA") continue;
-      const mesta = mestaOglasa(l);
+    for (const { mesta } of stavkeTaba) {
       for (const lok of mesta) {
         if (lok !== GRAD_BEOGRAD) brojaci.set(lok, (brojaci.get(lok) ?? 0) + 1);
       }
@@ -281,7 +292,7 @@ export default function PijacaKlijent({
         Number(b[0] === GRAD_BEOGRAD) - Number(a[0] === GRAD_BEOGRAD) ||
         a[0].localeCompare(b[0], "sr"),
     );
-  }, [listings, jePotraznja]);
+  }, [stavkeTaba]);
 
   const toggleLokacija = useCallback(
     (lok: string) =>
@@ -337,11 +348,16 @@ export default function PijacaKlijent({
     router.push(`/pijaca/${oglasId}?${PISI_PARAM}=1`);
   }, [router]);
 
+  const filterVaucera = useMemo(
+    () => ({ pretraga: pretraga ?? "", kategorije: selektovaneKat, mesta: lokacijeIzabrane, od: minCena, do: maxCena, sort, blizu }),
+    [pretraga, selektovaneKat, lokacijeIzabrane, minCena, maxCena, sort, blizu],
+  );
+
   // Pretraga je već pitala server, pa prazan spisak znači da takvog oglasa nema.
   const pretragaSaServera = (pretraga ?? "").trim().length >= 2;
 
   const brojAktivnihFiltera =
-    (samoDomace ? 1 : 0) + (lokacijeIzabrane.length > 0 ? 1 : 0) + (minCena || maxCena ? 1 : 0) + (sort !== "novo" ? 1 : 0);
+    ((jeVauceri ? blizu : samoDomace) ? 1 : 0) + (lokacijeIzabrane.length > 0 ? 1 : 0) + (minCena || maxCena ? 1 : 0) + (sort !== "novo" ? 1 : 0);
 
   return (
     <div className="space-y-5 pb-24 md:pb-0">
@@ -357,19 +373,19 @@ export default function PijacaKlijent({
         <NaslovStranice
           naslov={t("naslov")}
           radnja={
-            prijavljen && !jeVauceri ? (
+            prijavljen ? (
               <Link
-                href={jePotraznja ? "/pijaca/novi-oglas?tip=potraznja" : "/pijaca/novi-oglas"}
+                href={jeVauceri ? "/postani-pokrovitelj" : jePotraznja ? "/pijaca/novi-oglas?tip=potraznja" : "/pijaca/novi-oglas"}
                 // Vidljivo i na telefonu: plutajuće „+" je uklonjeno (odluka vlasnika
                 // 29.11.2026 — prekrivalo je dugme „Kontaktiraj" na karticama).
                 className={klaseDugmeta() + " inline-flex shrink-0"}
               >
-                {jePotraznja ? t("nova_potraznja") : t("novi_oglas")}
+                {jeVauceri ? t("ponudi_vaucer") : jePotraznja ? t("nova_potraznja") : t("novi_oglas")}
               </Link>
             ) : undefined
           }
         />
-        {!isVerified && prijavljen && !imaOglas && !jeVauceri && (
+        {!isVerified && prijavljen && !imaOglas && (
           <Link
             href="/pijaca/novi-oglas"
             className="block rounded-kontrola bg-kolo-green-100 text-kolo-green-900 text-sm font-semibold px-4 py-2.5 hover:bg-kolo-green-200 transition-colors"
@@ -390,7 +406,7 @@ export default function PijacaKlijent({
           punaSirina
           oznaka={t("naslov")}
           vrednost={tipPrikaza}
-          // Vaučeri su treći tab (119): menja se samo spisak ispod (odluka vlasnika 22.12.2026).
+          // Vaučeri su treći tab (119): forma je ista, menja se spisak ispod (odluka vlasnika 22.12.2026).
           onPromena={setTipPrikaza}
           opcije={[
             { vrednost: "PONUDA" as const, oznaka: <>{t("tab_ponude")} <span className="font-normal">({ukupnoPonuda})</span></> },
@@ -399,11 +415,11 @@ export default function PijacaKlijent({
           ]}
         />
         </div>
-        {!jeVauceri && <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2">
           <input
             type="search"
-            placeholder={t("pretrazi_placeholder")}
-            aria-label={t("pretrazi_placeholder")}
+            placeholder={t(jeVauceri ? "pretrazi_vaucere" : "pretrazi_placeholder")}
+            aria-label={t(jeVauceri ? "pretrazi_vaucere" : "pretrazi_placeholder")}
             value={pretraga}
             onChange={(e) => setPretraga(e.target.value)}
             className={KLASE_UNOSA + " min-w-0 flex-1"}
@@ -441,12 +457,8 @@ export default function PijacaKlijent({
           >
             {t("filteri")}{brojAktivnihFiltera > 0 ? ` (${brojAktivnihFiltera})` : ""}
           </button>
-        </div>}
+        </div>
       </div>
-
-      {jeVauceri ? (
-        <VauceriKlijent mojaLokacija={mojaLokacija} ocitava={ocitavaVaucere} prijavljen={prijavljen} zatvoreno={vauceriZatvoreni} />
-      ) : (<>
 
       {/* Čip filter kategorija — sklopiv blok ispod tabova, iznad grida.
           Multi-select sa OR logikom; stanje u URL-u (?kat=). */}
@@ -469,7 +481,12 @@ export default function PijacaKlijent({
 
       {/* Filteri: na telefonu ih otvara dugme „Filteri", na većem ekranu stoje u redu. */}
           <div className={`${filteriOtvoreni ? "flex" : "hidden"} sm:flex gap-2 flex-wrap items-center`}>
-            {!jePotraznja && (
+            {jeVauceri && (
+              <Filter ukljucen={blizu} onClick={() => setBlizu((v) => !v)} disabled={!refKoord}>
+                {t("filter_blizu", { km: BLIZU_KM })}
+              </Filter>
+            )}
+            {!jePotraznja && !jeVauceri && (
               <Filter ukljucen={samoDomace} onClick={() => setSamoDomace((v) => !v)}>
                 {t("samo_domace")}
               </Filter>
@@ -603,6 +620,16 @@ export default function PijacaKlijent({
             )}
           </div>
 
+      {jeVauceri ? (
+        <VauceriKlijent
+          mojaLokacija={mojaLokacija}
+          ocitava={ocitavaVaucere}
+          prijavljen={prijavljen}
+          zatvoreno={vauceriZatvoreni}
+          onPonuda={setVauceri}
+          filter={filterVaucera}
+        />
+      ) : (<>
       {/* Lista oglasa */}
       {filtrirani.length === 0 && trazi ? (
         <Ucitavanje className="py-12 text-center" />
