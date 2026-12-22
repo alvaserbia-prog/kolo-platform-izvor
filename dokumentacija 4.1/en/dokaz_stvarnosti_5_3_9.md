@@ -140,9 +140,11 @@
 
 (2) A Kolo member who calls a user introduces them into the Kolo when, in the conversation, they become satisfied that the user is a real person and understands the rules of the system; a verification on the basis of such a conversation is an introduction into the Kolo (Article 15 paragraph 3). The conversation is not in itself a verification. A Kolo guest from the list may be confirmed by a Kolo keeper on the basis of a conversation under the conditions of Article 16.
 
-(3) The request and the data on the list are deleted when the user enters the Kolo, or when the Kolo guest is confirmed, when they withdraw the request or when their status as a user terminates. The record of which Kolo member opened the data is kept under Article 10 paragraph 4, and the first and last name, place and telephone number under Article 9 paragraph 2.
+(3) The request and the data on the list are deleted when the user enters the Kolo, or when the Kolo guest is confirmed, when they withdraw the request, when they are removed from the list under paragraph 5 or when their status as a user terminates. The record of which Kolo member opened the data is kept under Article 10 paragraph 4, and the first and last name, place and telephone number under Article 9 paragraph 2.
 
 (4) A telephone conversation also includes a voice or video call through a communication application, placed to the telephone number on the list.
+
+(5) When the time limit under Article 11 has passed and the introduction into the Kolo, or the confirmation, has not taken place, the Kolo member, or the Kolo keeper, who opened the call may, while the call is open, remove the user, or the Kolo guest, from the list. The person removed is notified of this and may come onto the list again when they request it themselves, and the time limit under Article 11 then runs anew.
 
 ### Article 13 — Comparison of data
 

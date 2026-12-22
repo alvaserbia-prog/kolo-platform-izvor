@@ -1438,7 +1438,7 @@
     },
     "privatnost": {
       "naslov": "Zásady ochrany súkromia platformy KOLO",
-      "ver": "5.3.7"
+      "ver": "5.3.9"
     },
     "statut": {
       "naslov": "Štatút KOLO Fondácie",
@@ -1450,7 +1450,7 @@
     },
     "radnjeObrade": {
       "naslov": "Záznamy o spracovateľských činnostiach osobných údajov",
-      "ver": "5.3.7"
+      "ver": "5.3.9"
     },
     "rizici": {
       "naslov": "Vyhlásenie o prijatí rizík",
@@ -1485,13 +1485,13 @@
     "meta_uslovi_title": "Podmienky používania · KOLO",
     "meta_uslovi_desc": "Podmienky používania platformy KOLO, verzia 5.3.8",
     "meta_privatnost_title": "Zásady ochrany súkromia · KOLO",
-    "meta_privatnost_desc": "Zásady ochrany súkromia platformy KOLO, verzia 5.3.7",
+    "meta_privatnost_desc": "Zásady ochrany súkromia platformy KOLO, verzia 5.3.9",
     "meta_statut_title": "Štatút KOLO Fondácie · KOLO",
     "meta_statut_desc": "Štatút KOLO Fondácie, verzia 4.1",
     "meta_dpia_title": "DPIA · KOLO",
     "meta_dpia_desc": "Posúdenie vplyvu na ochranu osobných údajov, verzia 5.3.7",
     "meta_radnje_title": "Záznamy o spracovateľských činnostiach · KOLO",
-    "meta_radnje_desc": "Záznamy o spracovateľských činnostiach osobných údajov, verzia 5.3.7",
+    "meta_radnje_desc": "Záznamy o spracovateľských činnostiach osobných údajov, verzia 5.3.9",
     "meta_rizici_title": "Vyhlásenie o prijatí rizík · KOLO",
     "meta_rizici_desc": "Vyhlásenie o prijatí rizík účasti v systéme KOLO, verzia 5.3.7",
     "meta_whitepaper_title": "Whitepaper · KOLO",
@@ -3274,6 +3274,10 @@
     "spisak_nov_potvrda_tekst": "„{pseudonim}“ je hosť Kola a žiada o rozhovor so strážcom Kola kvôli potvrdeniu.",
     "spisak_povezanih_naslov": "Zoznam prepojených",
     "spisak_povezanih_tekst": "Teraz si člen Kola. Na stránke Známosti máš zoznam prepojených ({broj}): tých, ktorých si uviedol do Kola, a toho, kto uviedol teba, ak ešte nie sú potvrdení. Potvrď iba tých, ktorých osobne poznáš.",
+    "spisak_skinut_naslov": "Už nie si na zozname na zavolanie",
+    "spisak_skinut_tekst": "Lehota na zavolanie uplynula a rozhovor sa neuskutočnil. Keď ti to bude vyhovovať, znova klikni na „Chcem, aby mi niekto zavolal“.",
+    "spisak_skinut_potvrda_naslov": "Už nie si na zozname na zavolanie",
+    "spisak_skinut_potvrda_tekst": "Lehota na zavolanie uplynula a rozhovor sa neuskutočnil. Keď ti to bude vyhovovať, znova klikni na „Chcem, aby mi niekto zavolal kvôli potvrdeniu“.",
     "potvrda_sa_spiska_povezanih_naslov": "Teraz si člen Kola",
     "potvrda_sa_spiska_povezanih_tekst": "„{verifikator}“ ťa potvrdil zo zoznamu prepojených a teraz si člen Kola. Aj ty máš na stránke Známosti zoznam prepojených: potvrď z neho iba tých, ktorých osobne poznáš.",
     "visestruki_nalog_naslov": "Bol zistený viacnásobný účet",
@@ -4066,7 +4070,7 @@
     "telefon_opis": "Vidí ho člen Kola, ktorý ti volá, a na profile iba vtedy, ak to zapneš.",
     "mesto_opis": "Je viditeľné na tvojom profile, ale môžeš ho aj skryť.",
     "obavezno": "Polia s * sú povinné.",
-    "pristanak": "Súhlasím, aby som bol na zozname na zavolanie. Zavolá mi člen Kola, ktorý bude moje meno a priezvisko a telefónne číslo vidieť iba dovtedy, kým má hovor otvorený, ako aj to, či rovnaké číslo alebo rovnaké meno sú pri inom účte a v akom mieste. Zoznam vidia iba členovia Kola a Fondácia zaznamenáva, kto otvoril moje údaje. Meno, miesto a číslo zostávajú pri mojom účte, kým existuje, a ostatné údaje zo zoznamu sa vymažú, keď vstúpim do Kola, keď odvolám súhlas alebo keď mi zanikne status používateľa.",
+    "pristanak": "Súhlasím, aby som bol na zozname na zavolanie. Zavolá mi člen Kola, ktorý bude moje meno a priezvisko a telefónne číslo vidieť iba dovtedy, kým má hovor otvorený, ako aj to, či rovnaké číslo alebo rovnaké meno sú pri inom účte a v akom mieste. Zoznam vidia iba členovia Kola a Fondácia zaznamenáva, kto otvoril moje údaje. Meno, miesto a číslo zostávajú pri mojom účte, kým existuje, a ostatné údaje zo zoznamu sa vymažú, keď vstúpim do Kola, keď odvolám súhlas, keď ma po uplynutí lehoty na zavolanie člen Kola vyradí zo zoznamu alebo keď mi zanikne status používateľa.",
     "dugme_posalji": "Chcem, aby mi niekto zavolal",
     "dugme_izmeni": "Uložiť zmeny",
     "dugme_povuci": "Odstráň ma zo zoznamu",
@@ -4076,7 +4080,7 @@
     "greska": "Neuložilo sa. Skús to znova.",
     "naslov_potvrda": "Chcem, aby mi niekto zavolal kvôli potvrdeniu",
     "uvod_potvrda": "Zavolá ti strážca Kola a po rozhovore ťa môže potvrdiť.",
-    "pristanak_potvrda": "Súhlasím, aby som bol na zozname na zavolanie kvôli potvrdeniu. Zavolá mi strážca Kola, ktorý bude moje meno a priezvisko a telefónne číslo vidieť iba dovtedy, kým má hovor otvorený, ako aj to, či rovnaké číslo alebo rovnaké meno sú pri inom účte a v akom mieste. Moju žiadosť vidia iba strážcovia Kola a Fondácia zaznamenáva, kto otvoril moje údaje. Meno, miesto a číslo zostávajú pri mojom účte, kým existuje, a ostatné údaje zo zoznamu sa vymažú, keď dostanem potvrdenie, keď odvolám súhlas alebo keď mi zanikne status používateľa.",
+    "pristanak_potvrda": "Súhlasím, aby som bol na zozname na zavolanie kvôli potvrdeniu. Zavolá mi strážca Kola, ktorý bude moje meno a priezvisko a telefónne číslo vidieť iba dovtedy, kým má hovor otvorený, ako aj to, či rovnaké číslo alebo rovnaké meno sú pri inom účte a v akom mieste. Moju žiadosť vidia iba strážcovia Kola a Fondácia zaznamenáva, kto otvoril moje údaje. Meno, miesto a číslo zostávajú pri mojom účte, kým existuje, a ostatné údaje zo zoznamu sa vymažú, keď dostanem potvrdenie, keď odvolám súhlas, keď ma po uplynutí lehoty na zavolanie strážca Kola vyradí zo zoznamu alebo keď mi zanikne status používateľa.",
     "poslat_potvrda": "Žiadosť bola prijatá.",
     "kod": "Keď ti zavolajú, priprav si svoj kód: člen Kola ho zadá, keď ťa uvádza do Kola.",
     "kod_potvrda": "Keď ti zavolajú, priprav si svoj kód: strážca Kola ho zadá, keď ťa potvrdzuje.",
@@ -4151,6 +4155,8 @@
     "plutajuca_kasnije": "Neskôr",
     "rok_poziva": "Hovor najneskôr do {datum}",
     "rok_prosao": "Lehota uplynula {datum}",
+    "skini": "Vyradiť zo zoznamu",
+    "skini_potvrda": "Vyradiť „{pseudonim}“ zo zoznamu? Dostane oznámenie a bude sa môcť zapísať znova.",
     "zakasnelih_n": "{n, plural, one {# žiadosť čaká} few {# žiadosti čakajú} many {# žiadosti čaká} other {# žiadostí čaká}} dlhšie, ako je lehota. Tieto žiadosti sú na vrchu zoznamu.",
     "prikazi_sve": "Zobraziť všetky ({n})",
     "oznaka_isti_telefon": "Rovnaké telefónne číslo je už pri inom účte.",

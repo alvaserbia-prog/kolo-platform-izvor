@@ -140,9 +140,11 @@
 
 (2) Az a Kolo-tag, aki a felhasználót felhívja, bevezeti a Kolóba, ha a beszélgetés során meggyőződik arról, hogy a felhasználó valós személy, és érti a rendszer szabályait; az ilyen beszélgetés alapján történő hitelesítés bevezetés a Kolóba (15. cikk (3) bekezdés). A beszélgetés önmagában nem hitelesítés. A listán szereplő Kolo-vendéget egy Kolo-őrző a beszélgetés alapján a 16. cikkben foglalt feltételek mellett megerősítheti.
 
-(3) A kérelem és a listán szereplő adatok törlésre kerülnek, amikor a felhasználó belép a Kolóba, illetve amikor a Kolo-vendéget megerősítik, amikor a kérelmet visszavonja, vagy amikor felhasználói jogállása megszűnik. Az arról szóló bejegyzést, hogy melyik Kolo-tag nyitotta meg az adatokat, a 10. cikk (4) bekezdése szerint, a családi és utónevet, a helységet és a telefonszámot pedig a 9. cikk (2) bekezdése szerint őrzik.
+(3) A kérelem és a listán szereplő adatok törlésre kerülnek, amikor a felhasználó belép a Kolóba, illetve amikor a Kolo-vendéget megerősítik, amikor a kérelmet visszavonja, amikor az (5) bekezdés szerint leveszik a listáról, vagy amikor felhasználói jogállása megszűnik. Az arról szóló bejegyzést, hogy melyik Kolo-tag nyitotta meg az adatokat, a 10. cikk (4) bekezdése szerint, a családi és utónevet, a helységet és a telefonszámot pedig a 9. cikk (2) bekezdése szerint őrzik.
 
 (4) Telefonos beszélgetésnek minősül a kommunikációs alkalmazáson keresztül, a listán szereplő telefonszámra indított hang- vagy videohívás is.
+
+(5) Ha a 11. cikk szerinti határidő lejárt, és a Kolóba való bevezetés, illetve a megerősítés nem történt meg, a hívást megnyitó Kolo-tag, illetve Kolo-őrző a megnyitott hívás ideje alatt leveheti a felhasználót, illetve a Kolo-vendéget a listáról. A levett személyt erről értesítik, és ha maga kéri, ismét felkerülhet a listára, a 11. cikk szerinti határidő pedig ekkor újrakezdődik.
 
 ### 13. cikk — Az adatok összevetése
 

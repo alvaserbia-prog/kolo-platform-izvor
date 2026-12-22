@@ -242,7 +242,7 @@
 
 (7) Dospijeće na spisak ne potvrđuje stvarnost, a od njega ne zavise ni donacija, ni pokroviteljstvo, ni doprinos evidentiran po njima.
 
-(8) Podaci sa spiska brišu se kada uđete u Kolo, odnosno kada budete potvrđeni, kada povučete zahtjev i kada Vam prestane status korisnika. Ime i prezime, mjesto i broj telefona ostaju uz nalog dok on postoji i brišu se njegovim gašenjem. Podatak o tekućem otvaranju briše se kada se poziv zatvori. Zapis o tome koji je član Kola poziv otvorio čuva se dok postoji Vaš nalog i briše se njegovim gašenjem; kroz Platformu se ne izvozi, a dobijate ga na zahtjev upućen na privatnost@ekolo.rs (član 38).
+(8) Podaci sa spiska brišu se kada uđete u Kolo, odnosno kada budete potvrđeni, kada povučete zahtjev, kada Vas po isteku roka za poziv član Kola, odnosno čuvar Kola, skine sa spiska (član 12 stav 5 Pravilnika o dokazu stvarnosti) i kada Vam prestane status korisnika. Ime i prezime, mjesto i broj telefona ostaju uz nalog dok on postoji i brišu se njegovim gašenjem. Podatak o tekućem otvaranju briše se kada se poziv zatvori. Zapis o tome koji je član Kola poziv otvorio čuva se dok postoji Vaš nalog i briše se njegovim gašenjem; kroz Platformu se ne izvozi, a dobijate ga na zahtjev upućen na privatnost@ekolo.rs (član 38).
 
 ### Član 17 — Sprječavanje višestrukih naloga
 

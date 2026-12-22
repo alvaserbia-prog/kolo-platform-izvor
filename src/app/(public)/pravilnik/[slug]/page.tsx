@@ -174,8 +174,10 @@ const PRAVILNICI: Record<string, { fajl: string; verzija: string }> = {
     // tekst menja i preporuku povlači samo autor (odluka vlasnika 09.12.2026).
     // 5.3.6 — čl. 7: nalog koji je otvorilo maloletno lice (umesto verifikacije pri punoletstvu); bez
     // potvrde postojanja deteta (odluka vlasnika 18.12.2026).
-    fajl: "dokaz_stvarnosti_5_3_7.md",
-    verzija: "5.3.7",
+    // 5.3.9 — čl. 12 st. 3 i 5: po isteku roka za poziv član Kola koji je poziv otvorio može
+    // korisnika skinuti sa spiska; korisnik se obaveštava i može ponovo (odluka vlasnika 22.12.2026).
+    fajl: "dokaz_stvarnosti_5_3_9.md",
+    verzija: "5.3.9",
   },
   // 4.4.3 — obrazloženje koeficijenta evidencije (čl. 4) i definicija koeficijenta
   // bez jedinične formulacije „po jednom dinaru" (čl. 2).

@@ -11,6 +11,7 @@ import Dugme, { klaseDugmeta } from "@/components/ui/Dugme";
 import Obavestenje from "@/components/ui/Obavestenje";
 import Kartica from "@/components/ui/Kartica";
 import NaslovSekcije from "@/components/ui/NaslovSekcije";
+import { useDijalog } from "@/components/ui/Dijalog";
 
 /** Koliko zahteva se vidi pre „Prikaži sve". */
 const PRVIH = 5;
@@ -32,6 +33,8 @@ type Red = {
   rokPozivaDo?: string | null;
   /** Rok je prošao, a ime i broj niko nije otvorio — crveno, kao krug u meniju. */
   zakasnio?: boolean;
+  /** Rok je prošao (otvaran ili ne): otvoren poziv dobija „Skini sa spiska" (čl. 12 st. 5). */
+  rokProsao?: boolean;
   /** Naziv gazdinstva koje čeka razgovor radi odobrenja (gazd. čl. 8 st. 2). */
   gazdinstvo?: string | null;
 };
@@ -55,6 +58,9 @@ type Otvoreno = {
  * 🔴 Ime i broj dolaze sa servera SAMO u odgovoru na „Otvori ime i broj" i drže se
  * samo u stanju ove komponente dok je poziv otvoren. Sidro `#zahtevi` ostaje zbog
  * starih linkova iz obaveštenja.
+ *
+ * Kad je rok poziva prošao, onaj ko je poziv otvorio može korisnika da skine sa
+ * spiska (dokaz stvarnosti čl. 12 st. 5); korisnik dobija obaveštenje i može ponovo.
  */
 export default function SpisakZaPoziv() {
   const t = useTranslations("spisak");
@@ -69,6 +75,7 @@ export default function SpisakZaPoziv() {
   // Prvih nekoliko zahteva, ostali iza „Prikaži sve" (odluka vlasnika 05.12.2026):
   // spisak od 40 i više zahteva gurao je „Poznajemo se" hiljadama piksela niže.
   const [sviVidljivi, setSviVidljivi] = useState(false);
+  const { dijalog, potvrdi } = useDijalog();
 
   const ucitaj = useCallback(async () => {
     const r = await fetch("/api/zahtev-razgovor", { cache: "no-store" });
@@ -147,6 +154,16 @@ export default function SpisakZaPoziv() {
     await ucitaj();
   }
 
+  async function skini(id: string, pseudonim: string) {
+    if (!(await potvrdi({ poruka: t("skini_potvrda", { pseudonim }), dugme: t("skini") }))) return;
+    setRadi(id);
+    setGreska(null);
+    const r = await fetch(`/api/zahtev-razgovor/${id}/skini`, { method: "POST" });
+    setRadi(null);
+    if (!r.ok) setGreska((await r.json().catch(() => ({}))).error ?? null);
+    await ucitaj();
+  }
+
   async function zabeleziGazdinstvo(id: string) {
     setRadi(id);
     setGreska(null);
@@ -173,6 +190,7 @@ export default function SpisakZaPoziv() {
 
   return (
     <Kartica id="zahtevi" className="space-y-3 scroll-mt-20">
+      {dijalog}
       <NaslovSekcije opis={t("opis_clan_kola", { minuta: BROJ_OTVOREN_MINUTA })}>{t("naslov")}</NaslovSekcije>
       {greska && <Obavestenje vrsta="greska">{greska}</Obavestenje>}
       {/* Jedno upozorenje za ceo spisak; uz zahtev samo sitna oznaka roka. */}
@@ -200,7 +218,7 @@ export default function SpisakZaPoziv() {
                 </div>
                 {z.rokPozivaDo && (
                   <p className={z.zakasnio ? "text-xs text-kolo-danger" : z.prioritet ? "text-xs font-semibold text-kolo-gold-700" : "text-xs text-kolo-muted"}>
-                    {t(z.zakasnio ? "rok_prosao" : z.prioritet ? "prioritet_zrno" : "rok_poziva", { datum: new Date(z.rokPozivaDo).toLocaleDateString(intlTag(locale)).replace(/\.$/, "") })}
+                    {t(z.rokProsao ? "rok_prosao" : z.prioritet ? "prioritet_zrno" : "rok_poziva", { datum: new Date(z.rokPozivaDo).toLocaleDateString(intlTag(locale)).replace(/\.$/, "") })}
                   </p>
                 )}
                 {z.opis && <p className="text-sm text-kolo-text whitespace-pre-line break-words">{z.opis}</p>}
@@ -241,6 +259,11 @@ export default function SpisakZaPoziv() {
                       <Dugme varijanta="sekundarno" velicina="sm" onClick={() => zatvori(z.id)} disabled={radi === z.id}>
                         {t("zatvori")}
                       </Dugme>
+                      {z.rokProsao && (
+                        <Dugme varijanta="sekundarno" velicina="sm" onClick={() => skini(z.id, z.clan.pseudonim)} disabled={radi === z.id}>
+                          {t("skini")}
+                        </Dugme>
+                      )}
                     </div>
                     {/* Poklapanje nije zabrana (dokaz stvarnosti čl. 13 st. 3) — informacija. */}
                     {o.oznake && (o.oznake.istiTelefon || o.oznake.istoImeMesta.length > 0) && (

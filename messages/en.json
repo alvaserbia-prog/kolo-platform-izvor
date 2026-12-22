@@ -1438,7 +1438,7 @@
     },
     "privatnost": {
       "naslov": "Privacy Policy of the KOLO Platform",
-      "ver": "5.3.7"
+      "ver": "5.3.9"
     },
     "statut": {
       "naslov": "Statute of the KOLO Foundation",
@@ -1450,7 +1450,7 @@
     },
     "radnjeObrade": {
       "naslov": "Records of Processing Activities of Personal Data",
-      "ver": "5.3.7"
+      "ver": "5.3.9"
     },
     "rizici": {
       "naslov": "Risk Acceptance Statement",
@@ -1485,13 +1485,13 @@
     "meta_uslovi_title": "Terms of Use · KOLO",
     "meta_uslovi_desc": "Terms of Use of the KOLO Platform, version 5.3.8",
     "meta_privatnost_title": "Privacy Policy · KOLO",
-    "meta_privatnost_desc": "Privacy Policy of the KOLO Platform, version 5.3.7",
+    "meta_privatnost_desc": "Privacy Policy of the KOLO Platform, version 5.3.9",
     "meta_statut_title": "Statute of the KOLO Foundation · KOLO",
     "meta_statut_desc": "Statute of the KOLO Foundation, version 4.1",
     "meta_dpia_title": "DPIA · KOLO",
     "meta_dpia_desc": "Data Protection Impact Assessment, version 5.3.7",
     "meta_radnje_title": "Records of Processing Activities · KOLO",
-    "meta_radnje_desc": "Records of Processing Activities of Personal Data, version 5.3.7",
+    "meta_radnje_desc": "Records of Processing Activities of Personal Data, version 5.3.9",
     "meta_rizici_title": "Risk Acceptance Statement · KOLO",
     "meta_rizici_desc": "Risk acceptance statement for participation in the KOLO system, version 5.3.7",
     "meta_whitepaper_title": "Whitepaper · KOLO",
@@ -3274,6 +3274,10 @@
     "spisak_nov_potvrda_tekst": "“{pseudonim}” is a Kolo guest and is asking for a conversation with a Kolo keeper for confirmation.",
     "spisak_povezanih_naslov": "List of connections",
     "spisak_povezanih_tekst": "You are now a Kolo member. On the Acquaintances page you have a list of connections ({broj}): those you brought into the Kolo and the person who brought you in, if they are not yet confirmed. Confirm only those you know personally.",
+    "spisak_skinut_naslov": "You're no longer on the call list",
+    "spisak_skinut_tekst": "The time limit for the call has passed and the conversation didn't work out. Whenever it suits you, press “I'd like someone to call me” again.",
+    "spisak_skinut_potvrda_naslov": "You're no longer on the call list",
+    "spisak_skinut_potvrda_tekst": "The time limit for the call has passed and the conversation didn't work out. Whenever it suits you, press “I'd like someone to call me for confirmation” again.",
     "potvrda_sa_spiska_povezanih_naslov": "You are now a Kolo member",
     "potvrda_sa_spiska_povezanih_tekst": "“{verifikator}” has confirmed you from their list of connections and you are now a Kolo member. You too have a list of connections on the Acquaintances page: confirm from it only those you know personally.",
     "visestruki_nalog_naslov": "Multiple accounts established",
@@ -4066,7 +4070,7 @@
     "telefon_opis": "The Kolo member who calls you sees it; on your profile it shows only if you turn that on.",
     "mesto_opis": "It shows on your profile, and you can also hide it.",
     "obavezno": "Fields marked * are required.",
-    "pristanak": "I agree to be on the call list. A Kolo member will call me, who will see my first and last name and phone number only while the call is open with them, as well as whether the same number or the same name is listed with another account, and in which place. Only Kolo members see the list, and the Foundation records who opened my details. My name, place and number stay with my account for as long as it exists, and the other details on the list are deleted when I enter the Kolo, when I withdraw consent or when my user status ends.",
+    "pristanak": "I agree to be on the call list. A Kolo member will call me, who will see my first and last name and phone number only while the call is open with them, as well as whether the same number or the same name is listed with another account, and in which place. Only Kolo members see the list, and the Foundation records who opened my details. My name, place and number stay with my account for as long as it exists, and the other details on the list are deleted when I enter the Kolo, when I withdraw consent, when a Kolo member removes me from the list after the time limit for the call has passed or when my user status ends.",
     "dugme_posalji": "I'd like someone to call me",
     "dugme_izmeni": "Save changes",
     "dugme_povuci": "Take me off the list",
@@ -4076,7 +4080,7 @@
     "greska": "Not saved. Try again.",
     "naslov_potvrda": "I'd like someone to call me for confirmation",
     "uvod_potvrda": "A Kolo keeper will call you and, after the conversation, can confirm you.",
-    "pristanak_potvrda": "I agree to be on the call list for confirmation. A Kolo keeper will call me, who will see my first and last name and phone number only while the call is open with them, as well as whether the same number or the same name is listed with another account, and in which place. Only Kolo keepers see my request, and the Foundation records who opened my details. My name, place and number stay with my account for as long as it exists, and the other details on the list are deleted when I receive confirmation, when I withdraw consent or when my user status ends.",
+    "pristanak_potvrda": "I agree to be on the call list for confirmation. A Kolo keeper will call me, who will see my first and last name and phone number only while the call is open with them, as well as whether the same number or the same name is listed with another account, and in which place. Only Kolo keepers see my request, and the Foundation records who opened my details. My name, place and number stay with my account for as long as it exists, and the other details on the list are deleted when I receive confirmation, when I withdraw consent, when a Kolo keeper removes me from the list after the time limit for the call has passed or when my user status ends.",
     "poslat_potvrda": "Your request has been received.",
     "kod": "When they call you, have your code ready: the Kolo member enters it when bringing you into the Kolo.",
     "kod_potvrda": "When they call you, have your code ready: the Kolo keeper enters it when confirming you.",
@@ -4151,6 +4155,8 @@
     "plutajuca_kasnije": "Later",
     "rok_poziva": "Call by {datum} at the latest",
     "rok_prosao": "The deadline passed on {datum}",
+    "skini": "Remove from the list",
+    "skini_potvrda": "Remove “{pseudonim}” from the list? They will be notified and can add themselves again.",
     "zakasnelih_n": "{n, plural, one {# request has} other {# requests have}} been waiting past the deadline. Those requests are at the top of the list.",
     "prikazi_sve": "Show all ({n})",
     "oznaka_isti_telefon": "The same phone number is already listed with another account.",

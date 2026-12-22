@@ -146,8 +146,10 @@ export const AKT_POLITIKA: Akt = {
   // (odluka vlasnika 09.12.2026).
   // 5.3.6 — glava VIII svedena na čl. 33 (maloletna lica), raniji čl. 39–49 su čl. 34–44; čl. 8
   // st. 4: jedno polje za potvrdu, dva zapisa (odluka vlasnika 18.12.2026).
-  verzija: "5.3.7",
-  fajl: "politika_5_3_7.md",
+  // 5.3.9 — čl. 16 st. 8: podaci sa spiska brišu se i kad korisnika po isteku roka za poziv
+  // skine član Kola koji je poziv otvorio (odluka vlasnika 22.12.2026).
+  verzija: "5.3.9",
+  fajl: "politika_5_3_9.md",
 };
 
 /**

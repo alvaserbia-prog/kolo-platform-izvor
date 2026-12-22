@@ -140,9 +140,11 @@
 
 (2) Član Kola koji pozove korisnika uvodi ga u Kolo kada se u razgovoru uvjeri da je korisnik stvarna osoba i da razumije pravila sistema; verifikacija na osnovu takvog razgovora je uvođenje u Kolo (član 15 stav 3). Razgovor sam po sebi nije verifikacija. Gosta Kola sa spiska čuvar Kola na osnovu razgovora može potvrditi pod uslovima iz člana 16.
 
-(3) Zahtjev i podaci sa spiska brišu se kada korisnik uđe u Kolo, odnosno kada gost Kola bude potvrđen, kada zahtjev povuče ili kada mu prestane status korisnika. Zapis o tome koji je član Kola podatke otvorio čuva se po članu 10 stav 4, a ime i prezime, mjesto i broj telefona po članu 9 stav 2.
+(3) Zahtjev i podaci sa spiska brišu se kada korisnik uđe u Kolo, odnosno kada gost Kola bude potvrđen, kada zahtjev povuče, kada bude skinut sa spiska po stavu 5 ili kada mu prestane status korisnika. Zapis o tome koji je član Kola podatke otvorio čuva se po članu 10 stav 4, a ime i prezime, mjesto i broj telefona po članu 9 stav 2.
 
 (4) Razgovorom telefonom smatra se i glasovni ili video poziv preko aplikacije za komunikaciju, upućen na broj telefona sa spiska.
+
+(5) Kada rok iz člana 11 prođe, a do uvođenja u Kolo, odnosno potvrde, nije došlo, član Kola, odnosno čuvar Kola, koji je poziv otvorio može, dok je poziv otvoren, skinuti korisnika, odnosno gosta Kola, sa spiska. Skinuti se o tome obavještava i na spisak može ponovo doći kada to sam zatraži, a rok iz člana 11 tada teče iznova.
 
 ### Član 13 — Poređenje podataka
 

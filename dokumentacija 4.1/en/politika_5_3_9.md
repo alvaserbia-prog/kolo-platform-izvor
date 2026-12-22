@@ -242,7 +242,7 @@
 
 (7) Getting onto the list does not confirm reality, and neither the donation, nor the sponsorship, nor the contribution recorded on account of them depends on it.
 
-(8) The data from the list are deleted when you enter the Kolo, or when you are confirmed, when you withdraw the request and when your user status terminates. The first and last name, place and telephone number remain with the account for as long as it exists and are deleted upon its closure. The datum on the current opening is deleted when the call is closed. The record of which Kolo member opened the call is kept for as long as your account exists and is deleted upon its closure; it is not exported through the Platform, and you obtain it on request sent to privatnost@ekolo.rs (Article 38).
+(8) The data from the list are deleted when you enter the Kolo, or when you are confirmed, when you withdraw the request, when, after the time limit for the call has passed, a Kolo member, or a Kolo keeper, removes you from the list (Article 12 paragraph 5 of the Rulebook on Proof of Reality) and when your user status terminates. The first and last name, place and telephone number remain with the account for as long as it exists and are deleted upon its closure. The datum on the current opening is deleted when the call is closed. The record of which Kolo member opened the call is kept for as long as your account exists and is deleted upon its closure; it is not exported through the Platform, and you obtain it on request sent to privatnost@ekolo.rs (Article 38).
 
 ### Article 17 — Prevention of Multiple Accounts
 

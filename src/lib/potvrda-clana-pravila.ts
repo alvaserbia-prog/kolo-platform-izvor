@@ -64,6 +64,14 @@ export function rokPoziva(naSpiskuOd: Date, upisnikZrna: boolean): Date {
 }
 
 /**
+ * Rok iz čl. 11 je prošao. Od tada član Kola koji je poziv otvorio može korisnika skinuti
+ * sa spiska (čl. 12 st. 5; set 5.3.9) — bez obzira na to da li je ime i broj neko otvarao.
+ */
+export function rokPozivaProsao(naSpiskuOd: Date, upisnikZrna: boolean, sada: Date): boolean {
+  return rokPoziva(naSpiskuOd, upisnikZrna).getTime() < sada.getTime();
+}
+
+/**
  * Poziv kasni (crveni krug, odluka vlasnika 24.10.2026): rok iz čl. 11 je prošao, a
  * niko od članova Kola nije otvorio ime i broj otkako je čovek na spisku. Otvaranje
  * je jedini trag poziva koji sistem ima — šta je bilo u razgovoru ne beleži.
@@ -74,7 +82,7 @@ export function jePozivZakasnio(
   otvorenPosleUlaska: boolean,
   sada: Date,
 ): boolean {
-  return !otvorenPosleUlaska && rokPoziva(naSpiskuOd, upisnikZrna).getTime() < sada.getTime();
+  return !otvorenPosleUlaska && rokPozivaProsao(naSpiskuOd, upisnikZrna, sada);
 }
 
 /**

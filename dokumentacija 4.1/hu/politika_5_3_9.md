@@ -242,7 +242,7 @@
 
 (7) A listára való felkerülés nem erősíti meg a valóságot, és nem függ tőle sem az adomány, sem a pártfogás, sem az ezek alapján nyilvántartásba vett hozzájárulás.
 
-(8) A listán szereplő adatok törlődnek, amikor bekerül a Kolóba, illetve amikor megerősítik, amikor visszavonja a kérelmet, és amikor felhasználói jogállása megszűnik. A családi és utónév, a helység és a telefonszám a fiók fennállásáig a fiók mellett marad, és a fiók megszüntetésével törlődik. Az aktuális megnyitásra vonatkozó adat a hívás lezárásával törlődik. Az arról szóló bejegyzést, hogy melyik Kolo-tag nyitotta meg a hívást, az Ön fiókjának fennállásáig őrizzük meg, és a fiók megszüntetésével törlődik; a Platformon keresztül nem exportáljuk, a privatnost@ekolo.rs címre küldött kérésre kapja meg (38. cikk).
+(8) A listán szereplő adatok törlődnek, amikor bekerül a Kolóba, illetve amikor megerősítik, amikor visszavonja a kérelmet, amikor a hívás határidejének lejárta után egy Kolo-tag, illetve Kolo-őrző leveszi a listáról (a valódiság igazolásáról szóló szabályzat 12. cikk (5) bekezdése), és amikor felhasználói jogállása megszűnik. A családi és utónév, a helység és a telefonszám a fiók fennállásáig a fiók mellett marad, és a fiók megszüntetésével törlődik. Az aktuális megnyitásra vonatkozó adat a hívás lezárásával törlődik. Az arról szóló bejegyzést, hogy melyik Kolo-tag nyitotta meg a hívást, az Ön fiókjának fennállásáig őrizzük meg, és a fiók megszüntetésével törlődik; a Platformon keresztül nem exportáljuk, a privatnost@ekolo.rs címre küldött kérésre kapja meg (38. cikk).
 
 ### 17. cikk — A többszörös fiókok megelőzése
 

@@ -60,6 +60,7 @@ import {
   rokPoziva,
   rokPozivaUpisnika,
   jePozivZakasnio,
+  rokPozivaProsao,
   ROK_POZIVA_UPISNIKA_ZRNA_DANA,
   type ProveraRazgovora,
 } from "@/lib/potvrda-clana-pravila";
@@ -533,6 +534,7 @@ export async function spisakZaPoziv(posmatracId: string) {
       osnov: z.osnov,
       prioritet: z.prioritet,
       rokPozivaDo: rokPoziva(z.createdAt, z.prioritet).toISOString(),
+      rokProsao: rokPozivaProsao(z.createdAt, z.prioritet, sada),
       zakasnio: z.zakasnio,
       gazdinstvo: z.gazdinstvo?.naziv ?? null,
       mesto: z.mesto,
@@ -692,6 +694,50 @@ export async function zatvoriPoziv(posmatracId: string, zahtevId: string) {
     where: { id: zahtevId, otvorioId: posmatracId },
     data: { otvorioId: null, otvorenDo: null },
   });
+}
+
+/**
+ * „Skini sa spiska" (dokaz stvarnosti čl. 12 st. 5; set 5.3.9; odluka vlasnika
+ * 22.12.2026): kad je rok poziva prošao, a korisnik nije uveden u Kolo, odnosno
+ * potvrđen, član Kola koji je poziv OTVORIO može ga skinuti dok je poziv otvoren.
+ * Skinuti dobija obaveštenje i sam se vraća na spisak — nov upis nosi nov
+ * `createdAt`, pa rok teče iznova. Zapis otvaranja ostaje.
+ */
+export async function skiniSaSpiska(posmatracId: string, zahtevId: string) {
+  await proveriClanaKola(posmatracId);
+  const sada = new Date();
+  const z = await prisma.zahtevZaRazgovor.findUnique({
+    where: { id: zahtevId },
+    select: { userId: true, osnov: true, createdAt: true, otvorioId: true, otvorenDo: true },
+  });
+  if (!z) throw new ZahtevGreska("Ova osoba više nije na spisku.", 404);
+  if (z.otvorioId !== posmatracId || !brojZakljucan(z.otvorenDo, sada))
+    throw new ZahtevGreska("Prvo otvori ime i broj.", 409);
+  const upisnik = z.osnov === "POTVRDA" && (await upisaoZrno(z.userId));
+  if (!rokPozivaProsao(z.createdAt, upisnik, sada)) throw new ZahtevGreska("Rok za poziv još nije prošao.", 409);
+  // Uslov otvaranja stoji i u samom brisanju: isteklo ili tuđe otvaranje ne briše ništa.
+  const r = await prisma.zahtevZaRazgovor.deleteMany({
+    where: { id: zahtevId, otvorioId: posmatracId, otvorenDo: { gt: sada } },
+  });
+  if (r.count !== 1) throw new ZahtevGreska("Prvo otvori ime i broj.", 409);
+  after(() => obavestiSkinutog(z.userId, z.osnov));
+}
+
+/** Obaveštenje skinutom sa spiska. Ne nosi ni ime ni broj. Ne baca — upis je već obrisan. */
+async function obavestiSkinutog(userId: string, osnov: OsnovSpiska) {
+  const radiPotvrde = osnov === "POTVRDA";
+  const dugme = radiPotvrde ? "Želim da me neko nazove radi potvrde" : "Želim da me neko nazove";
+  try {
+    await obavesti(userId, {
+      tip: "spisak_skinut",
+      kljuc: radiPotvrde ? "notifikacije.spisak_skinut_potvrda" : "notifikacije.spisak_skinut",
+      naslov: "Više nisi na spisku za poziv",
+      tekst: `Rok za poziv je prošao, a razgovor nije uspeo. Kad ti bude odgovaralo, klikni ponovo „${dugme}“.`,
+      link: linkSpiska(osnov),
+    });
+  } catch (e) {
+    console.error("[spisak-za-poziv] obaveštenje o skidanju nije poslato", e);
+  }
 }
 
 /**

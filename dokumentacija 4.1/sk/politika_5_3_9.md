@@ -242,7 +242,7 @@
 
 (7) Zaradenie na zoznam nepotvrdzuje skutočnosť a nezávisí od neho ani dar, ani patronát, ani príspevok za ne zaevidovaný.
 
-(8) Údaje zo zoznamu sa vymazávajú, keď vstúpite do Kola, resp. keď Vás potvrdia, keď odvoláte žiadosť a keď zanikne Váš status používateľa. Meno a priezvisko, obec a telefónne číslo zostávajú pri účte, kým účet existuje, a vymazávajú sa jeho zrušením. Údaj o práve prebiehajúcom otvorení sa vymaže, keď sa hovor zatvorí. Záznam o tom, ktorý člen Kola hovor otvoril, sa uchováva, kým existuje Váš účet, a vymazáva sa jeho zrušením; prostredníctvom Platformy sa neexportuje a dostanete ho na žiadosť zaslanú na privatnost@ekolo.rs (článok 38).
+(8) Údaje zo zoznamu sa vymazávajú, keď vstúpite do Kola, resp. keď Vás potvrdia, keď odvoláte žiadosť, keď Vás po uplynutí lehoty na zavolanie člen Kola, prípadne strážca Kola, vyradí zo zoznamu (článok 12 ods. 5 Poriadku o dôkaze skutočnosti) a keď zanikne Váš status používateľa. Meno a priezvisko, obec a telefónne číslo zostávajú pri účte, kým účet existuje, a vymazávajú sa jeho zrušením. Údaj o práve prebiehajúcom otvorení sa vymaže, keď sa hovor zatvorí. Záznam o tom, ktorý člen Kola hovor otvoril, sa uchováva, kým existuje Váš účet, a vymazáva sa jeho zrušením; prostredníctvom Platformy sa neexportuje a dostanete ho na žiadosť zaslanú na privatnost@ekolo.rs (článok 38).
 
 ### Článok 17 — Predchádzanie viacnásobným účtom
 

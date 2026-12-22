@@ -1438,7 +1438,7 @@
     },
     "privatnost": {
       "naslov": "Politika privatnosti KOLO platforme",
-      "ver": "5.3.7"
+      "ver": "5.3.9"
     },
     "statut": {
       "naslov": "Statut KOLO Zaklade",
@@ -1450,7 +1450,7 @@
     },
     "radnjeObrade": {
       "naslov": "Registar radnji obrade osobnih podataka",
-      "ver": "5.3.7"
+      "ver": "5.3.9"
     },
     "rizici": {
       "naslov": "Izjava o prihvaćanju rizika",
@@ -1485,13 +1485,13 @@
     "meta_uslovi_title": "Uvjeti korištenja · KOLO",
     "meta_uslovi_desc": "Uvjeti korištenja KOLO platforme, verzija 5.3.8",
     "meta_privatnost_title": "Politika privatnosti · KOLO",
-    "meta_privatnost_desc": "Politika privatnosti KOLO platforme, verzija 5.3.7",
+    "meta_privatnost_desc": "Politika privatnosti KOLO platforme, verzija 5.3.9",
     "meta_statut_title": "Statut KOLO Zaklade · KOLO",
     "meta_statut_desc": "Statut KOLO Zaklade, verzija 4.1",
     "meta_dpia_title": "DPIA · KOLO",
     "meta_dpia_desc": "Procjena učinka na zaštitu osobnih podataka, verzija 5.3.7",
     "meta_radnje_title": "Registar radnji obrade · KOLO",
-    "meta_radnje_desc": "Registar radnji obrade osobnih podataka, verzija 5.3.7",
+    "meta_radnje_desc": "Registar radnji obrade osobnih podataka, verzija 5.3.9",
     "meta_rizici_title": "Izjava o prihvaćanju rizika · KOLO",
     "meta_rizici_desc": "Izjava o prihvaćanju rizika sudjelovanja u KOLO sustavu, verzija 5.3.7",
     "meta_whitepaper_title": "Whitepaper · KOLO",
@@ -3274,6 +3274,10 @@
     "spisak_nov_potvrda_tekst": "„{pseudonim}“ je gost Kola i traži razgovor radi potvrde s čuvarom Kola.",
     "spisak_povezanih_naslov": "Popis povezanih",
     "spisak_povezanih_tekst": "Sada si član Kola. Na stranici Poznanstva imaš popis povezanih ({broj}): one koje si uveo u Kolo i onoga tko je tebe uveo, ako još nisu potvrđeni. Potvrdi samo one koje osobno poznaješ.",
+    "spisak_skinut_naslov": "Više nisi na popisu za poziv",
+    "spisak_skinut_tekst": "Rok za poziv je istekao, a razgovor nije uspio. Kad ti bude odgovaralo, ponovno klikni „Želim da me netko nazove“.",
+    "spisak_skinut_potvrda_naslov": "Više nisi na popisu za poziv",
+    "spisak_skinut_potvrda_tekst": "Rok za poziv je istekao, a razgovor nije uspio. Kad ti bude odgovaralo, ponovno klikni „Želim da me netko nazove radi potvrde“.",
     "potvrda_sa_spiska_povezanih_naslov": "Sada si član Kola",
     "potvrda_sa_spiska_povezanih_tekst": "„{verifikator}“ te potvrdio s popisa povezanih i sada si član Kola. I ti na stranici Poznanstva imaš popis povezanih: potvrdi s njega samo one koje osobno poznaješ.",
     "visestruki_nalog_naslov": "Utvrđen je višestruki račun",
@@ -4066,7 +4070,7 @@
     "telefon_opis": "Vidi ga član Kola koji te zove, a na profilu samo ako to uključiš.",
     "mesto_opis": "Vidi se na tvom profilu, a možeš ga i sakriti.",
     "obavezno": "Polja sa * su obvezna.",
-    "pristanak": "Pristajem da budem na popisu za poziv. Nazvat će me član Kola, koji će moje ime i prezime i broj telefona vidjeti samo dok je poziv otvoren kod njega, kao i to stoje li isti broj ili isto ime uz drugi račun i u kojem mjestu. Popis vide samo članovi Kola, a Zaklada bilježi tko je otvorio moje podatke. Ime, mjesto i broj ostaju uz moj račun dok on postoji, a ostali podaci s popisa brišu se kad uđem u Kolo, kad povučem privolu ili kad mi prestane status korisnika.",
+    "pristanak": "Pristajem da budem na popisu za poziv. Nazvat će me član Kola, koji će moje ime i prezime i broj telefona vidjeti samo dok je poziv otvoren kod njega, kao i to stoje li isti broj ili isto ime uz drugi račun i u kojem mjestu. Popis vide samo članovi Kola, a Zaklada bilježi tko je otvorio moje podatke. Ime, mjesto i broj ostaju uz moj račun dok on postoji, a ostali podaci s popisa brišu se kad uđem u Kolo, kad povučem privolu, kad me po isteku roka za poziv član Kola skine s popisa ili kad mi prestane status korisnika.",
     "dugme_posalji": "Želim da me netko nazove",
     "dugme_izmeni": "Spremi izmjene",
     "dugme_povuci": "Makni me s popisa",
@@ -4076,7 +4080,7 @@
     "greska": "Nije spremljeno. Pokušaj ponovno.",
     "naslov_potvrda": "Želim da me netko nazove radi potvrde",
     "uvod_potvrda": "Nazvat će te čuvar Kola i nakon razgovora može te potvrditi.",
-    "pristanak_potvrda": "Pristajem da budem na popisu za poziv radi potvrde. Nazvat će me čuvar Kola, koji će moje ime i prezime i broj telefona vidjeti samo dok je poziv otvoren kod njega, kao i to stoje li isti broj ili isto ime uz drugi račun i u kojem mjestu. Moj zahtjev vide samo čuvari Kola, a Zaklada bilježi tko je otvorio moje podatke. Ime, mjesto i broj ostaju uz moj račun dok on postoji, a ostali podaci s popisa brišu se kad dobijem potvrdu, kad povučem privolu ili kad mi prestane status korisnika.",
+    "pristanak_potvrda": "Pristajem da budem na popisu za poziv radi potvrde. Nazvat će me čuvar Kola, koji će moje ime i prezime i broj telefona vidjeti samo dok je poziv otvoren kod njega, kao i to stoje li isti broj ili isto ime uz drugi račun i u kojem mjestu. Moj zahtjev vide samo čuvari Kola, a Zaklada bilježi tko je otvorio moje podatke. Ime, mjesto i broj ostaju uz moj račun dok on postoji, a ostali podaci s popisa brišu se kad dobijem potvrdu, kad povučem privolu, kad me po isteku roka za poziv čuvar Kola skine s popisa ili kad mi prestane status korisnika.",
     "poslat_potvrda": "Zahtjev je primljen.",
     "kod": "Kad te nazovu, pripremi svoj kod: član Kola ga unosi kad te uvodi u Kolo.",
     "kod_potvrda": "Kad te nazovu, pripremi svoj kod: čuvar Kola ga unosi kad te potvrđuje.",
@@ -4151,6 +4155,8 @@
     "plutajuca_kasnije": "Kasnije",
     "rok_poziva": "Poziv najkasnije do {datum}",
     "rok_prosao": "Rok je istekao {datum}",
+    "skini": "Skini s popisa",
+    "skini_potvrda": "Skinuti „{pseudonim}“ s popisa? Dobit će obavijest i moći će se ponovno upisati.",
     "zakasnelih_n": "{n, plural, one {# zahtjev čeka} few {# zahtjeva čekaju} other {# zahtjeva čeka}} dulje od roka. Ti zahtjevi su na vrhu popisa.",
     "prikazi_sve": "Prikaži sve ({n})",
     "oznaka_isti_telefon": "Isti broj telefona već stoji uz drugi račun.",

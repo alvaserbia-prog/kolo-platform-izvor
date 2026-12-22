@@ -1438,7 +1438,7 @@
     },
     "privatnost": {
       "naslov": "Politika privatnosti KOLO platforme",
-      "ver": "5.3.7"
+      "ver": "5.3.9"
     },
     "statut": {
       "naslov": "Statut KOLO Fondacije",
@@ -1450,7 +1450,7 @@
     },
     "radnjeObrade": {
       "naslov": "Registar radnji obrade podataka o ličnosti",
-      "ver": "5.3.7"
+      "ver": "5.3.9"
     },
     "rizici": {
       "naslov": "Izjava o prihvatanju rizika",
@@ -1485,13 +1485,13 @@
     "meta_uslovi_title": "Uslovi korišćenja · KOLO",
     "meta_uslovi_desc": "Uslovi korišćenja KOLO platforme, verzija 5.3.8",
     "meta_privatnost_title": "Politika privatnosti · KOLO",
-    "meta_privatnost_desc": "Politika privatnosti KOLO platforme, verzija 5.3.7",
+    "meta_privatnost_desc": "Politika privatnosti KOLO platforme, verzija 5.3.9",
     "meta_statut_title": "Statut KOLO Fondacije · KOLO",
     "meta_statut_desc": "Statut KOLO Fondacije, verzija 4.1",
     "meta_dpia_title": "DPIA · KOLO",
     "meta_dpia_desc": "Procena uticaja na zaštitu podataka o ličnosti, verzija 5.3.7",
     "meta_radnje_title": "Registar radnji obrade · KOLO",
-    "meta_radnje_desc": "Registar radnji obrade podataka o ličnosti, verzija 5.3.7",
+    "meta_radnje_desc": "Registar radnji obrade podataka o ličnosti, verzija 5.3.9",
     "meta_rizici_title": "Izjava o prihvatanju rizika · KOLO",
     "meta_rizici_desc": "Izjava o prihvatanju rizika učešća u KOLO sistemu, verzija 5.3.7",
     "meta_whitepaper_title": "Whitepaper · KOLO",
@@ -4554,6 +4554,10 @@
     "spisak_nov_potvrda_tekst": "„{pseudonim}“ je gost Kola i traži razgovor radi potvrde sa čuvarom Kola.",
     "spisak_povezanih_naslov": "Spisak povezanih",
     "spisak_povezanih_tekst": "Sada si član Kola. Na stranici Poznanstva imaš spisak povezanih ({broj}): one koje si uveo u Kolo i onoga ko je tebe uveo, ako još nisu potvrđeni. Potvrdi samo one koje lično znaš.",
+    "spisak_skinut_naslov": "Više nisi na spisku za poziv",
+    "spisak_skinut_tekst": "Rok za poziv je prošao, a razgovor nije uspeo. Kad ti bude odgovaralo, klikni ponovo „Želim da me neko nazove“.",
+    "spisak_skinut_potvrda_naslov": "Više nisi na spisku za poziv",
+    "spisak_skinut_potvrda_tekst": "Rok za poziv je prošao, a razgovor nije uspeo. Kad ti bude odgovaralo, klikni ponovo „Želim da me neko nazove radi potvrde“.",
     "potvrda_sa_spiska_povezanih_naslov": "Sada si član Kola",
     "potvrda_sa_spiska_povezanih_tekst": "„{verifikator}“ te je potvrdio sa spiska povezanih i sada si član Kola. I ti na strani Poznanstva imaš spisak povezanih: potvrdi sa njega samo one koje lično znaš.",
     "visestruki_nalog_naslov": "Utvrđen je višestruki nalog",
@@ -5346,7 +5350,7 @@
     "telefon_opis": "Vidi ga član Kola koji te zove, a na profilu samo ako to uključiš.",
     "mesto_opis": "Vidi se na tvom profilu, a možeš i da ga sakriješ.",
     "obavezno": "Polja sa * su obavezna.",
-    "pristanak": "Pristajem da budem na spisku za poziv. Nazvaće me član Kola, koji će moje ime i prezime i broj telefona videti samo dok je poziv otvoren kod njega, kao i to da li isti broj ili isto ime stoje uz drugi nalog i u kom mestu. Spisak vide samo članovi Kola, a Fondacija beleži ko je otvorio moje podatke. Ime, mesto i broj ostaju uz moj nalog dok on postoji, a ostali podaci sa spiska brišu se kad uđem u Kolo, kad povučem pristanak ili kad mi prestane status korisnika.",
+    "pristanak": "Pristajem da budem na spisku za poziv. Nazvaće me član Kola, koji će moje ime i prezime i broj telefona videti samo dok je poziv otvoren kod njega, kao i to da li isti broj ili isto ime stoje uz drugi nalog i u kom mestu. Spisak vide samo članovi Kola, a Fondacija beleži ko je otvorio moje podatke. Ime, mesto i broj ostaju uz moj nalog dok on postoji, a ostali podaci sa spiska brišu se kad uđem u Kolo, kad povučem pristanak, kad me po isteku roka za poziv član Kola skine sa spiska ili kad mi prestane status korisnika.",
     "dugme_posalji": "Želim da me neko nazove",
     "dugme_izmeni": "Sačuvaj izmene",
     "dugme_povuci": "Skini me sa spiska",
@@ -5356,7 +5360,7 @@
     "greska": "Nije sačuvano. Pokušaj ponovo.",
     "naslov_potvrda": "Želim da me neko nazove radi potvrde",
     "uvod_potvrda": "Nazvaće te čuvar Kola i posle razgovora može da te potvrdi.",
-    "pristanak_potvrda": "Pristajem da budem na spisku za poziv radi potvrde. Nazvaće me čuvar Kola, koji će moje ime i prezime i broj telefona videti samo dok je poziv otvoren kod njega, kao i to da li isti broj ili isto ime stoje uz drugi nalog i u kom mestu. Moj zahtev vide samo čuvari Kola, a Fondacija beleži ko je otvorio moje podatke. Ime, mesto i broj ostaju uz moj nalog dok on postoji, a ostali podaci sa spiska brišu se kad dobijem potvrdu, kad povučem pristanak ili kad mi prestane status korisnika.",
+    "pristanak_potvrda": "Pristajem da budem na spisku za poziv radi potvrde. Nazvaće me čuvar Kola, koji će moje ime i prezime i broj telefona videti samo dok je poziv otvoren kod njega, kao i to da li isti broj ili isto ime stoje uz drugi nalog i u kom mestu. Moj zahtev vide samo čuvari Kola, a Fondacija beleži ko je otvorio moje podatke. Ime, mesto i broj ostaju uz moj nalog dok on postoji, a ostali podaci sa spiska brišu se kad dobijem potvrdu, kad povučem pristanak, kad me po isteku roka za poziv čuvar Kola skine sa spiska ili kad mi prestane status korisnika.",
     "poslat_potvrda": "Zahtev je primljen.",
     "kod": "Kad te nazovu, pripremi svoj kod: član Kola ga unosi kad te uvodi u Kolo.",
     "kod_potvrda": "Kad te nazovu, pripremi svoj kod: čuvar Kola ga unosi kad te potvrđuje.",
@@ -5431,6 +5435,8 @@
     "plutajuca_kasnije": "Kasnije",
     "rok_poziva": "Poziv najkasnije do {datum}",
     "rok_prosao": "Rok je prošao {datum}",
+    "skini": "Skini sa spiska",
+    "skini_potvrda": "Skinuti „{pseudonim}“ sa spiska? Dobiće obaveštenje i moći će ponovo da se upiše.",
     "zakasnelih_n": "{n, plural, one {# zahtev čeka} few {# zahteva čekaju} other {# zahteva čeka}} duže od roka. Ti zahtevi su na vrhu spiska.",
     "prikazi_sve": "Prikaži sve ({n})",
     "oznaka_isti_telefon": "Isti broj telefona već stoji uz drugi nalog.",

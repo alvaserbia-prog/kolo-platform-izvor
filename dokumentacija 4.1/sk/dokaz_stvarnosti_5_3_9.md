@@ -140,9 +140,11 @@
 
 (2) Člen Kola, ktorý zavolá používateľovi, ho uvedie do Kola, keď sa v rozhovore presvedčí, že používateľ je skutočná osoba a že rozumie pravidlám systému; verifikácia na základe takého rozhovoru je uvedením do Kola (článok 15 ods. 3). Rozhovor sám osebe nie je verifikáciou. Hosťa Kola zo zoznamu môže strážca Kola na základe rozhovoru potvrdiť za podmienok podľa článku 16.
 
-(3) Žiadosť a údaje zo zoznamu sa vymažú, keď používateľ vstúpi do Kola, prípadne keď je hosť Kola potvrdený, keď žiadosť stiahne alebo keď mu zanikne status používateľa. Záznam o tom, ktorý člen Kola údaje otvoril, sa uchováva podľa článku 10 ods. 4 a meno a priezvisko, obec a telefónne číslo podľa článku 9 ods. 2.
+(3) Žiadosť a údaje zo zoznamu sa vymažú, keď používateľ vstúpi do Kola, prípadne keď je hosť Kola potvrdený, keď žiadosť stiahne, keď ho zo zoznamu vyradia podľa odseku 5 alebo keď mu zanikne status používateľa. Záznam o tom, ktorý člen Kola údaje otvoril, sa uchováva podľa článku 10 ods. 4 a meno a priezvisko, obec a telefónne číslo podľa článku 9 ods. 2.
 
 (4) Za telefonický rozhovor sa považuje aj hlasový alebo video hovor cez komunikačnú aplikáciu, uskutočnený na telefónne číslo zo zoznamu.
+
+(5) Keď uplynie lehota podľa článku 11 a k uvedeniu do Kola, prípadne k potvrdeniu nedošlo, člen Kola, prípadne strážca Kola, ktorý hovor otvoril, môže, kým je hovor otvorený, vyradiť používateľa, prípadne hosťa Kola, zo zoznamu. Vyradený je o tom informovaný a na zoznam sa môže dostať znova, keď o to sám požiada, a lehota podľa článku 11 vtedy začína plynúť nanovo.
 
 ### Článok 13 — Porovnávanie údajov
 
