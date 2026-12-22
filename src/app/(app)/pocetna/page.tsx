@@ -15,7 +15,8 @@ import { jeAdmin } from "@/lib/dozvole";
 import { usloviSobeOdraslih } from "@/lib/protokol/pricaonica";
 import { klaseDugmeta } from "@/components/ui/Dugme";
 import TvojaTriKoraka from "@/components/pocetna/TvojaTriKoraka";
-import { stanjePozvanog } from "@/lib/protokol/pozivnica";
+import { brojStiglih, stanjePozvanog } from "@/lib/protokol/pozivnica";
+import KarticaPozovi from "@/components/pozivnica/KarticaPozovi";
 import { IZNOS as IZNOS_PRVOG_OGLASA } from "@/lib/doprinos-pravila";
 
 // Naslov kartice pregledača (iza „ — KOLO" iz korenskog šablona); tekst iz prevoda.
@@ -75,9 +76,7 @@ export default async function PocetnaPage() {
   const tPocetna = await getTranslations("pocetna");
   // Pozivnica (459, 463): kandidat vidi koga čeka, a ko je u Kolu koliko ih je stiglo.
   const pozivnicaPozvanog = jeKorisnik ? await stanjePozvanog(session.user.id) : null;
-  const stigliPrekoPozivnice = jeKorisnik
-    ? 0
-    : await prisma.pozivnica.count({ where: { pozivalacId: session.user.id, poznajemoSeAt: { not: null } } });
+  const stigliPrekoPozivnice = jeKorisnik ? 0 : await brojStiglih(session.user.id);
 
   // Brojke zajednice (korisnici, oglasi, razmene, ukupno POEN-a) više nisu na
   // Početnoj — ostaju na /sistem (odluka vlasnika 02.11.2026).
@@ -164,9 +163,14 @@ export default async function PocetnaPage() {
               </Link>
             </Kartica>
             <CekaNaTebe pozivnica={stigliPrekoPozivnice} />
+            <KarticaPozovi />
           </div>
         ) : jePotvrdjen ? (
-          <CekaNaTebe spisak={naSpisku} pozivnica={stigliPrekoPozivnice} />
+          // Prvo ono što čeka (bez ičega se ne crta), pa pozivnica.
+          <div className="space-y-4">
+            <CekaNaTebe spisak={naSpisku} pozivnica={stigliPrekoPozivnice} />
+            <KarticaPozovi />
+          </div>
         ) : null
       }
     />

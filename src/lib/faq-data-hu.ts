@@ -109,7 +109,7 @@ A Kolo-vendéget később egy Kolo-tag erősíti meg, aki személyesen ismeri. A
       {
         id: 125,
         pitanje: `Hogyan küldhetek valakinek meghívót?`,
-        odgovor: `Meghívót bárki küldhet, aki a Kolóban van. Az Ismeretségek oldalon nyomd meg a „Meghívó küldése” gombot, és küldd el úgy, ahogy egyébként is tartjátok a kapcsolatot: Viberen, üzenetben, e-mailben. Amikor az illető fiókot nyit, és megjelöli, hogy ismer téged, megjelenik az Ismeretségek oldaladon, és akkor bevezetheted a Kolóba. Csak olyan embereknek küldd el, akiket személyesen ismersz, mert mindenkiért, akit bevezetsz, te felelsz.`,
+        odgovor: `Meghívót bárki küldhet, aki a Kolóban van. A menüben vagy a Főoldalon nyomd meg a „Meghívás a Kolóba” gombot, és küldd el a meghívót úgy, ahogy egyébként is tartjátok a kapcsolatot: Viberen, üzenetben, e-mailben. Amikor az illető fiókot nyit, és megjelöli, hogy ismer téged, megjelenik az Ismeretségek oldaladon, és akkor bevezetheted a Kolóba. Csak olyan embereknek küldd el, akiket személyesen ismersz, mert mindenkiért, akit bevezetsz, te felelsz.`,
       },
       {
         id: 126,

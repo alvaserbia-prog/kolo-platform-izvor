@@ -98,7 +98,7 @@ Hosťa Kola neskôr potvrdí člen Kola, ktorý ho osobne pozná. Člen Kola na 
       {
         id: 125,
         pitanje: `Ako niekomu pošlem pozvánku?`,
-        odgovor: `Pozvánku posiela každý, kto je v Kole. Na stránke Známosti stlač „Poslať pozvánku“ a pošli ju tak, ako sa inak ozývate: cez Viber, správou, e-mailom. Keď si tá osoba otvorí účet a označí, že ťa pozná, objaví sa na tvojej stránke Známosti a ty ju potom uvedieš do Kola. Posielaj ju iba ľuďom, ktorých osobne poznáš, pretože za každého, koho uvedieš, zodpovedáš ty.`,
+        odgovor: `Pozvánku posiela každý, kto je v Kole. V menu alebo na stránke Úvod stlač „Pozvať do Kola“ a pošli pozvánku tak, ako sa inak ozývate: cez Viber, správou, e-mailom. Keď si tá osoba otvorí účet a označí, že ťa pozná, objaví sa na tvojej stránke Známosti a ty ju potom uvedieš do Kola. Posielaj ju iba ľuďom, ktorých osobne poznáš, pretože za každého, koho uvedieš, zodpovedáš ty.`,
       },
       {
         id: 126,

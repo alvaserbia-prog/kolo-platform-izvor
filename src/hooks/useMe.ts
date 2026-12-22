@@ -46,6 +46,10 @@ export interface MeData {
   imaFirmu?: boolean;
   /** Država po mestu sa naloga (čl. 53 st. 5): RS, BA ili OSTALE. */
   drzava?: Drzava;
+  /** Lični kod linka pozivnice; `null` ko nije u Kolu. */
+  kodPozivnice?: string | null;
+  /** Koliko ih je stiglo preko pozivnice i čeka (broj uz Poznanstva). */
+  stigloPozivnicom?: number;
 }
 
 export const ME_KEY = ["me"] as const;

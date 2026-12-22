@@ -197,6 +197,11 @@ export async function stigliPrekoPozivnice(pozivalacId: string): Promise<StigaoP
   }));
 }
 
+/** Koliko ih je stiglo preko pozivnice i čeka (broj uz Poznanstva i na Početnoj). */
+export async function brojStiglih(pozivalacId: string): Promise<number> {
+  return prisma.pozivnica.count({ where: { pozivalacId, poznajemoSeAt: { not: null } } });
+}
+
 /** Pozivalac kaže „Ne poznajem": pozvani silazi sa spiska, a njemu piše da pozivnica ne važi. */
 export async function pozivalacNePoznaje(pozivalacId: string, pozvaniId: string): Promise<void> {
   await prisma.$transaction(async (tx) => {

@@ -8,10 +8,14 @@ import { useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import JezikSvitcer from "@/components/JezikSvitcer";
 import { useMe } from "@/hooks/useMe";
+import { usePozovi } from "@/hooks/usePozovi";
 import { STRANICE_DELA } from "@/lib/drzava-pravila";
 
 /** „Korisnici" u Zajednici (123): sopstvena strana sa spiskom (odluka vlasnika 21.12.2026). */
 const HREF_KORISNICI = "/korisnici";
+
+/** „Pozovi u Kolo" nije strana: dodir otvara deljenje (odluka vlasnika 22.12.2026). */
+const HREF_POZOVI = "#pozovi";
 
 interface DnevniBrojevi {
   pocetna: number;
@@ -93,6 +97,9 @@ function NavIkona({ href, mali }: { href: string; mali?: boolean }) {
       return <svg {...p}><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92Z" /></svg>;
     case HREF_KORISNICI:
       return <svg {...p}><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><path d="M22 21v-2a4 4 0 0 0-3-3.87" /><path d="M16 3.13a4 4 0 0 1 0 7.75" /></svg>;
+    // Pozovi u Kolo — čovek sa plusom.
+    case HREF_POZOVI:
+      return <svg {...p}><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><path d="M19 8v6" /><path d="M22 11h-6" /></svg>;
     case "/verifikacija":
       return <svg {...p}><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z" /><path d="m9 12 2 2 4-4" /></svg>;
     case "/zrno":
@@ -161,6 +168,22 @@ function IkonaGrupe({ vrsta }: { vrsta: "zajednica" | "zajednicko_dobro" }) {
 }
 
 type Stavka = { href: string; label: string };
+
+/** Stavka menija koja radi na mestu, u istom izgledu kao `NavLink`. */
+function NavRadnja({ href, label, onClick }: { href: string; label: string; onClick: () => void }) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      className="group flex w-full items-center gap-2.5 px-3 py-2 rounded-kontrola text-left text-base font-medium text-white/75 transition-all duration-150 hover:bg-white/10 hover:text-white"
+    >
+      <span className="shrink-0 opacity-70 transition-opacity group-hover:opacity-100">
+        <NavIkona href={href} />
+      </span>
+      <span className="min-w-0 flex-1 leading-snug">{label}</span>
+    </button>
+  );
+}
 
 // Padajuća grupa — red sa strelicom otvara i zatvara stavke. Sama je otvorena
 // kad je tekuća ruta jedna od njenih stavki; zatvorena nosi zbirni badge.
@@ -251,6 +274,8 @@ function SidebarContent({
   }, [pathname]);
   const t = useTranslations("nav");
   const { data: me } = useMe();
+  const tPozivnica = useTranslations("pozivnica");
+  const { kod: kodPozivnice, pozovi, obavestenje } = usePozovi();
 
   const badge: Record<string, number> = dnevniBrojevi ? {
     "/pocetna": dnevniBrojevi.pocetna,
@@ -261,6 +286,10 @@ function SidebarContent({
   // Nadzor je blok na strani Poznanstva (136), pa broj predmeta stoji uz tu stavku.
   if (jeNadzornik && brojZaNadzor && brojZaNadzor > 0) {
     badge["/verifikacija"] = (badge["/verifikacija"] ?? 0) + brojZaNadzor;
+  }
+  // Stigli preko pozivnice čekaju na Poznanstvima, pa broj stoji uz tu stavku.
+  if (me?.stigloPozivnicom) {
+    badge["/verifikacija"] = (badge["/verifikacija"] ?? 0) + me.stigloPozivnicom;
   }
   // Crveni krug — zakasneli pozivi sa spiska (Potvrde za člana Kola, Admin za admina).
   const hitno: Record<string, number> = {
@@ -289,6 +318,8 @@ function SidebarContent({
         { links: [
           { href: "/pijaca", label: t("pijaca") },
           { href: "/novcanik", label: t("novcanik") },
+          // Ima ga samo ko je u Kolu (tada postoji kod).
+          ...(kodPozivnice ? [{ href: HREF_POZOVI, label: tPozivnica("dugme_posalji") }] : []),
         ] },
         { label: t("grupa_zajednica"), padajuca: "zajednica", links: [
           ...(korisnik ? [] : [{ href: HREF_KORISNICI, label: t("korisnici") }]),
@@ -344,17 +375,33 @@ function SidebarContent({
               </p>
             )}
             <div className="space-y-0.5">
-              {grupa.links.map(({ href, label }) => (
-                <NavLink
-                  key={href}
-                  href={href}
-                  label={label}
-                  broj={badge[href] ?? 0}
-                  hitno={hitno[href] ?? 0}
-                  aktivan={jeAktivan(pathname, href)}
-                  onClick={onLinkClick}
-                />
-              ))}
+              {grupa.links.map(({ href, label }) =>
+                href === HREF_POZOVI ? (
+                  <NavRadnja
+                    key={href}
+                    href={href}
+                    label={label}
+                    // Meni na telefonu se zatvara samo kad je poruka stvarno podeljena;
+                    // posle kopiranja ostaje otvoren, da se obaveštenje vidi.
+                    onClick={() => void pozovi().then((i) => i === "podeljeno" && onLinkClick?.())}
+                  />
+                ) : (
+                  <NavLink
+                    key={href}
+                    href={href}
+                    label={label}
+                    broj={badge[href] ?? 0}
+                    hitno={hitno[href] ?? 0}
+                    aktivan={jeAktivan(pathname, href)}
+                    onClick={onLinkClick}
+                  />
+                ),
+              )}
+              {obavestenje && grupa.links.some((l) => l.href === HREF_POZOVI) && (
+                <p role="status" className="max-w-[14rem] px-3 py-1 text-sm leading-snug text-kolo-gold-400">
+                  {obavestenje.tekst}
+                </p>
+              )}
             </div>
             </>)}
           </div>

@@ -8,6 +8,7 @@ import { pristanakStatus } from "@/lib/politika";
 import { prevedi, type Parametri } from "@/lib/prevod-servera";
 import { getLocale } from "next-intl/server";
 import { drzavaMesta, zatvoreniDelovi } from "@/lib/drzava-pravila";
+import { brojStiglih, mojKodPozivnice } from "@/lib/protokol/pozivnica";
 
 /**
  * GET /api/me — KONSOLIDOVAN endpoint za ceo „chrome" (Header + Sidebar).
@@ -88,7 +89,14 @@ export async function GET() {
     (await prisma.timVolonter.count({ where: { userId: meId, status: { not: "PRESTAO" } } })) > 0 ||
     (await prisma.timPrijava.count({ where: { userId: meId } })) > 0;
 
+  // Pozivnica: kod stiže unapred, jer deljenje na telefonu radi samo neposredno posle
+  // dodira (`usePozovi`). Ko nije u Kolu nema kod; status se čita iz baze, ne iz sesije.
+  const kodPozivnice = await mojKodPozivnice(meId);
+  const stigloPozivnicom = kodPozivnice ? await brojStiglih(meId) : 0;
+
   return NextResponse.json({
+    kodPozivnice,
+    stigloPozivnicom,
     balance: wallet?.balance ?? 0,
     avatar: user?.avatar ?? null,
     neprocitanoPoruke,

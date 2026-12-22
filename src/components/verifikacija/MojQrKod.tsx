@@ -10,6 +10,9 @@ import Dugme from "@/components/ui/Dugme";
 import Obavestenje from "@/components/ui/Obavestenje";
 import Kartica from "@/components/ui/Kartica";
 import NaslovSekcije from "@/components/ui/NaslovSekcije";
+import { useQueryClient } from "@tanstack/react-query";
+import { ME_KEY } from "@/hooks/useMe";
+import { usePozovi } from "@/hooks/usePozovi";
 
 // qrcode.react (deljen chunk sa html5-qrcode, ~361KB) — lenjo: QR se crta tek kad
 // korisnik generiše kod, pa ne ulazi u početni bundle verifikacije.
@@ -61,6 +64,8 @@ export default function MojQrKod({
   const t = useTranslations("verifikacija");
   const tp = useTranslations("pozivnica");
   const router = useRouter();
+  const qc = useQueryClient();
+  const { kod: kodPozivnice, pozovi, obavestenje: obavestenjePozivnice } = usePozovi();
   // `update()` forsira refetch JWT-a iz baze (auth.ts preskače 5-min interval na
   // "update" trigger) — bez ovoga bi tek verifikovan korisnik do 5 min i dalje
   // bio "neverifikovan" (nema postavljanja oglasa) dok se ne izloguje/uloguje.
@@ -144,6 +149,8 @@ export default function MojQrKod({
           // pročita. Kartica stoji dok je čovek ne zatvori (odluka vlasnika,
           // 24.10.2026) — gostu Kola nosi rečenice koje akt traži na ekranu.
           osveziRef.current = osveziSesiju().catch(() => {});
+          // Tek upisani u Kolo dobija svoj kod pozivnice — da dugme na kartici radi odmah.
+          void qc.invalidateQueries({ queryKey: ME_KEY });
         }
       } catch {
         // ignoriši mrežne greške u pollingu
@@ -152,7 +159,7 @@ export default function MojQrKod({
     return () => {
       if (pollerRef.current) clearInterval(pollerRef.current);
     };
-  }, [token, obavestenje, router, osveziSesiju]);
+  }, [token, obavestenje, router, osveziSesiju, qc]);
 
   const istekao = preostalo === 0 && token !== null && !obavestenje;
   const formatBroj = token
@@ -173,16 +180,16 @@ export default function MojQrKod({
         }
         // Pozivnica (460): i ko je upravo ušao u Kolo može da pozove poznanika.
         dodatak={
-          <Dugme
-            velicina="lg"
-            varijanta="sekundarno"
-            onClick={async () => {
-              if (osveziRef.current) await osveziRef.current;
-              router.push("/verifikacija#pozivnica");
-            }}
-          >
-            {tp("dugme_posalji")}
-          </Dugme>
+          <>
+            <Dugme velicina="lg" varijanta="sekundarno" disabled={!kodPozivnice} onClick={() => void pozovi()}>
+              {tp("dugme_posalji")}
+            </Dugme>
+            {obavestenjePozivnice && (
+              <Obavestenje vrsta={obavestenjePozivnice.vrsta} className="mt-3">
+                {obavestenjePozivnice.tekst}
+              </Obavestenje>
+            )}
+          </>
         }
         dugmeTekst={t("qr_uspeh_dugme")}
         onDugme={async () => {

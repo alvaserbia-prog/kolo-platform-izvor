@@ -26,9 +26,17 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { kod } = await params;
   const t = await getTranslations("pozivnica");
   const pozivalac = await pozivalacPoKodu(kod);
-  const naslov = t("pregled_naslov");
-  const opis = pozivalac ? t("pregled_opis", { pseudonim: pozivalac.pseudonim }) : t("ulaz_ne_vazi");
-  return { title: naslov, description: opis, openGraph: { title: naslov, description: opis } };
+  const naslov = pozivalac ? t("pregled_poziv", { pseudonim: pozivalac.pseudonim }) : t("pregled_naslov");
+  const opis = pozivalac ? t("pregled_opis") : t("ulaz_ne_vazi");
+  // Sopstveni `openGraph` poništava sliku iz korena, pa se navodi i ovde — bez nje
+  // link u Viberu stiže bez slike.
+  const slike = [{ url: "/opengraph-image", width: 1200, height: 630 }];
+  return {
+    title: naslov,
+    description: opis,
+    openGraph: { title: naslov, description: opis, images: slike },
+    twitter: { card: "summary_large_image", title: naslov, description: opis, images: slike },
+  };
 }
 
 export default async function PozivnicaPage({ params }: Props) {
@@ -54,12 +62,12 @@ export default async function PozivnicaPage({ params }: Props) {
     }
   }
   const tekst = ishod === "SOPSTVENA" ? t("sopstvena") : ishod === "VEC_U_KOLU" ? t("vec_u_kolu") : t("ulaz_ne_vazi");
-  const link = ishod === "SOPSTVENA" ? { href: "/verifikacija#pozivnica", tekst: t("otvori_poznanstva") } : { href: "/pocetna", tekst: t("na_pocetnu") };
   return (
     <div className="w-full max-w-xl">
       <Kartica padding="lg">
         <p className="text-sm text-kolo-text">{tekst}</p>
-        <Link href={link.href} className={`${klaseDugmeta()} mt-4`}>{link.tekst}</Link>
+        {/* I onome ko otvori svoj link: na Početnoj je dugme „Pozovi u Kolo". */}
+        <Link href="/pocetna" className={`${klaseDugmeta()} mt-4`}>{t("na_pocetnu")}</Link>
       </Kartica>
     </div>
   );

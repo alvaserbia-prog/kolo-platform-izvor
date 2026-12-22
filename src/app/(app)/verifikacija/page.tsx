@@ -53,7 +53,7 @@ import NaslovSekcije from "@/components/ui/NaslovSekcije";
 import Stranica from "@/components/ui/Stranica";
 import KrugoviKola, { type Dugme, type KodKruga, type Krug } from "@/components/verifikacija/KrugoviKola";
 import { mojKodPozivnice, stanjePozvanog } from "@/lib/protokol/pozivnica";
-import PozivnicaBlok from "@/components/pozivnica/PozivnicaBlok";
+import PozivnicaQr from "@/components/pozivnica/PozivnicaQr";
 import StigliPrekoPozivnice from "@/components/pozivnica/StigliPrekoPozivnice";
 import PozivnicaStanjePozvanog from "@/components/pozivnica/PozivnicaStanjePozvanog";
 
@@ -331,9 +331,9 @@ export default async function VerifikacijaPage() {
           {potvrdjen && <SpisakRazmena />}
           {potvrdjen && <SpisakPovezanih />}
 
-          {/* Pozivnica (453, 456): ko je stigao preko pozivnice, pa link, iznad „Poznajemo se". */}
+          {/* Pozivnica (456): ko je stigao preko nje, iznad „Poznajemo se". Poziva se iz
+              menija i sa Početne; ovde je samo QR (odluka vlasnika 22.12.2026). */}
           {mozeDaVerifikuje && <StigliPrekoPozivnice uvodjenje={bezPotvrde} />}
-          {kodPozivnice && <PozivnicaBlok kod={kodPozivnice} />}
 
           {mozeDaVerifikuje && (
             <VerifikujNekoga
@@ -342,6 +342,8 @@ export default async function VerifikacijaPage() {
               rezim={bezPotvrde ? "UVODJENJE" : "POTVRDA"}
             />
           )}
+
+          {kodPozivnice && <PozivnicaQr kod={kodPozivnice} />}
 
           {/* Zabeležene potvrde stoje LEVO, ispod koda i potvrđivanja, a pored lanca
               potvrda (odluka vlasnika, 20.10.2026). */}

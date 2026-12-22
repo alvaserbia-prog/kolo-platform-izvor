@@ -98,7 +98,7 @@ Gosta Kola kasnije potvrđuje član Kola koji ga osobno poznaje. Član Kola, za 
       {
         id: 125,
         pitanje: `Kako nekome poslati pozivnicu?`,
-        odgovor: `Pozivnicu šalje svatko tko je u Kolu. Na stranici Poznanstva pritisni „Pošalji pozivnicu“ i pošalji je onako kako se inače čujete: Viberom, porukom, e-mailom. Kad ta osoba otvori račun i označi da te poznaje, pojavit će se na tvojoj stranici Poznanstva, a ti je tada uvodiš u Kolo. Šalji je samo ljudima koje osobno poznaješ, jer za svakoga koga uvedeš odgovaraš ti.`,
+        odgovor: `Pozivnicu šalje svatko tko je u Kolu. U izborniku ili na Početnoj pritisni „Pozovi u Kolo“ i pošalji pozivnicu onako kako se inače čujete: Viberom, porukom, e-mailom. Kad ta osoba otvori račun i označi da te poznaje, pojavit će se na tvojoj stranici Poznanstva, a ti je tada uvodiš u Kolo. Šalji je samo ljudima koje osobno poznaješ, jer za svakoga koga uvedeš odgovaraš ti.`,
       },
       {
         id: 126,

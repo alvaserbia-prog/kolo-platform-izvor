@@ -98,7 +98,7 @@ A Kolo guest is later confirmed by a Kolo member who knows them personally. Unli
       {
         id: 125,
         pitanje: `How do I send someone an invitation?`,
-        odgovor: `Anyone in the Kolo can send an invitation. On the Acquaintances page press “Send invitation” and send it the way you usually keep in touch: by Viber, text message or email. When that person opens an account and marks that they know you, they will appear on your Acquaintances page, and you then bring them into the Kolo. Send it only to people you know personally, because you answer for everyone you bring in.`,
+        odgovor: `Anyone in the Kolo can send an invitation. In the menu or on the Home page press “Invite to the Kolo” and send the invitation the way you usually keep in touch: by Viber, text message or email. When that person opens an account and marks that they know you, they will appear on your Acquaintances page, and you then bring them into the Kolo. Send it only to people you know personally, because you answer for everyone you bring in.`,
       },
       {
         id: 126,
