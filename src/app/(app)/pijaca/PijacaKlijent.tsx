@@ -26,7 +26,7 @@ import Pecat from "@/components/ui/Pecat";
 import Ucitavanje from "@/components/ui/Ucitavanje";
 import PraznoStanje from "@/components/ui/PraznoStanje";
 import { BLIZU_KM, kategorijaVaucera, mestaVaucera, type VaucerZaFilter } from "@/lib/vaucer-filter-pravila";
-import type { Drzava } from "@/lib/drzava-pravila";
+import { DRZAVE_U_FILTERU, NAZIV_DRZAVE, drzavaMesta, type Drzava } from "@/lib/drzava-pravila";
 
 // Treći tab; kod se učitava tek kad se otvori.
 const VauceriKlijent = dynamic(() => import("@/app/(app)/vauceri/VauceriKlijent"), {
@@ -109,13 +109,15 @@ export default function PijacaKlijent({
   const [imaJos, setImaJos] = useState(imaJosNaPocetku);
   const [ucitavaJos, setUcitavaJos] = useState(false);
   const [greskaJos, setGreskaJos] = useState(false);
+  // Nastavak se traži od poslednjeg oglasa sa STRANE, ne od poslednjeg na spisku:
+  // pretraga i filter države dopisuju i starije oglase.
+  const [kursor, setKursor] = useState(prvaStrana[prvaStrana.length - 1]?.id ?? null);
   const pokaziJos = useCallback(async () => {
-    const poslednji = listings[listings.length - 1];
-    if (!poslednji || ucitavaJos) return;
+    if (!kursor || ucitavaJos) return;
     setUcitavaJos(true);
     setGreskaJos(false);
     try {
-      const upit = new URLSearchParams({ posle: poslednji.id });
+      const upit = new URLSearchParams({ posle: kursor });
       if (gazdinstvoId) upit.set("gazdinstvo", gazdinstvoId);
       if (oglasivacId) upit.set("oglasivac", oglasivacId);
       const res = await fetch(`/api/pijaca/jos?${upit}`);
@@ -130,23 +132,26 @@ export default function PijacaKlijent({
         return [...pre, ...data.oglasi.filter((l) => !vec.has(l.id))];
       });
       setImaJos(data.imaJos);
+      setKursor(data.oglasi[data.oglasi.length - 1]?.id ?? kursor);
     } catch {
       setGreskaJos(true);
     } finally {
       setUcitavaJos(false);
     }
-  }, [listings, ucitavaJos, gazdinstvoId, oglasivacId, router]);
+  }, [kursor, ucitavaJos, gazdinstvoId, oglasivacId, router]);
   // Pretraga među svim oglasima (186): dok nisu učitane sve strane, server traži i u
   // ostalima, a nađeni oglasi se dopisuju na spisak (isti upit, `ucitajOglasePijace`).
   const trazeno = useRef(new Set<string>());
   const [trazi, setTrazi] = useState(false);
-  const pretragaNaServeru = useCallback(async (q: string) => {
-    const kljuc = q.toLowerCase();
+  // Države čiji su oglasi stigli sa servera (ili upit nije uspeo).
+  const [stigleDrzave, setStigleDrzave] = useState<string[]>([]);
+  const traziNaServeru = useCallback(async (parametar: "q" | "drzava", vrednost: string) => {
+    const kljuc = `${parametar}:${vrednost.toLowerCase()}`;
     if (trazeno.current.has(kljuc)) return;
     trazeno.current.add(kljuc);
     setTrazi(true);
     try {
-      const upit = new URLSearchParams({ q });
+      const upit = new URLSearchParams({ [parametar]: vrednost });
       if (gazdinstvoId) upit.set("gazdinstvo", gazdinstvoId);
       if (oglasivacId) upit.set("oglasivac", oglasivacId);
       const res = await fetch(`/api/pijaca/jos?${upit}`);
@@ -160,6 +165,7 @@ export default function PijacaKlijent({
       trazeno.current.delete(kljuc);
     } finally {
       setTrazi(false);
+      if (parametar === "drzava") setStigleDrzave((pre) => [...pre, vrednost]);
     }
   }, [gazdinstvoId, oglasivacId]);
 
@@ -183,9 +189,9 @@ export default function PijacaKlijent({
   useEffect(() => {
     const q = (pretraga ?? "").trim();
     if (jeVauceri || !imaJos || q.length < 2) return;
-    const tajmer = setTimeout(() => void pretragaNaServeru(q), 350);
+    const tajmer = setTimeout(() => void traziNaServeru("q", q), 350);
     return () => clearTimeout(tajmer);
-  }, [pretraga, imaJos, pretragaNaServeru, jeVauceri]);
+  }, [pretraga, imaJos, traziNaServeru, jeVauceri]);
   const [sort, setSort] = useStanjeUAdresi("sort", "novo");
   const [minCena, setMinCena] = useStanjeUAdresi("od");
   const [maxCena, setMaxCena] = useStanjeUAdresi("do");
@@ -217,6 +223,15 @@ export default function PijacaKlijent({
   // Otvoren je odmah samo kad URL već nosi izabrane kategorije (?kat=).
   const [showKategorije, setShowKategorije] = useState(initialKat.length > 0);
   const [kontaktLoadingId, setKontaktLoadingId] = useState<string | null>(null);
+  // Filter države, pored mesta. Dok nisu učitane sve strane, oglase države daje server.
+  const [drzavaIzAdrese, setDrzava] = useStanjeUAdresi("drzava");
+  const drzava = DRZAVE_U_FILTERU.find((d) => d === drzavaIzAdrese) ?? null;
+  const [showDrzava, setShowDrzava] = useState(false);
+  useEffect(() => {
+    if (jeVauceri || !imaJos || !drzava) return;
+    void traziNaServeru("drzava", drzava);
+  }, [drzava, imaJos, traziNaServeru, jeVauceri]);
+  const cekaDrzavu = imaJos && !!drzava && !stigleDrzave.includes(drzava);
   // „Samo DOMAĆE" — oglasi odobrenih članova gazdinstava (oznaka se izvodi, `jeDomace`).
   const [samoDomace, setSamoDomace] = useState(false);
   // Na telefonu su filteri iza dugmeta „Filteri (n)", pretraga ostaje vidljiva.
@@ -325,6 +340,7 @@ export default function PijacaKlijent({
         // Multi-select lokacije, OR logika: prazan izbor = sve lokacije.
         // Izabran „Beograd” obuhvata svako beogradsko mesto (`mestoUIzboru`).
         if (lokacijeIzabrane.length > 0 && !mestaOglasa(l).some((m) => mestoUIzboru(m, lokacijeIzabrane))) return false;
+        if (drzava && !mestaOglasa(l).some((m) => drzavaMesta(m) === drzava)) return false;
         if (samoDomace && !l.domace) return false;
         return true;
       })
@@ -334,7 +350,7 @@ export default function PijacaKlijent({
         if (!jePotraznja && sort === "skupo") return (b.price ?? -Infinity) - (a.price ?? -Infinity);
         return new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime();
       });
-  }, [listings, jePotraznja, selektovaneKat, pretraga, sort, minCena, maxCena, lokacijeIzabrane, samoDomace]);
+  }, [listings, jePotraznja, selektovaneKat, pretraga, sort, minCena, maxCena, lokacijeIzabrane, samoDomace, drzava]);
 
   // Razmenu članovi dogovaraju međusobno (obligaciono pravo); Protokol ne posreduje.
   // Pijaca samo povezuje kupca i prodavca.
@@ -354,10 +370,10 @@ export default function PijacaKlijent({
   );
 
   // Pretraga je već pitala server, pa prazan spisak znači da takvog oglasa nema.
-  const pretragaSaServera = (pretraga ?? "").trim().length >= 2;
+  const pretragaSaServera = (pretraga ?? "").trim().length >= 2 || !!drzava;
 
   const brojAktivnihFiltera =
-    ((jeVauceri ? blizu : samoDomace) ? 1 : 0) + (lokacijeIzabrane.length > 0 ? 1 : 0) + (minCena || maxCena ? 1 : 0) + (sort !== "novo" ? 1 : 0);
+    ((jeVauceri ? blizu : samoDomace) ? 1 : 0) + (!jeVauceri && drzava ? 1 : 0) + (lokacijeIzabrane.length > 0 ? 1 : 0) + (minCena || maxCena ? 1 : 0) + (sort !== "novo" ? 1 : 0);
 
   return (
     <div className="space-y-5 pb-24 md:pb-0">
@@ -491,6 +507,36 @@ export default function PijacaKlijent({
                 {t("samo_domace")}
               </Filter>
             )}
+            {/* Država — jedan izbor. Vaučeri su zasad samo u Srbiji, pa ga na tom tabu nema. */}
+            {!jeVauceri && (
+              <div className="relative">
+                <button
+                  type="button"
+                  onClick={() => setShowDrzava((v) => !v)}
+                  aria-expanded={showDrzava}
+                  className={klaseFiltera(!!drzava)}
+                >
+                  {drzava ? NAZIV_DRZAVE[drzava] : t("drzava_sve")}
+                </button>
+                {showDrzava && (
+                  <div className="absolute z-20 left-0 mt-1 min-w-[12rem] bg-kolo-surface rounded-kontrola border border-kolo-border shadow-lg p-1">
+                    {([null, ...DRZAVE_U_FILTERU] as const).map((d) => (
+                      <button
+                        key={d ?? "sve"}
+                        type="button"
+                        onClick={() => { setDrzava(d ?? ""); setShowDrzava(false); }}
+                        className={`block w-full min-h-10 text-left px-3 py-1.5 rounded-kontrola text-sm transition-colors ${
+                          drzava === d ? "bg-kolo-green-100 text-kolo-green-900 font-medium" : "text-kolo-text hover:bg-kolo-bg"
+                        }`}
+                      >
+                        {d ? NAZIV_DRZAVE[d] : t("drzava_sve")}
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </div>
+            )}
+
             {/* Lokacija — dropdown sa multi-select listom lokacija iz oglasa.
                 Podrazumevano „Sve lokacije" (prazan izbor = bez filtriranja). */}
             <div className="relative">
@@ -631,7 +677,7 @@ export default function PijacaKlijent({
         />
       ) : (<>
       {/* Lista oglasa */}
-      {filtrirani.length === 0 && trazi ? (
+      {filtrirani.length === 0 && (trazi || cekaDrzavu) ? (
         <Ucitavanje className="py-12 text-center" />
       ) : filtrirani.length === 0 ? (
         <div className={klaseKartice({ padding: "md" })}>

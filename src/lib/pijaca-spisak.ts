@@ -2,6 +2,8 @@ import { prisma } from "@/lib/prisma";
 import type { Prisma } from "@/generated/prisma/client";
 import { GAZDINSTVO_ZA_OZNAKU, jeDomace } from "@/lib/protokol/gazdinstvo";
 import { razresiKorisnikaIzAdrese } from "@/lib/pseudonim";
+import { drzavaMesta, type Drzava } from "@/lib/drzava-pravila";
+import { mestaOglasa } from "@/lib/mesta-pravila";
 
 /** Koliko oglasa Pijaca učitava odjednom; ostali stižu na „Pokaži još". */
 export const OGLASA_PO_STRANI = 60;
@@ -21,6 +23,7 @@ export async function ucitajOglasePijace({
   oglasivacId = null,
   posleId = null,
   pretraga = null,
+  drzava = null,
 }: {
   /** Već provereno odobreno gazdinstvo (`odobrenoGazdinstvo`), ili `null`. */
   gazdinstvoId?: string | null;
@@ -33,6 +36,8 @@ export async function ucitajOglasePijace({
    * pretraga na ekranu gledala samo učitane strane, pa stariji oglas ne bi bio nađen.
    */
   pretraga?: string | null;
+  /** Filter države, među SVIM oglasima: učitane strane ne moraju da sadrže nijedan. */
+  drzava?: Drzava | null;
 }) {
   const osnov: Prisma.MarketplaceListingWhereInput = gazdinstvoId
     ? {
@@ -44,7 +49,7 @@ export async function ucitajOglasePijace({
       ? { status: "ACTIVE", sellerId: oglasivacId }
       : { status: "ACTIVE" };
   const q = pretraga?.trim().slice(0, 100) || null;
-  const uslov: Prisma.MarketplaceListingWhereInput = q
+  let uslov: Prisma.MarketplaceListingWhereInput = q
     ? {
         AND: [
           osnov,
@@ -58,6 +63,17 @@ export async function ucitajOglasePijace({
         ],
       }
     : osnov;
+
+  // Država se čita iz naziva mesta (`drzavaMesta`), i to iz svih mesta oglasa, pa se
+  // bira u kodu: baza ne ume da traži deo teksta unutar niza `dodatnaMesta`.
+  if (drzava) {
+    const mesta = await prisma.marketplaceListing.findMany({
+      where: uslov,
+      select: { id: true, location: true, dodatnaMesta: true },
+    });
+    const izDrzave = mesta.filter((l) => mestaOglasa(l).some((m) => drzavaMesta(m) === drzava)).map((l) => l.id);
+    uslov = { AND: [uslov, { id: { in: izDrzave } }] };
+  }
 
   const redovi = await prisma.marketplaceListing.findMany({
     where: uslov,
@@ -101,7 +117,7 @@ export async function ucitajOglasePijace({
   // Tačan broj oglasa na karticama „Ponude" i „Potražnja" (13.12.2026: broj učitanih
   // sa „+" nije govorio koliko oglasa ima). Broji se istim uslovom kao spisak, pa
   // filteri važe i za broj; računa se samo uz prvu stranu.
-  const ukupno = posleId || q
+  const ukupno = posleId || q || drzava
     ? null
     : await Promise.all([
         prisma.marketplaceListing.count({ where: uslov }),

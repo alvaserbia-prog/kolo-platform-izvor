@@ -75,6 +75,9 @@ export const NAZIV_DRZAVE: Record<Drzava, string> = {
   OSTALE: "druga država",
 };
 
+/** Države koje Pijaca nudi u filteru države (odluka vlasnika 22.12.2026). */
+export const DRZAVE_U_FILTERU = ["RS", "BA"] as const;
+
 /** Međunarodni pozivni broj — za čitanje broja telefona upisanog u domaćem obliku. */
 export const POZIVNI_BROJ: Partial<Record<Drzava, string>> = { RS: "381", BA: "387", ME: "382" };
 
