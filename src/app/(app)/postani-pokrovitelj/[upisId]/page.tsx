@@ -4,6 +4,7 @@ import { authOptions } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { upisNaListiZabrane, upisSpremanZaPrijavu, smePrijavuDobaraBezUcesca } from "@/lib/protokol/upis-pokrovitelja";
 import { statusZatvaraPokroviteljstvo } from "@/lib/pokroviteljstvo-dobrima-pravila";
+import { drzavaDavaoca } from "@/lib/drzava-davaoca-pravila";
 import UpisProfil from "./UpisProfil";
 
 export const metadata = { title: "Pokrovitelj — KOLO" };
@@ -36,6 +37,7 @@ export default async function UpisPokroviteljaPage({ params }: { params: Promise
   const kod = (vrsta: "NOVAC" | "DOBRA" | "PARTNERSTVO") =>
     u.status !== "ODOBREN" ? "NIJE_ODOBREN"
       : statusZatvaraPokroviteljstvo(u.statusURegistru) ? "STATUS_REGISTRA"
+      : vrsta !== "DOBRA" && drzavaDavaoca(u.drzava) !== "RS" ? "SAMO_DOBRA"
       : vrsta === "DOBRA" && naListiZabrane ? "ZABRANA"
       : vrsta !== "NOVAC" && !ucesnik && !smePrijavuDobaraBezUcesca(u) ? "NIJE_UCESNIK"
       : "NEPOTPUN";
@@ -45,6 +47,7 @@ export default async function UpisPokroviteljaPage({ params }: { params: Promise
       upis={{
         id: u.id,
         vrsta: u.vrsta,
+        drzava: drzavaDavaoca(u.drzava),
         status: u.status,
         naziv: u.naziv,
         logoUrl: u.logoUrl,

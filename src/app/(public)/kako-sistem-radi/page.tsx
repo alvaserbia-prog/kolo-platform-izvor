@@ -9,7 +9,7 @@ import { intlTag } from "@/lib/format";
 import { klaseDugmeta } from "@/components/ui/Dugme";
 import { IZNOS as IZNOS_PRVOG_OGLASA } from "@/lib/doprinos-pravila";
 import { POEN_VERIFIKOVANI } from "@/lib/protokol/dokaz-stvarnosti";
-import { IZNOS_PRVOG_CLANA, IZNOS_OSTALIH_CLANOVA, MAX_CLANOVA_SA_DOPRINOSOM } from "@/lib/gazdinstvo-pravila";
+import { IZNOS_DOMACA_HRANA, MIN_OGLASA_DOMACE_HRANE } from "@/lib/domaca-hrana-pravila";
 import { MINIMUM_POEN_ZA_UPIS_ZRNA, UKUPNO_ZRNA } from "@/lib/protokol/zrno";
 import { PRAG_FAZE_2_POEN } from "@/lib/protokol/faza-sistema";
 import {
@@ -90,7 +90,7 @@ export default async function PoenIZrnoPage() {
               stavke={[
                 t("tok2_oglas", { iznos: broj(IZNOS_PRVOG_OGLASA) }),
                 t("tok2_ulazak", { iznos: broj(POEN_VERIFIKOVANI) }),
-                t("tok2_gazdinstvo", { prvi: broj(IZNOS_PRVOG_CLANA), ostali: broj(IZNOS_OSTALIH_CLANOVA), max: MAX_CLANOVA_SA_DOPRINOSOM }),
+                t("tok2_domaca_hrana", { iznos: broj(IZNOS_DOMACA_HRANA), broj: MIN_OGLASA_DOMACE_HRANE }),
                 t("tok2_zadaci"),
                 t("tok2_donacija"),
                 t("tok2_pokroviteljstvo"),

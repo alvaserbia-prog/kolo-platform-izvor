@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import { sesija } from "@/lib/sesija";
-import { gazdinstvaZaMapu } from "@/lib/protokol/gazdinstvo";
+import { proizvodjaciZaMapu } from "@/lib/protokol/domaca-hrana";
 import { pokroviteljiZaMapu, mestaPredajeZaMapu } from "@/lib/protokol/upis-pokrovitelja";
 import { sastaviTacke } from "@/lib/mapa-pravila";
 import MapeKola from "@/components/MapeKola";
@@ -17,10 +17,10 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 /**
- * Mapa — jedna mapa gazdinstava i pokrovitelja (Pravilnik o gazdinstvima čl. 19;
+ * Mapa — jedna mapa proizvođača domaće hrane i pokrovitelja (Pravilnik čl. 39;
  * donacije čl. 26 st. 2), sa sopstvenim mestom u meniju odmah ispod Pijace i
- * Vaučera (odluka vlasnika 20.10.2026). Spisak gazdinstava i prijava ostaju na
- * `/gazdinstva`, koja mapu više ne ponavlja.
+ * Vaučera (odluka vlasnika 20.10.2026). Spisak proizvođača je na
+ * `/domaca-hrana`, koja mapu ne ponavlja.
  */
 export default async function MapaPage({ searchParams }: { searchParams: Promise<{ prikaz?: string }> }) {
   const session = await sesija();
@@ -35,9 +35,10 @@ export default async function MapaPage({ searchParams }: { searchParams: Promise
   // mestima predaje dok ima vaučere koji važe (donacije čl. 18 st. 4, set 5.1.2).
   // Mapa korisnika (odluka vlasnika 01.12.2026): samo zbir po mestu živih punoletnih
   // naloga, sabran na serveru — pregledaču ne ide nijedan red po licu.
-  const [gazdinstva, pokrovitelji, mestaPredaje, ljudi] = await Promise.all([
-    gazdinstvaZaMapu(), pokroviteljiZaMapu(), mestaPredajeZaMapu(),
+  const [pokrovitelji, mestaPredaje, ljudi, proizvodjaci] = await Promise.all([
+    pokroviteljiZaMapu(), mestaPredajeZaMapu(),
     prisma.user.findMany({ where: USLOV_CLANA_U_SPISKU, select: { location: true } }),
+    proizvodjaciZaMapu(),
   ]);
 
   return (
@@ -47,7 +48,7 @@ export default async function MapaPage({ searchParams }: { searchParams: Promise
           otvara firme i gazdinstva (veze sa strana Gazdinstva i Firme). */}
       <MapeKola
         mesta={mestaZaMapu(ljudi).mesta}
-        tacke={sastaviTacke(gazdinstva, [...pokrovitelji, ...mestaPredaje])}
+        tacke={sastaviTacke(proizvodjaci, [...pokrovitelji, ...mestaPredaje])}
         pocetni={prikaz === "firme" ? "GAZDINSTVA" : "KORISNICI"}
         filterFirmi
         prijavljen={!!session}
@@ -61,7 +62,7 @@ export default async function MapaPage({ searchParams }: { searchParams: Promise
       />
       <p className="text-xs text-kolo-muted">{tg("mapa_napomena")}</p>
       <p className="text-sm">
-        <Link href="/gazdinstva" className="font-medium text-kolo-green-700 hover:underline">
+        <Link href="/domaca-hrana" className="font-medium text-kolo-green-700 hover:underline">
           {t("link_gazdinstva")}
         </Link>
       </p>

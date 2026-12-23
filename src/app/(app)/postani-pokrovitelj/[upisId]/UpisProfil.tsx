@@ -6,6 +6,7 @@ import { useTranslations } from "next-intl";
 import LogotipPokrovitelja from "@/components/LogotipPokrovitelja";
 import ProveraVaucera from "@/components/pokroviteljstvo/ProveraVaucera";
 import type { OdnosPremaDavaocu } from "@/lib/pokroviteljstvo-dobrima-pravila";
+import type { DrzavaDavaoca } from "@/lib/drzava-davaoca-pravila";
 import NovcanaPrijava from "../NovcanaPrijava";
 import PrijavaDobra from "../PrijavaDobra";
 import PrijavaPartnerstva from "../PrijavaPartnerstva";
@@ -21,6 +22,7 @@ import Stranica from "@/components/ui/Stranica";
 export type UpisZaProfil = {
   id: string;
   vrsta: "FIRMA" | "GAZDINSTVO";
+  drzava: DrzavaDavaoca;
   status: "NA_PROVERI" | "ODOBREN" | "ODBIJEN";
   naziv: string;
   logoUrl: string | null;
@@ -48,7 +50,7 @@ export type UpisZaProfil = {
   statusURegistru: string | null;
 };
 
-type KodNespremnosti = "NIJE_ODOBREN" | "ZABRANA" | "NEPOTPUN" | "NIJE_UCESNIK" | "STATUS_REGISTRA";
+type KodNespremnosti = "NIJE_ODOBREN" | "ZABRANA" | "NEPOTPUN" | "NIJE_UCESNIK" | "STATUS_REGISTRA" | "SAMO_DOBRA";
 type Tab = "ugovori" | "partnerstvo" | "vauceri" | "zaposleni" | "podaci";
 const TABOVI: Tab[] = ["ugovori", "partnerstvo", "vauceri", "zaposleni", "podaci"];
 
@@ -78,6 +80,9 @@ export default function UpisProfil({
   const sp = useSearchParams();
   const pocetni = TABOVI.includes(sp.get("tab") as Tab) ? (sp.get("tab") as Tab) : "ugovori";
   const [tab, setTab] = useState<Tab>(pocetni);
+  // Van Srbije su otvoreni samo vaučeri: bez partnerstva i novčanog pokroviteljstva.
+  const samoDobra = upis.drzava !== "RS";
+  const tabovi = samoDobra ? TABOVI.filter((x) => x !== "partnerstvo") : TABOVI;
   const [panel, setPanel] = useState<"novac" | "dobra" | "partnerstvo" | null>(null);
   const [osvezi, setOsvezi] = useState(0);
   const posle = useCallback(() => { setPanel(null); setTab("ugovori"); setOsvezi((n) => n + 1); }, []);
@@ -94,6 +99,7 @@ export default function UpisProfil({
     NEPOTPUN: t("razlog_nepotpun"),
     NIJE_UCESNIK: t("razlog_nije_ucesnik"),
     STATUS_REGISTRA: t("razlog_status_registra"),
+    SAMO_DOBRA: t("razlog_samo_dobra"),
   };
   const NASLOV_TABA: Record<Tab, string> = {
     ugovori: t("tab_ugovori"),
@@ -126,15 +132,19 @@ export default function UpisProfil({
       {naListiZabrane && <p className="text-xs text-kolo-danger">{t("razlog_zabrana")}</p>}
 
       <div className="flex flex-wrap gap-2">
-        <Dugme onClick={() => setPanel(panel === "novac" ? null : "novac")} disabled={!!novac}>
-          {t("doniraj_novac")}
-        </Dugme>
-        <Dugme varijanta="sekundarno" onClick={() => setPanel(panel === "dobra" ? null : "dobra")} disabled={!!dobra}>
+        {upis.drzava === "RS" && (
+          <Dugme onClick={() => setPanel(panel === "novac" ? null : "novac")} disabled={!!novac}>
+            {t("doniraj_novac")}
+          </Dugme>
+        )}
+        <Dugme varijanta={upis.drzava === "RS" ? "sekundarno" : "primarno"} onClick={() => setPanel(panel === "dobra" ? null : "dobra")} disabled={!!dobra}>
           {t("doniraj_dobra")}
         </Dugme>
-        <Dugme varijanta="sekundarno" onClick={() => setPanel(panel === "partnerstvo" ? null : "partnerstvo")} disabled={!!partnerstvo}>
-          {t("partnerstvo_dugme")}
-        </Dugme>
+        {upis.drzava === "RS" && (
+          <Dugme varijanta="sekundarno" onClick={() => setPanel(panel === "partnerstvo" ? null : "partnerstvo")} disabled={!!partnerstvo}>
+            {t("partnerstvo_dugme")}
+          </Dugme>
+        )}
       </div>
       {(novac || dobra) && (
         <p className="text-xs text-kolo-muted">
@@ -144,19 +154,19 @@ export default function UpisProfil({
 
       {panel === "novac" && !novac && <NovcanaPrijava upisId={upis.id} onPoslato={posle} />}
       {panel === "partnerstvo" && !partnerstvo && <PrijavaPartnerstva upisId={upis.id} onPoslato={poslePartnerstva} />}
-      {panel === "dobra" && !dobra && <PrijavaDobra upisId={upis.id} mesto={upis.mapaMesto} adresa={upis.mapaAdresa} uPrekidu={upis.statusURegistru === "PRIVREMENI_PREKID"} onPoslato={posle} />}
+      {panel === "dobra" && !dobra && <PrijavaDobra upisId={upis.id} mesto={upis.mapaMesto} adresa={upis.mapaAdresa} drzava={upis.drzava} uPrekidu={upis.statusURegistru === "PRIVREMENI_PREKID"} onPoslato={posle} />}
 
       <nav className="overflow-x-auto">
         <Segmenti
           oznaka={upis.naziv}
-          opcije={TABOVI.map((x) => ({ vrednost: x, oznaka: <span className="whitespace-nowrap">{NASLOV_TABA[x]}</span> }))}
+          opcije={tabovi.map((x) => ({ vrednost: x, oznaka: <span className="whitespace-nowrap">{NASLOV_TABA[x]}</span> }))}
           vrednost={tab}
           onPromena={setTab}
         />
       </nav>
 
-      {tab === "ugovori" && <UgovoriUpisa key={osvezi} upisId={upis.id} />}
-      {tab === "partnerstvo" && <PartnerstvoUpisa key={osvezi} upisId={upis.id} />}
+      {tab === "ugovori" && <UgovoriUpisa key={osvezi} upisId={upis.id} samoDobra={samoDobra} />}
+      {tab === "partnerstvo" && !samoDobra && <PartnerstvoUpisa key={osvezi} upisId={upis.id} />}
       {tab === "vauceri" && (
         <div className="space-y-4">
           <ProveraVaucera onRealizovano={() => setOsvezi((n) => n + 1)} />

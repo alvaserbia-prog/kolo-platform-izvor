@@ -26,6 +26,7 @@ type Podaci = {
   opisDobra: string | null;
   brojVaucera: number | null;
   cenaPoJedinici: number | null;
+  valuta: string;
   mestoPredaje: string;
   brojCenovnika: number;
 };
@@ -107,7 +108,7 @@ export default function PripremaPrihvatanje({
         <NaslovSekcije>{podaci.naziv}</NaslovSekcije>
         {red(t("priprema_ime"), podaci.imePrezime)}
         {red(t("priprema_odnos"), podaci.odnos ? t(`priprema_odnos_${podaci.odnos}`) : null)}
-        {!podaci.gazdinstvo && red(t("priprema_mb"), podaci.maticniBroj)}
+        {!podaci.gazdinstvo && red(t(podaci.pib ? "priprema_mb" : "priprema_broj_firme"), podaci.maticniBroj)}
         {!podaci.gazdinstvo && red(t("priprema_pib"), podaci.pib)}
         {!podaci.gazdinstvo && red(t("priprema_sediste"), podaci.adresaSedista)}
         {podaci.gazdinstvo && red(t("priprema_bpg"), podaci.bpg)}
@@ -123,7 +124,7 @@ export default function PripremaPrihvatanje({
             <>
               {red(t("priprema_opis_dobra"), podaci.opisDobra)}
               {red(t("priprema_broj_vaucera"), podaci.brojVaucera != null ? broj(podaci.brojVaucera) : null)}
-              {red(t("priprema_cena"), podaci.cenaPoJedinici != null ? `${broj(podaci.cenaPoJedinici)} RSD` : null)}
+              {red(t("priprema_cena"), podaci.cenaPoJedinici != null ? `${broj(podaci.cenaPoJedinici)} ${podaci.valuta}` : null)}
               {red(t("priprema_mesto_predaje"), podaci.mestoPredaje)}
               {red(t("priprema_cenovnik"), broj(podaci.brojCenovnika))}
             </>

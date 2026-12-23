@@ -57,8 +57,9 @@ export async function POST(req: NextRequest) {
   try {
     switch (b.radnja) {
       case "uzmi": {
-        // Pravilnik čl. 53 st. 4: vaučeri licima van Srbije nisu otvoreni.
-        const zatvoreno = await proveriDeoSistema(ja, "VAUCERI");
+        // Vaučer programa raspodele hrane je deo nabavki, koje licima van Srbije nisu otvorene;
+        // otvoreni su im samo vaučeri pokrovitelja (odluka vlasnika 23.12.2026).
+        const zatvoreno = await proveriDeoSistema(ja, "NABAVKE");
         if (zatvoreno) return zatvoreno;
         const r = await uzmiVaucerLanca(ja, id, { izjavaNepovezan: b.izjavaNepovezan === true });
         return NextResponse.json({ ok: true, poen: r.poen }, { status: 201 });

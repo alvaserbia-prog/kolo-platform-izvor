@@ -85,7 +85,8 @@ export type IzlazNaloga = {
  *     Fotografije sa R2 briše `poslediceIzlaskaNaloga`.
  * 13. Tim Kola — volontiranje prestaje (lice bez statusa učesnika ne volontira,
  *     operativni čl. 28 st. 1): prijave na termine se brišu (čuvaju se dok traje ugovor),
- *     a datum zaključenja i prestanka ugovora ostaje (Politika čl. 30 st. 8, radnja br. 30).
+ *     a datum zaključenja i prestanka ugovora ostaje (Politika čl. 30 st. 8, radnja br. 30);
+ * 14. proizvođač domaće hrane — red sa mestom i adresom se briše, pa tačka nestaje sa mape.
  */
 export async function ugasiOznakeNaloga(tx: Tx, userId: string): Promise<IzlazNaloga> {
   const u = await tx.user.findUnique({
@@ -195,6 +196,9 @@ export async function ugasiOznakeNaloga(tx: Tx, userId: string): Promise<IzlazNa
   const novcanik = await tx.wallet.findUnique({ where: { userId }, select: { id: true } });
   const { slike: slikeDokaza } = await obrisiSadrzajPriPrestanku(tx, userId, novcanik?.id ?? null);
 
+  // 14. Proizvođač domaće hrane: mesto i adresa se brišu; upisan POEN ostaje kako jeste.
+  await tx.proizvodjacHrane.deleteMany({ where: { userId } });
+
   // 13. Tim Kola.
   await zatvoriTimKolaPriIzlazu(tx, userId);
 
@@ -205,9 +209,7 @@ export async function ugasiOznakeNaloga(tx: Tx, userId: string): Promise<IzlazNa
  * Posledice izlaska — VAN transakcije, ne baca (pravilo 8; svaki korak zasebno):
  *
  *  - `posledicePromeneStatusa` za sam nalog, BEZ obaveštenja njemu o statusu: aktivno
- *    ZRNO ide u otključavanje (Pravilnik čl. 33 st. 1), prava u gazdinstvu se osvežavaju;
- *  - gazdinstvo: nalog istupa (član gazdinstva je samo učesnik, gazdinstva čl. 9 st. 1;
- *    pri lažnoj izjavi je gazdinstvo već prestalo, pa ovo ne nalazi ništa);
+ *    ZRNO ide u otključavanje (Pravilnik čl. 33 st. 1);
  *  - vaučeri: uzeti a neiskorišćeni se oslobađaju (nabavke čl. 33), ovlašćenja
  *    zaposlenih kod davaoca prestaju (donacije čl. 32 st. 3), upis pokrovitelja bez
  *    neiskorišćenih vaučera se briše (donacije čl. 18 st. 4);
@@ -222,10 +224,8 @@ export async function poslediceIzlaskaNaloga(userId: string, izlaz: IzlazNaloga)
   }
 
   // Pomoćne funkcije ispod same hvataju greške i ne bacaju.
-  const { istupiPriGasenjuNaloga } = await import("./gazdinstvo");
   const { oslobodiPriGasenjuNaloga, opozoviZaposlenePriGasenjuNaloga } = await import("./pokroviteljstvo-dobrima");
   const { obrisiUpisePriGasenjuNaloga } = await import("./upis-pokrovitelja");
-  await istupiPriGasenjuNaloga(userId);
   await oslobodiPriGasenjuNaloga(userId);
   const { oslobodiVaucereLancaPriGasenjuNaloga } = await import("./lanac");
   await oslobodiVaucereLancaPriGasenjuNaloga(userId);

@@ -64,7 +64,7 @@ type UgovorDobra = {
 type Potpis = { procitao: boolean; ovlascen: boolean; saglasan: boolean; kod: string; kodPoslat: boolean };
 const prazanPotpis: Potpis = { procitao: false, ovlascen: false, saglasan: false, kod: "", kodPoslat: false };
 
-export default function UgovoriUpisa({ upisId }: { upisId: string }) {
+export default function UgovoriUpisa({ upisId, samoDobra = false }: { upisId: string; /** Pokrovitelj van Srbije: novčano pokroviteljstvo nije otvoreno. */ samoDobra?: boolean }) {
   const t = useTranslations("vauceri");
   const tp = useTranslations("postaniPokrovitelj");
   const locale = useLocale();
@@ -197,7 +197,7 @@ export default function UgovoriUpisa({ upisId }: { upisId: string }) {
         </Obavestenje>
       )}
 
-      <section className="space-y-3">
+      {!samoDobra && <section className="space-y-3">
         <NaslovSekcije>{tp("ugovori_novac_naslov")}</NaslovSekcije>
         {novcane.length === 0 ? (
           <p className="text-sm text-kolo-muted bg-kolo-bg rounded-kontrola px-3 py-2">{tp("moje_prijave_prazno")}</p>
@@ -248,7 +248,7 @@ export default function UgovoriUpisa({ upisId }: { upisId: string }) {
             </Kartica>
           ))
         )}
-      </section>
+      </section>}
 
       <section className="space-y-3">
         <NaslovSekcije>{tp("ugovori_dobra_naslov")}</NaslovSekcije>

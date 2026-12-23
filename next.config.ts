@@ -112,6 +112,11 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       { source: "/pijaca/novi", destination: "/pijaca/novi-oglas", permanent: false },
+      // Prijava gazdinstva je ukinuta (odluka vlasnika 23.12.2026): ko pravi hranu je proizvođač
+      // domaće hrane, a registrovano gazdinstvo se upisuje kao pokrovitelj. Stare veze iz
+      // obaveštenja nose `/gazdinstva/...`.
+      { source: "/gazdinstva", destination: "/domaca-hrana", permanent: false },
+      { source: "/gazdinstva/:path*", destination: "/domaca-hrana", permanent: false },
       // Vaučeri su treći tab Pijace (odluka vlasnika 22.12.2026). Obaveštenja i stare veze nose
       // `/vauceri`, neke i `?upis=`, koji Next prenosi. Podstrane `/vauceri/...` ostaju.
       { source: "/vauceri", destination: "/pijaca?tip=VAUCERI", permanent: false },

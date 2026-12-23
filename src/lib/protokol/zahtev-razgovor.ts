@@ -42,9 +42,7 @@ import { prisma } from "@/lib/prisma";
 import { AKT_POLITIKA } from "@/lib/verzije-akata";
 import {
   DonationStatus,
-  GazdinstvoStatus,
   Prisma,
-  UlogaUGazdinstvu,
   UserStatus,
 } from "@/generated/prisma/client";
 import { obavesti } from "@/lib/notifikacije";
@@ -216,8 +214,8 @@ export async function podaciZaSpisak(userId: string) {
  *  - DONACIJA: javna, potvrđena, jedna uplata od praga, ime uplatioca iz izvoda se
  *    poklapa sa imenom uz donaciju, a uplatilac ne stoji uz drugi nalog (C-1);
  *  - POKROVITELJSTVO: novčana prijava koju je on podneo, čiji je prijem potvrđen;
- *  - GAZDINSTVO_RPG: on je nosilac u podnetoj prijavi gazdinstva, upisanog ili
- *    neupisanog u Registar (set 4.8.3; ime osnova ostaje).
+ *  - GAZDINSTVO_RPG (ime osnova ostaje): postavio je tri oglasa domaće hrane i oni
+ *    su kod Fondacije ili ih je ona odobrila.
  */
 export async function osnoviZaSpisak(userId: string): Promise<OsnovSpiska[]> {
   const status = await ucitajStatus(userId);
@@ -251,17 +249,8 @@ export async function osnoviZaSpisak(userId: string): Promise<OsnovSpiska[]> {
   });
   if (pokroviteljstvo > 0) osnovi.push("POKROVITELJSTVO");
 
-  const gazdinstvo = await prisma.clanGazdinstva.count({
-    where: {
-      userId,
-      uloga: UlogaUGazdinstvu.NOSILAC,
-      gazdinstvo: {
-        podnetoAt: { not: null },
-        status: { in: [GazdinstvoStatus.NA_PREGLEDU, GazdinstvoStatus.VRACENO, GazdinstvoStatus.ODOBRENO] },
-      },
-    },
-  });
-  if (gazdinstvo > 0) osnovi.push("GAZDINSTVO_RPG");
+  const domacaHrana = await prisma.proizvodjacHrane.count({ where: { userId, status: { not: "PONISTEN" } } });
+  if (domacaHrana > 0) osnovi.push("GAZDINSTVO_RPG");
 
   return osnovi;
 }
@@ -371,16 +360,16 @@ export function linkSpiska(osnov: OsnovSpiska): string {
 const PONUDA: Record<Exclude<OsnovSpiska, "ZAHTEV" | "POTVRDA">, string> = {
   DONACIJA: "Fondacija je utvrdila prijem tvoje donacije.",
   POKROVITELJSTVO: "Fondacija je utvrdila prijem pokroviteljstva po tvojoj prijavi.",
-  GAZDINSTVO_RPG: "Podneo si prijavu gazdinstva kao nosilac.",
+  GAZDINSTVO_RPG: "Tvoji oglasi domaće hrane su kod Fondacije.",
 };
 
 /**
- * Ponuda spiska posle donacije, pokroviteljstva ili prijave gazdinstva (čl. 8 st.
+ * Ponuda spiska posle donacije, pokroviteljstva ili oglasa domaće hrane (čl. 8 st.
  * 1 t. 2–4): obaveštenje sa linkom na „Želim da me neko nazove". Korisnik na
  * spisak dolazi tek kad sam ostavi broj i pristanak. Šalje se samo korisniku koji
  * još nije na spisku.
  *
- * 🔴 Ne baca i ništa ne menja: donacija, pokroviteljstvo i gazdinstvo, i doprinos
+ * 🔴 Ne baca i ništa ne menja: donacija, pokroviteljstvo i domaća hrana, i doprinos
  * po njima, od ovoga ne zavise (čl. 12 st. 1).
  */
 export async function ponudiSpisak(userId: string, osnov: OsnovSpiska): Promise<void> {
@@ -510,7 +499,6 @@ export async function spisakZaPoziv(posmatracId: string) {
   });
   // Zahtev radi potvrde vide samo čuvari Kola (čl. 10 st. 1); upisnik ZRNA je prvi.
   const vidljivi = redovi.filter((z) => smeVidetiRed(z.osnov, posmatrac));
-  const { gazdinstvoZaRazgovorSaSpiska } = await import("./gazdinstvo");
   const sPrioritetom = await Promise.all(
     vidljivi.map(async (z) => {
       const prioritet = z.osnov === "POTVRDA" && (await upisaoZrno(z.user.id));
@@ -523,8 +511,6 @@ export async function spisakZaPoziv(posmatracId: string) {
         // Isti uslov kao crveni krug u meniju (`jePozivZakasnio`); računa se pre
         // redosleda, jer kome je rok prošao ide odmah posle upisnika ZRNA.
         zakasnio: jePozivZakasnio(z.createdAt, prioritet, otvorenPosleUlaska, sada),
-        // Jedan razgovor (gazd. čl. 8 st. 2): nosilac čije gazdinstvo čeka razgovor.
-        gazdinstvo: z.osnov === "GAZDINSTVO_RPG" ? await gazdinstvoZaRazgovorSaSpiska(z.user.id) : null,
       };
     }),
   );
@@ -538,7 +524,6 @@ export async function spisakZaPoziv(posmatracId: string) {
       rokPozivaDo: rokPoziva(z.createdAt, z.prioritet).toISOString(),
       rokProsao: rokPozivaProsao(z.createdAt, z.prioritet, sada),
       zakasnio: z.zakasnio,
-      gazdinstvo: z.gazdinstvo?.naziv ?? null,
       mesto: z.mesto,
       opis: z.opis,
       dostupnost: z.dostupnost,

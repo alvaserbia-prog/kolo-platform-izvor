@@ -1,5 +1,7 @@
 "use client";
 
+import { NAZIV_DRZAVE } from "@/lib/drzava-pravila";
+import { OZNAKA_BROJA_FIRME, type DrzavaDavaoca } from "@/lib/drzava-davaoca-pravila";
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { useTranslations, useLocale } from "next-intl";
@@ -39,6 +41,7 @@ type Upis = {
   naziv: string;
   pravniOblik: string | null;
   adresaSedista: string | null;
+  drzava: DrzavaDavaoca;
   maticniBroj: string | null;
   pib: string | null;
   bpg: string | null;
@@ -131,16 +134,17 @@ export default function PokroviteljUpisiTab({ onDone }: { onDone?: () => void })
         // APR pretraga ne prima MB kroz adresu: jedan klik kopira MB i otvara pretragu.
         const aprAlat = (mb: string | null) => firma && (
           <div className="flex flex-wrap items-center gap-2">
-            <button type="button"
+            {/* Van Srbije: Fondacija broj sama traži u registru te države. */}
+            {u.drzava === "RS" && <button type="button"
               onClick={() => {
                 void navigator.clipboard?.writeText(mb ?? "").then(() => setKopirano(u.id)).catch(() => {});
                 window.open(aprPretragaUrl(u.pravniOblik), "_blank", "noopener,noreferrer");
               }}
               className={klaseDugmeta({ varijanta: "sekundarno", velicina: "sm" })}>
               {t("dobra_apr_kopiraj_otvori")}
-            </button>
+            </button>}
             <span className="text-xs text-kolo-muted">
-              {t("pokr_prijave_mb")} <span className="font-mono select-all text-kolo-text">{mb}</span>
+              {u.drzava === "RS" ? t("pokr_prijave_mb") : t("upisi_registar_drzave", { drzava: NAZIV_DRZAVE[u.drzava] })} <span className="font-mono select-all text-kolo-text">{mb}</span>
               {kopirano === u.id && <> · {t("dobra_apr_kopirano")}</>}
             </span>
           </div>
@@ -167,7 +171,10 @@ export default function PokroviteljUpisiTab({ onDone }: { onDone?: () => void })
                 <p className="font-semibold text-kolo-text">
                   {u.naziv}{" "}
                   <span className="text-kolo-muted font-normal">
-                    · {firma ? `PIB ${u.pib ?? "—"} · ${t("pokr_prijave_mb")} ${u.maticniBroj ?? "—"}` : `${t("dobra_gazdinstvo")} · BPG ${u.bpg ?? "—"}`}
+                    · {u.drzava !== "RS" && `${NAZIV_DRZAVE[u.drzava]} · `}
+                    {!firma ? `${t("dobra_gazdinstvo")} · ${u.drzava === "RS" ? "BPG" : t("dobra_broj_iz_registra")} ${u.bpg ?? "—"}`
+                      : u.drzava === "RS" ? `PIB ${u.pib ?? "—"} · ${t("pokr_prijave_mb")} ${u.maticniBroj ?? "—"}`
+                      : `${OZNAKA_BROJA_FIRME[u.drzava]} ${u.maticniBroj ?? "—"}`}
                   </span>
                 </p>
                 {firma && <p className="text-xs text-kolo-muted">{t("upis_pravni_oblik")}: {u.pravniOblik ? t(`pravni_oblik_${u.pravniOblik}`) : "—"} · {t("pokr_prijave_sediste")}: {u.adresaSedista ?? "—"}</p>}
@@ -184,7 +191,7 @@ export default function PokroviteljUpisiTab({ onDone }: { onDone?: () => void })
                 <p className="text-xs text-kolo-muted">
                   {u.izjavaOvlascenjaAt && `${t("dobra_izjava_ovlascenje_data")} · `}
                   {u.potvrdaEvidentiranjaAt && `${t("dobra_potvrda_evidentiranja_data")} · `}
-                  {u.aprProveraAt ? `${t("pokr_prijave_apr_uporedjen")} (${datum(u.aprProveraAt)})` : ""}
+                  {u.aprProveraAt ? `${t(u.drzava === "RS" ? "pokr_prijave_apr_uporedjen" : "upisi_registar_uporedjen")} (${datum(u.aprProveraAt)})` : ""}
                 </p>
                 {firma && u.statusURegistru && (
                   <p className={`text-xs ${statusZatvaraPokroviteljstvo(u.statusURegistru) ? "text-kolo-danger" : u.statusURegistru === "PRIVREMENI_PREKID" ? "text-kolo-gold-700" : "text-kolo-muted"}`}>
@@ -211,7 +218,7 @@ export default function PokroviteljUpisiTab({ onDone }: { onDone?: () => void })
                   <>
                     <label className="flex items-start gap-2 text-sm text-kolo-text">
                       <input type="checkbox" className="mt-0.5" checked={potvrda} onChange={(e) => setApr((s) => ({ ...s, [u.id]: e.target.checked }))} />
-                      {t("pokr_prijave_apr_cekiraj")}
+                      {t(u.drzava === "RS" ? "pokr_prijave_apr_cekiraj" : "upisi_registar_cekiraj")}
                     </label>
                     {izborStatusa}
                     {posledicaStatusa}
@@ -261,7 +268,7 @@ export default function PokroviteljUpisiTab({ onDone }: { onDone?: () => void })
                 {izmenaRegistra && (
                   <label className="flex items-start gap-2 text-sm text-kolo-text">
                     <input type="checkbox" className="mt-0.5" checked={potvrda} onChange={(e) => setApr((s) => ({ ...s, [u.id]: e.target.checked }))} />
-                    {t("pokr_prijave_apr_cekiraj")}
+                    {t(u.drzava === "RS" ? "pokr_prijave_apr_cekiraj" : "upisi_registar_cekiraj")}
                   </label>
                 )}
                 <div className="flex gap-2">

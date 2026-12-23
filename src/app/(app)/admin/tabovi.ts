@@ -17,13 +17,12 @@
 // odluka vlasnika, ne posledica svakog bumpa. Samo superadmin.
 // „zadruge" = upis zadruga, zadrugari i zapisi zadruge sa osnovom, u ime zadruge
 // po njenom nalogu (Pravilnik o zadrugama čl. 15).
-// „gazdinstva" = pregled prijava gazdinstava i kasnijih pristupanja, poništenje
-// odobrenja zbog lažne izjave (Pravilnik o gazdinstvima čl. 7, 9 i 20).
+// „domaca-hrana" = pregled tri oglasa proizvođača domaće hrane i doprinos od 5.000 POEN-a.
 // „lanci" = program raspodele hrane i lanac proizvodnje i distribucije (nabavke Glave X i XI):
 // poziv, prijave, partije, upis odluke o lancu (samo superadmin), potvrde karika, izveštaj.
 // „tim-kola" = upis odluke UO o otvaranju i zatvaranju odseka Tima Kola, zaključen ugovor o
 // volontiranju, prestanak i koordinator (operativni čl. 26–31). Bez POEN-a (čl. 31).
 // „danas" = prvi ekran (krug 12, odluka vlasnika 20.12.2026): „Čeka te" i Aktivnost (samo
 // superadmin). „dashboard" je od tada kartica „Brojke"; stara adresa `?tab=dashboard` radi.
-export const ADMIN_TABOVI = ["danas", "dashboard", "programi", "ped", "pokrovitelji", "donacije", "prigovori", "korisnici", "pijaca", "prvi-oglasi", "potvrde", "razmene", "nabavke", "lanci", "zadruge", "gazdinstva", "emisija", "osnivaci", "vesti", "obavestenja", "politika", "audit", "aktivnost", "levak", "nadzor", "odluke", "tim-kola"] as const;
+export const ADMIN_TABOVI = ["danas", "dashboard", "programi", "ped", "pokrovitelji", "donacije", "prigovori", "korisnici", "pijaca", "prvi-oglasi", "domaca-hrana", "potvrde", "razmene", "nabavke", "lanci", "zadruge", "emisija", "osnivaci", "vesti", "obavestenja", "politika", "audit", "aktivnost", "levak", "nadzor", "odluke", "tim-kola"] as const;
 export type Tab = (typeof ADMIN_TABOVI)[number];

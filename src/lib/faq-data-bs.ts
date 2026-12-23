@@ -48,7 +48,7 @@ Iz sistema izlaziš u svakom trenutku, iz postavki profila.`,
 
 Pri registraciji tražimo samo nadimak, e-mail i lozinku. Ne tražimo JMBG, ličnu kartu ni fotografiju, ni tada ni pri ulasku u Kolo: da si stvaran, potvrđuje čovjek koji te zna.
 
-Ime i prezime traže se samo za pet stvari: gazdinstvo, javnu donaciju, zadrugu, prijavu pokroviteljstva i poziv telefonom. Drugima se prikazuju samo ako uključiš prikaz imena. Ime i broj telefona možeš sam pokazati ljudima u Kolu i to povući kad hoćeš. Bez njih gubiš samo lakši dogovor. E-mail adresa nikada nije javno vidljiva.`,
+Ime i prezime traže se samo za četiri stvari: javnu donaciju, zadrugu, prijavu pokroviteljstva i poziv telefonom. Drugima se prikazuju samo ako uključiš prikaz imena. Ime i broj telefona možeš sam pokazati ljudima u Kolu i to povući kad hoćeš. Bez njih gubiš samo lakši dogovor. E-mail adresa nikada nije javno vidljiva.`,
       },
       {
         id: 76,
@@ -124,9 +124,9 @@ Ko potvrdi ili uvede nekoga ko nije stvarna osoba, gubi tih 1.000 POENA, i kad i
         pitanje: `Živim van Srbije, mogu li učestvovati?`,
         odgovor: `Možeš. Državljanstvo se ne pita, a dokumenti se ne traže. Gdje živiš, zna se po mjestu koje upišeš u nalog.
 
-Ko živi van Srbije otvara nalog, objavljuje oglase, daje i prima, piše drugima i ulazi u Kolo kao i svi ostali: uvodi ga neko ko ga poznaje, a taj može biti bilo gdje. Ko živi u Bosni i Hercegovini može prijaviti i gazdinstvo.
+Ko živi van Srbije otvara nalog, objavljuje oglase, daje i prima, piše drugima i ulazi u Kolo kao i svi ostali: uvodi ga neko ko ga poznaje, a taj može biti bilo gdje. Ko živi u Bosni i Hercegovini ili Crnoj Gori dobija i POENE za domaću hranu, uzima vaučere, a firmu ili registrovano gazdinstvo može upisati kao pokrovitelja koji daje robu i usluge.
 
-Za sada im nisu otvoreni donacije, vaučeri, pokroviteljstvo, nabavke, zadaci za zajednicu, zadruge i programi podrške.
+Njima za sada nisu otvoreni donacije, pokroviteljstvo u novcu, nabavke, zadaci za zajednicu, zadruge i programi podrške. Ko živi u nekoj drugoj državi za sada ne učestvuje ni u domaćoj hrani, vaučerima i pokroviteljstvu.
 
 Akti su doneseni na srpskom i ta verzija je mjerodavna; prijevodi su pomoć čitaocu.`,
       },
@@ -281,9 +281,9 @@ Ukupan upisani iznos, broj koraka i preostalo do granice stoje na stranici „Os
       {
         id: 24,
         pitanje: `Šta su pokrovitelji i koja je razlika u odnosu na donaciju?`,
-        odgovor: `Pokrovitelji su firme, preduzetnici, udruženja i nosioci registrovanih poljoprivrednih gazdinstava koji podržavaju rad Fondacije. Za sada dobrima; pokroviteljstvo u novcu još nije počelo.
+        odgovor: `Pokrovitelji su firme, preduzetnici, udruženja i nosioci registrovanih poljoprivrednih gazdinstava, iz Srbije, Bosne i Hercegovine i Crne Gore, koji podržavaju rad Fondacije. Za sada dobrima; pokroviteljstvo u novcu još nije počelo.
 
-Pokrovitelj nema nalog. POENI se upisuju onome ko je pokrovitelja upisao i podnio prijavu, a taj mora biti u Kolu. Za svaki dinar vrijednosti dobara upisuje se jedan POEN; izuzetak je hrana, kod koje koeficijent zavisi od načina proizvodnje. Najmanja prijava je 10.000 dinara.
+Pokrovitelj nema nalog. POENI se upisuju onome ko je pokrovitelja upisao i podnio prijavu, a taj mora biti u Kolu. Za svaki dinar vrijednosti dobara upisuje se jedan POEN; izuzetak je hrana, kod koje koeficijent zavisi od načina proizvodnje. Najmanja prijava je 10.000 dinara. Pokrovitelj iz Bosne i Hercegovine upisuje cijenu u markama, a iz Crne Gore u eurima: 1 KM računa se kao 60 dinara, a 1 euro kao 120 dinara.
 
 Svi pokrovitelji su javno prikazani na stranici „Pokrovitelji“. Poreze i knjiženje pokrovitelj vodi sam, a sa platforme preuzima potvrdu o predaji.`,
       },
@@ -291,74 +291,59 @@ Svi pokrovitelji su javno prikazani na stranici „Pokrovitelji“. Poreze i knj
   },
   {
     id: "gazdinstva",
-    naslov: "Gazdinstva",
+    naslov: "Domaća hrana",
     pitanja: [
       {
         id: 103,
-        link: { href: "/gazdinstva", label: "Mapa domaćih proizvođača" },
-        pitanje: `Šta je gazdinstvo u KOLO sistemu i zbog čega je važno?`,
+        pitanje: `Kako KOLO podržava domaću hranu?`,
         odgovor: `Najvažnije što se u zajednici razmjenjuje je hrana. Svaki kilogram krompira, litar mlijeka ili tegla meda uzeti od domaćeg proizvođača ostaju među nama, zajedno s radom koji je u njih uložen i povjerenjem između onoga ko proizvodi i onoga ko jede.
 
-Gazdinstvo je domaćinstvo koje proizvodi hranu ili poljoprivredne proizvode i nudi ih na Pijaci. Gazdinstvo nije korisnik sistema i nema svoj zapis u Protokolu: njegovi članovi učestvuju svaki sa svog naloga, a doprinos gazdinstva upisuje se u lični zapis svakog člana.
-
-Odobrena gazdinstva su prikazana na mapi domaćih proizvođača, pa svako može vidjeti ko u njegovom mjestu ili okolini proizvodi hranu i šta nudi.`,
+Zato onaj ko sam proizvodi hranu i nudi je na Pijaci dobija POENE, njegovi oglasi nose oznaku DOMAĆE, a ljudi ga nalaze na mapi i na spisku proizvođača.`,
+        link: { href: "/domaca-hrana", label: "Domaća hrana" },
       },
       {
         id: 104,
-        pitanje: `Da li moram biti upisan u Registar poljoprivrednih gazdinstava?`,
-        odgovor: `Ne. Ako imaš baštu, voćnjak, kokoške, košnice ili praviš domaću hranu i nudiš je drugima, gazdinstvo možeš prijaviti i kad nije upisano u registar. Uslovi su isti za upisano i neupisano gazdinstvo.
-
-Ako je upisano, u prijavu upisuješ broj poljoprivrednog gazdinstva (BPG). Izvod iz registra se ne prilaže, a BPG se drugima ne prikazuje.`,
+        pitanje: `Moram li biti upisan u Registar poljoprivrednih gazdinstava?`,
+        odgovor: `Ne. Ako imaš baštu, voćnjak, kokoške ili košnice, ili kod kuće praviš zimnicu, sir i kolače, dovoljno je da ih nudiš na Pijaci. Upis u registar ti ne donosi ni više ni manje POENA.`,
       },
       {
         id: 105,
-        pitanje: `Kako se prijavljuje gazdinstvo i koliko to košta?`,
-        odgovor: `Gazdinstvo može prijaviti svaki punoljetan korisnik. Prijava je besplatna i radi se sa ličnog naloga: Gazdinstva → Prijavi gazdinstvo.
+        pitanje: `Šta treba da uradim i koliko košta?`,
+        odgovor: `Postaviš tri oglasa hrane i na svakom označiš „Domaća hrana, sam je proizvodim“. Prijave nema i ništa ne plaćaš.
 
-U prijavu upisuješ naziv gazdinstva, BPG ili oznaku da gazdinstvo nije registrovano, mjesto, adresu i tačku na mapi, svoju ulogu (nosilac ili član), opis onoga što proizvodite i kako, i broj telefona nosioca, odnosno svoj kad nosilac nema nalog. Daješ izjavu da su podaci tačni. Ako na tvom profilu još nije upisano ime i prezime, prijava ga traži; ono ide na tvoj profil, ne na gazdinstvo, i drugima se prikazuje samo ako uključiš prikaz imena.
-
-Zatim postavljaš najmanje tri oglasa hrane ili poljoprivrednih proizvoda u ime gazdinstva i, ako gazdinstvo može imati članove, pozivaš članove gazdinstva koje lično znaš. Kad je sve spremno, prijavu šalješ Fondaciji na pregled.
-
-Prije odobrenja Fondacija razgovara s nosiocem, telefonom ili uživo, da se uvjeri da gazdinstvo postoji i proizvodi ono što je navedeno; s ostalim članovima ne razgovara. Tim razgovorom ne ulaziš u Kolo i u njemu se ne traže dokumenti. Broj telefona vidi samo Fondacija, koristi ga samo za taj razgovor i briše ga kad odluči o prijavi; broj za spisak onih koji žele da ih neko nazove ostavlja se posebno. Ako nešto nedostaje, prijava se vraća na dopunu s objašnjenjem šta treba dopuniti.`,
+Kad postaviš treći oglas, sva tri stižu Fondaciji na pregled. Oglasi su za to vrijeme objavljeni. Ako nešto nedostaje, dobijaš poruku šta da dopuniš, a kad dopuniš, oglasi ponovo stižu na pregled.`,
       },
       {
         id: 106,
-        pitanje: `Ko sve može biti član gazdinstva?`,
-        odgovor: `Član gazdinstva je korisnik koji stalno ili povremeno radi na gazdinstvu. Može biti član samo jednog gazdinstva.
+        pitanje: `Imam registrovano gazdinstvo. Mogu li davati vaučere?`,
+        odgovor: `Možeš, kao pokrovitelj. Nosilac upisuje gazdinstvo s brojem iz registra, a kad Fondacija odobri upis, prijavljuje robu za vaučere. To važi i za gazdinstva iz Bosne i Hercegovine i Crne Gore.
 
-Članove poziva član gazdinstva koji je član Kola, i to ljude koje lično zna; za pozvanog odgovara onaj ko ga je pozvao. Pozvani prihvata poziv, uz izjavu da radi na gazdinstvu i svoje ime i prezime. Gazdinstvo koje je prijavio kandidat ili gost Kola prima članove tek kad njega potvrdi član Kola, odnosno Fondacija.
-
-Gazdinstvom na platformi upravljaju njegovi članovi koji su članovi Kola i onaj ko ga je prijavio. Za tačnost podataka odgovara jedno lice: nosilac upisanog gazdinstva, odnosno onaj ko je prijavu podnio kad gazdinstvo nije u registru.`,
+Vaučeri i POENI za domaću hranu su dvije odvojene stvari: možeš uraditi jedno, drugo ili oboje.`,
+        link: { href: "/postani-pokrovitelj/upis?vrsta=GAZDINSTVO", label: "Upiši gazdinstvo" },
       },
       {
         id: 107,
-        pitanje: `Koliki je doprinos gazdinstva i kad se upisuje?`,
-        odgovor: `Kad Fondacija odobri gazdinstvo, članovima pripadaju POENI po redu pristupanja: prvom članu 5.000, a drugom do šestog po 2.000. Gazdinstvo s jednim članom ima ukupno 5.000, s tri člana 9.000, a sa šest ili više 15.000 POENA.
+        pitanje: `Koliko POENA dobijam za domaću hranu i kada?`,
+        odgovor: `5.000 POENA, jednom. Pripadaju ti kad Fondacija odobri oglase, a upisuju se kad si u Kolu. Do tada ih vidiš na ekranu POEN kao zabilježen doprinos.
 
-POENI ti se upisuju kad ispuniš dva uslova: da imaš oglas kojim nešto nudiš, u ime gazdinstva ili lični, i da si u Kolu. Do tada ih vidiš na ekranu POEN kao zabilježen doprinos.
-
-Doprinos gazdinstva možeš imati samo po jednom gazdinstvu.`,
+Ostaju tvoji i ako kasnije prestaneš nuditi hranu. Ko je POENE već dobio preko gazdinstva, ne dobija ih ponovo.`,
       },
       {
         id: 108,
-        pitanje: `Šta znači oznaka DOMAĆE uz oglas?`,
-        odgovor: `Kad član gazdinstva postavlja oglas, bira da li ga postavlja u ime gazdinstva ili kao lični oglas, na primjer kad nudi uslugu ili znanje koje nije vezano za gazdinstvo.
+        pitanje: `Šta znači oznaka DOMAĆE na oglasu?`,
+        odgovor: `Da je onaj ko nudi označio da hranu sam proizvodi i da je Fondacija pregledala njegove oglase. Fondacija ne provjerava i ne garantuje porijeklo, kvalitet ni sigurnost hrane; za to odgovara onaj ko je oglas postavio.
 
-Oglas u ime odobrenog gazdinstva nosi oznaku DOMAĆE i vodi na profil gazdinstva. Oznaka znači samo to da je oglas postavljen u ime gazdinstva koje je pristupilo sistemu. Fondacija ne provjerava i ne jamči porijeklo, kvalitet ni sigurnost ponuđenog; za to odgovara onaj ko je oglas postavio.
-
-Iznos u oglasu određuje onaj ko oglas postavlja. POEN iz razmjene uvijek ide u lični zapis onoga ko je oglas postavio; gazdinstvo nema zajednički zapis.`,
+Iznos u oglasu određuje onaj ko oglas postavlja.`,
       },
       {
         id: 109,
-        pitanje: `Je li moja adresa vidljiva na mapi?`,
-        odgovor: `Vidi se. Odobreno gazdinstvo je na mapi tačkom na tačnoj lokaciji, uz naziv, mjesto, opis, oglase i nadimke članova, a adresa se ispisuje uz izjavu koju daješ u prijavi. Prikaz je uslov doprinosa gazdinstva i traje dok gazdinstvo postoji. Tačku možeš pomjeriti klikom na mapu.
-
-Prikaz prestaje kad gazdinstvo prestane, na primjer brisanjem. Tada se članovima otpisuje doprinos gazdinstva, i kad im zapis time ode u minus. Minus nije dug: popunjava ga prvi POEN koji stigne. Prije brisanja vidiš koliko će ti biti otpisano.`,
+        pitanje: `Da li se na mapi vidi moja adresa?`,
+        odgovor: `Samo ako je sam upišeš. Kad Fondacija odobri oglase, upisuješ mjesto i na mapi stojiš u središtu tog mjesta, pod svojim nadimkom. Ako hoćeš da te ljudi lakše nađu, upiši i adresu; možeš je obrisati kad god hoćeš.`,
       },
       {
         id: 110,
-        pitanje: `Šta ako je neko drugi prijavio moje gazdinstvo?`,
-        odgovor: `Javi se Fondaciji. Prijava tuđeg gazdinstva bez znanja njegovih članova je lažna izjava. Kad je Fondacija utvrdi, gazdinstvo prestaje, a doprinos gazdinstva se otpisuje svima koji su bili članovi. Iz sistema se isključuje samo onaj ko je lažnu izjavu dao ili za nju znao. Svako na koga se to odnosi dobija obavještenje i može podnijeti prigovor.`,
+        pitanje: `Šta ako neko lažno tvrdi da hranu sam proizvodi?`,
+        odgovor: `Javi se Fondaciji. Kad utvrdi da izjava nije tačna, odobrenje se poništava, oglasi gube oznaku DOMAĆE, a dobijeni POENI se otpisuju, i kad zapis time ode u minus. Za domaću hranu ih više ne može dobiti. O tome dobija obavještenje i može podnijeti prigovor.`,
       },
     ],
   },
@@ -482,7 +467,7 @@ Svoje poreske obaveze vodiš sam, kao i van KOLA. Za robu, isporuku i dogovor od
 
 Ko je upisan kao proizvođač, nudi ih kao i bilo gdje drugo: u originalnom pakovanju, s deklaracijom i akciznom markicom. Za rakiju i vino proizvedene za vlastite potrebe propisi ne predviđaju promet, ni u malim količinama.
 
-Oglas kojim nudiš alkoholno piće objavljuje se kao svaki drugi. Kad Fondacija utvrdi da se oglasom nudi alkoholno piće, označi ga i o tome te obavijesti. Takav oglas ne nosi doprinos za prvi oglas, ne računa se u oglase gazdinstva i ne nosi oznaku DOMAĆE. Fondacija ne provjerava da li je ponuđač registrovan; za ono što nudi odgovara onaj ko nudi.
+Oglas kojim nudiš alkoholno piće objavljuje se kao svaki drugi. Fondacija ne provjerava da li je ponuđač registrovan; za ono što nudi odgovara onaj ko nudi.
 
 Za svoj slučaj pitaj Poresku upravu, odnosno ministarstvo nadležno za poljoprivredu.`,
       },
@@ -546,7 +531,7 @@ Isključeni korisnik gubi pristup, POEN i ZRNO se otpisuju Protokolu, lični pod
       {
         id: 33,
         pitanje: `Mogu li podnijeti prigovor na odluku Fondacije?`,
-        odgovor: `Da. Prigovor sa svog profila može podnijeti svaki korisnik, i prije ulaska u Kolo: na prepis povodom razmjene, na dio iz zajedničke nabavke, na vaučer, na odluku o ulasku u Kolo, na suspenziju i isključenje, na odluku o programu, na odluku o gazdinstvu, njegovom prestanku i otpisu, na uklonjen oglas, na netačan podatak o sebi i na svaku drugu odluku Fondacije koja se na njega odnosi.
+        odgovor: `Da. Prigovor sa svog profila može podnijeti svaki korisnik, i prije ulaska u Kolo: na prepis povodom razmjene, na dio iz zajedničke nabavke, na vaučer, na odluku o ulasku u Kolo, na suspenziju i isključenje, na odluku o programu, na odluku o domaćoj hrani, na uklonjen oglas, na netačan podatak o sebi i na svaku drugu odluku Fondacije koja se na njega odnosi.
 
 Fondacija mora riješiti prigovor u roku od 30 dana, s obrazloženjem.
 

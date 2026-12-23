@@ -4,98 +4,63 @@ import { greska } from "@/lib/greska-api";
 import { sesija } from "@/lib/sesija";
 import { prisma } from "@/lib/prisma";
 import { USLOV_RAZMENE, jeRazmenaVaucerom, straneVidiKandidat } from "@/lib/razmena-brojac-pravila";
+import { ljudiZaKartice } from "@/lib/protokol/sistem-ljudi";
+import { PO_UCITAVANJU } from "@/lib/sistem-kartice-pravila";
 import { idZapisaRazmenaVaucerom } from "@/lib/protokol/razmene-vaucerom";
 import { uslovZapisaProtokola, opisZapisaProtokola, VEZA_PROGRAMA } from "@/lib/protokol/program-prikaz";
 
 /**
- * Spiskovi ispod kartica na početnoj — članovi, razmene, zapisi Protokola.
+ * Spiskovi ispod kartica na `/sistem` — ljudi, razmene, zapisi Protokola, svi zapisi. (Ime
+ * rute je iz vremena kad su kartice stajale na početnoj; interni identifikator se ne menja.)
  *
- * Zašto ruta a ne SSR: početna je prvi ekran posle prijave i otvara je svako, a
- * spisak članova nosi upit nad SVIM nalozima sa njihovim donacijama. Kartica se
- * otvara klikom, pa se i podaci dižu tek tada — zatvorena kartica ne sme da
- * košta nijedan upit.
+ * Zašto ruta a ne SSR: kartica se otvara dodirom, pa se i podaci dižu tek tada — zatvorena
+ * kartica ne sme da košta nijedan upit.
  *
- * 🔴 Upiti su ISTI kao na `/sistem` (isti `USLOV_RAZMENE`,
- * ista podela na zapise Protokola i prepise između korisnika). Dve kartice sa
- * istim imenom ne smeju da mere dva različita skupa.
- *
- * 🔴 Vidljivost se sprovodi OVDE, ne samo u prikazu. Pseudonim u evidenciji
- * doprinosa vidi samo potvrđen član (Pravilnik čl. 56, Politika čl. 11), pa se
- * novom članu strane maskiraju na serveru (`null`), a spisak članova mu se ne
- * šalje uopšte. Na `/sistem` tu razliku pravi tek prikaz — ovde pseudonim ne
- * stigne ni u mrežni odgovor.
+ * 🔴 Vidljivost se sprovodi OVDE, ne samo u prikazu. Pseudonim u evidenciji doprinosa vidi
+ * samo onaj ko je u Kolu (Pravilnik čl. 56, Politika čl. 11), pa se kandidatu strane
+ * maskiraju na serveru (`null`), a spisak ljudi mu se ne šalje uopšte. Gost ne dobija ništa.
  */
-
-/** Koliko zapisa ide u spisak ispod kartice. */
-const KOLIKO_ZAPISA = 50;
 
 export async function GET(req: Request) {
   const session = await sesija();
   if (!session) return await greska("Unauthorized", 401);
 
-  const sekcija = new URL(req.url).searchParams.get("sekcija");
+  const upit = new URL(req.url).searchParams;
+  const sekcija = upit.get("sekcija");
   const verified = session.user.verified;
 
-  if (sekcija === "clanovi") {
-    if (!verified) return NextResponse.json({ clanovi: [] });
-    const korisnici = await prisma.user.findMany({
-      where: { oauthPending: false, deaktiviranAt: null, status: "ACTIVE" },
-      orderBy: [{ wallet: { balance: "desc" } }],
-      select: {
-        id: true,
-        pseudonim: true,
-        verified: true,
-        avatar: true,
-        location: true,
-        createdAt: true,
-        wallet: { select: { balance: true } },
-        krugClanstva: {
-          where: { leftAt: null },
-          select: { krug: { select: { name: true } } },
-          take: 1,
-        },
-      },
-    });
-
-    return NextResponse.json({
-      clanovi: korisnici.map((u) => {
-        return {
-          id: u.id,
-          pseudonim: u.pseudonim,
-          verified: u.verified,
-          avatar: u.avatar,
-          balance: u.wallet?.balance ?? 0,
-          krug: u.krugClanstva[0]?.krug?.name ?? null,
-          // 🔴 Bez nivoa i bez zbira donacija (odluka vlasnika 18.12.2026: nivoa više nema).
-          location: u.location ?? null,
-          createdAt: u.createdAt.toISOString(),
-        };
-      }),
-    });
+  // Četiri kartice o ljudima čitaju isti spisak; redosled bira ekran (`sistem-kartice-pravila.ts`).
+  if (sekcija === "ljudi") {
+    return NextResponse.json({ ljudi: verified ? await ljudiZaKartice() : [] });
   }
 
-  if (sekcija !== "razmene" && sekcija !== "protokol") {
+  if (sekcija !== "razmene" && sekcija !== "protokol" && sekcija !== "svi") {
     return await greska("Nepoznata sekcija.", 400);
   }
+
+  const sirovOd = Number(upit.get("od") ?? "0");
+  const od = Number.isInteger(sirovOd) && sirovOd > 0 ? Math.min(sirovOd, 100_000) : 0;
 
   const zapisi = await prisma.transaction.findMany({
     where:
       sekcija === "razmene"
         ? {
             // Prepisi i uzeti vaučeri (odluka vlasnika 07.12.2026), isto kao `/sistem`.
-            OR: [{ ...USLOV_RAZMENE }, { id: { in: await idZapisaRazmenaVaucerom(KOLIKO_ZAPISA) } }],
+            OR: [{ ...USLOV_RAZMENE }, { id: { in: await idZapisaRazmenaVaucerom(od + PO_UCITAVANJU) } }],
           }
         : {
             // Zapisi Protokola = sve što nije prepis između korisnika.
             // 🔴 Zapis socijalnog programa ulazi samo verifikovanom posmatraču
             // (Pravilnik o programima podrške čl. 20 st. 1–2, set 4.6.7). Uslov je
-            // ISTI onaj koji koriste `/sistem` i `/api/javno/feed`, ne njegova
+            // ISTI onaj koji koristi `/api/javno/feed`, ne njegova
             // kopija — razlaz dva takva upita je već jednom proizveo kvar.
             // Osnov po kome je pravo ostvareno se ne prikazuje nikome (čl. 20 st. 3).
-            ...uslovZapisaProtokola(verified),
+            // „Svi zapisi" (odluka vlasnika 23.12.2026): isto to i svi prepisi između korisnika.
+            OR: [uslovZapisaProtokola(verified), ...(sekcija === "svi" ? [{ type: "TRANSFER" as const }] : [])],
           },
-    orderBy: { createdAt: "desc" },
-    take: KOLIKO_ZAPISA,
+    orderBy: [{ createdAt: "desc" }, { id: "desc" }],
+    skip: od,
+    take: PO_UCITAVANJU + 1,
     include: {
       ...VEZA_PROGRAMA,
       fromWallet: { include: { user: { select: { id: true, pseudonim: true } } } },
@@ -116,21 +81,23 @@ export async function GET(req: Request) {
 
   const locale = await getLocale();
   return NextResponse.json({
-    stavke: zapisi.map((t) => {
+    imaJos: zapisi.length > PO_UCITAVANJU,
+    stavke: zapisi.slice(0, PO_UCITAVANJU).map((t) => {
       const razmena = straneVidiKandidat(t.type, !!t.fromWallet?.user, !!t.toWallet?.user);
-      const od = strana(t.fromWallet?.user, razmena);
-      const ka = strana(t.toWallet?.user, razmena);
+      const salje = strana(t.fromWallet?.user, razmena);
+      const prima = strana(t.toWallet?.user, razmena);
       return {
         id: t.id,
         amount: t.amount,
         type: t.type,
         // Naziv socijalnog programa se sklapa pri čitanju, za verifikovanog.
-        description: opisZapisaProtokola(locale, t, verified),
+        // Opis prepisa između korisnika (napomena) ostaje među njima — isto kao `/api/javno/feed`.
+        description: t.type === "TRANSFER" ? null : opisZapisaProtokola(locale, t, verified),
         createdAt: t.createdAt.toISOString(),
-        fromPseudonim: od.pseudonim,
-        fromId: od.id,
-        toPseudonim: ka.pseudonim,
-        toId: ka.id,
+        fromPseudonim: salje.pseudonim,
+        fromId: salje.id,
+        toPseudonim: prima.pseudonim,
+        toId: prima.id,
         vaucer: sekcija === "razmene" && jeRazmenaVaucerom(t.type),
       };
     }),

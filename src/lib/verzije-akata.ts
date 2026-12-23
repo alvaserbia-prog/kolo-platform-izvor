@@ -90,8 +90,10 @@ export const AKT_USLOVI: Akt = {
   // navršilo 18 godina; čl. 7 st. 2: nalog koji je otvorilo maloletno lice se gasi; odredbe o
   // maloletnom korisniku brisane (odluka vlasnika 18.12.2026: učešće dece se ukida).
   // 5.3.8 — čl. 46 st. 1: spisak prevoda dopunjen bosanskim i slovačkim (odluka vlasnika 22.12.2026).
-  verzija: "5.3.8",
-  fajl: "uslovi_koriscenja_5_3_8.md",
+  // 5.4.2 — čl. 20: domaća hrana i DOMAĆE bez prijave gazdinstva; čl. 19, 22 i 32: bez posebnih
+  // pravila za alkoholno piće i bez isključenja zbog lažne prijave gazdinstva (23.12.2026).
+  verzija: "5.4.2",
+  fajl: "uslovi_koriscenja_5_4_2.md",
 };
 
 export const AKT_POLITIKA: Akt = {
@@ -150,8 +152,9 @@ export const AKT_POLITIKA: Akt = {
   // skine član Kola koji je poziv otvorio (odluka vlasnika 22.12.2026).
   // 5.4.1 — čl. 34 st. 3 t. 5: upozorenja Fondaciji idu mejlom odmah ili u dnevnom pregledu, koji
   // se u bazi čuva 30 dana (odluka vlasnika 23.12.2026).
-  verzija: "5.4.1",
-  fajl: "politika_5_4_1.md",
+  // 5.4.2 — čl. 25: domaća hrana i mapa (adresa po izboru); čl. 22: broj firme iz BiH i Crne Gore.
+  verzija: "5.4.2",
+  fajl: "politika_5_4_2.md",
 };
 
 /**

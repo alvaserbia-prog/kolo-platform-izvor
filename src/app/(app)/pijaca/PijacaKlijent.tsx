@@ -54,7 +54,7 @@ interface Listing {
   sellerId: string;
   sellerPseudonim: string;
   sellerVerified: boolean;
-  /** Oglas u ime odobrenog gazdinstva (Pravilnik o gazdinstvima čl. 18 st. 2). */
+  /** Domaća hrana odobrenog proizvođača (`jeDomace`). */
   domace?: boolean;
 }
 
@@ -68,8 +68,6 @@ interface Props {
   brojVaucera?: number;
   ocitavaVaucere?: boolean;
   vauceriZatvoreni?: Drzava | null;
-  /** Pijaca u ime jednog gazdinstva — ista vrednost ide i uz naredne strane. */
-  gazdinstvoId?: string | null;
   /** Oglasi jednog korisnika (`?oglasivac=`, sa profila) — ide i uz naredne strane. */
   oglasivacId?: string | null;
   isVerified: boolean;
@@ -93,7 +91,6 @@ export default function PijacaKlijent({
   brojVaucera = 0,
   ocitavaVaucere = false,
   vauceriZatvoreni = null,
-  gazdinstvoId = null,
   oglasivacId = null,
   isVerified,
   prijavljen = true,
@@ -120,7 +117,6 @@ export default function PijacaKlijent({
     setGreskaJos(false);
     try {
       const upit = new URLSearchParams({ posle: kursor });
-      if (gazdinstvoId) upit.set("gazdinstvo", gazdinstvoId);
       if (oglasivacId) upit.set("oglasivac", oglasivacId);
       const res = await fetch(`/api/pijaca/jos?${upit}`);
       if (!res.ok) throw new Error();
@@ -140,7 +136,7 @@ export default function PijacaKlijent({
     } finally {
       setUcitavaJos(false);
     }
-  }, [kursor, ucitavaJos, gazdinstvoId, oglasivacId, router]);
+  }, [kursor, ucitavaJos, oglasivacId, router]);
   // Pretraga među svim oglasima (186): dok nisu učitane sve strane, server traži i u
   // ostalima, a nađeni oglasi se dopisuju na spisak (isti upit, `ucitajOglasePijace`).
   const trazeno = useRef(new Set<string>());
@@ -155,7 +151,6 @@ export default function PijacaKlijent({
     let uspeo = false;
     try {
       const upit = new URLSearchParams(parametri);
-      if (gazdinstvoId) upit.set("gazdinstvo", gazdinstvoId);
       if (oglasivacId) upit.set("oglasivac", oglasivacId);
       const res = await fetch(`/api/pijaca/jos?${upit}`);
       if (!res.ok) throw new Error();
@@ -171,7 +166,7 @@ export default function PijacaKlijent({
       setTrazi(false);
       setIshodi((pre) => ({ ...pre, [kljuc]: uspeo }));
     }
-  }, [gazdinstvoId, oglasivacId]);
+  }, [oglasivacId]);
 
   // Filteri žive u adresi (vidi `useStanjeUAdresi`): „nazad" sa oglasa vraća
   // isti izbor — tab, pretragu, sort, cenu i mesta — a ne celu Pijacu iznova.
@@ -183,8 +178,8 @@ export default function PijacaKlijent({
   const jeVauceri = tipPrikaza === "VAUCERI";
   const [vauceri, setVauceri] = useState<VaucerZaFilter[]>([]);
   const setTipPrikaza = (v: TabPijace) => {
-    // Spisak jednog gazdinstva ili oglašivača nema svoje vaučere: tab otvara celu ponudu.
-    if (v === "VAUCERI" && (gazdinstvoId || oglasivacId)) router.push("/pijaca?tip=VAUCERI");
+    // Spisak jednog oglašivača nema svoje vaučere: tab otvara celu ponudu.
+    if (v === "VAUCERI" && oglasivacId) router.push("/pijaca?tip=VAUCERI");
     else postaviTip(v);
   };
   const [selektovaneKat, setSelektovaneKat] = useState<string[]>(initialKat);
@@ -879,9 +874,9 @@ const OglasKartica = memo(function OglasKartica({
             Ranije je stajao kao sitan tekst uz pseudonim i lako se previđao. */}
         {/* Pečati se slažu jedan ispod drugog u gornjem desnom uglu. Oznaka
             DOMAĆE je pečat iste vrste kao „bez potvrde", samo zelen (odluka
-            vlasnika 20.10.2026) — oglas u ime gazdinstva koje je pristupilo
-            sistemu. Fondacija je ne jemči (Uslovi čl. 20 st. 2): ne kaže ništa o
-            kvalitetu ni poreklu robe, samo da oglas stoji u ime gazdinstva. */}
+            vlasnika 20.10.2026) — domaća hrana odobrenog proizvođača.
+            Fondacija je ne jemči (Uslovi čl. 20 st. 2): ne kaže ništa o kvalitetu
+            ni poreklu robe. */}
         <div className="absolute top-2 right-2 flex flex-col items-end gap-1.5">
           {!oglas.sellerVerified ? (
             // Oznaka mora da ostane (Uslovi čl. 18 st. 2), ali kao miran natpis, ne zlatni

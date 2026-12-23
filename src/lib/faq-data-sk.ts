@@ -48,7 +48,7 @@ Zo systému môžeš kedykoľvek odísť, v nastaveniach profilu.`,
 
 Pri registrácii žiadame len prezývku, e-mail a heslo. Nežiadame rodné číslo (JMBG), občiansky preukaz ani fotografiu, ani vtedy, ani pri vstupe do Kola: že si skutočný, potvrdzuje človek, ktorý ťa pozná.
 
-Meno a priezvisko sa vyžadujú len pri piatich veciach: usadlosť (gazdinstvo), verejný dar, družstvo, prihláška patronátu a telefonický hovor. Ostatným sa zobrazujú, len ak zapneš zobrazovanie mena. Meno a telefónne číslo môžeš sám ukázať ľuďom v Kole a kedykoľvek to odvolať. Bez nich prichádzaš len o ľahšiu dohodu. E-mailová adresa nie je nikdy verejne viditeľná.`,
+Meno a priezvisko sa vyžadujú len pri štyroch veciach: verejný dar, družstvo, prihláška patronátu a telefonický hovor. Ostatným sa zobrazujú, len ak zapneš zobrazovanie mena. Meno a telefónne číslo môžeš sám ukázať ľuďom v Kole a kedykoľvek to odvolať. Bez nich prichádzaš len o ľahšiu dohodu. E-mailová adresa nie je nikdy verejne viditeľná.`,
       },
       {
         id: 76,
@@ -124,9 +124,9 @@ Kto potvrdí alebo uvedie niekoho, kto nie je skutočná osoba, stratí tých 1 
         pitanje: `Žijem mimo Srbska, môžem sa zapojiť?`,
         odgovor: `Môžeš. Na občianstvo sa nepýtame a doklady sa nevyžadujú. Kde žiješ, sa určuje podľa miesta, ktoré zapíšeš do účtu.
 
-Kto žije mimo Srbska, otvára si účet, zverejňuje inzeráty, dáva a prijíma, píše ostatným a vstupuje do Kola ako všetci ostatní: uvedie ho niekto, kto ho pozná, a ten môže byť kdekoľvek. Kto žije v Bosne a Hercegovine, môže prihlásiť aj usadlosť (gazdinstvo).
+Kto žije mimo Srbska, otvára si účet, zverejňuje inzeráty, dáva a prijíma, píše ostatným a vstupuje do Kola ako všetci ostatní: uvedie ho niekto, kto ho pozná, a ten môže byť kdekoľvek. Kto žije v Bosne a Hercegovine alebo Čiernej Hore, dostáva aj POENY za domáce potraviny, berie si poukážky a firmu alebo registrovanú usadlosť môže zapísať ako patróna, ktorý dáva tovar a služby.
 
-Zatiaľ im nie sú otvorené dary, poukážky, patronát, obstarávanie, úlohy pre komunitu, družstvá a programy podpory.
+Im zatiaľ nie sú otvorené dary, peňažný patronát, obstarávanie, úlohy pre komunitu, družstvá a programy podpory. Kto žije v inom štáte, sa zatiaľ nezúčastňuje ani na domácich potravinách, poukážkach a patronáte.
 
 Akty boli prijaté v srbčine a táto verzia je rozhodujúca; preklady sú pomocou pre čitateľa.`,
       },
@@ -281,9 +281,9 @@ Celková zapísaná suma, počet krokov a zostatok do hranice sú na stránke �
       {
         id: 24,
         pitanje: `Čo sú patróni a aký je rozdiel oproti daru?`,
-        odgovor: `Patróni sú firmy, podnikatelia, združenia a nositelia registrovaných poľnohospodárskych usadlostí, ktorí podporujú činnosť Fondácie. Zatiaľ tovarmi; patronát v peniazoch sa ešte nezačal.
+        odgovor: `Patróni sú firmy, podnikatelia, združenia a nositelia registrovaných poľnohospodárskych usadlostí zo Srbska, Bosny a Hercegoviny a Čiernej Hory, ktorí podporujú činnosť Fondácie. Zatiaľ tovarmi; patronát v peniazoch sa ešte nezačal.
 
-Patrón nemá účet. POENY sa zapisujú tomu, kto patróna zapísal a podal prihlášku, a ten musí byť v Kole. Za každý dinár hodnoty tovarov sa zapíše jeden POEN; výnimkou sú potraviny, pri ktorých koeficient závisí od spôsobu výroby. Najmenšia prihláška je 10 000 dinárov.
+Patrón nemá účet. POENY sa zapisujú tomu, kto patróna zapísal a podal prihlášku, a ten musí byť v Kole. Za každý dinár hodnoty tovarov sa zapíše jeden POEN; výnimkou sú potraviny, pri ktorých koeficient závisí od spôsobu výroby. Najmenšia prihláška je 10 000 dinárov. Patrón z Bosny a Hercegoviny zapisuje cenu v markách a z Čiernej Hory v eurách: 1 KM sa počíta ako 60 dinárov a 1 euro ako 120 dinárov.
 
 Všetci patróni sú verejne zobrazení na stránke „Patróni“. Dane a účtovníctvo si patrón vedie sám a z platformy si stiahne potvrdenie o odovzdaní.`,
       },
@@ -291,74 +291,59 @@ Všetci patróni sú verejne zobrazení na stránke „Patróni“. Dane a účt
   },
   {
     id: "gazdinstva",
-    naslov: "Usadlosti (gazdinstvá)",
+    naslov: "Domáce potraviny",
     pitanja: [
       {
         id: 103,
-        link: { href: "/gazdinstva", label: "Mapa domácich výrobcov" },
-        pitanje: `Čo je usadlosť (gazdinstvo) v systéme KOLO a prečo je dôležitá?`,
-        odgovor: `Najdôležitejšie, čo sa v komunite vymieňa, sú potraviny. Každý kilogram zemiakov, liter mlieka či pohár medu od domáceho výrobcu zostáva medzi nami, spolu s prácou, ktorá sa do nich vložila, a s dôverou medzi tým, kto vyrába, a tým, kto je.
+        pitanje: `Ako KOLO podporuje domáce potraviny?`,
+        odgovor: `Najdôležitejšie, čo sa v komunite vymieňa, sú potraviny. Každý kilogram zemiakov, liter mlieka či pohár medu od domáceho výrobcu zostáva medzi nami spolu s prácou, ktorá je v nich vložená, a s dôverou medzi tým, kto vyrába, a tým, kto je.
 
-Usadlosť je domácnosť, ktorá vyrába potraviny alebo poľnohospodárske produkty a ponúka ich na Pijaci. Usadlosť nie je používateľom systému a nemá vlastný záznam v Protokole: jej členovia sa zapájajú každý zo svojho účtu a príspevok usadlosti sa zapisuje do osobného záznamu každého člena.
-
-Schválené usadlosti sú zobrazené na mape domácich výrobcov, takže každý vidí, kto v jeho mieste alebo okolí vyrába potraviny a čo ponúka.`,
+Preto ten, kto potraviny sám vyrába a ponúka ich na Pijaci, dostáva POENY, jeho inzeráty nesú označenie DOMAĆE a ľudia ho nájdu na mape a v zozname výrobcov.`,
+        link: { href: "/domaca-hrana", label: "Domáce potraviny" },
       },
       {
         id: 104,
         pitanje: `Musím byť zapísaný v Registri poľnohospodárskych usadlostí?`,
-        odgovor: `Nie. Ak máš záhradu, ovocný sad, sliepky, úle alebo robíš domáce potraviny a ponúkaš ich iným, usadlosť môžeš prihlásiť, aj keď nie je zapísaná v registri. Podmienky sú rovnaké pre zapísanú aj nezapísanú usadlosť.
-
-Ak je zapísaná, do prihlášky uvedieš číslo poľnohospodárskej usadlosti (BPG). Výpis z registra sa neprikladá a BPG sa ostatným nezobrazuje.`,
+        odgovor: `Nie. Ak máš záhradu, sad, sliepky alebo úle, alebo doma robíš zaváraniny, syr a koláče, stačí, že ich ponúkaš na Pijaci. Zápis v registri ti neprináša viac ani menej POENOV.`,
       },
       {
         id: 105,
-        pitanje: `Ako sa usadlosť prihlasuje a koľko to stojí?`,
-        odgovor: `Usadlosť môže prihlásiť každý plnoletý používateľ. Prihláška je bezplatná a podáva sa z osobného účtu: Gazdinstvá → Prihlásiť usadlosť.
+        pitanje: `Čo mám urobiť a koľko to stojí?`,
+        odgovor: `Zverejníš tri inzeráty potravín a na každom označíš „Domáce potraviny, sám ich vyrábam“. Prihláška neexistuje a nič neplatíš.
 
-Do prihlášky uvedieš názov usadlosti, BPG alebo označenie, že usadlosť nie je registrovaná, miesto, adresu a bod na mape, svoju úlohu (nositeľ alebo člen), popis toho, čo vyrábate a ako, a telefónne číslo nositeľa, prípadne svoje, ak nositeľ nemá účet. Vyhlásiš, že údaje sú pravdivé. Ak na tvojom profile ešte nie je zapísané meno a priezvisko, prihláška si ho vyžiada; ukladá sa na tvoj profil, nie na usadlosť, a ostatným sa zobrazuje, len ak zapneš zobrazovanie mena.
-
-Potom pridáš aspoň tri inzeráty potravín alebo poľnohospodárskych produktov v mene usadlosti a ak usadlosť môže mať členov, pozveš členov usadlosti, ktorých osobne poznáš. Keď je všetko pripravené, prihlášku pošleš Fondácii na posúdenie.
-
-Pred schválením sa Fondácia porozpráva s nositeľom, telefonicky alebo osobne, aby sa uistila, že usadlosť existuje a vyrába to, čo je uvedené; s ostatnými členmi nehovorí. Týmto rozhovorom nevstupuješ do Kola a nežiadajú sa pri ňom doklady. Telefónne číslo vidí len Fondácia, používa ho len na tento rozhovor a vymaže ho, keď o prihláške rozhodne; číslo pre zoznam tých, ktorí chcú, aby im niekto zavolal, sa zadáva zvlášť. Ak niečo chýba, prihláška sa vráti na doplnenie s vysvetlením, čo treba doplniť.`,
+Keď zverejníš tretí inzerát, všetky tri sa dostanú k Fondácii na posúdenie. Inzeráty sú počas toho zverejnené. Ak niečo chýba, dostaneš správu, čo doplniť, a po doplnení idú inzeráty znova na posúdenie.`,
       },
       {
         id: 106,
-        pitanje: `Kto môže byť členom usadlosti?`,
-        odgovor: `Členom usadlosti je používateľ, ktorý na usadlosti pracuje natrvalo alebo príležitostne. Môže byť členom len jednej usadlosti.
+        pitanje: `Mám registrovanú usadlosť. Môžem dávať poukážky?`,
+        odgovor: `Môžeš, ako patrón. Nositeľ zapíše usadlosť s číslom z registra a keď Fondácia zápis schváli, prihlási tovar na poukážky. Platí to aj pre usadlosti z Bosny a Hercegoviny a Čiernej Hory.
 
-Členov pozýva člen usadlosti, ktorý je členom Kola, a to ľudí, ktorých osobne pozná; za pozvaného zodpovedá ten, kto ho pozval. Pozvaný prijme pozvanie spolu s vyhlásením, že na usadlosti pracuje, a so svojím menom a priezviskom. Usadlosť, ktorú prihlásil kandidát alebo hosť Kola, prijíma členov až vtedy, keď jeho potvrdí člen Kola, resp. Fondácia.
-
-Usadlosť na platforme spravujú jej členovia, ktorí sú členmi Kola, a ten, kto ju prihlásil. Za pravdivosť údajov zodpovedá jedna osoba: nositeľ zapísanej usadlosti, prípadne ten, kto prihlášku podal, ak usadlosť nie je v registri.`,
+Poukážky a POENY za domáce potraviny sú dve oddelené veci: môžeš urobiť jedno, druhé alebo oboje.`,
+        link: { href: "/postani-pokrovitelj/upis?vrsta=GAZDINSTVO", label: "Zapísať usadlosť" },
       },
       {
         id: 107,
-        pitanje: `Aký je príspevok usadlosti a kedy sa zapisuje?`,
-        odgovor: `Keď Fondácia usadlosť schváli, členom patria POENY podľa poradia pristúpenia: prvému členovi 5 000 a druhému až šiestemu po 2 000. Usadlosť s jedným členom má spolu 5 000, s tromi členmi 9 000 a so šiestimi alebo viacerými 15 000 POENOV.
+        pitanje: `Koľko POENOV dostanem za domáce potraviny a kedy?`,
+        odgovor: `5 000 POENOV, raz. Patria ti, keď Fondácia inzeráty schváli, a zapíšu sa, keď si v Kole. Dovtedy ich vidíš na obrazovke POEN ako zaznamenaný príspevok.
 
-POENY sa ti zapíšu, keď splníš dve podmienky: máš inzerát, ktorým niečo ponúkaš, v mene usadlosti alebo osobný, a si v Kole. Dovtedy ich vidíš na obrazovke POEN ako zaznamenaný príspevok.
-
-Príspevok usadlosti môžeš mať len za jednu usadlosť.`,
+Zostávajú tvoje, aj keď neskôr prestaneš potraviny ponúkať. Kto už POENY dostal cez usadlosť, nedostane ich znova.`,
       },
       {
         id: 108,
-        pitanje: `Čo znamená označenie DOMAĆE pri inzeráte?`,
-        odgovor: `Keď člen usadlosti pridáva inzerát, vyberie si, či ho pridáva v mene usadlosti alebo ako osobný inzerát, napríklad keď ponúka službu alebo vedomosti, ktoré s usadlosťou nesúvisia.
+        pitanje: `Čo znamená označenie DOMAĆE na inzeráte?`,
+        odgovor: `Že ten, kto ponúka, označil, že potraviny sám vyrába, a že Fondácia posúdila jeho inzeráty. Fondácia neoveruje a neručí za pôvod, kvalitu ani bezpečnosť potravín; za to zodpovedá ten, kto inzerát zverejnil.
 
-Inzerát v mene schválenej usadlosti nesie označenie DOMAĆE (domáce) a vedie na profil usadlosti. Označenie znamená len to, že inzerát bol pridaný v mene usadlosti, ktorá pristúpila k systému. Fondácia neoveruje ani nezaručuje pôvod, kvalitu ani bezpečnosť ponúkaného; za to zodpovedá ten, kto inzerát pridal.
-
-Sumu v inzeráte určuje ten, kto inzerát pridáva. POEN z výmeny ide vždy do osobného záznamu toho, kto inzerát pridal; usadlosť nemá spoločný záznam.`,
+Sumu v inzeráte určuje ten, kto inzerát zverejňuje.`,
       },
       {
         id: 109,
-        pitanje: `Je na mape vidieť moju adresu?`,
-        odgovor: `Áno. Schválená usadlosť je na mape zobrazená bodom na presnom mieste spolu s názvom, miestom, popisom, inzerátmi a prezývkami členov a adresa sa zobrazuje na základe vyhlásenia, ktoré dávaš v prihláške. Zobrazenie je podmienkou príspevku usadlosti a trvá, kým usadlosť existuje. Bod môžeš posunúť kliknutím na mapu.
-
-Zobrazenie sa skončí, keď usadlosť zanikne, napríklad vymazaním. Vtedy sa členom odpíše príspevok usadlosti, aj keď sa im tým záznam dostane do mínusu. Mínus nie je dlh: vyplní ho prvý POEN, ktorý príde. Pred vymazaním vidíš, koľko ti bude odpísané.`,
+        pitanje: `Vidno na mape moju adresu?`,
+        odgovor: `Iba ak ju sám zapíšeš. Keď Fondácia inzeráty schváli, zapíšeš obec a na mape stojíš v jej strede pod svojou prezývkou. Ak chceš, aby ťa ľudia ľahšie našli, zapíš aj adresu; môžeš ju kedykoľvek vymazať.`,
       },
       {
         id: 110,
-        pitanje: `Čo ak moju usadlosť prihlásil niekto iný?`,
-        odgovor: `Ozvi sa Fondácii. Prihlásenie cudzej usadlosti bez vedomia jej členov je nepravdivé vyhlásenie. Keď to Fondácia zistí, usadlosť zaniká a príspevok usadlosti sa odpíše všetkým, ktorí boli jej členmi. Zo systému sa vylúči len ten, kto nepravdivé vyhlásenie dal alebo o ňom vedel. Každý, koho sa to týka, dostane upozornenie a môže podať námietku.`,
+        pitanje: `Čo ak niekto nepravdivo tvrdí, že potraviny sám vyrába?`,
+        odgovor: `Ozvi sa Fondácii. Keď zistí, že vyhlásenie nie je pravdivé, schválenie sa zruší, inzeráty stratia označenie DOMAĆE a získané POENY sa odpíšu, aj keď tým záznam klesne do mínusu. Za domáce potraviny ich už nemôže dostať. Dostane o tom oznámenie a môže podať námietku.`,
       },
     ],
   },
@@ -482,7 +467,7 @@ Svoje daňové povinnosti si vedieš sám, rovnako ako mimo KOLA. Za tovar, doda
 
 Kto je zapísaný ako výrobca, ponúka ich ako kdekoľvek inde: v originálnom balení, s deklaráciou a kolkom spotrebnej dane. Pri pálenke a víne vyrobených pre vlastnú potrebu predpisy predaj neumožňujú, ani v malých množstvách.
 
-Inzerát, ktorým ponúkaš alkoholický nápoj, sa zverejní ako každý iný. Keď Fondácia zistí, že sa inzerátom ponúka alkoholický nápoj, označí ho a upozorní ťa na to. Takýto inzerát nenesie príspevok za prvý inzerát, nezapočítava sa do inzerátov usadlosti a nenesie označenie DOMAĆE. Fondácia neoveruje, či je ponúkajúci registrovaný; za to, čo ponúka, zodpovedá ten, kto ponúka.
+Inzerát, ktorým ponúkaš alkoholický nápoj, sa zverejní ako každý iný. Fondácia neoveruje, či je ponúkajúci registrovaný; za to, čo ponúka, zodpovedá ten, kto ponúka.
 
 Vo svojom prípade sa obráť na daňovú správu (Poreska uprava), resp. na ministerstvo príslušné pre poľnohospodárstvo.`,
       },
@@ -546,7 +531,7 @@ Vylúčený používateľ stráca prístup, POEN a ZRNO sa odpíšu Protokolu, o
       {
         id: 33,
         pitanje: `Môžem podať námietku proti rozhodnutiu Fondácie?`,
-        odgovor: `Áno. Námietku zo svojho profilu môže podať každý používateľ, aj pred vstupom do Kola: proti prepisu v súvislosti s výmenou, proti podielu zo spoločného obstarávania, proti poukážke, proti rozhodnutiu o vstupe do Kola, proti pozastaveniu a vylúčeniu, proti rozhodnutiu o programe, proti rozhodnutiu o usadlosti, jej zániku a odpise, proti odstránenému inzerátu, proti nesprávnemu údaju o sebe a proti každému inému rozhodnutiu Fondácie, ktoré sa ho týka.
+        odgovor: `Áno. Námietku zo svojho profilu môže podať každý používateľ, aj pred vstupom do Kola: proti prepisu v súvislosti s výmenou, proti podielu zo spoločného obstarávania, proti poukážke, proti rozhodnutiu o vstupe do Kola, proti pozastaveniu a vylúčeniu, proti rozhodnutiu o programe, proti rozhodnutiu o domácich potravinách, proti odstránenému inzerátu, proti nesprávnemu údaju o sebe a proti každému inému rozhodnutiu Fondácie, ktoré sa ho týka.
 
 Fondácia musí námietku vybaviť do 30 dní, s odôvodnením.
 

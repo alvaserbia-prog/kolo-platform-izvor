@@ -4,7 +4,7 @@ import dynamic from "next/dynamic";
 import { useMemo, useState } from "react";
 import { useTranslations } from "next-intl";
 import Segmenti from "@/components/ui/Segmenti";
-import MapaZajednicka from "@/app/gazdinstva/MapaZajednicka";
+import MapaZajednicka from "@/components/MapaZajednicka";
 import type { MestoNaMapi } from "@/lib/mapa-korisnika-pravila";
 import type { TackaMape } from "@/lib/mapa-pravila";
 

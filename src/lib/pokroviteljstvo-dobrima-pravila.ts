@@ -41,8 +41,8 @@ import {
 import type { UcesnikProvera } from "@/lib/nabavka-pravila";
 import { FONDACIJA } from "@/lib/donacija-ugovor";
 import { MAX_MESTA_PREDAJE, mestaPredaje, prikazMestaPredaje, procitajTackePredaje, type TackaMesta } from "@/lib/mesta-pravila";
-import { lokacijaUSrbiji } from "@/lib/gazdinstvo-pravila";
-import { ZAOKRUZIVANJE_STIPS } from "@/lib/stips-bilten-pravila";
+import { NAZIV_DRZAVE, drzavaMesta, tackaUDrzavi } from "@/lib/drzava-pravila";
+import { OZNAKA_BROJA_FIRME, VALUTA_DAVAOCA, uDinare, type DrzavaDavaoca, type Valuta } from "@/lib/drzava-davaoca-pravila";
 
 // ─── Konstante iz akta ────────────────────────────────────────────────────────
 
@@ -280,44 +280,9 @@ export function vrednostUgovora(brojVaucera: number, cenaPoJedinici: number): nu
   return Math.round(brojVaucera * cenaPoJedinici * 100) / 100;
 }
 
-/**
- * STIPS cena (čl. 29 st. 1, set 5.1.3): kad je predmet poljoprivredni proizvod za koji Sistem
- * tržišnih informacija poljoprivrede Srbije (STIPS) objavljuje cenu, cena po jedinici je cena
- * za Republiku Srbiju — aritmetički prosek dominantnih cena svih pijaca koje su u poslednjem
- * biltenu objavile cenu za tu kategoriju, zaokružen kao u biltenu (`prosekStips`) — a ne cena iz
- * cenovnika. 🔴 Fondacija pri prihvatanju bira samo KATEGORIJU; cenu, bilten i cene pijaca
- * sistem povlači iz evidencije biltena (`cenaStipsZa`), pa proizvoljna cena mimo biltena ne
- * može da se unese. Izvor (bilten i cene pijaca) se snima uz ugovor.
- */
-export function procitajStipsKategoriju(
-  b: Record<string, unknown> | null | undefined,
-): { ok: true; kategorija: string | null } | { ok: false; razlog: string } {
-  if (!b || b.stips !== true) return { ok: true, kategorija: null };
-  const kategorija = typeof b.stipsKategorija === "string" ? b.stipsKategorija.trim() : "";
-  if (kategorija.length < 2 || kategorija.length > 120)
-    return { ok: false, razlog: "Izaberi kategoriju proizvoda iz STIPS biltena." };
-  return { ok: true, kategorija };
-}
-
-/** Izvor STIPS cene kako ga navodi ugovor: bilten (broj, datum, link) i cene pijaca. */
-export type StipsUgovor = {
-  kategorija: string;
-  jedinica: string;
-  biltenBroj: string;
-  biltenUrl: string;
-  datumObjave: Date;
-  pijace: { pijaca: string; cena: number }[];
-};
-
-/** Rečenica o izvoru cene (ugovor i ekran): bilten, zaokruživanje i cene pijaca. */
-export function izvorStipsCene(s: StipsUgovor, datum: (d: Date) => string = (d) => d.toLocaleDateString("sr-RS")): string {
-  const pijace = s.pijace.map((p) => `${p.pijaca} ${p.cena.toLocaleString("sr-RS")}`).join(", ");
-  return (
-    `cena za Republiku Srbiju za kategoriju „${s.kategorija}” (${s.jedinica}) je aritmetički prosek dominantnih cena ` +
-    `pijaca iz biltena Sistema tržišnih informacija poljoprivrede Srbije br. ${s.biltenBroj} od ${datum(s.datumObjave)} ` +
-    `(${s.biltenUrl}), ${ZAOKRUZIVANJE_STIPS}; cene pijaca: ${pijace}`
-  );
-}
+// 🔴 Cena je UVEK iz cenovnika davaoca, i za poljoprivredni proizvod (odluka vlasnika 23.12.2026:
+// STIPS bilten se za pokroviteljstvo ukida). Bilten ostaje samo za program raspodele hrane i lanac
+// (`protokol/lanac.ts`). Kolone `stips*` nose zatečene ugovore i ne pišu se.
 
 /** Čl. 29 st. 3 — vrednost ugovora mora biti između 10.000 i 50.000 RSD. */
 export function uGranicamaVrednosti(vrednostRsd: number): boolean {
@@ -641,7 +606,11 @@ export type PredmetPrijaveDobra = {
   vrsta: "DOBRO" | "USLUGA";
   opis: string;
   brojVaucera: number;
+  /** Uvek u dinarima. */
   cenaPoJedinici: number;
+  /** Cena iz cenovnika i valuta davaoca; kod davaoca iz Srbije isto što i `cenaPoJedinici`. */
+  cenaUValuti: number;
+  valuta: Valuta;
   vrednostRsd: number;
   rokVazenjaMeseci: number;
   adresaPredaje: string;
@@ -699,6 +668,8 @@ const daJe = (v: unknown) => v === true || v === "true";
  */
 export function procitajPredmetDobra(
   b: Record<string, unknown>,
+  /** Država registra davaoca — određuje valutu cene iz cenovnika. */
+  drzava: DrzavaDavaoca = "RS",
 ): { ok: true; podaci: PredmetPrijaveDobra } | { ok: false; razlog: string } {
   const tekst = (v: unknown) => (typeof v === "string" ? v.trim().replace(/\s+/g, " ") : "");
   const vrsta = b.vrsta === "DOBRO" || b.vrsta === "USLUGA" ? b.vrsta : null;
@@ -712,8 +683,10 @@ export function procitajPredmetDobra(
   if (!Number.isInteger(brojVaucera) || brojVaucera < 1 || brojVaucera > MAX_VAUCERA_PO_UGOVORU)
     return { ok: false, razlog: "Broj vaučera mora biti ceo broj između 1 i 500." };
 
-  const cenaPoJedinici = Number(b.cenaPoJedinici);
-  if (!Number.isFinite(cenaPoJedinici) || cenaPoJedinici <= 0 || Math.round(cenaPoJedinici * 100) !== cenaPoJedinici * 100)
+  const valuta = VALUTA_DAVAOCA[drzava];
+  const cenaUValuti = Number(b.cenaPoJedinici);
+  const cenaPoJedinici = uDinare(cenaUValuti, valuta);
+  if (!Number.isFinite(cenaUValuti) || cenaUValuti <= 0 || Math.abs(Math.round(cenaUValuti * 100) - cenaUValuti * 100) > 1e-6)
     return { ok: false, razlog: "Cena po jedinici mora biti pozitivan iznos, najviše na dve decimale." };
 
   const vrednostRsd = vrednostUgovora(brojVaucera, cenaPoJedinici);
@@ -743,8 +716,10 @@ export function procitajPredmetDobra(
     dodatnaMestaPredaje.push({ mesto, adresa: adr });
   }
 
-  const tackePredaje = procitajTackePredaje(b.tackePredaje, 1 + dodatnaMestaPredaje.length, lokacijaUSrbiji);
-  if (!tackePredaje) return { ok: false, razlog: "Tačka mesta predaje mora biti na mapi Srbije." };
+  const mestaZaTacke = [tekst(b.mesto), ...dodatnaMestaPredaje.map((m) => m.mesto)];
+  const tackePredaje = procitajTackePredaje(b.tackePredaje, mestaZaTacke.length, (lat, lng, i) =>
+    tackaUDrzavi(lat, lng, drzavaMesta(mestaZaTacke[i])));
+  if (!tackePredaje) return { ok: false, razlog: "Tačka mesta predaje mora biti u državi izabranog mesta." };
 
   // Čl. 28 st. 3 — izjava o propisima.
   if (!daJe(b.izjavaPropisi))
@@ -764,7 +739,7 @@ export function procitajPredmetDobra(
 
   return {
     ok: true,
-    podaci: { vrsta, opis, brojVaucera, cenaPoJedinici, vrednostRsd, rokVazenjaMeseci: ROK_VAZENJA_MESECI, adresaPredaje: adresa, dodatnaMestaPredaje, tackePredaje, hrana },
+    podaci: { vrsta, opis, brojVaucera, cenaPoJedinici, cenaUValuti, valuta, vrednostRsd, rokVazenjaMeseci: ROK_VAZENJA_MESECI, adresaPredaje: adresa, dodatnaMestaPredaje, tackePredaje, hrana },
   };
 }
 
@@ -819,7 +794,11 @@ export function generisiUgovorDobraTekst(p: {
   vrsta: "DOBRO" | "USLUGA";
   opis: string;
   brojVaucera: number;
+  /** Uvek u dinarima. */
   cenaPoJedinici: number;
+  /** Davalac van Srbije: država registra i cena iz cenovnika u njegovoj valuti. */
+  drzava?: DrzavaDavaoca;
+  cenaUValuti?: number | null;
   vrednostRsd: number;
   mesto: string;
   adresaPredaje: string | null;
@@ -829,11 +808,15 @@ export function generisiUgovorDobraTekst(p: {
   datum: Date;
   /** Set 5.0.5 — vrsta i poreklo hrane (čl. 22 st. 5); `null` = nije hrana. */
   hrana?: { vrsta: VrstaHrane; kategorija: Kategorija } | null;
-  /** Set 5.1.3 — STIPS cena (čl. 29 st. 1); tada je `cenaPoJedinici` ta cena. `null` = cenovnik. */
-  stips?: StipsUgovor | null;
 }): string {
   const rsd = (n: number) => n.toLocaleString("sr-RS", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   const gazdinstvo = p.vrstaDavaoca === "GAZDINSTVO";
+  const drzava = p.drzava ?? "RS";
+  const valuta = drzava === "RS" ? null : VALUTA_DAVAOCA[drzava];
+  const uDrzavi = drzava === "RS" ? "" : `, ${NAZIV_DRZAVE[drzava]}`;
+  const brojFirme = drzava === "RS"
+    ? `matični broj ${p.maticniBroj ?? ""}, PIB ${p.pib ?? ""}`
+    : `${OZNAKA_BROJA_FIRME[drzava]} ${p.maticniBroj ?? ""}`;
   const predmet = p.vrsta === "DOBRO" ? "dobro" : "uslugu";
   const predaja = p.vrsta === "DOBRO" ? "preda dobro" : "pruži uslugu";
   const mesta = mestaPredaje(p);
@@ -853,8 +836,8 @@ export function generisiUgovorDobraTekst(p: {
     `Zaključen dana ${p.datum.toLocaleDateString("sr-RS")} između:`,
     gazdinstvo
       ? `1) ${p.zastupnikImePrezime}, nosilac registrovanog poljoprivrednog gazdinstva „${p.naziv}", ` +
-        `broj gazdinstva ${p.bpg ?? ""} (u daljem tekstu: Davalac), i`
-      : `1) ${p.naziv}, sa sedištem na adresi ${p.adresaSedista ?? ""}, matični broj ${p.maticniBroj ?? ""}, PIB ${p.pib ?? ""}, ` +
+        `broj gazdinstva ${p.bpg ?? ""}${uDrzavi} (u daljem tekstu: Davalac), i`
+      : `1) ${p.naziv}, sa sedištem na adresi ${p.adresaSedista ?? ""}${uDrzavi}, ${brojFirme}, ` +
         `koga zastupa ${podnosilac} (u daljem tekstu: Davalac), i`,
     `2) ${FONDACIJA} (u daljem tekstu: Fondacija).`,
     "",
@@ -868,8 +851,8 @@ export function generisiUgovorDobraTekst(p: {
         ? ` Predmet je hrana (${HRANA_U_UGOVORU.vrsta[p.hrana.vrsta]}); poreklo, koje Fondacija utvrđuje prihvatanjem prijave na osnovu podataka Davaoca: ${HRANA_U_UGOVORU.kategorija[p.hrana.kategorija]}.`
         : ""),
     `Član 2. Davalac izdaje ${p.brojVaucera} vaučera; svaki vaučer glasi na ${p.vrsta === "DOBRO" ? "jedno tačno određeno dobro" : "jednu tačno određenu uslugu"} iz člana 1. ` +
-      (p.stips
-        ? `Vrednost donacije iznosi ${rsd(p.vrednostRsd)} dinara (${p.brojVaucera} × ${rsd(p.cenaPoJedinici)} dinara; ${izvorStipsCene(p.stips)}).`
+      (valuta && p.cenaUValuti != null
+        ? `Vrednost donacije iznosi ${rsd(p.vrednostRsd)} dinara (${p.brojVaucera} × ${rsd(p.cenaUValuti)} ${valuta.oznaka}, prema ceni koju Davalac primenjuje u prometu, po stalnom odnosu 1 ${valuta.oznaka} = ${valuta.uDinarima} dinara).`
         : `Vrednost donacije iznosi ${rsd(p.vrednostRsd)} dinara (${p.brojVaucera} × ${rsd(p.cenaPoJedinici)} dinara, prema ceni koju Davalac primenjuje u prometu).`),
     `Član 3. Vaučeri važe jednu godinu od izdavanja. ${mestoClan}`,
     // Član 2 i 4 po donacijama čl. 31 st. 2 t. 3 i 5 posle kruga 4 doktrine u aktima (19.12.2026);
@@ -905,12 +888,12 @@ export type StavkaRangListeDobara = { naziv: string; logoUrl: string | null; vre
  * stranici (logotip ostaje bez veze ka sajtu pokrovitelja, odluka vlasnika 09.12.2026).
  */
 export function rangListaDobara(
-  ugovori: { vrstaDavaoca: VrstaDavaoca; maticniBroj: string | null; bpg: string | null; naziv: string; logoUrl?: string | null; vrednostRsd: number; potpisanoAt: Date | null }[],
+  ugovori: { drzava?: string; vrstaDavaoca: VrstaDavaoca; maticniBroj: string | null; bpg: string | null; naziv: string; logoUrl?: string | null; vrednostRsd: number; potpisanoAt: Date | null }[],
 ): StavkaRangListeDobara[] {
   const zbir = new Map<string, { naziv: string; logoUrl: string | null; vrednostRsd: number; poslednji: number; poslednjiLogo: number }>();
   for (const u of ugovori) {
     if (!u.potpisanoAt) continue;
-    const k = u.vrstaDavaoca === "GAZDINSTVO" ? `G:${u.bpg ?? u.naziv}` : `F:${u.maticniBroj ?? u.naziv}`;
+    const k = u.vrstaDavaoca === "GAZDINSTVO" ? `${u.drzava ?? "RS"}:G:${u.bpg ?? u.naziv}` : `${u.drzava ?? "RS"}:F:${u.maticniBroj ?? u.naziv}`;
     const t = u.potpisanoAt.getTime();
     const logo = u.logoUrl ?? null;
     const s = zbir.get(k);

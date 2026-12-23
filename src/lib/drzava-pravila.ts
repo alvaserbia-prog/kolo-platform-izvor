@@ -151,7 +151,10 @@ export function bezOznakeDrzave(mesto: string): string {
 export const DELOVI_SISTEMA = [
   "DONACIJE",
   "VAUCERI",
+  /** Pokroviteljstvo u novcu i partnerstvo. */
   "POKROVITELJSTVO",
+  /** Upis pokrovitelja i pokroviteljstvo u robi i uslugama (vaučeri). */
+  "POKROVITELJSTVO_DOBRA",
   "NABAVKE",
   "OPERATIVNI",
   "TIM_KOLA",
@@ -162,6 +165,9 @@ export const DELOVI_SISTEMA = [
 
 export type DeoSistema = (typeof DELOVI_SISTEMA)[number];
 
+/** BiH i Crna Gora: gazdinstva (05.12.2026), vaučeri i pokroviteljstvo u robi (23.12.2026). */
+const OTVORENO_BIH_CG: readonly DeoSistema[] = ["GAZDINSTVA", "VAUCERI", "POKROVITELJSTVO_DOBRA"];
+
 /**
  * Šta licima koja žive u državi NIJE otvoreno. Srbija: ništa. Bosna i Hercegovina:
  * svi delovi sa spiska osim gazdinstava, dok ih ne otvori nova odluka. Ostale države
@@ -170,8 +176,8 @@ export type DeoSistema = (typeof DELOVI_SISTEMA)[number];
  */
 export const ZATVORENO_ZA_DRZAVU: Record<Drzava, readonly DeoSistema[]> = {
   RS: [],
-  BA: DELOVI_SISTEMA.filter((d) => d !== "GAZDINSTVA"),
-  ME: DELOVI_SISTEMA.filter((d) => d !== "GAZDINSTVA"),
+  BA: DELOVI_SISTEMA.filter((d) => !OTVORENO_BIH_CG.includes(d)),
+  ME: DELOVI_SISTEMA.filter((d) => !OTVORENO_BIH_CG.includes(d)),
   OSTALE: DELOVI_SISTEMA,
 };
 
@@ -188,13 +194,15 @@ export function zatvoreniDelovi(drzava: Drzava): DeoSistema[] {
 export const STRANICE_DELA: Record<DeoSistema, readonly string[]> = {
   DONACIJE: ["/doniraj", "/donacije", "/podrzi-kolo"],
   VAUCERI: ["/vauceri"],
-  POKROVITELJSTVO: ["/postani-pokrovitelj"],
+  // Novac i partnerstvo nemaju svoju stranicu: dugmad su na strani pokrovitelja.
+  POKROVITELJSTVO: [],
+  POKROVITELJSTVO_DOBRA: ["/postani-pokrovitelj"],
   NABAVKE: ["/nabavke"],
   OPERATIVNI: ["/doprinos-oglasi"],
   TIM_KOLA: ["/tim-kola"],
   ZADRUGE: ["/zadruge"],
   PROGRAMI: ["/programi"],
-  GAZDINSTVA: ["/gazdinstva/prijava"],
+  GAZDINSTVA: ["/domaca-hrana"],
 };
 
 /** Kom delu sistema pripada stranica; `null` za sve ostale. */

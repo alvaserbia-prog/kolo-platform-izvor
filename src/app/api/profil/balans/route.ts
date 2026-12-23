@@ -4,7 +4,7 @@ import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { dohvatiZabelezen } from "@/lib/protokol/doprinos-sadrzaju";
-import { dohvatiZabelezenGazdinstva } from "@/lib/protokol/gazdinstvo";
+import { dohvatiZabelezenuDomacuHranu } from "@/lib/protokol/domaca-hrana";
 
 export async function GET() {
   const session = await getServerSession(authOptions);
@@ -21,7 +21,7 @@ export async function GET() {
     }),
     dohvatiZabelezen(session.user.id),
     // Doprinos gazdinstva (Pravilnik o gazdinstvima čl. 15, 16) čeka sopstveni potez — oglas i potvrdu.
-    dohvatiZabelezenGazdinstva(session.user.id),
+    dohvatiZabelezenuDomacuHranu(session.user.id),
   ]);
   const zabelezenDoprinos = zabelezenOglas + (zabelezenGazdinstva?.iznos ?? 0);
 

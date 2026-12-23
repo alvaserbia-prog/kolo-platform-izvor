@@ -44,7 +44,7 @@ export async function GET(req: NextRequest) {
       AND: [
         // 🔴 Zapis socijalnog programa izlazi pojedinačno SAMO verifikovanom
         // posmatraču (programi čl. 20 st. 1–2, set 4.6.7), i uslov za to stoji na jednom
-        // mestu — `uslovZapisaProtokola`. Isti koriste `/sistem` i
+        // mestu — `uslovZapisaProtokola`. Isti koristi
         // `/api/pocetna/liste`; prepisan, razišao bi se pri prvoj izmeni.
         //
         // 🔴 Iznos je kod dva programa invertibilan: `izracunajStariji` daje

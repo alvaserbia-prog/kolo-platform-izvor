@@ -1,6 +1,6 @@
 import { prisma } from "@/lib/prisma";
 import type { Prisma } from "@/generated/prisma/client";
-import { GAZDINSTVO_ZA_OZNAKU, jeDomace } from "@/lib/protokol/gazdinstvo";
+import { jeDomace } from "@/lib/domaca-hrana-pravila";
 import { razresiKorisnikaIzAdrese } from "@/lib/pseudonim";
 import { drzavaMesta, type Drzava } from "@/lib/drzava-pravila";
 import { mestaOglasa } from "@/lib/mesta-pravila";
@@ -20,15 +20,12 @@ export const OGLASA_PO_STRANI = 60;
  * a nastavak se traži po `id`-u poslednjeg prikazanog oglasa.
  */
 export async function ucitajOglasePijace({
-  gazdinstvoId = null,
   oglasivacId = null,
   posleId = null,
   pretraga = null,
   drzava = null,
   radijus = null,
 }: {
-  /** Već provereno odobreno gazdinstvo (`odobrenoGazdinstvo`), ili `null`. */
-  gazdinstvoId?: string | null;
   /** Već proveren oglašivač (`vidljivOglasivac`), ili `null`. */
   oglasivacId?: string | null;
   /** `id` poslednjeg oglasa koji je klijent već dobio; `null` za prvu stranu. */
@@ -46,15 +43,9 @@ export async function ucitajOglasePijace({
    */
   radijus?: { od: Koordinate; km: number } | null;
 }) {
-  const osnov: Prisma.MarketplaceListingWhereInput = gazdinstvoId
-    ? {
-        status: "ACTIVE",
-        gazdinstvoId,
-        seller: { clanstvaGazdinstva: { some: { gazdinstvoId, status: "ODOBREN" } } },
-      }
-    : oglasivacId
-      ? { status: "ACTIVE", sellerId: oglasivacId }
-      : { status: "ACTIVE" };
+  const osnov: Prisma.MarketplaceListingWhereInput = oglasivacId
+    ? { status: "ACTIVE", sellerId: oglasivacId }
+    : { status: "ACTIVE" };
   const q = pretraga?.trim().slice(0, 100) || null;
   let uslov: Prisma.MarketplaceListingWhereInput = q
     ? {
@@ -101,9 +92,8 @@ export async function ucitajOglasePijace({
       cenaTip: true, price: true, cenaDo: true,
       category: true, images: true, location: true, dodatnaMesta: true, createdAt: true,
       sellerId: true,
-      alkoholnoPice: true,
-      seller: { select: { pseudonim: true, verified: true } },
-      gazdinstvo: GAZDINSTVO_ZA_OZNAKU,
+      domacaHranaAt: true,
+      seller: { select: { pseudonim: true, verified: true, proizvodjacHrane: { select: { status: true } } } },
     },
   });
 
@@ -152,13 +142,4 @@ export async function vidljivOglasivac(adresa: string | null | undefined) {
   const id = await razresiKorisnikaIzAdrese(adresa);
   if (!id) return null;
   return prisma.user.findUnique({ where: { id }, select: { id: true, pseudonim: true } });
-}
-
-/** Oglasi u ime jednog gazdinstva (`?gazdinstvo=<id>`): samo odobreno gazdinstvo. */
-export async function odobrenoGazdinstvo(id: string | null | undefined) {
-  if (!id) return null;
-  return prisma.gazdinstvo.findFirst({
-    where: { id, status: "ODOBRENO" },
-    select: { id: true, naziv: true },
-  });
 }

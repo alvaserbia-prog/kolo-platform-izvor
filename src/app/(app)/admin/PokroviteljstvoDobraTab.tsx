@@ -3,6 +3,8 @@
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { useTranslations, useLocale } from "next-intl";
+import { NAZIV_DRZAVE } from "@/lib/drzava-pravila";
+import { OZNAKA_BROJA_FIRME, VALUTA_DAVAOCA, type DrzavaDavaoca } from "@/lib/drzava-davaoca-pravila";
 import { intlTag } from "@/lib/format";
 import Pseudonim from "@/components/Pseudonim";
 import AdminLogotip from "./AdminLogotip";
@@ -47,6 +49,7 @@ type Ugovor = {
   naziv: string;
   pib: string | null;
   maticniBroj: string | null;
+  drzava: DrzavaDavaoca;
   adresaSedista: string | null;
   zastupnikImePrezime: string;
   zastupnikFunkcija: string;
@@ -76,6 +79,10 @@ type Ugovor = {
   poenEvidentirano: number | null;
   zabelezeno: boolean;
   poenaPoVauceru: number | null;
+  /** Davalac van Srbije: cena iz cenovnika u njegovoj valuti i stalan odnos prema dinaru. */
+  valuta: string | null;
+  cenaUValuti: number | null;
+  odnosPremaDinaru: number | null;
   stipsCena: number | null;
   stipsKategorija: string | null;
   stipsDatumObjave: string | null;
@@ -97,6 +104,7 @@ type Zabrana = {
   id: string;
   vrstaDavaoca: "FIRMA" | "GAZDINSTVO";
   maticniBroj: string | null;
+  drzava: DrzavaDavaoca;
   bpg: string | null;
   naziv: string;
   razlog: string;
@@ -105,15 +113,7 @@ type Zabrana = {
   skidanjeRazlog: string | null;
 };
 
-/**
- * STIPS cena uz prihvatanje (donacije čl. 29 st. 1, set 5.1.3): superadmin bira samo kategoriju;
- * cenu, bilten i cene pijaca povlači sistem iz evidencije biltena (Pokrovitelji → STIPS).
- */
-type StipsUnos = { stips: boolean; kategorija: string };
-const STIPS_PRAZNO: StipsUnos = { stips: false, kategorija: "" };
-type StipsPregled = { cena: number; jedinica: string; biltenBroj: string; biltenUrl: string; datumObjave: string; pijace: { pijaca: string; cena: number }[] } | null;
-
-export default function PokroviteljstvoDobraTab({ onDone, superadmin = false }: { onDone?: () => void; superadmin?: boolean }) {
+export default function PokroviteljstvoDobraTab({ onDone }: { onDone?: () => void }) {
   const t = useTranslations("admin");
   const locale = useLocale();
   const { data: ugovori = [], isLoading, refetch } = useQuery({
@@ -134,28 +134,6 @@ export default function PokroviteljstvoDobraTab({ onDone, superadmin = false }: 
   });
   const [radi, setRadi] = useState<string | null>(null);
   const [otvoren, setOtvoren] = useState<string | null>(null);
-  const [stipsUnos, setStipsUnos] = useState<Record<string, StipsUnos>>({});
-  const stipsZa = (id: string) => stipsUnos[id] ?? STIPS_PRAZNO;
-  const postaviStips = (id: string, izmena: Partial<StipsUnos>) =>
-    setStipsUnos((s) => ({ ...s, [id]: { ...(s[id] ?? STIPS_PRAZNO), ...izmena } }));
-  const { data: stipsKategorije = [] } = useQuery({
-    queryKey: ["admin-stips-kategorije"],
-    enabled: superadmin,
-    queryFn: async (): Promise<string[]> => {
-      const r = await fetch("/api/admin/stips");
-      if (!r.ok) return [];
-      return (await r.json()).kategorije ?? [];
-    },
-  });
-  // Pregled cene koja bi se primenila (poslednji bilten sa cenom za kategoriju).
-  const [stipsPregled, setStipsPregled] = useState<Record<string, StipsPregled>>({});
-  async function izaberiKategoriju(id: string, kategorija: string) {
-    postaviStips(id, { kategorija });
-    if (!kategorija) return;
-    const r = await fetch(`/api/admin/stips/cena?kategorija=${encodeURIComponent(kategorija)}`);
-    const d = await r.json().catch(() => ({}));
-    setStipsPregled((s) => ({ ...s, [id]: r.ok ? d.cena ?? null : null }));
-  }
   const { dijalog, unesi, obavesti } = useDijalog();
 
   const broj = (n: number) => n.toLocaleString(intlTag(locale));
@@ -254,7 +232,7 @@ export default function PokroviteljstvoDobraTab({ onDone, superadmin = false }: 
                 {u.vrstaDavaoca === "GAZDINSTVO" ? (
                   <>
                     <p className="font-semibold text-kolo-text">
-                      {u.naziv} <span className="text-kolo-muted font-normal">· {t("dobra_gazdinstvo")} · BPG {u.bpg}</span>
+                      {u.naziv} <span className="text-kolo-muted font-normal">· {t("dobra_gazdinstvo")} · {u.drzava === "RS" ? "BPG" : `${NAZIV_DRZAVE[u.drzava]} · ${t("dobra_broj_iz_registra")}`} {u.bpg}</span>
                     </p>
                     <p className="text-xs text-kolo-muted">
                       {t("dobra_nosilac")}: {u.zastupnikImePrezime}
@@ -264,7 +242,7 @@ export default function PokroviteljstvoDobraTab({ onDone, superadmin = false }: 
                 ) : (
                   <>
                     <p className="font-semibold text-kolo-text">
-                      {u.naziv} <span className="text-kolo-muted font-normal">· PIB {u.pib} · {t("pokr_prijave_mb")} {u.maticniBroj}</span>
+                      {u.naziv} <span className="text-kolo-muted font-normal">· {u.drzava === "RS" ? `PIB ${u.pib} · ${t("pokr_prijave_mb")} ${u.maticniBroj}` : `${NAZIV_DRZAVE[u.drzava]} · ${OZNAKA_BROJA_FIRME[u.drzava]} ${u.maticniBroj}`}</span>
                     </p>
                     <p className="text-xs text-kolo-muted">
                       {t("pokr_prijave_sediste")}: {u.adresaSedista} · {t("dobra_podnosilac")}: {u.zastupnikImePrezime}
@@ -346,58 +324,18 @@ export default function PokroviteljstvoDobraTab({ onDone, superadmin = false }: 
             {u.status === "NA_PREGLEDU" && (
               <div className="space-y-2 border-t border-kolo-border pt-2">
                 {/* Fondacija cenu ne upoređuje (čl. 29 st. 2) — prikazuju se samo cena i fotografija cenovnika. */}
-                <p className="text-xs text-kolo-muted">{t("dobra_cena_napomena", { cena: broj(u.cenaPoJedinici) })}</p>
+                <p className="text-xs text-kolo-muted">{t("dobra_cena_napomena", { cena: broj(u.cenaPoJedinici) })}
+                  {u.valuta && u.cenaUValuti != null && ` ${t("dobra_cena_valuta", { cena: broj(u.cenaUValuti), valuta: VALUTA_DAVAOCA[u.drzava].oznaka, odnos: u.odnosPremaDinaru ?? 0 })}`}
+                </p>
                 {/* Podatke o davaocu Fondacija je uporedila sa registrom pri odobrenju
                     upisa (čl. 18 st. 1) — ovde se proverava samo cenovnik. */}
                 <p className="text-xs text-kolo-muted">{u.upisOdobren ? t("dobra_upis_odobren") : t("dobra_upis_nije_odobren")}</p>
                 {u.hranaOdgovori && <p className="text-xs text-kolo-muted">{t("dobra_hrana_proveri")}</p>}
                 {u.podnosilacPotpisaoAt && <p className="text-xs text-kolo-muted">{t("dobra_potpisao_podnosilac")}</p>}
-                {superadmin && (
-                  <div className="space-y-2 rounded-kontrola bg-kolo-bg p-3">
-                    <label className="flex items-center gap-2 text-xs text-kolo-text">
-                      <input
-                        type="checkbox"
-                        checked={stipsZa(u.id).stips}
-                        onChange={(e) => postaviStips(u.id, { stips: e.target.checked })}
-                      />
-                      {t("dobra_stips_oznaka")}
-                    </label>
-                    {stipsZa(u.id).stips && (
-                      <div className="space-y-2">
-                        <label className="text-xs text-kolo-muted space-y-1 block">
-                          <span className="block">{t("dobra_stips_kategorija")}</span>
-                          <select value={stipsZa(u.id).kategorija} onChange={(e) => void izaberiKategoriju(u.id, e.target.value)}
-                            className="w-full rounded-kontrola border border-kolo-border px-2 py-1 text-sm text-kolo-text">
-                            <option value="">—</option>
-                            {stipsKategorije.map((k) => <option key={k} value={k}>{k}</option>)}
-                          </select>
-                        </label>
-                        {stipsZa(u.id).kategorija && (
-                          stipsPregled[u.id] ? (
-                            <p className="text-xs text-kolo-text">
-                              {t("dobra_stips_pregled", {
-                                cena: broj(stipsPregled[u.id]!.cena), jedinica: stipsPregled[u.id]!.jedinica,
-                                bilten: stipsPregled[u.id]!.biltenBroj, datum: datum(stipsPregled[u.id]!.datumObjave),
-                              })}{" "}
-                              {stipsPregled[u.id]!.pijace.map((p) => `${p.pijaca} ${broj(p.cena)}`).join(", ")}
-                            </p>
-                          ) : (
-                            <p className="text-xs text-kolo-danger">{t("dobra_stips_nema_cene")}</p>
-                          )
-                        )}
-                        <p className="text-xs text-kolo-muted">{t("dobra_stips_napomena")}</p>
-                      </div>
-                    )}
-                  </div>
-                )}
                 <div className="flex gap-2">
                   <button
                     disabled={!u.upisOdobren || !imaCenovnik || radi === u.id}
-                    onClick={() => {
-                      const st = stipsZa(u.id);
-                      return radnja(u.id, `/api/admin/pokroviteljstvo/dobra/${u.id}/prihvati`,
-                        st.stips ? { stips: true, stipsKategorija: st.kategorija } : undefined);
-                    }}
+                    onClick={() => radnja(u.id, `/api/admin/pokroviteljstvo/dobra/${u.id}/prihvati`)}
                     className={klaseDugmeta({ varijanta: "primarno", velicina: "sm" })}
                   >
                     {t("dobra_prihvati")}
@@ -506,7 +444,7 @@ export default function PokroviteljstvoDobraTab({ onDone, superadmin = false }: 
             <div key={z.id} className="flex items-start justify-between gap-3 border-t border-kolo-border pt-2 first:border-0 first:pt-0">
               <div className="min-w-0 text-xs">
                 <p className="font-semibold text-kolo-text">
-                  {z.naziv} <span className="font-normal text-kolo-muted">· {z.vrstaDavaoca === "GAZDINSTVO" ? `BPG ${z.bpg}` : `${t("pokr_prijave_mb")} ${z.maticniBroj}`}</span>
+                  {z.naziv} <span className="font-normal text-kolo-muted">· {z.vrstaDavaoca === "GAZDINSTVO" ? `${z.drzava === "RS" ? "BPG" : t("dobra_broj_iz_registra")} ${z.bpg}` : `${z.drzava === "RS" ? t("pokr_prijave_mb") : OZNAKA_BROJA_FIRME[z.drzava]} ${z.maticniBroj}`}</span>
                 </p>
                 <p className="text-kolo-muted">{datum(z.upisanoAt)} · {z.razlog}</p>
                 {z.skinutoAt && (

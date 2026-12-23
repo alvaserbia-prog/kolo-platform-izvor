@@ -4,7 +4,8 @@ import { getTranslations } from "next-intl/server";
 import { authOptions } from "@/lib/auth";
 import { imeNaloga } from "@/lib/protokol/identitet";
 import { prisma } from "@/lib/prisma";
-import { predlogIzGazdinstva } from "@/lib/protokol/upis-pokrovitelja";
+import { drzavaMesta } from "@/lib/drzava-pravila";
+import { drzavaDavaoca } from "@/lib/drzava-davaoca-pravila";
 import UpisForma from "./UpisForma";
 import NaslovStranice from "@/components/ui/NaslovStranice";
 import Kartica from "@/components/ui/Kartica";
@@ -20,8 +21,6 @@ export async function generateMetadata() {
  * preduzetnik ili registrovano poljoprivredno gazdinstvo — pa obrazac na jednoj
  * strani. Upis vrši punoletni verifikovani korisnik sa sopstvenog naloga.
  *
- * Za gazdinstvo: ako je korisnik nosilac odobrenog gazdinstva sa BPG-om u modulu
- * gazdinstava, naziv, BPG, mesto, adresa i tačka se preuzimaju iz njega (mogu se izmeniti).
  * Kontakt telefon se predlaže sa profila, a mejl se uzima sa naloga.
  */
 export default async function UpisPage({ searchParams }: { searchParams: Promise<{ vrsta?: string }> }) {
@@ -52,10 +51,9 @@ export default async function UpisPage({ searchParams }: { searchParams: Promise
     );
   }
 
-  const [upisanoIme, predlog, korisnik] = await Promise.all([
+  const [upisanoIme, korisnik] = await Promise.all([
     imeNaloga(session.user.id),
-    vrsta === "GAZDINSTVO" ? predlogIzGazdinstva(session.user.id) : Promise.resolve(null),
-    prisma.user.findUnique({ where: { id: session.user.id }, select: { telefon: true } }),
+    prisma.user.findUnique({ where: { id: session.user.id }, select: { telefon: true, location: true } }),
   ]);
 
   return (
@@ -64,7 +62,7 @@ export default async function UpisPage({ searchParams }: { searchParams: Promise
         nazad={{ href: "/postani-pokrovitelj/upis", oznaka: t("upis_naslov") }}
         naslov={vrsta === "GAZDINSTVO" ? t("upis_vrsta_gazdinstvo") : t("upis_vrsta_firma")}
       />
-      <UpisForma vrsta={vrsta} upisanoIme={upisanoIme} predlog={predlog} telefon={korisnik?.telefon ?? null} />
+      <UpisForma vrsta={vrsta} upisanoIme={upisanoIme} telefon={korisnik?.telefon ?? null} pocetnaDrzava={drzavaDavaoca(drzavaMesta(korisnik?.location))} />
     </Stranica>
   );
 }

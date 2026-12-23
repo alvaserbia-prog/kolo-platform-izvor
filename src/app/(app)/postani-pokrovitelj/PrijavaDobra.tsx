@@ -15,6 +15,7 @@ import {
   PREKID_MIN_VREDNOST_RSD,
   PREKID_MAX_CENA_RSD,
 } from "@/lib/pokroviteljstvo-dobrima-pravila";
+import { VALUTA_DAVAOCA, uDinare, type DrzavaDavaoca } from "@/lib/drzava-davaoca-pravila";
 import Kartica from "@/components/ui/Kartica";
 import NaslovSekcije from "@/components/ui/NaslovSekcije";
 import Dugme from "@/components/ui/Dugme";
@@ -49,6 +50,7 @@ export default function PrijavaDobra({
   mesto,
   adresa,
   uPrekidu = false,
+  drzava = "RS",
   onPoslato,
 }: {
   upisId: string;
@@ -57,6 +59,8 @@ export default function PrijavaDobra({
   adresa: string | null;
   /** Davalac u prekidu delatnosti (čl. 29 st. 6) — broj vaučera se izvodi iz cene. */
   uPrekidu?: boolean;
+  /** Država registra pokrovitelja: cena se upisuje u njenoj valuti, a vrednost je u dinarima. */
+  drzava?: DrzavaDavaoca;
   onPoslato: () => void;
 }) {
   const t = useTranslations("postaniPokrovitelj");
@@ -71,7 +75,8 @@ export default function PrijavaDobra({
   const [greska, setGreska] = useState<string | null>(null);
 
   const postavi = (k: keyof typeof f) => (e: { target: { value: string } }) => setF((s) => ({ ...s, [k]: e.target.value }));
-  const cena = Number(f.cenaPoJedinici) || 0;
+  const valuta = VALUTA_DAVAOCA[drzava];
+  const cena = uDinare(Number(f.cenaPoJedinici) || 0, valuta);
   const brojUPrekidu = uPrekidu ? brojVauceraUPrekidu(cena) : null;
   const broj = uPrekidu ? (brojUPrekidu ?? 0) : Number(f.brojVaucera) || 0;
   const vrednost = vrednostUgovora(broj, cena);
@@ -126,7 +131,10 @@ export default function PrijavaDobra({
             ? <input type="number" readOnly value={brojUPrekidu ?? ""} className={polje} />
             : <input type="number" min={1} value={f.brojVaucera} onChange={postavi("brojVaucera")} className={polje} />}
         </Polje>
-        <Polje oznaka={t("dobra_cena_label")}><input type="number" min={0} step="0.01" value={f.cenaPoJedinici} onChange={postavi("cenaPoJedinici")} className={polje} /></Polje>
+        <Polje
+          oznaka={drzava === "RS" ? t("dobra_cena_label") : t("dobra_cena_label_valuta", { valuta: valuta.oznaka })}
+          pomoc={drzava === "RS" ? undefined : t("dobra_cena_odnos", { valuta: valuta.oznaka, dinara: valuta.uDinarima })}
+        ><input type="number" min={0} step="0.01" value={f.cenaPoJedinici} onChange={postavi("cenaPoJedinici")} className={polje} /></Polje>
       </div>
       {/* Set 5.0.6 — više mesta predaje, odnosno pružanja (donacije čl. 28 st. 2 t. 5), sa tačnom tačkom po izboru. */}
       <MestaPredajePolja mesta={mesta} onChange={setMesta} />

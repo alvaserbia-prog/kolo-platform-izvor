@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
-import { probajEvidentiratiGazdinstvo } from "@/lib/protokol/gazdinstvo";
+import { probajEvidentiratiDomacuHranu, probajPoslatiNaPregled, smeOznakaDomaceHrane } from "@/lib/protokol/domaca-hrana";
+import { proveriDeoSistema } from "@/lib/protokol/drzava";
 import { greska } from "@/lib/greska-api";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
@@ -149,6 +150,18 @@ export async function PATCH(
       if (!mesto && d.length > 0) return await greska("Prvo izaberi glavno mesto oglasa.", 400);
       dodatnaMesta = d;
     }
+    // „Domaća hrana” se menja samo kad je obrazac šalje; vreme prve izjave ostaje.
+    let domacaHranaAt: Date | null | undefined;
+    if (fd.has("domacaHranaPoslato")) {
+      const oznaceno = fd.get("domacaHrana") === "1";
+      if (oznaceno && !listing.domacaHranaAt) {
+        if (!smeOznakaDomaceHrane(listing))
+          return await greska("Kao domaća hrana označava se samo ponuda u kategoriji hrane.", 400);
+        const zatvoreno = await proveriDeoSistema(session.user.id, "GAZDINSTVA");
+        if (zatvoreno) return zatvoreno;
+        domacaHranaAt = new Date();
+      } else if (!oznaceno) domacaHranaAt = null;
+    }
     // Iznos se čita za oba smera: i potražnja nosi iznos koji naručilac predlaže
     // (Fiksan / Raspon / Po dogovoru, odluka vlasnika 29.11.2026). Zatečena potražnja
     // dolazi sa `DOGOVOR`, pa izmena ostalih polja ne traži da se iznos upiše.
@@ -242,6 +255,7 @@ export async function PATCH(
         cenaDo: cena.cenaDo,
         location: mesto,
         ...(dodatnaMesta !== undefined && { dodatnaMesta }),
+        ...(domacaHranaAt !== undefined && { domacaHranaAt }),
         phone: phone || null,
         images: [...zadrzaneSlike, ...noveSlike],
       },
@@ -269,11 +283,10 @@ export async function PATCH(
       category: listing.category,
       location: mesto,
       images: [...zadrzaneSlike, ...noveSlike],
-      // Oznaku stavlja samo Fondacija (Uslovi čl. 22 st. 5); izmena oglasa je ne skida.
-      alkoholnoPice: listing.alkoholnoPice,
     });
-    // Dopunjen oglas može da ispuni i uslov doprinosa gazdinstva (Pravilnik o gazdinstvima čl. 16). Ne baca.
-    await probajEvidentiratiGazdinstvo(session.user.id);
+    // Dopunjen oglas može da bude treći oglas domaće hrane, ili dopuna posle vraćanja. Ne baca.
+    await probajPoslatiNaPregled(session.user.id);
+    await probajEvidentiratiDomacuHranu(session.user.id);
 
     return NextResponse.json({ ok: true });
   } catch (err) {

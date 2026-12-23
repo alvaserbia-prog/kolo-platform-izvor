@@ -375,9 +375,11 @@ export async function zabeleziUgovorOObradi(id: string, adminId: string) {
  */
 async function povezanaLica(p: { upisId: string; maticniBroj: string | null; bpg: string | null }) {
   const kljuc = p.maticniBroj ? { maticniBroj: p.maticniBroj } : p.bpg ? { bpg: p.bpg } : null;
+  // Partner je uvek iz Srbije; isti broj u registru druge države je drugo lice.
+  const upisKljuc = { ...kljuc, drzava: "RS" };
   const [upisi, partnerstva, ugovori, zaposleni] = await Promise.all([
     prisma.upisPokrovitelja.findMany({
-      where: kljuc ? { OR: [{ id: p.upisId }, kljuc] } : { id: p.upisId },
+      where: kljuc ? { OR: [{ id: p.upisId }, upisKljuc] } : { id: p.upisId },
       select: { id: true, vlasnikUserId: true },
     }),
     prisma.partnerstvo.findMany({
@@ -385,11 +387,11 @@ async function povezanaLica(p: { upisId: string; maticniBroj: string | null; bpg
       select: { podnosilacId: true },
     }),
     prisma.ugovorDobra.findMany({
-      where: kljuc ? { OR: [{ upisId: p.upisId }, kljuc] } : { upisId: p.upisId },
+      where: kljuc ? { OR: [{ upisId: p.upisId }, { ...kljuc, valuta: null }] } : { upisId: p.upisId },
       select: { podnosilacId: true },
     }),
     prisma.davalacZaposleni.findMany({
-      where: { upis: kljuc ? { OR: [{ id: p.upisId }, kljuc] } : { id: p.upisId } },
+      where: { upis: kljuc ? { OR: [{ id: p.upisId }, upisKljuc] } : { id: p.upisId } },
       select: { zaposleniUserId: true },
     }),
   ]);

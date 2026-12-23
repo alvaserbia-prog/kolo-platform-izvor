@@ -41,7 +41,7 @@ const RazmeneTab = dynamic(() => import("./RazmeneTab"), { ssr: false });
 const NabavkeTab = dynamic(() => import("./NabavkeTab"), { ssr: false });
 const LanciTab = dynamic(() => import("./LanciTab"), { ssr: false });
 const ZadrugeTab = dynamic(() => import("./ZadrugeTab"), { ssr: false });
-const GazdinstvaTab = dynamic(() => import("./GazdinstvaTab"), { ssr: false });
+const DomacaHranaTab = dynamic(() => import("./DomacaHranaTab"), { ssr: false });
 const OdlukeTab = dynamic(() => import("./OdlukeTab"), { ssr: false });
 const TimKolaTab = dynamic(() => import("./TimKolaTab"), { ssr: false });
 
@@ -87,8 +87,8 @@ export default function AdminKlijent({ users, opticaj, adminProgrami, adminPed, 
     prigovori: cekanje.prigovori,
     pijaca: cekanje.pijaca,
     "prvi-oglasi": cekanje["prvi-oglasi"],
+    "domaca-hrana": cekanje["domaca-hrana"],
     razmene: cekanje.razmene,
-    gazdinstva: cekanje.gazdinstva,
     nabavke: cekanje.nabavke,
     nadzor: cekanje.nadzor,
     odluke: cekanje.odluke,
@@ -110,12 +110,12 @@ export default function AdminKlijent({ users, opticaj, adminProgrami, adminPed, 
     prigovori: t("tab_prigovori"),
     pijaca: t("tab_pijaca"),
     "prvi-oglasi": t("tab_prvi_oglasi"),
+    "domaca-hrana": t("tab_domaca_hrana"),
     potvrde: t("tab_potvrde"),
     razmene: t("tab_razmene"),
     nabavke: t("tab_nabavke"),
     lanci: t("tab_lanci"),
     zadruge: t("tab_zadruge"),
-    gazdinstva: t("tab_gazdinstva"),
     emisija: t("tab_emisija"),
     osnivaci: t("tab_osnivaci"),
     obavestenja: t("tab_obavestenja"),
@@ -141,7 +141,7 @@ export default function AdminKlijent({ users, opticaj, adminProgrami, adminPed, 
   // delovi koji nisu počeli su poslednja celina, sklopljena dok se ne izabere. Ništa se ne briše.
   const GRUPE: Grupa[] = ([
     { kljuc: "danas", oznaka: t("grupa_danas"), tabovi: ["danas", "levak", "dashboard"] },
-    { kljuc: "ljudi", oznaka: t("grupa_ljudi"), tabovi: ["korisnici", "potvrde", "pijaca", "prvi-oglasi", "gazdinstva", "pokrovitelji"] },
+    { kljuc: "ljudi", oznaka: t("grupa_ljudi"), tabovi: ["korisnici", "potvrde", "pijaca", "prvi-oglasi", "domaca-hrana", "pokrovitelji"] },
     { kljuc: "prijave", oznaka: t("grupa_prijave"), tabovi: ["nadzor", "razmene", "prigovori", "odluke"] },
     { kljuc: "zapisi", oznaka: t("grupa_zapisi"), tabovi: ["vesti", "obavestenja", "politika", "audit", "osnivaci", "tim-kola"] },
     { kljuc: "jos", oznaka: t("grupa_jos"), tabovi: ["donacije", "programi", "ped", "nabavke", "lanci", "zadruge"] },
@@ -316,7 +316,7 @@ export default function AdminKlijent({ users, opticaj, adminProgrami, adminPed, 
       {/* Program raspodele hrane i lanac (nabavke Glave X i XI). */}
       {tab === "lanci" && <LanciTab jeSuperadmin={viewerJeSuperadmin} />}
       {tab === "zadruge" && <ZadrugeTab />}
-      {tab === "gazdinstva" && <GazdinstvaTab jeSuperadmin={viewerJeSuperadmin} onDone={() => router.refresh()} />}
+      {tab === "domaca-hrana" && <DomacaHranaTab jeSuperadmin={viewerJeSuperadmin} onDone={() => router.refresh()} />}
 
 
       {/* Finansije */}

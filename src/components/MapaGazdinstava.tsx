@@ -4,44 +4,23 @@ import { useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import "leaflet/dist/leaflet.css";
 import { dodajPodlogu } from "@/lib/mapa-podloga";
-import type { Map as LeafletMap, CircleMarker, LayerGroup } from "leaflet";
-
-export type TackaGazdinstva = {
-  id: string;
-  naziv: string;
-  naselje: string;
-  lat: number;
-  lng: number;
-  brojOglasa?: number;
-};
+import type { Map as LeafletMap, CircleMarker } from "leaflet";
 
 /** Centar Srbije — početni pogled kad nema tačaka. */
 const SRBIJA: [number, number] = [44.2, 20.9];
 
 /**
- * Mapa domaćih proizvođača (Pravilnik o gazdinstvima čl. 19).
- *
- * Dva režima:
- *  - prikaz: tačke odobrenih gazdinstava, klik vodi na profil;
- *  - izbor: jedna tačka koju korisnik postavlja klikom (prijava gazdinstva).
- *
- * 🔴 Adresa se nigde ne ispisuje — ni u oblačiću ni u naslovu tačke. Vidi se
- * tačka na podlozi, a uz nju samo naziv i naselje. Tačke su krugovi, ne ikonice,
- * pa nema slika koje bi se tražile sa strane.
- *
- * Leaflet se učitava tek u pretraživaču (pristupa `window`), zato dinamički uvoz.
+ * Mapa na kojoj korisnik bira JEDNU tačku: adresu pokrovitelja, mesto predaje ili mesto
+ * proizvođača domaće hrane. Leaflet se učitava tek u pretraživaču (pristupa `window`).
  */
 export default function MapaGazdinstava({
-  tacke = [],
   izbor,
   onIzbor,
   centar,
   zumCentra = 14,
   visina = 420,
-  tekstOglasa,
 }: {
-  tacke?: TackaGazdinstva[];
-  /** Režim izbora: trenutno izabrana tačka (ili null). */
+  /** Trenutno izabrana tačka (ili null). */
   izbor?: { lat: number; lng: number } | null;
   onIzbor?: (t: { lat: number; lng: number }) => void;
   /** Gde da se mapa centrira (npr. izabrano naselje). */
@@ -49,14 +28,11 @@ export default function MapaGazdinstava({
   /** Zum pri centriranju — za naselje šire, za pronađenu adresu bliže. */
   zumCentra?: number;
   visina?: number;
-  /** Tekst uz broj oglasa u oblačiću, npr. (n) => `${n} oglasa`. */
-  tekstOglasa?: (n: number) => string;
 }) {
   const kontejner = useRef<HTMLDivElement>(null);
   const tMapa = useTranslations("common");
   const [zakljucana, setZakljucana] = useState(false);
   const mapa = useRef<LeafletMap | null>(null);
-  const sloj = useRef<LayerGroup | null>(null);
   const izabrana = useRef<CircleMarker | null>(null);
   const onIzborRef = useRef(onIzbor);
   useEffect(() => {
@@ -83,7 +59,6 @@ export default function MapaGazdinstava({
         });
       }
       dodajPodlogu(L, m);
-      sloj.current = L.layerGroup().addTo(m);
       m.on("click", (e) => {
         onIzborRef.current?.({ lat: e.latlng.lat, lng: e.latlng.lng });
       });
@@ -97,46 +72,6 @@ export default function MapaGazdinstava({
       mapa.current = null;
     };
   }, []);
-
-  // Tačke gazdinstava.
-  useEffect(() => {
-    const crtaj = async () => {
-      const L = (await import("leaflet")).default;
-      const m = mapa.current;
-      if (!m || !sloj.current) return;
-      sloj.current.clearLayers();
-      for (const t of tacke) {
-        const oblacic = document.createElement("div");
-        const a = document.createElement("a");
-        a.href = `/gazdinstva/${t.id}`;
-        a.textContent = t.naziv;
-        a.style.fontWeight = "600";
-        oblacic.appendChild(a);
-        const p = document.createElement("div");
-        p.textContent =
-          t.naselje + (t.brojOglasa !== undefined && tekstOglasa ? ` · ${tekstOglasa(t.brojOglasa)}` : "");
-        oblacic.appendChild(p);
-        L.circleMarker([t.lat, t.lng], {
-          radius: 8,
-          color: "#ffffff",
-          weight: 2,
-          fillColor: "#2f6b3a",
-          fillOpacity: 0.95,
-        })
-          .bindPopup(oblacic)
-          .addTo(sloj.current);
-      }
-      if (tacke.length > 0 && !izbor) {
-        const granice = L.latLngBounds(tacke.map((t) => [t.lat, t.lng] as [number, number]));
-        m.fitBounds(granice, { padding: [30, 30], maxZoom: 13 });
-      }
-    };
-    void crtaj();
-    const el = kontejner.current;
-    const naSpremno = () => void crtaj();
-    el?.addEventListener("mapa-spremna", naSpremno);
-    return () => el?.removeEventListener("mapa-spremna", naSpremno);
-  }, [tacke, izbor, tekstOglasa]);
 
   // Izabrana tačka (režim izbora).
   useEffect(() => {

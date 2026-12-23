@@ -78,7 +78,8 @@ export type TackaMesta = { lat: number; lng: number };
 export function procitajTackePredaje(
   unos: unknown,
   brojMesta: number,
-  uSrbiji: (lat: number, lng: number) => boolean,
+  /** Da li je tačka i-tog mesta u državi tog mesta. */
+  naMestu: (lat: number, lng: number, i: number) => boolean,
 ): (TackaMesta | null)[] | null {
   const niz = Array.isArray(unos) ? unos : [];
   const izlaz: (TackaMesta | null)[] = [];
@@ -91,7 +92,7 @@ export function procitajTackePredaje(
     }
     const lat = Number(t.lat);
     const lng = Number(t.lng);
-    if (!Number.isFinite(lat) || !Number.isFinite(lng) || !uSrbiji(lat, lng)) return null;
+    if (!Number.isFinite(lat) || !Number.isFinite(lng) || !naMestu(lat, lng, i)) return null;
     izlaz.push({ lat, lng });
   }
   return izlaz;

@@ -11,7 +11,8 @@ import { emitujNoviOglas } from "@/lib/oglas-dogadjaji";
 import { razresiMesto, PORUKA_MESTO_IZ_SPISKA } from "@/lib/naselje";
 import { MAX_MESTA_OGLASA, procitajDodatnaMesta } from "@/lib/mesta-pravila";
 import { smeDaPostaviOglas, zabeleziDoprinos } from "@/lib/protokol/doprinos-sadrzaju";
-import { upravljackoClanstvo, probajEvidentiratiGazdinstvo, GAZDINSTVO_ZA_OZNAKU, jeDomace } from "@/lib/protokol/gazdinstvo";
+import { jeDomace, probajEvidentiratiDomacuHranu, probajPoslatiNaPregled, smeOznakaDomaceHrane } from "@/lib/protokol/domaca-hrana";
+import { proveriDeoSistema } from "@/lib/protokol/drzava";
 import { smeProsireno } from "@/lib/dozvole";
 import { writeFile, mkdir } from "fs/promises";
 import path from "path";
@@ -59,17 +60,17 @@ export async function GET(req: NextRequest) {
       cenaTip: true, price: true, cenaDo: true,
       category: true, images: true, location: true, dodatnaMesta: true, createdAt: true,
       sellerId: true,
-      alkoholnoPice: true,
-      seller: { select: { pseudonim: true, verified: true } },
-      gazdinstvo: GAZDINSTVO_ZA_OZNAKU,
+      domacaHranaAt: true,
+      seller: { select: { pseudonim: true, verified: true, proizvodjacHrane: { select: { status: true } } } },
     },
   });
 
-  // Oznaka DOMAĆE se izvodi (Pravilnik o gazdinstvima čl. 18); članstvo se ne šalje.
+  // Oznaka DOMAĆE se izvodi (`jeDomace`); stanje proizvođača se ne šalje.
   return NextResponse.json({
-    listings: listings.map(({ gazdinstvo, ...l }) => ({
+    listings: listings.map(({ domacaHranaAt, seller, ...l }) => ({
       ...l,
-      domace: jeDomace({ sellerId: l.sellerId, alkoholnoPice: l.alkoholnoPice, gazdinstvo }),
+      seller: { pseudonim: seller.pseudonim, verified: seller.verified },
+      domace: jeDomace({ domacaHranaAt, seller }),
     })),
   });
 }
@@ -95,8 +96,8 @@ export async function POST(req: NextRequest) {
   const category = (formData.get("category") as string)?.trim();
   const location = (formData.get("location") as string)?.trim() ?? "";
   const phone = (formData.get("phone") as string)?.trim() ?? "";
-  // Oglas u ime gazdinstva (Pravilnik o gazdinstvima čl. 18) — samo član, samo ponuda.
-  const gazdinstvoIdRaw = ((formData.get("gazdinstvoId") as string) ?? "").trim();
+  // „Domaća hrana, sam proizvodim” — izjava oglašivača; samo uz ponudu hrane.
+  const domacaHrana = formData.get("domacaHrana") === "1";
 
   if (!title || title.length < 3)
     return await greska("Upiši naslov oglasa (najmanje 3 slova).", 400);
@@ -177,9 +178,6 @@ export async function POST(req: NextRequest) {
     category,
     location: mesto,
     images: imageFiles.map((_, i) => String(i)),
-    // Nov oglas nikad nije označen: oznaku alkoholnog pića stavlja samo Fondacija, posle
-    // objave (Uslovi čl. 22 st. 5; odluka vlasnika 08.12.2026).
-    alkoholnoPice: false,
   };
   const smem = smeDaPostaviOglas({
     verifikovan: punaPravaObjave,
@@ -187,16 +185,11 @@ export async function POST(req: NextRequest) {
   });
   if (!smem.ok) return await greska(smem.razlog, smem.status);
 
-  let gazdinstvoId: string | null = null;
-  if (gazdinstvoIdRaw) {
-    // Oglas u ime gazdinstva postavlja samo član koji gazdinstvom upravlja
-    // (Pravilnik o gazdinstvima čl. 11, 14).
-    const clanstvo = await upravljackoClanstvo(session.user.id);
-    if (!clanstvo || clanstvo.gazdinstvo.id !== gazdinstvoIdRaw)
-      return await greska("Oglas u ime gazdinstva postavlja samo njegov član.", 403);
-    if (tip !== "PONUDA")
-      return await greska("U ime gazdinstva se postavlja samo ponuda.", 400);
-    gazdinstvoId = clanstvo.gazdinstvo.id;
+  if (domacaHrana) {
+    if (!smeOznakaDomaceHrane({ tip, category }))
+      return await greska("Kao domaća hrana označava se samo ponuda u kategoriji hrane.", 400);
+    const zatvoreno = await proveriDeoSistema(session.user.id, "GAZDINSTVA");
+    if (zatvoreno) return zatvoreno;
   }
 
   const listingId = randomUUID();
@@ -245,7 +238,7 @@ export async function POST(req: NextRequest) {
       location: mesto,
       dodatnaMesta,
       phone: phone || null,
-      gazdinstvoId,
+      domacaHranaAt: domacaHrana ? new Date() : null,
     },
   });
 
@@ -254,9 +247,11 @@ export async function POST(req: NextRequest) {
   // još nije potvrđena; ranije je njemu samo beležen i čekao je okidač.
   await zabeleziDoprinos(session.user.id, { id: listing.id, ...oglasZaProveru, images: imagePaths });
 
-  // Doprinos gazdinstva (Pravilnik o gazdinstvima čl. 16) se evidentira kad član ima objavljen oglas
-  // kojim nešto nudi — bilo koji, ne samo u ime gazdinstva. Ne baca.
-  await probajEvidentiratiGazdinstvo(session.user.id);
+  // Treći oglas domaće hrane šalje proizvođača Fondaciji na pregled. Ne baca.
+  await probajPoslatiNaPregled(session.user.id);
+  // Doprinos za domaću hranu, odnosno zatečen doprinos gazdinstva, evidentira se kad lice
+  // ima oglas kojim nudi i kad je u Kolu. Ne baca.
+  await probajEvidentiratiDomacuHranu(session.user.id);
 
   // Obavesti korisnike koji prate ovu kategoriju. Ne sme da obori objavu oglasa
   // ako pukne — oglas je već upisan.

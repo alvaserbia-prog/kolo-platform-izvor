@@ -205,7 +205,8 @@ export default function MapaDomacih({
           continue;
         }
         const t = grupa[0].t;
-        const gazd = t.vrsta === "GAZDINSTVO";
+        const ikonica = t.vrsta === "PROIZVODJAC" ? "🧺" : "🏪";
+        const gazd = t.vrsta !== "POKROVITELJ";
         // Pokrovitelj sa logotipom: logotip JE oznaka na mapi (donacije čl. 26 st. 2;
         // odluka vlasnika 28.11.2026) — beli zaobljen kvadrat sa zlatnim rubom, ISTE
         // veličine za svakog pokrovitelja (veličina nikad ne zavisi od doprinosa).
@@ -221,7 +222,7 @@ export default function MapaDomacih({
             })
           : L.divIcon({
               className: "",
-              html: `<div style="width:30px;height:30px;border-radius:9999px;background:${gazd ? "#2f6b3a" : "#b8862b"};border:2px solid #fff;display:flex;align-items:center;justify-content:center;font-size:15px;box-shadow:0 1px 4px rgba(0,0,0,.3)">${gazd ? "🌾" : "🏪"}</div>`,
+              html: `<div style="width:30px;height:30px;border-radius:9999px;background:${gazd ? "#2f6b3a" : "#b8862b"};border:2px solid #fff;display:flex;align-items:center;justify-content:center;font-size:15px;box-shadow:0 1px 4px rgba(0,0,0,.3)">${ikonica}</div>`,
               iconSize: [30, 30],
               iconAnchor: [15, 15],
               popupAnchor: [0, -14],

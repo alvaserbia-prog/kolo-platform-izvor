@@ -28,7 +28,7 @@ const JAVNE_PUTANJE: { path: string; priority: number; changeFrequency: Metadata
   { path: "/pijaca", priority: 0.7, changeFrequency: "daily" },
   // Mapa domaćih proizvođača (Pravilnik o gazdinstvima čl. 19) i spisak mesta sa
   // zadrugama — javni; profil zadruge traži prijavu i ovde se ne navodi.
-  { path: "/gazdinstva", priority: 0.6, changeFrequency: "weekly" },
+  { path: "/domaca-hrana", priority: 0.6, changeFrequency: "weekly" },
   { path: "/mapa", priority: 0.6, changeFrequency: "weekly" },
   { path: "/firme", priority: 0.5, changeFrequency: "weekly" },
   { path: "/zadruge", priority: 0.5, changeFrequency: "weekly" },
@@ -89,23 +89,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     console.error("[sitemap] oglasi nisu učitani", e);
   }
 
-  // Profili odobrenih gazdinstava — javni kao i mapa (Pravilnik o gazdinstvima
-  // čl. 19). Gazdinstvo koje nije odobreno nema javni profil.
-  let gazdinstva: MetadataRoute.Sitemap = [];
-  try {
-    const lista = await prisma.gazdinstvo.findMany({
-      where: { status: "ODOBRENO" },
-      select: { id: true, updatedAt: true },
-    });
-    gazdinstva = lista.map((g) => ({
-      url: absoluteUrl(`/gazdinstva/${g.id}`),
-      lastModified: g.updatedAt,
-      changeFrequency: "weekly" as const,
-      priority: 0.5,
-    }));
-  } catch (e) {
-    console.error("[sitemap] gazdinstva nisu učitana", e);
-  }
-
-  return [...staticne, ...oglasi, ...gazdinstva];
+  return [...staticne, ...oglasi];
 }

@@ -47,7 +47,6 @@ interface Oglas {
   location: string | null;
   status: string;
   tip: string;
-  alkoholnoPice: boolean;
   slika: string | null;
   createdAt: string;
   uklonjenAt: string | null;
@@ -141,22 +140,6 @@ export default function PijacaTab() {
       const res = await fetch(`/api/admin/pijaca/${id}/vrati`, { method: "POST" });
       const data = await res.json().catch(() => ({}));
       if (!res.ok) setGreska(data.error ?? t("pt_greska"));
-      else await ucitaj();
-    } finally {
-      setRadiId(null);
-    }
-  }
-
-  // Oznaka alkoholnog pića (Uslovi čl. 22 st. 5): stavlja je samo Fondacija. Oglas ostaje i ne
-  // menja se; korisnik dobija obaveštenje o posebnim propisima (odluka vlasnika 08.12.2026).
-  async function oznaciAlkohol(id: string) {
-    if (!(await potvrdi({ poruka: t("alkohol_potvrda"), dugme: t("alkohol_oznaci") }))) return;
-    setRadiId(id);
-    setGreska("");
-    try {
-      const res = await fetch(`/api/admin/pijaca/${id}/alkoholno-pice`, { method: "POST" });
-      const data = await res.json().catch(() => ({}));
-      if (!res.ok) setGreska(data.error ?? t("alkohol_greska"));
       else await ucitaj();
     } finally {
       setRadiId(null);
@@ -340,19 +323,6 @@ export default function PijacaTab() {
                 >
                   {t("pt_ukloni_oglas")}
                 </button>
-              )}
-              {o.status !== "UKLONJEN" && o.tip === "PONUDA" && (
-                o.alkoholnoPice ? (
-                  <p className="text-xs text-kolo-muted">{t("alkohol_oznacen")}</p>
-                ) : (
-                  <button
-                    onClick={() => oznaciAlkohol(o.id)}
-                    disabled={radiId === o.id}
-                    className={klaseDugmeta({ varijanta: "sekundarno", velicina: "sm" })}
-                  >
-                    {t("alkohol_oznaci")}
-                  </button>
-                )
               )}
             </div>
           ))}

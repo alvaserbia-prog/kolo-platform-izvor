@@ -41,17 +41,7 @@ export async function izmeriStanje(): Promise<SirovoStanje> {
     prisma.marketplaceListing.count({
       where: { ...PONUDA, category: { in: [...KATEGORIJE_HRANE] }, seller: USLOV_CLANA_U_SPISKU },
     }),
-    // Ko nudi: čita se samo da li je ponuđač član odobrenog gazdinstva — radi brojanja
-    // gazdinstva jednom; identifikator lica se ne čita.
-    prisma.user.findMany({
-      where: { ...USLOV_CLANA_U_SPISKU, listings: { some: PONUDA } },
-      select: {
-        clanstvaGazdinstva: {
-          where: { status: "ODOBREN", istupioAt: null, gazdinstvo: { status: "ODOBRENO", obrisanoAt: null } },
-          select: { gazdinstvoId: true },
-        },
-      },
-    }),
+    prisma.user.count({ where: { ...USLOV_CLANA_U_SPISKU, listings: { some: PONUDA } } }),
     // Razmene od početka: obe strane žive. Samo broj i zbir.
     prisma.transaction.aggregate({
       where: { ...USLOV_RAZMENE, fromWallet: { user: USLOV_CLANA_U_SPISKU }, toWallet: { user: USLOV_CLANA_U_SPISKU } },
@@ -64,21 +54,15 @@ export async function izmeriStanje(): Promise<SirovoStanje> {
     glasoviPerioda(),
   ]);
 
-  const gazdinstva = new Set<string>();
-  let pojedinci = 0;
-  for (const u of saPonudom) {
-    if (u.clanstvaGazdinstva.length === 0) pojedinci++;
-    else gazdinstva.add(u.clanstvaGazdinstva[0].gazdinstvoId);
-  }
-
   return {
     korisnici,
     ucesnici,
-    korisniciSaPonudom: saPonudom.length,
+    korisniciSaPonudom: saPonudom,
     ponude,
     ponudeHrane,
-    ponudjaciGazdinstva: gazdinstva.size,
-    ponudjaciPojedinci: pojedinci,
+    // Prijava gazdinstva je ukinuta 23.12.2026; ključ ostaje zbog zabeležene istorije.
+    ponudjaciGazdinstva: 0,
+    ponudjaciPojedinci: saPonudom,
     razmene: razmene._count._all + vauceri.broj,
     razmenjeniPoen: (razmene._sum.amount ?? 0) + vauceri.poen,
     opticaj: Math.abs(protokol?.balance ?? 0),

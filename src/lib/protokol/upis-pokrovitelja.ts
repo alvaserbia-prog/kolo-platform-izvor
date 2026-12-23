@@ -34,6 +34,8 @@ import {
   type TackaPokrovitelja,
 } from "@/lib/upis-pokrovitelja-pravila";
 import { koordinateZaMesto } from "@/lib/udaljenost";
+import { drzavaMesta } from "@/lib/drzava-pravila";
+import { drzavaDavaoca } from "@/lib/drzava-davaoca-pravila";
 import {
   jeStatusURegistru, statusZatvaraPokroviteljstvo, PORUKA_STATUS_ZATVARA, type StatusURegistru,
 } from "@/lib/pokroviteljstvo-dobrima-pravila";
@@ -61,10 +63,10 @@ const ZIV = { obrisanAt: null, status: { not: "ODBIJEN" as const } };
 
 /**
  * Isti pokrovitelj se upisuje jednom (čl. 18 st. 2): pravno lice i preduzetnik po
- * matičnom broju i PIB-u, gazdinstvo po BPG-u. Bazu drži i delimičan jedinstveni
+ * matičnom broju i PIB-u, gazdinstvo po BPG-u, u okviru iste države. Bazu drži i delimičan jedinstveni
  * indeks (MB, BPG); ova provera daje razumljivu poruku.
  */
-export async function vecUpisan(p: { maticniBroj?: string | null; pib?: string | null; bpg?: string | null }, izuzmi?: string) {
+export async function vecUpisan(p: { drzava: string; maticniBroj?: string | null; pib?: string | null; bpg?: string | null }, izuzmi?: string) {
   const ili = [
     ...(p.maticniBroj ? [{ maticniBroj: p.maticniBroj }] : []),
     ...(p.pib ? [{ pib: p.pib }] : []),
@@ -72,7 +74,7 @@ export async function vecUpisan(p: { maticniBroj?: string | null; pib?: string |
   ];
   if (ili.length === 0) return false;
   const n = await prisma.upisPokrovitelja.count({
-    where: { ...ZIV, OR: ili, ...(izuzmi ? { id: { not: izuzmi } } : {}) },
+    where: { ...ZIV, drzava: p.drzava, OR: ili, ...(izuzmi ? { id: { not: izuzmi } } : {}) },
   });
   return n > 0;
 }
@@ -88,27 +90,6 @@ export const PORUKA_VEC_UPISAN = "Ovaj pokrovitelj je već upisan u evidenciju. 
 export async function upisNaListiZabrane(upisId: string): Promise<boolean> {
   const z = await prisma.zabranaDavaoca.findFirst({ where: { upisId, skinutoAt: null }, select: { id: true } });
   return !!z;
-}
-
-/**
- * Predlog za upis gazdinstva iz modula gazdinstava: korisnik je NOSILAC odobrenog
- * gazdinstva sa BPG-om. Vraća samo njegove sopstvene podatke.
- */
-export async function predlogIzGazdinstva(userId: string) {
-  const c = await prisma.clanGazdinstva.findFirst({
-    where: {
-      userId,
-      uloga: "NOSILAC",
-      status: "ODOBREN",
-      gazdinstvo: { status: "ODOBRENO", bpg: { not: null } },
-    },
-    select: {
-      gazdinstvo: { select: { id: true, naziv: true, bpg: true, naselje: true, adresa: true, lat: true, lng: true } },
-    },
-  });
-  if (!c) return null;
-  const g = c.gazdinstvo;
-  return { gazdinstvoId: g.id, naziv: g.naziv, bpg: g.bpg!, naselje: g.naselje, adresa: g.adresa, lat: g.lat, lng: g.lng };
 }
 
 /**
@@ -133,7 +114,7 @@ export async function upisiPokrovitelja(
   // Adresa elektronske pošte za kontakt (donacije čl. 16 st. 2 t. 2) se ne traži u formi:
   // uzima se adresa naloga, upisana pri registraciji; kasnije se menja u „Podaci" upisa.
   if (!korisnik.email) throw new UpisGreska("Nalog nema imejl. Dodaj ga u podešavanjima profila.");
-  const r = procitajUpis({ ...body, kontaktEmail: korisnik.email });
+  const r = procitajUpis({ ...body, kontaktEmail: korisnik.email }, p.mesto);
   if (!r.ok) throw new UpisGreska(r.razlog);
   const d = r.podaci;
   if (!p.mesto) throw new UpisGreska("Izaberi mesto iz spiska.");
@@ -141,19 +122,13 @@ export async function upisiPokrovitelja(
   if (!p.potvrdaTekst.trim()) throw new UpisGreska("Potvrdi da si upoznat sa načinom na koji se doprinos zapisuje.");
   if (await vecUpisan(d)) throw new UpisGreska(PORUKA_VEC_UPISAN, 409);
 
-  // Gazdinstvo iz modula: veza samo kad ga korisnik vodi kao nosilac i BPG se poklapa.
-  let gazdinstvoId: string | null = null;
-  if (d.vrsta === "GAZDINSTVO" && typeof body.gazdinstvoId === "string") {
-    const predlog = await predlogIzGazdinstva(userId);
-    if (predlog && predlog.gazdinstvoId === body.gazdinstvoId && predlog.bpg === d.bpg) gazdinstvoId = predlog.gazdinstvoId;
-  }
-
   const sada = new Date();
   let upis: { id: string };
   try {
     upis = await prisma.upisPokrovitelja.create({
       data: {
         vrsta: d.vrsta,
+        drzava: d.drzava,
         vlasnikUserId: userId,
         naziv: d.naziv,
         pravniOblik: d.pravniOblik,
@@ -161,7 +136,6 @@ export async function upisiPokrovitelja(
         maticniBroj: d.maticniBroj,
         pib: d.pib,
         bpg: d.bpg,
-        gazdinstvoId,
         imePrezime: d.imePrezime,
         zastupnikFunkcija: d.zastupnikFunkcija,
         odnosPremaDavaocu: d.odnosPremaDavaocu,
@@ -225,7 +199,7 @@ export async function izmeniUpis(id: string, userId: string, body: Record<string
   if (!r.ok) throw new UpisGreska(r.razlog);
   const { odmah, naProveru } = r.izmena;
   const sada = new Date();
-  if (naProveru.maticniBroj && (await vecUpisan({ maticniBroj: naProveru.maticniBroj }, u.id)))
+  if (naProveru.maticniBroj && (await vecUpisan({ drzava: u.drzava, maticniBroj: naProveru.maticniBroj }, u.id)))
     throw new UpisGreska(PORUKA_VEC_UPISAN, 409);
 
   const imaProveru = Object.keys(naProveru).length > 0;
@@ -369,6 +343,7 @@ export async function listaUpisaZaAdmina() {
     naziv: u.naziv,
     pravniOblik: u.pravniOblik,
     adresaSedista: u.adresaSedista,
+    drzava: u.drzava,
     maticniBroj: u.maticniBroj,
     pib: u.pib,
     bpg: u.bpg,
@@ -414,7 +389,7 @@ export async function odobriUpis(
   if (u.obrisanAt) throw new UpisGreska("Upis je obrisan.", 409);
   const firma = u.vrsta === "FIRMA";
   if (firma && !potvrde.aprUporedjeno)
-    throw new UpisGreska("Pre odobrenja potvrdi da se naziv, matični broj i zastupnik poklapaju sa registrom (APR).");
+    throw new UpisGreska("Pre odobrenja potvrdi da se naziv, matični broj i zastupnik poklapaju sa registrom.");
   // Čl. 18 st. 1 (set 5.2.6): uz poređenje Fondacija beleži i status u registru.
   const statusURegistru: StatusURegistru | null = firma && jeStatusURegistru(potvrde.statusURegistru) ? potvrde.statusURegistru : null;
   if (firma && !statusURegistru) throw new UpisGreska("Izaberi status pokrovitelja u registru (APR).");
@@ -504,8 +479,8 @@ export async function odobriIzmenuUpisa(id: string, adminId: string, potvrde: { 
   if (!u || !u.izmenaPodnetaAt) throw new UpisGreska("Izmena nije pronađena.", 404);
   const menjaRegistar = u.vrsta === "FIRMA" && (u.izmenaNaziv || u.izmenaMaticniBroj);
   if (menjaRegistar && !potvrde.aprUporedjeno)
-    throw new UpisGreska("Pre odobrenja potvrdi da se novi naziv odnosno matični broj poklapaju sa registrom (APR).");
-  if (u.izmenaMaticniBroj && (await vecUpisan({ maticniBroj: u.izmenaMaticniBroj }, u.id)))
+    throw new UpisGreska("Pre odobrenja potvrdi da se novi naziv odnosno matični broj poklapaju sa registrom.");
+  if (u.izmenaMaticniBroj && (await vecUpisan({ drzava: u.drzava, maticniBroj: u.izmenaMaticniBroj }, u.id)))
     throw new UpisGreska(PORUKA_VEC_UPISAN, 409);
   const sada = new Date();
   await prisma.upisPokrovitelja.update({
@@ -557,7 +532,6 @@ export type TackaPokroviteljaSaVaucerima = TackaPokrovitelja & {
   /** Broj slobodnih vaučera važećih ugovora — 🔴 nikad POEN ni dinari. */
   vauceri: number;
   /** Gazdinstvo iz modula gazdinstava sa kojim je upis povezan (spaja se u jednu tačku). */
-  gazdinstvoId: string | null;
   /** Firma ili gazdinstvo — spisak „Firme" nosi samo firme. */
   vrsta: "FIRMA" | "GAZDINSTVO";
 };
@@ -572,7 +546,7 @@ export async function pokroviteljiZaMapu(): Promise<TackaPokroviteljaSaVaucerima
   const upisi = await prisma.upisPokrovitelja.findMany({
     where: { status: "ODOBREN", obrisanAt: null, mapaLat: { not: null }, mapaLng: { not: null }, izjavaAdresaAt: { not: null } },
     select: {
-      id: true, vrsta: true, status: true, obrisanAt: true, naziv: true, logoUrl: true, gazdinstvoId: true,
+      id: true, vrsta: true, status: true, obrisanAt: true, naziv: true, logoUrl: true,
       mapaMesto: true, mapaAdresa: true, mapaLat: true, mapaLng: true, izjavaAdresaAt: true,
     },
   });
@@ -590,7 +564,6 @@ export async function pokroviteljiZaMapu(): Promise<TackaPokroviteljaSaVaucerima
     izlaz.push({
       ...t,
       vauceri: slobodni.filter((v) => v.ugovor.upisId === u.id && jeNeiskoriscenVaucer(v, sada)).length,
-      gazdinstvoId: u.gazdinstvoId,
       vrsta: u.vrsta,
     });
   }
@@ -600,7 +573,7 @@ export async function pokroviteljiZaMapu(): Promise<TackaPokroviteljaSaVaucerima
 /**
  * Mesta predaje, odnosno pružanja pokrovitelja dobrima za javnu mapu (čl. 18
  * st. 4, čl. 26 st. 2; set 5.1.2): dok ima vaučere koji važe. Uz tačku isti broj slobodnih
- * vaučera kao uz adresu iz upisa. Gazdinstvo se ne spaja — tačka je mesto predaje, ne gazdinstvo.
+ * vaučera kao uz adresu iz upisa.
  */
 export async function mestaPredajeZaMapu(): Promise<TackaPokroviteljaSaVaucerima[]> {
   const sada = new Date();
@@ -622,7 +595,7 @@ export async function mestaPredajeZaMapu(): Promise<TackaPokroviteljaSaVaucerima
   for (const u of upisi) {
     const slobodno = u.ugovori.reduce((n, g) => n + g.vauceri.filter((v) => v.status === "SLOBODAN").length, 0);
     for (const t of tackePredaje(u, u.ugovori, koordinateZaMesto, sada)) {
-      izlaz.push({ ...t, vauceri: slobodno, gazdinstvoId: null, vrsta: u.vrsta });
+      izlaz.push({ ...t, vauceri: slobodno, vrsta: u.vrsta });
     }
   }
   return izlaz;

@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { probajEvidentiratiGazdinstvo } from "@/lib/protokol/gazdinstvo";
+import { probajEvidentiratiDomacuHranu } from "@/lib/protokol/domaca-hrana";
 import { greska } from "@/lib/greska-api";
 import { jeCronPoziv } from "@/lib/cron-auth";
 import { prisma } from "@/lib/prisma";
@@ -63,20 +63,20 @@ export async function POST(req: NextRequest) {
     obradjenoKorisnika += 1;
   }
 
-  // Doprinos gazdinstva (Pravilnik o gazdinstvima čl. 16) — mreža za slučaj da je neki okidač
-  // (oglas, potvrda, odobrenje) promašio. `probajEvidentiratiGazdinstvo` ne baca.
-  const gazdinstvaZabelezena = await prisma.doprinosGazdinstva.findMany({
-    where: { status: "ZABELEZEN", gazdinstvo: { status: "ODOBRENO" } },
+  // Doprinos za domaću hranu (Pravilnik čl. 39) — mreža za slučaj da je neki okidač
+  // (oglas, potvrda, odobrenje) promašio. `probajEvidentiratiDomacuHranu` ne baca.
+  const domacaHranaZabelezena = await prisma.doprinosGazdinstva.findMany({
+    where: { status: "ZABELEZEN", aktivanKljuc: { not: null } },
     select: { userId: true },
     take: MAX_KORISNIKA,
   });
-  let evidentiranoGazdinstva = 0;
-  for (const d of gazdinstvaZabelezena) {
+  let evidentiranoDomaceHrane = 0;
+  for (const d of domacaHranaZabelezena) {
     if (Date.now() - pocetak > BUDZET_MS) {
       prekinuto = true;
       break;
     }
-    if (await probajEvidentiratiGazdinstvo(d.userId)) evidentiranoGazdinstva += 1;
+    if (await probajEvidentiratiDomacuHranu(d.userId)) evidentiranoDomaceHrane += 1;
   }
 
   console.log(
@@ -94,7 +94,7 @@ export async function POST(req: NextRequest) {
     obradjenoKorisnika,
     ukupnoSaZabelezenim: redovi.length,
     upisanoPotvrda,
-    evidentiranoGazdinstva,
+    evidentiranoDomaceHrane,
     prekinuto,
   });
 }

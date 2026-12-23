@@ -48,7 +48,7 @@ You can leave the system at any moment, from your profile settings.`,
 
 At registration we ask only for a nickname, an email and a password. We do not ask for your personal identification number (JMBG), ID card or photo, neither then nor when you join the Kolo: that you are real is confirmed by a person who knows you.
 
-Your first and last name are required for only five things: a farm, a public donation, a cooperative, a sponsorship application and a phone call. They are shown to others only if you turn on name display. You can choose to show your name and phone number to people in the Kolo and withdraw that whenever you like. Without them you only lose an easier way of arranging things. Your email address is never publicly visible.`,
+Your first and last name are required for only four things: a public donation, a cooperative, a sponsorship application and a phone call. They are shown to others only if you turn on name display. You can choose to show your name and phone number to people in the Kolo and withdraw that whenever you like. Without them you only lose an easier way of arranging things. Your email address is never publicly visible.`,
       },
       {
         id: 76,
@@ -124,9 +124,9 @@ Anyone who confirms or brings in someone who is not a real person loses those 1,
         pitanje: `I live outside Serbia — can I take part?`,
         odgovor: `You can. Citizenship is not asked about and no documents are required. Where you live is known from the place you enter in your account.
 
-People who live outside Serbia open an account, post listings, give and receive, write to others and join the Kolo like everyone else: someone who knows them brings them in, and that person can be anywhere. People who live in Bosnia and Herzegovina can also register a farm.
+People who live outside Serbia open an account, post listings, give and receive, write to others and join the Kolo like everyone else: someone who knows them brings them in, and that person can be anywhere. People who live in Bosnia and Herzegovina or Montenegro also get POEN for home-produced food and take vouchers, and can enter a company or a registered farm as a sponsor that gives goods and services.
 
-For now, donations, vouchers, sponsorship, collective purchases, tasks for the community, cooperatives and support programmes are not open to them.
+For now, donations, sponsorship in money, collective purchases, tasks for the community, cooperatives and support programmes are not open to them. People who live in any other country do not yet take part in home-produced food, vouchers and sponsorship either.
 
 The acts were adopted in Serbian and that version is authoritative; translations are an aid to the reader.`,
       },
@@ -281,9 +281,9 @@ The total amount recorded, the number of steps and what remains up to the limit 
       {
         id: 24,
         pitanje: `What are sponsors and how do they differ from a donation?`,
-        odgovor: `Sponsors are companies, sole traders, associations and holders of registered agricultural holdings that support the Foundation's work. For now with goods; sponsorship in money has not started yet.
+        odgovor: `Sponsors are companies, sole traders, associations and holders of registered agricultural holdings, from Serbia, Bosnia and Herzegovina and Montenegro, that support the Foundation's work. For now with goods; sponsorship in money has not started yet.
 
-A sponsor does not have an account. The POEN are recorded for the person who entered the sponsor and submitted the application, and that person must be in the Kolo. One POEN is recorded for each dinar of the value of the goods; the exception is food, where the coefficient depends on the method of production. The smallest application is 10,000 dinars.
+A sponsor does not have an account. The POEN are recorded for the person who entered the sponsor and submitted the application, and that person must be in the Kolo. One POEN is recorded for each dinar of the value of the goods; the exception is food, where the coefficient depends on the method of production. The smallest application is 10,000 dinars. A sponsor from Bosnia and Herzegovina enters the price in marks, and one from Montenegro in euros: 1 KM is counted as 60 dinars and 1 euro as 120 dinars.
 
 All sponsors are shown publicly on the “Sponsors” page. The sponsor handles taxes and bookkeeping themselves, and downloads a handover confirmation from the platform.`,
       },
@@ -291,74 +291,59 @@ All sponsors are shown publicly on the “Sponsors” page. The sponsor handles 
   },
   {
     id: "gazdinstva",
-    naslov: "Farms",
+    naslov: "Home-produced food",
     pitanja: [
       {
         id: 103,
-        pitanje: `What is a farm in the KOLO system and why does it matter?`,
+        pitanje: `How does KOLO support home-produced food?`,
         odgovor: `The most important thing exchanged in a community is food. Every kilogram of potatoes, litre of milk or jar of honey taken from a local producer stays among us, together with the work put into it and the trust between the one who produces and the one who eats.
 
-A farm is a household that produces food or agricultural products and offers them on the Marketplace. A farm is not a user of the system and has no record of its own in the Protocol: its members take part each from their own account, and the farm contribution is recorded in each member's personal record.
-
-Approved farms are shown on the map of local producers, so anyone can see who produces food in their place or nearby and what they offer.`,
-        link: { href: "/gazdinstva", label: "Map of local producers" },
+That is why someone who makes food themselves and offers it on the Marketplace gets POEN, their listings carry the DOMAĆE label, and people find them on the map and on the list of producers.`,
+        link: { href: "/domaca-hrana", label: "Home-produced food" },
       },
       {
         id: 104,
         pitanje: `Do I have to be entered in the Register of Agricultural Holdings?`,
-        odgovor: `No. If you have a garden, an orchard, chickens or beehives, or you make home-made food and offer it to others, you can register a farm even if it is not entered in the register. The conditions are the same for a registered and an unregistered farm.
-
-If it is registered, you enter the agricultural holding number (BPG) in the application. You don't attach an extract from the register, and the BPG is not shown to others.`,
+        odgovor: `No. If you have a garden, an orchard, hens or beehives, or make preserves, cheese and cakes at home, it is enough to offer them on the Marketplace. Being entered in the register brings you neither more nor less POEN.`,
       },
       {
         id: 105,
-        pitanje: `How is a farm registered and how much does it cost?`,
-        odgovor: `Any adult user can register a farm. Registration is free and is done from your personal account: Farms → Register a farm.
+        pitanje: `What do I need to do and how much does it cost?`,
+        odgovor: `You post three food listings and on each of them tick “Home-produced food, I make it myself”. There is no application and you pay nothing.
 
-In the application you enter the farm's name, the BPG or a note that the farm is not registered, the place, the address and a point on the map, your role (holder or member), a description of what you produce and how, and the holder's phone number, or your own if the holder has no account. You declare that the data is accurate. If your first and last name are not yet entered on your profile, the application asks for them; they go on your profile, not on the farm, and are shown to others only if you turn on name display.
-
-You then post at least three listings of food or agricultural products on behalf of the farm and, if the farm can have members, invite the farm members you know personally. When everything is ready, you send the application to the Foundation for review.
-
-Before approval the Foundation talks to the holder, by phone or in person, to make sure that the farm exists and produces what is stated; it does not talk to the other members. That conversation does not bring you into the Kolo, and no documents are requested in it. Only the Foundation sees the phone number; it uses it only for that conversation and deletes it once it decides on the application; the number for the list of those who would like someone to call them is left separately. If something is missing, the application is returned for completion with an explanation of what needs to be added.`,
+When you post the third listing, all three go to the Foundation for review. The listings are published in the meantime. If something is missing, you get a message saying what to complete, and once you do, the listings go for review again.`,
       },
       {
         id: 106,
-        pitanje: `Who can be a member of a farm?`,
-        odgovor: `A farm member is a user who works on the farm permanently or occasionally. They can be a member of only one farm.
+        pitanje: `I have a registered farm. Can I give vouchers?`,
+        odgovor: `Yes, as a sponsor. The holder enters the farm with its number from the register, and once the Foundation approves the entry, registers goods for vouchers. This also applies to farms from Bosnia and Herzegovina and Montenegro.
 
-Members are invited by a farm member who is a Kolo member, and only people they know personally; whoever invited someone answers for them. The invited person accepts the invitation, with a declaration that they work on the farm and their first and last name. A farm registered by a Kolo candidate or Kolo guest accepts members only once that person is confirmed by a Kolo member, or by the Foundation.
-
-A farm is managed on the platform by its members who are Kolo members and by the person who registered it. One person is responsible for the accuracy of the data: the holder of a registered farm, or the person who submitted the application when the farm is not in the register.`,
+Vouchers and POEN for home-produced food are two separate things: you can do one, the other or both.`,
+        link: { href: "/postani-pokrovitelj/upis?vrsta=GAZDINSTVO", label: "Enter a farm" },
       },
       {
         id: 107,
-        pitanje: `How large is the farm contribution and when is it recorded?`,
-        odgovor: `When the Foundation approves a farm, the members are entitled to POEN in the order in which they joined: 5,000 for the first member, and 2,000 each for the second to the sixth. A farm with one member has 5,000 in total, with three members 9,000, and with six or more 15,000 POEN.
+        pitanje: `How many POEN do I get for home-produced food and when?`,
+        odgovor: `5,000 POEN, once. They are yours when the Foundation approves the listings, and they are recorded once you are in the Kolo. Until then you see them on the POEN screen as a noted contribution.
 
-The POEN are recorded for you once you meet two conditions: that you have a listing offering something, on behalf of the farm or your own, and that you are in the Kolo. Until then you see them on the POEN screen as a pending contribution.
-
-You can have the farm contribution for one farm only.`,
+They remain yours even if you later stop offering food. Anyone who already received POEN through a farm does not receive them again.`,
       },
       {
         id: 108,
-        pitanje: `What does the DOMAĆE mark on a listing mean?`,
-        odgovor: `When a farm member posts a listing, they choose whether to post it on behalf of the farm or as a personal listing, for example when offering a service or knowledge not connected with the farm.
+        pitanje: `What does the DOMAĆE label on a listing mean?`,
+        odgovor: `That the person offering has stated they make the food themselves and that the Foundation has reviewed their listings. The Foundation does not check or guarantee the origin, quality or safety of the food; the person who posted the listing is responsible for that.
 
-A listing on behalf of an approved farm carries the DOMAĆE mark and leads to the farm's profile. The mark means only that the listing was posted on behalf of a farm that has joined the system. The Foundation does not check or guarantee the origin, quality or safety of what is offered; the person who posted the listing is responsible for it.
-
-The amount in a listing is determined by the person who posts the listing. POEN from an exchange always goes to the personal record of the person who posted the listing; a farm has no joint record.`,
+The amount in the listing is set by the person who posts it.`,
       },
       {
         id: 109,
         pitanje: `Is my address visible on the map?`,
-        odgovor: `It is. An approved farm is shown on the map as a point at its exact location, with its name, place, description, listings and the members' nicknames, and the address is shown with the declaration you give in the application. Being shown is a condition of the farm contribution and lasts as long as the farm exists. You can move the point by clicking on the map.
-
-Display ends when the farm terminates, for example by deletion. The farm contribution is then written off for the members, even if their record goes below zero as a result. The minus is not a debt: it is filled by the first POEN that comes in. Before deletion you see how much will be written off for you.`,
+        odgovor: `Only if you enter it yourself. Once the Foundation approves the listings, you enter your place, and on the map you stand at the centre of that place, under your nickname. If you want people to find you more easily, enter your address too; you can delete it whenever you like.`,
       },
       {
         id: 110,
-        pitanje: `What if someone else registered my farm?`,
-        odgovor: `Contact the Foundation. Registering someone else's farm without its members' knowledge is a false declaration. When the Foundation establishes this, the farm terminates, and the farm contribution is written off for everyone who was a member. Only the person who gave the false declaration or knew about it is excluded from the system. Everyone concerned is notified and can file a complaint.`,
+        pitanje: `What if someone falsely claims to make the food themselves?`,
+        odgovor: `Contact the Foundation. When it establishes that the statement is not true, the approval is cancelled, the listings lose the DOMAĆE label, and the POEN received are written off, even if the entry goes into the minus. They can no longer receive them for home-produced food. They are notified and can file a complaint.`,
       },
     ],
   },
@@ -482,7 +467,7 @@ You handle your own tax obligations, just as outside KOLO. You and the other sid
 
 Someone who is registered as a producer offers them as they would anywhere else: in the original packaging, with a label and an excise stamp. For rakija and wine produced for one's own needs, the regulations do not provide for sale, not even in small quantities.
 
-A listing offering an alcoholic drink is published like any other. When the Foundation establishes that a listing offers an alcoholic drink, it marks it and notifies you. Such a listing does not carry the first-listing contribution, does not count towards the farm's listings and does not carry the DOMAĆE label. The Foundation does not check whether the offeror is registered; whoever offers something is responsible for it.
+A listing offering an alcoholic drink is published like any other. The Foundation does not check whether the offeror is registered; whoever offers something is responsible for it.
 
 For your own case, ask the Tax Administration or the ministry responsible for agriculture.`,
       },
@@ -546,7 +531,7 @@ An excluded user loses access, their POEN and ZRNO are written off to the Protoc
       {
         id: 33,
         pitanje: `Can I file a complaint against a decision of the Foundation?`,
-        odgovor: `Yes. Any user can file a complaint from their profile, even before joining the Kolo: against a re-registration in connection with an exchange, a share from a collective purchase, a voucher, a decision on joining the Kolo, a suspension or exclusion, a decision on a programme, a decision on a farm, its termination and write-off, a removed listing, inaccurate data about themselves and any other decision of the Foundation that concerns them.
+        odgovor: `Yes. Any user can file a complaint from their profile, even before joining the Kolo: against a re-registration in connection with an exchange, a share from a collective purchase, a voucher, a decision on joining the Kolo, a suspension or exclusion, a decision on a programme, a decision on home-produced food, a removed listing, inaccurate data about themselves and any other decision of the Foundation that concerns them.
 
 The Foundation must decide on the complaint within 30 days, with reasons.
 

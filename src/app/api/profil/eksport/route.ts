@@ -249,7 +249,7 @@ export async function GET() {
         zastupnikImePrezime: true, zastupnikFunkcija: true, odnosPremaDavaocu: true,
         kontaktEmail: true, kontaktTelefon: true, izjavaPropisiAt: true, izjavaOvlascenjeAt: true,
         potvrdaEvidentiranjaAt: true, potvrdaEvidentiranjaTekst: true, kontrolniBroj: true,
-        vrsta: true, opis: true,
+        vrsta: true, opis: true, valuta: true, cenaUValuti: true, odnosPremaDinaru: true,
         brojVaucera: true, cenaPoJedinici: true, vrednostRsd: true, mesto: true, adresaPredaje: true, dodatnaMestaPredaje: true, dodatneAdresePredaje: true,
         status: true, ugovorTekst: true, potpisanoAt: true, vaziDo: true, poenEvidentirano: true, createdAt: true,
         raskinutoAt: true, raskidObrazlozenje: true, raskidOtpis: true,
@@ -300,7 +300,7 @@ export async function GET() {
     prisma.upisPokrovitelja.findMany({
       where: { vlasnikUserId: userId },
       select: {
-        vrsta: true, status: true, naziv: true, adresaSedista: true, maticniBroj: true, pib: true, bpg: true,
+        vrsta: true, drzava: true, status: true, naziv: true, adresaSedista: true, maticniBroj: true, pib: true, bpg: true,
         imePrezime: true, zastupnikFunkcija: true, odnosPremaDavaocu: true, kontaktEmail: true, kontaktTelefon: true,
         logoUrl: true, mapaMesto: true, mapaAdresa: true, mapaLat: true, mapaLng: true, izjavaAdresaAt: true,
         izjavaOvlascenjaAt: true, potvrdaEvidentiranjaAt: true, potvrdaEvidentiranjaTekst: true, aprProveraAt: true,
@@ -405,6 +405,10 @@ export async function GET() {
       do: c.leftAt,
     })),
     gazdinstva: clanstvaGazdinstva,
+    domacaHrana: await prisma.proizvodjacHrane.findUnique({
+      where: { userId },
+      select: { status: true, podnetoAt: true, odlucenoAt: true, razlog: true, mesto: true, adresa: true, lat: true, lng: true },
+    }),
     upisiPokrovitelja,
     // Set 5.1.2: upis i prijava koje je za korisnika pripremila Fondacija (donacije čl. 16 st. 6),
     // bez fotografija cenovnika i bez toga ko je od administratora pripremio.
@@ -427,6 +431,7 @@ export async function GET() {
     pokroviteljstvoDobrima: ugovoriDobra.map((u) => ({
       ...u,
       stipsCena: u.stipsCena == null ? null : Number(u.stipsCena),
+      cenaUValuti: u.cenaUValuti == null ? null : Number(u.cenaUValuti),
       cenaPoJedinici: Number(u.cenaPoJedinici),
       vrednostRsd: Number(u.vrednostRsd),
       izvori: u.izvori.map((i) => ({ ...i, cena: Number(i.cena) })),

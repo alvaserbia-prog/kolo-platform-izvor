@@ -24,7 +24,6 @@
  * vidi rutu `POST /api/admin/korisnici/[id]/reset`.
  */
 import { prisma } from "@/lib/prisma";
-import { istupiPriGasenjuNaloga } from "@/lib/protokol/gazdinstvo";
 import {
   ListingStatus,
   PredlogStatus,
@@ -206,9 +205,9 @@ export async function resetujNalogNaPrviDan(userId: string): Promise<ResetRezult
   // ── 5. Kanali doprinosa (Pravilnik čl. 38 i ukinuta putanja doprinosa razmeni) ────────────────────────────────────
   prebroj(await prisma.doprinosSadrzaju.deleteMany({ where: { userId } }));
   prebroj(await prisma.doprinosRazmeni.deleteMany({ where: { userId } }));
-  // Gazdinstvo (Pravilnik čl. 39): prvo istupanje (gazdinstvo bez članova se gasi), pa zapisi.
-  await istupiPriGasenjuNaloga(userId);
+  // Domaća hrana (Pravilnik čl. 39) i zatečeno članstvo u gazdinstvu.
   prebroj(await prisma.doprinosGazdinstva.deleteMany({ where: { userId } }));
+  prebroj(await prisma.proizvodjacHrane.deleteMany({ where: { userId } }));
   prebroj(await prisma.clanGazdinstva.deleteMany({ where: { userId } }));
 
   // ── 6. Programi i doprinos-oglasi ──────────────────────────────────────────

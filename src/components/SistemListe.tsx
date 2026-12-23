@@ -1,12 +1,10 @@
 "use client";
 
 /**
- * Spiskovi koje dele /sistem i /pocetna — razmene i zapisi Protokola.
+ * Spisak zapisa ispod kartica na /sistem — razmene, zapisi Protokola i svi zapisi.
  *
- * 🔴 Jedna komponenta, ne dve kopije. Početna od 2026-09-22 otvara iste spiskove
- * ispod svojih kartica; prepisan spisak bi se razišao sa ovim pri prvoj sledećoj
- * izmeni (isto pravilo po kome se tabele nivoa ne prepisuju u ekrane), a razišao
- * bi se baš na pravilu vidljivosti: pseudonim u evidenciji doprinosa vidi samo
+ * 🔴 Jedna komponenta, ne tri kopije: prepisan spisak bi se razišao pri prvoj sledećoj
+ * izmeni, i to baš na pravilu vidljivosti: pseudonim u evidenciji doprinosa vidi samo
  * potvrđen član (Pravilnik čl. 56, Politika čl. 11 st. 4), i to pravilo nosi `Ucesnik`.
  */
 
@@ -14,10 +12,7 @@ import Link from "next/link";
 import { useLocale, useTranslations } from "next-intl";
 import { intlTag } from "@/lib/format";
 import Pseudonim from "@/components/Pseudonim";
-import KorisnikAvatar from "@/components/KorisnikAvatar";
 import { profilHref } from "@/lib/profil-link";
-import Kartica, { klaseKartice } from "@/components/ui/Kartica";
-import PraznoStanje from "@/components/ui/PraznoStanje";
 
 export interface Transakcija {
   id: string;
@@ -122,183 +117,36 @@ export function DrugaStranaRazmene({
   return <Ucesnik id={tx.toId} pseudonim={tx.toPseudonim} verified={verified} className={className} />;
 }
 
-// ── Zapisi Protokola ──────────────────────────────────────────────────────────
+// ── Spisak zapisa ─────────────────────────────────────────────────────────────
 
 /**
- * Spisak zapisa Protokola — sve što nije prepis između korisnika.
- *
- * Stoji ispod kartice „Ukupno POENA" i na /sistem i na /pocetna, pa je jedna
- * komponenta: dva prepisa bi se razišla na pravilu vidljivosti iz `Ucesnik`.
+ * Redovi spiska zapisa: ko → kome, iznos, vreme i opis. Isti red nose razmene, zapisi
+ * Protokola i „Svi zapisi", da se pravilo vidljivosti iz `Ucesnik` ne raziđe.
  */
-export function ProtokolLista({
-  protokolTx,
-  verified,
-}: {
-  protokolTx: Transakcija[];
-  verified: boolean;
-}) {
+export function SpisakZapisa({ zapisi, verified }: { zapisi: Transakcija[]; verified: boolean }) {
   const locale = useLocale();
-  const t = useTranslations("sistem");
   return (
-    <div className={`${klaseKartice({ padding: "nema" })} overflow-hidden`}>
-      <div className="px-5 py-3 border-b border-kolo-border flex justify-between items-center">
-        <p className="text-sm font-semibold text-kolo-text">{t("protokol_tx_naslov")}</p>
-        <p className="text-xs text-kolo-muted">{protokolTx.length} {t("ukupno")}</p>
-      </div>
-      {protokolTx.length === 0 ? (
-        <div className="p-6 text-center text-sm text-kolo-muted">{t("nema_tx")}</div>
-      ) : (
-        <>
-          <div className="hidden sm:grid grid-cols-[9rem_1fr_1.5rem_1fr_7rem] gap-x-3 px-4 py-2 border-b border-kolo-border bg-kolo-bg">
-            <span className="text-xs font-semibold text-kolo-muted">{t("vreme")}</span>
-            <span className="text-xs font-semibold text-kolo-muted">{t("posalje")}</span>
-            <span />
-            <span className="text-xs font-semibold text-kolo-muted">{t("primalac")}</span>
-            <span className="text-xs font-semibold text-kolo-muted text-right">{t("iznos")}</span>
-          </div>
-          {protokolTx.map((tx, i) => (
-            <div
-              key={tx.id}
-              className={`px-4 py-2.5 ${i < protokolTx.length - 1 ? "border-b border-kolo-border/30" : ""}`}
-            >
-              {/* Desktop grid */}
-              <div className="hidden sm:grid grid-cols-[9rem_1fr_1.5rem_1fr_7rem] gap-x-3 items-center">
-                <p className="text-sm text-kolo-muted leading-tight">
-                  {new Date(tx.createdAt).toLocaleString(intlTag(locale), {
-                    day: "2-digit", month: "2-digit", year: "numeric",
-                    hour: "2-digit", minute: "2-digit",
-                  })}
-                </p>
-                <div className="min-w-0">
-                  <Ucesnik id={tx.fromId} pseudonim={tx.fromPseudonim} verified={verified} className="text-base block" />
-                </div>
-                <span className="text-base font-bold text-kolo-muted text-center leading-none">→</span>
-                <div className="min-w-0">
-                  <Ucesnik id={tx.toId} pseudonim={tx.toPseudonim} verified={verified} className="text-base block" />
-                </div>
-                <span className="text-base font-bold text-kolo-text text-right">
-                  {tx.amount.toLocaleString(intlTag(locale))}
-                </span>
-              </div>
-              {/* Mobilna kartica */}
-              <div className="sm:hidden space-y-1">
-                <div className="flex items-center justify-between gap-2">
-                  <div className="min-w-0 flex-1 flex items-center gap-1.5 text-sm">
-                    <Ucesnik id={tx.fromId} pseudonim={tx.fromPseudonim} verified={verified} />
-                    <span className="text-kolo-muted shrink-0">→</span>
-                    <Ucesnik id={tx.toId} pseudonim={tx.toPseudonim} verified={verified} />
-                  </div>
-                  <span className="font-bold text-kolo-text shrink-0 text-sm">{tx.amount.toLocaleString(intlTag(locale))}</span>
-                </div>
-                <p className="text-xs text-kolo-muted">
-                  {new Date(tx.createdAt).toLocaleString(intlTag(locale), { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" })}
-                </p>
-              </div>
-              {tx.description && (
-                <p className="mt-0.5 text-xs text-kolo-muted/70 truncate sm:pl-[9.75rem]">{tx.description}</p>
-              )}
+    <ul>
+      {zapisi.map((tx) => (
+        <li key={tx.id} className="border-b border-kolo-border/40 py-2.5 last:border-b-0">
+          <div className="flex items-center justify-between gap-3">
+            <div className="flex min-w-0 flex-1 items-center gap-1.5 text-sm">
+              <Ucesnik id={tx.fromId} pseudonim={tx.fromPseudonim} verified={verified} />
+              <span className="shrink-0 text-kolo-muted">→</span>
+              <DrugaStranaRazmene tx={tx} verified={verified} />
             </div>
-          ))}
-        </>
-      )}
-    </div>
-  );
-}
-
-// ── Razmene (prepisi između korisnika i uzeti vaučeri) ────────────────────────
-
-/**
- * Sekcija kartice „Razmene" — prepisi između korisnika i uzeti vaučeri (od
- * 07.12.2026), isto što kartica broji.
- *
- * Filter (sve | Protokol | između članova) je uklonjen: kartica iznad broji samo
- * prepise, pa je spisak koji uz nju ume da prikaže i zapise Protokola govorio
- * nešto drugo nego broj na koji je čovek kliknuo. Zapisi Protokola imaju svoje
- * mesto — karticu „Ukupno POENA" (opticaj).
- */
-export function TransakcijeSekcija({
-  razmene,
-  verified,
-}: {
-  razmene: Transakcija[];
-  verified: boolean;
-}) {
-  const locale = useLocale();
-  const t = useTranslations("sistem");
-
-  return (
-    <div className="space-y-4">
-      <div className="flex flex-wrap gap-2 items-center">
-        <span className="ml-auto text-xs text-kolo-muted self-center">
-          {t("transakcija_count", { count: razmene.length })}
-        </span>
-      </div>
-
-      {razmene.length === 0 ? (
-        <Kartica>
-          <PraznoStanje naslov={t("nema_tx")} />
-        </Kartica>
-      ) : (
-        <div className={`${klaseKartice({ padding: "nema" })} overflow-hidden`}>
-          {/* Zaglavlje */}
-          <div className="hidden sm:grid grid-cols-[9rem_1fr_1.5rem_1fr_7rem] gap-x-3 px-4 py-2 border-b border-kolo-border bg-kolo-bg">
-            <span className="text-xs font-semibold text-kolo-muted">{t("vreme")}</span>
-            <span className="text-xs font-semibold text-kolo-muted">{t("posalje")}</span>
-            <span />
-            <span className="text-xs font-semibold text-kolo-muted">{t("primalac")}</span>
-            <span className="text-xs font-semibold text-kolo-muted text-right">{t("iznos")}</span>
+            <span className="shrink-0 text-sm font-bold tabular-nums text-kolo-text">
+              {tx.amount.toLocaleString(intlTag(locale))}
+            </span>
           </div>
-          {razmene.map((tx, i) => (
-            <div
-              key={tx.id}
-              className={`px-4 py-2.5 ${i < razmene.length - 1 ? "border-b border-kolo-border/30" : ""}`}
-            >
-              {/* Desktop grid */}
-              <div className="hidden sm:grid grid-cols-[9rem_1fr_1.5rem_1fr_7rem] gap-x-3 items-center">
-                {/* Vreme */}
-                <p className="text-sm text-kolo-muted leading-tight">
-                  {new Date(tx.createdAt).toLocaleString(intlTag(locale), {
-                    day: "2-digit", month: "2-digit", year: "numeric",
-                    hour: "2-digit", minute: "2-digit",
-                  })}
-                </p>
-                {/* Pošiljalac */}
-                <div className="min-w-0">
-                  <Ucesnik id={tx.fromId} pseudonim={tx.fromPseudonim} verified={verified} className="text-base block" />
-                </div>
-                {/* Strelica */}
-                <span className="text-base font-bold text-kolo-muted text-center leading-none">→</span>
-                {/* Primalac */}
-                <div className="min-w-0">
-                  <DrugaStranaRazmene tx={tx} verified={verified} className="text-base block" />
-                </div>
-                {/* Iznos */}
-                <span className="text-base font-bold text-kolo-text text-right">
-                  {tx.amount.toLocaleString(intlTag(locale))}
-                </span>
-              </div>
-              {/* Mobilna kartica */}
-              <div className="sm:hidden space-y-1">
-                <div className="flex items-center justify-between gap-2">
-                  <div className="min-w-0 flex-1 flex items-center gap-1.5 text-sm">
-                    <Ucesnik id={tx.fromId} pseudonim={tx.fromPseudonim} verified={verified} />
-                    <span className="text-kolo-muted shrink-0">→</span>
-                    <DrugaStranaRazmene tx={tx} verified={verified} />
-                  </div>
-                  <span className="font-bold text-kolo-text shrink-0 text-sm">{tx.amount.toLocaleString(intlTag(locale))}</span>
-                </div>
-                <p className="text-xs text-kolo-muted">
-                  {new Date(tx.createdAt).toLocaleString(intlTag(locale), { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" })}
-                </p>
-              </div>
-              {/* Opis transakcije */}
-              {tx.description && (
-                <p className="mt-0.5 text-xs text-kolo-muted/70 truncate sm:pl-[9.75rem]">{tx.description}</p>
-              )}
-            </div>
-          ))}
-        </div>
-      )}
-    </div>
+          <p className="mt-0.5 text-xs text-kolo-muted">
+            {new Date(tx.createdAt).toLocaleString(intlTag(locale), {
+              day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit",
+            })}
+            {tx.description && ` · ${tx.description}`}
+          </p>
+        </li>
+      ))}
+    </ul>
   );
 }

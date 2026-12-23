@@ -1,0 +1,49 @@
+import { NextResponse } from "next/server";
+import { greska } from "@/lib/greska-api";
+import { getServerSession } from "next-auth";
+import { authOptions } from "@/lib/auth";
+import { prisma } from "@/lib/prisma";
+import { jeAdmin } from "@/lib/dozvole";
+import { DomacaHranaGreska, oglasiDomaceHrane, oglasivaciHrane, posaljiPozivDomaceHrane } from "@/lib/protokol/domaca-hrana";
+
+const ODOBRENIH = 100;
+
+/** GET — proizvođači domaće hrane na pregledu, sa oglasima, i poslednji odobreni. */
+export async function GET() {
+  const session = await getServerSession(authOptions);
+  if (!session || !jeAdmin(session.user)) return await greska("Nemaš pristup ovome.", 403);
+  const izbor = {
+    id: true, userId: true, podnetoAt: true, odlucenoAt: true, mesto: true,
+    user: { select: { id: true, pseudonim: true } },
+  } as const;
+  const [naPregledu, odobreni, oglasivaci] = await Promise.all([
+    prisma.proizvodjacHrane.findMany({ where: { status: "NA_PREGLEDU" }, orderBy: { podnetoAt: "asc" }, select: izbor }),
+    prisma.proizvodjacHrane.findMany({ where: { status: "ODOBREN" }, orderBy: { odlucenoAt: "desc" }, take: ODOBRENIH, select: izbor }),
+    oglasivaciHrane(),
+  ]);
+  return NextResponse.json({
+    oglasivaci,
+    naPregledu: await Promise.all(
+      naPregledu.map(async (p) => ({
+        id: p.id, korisnik: p.user, podnetoAt: p.podnetoAt.toISOString(),
+        oglasi: (await oglasiDomaceHrane(p.userId)).map((o) => ({ id: o.id, title: o.title, opis: o.description, location: o.location })),
+      })),
+    ),
+    odobreni: odobreni.map((p) => ({ id: p.id, korisnik: p.user, mesto: p.mesto, odlucenoAt: p.odlucenoAt?.toISOString() ?? null })),
+  });
+}
+
+/** POST { korisnici: string[] } — javlja izabranim oglašivačima hrane za doprinos po tri oglasa. */
+export async function POST(req: Request) {
+  const session = await getServerSession(authOptions);
+  if (!session) return await greska("Nisi prijavljen. Prijavi se ponovo.", 401);
+  const me = await prisma.user.findUnique({ where: { id: session.user.id }, select: { admin: true } });
+  if (!jeAdmin(me)) return await greska("Nemaš pristup ovome.", 403);
+  const b = await req.json().catch(() => ({}));
+  try {
+    return NextResponse.json({ poslato: await posaljiPozivDomaceHrane(session.user.id, b?.korisnici) });
+  } catch (e) {
+    if (e instanceof DomacaHranaGreska) return await greska(e.message, e.status);
+    throw e;
+  }
+}

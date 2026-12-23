@@ -2,6 +2,8 @@ import { getServerSession } from "next-auth";
 import { redirect, notFound } from "next/navigation";
 import { getTranslations, getLocale } from "next-intl/server";
 import { authOptions } from "@/lib/auth";
+import { NAZIV_DRZAVE } from "@/lib/drzava-pravila";
+import { OZNAKA_BROJA_FIRME, drzavaDavaoca } from "@/lib/drzava-davaoca-pravila";
 import { prisma } from "@/lib/prisma";
 import { jeAdmin } from "@/lib/dozvole";
 import { intlTag } from "@/lib/format";
@@ -48,7 +50,7 @@ export default async function PotvrdaPredajePage({
   const u = await prisma.ugovorDobra.findUnique({
     where: { id: ugovorId },
     select: {
-      podnosilacId: true, upisId: true, upis: { select: { vlasnikUserId: true } },
+      podnosilacId: true, upisId: true, upis: { select: { vlasnikUserId: true, drzava: true } },
       vrstaDavaoca: true, naziv: true, adresaSedista: true, maticniBroj: true, pib: true, bpg: true,
       opis: true, cenaPoJedinici: true, potpisanoAt: true, kontrolniBroj: true,
     },
@@ -79,6 +81,7 @@ export default async function PotvrdaPredajePage({
   const vreme = (d: Date) =>
     d.toLocaleString(tag, { timeZone: "Europe/Belgrade", day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" });
   const datum = (d: Date) => d.toLocaleDateString(tag, { timeZone: "Europe/Belgrade", day: "2-digit", month: "2-digit", year: "numeric" });
+  const drzava = drzavaDavaoca(u.upis?.drzava);
   const gazdinstvo = u.vrstaDavaoca === "GAZDINSTVO";
 
   return (
@@ -97,7 +100,11 @@ export default async function PotvrdaPredajePage({
           ) : (
             <>
               {u.adresaSedista && <p>{t("potvrda_sediste")}: {u.adresaSedista}</p>}
-              <p>{t("potvrda_mb")}: {u.maticniBroj ?? "—"} · {t("potvrda_pib")}: {u.pib ?? "—"}</p>
+              {drzava === "RS" ? (
+                <p>{t("potvrda_mb")}: {u.maticniBroj ?? "—"} · {t("potvrda_pib")}: {u.pib ?? "—"}</p>
+              ) : (
+                <p>{NAZIV_DRZAVE[drzava]} · {OZNAKA_BROJA_FIRME[drzava]}: {u.maticniBroj ?? "—"}</p>
+              )}
             </>
           )}
           <p>{t("potvrda_ugovor", { datum: datum(u.potpisanoAt), broj: u.kontrolniBroj })}</p>

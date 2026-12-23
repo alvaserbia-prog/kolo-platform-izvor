@@ -4,8 +4,9 @@ import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
 import { proveriDeoSistema } from "@/lib/protokol/drzava";
 import { prisma } from "@/lib/prisma";
+import { drzavaDavaoca } from "@/lib/drzava-davaoca-pravila";
 import { mestaPredaje, prikazMestaPredaje } from "@/lib/mesta-pravila";
-import { razresiNaseljeUSrbiji, PORUKA_MESTO_IZ_SPISKA } from "@/lib/naselje";
+import { razresiNaselje, PORUKA_MESTO_IZ_SPISKA } from "@/lib/naselje";
 import {
   procitajPredmetDobra,
   proveriDokaze,
@@ -94,7 +95,7 @@ export async function POST(req: NextRequest) {
   const session = await getServerSession(authOptions);
   if (!session) return await greska("Nisi prijavljen. Prijavi se ponovo.", 401);
   // Pravilnik čl. 53 st. 4: deo sistema koji licima van Srbije nije otvoren odbija server.
-  const zatvoreno = await proveriDeoSistema(session.user.id, "POKROVITELJSTVO");
+  const zatvoreno = await proveriDeoSistema(session.user.id, "POKROVITELJSTVO_DOBRA");
   if (zatvoreno) return zatvoreno;
   // Pripadnost Kolu proverava servis uz upis (čl. 28 st. 1, set 5.1.2): korisnik koji nije u
   // Kolu podnosi prijavu kao zakonski zastupnik, preduzetnik ili nosilac gazdinstva iz upisa.
@@ -110,7 +111,7 @@ export async function POST(req: NextRequest) {
   const upisId = fd.get("upisId");
   if (typeof upisId !== "string" || !upisId) return await greska("Prijava se podnosi iz upisa pokrovitelja.", 400);
 
-  const mesto = razresiNaseljeUSrbiji(fd.get("mesto"));
+  const mesto = razresiNaselje(fd.get("mesto"));
   if (!mesto) return await greska(PORUKA_MESTO_IZ_SPISKA, 400);
   polja.mesto = mesto;
 
@@ -120,7 +121,7 @@ export async function POST(req: NextRequest) {
   const dodatneAdrese = fd.getAll("dodatnaAdresa");
   const dodatna: { mesto: string; adresa: unknown }[] = [];
   for (let i = 0; i < dodatnaMesta.length; i++) {
-    const m = razresiNaseljeUSrbiji(dodatnaMesta[i]);
+    const m = razresiNaselje(dodatnaMesta[i]);
     if (!m) return await greska(PORUKA_MESTO_IZ_SPISKA, 400);
     dodatna.push({ mesto: m, adresa: dodatneAdrese[i] });
   }
@@ -130,7 +131,9 @@ export async function POST(req: NextRequest) {
   const tackeLng = fd.getAll("tackaLng");
   polja.tackePredaje = tackeLat.map((lat, i) => ({ lat, lng: tackeLng[i] }));
 
-  const provera = procitajPredmetDobra(polja);
+  // Valuta cene ide po državi upisa; pravo na upis proverava servis.
+  const upis = await prisma.upisPokrovitelja.findUnique({ where: { id: upisId }, select: { drzava: true } });
+  const provera = procitajPredmetDobra(polja, drzavaDavaoca(upis?.drzava));
   if (!provera.ok) return await greska(provera.razlog, 400);
 
   // Dokaz cene je SAMO fotografija cenovnika (čl. 28 st. 2 t. 4), za firmu i gazdinstvo.

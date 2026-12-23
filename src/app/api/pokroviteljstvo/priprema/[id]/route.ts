@@ -24,7 +24,7 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
   const session = await getServerSession(authOptions);
   if (!session) return await greska("Nisi prijavljen. Prijavi se ponovo.", 401);
   // Pravilnik čl. 53 st. 4: deo sistema koji licima van Srbije nije otvoren odbija server.
-  const zatvoreno = await proveriDeoSistema(session.user.id, "POKROVITELJSTVO");
+  const zatvoreno = await proveriDeoSistema(session.user.id, "POKROVITELJSTVO_DOBRA");
   if (zatvoreno) return zatvoreno;
   const { id } = await params;
   const body = (await req.json().catch(() => ({}))) as Record<string, unknown>;

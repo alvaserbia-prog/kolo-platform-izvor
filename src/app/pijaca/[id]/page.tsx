@@ -1,5 +1,5 @@
 import { getServerSession } from "next-auth";
-import { GAZDINSTVO_ZA_OZNAKU, jeDomace } from "@/lib/protokol/gazdinstvo";
+import { jeDomace } from "@/lib/domaca-hrana-pravila";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { authOptions } from "@/lib/auth";
@@ -73,8 +73,7 @@ export default async function OglasPage({ params }: { params: Promise<{ id: stri
   const listing = await prisma.marketplaceListing.findUnique({
     where: { id },
     include: {
-      seller: { select: { id: true, pseudonim: true, verified: true } },
-      gazdinstvo: { select: { ...GAZDINSTVO_ZA_OZNAKU.select, naziv: true } },
+      seller: { select: { id: true, pseudonim: true, verified: true, proizvodjacHrane: { select: { status: true } } } },
     },
   });
 
@@ -137,9 +136,8 @@ export default async function OglasPage({ params }: { params: Promise<{ id: stri
         sellerId: listing.seller.id,
         sellerPseudonim: listing.seller.pseudonim,
         sellerVerified: listing.seller.verified,
-        domace: jeDomace({ sellerId: listing.sellerId, alkoholnoPice: listing.alkoholnoPice, gazdinstvo: listing.gazdinstvo })
-          ? { gazdinstvoId: listing.gazdinstvo!.id, naziv: listing.gazdinstvo!.naziv }
-          : null,
+        domace: jeDomace(listing),
+        domacaHrana: listing.domacaHranaAt !== null,
         isMine: listing.seller.id === session?.user?.id,
         pregledi: listing.pregledi,
         // Razlog uklanjanja se saopštava vlasniku (Uslovi čl. 29 st. 2), ne javnosti.

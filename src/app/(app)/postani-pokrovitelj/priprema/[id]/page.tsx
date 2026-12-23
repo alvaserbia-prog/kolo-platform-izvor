@@ -55,6 +55,7 @@ export default async function PripremaPage({ params }: { params: Promise<{ id: s
           opisDobra: p.predmetDobra && typeof p.predmetDobra.opis === "string" ? p.predmetDobra.opis : null,
           brojVaucera: p.predmetDobra ? Number(p.predmetDobra.brojVaucera) || null : null,
           cenaPoJedinici: p.predmetDobra ? Number(p.predmetDobra.cenaPoJedinici) || null : null,
+          valuta: p.valuta,
           mestoPredaje: p.mestaPredaje.join("; "),
           brojCenovnika: p.brojCenovnika,
         }}

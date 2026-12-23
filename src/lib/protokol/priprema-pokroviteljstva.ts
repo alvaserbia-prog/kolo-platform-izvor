@@ -37,12 +37,15 @@ import {
   ODNOSI_IZ_REGISTRA,
   PORUKA_DOBRA_SAMO_UCESNIK,
 } from "@/lib/upis-pokrovitelja-pravila";
+import { PORUKA_SAMO_DOBRA_VAN_SRBIJE, VALUTA_DAVAOCA, drzavaDavaoca, type DrzavaDavaoca } from "@/lib/drzava-davaoca-pravila";
 import { upisSpremanZaPrijavu } from "@/lib/upis-pokrovitelja-pravila";
 import { mestaPredaje, prikazMestaPredaje } from "@/lib/mesta-pravila";
 import { upisiPokrovitelja, odobriUpis, vecUpisan, PORUKA_VEC_UPISAN, UpisGreska } from "./upis-pokrovitelja";
 import { podnesiNovcanuPrijavu, PrijavaPokroviteljstvaGreska } from "./pokrovitelj";
 import { podnesiPrijavu, VaucerGreska } from "./pokroviteljstvo-dobrima";
-import { procitajPredmetDobra, proveriDokaze, obimPoStatusu, type VrstaDokaza } from "@/lib/pokroviteljstvo-dobrima-pravila";
+import {
+  procitajPredmetDobra, proveriDokaze, obimPoStatusu, jeStatusURegistru, statusZatvaraPokroviteljstvo, PORUKA_STATUS_ZATVARA, type VrstaDokaza,
+} from "@/lib/pokroviteljstvo-dobrima-pravila";
 import { MINIMUM_PRIJAVE_POKROVITELJSTVA } from "@/lib/donacija-pravila";
 
 export class PripremaGreska extends Error {
@@ -69,8 +72,10 @@ export async function odgovorNaGreskuPripreme(e: unknown) {
 
 /** Polja upisa koja priprema čuva — izjave daje lice pri prihvatanju, ne Fondacija. */
 const POLJA_UPISA = [
-  "vrsta", "pravniOblik", "odnosPremaDavaocu", "imePrezime", "naziv", "bpg", "pib", "maticniBroj",
+  "vrsta", "drzava", "pravniOblik", "odnosPremaDavaocu", "imePrezime", "naziv", "bpg", "pib", "maticniBroj",
   "adresaSedista", "zastupnikFunkcija", "kontaktTelefon", "mapaAdresa", "mapaLat", "mapaLng",
+  // Status u registru koji je Fondacija videla pri poređenju; čita ga odobrenje pri prihvatanju.
+  "statusURegistru",
 ] as const;
 
 export type PrijavaUPripremi =
@@ -132,10 +137,13 @@ export async function pripremiPokroviteljstvo(
   let naziv: string;
   let odnosPremaDavaocu: string | null;
   let vrstaUpisa: "FIRMA" | "GAZDINSTVO";
+  let drzavaUpisa: DrzavaDavaoca;
+  let statusURegistru: string | null = postojeci?.statusURegistru ?? null;
   if (postojeci) {
     naziv = postojeci.naziv;
     odnosPremaDavaocu = postojeci.odnosPremaDavaocu;
     vrstaUpisa = postojeci.vrsta;
+    drzavaUpisa = drzavaDavaoca(postojeci.drzava);
     // Prijava iz postojećeg upisa ide istim pravilom kao kad je lice samo podnosi.
     const spreman = upisSpremanZaPrijavu(postojeci, {
       userId: korisnik.id, vrstaPrijave: ulaz.prijava!.vrsta, naListiZabrane: false, ucesnik: korisnik.verified,
@@ -152,21 +160,30 @@ export async function pripremiPokroviteljstvo(
       izjavaAdresa: true,
       izjavaOvlascenja: true,
       potvrdaEvidentiranja: true,
-    });
+    }, ulaz.mapaMesto);
     if (!r.ok) throw new PripremaGreska(r.razlog);
     const d = r.podaci;
     if (d.vrsta === "FIRMA" && !ulaz.aprUporedjeno)
       throw new PripremaGreska("Potvrdi da su naziv, matični broj i zastupnik upoređeni sa registrom (APR).");
+    // Čl. 18 st. 1 (set 5.2.6): bez statusa odobrenje pri prihvatanju ne prolazi, pa se traži ovde.
+    const status = podaciUpisa.statusURegistru;
+    if (d.vrsta === "FIRMA") {
+      if (!jeStatusURegistru(status)) throw new PripremaGreska("Izaberi status pokrovitelja u registru (APR).");
+      if (statusZatvaraPokroviteljstvo(status)) throw new PripremaGreska(PORUKA_STATUS_ZATVARA, 409);
+      statusURegistru = status;
+    } else delete podaciUpisa.statusURegistru;
     if (await vecUpisan(d)) throw new PripremaGreska(PORUKA_VEC_UPISAN, 409);
     if (ishodUpisa(await potvrdjenoIme(korisnik.id), d.imePrezime) === "RAZLIKUJE_SE")
       throw new PripremaGreska(PORUKA_DRUGO_IME, 409);
     naziv = d.naziv;
     odnosPremaDavaocu = d.odnosPremaDavaocu;
     vrstaUpisa = d.vrsta;
+    drzavaUpisa = d.drzava;
   }
 
   const p = ulaz.prijava;
   let predmet: Prisma.InputJsonValue | undefined;
+  if (p?.vrsta === "NOVAC" && drzavaUpisa !== "RS") throw new PripremaGreska(PORUKA_SAMO_DOBRA_VAN_SRBIJE, 409);
   if (p?.vrsta === "NOVAC") {
     if (!Number.isFinite(p.vrednostRsd) || p.vrednostRsd < MINIMUM_PRIJAVE_POKROVITELJSTVA)
       throw new PripremaGreska(
@@ -177,13 +194,11 @@ export async function pripremiPokroviteljstvo(
     // Isto pravilo kao u prijavi koju lice samo podnosi: hrana, više mesta i tačke mesta.
     const { izjavaPropisi: _ip, izjavaPodataka: _ipd, ...polja } = p.polja;
     void _ip; void _ipd;
-    const provera = procitajPredmetDobra({ ...polja, mesto: p.mestoPredaje, izjavaPropisi: true, izjavaPodataka: true });
+    const provera = procitajPredmetDobra({ ...polja, mesto: p.mestoPredaje, izjavaPropisi: true, izjavaPodataka: true }, drzavaUpisa);
     if (!provera.ok) throw new PripremaGreska(provera.razlog);
     // Čl. 29 st. 6 (set 5.2.6): davalac u prekidu delatnosti — isto pravilo kao u prijavi.
-    if (postojeci) {
-      const obim = obimPoStatusu(postojeci.statusURegistru, provera.podaci.brojVaucera, provera.podaci.cenaPoJedinici);
-      if (!obim.ok) throw new PripremaGreska(obim.razlog);
-    }
+    const obim = obimPoStatusu(statusURegistru, provera.podaci.brojVaucera, provera.podaci.cenaPoJedinici);
+    if (!obim.ok) throw new PripremaGreska(obim.razlog);
     const dokaz = proveriDokaze(
       p.cenovnici.map((c) => ({ vrsta: "CENOVNIK" as VrstaDokaza, tip: c.contentType, velicina: c.sadrzaj.length })),
     );
@@ -286,7 +301,7 @@ export async function pripremaZaKorisnika(id: string, userId: string) {
     const up = await prisma.upisPokrovitelja.findUnique({ where: { id: r.postojeciUpisId } });
     if (!up) return null;
     u = {
-      vrsta: up.vrsta, pravniOblik: up.pravniOblik, odnosPremaDavaocu: up.odnosPremaDavaocu, imePrezime: up.imePrezime,
+      vrsta: up.vrsta, drzava: up.drzava, pravniOblik: up.pravniOblik, odnosPremaDavaocu: up.odnosPremaDavaocu, imePrezime: up.imePrezime,
       naziv: up.naziv, bpg: up.bpg, pib: up.pib, maticniBroj: up.maticniBroj, adresaSedista: up.adresaSedista,
       zastupnikFunkcija: up.zastupnikFunkcija, kontaktTelefon: up.kontaktTelefon, mapaAdresa: up.mapaAdresa,
     };
@@ -317,12 +332,23 @@ export async function pripremaZaKorisnika(id: string, userId: string) {
     vrstaPrijave: r.vrstaPrijave as "NOVAC" | "DOBRA" | null,
     vrednostRsd: r.vrednostRsd == null ? null : Number(r.vrednostRsd),
     predmetDobra: predmet,
+    /** Valuta u kojoj je cena iz cenovnika uneta. */
+    valuta: VALUTA_DAVAOCA[drzavaDavaoca(u.drzava as string | undefined)].oznaka,
     mestoPredaje: r.mestoPredaje,
     mestaPredaje: mesta,
     brojCenovnika: r._count.cenovnici,
     trebaIzjavaOvlascenja: !r.postojeciUpisId && trebaIzjavaOvlascenjaUpisa(u),
     jeHrana: !!predmet && ["true", "on", "1", true].includes(predmet.jeHrana as string),
   };
+}
+
+/** Država davaoca iz pripreme — iz postojećeg upisa, odnosno iz podataka pripremljenog. */
+async function drzavaPripreme(r: { postojeciUpisId: string | null; upisPodaci: unknown }): Promise<DrzavaDavaoca> {
+  if (r.postojeciUpisId) {
+    const u = await prisma.upisPokrovitelja.findUnique({ where: { id: r.postojeciUpisId }, select: { drzava: true } });
+    return drzavaDavaoca(u?.drzava);
+  }
+  return drzavaDavaoca((r.upisPodaci as { drzava?: string } | null)?.drzava);
 }
 
 /**
@@ -335,7 +361,7 @@ async function upisIzPrekinutogPrihvatanja(userId: string, podaci: Record<string
     .map((k) => ({ [k]: String(podaci[k]).replace(/\s/g, "") }));
   if (ili.length === 0) return null;
   return prisma.upisPokrovitelja.findFirst({
-    where: { vlasnikUserId: userId, obrisanAt: null, status: { not: "ODBIJEN" }, createdAt: { gte: posle }, OR: ili },
+    where: { vlasnikUserId: userId, obrisanAt: null, status: { not: "ODBIJEN" }, createdAt: { gte: posle }, drzava: drzavaDavaoca(podaci.drzava as string | undefined), OR: ili },
     select: { id: true },
   });
 }
@@ -394,7 +420,7 @@ export async function prihvatiPripremu(
       mesto: r.mestoPredaje,
       izjavaPropisi: izjave.izjavaPropisi,
       izjavaPodataka: izjave.izjavaPodataka,
-    });
+    }, await drzavaPripreme(r));
     if (!predmet.ok) throw new PripremaGreska(predmet.razlog);
   }
 
@@ -444,7 +470,10 @@ export async function prihvatiPripremu(
     // lice koje je pripremilo. Postojeći upis je već odobren.
     if (!r.postojeciUpisId && !r.odobrenoAt) {
       const upis = await prisma.upisPokrovitelja.findUnique({ where: { id: upisId }, select: { status: true } });
-      if (upis?.status === "NA_PROVERI") await odobriUpis(upisId, r.pripremioId, { aprUporedjeno: !!r.aprUporedjenAt });
+      if (upis?.status === "NA_PROVERI") await odobriUpis(upisId, r.pripremioId, {
+        aprUporedjeno: !!r.aprUporedjenAt,
+        statusURegistru: (r.upisPodaci as { statusURegistru?: unknown } | null)?.statusURegistru,
+      });
       await prisma.pripremaPokroviteljstva.update({ where: { id }, data: { odobrenoAt: new Date() } });
     }
 

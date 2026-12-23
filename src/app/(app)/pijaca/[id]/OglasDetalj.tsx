@@ -14,6 +14,8 @@ import Image from "next/image";
 import Pseudonim from "@/components/Pseudonim";
 import { profilHref } from "@/lib/profil-link";
 import CenaUnos from "@/components/CenaUnos";
+import KucicaDomacaHrana from "@/components/KucicaDomacaHrana";
+import { smeOznakaDomaceHrane } from "@/lib/domaca-hrana-pravila";
 import PodeliOglas from "@/components/PodeliOglas";
 import { formatCenaGlavni, iznosZaJedinicu, prikaziJedinicuCene, parsirajCenu, type CenaTip } from "@/lib/cena-oglas";
 import { kategorijaKljuc, kategorijaEmoji } from "@/lib/kategorije";
@@ -66,7 +68,10 @@ interface OglasProps {
   sellerPseudonim: string;
   sellerVerified: boolean;
   /** Oglas u ime odobrenog gazdinstva (Pravilnik o gazdinstvima čl. 18 st. 2) — vodi na profil. */
-  domace?: { gazdinstvoId: string; naziv: string } | null;
+  /** Oznaka DOMAĆE (`jeDomace`): označen oglas odobrenog proizvođača. */
+  domace?: boolean;
+  /** Oglašivač je oglas označio kao domaću hranu. */
+  domacaHrana?: boolean;
   isMine: boolean;
   /** Broj pregleda — prikazuje se samo oglašivaču. */
   pregledi: number;
@@ -453,11 +458,7 @@ export default function OglasDetalj({
               <div className="flex items-start gap-2">
               <Pecat ton="zeleni" className="shrink-0">{t("oznaka_domace")}</Pecat>
               <span>
-                {t("oznaka_domace_gazdinstvo")}{" "}
-                <Link href={`/gazdinstva/${oglas.domace.gazdinstvoId}`} className="font-semibold underline">
-                  {oglas.domace.naziv}
-                </Link>
-                . {t("oznaka_domace_opis")}
+                {t("oznaka_domace_opis")}
               </span>
               </div>
             </Obavestenje>
@@ -688,6 +689,7 @@ function IzmeniOglas({
   const t = useTranslations("pijaca");
   const tc = useTranslations("common");
   const jePotraznja = oglas.tip === "POTRAZNJA";
+  const [domacaHrana, setDomacaHrana] = useState(!!oglas.domacaHrana);
   const [title, setTitle] = useState(oglas.title);
   const [description, setDescription] = useState(oglas.description);
   const [cenaTip, setCenaTip] = useState<CenaTip>((oglas.cenaTip as CenaTip) ?? "FIKSNA");
@@ -791,6 +793,10 @@ function IzmeniOglas({
       fd.append("dodatnaMestaPoslato", "1");
       for (const m of dodatnaMesta) if (m.trim()) fd.append("dodatnoMesto", m.trim());
       fd.append("phone", phone.trim());
+      if (smeOznakaDomaceHrane(oglas)) {
+        fd.append("domacaHranaPoslato", "1");
+        if (domacaHrana) fd.append("domacaHrana", "1");
+      }
       fd.append("keepImages", JSON.stringify(keepIndices));
       noveSlike.forEach((s, i) => fd.append(`nova_slika_${i}`, s.file));
 
@@ -859,6 +865,10 @@ function IzmeniOglas({
             placeholder={t("kontakt_placeholder")}
             className={KLASE_UNOSA} />
         </Polje>
+
+        {smeOznakaDomaceHrane(oglas) && (
+          <KucicaDomacaHrana oznaceno={domacaHrana} onOznaci={setDomacaHrana} saDoprinosom={!oglas.domace} />
+        )}
 
         {/* Slike */}
         <div>

@@ -90,12 +90,3 @@ export function donacijaVodiNaSpisak(u: DonacijaZaSpisak): boolean {
 export function pokroviteljstvoVodiNaSpisak(p: { novcano: boolean }): boolean {
   return p.novcano;
 }
-
-/**
- * Da li prijava gazdinstva vodi podnosioca na spisak (čl. 8 st. 1 t. 4; set 4.8.3):
- * on je nosilac, a status mu je korisnik — bez obzira na to da li je gazdinstvo
- * upisano u Registar.
- */
-export function gazdinstvoVodiNaSpisak(g: { nosilac: boolean; status: string }): boolean {
-  return g.nosilac && smeNaSpisak(g.status);
-}

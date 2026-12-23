@@ -11,7 +11,7 @@ import { dohvatiZabelezen } from "@/lib/protokol/doprinos-sadrzaju";
 import { dohvatiZabelezenePotvrde } from "@/lib/protokol/potvrda-poen";
 import { smeDaSalje as smePrepisPravilo } from "@/lib/doprinos-pravila";
 import { rezervisanoZaNabavku } from "@/lib/protokol/nabavka";
-import { dohvatiZabelezenGazdinstva } from "@/lib/protokol/gazdinstvo";
+import { dohvatiZabelezenuDomacuHranu } from "@/lib/protokol/domaca-hrana";
 import Stranica from "@/components/ui/Stranica";
 import { ucitajStatus } from "@/lib/protokol/status";
 
@@ -56,7 +56,7 @@ export default async function NovcanikPage({
     dohvatiZabelezenePotvrde(session.user.id),
     // Doprinos gazdinstva (gazdinstva čl. 16) čeka sopstveni potez člana — objavljen
     // oglas i potvrdu — pa ide u red „čeka tebe", ne „čeka Fondaciju".
-    dohvatiZabelezenGazdinstva(session.user.id),
+    dohvatiZabelezenuDomacuHranu(session.user.id),
     // 🔴 Za vaučere nema reda „rezervisano": POEN se poništava pri dodeli (nabavke
     // čl. 33), pa je već van stanja.
   ]);

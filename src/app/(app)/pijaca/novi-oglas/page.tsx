@@ -5,7 +5,7 @@ import { redirect } from "next/navigation";
 import { authOptions } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import NoviOglasForma from "./NoviOglasForma";
-import { upravljackoClanstvo } from "@/lib/protokol/gazdinstvo";
+import { deoOtvorenZaMesto } from "@/lib/drzava-pravila";
 
 // Naslov kartice pregledača (iza „ — KOLO" iz korenskog šablona); tekst iz prevoda.
 export async function generateMetadata(): Promise<Metadata> {
@@ -21,7 +21,7 @@ export default async function NoviOglasPage({
   const parametri = await searchParams;
   const session = await getServerSession(authOptions);
   if (!session) {
-    // Posle prijave nazad na obrazac, sa istim upitom (?tip=, ?gazdinstvo=).
+    // Posle prijave nazad na obrazac, sa istim upitom (?tip=).
     const upit = new URLSearchParams();
     for (const [k, v] of Object.entries(parametri)) {
       for (const jedna of Array.isArray(v) ? v : v === undefined ? [] : [v]) upit.append(k, jedna);
@@ -33,14 +33,18 @@ export default async function NoviOglasPage({
 
   const prvi = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v);
   const tip = prvi(parametri.tip);
-  const gazdinstvoParam = prvi(parametri.gazdinstvo);
 
   // Forma je otvorena i neverifikovanom korisniku (Pravilnik 4.1.1 čl. 16 st. 5).
   // Verifikovanost se čita IZ BAZE, ne iz sesije: token se osvežava sa zakašnjenjem,
   // pa bi tek verifikovan korisnik još neko vreme gledao zaključan izbor tipa oglasa.
   const korisnik = await prisma.user.findUnique({
     where: { id: session.user.id },
-    select: { location: true, telefon: true, verified: true },
+    select: {
+      location: true, telefon: true, verified: true,
+      // Živ doprinos (za domaću hranu ili zatečen, gazdinstva) je jedan po licu.
+      doprinosiGazdinstva: { where: { aktivanKljuc: { not: null } }, select: { id: true } },
+      proizvodjacHrane: { select: { status: true } },
+    },
   });
   const verifikovan = korisnik?.verified ?? false;
 
@@ -56,19 +60,15 @@ export default async function NoviOglasPage({
     ? false
     : !!(await prisma.zahtevZaRazgovor.findUnique({ where: { userId: session.user.id }, select: { id: true } }));
 
-  // Član gazdinstva bira da li oglas postavlja u ime gazdinstva ili kao lični (gazdinstva čl. 18 st. 1).
-  // Samo član koji upravlja gazdinstvom (gazdinstva čl. 11, 14).
-  const clanstvo = await upravljackoClanstvo(session.user.id);
-  const gazdinstvo = clanstvo ? { id: clanstvo.gazdinstvo.id, naziv: clanstvo.gazdinstvo.naziv } : null;
-
   return (
     <NoviOglasForma
       // Promena tipa u adresi pravi formu iznova, da izbor iz prethodne ne ostane (10.12.2026).
       key={tip?.toUpperCase() === "POTRAZNJA" ? "POTRAZNJA" : "PONUDA"}
-      gazdinstvo={gazdinstvo}
-      // Ko ima gazdinstvo (i u pripremi) ponudu podrazumevano postavlja u njegovo
-      // ime; lični oglas bira jednim dodirom. Link sa drugim `?gazdinstvo=` to gasi.
-      uImeGazdinstva={!!gazdinstvo && (!gazdinstvoParam || gazdinstvoParam === gazdinstvo.id)}
+      smeDomacaHrana={deoOtvorenZaMesto("GAZDINSTVA", korisnik?.location)}
+      ponudiDomacuHranu={
+        korisnik?.doprinosiGazdinstva.length === 0 &&
+        korisnik.proizvodjacHrane?.status !== "ODOBREN" && korisnik.proizvodjacHrane?.status !== "PONISTEN"
+      }
       defaultLocation={korisnik?.location ?? ""}
       defaultPhone={korisnik?.telefon ?? ""}
       initialTip={tip?.toUpperCase() === "POTRAZNJA" ? "POTRAZNJA" : "PONUDA"}

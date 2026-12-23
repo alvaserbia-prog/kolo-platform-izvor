@@ -34,8 +34,9 @@ export interface CekanjeAdmina {
   prigovori: number;
   pijaca: number;
   "prvi-oglasi": number;
+  /** Proizvođač domaće hrane sa tri oglasa čeka pregled. */
+  "domaca-hrana": number;
   razmene: number;
-  gazdinstva: number;
   /** Nabavka sa utvrđenim redom čeka da se zabeleži plaćanje dobavljaču (nabavke čl. 23). */
   nabavke: number;
   /** Samo superadmin (tab Provere). */
@@ -48,8 +49,8 @@ export async function brojeviCekanjaAdmina(jeSuperadmin: boolean): Promise<Cekan
   const [
     donacije, programi, oglasPrijave, oglasEvidencije,
     upisi, izmene, prijave, dobra, partnerstvaNaPregledu, izvrsenjaPartnerstva,
-    prigovori, pijaca, prviOglasi, razmene,
-    gazdinstvaPrijave, gazdinstvaPristupanja, nabavke,
+    prigovori, pijaca, prviOglasi, domacaHrana, razmene,
+    nabavke,
     nadzor, predmeti,
   ] = await Promise.all([
     // NAPLACENO (kartica prošla, POEN čeka ljudsku potvrdu) je isti red čekanja (M-4a).
@@ -72,11 +73,9 @@ export async function brojeviCekanjaAdmina(jeSuperadmin: boolean): Promise<Cekan
     prisma.prijavaOglasa.count({ where: { status: "OTVORENA" } }),
     // Prvi oglasi naloga bez potvrde — čekaju odobrenje doprinosa (Pravilnik čl. 38).
     prisma.doprinosSadrzaju.count({ where: { status: "ZABELEZEN" } }),
+    prisma.proizvodjacHrane.count({ where: { status: "NA_PREGLEDU" } }),
     // Prijave neispunjene razmene — čekaju odluku o poništenju prepisa.
     prisma.prijavaRazmene.count({ where: { status: "OTVORENA" } }),
-    // Gazdinstva — prijave i kasnija pristupanja (Pravilnik o gazdinstvima čl. 7 i 9 st. 4).
-    prisma.gazdinstvo.count({ where: { status: "NA_PREGLEDU" } }),
-    prisma.clanGazdinstva.count({ where: { status: "PRISTUPIO", gazdinstvo: { status: "ODOBRENO" } } }),
     // Ostale faze nabavke ne čekaju Fondaciju: prijave zatvara i pozive vrti noćni
     // posao, a preuzimanje pokreće član koji dođe sa kodom.
     prisma.nabavka.count({ where: { status: "RED_UTVRDJEN" } }),
@@ -95,8 +94,8 @@ export async function brojeviCekanjaAdmina(jeSuperadmin: boolean): Promise<Cekan
     prigovori,
     pijaca,
     "prvi-oglasi": prviOglasi,
+    "domaca-hrana": domacaHrana,
     razmene,
-    gazdinstva: gazdinstvaPrijave + gazdinstvaPristupanja,
     nabavke,
     nadzor,
     odluke: predmeti,

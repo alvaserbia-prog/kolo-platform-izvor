@@ -27,6 +27,7 @@
  *   - upis POEN-a i posledice promene statusa sekvencijalno VAN transakcije.
  */
 import crypto from "node:crypto";
+import { probajEvidentiratiDomacuHranu } from "@/lib/protokol/domaca-hrana";
 import { prisma } from "@/lib/prisma";
 import {
   TOKEN_VAZI_SEKUNDI,
@@ -43,7 +44,6 @@ import { logAdminAkcija } from "@/lib/audit";
 import { obavesti } from "@/lib/notifikacije";
 import { Prisma } from "@/generated/prisma/client";
 import { probajUpisatiPotvrdu, javiZabelezeno } from "@/lib/protokol/potvrda-poen";
-import { probajEvidentiratiGazdinstvo } from "@/lib/protokol/gazdinstvo";
 import {
   jeOtvorioPoziv,
   ukloniSaSpiskaPoVerifikaciji,
@@ -598,8 +598,8 @@ async function javiSpisakPovezanih(promena: Promena): Promise<number> {
 
 /**
  * Faza 2: sve što ide POSLE upisa i VAN transakcije iz Faze 1 — upis POEN-a po
- * verifikaciji (čl. 19; i uvođenje nosi POEN, čl. 4 st. 3), doprinos gazdinstva i
- * posledice promene statusa (ZRNO, gazdinstva).
+ * verifikaciji (čl. 19; i uvođenje nosi POEN, čl. 4 st. 3), doprinos za domaću hranu i
+ * posledice promene statusa (ZRNO).
  *
  * 🔴 Potvrda gosta Kola ne nosi POEN (čl. 5 st. 3, 16 st. 3, 17 st. 2):
  * za `POTVRDA_CLANA` se `probajUpisatiPotvrdu` NE zove.
@@ -615,11 +615,11 @@ async function dovrsiVerifikaciju(fazaJedan: FazaJedan): Promise<IzvrsiVerifikac
     if (!upis.upisano) {
       await javiZabelezeno(verifikacijaId);
     }
-    // Doprinos gazdinstva (Pravilnik o gazdinstvima čl. 16) čeka i verifikaciju. Ne baca.
-    await probajEvidentiratiGazdinstvo(verifikovaniId);
+    // Doprinos za domaću hranu (Pravilnik čl. 39) čeka i verifikaciju. Ne baca.
+    await probajEvidentiratiDomacuHranu(verifikovaniId);
   }
 
-  // Posledice promene statusa (ZRNO, gazdinstva). Obaveštenje mete šalje
+  // Posledice promene statusa (ZRNO). Obaveštenje mete šalje
   // pozivalac (ruta), pa se ovde isključuje — inače bi stigla dva.
   try {
     await posledicePromeneStatusa(verifikovaniId, fazaJedan.promena.pre, fazaJedan.promena.posle, {

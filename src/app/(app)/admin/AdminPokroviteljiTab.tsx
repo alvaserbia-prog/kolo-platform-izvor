@@ -114,7 +114,7 @@ export default function AdminPokroviteljiTab({
       {/* Upis u evidenciju pokrovitelja (donacije čl. 16 i 18) — poređenje sa registrom. */}
       {subTab === "upisi" && <PokroviteljUpisiTab onDone={onDone} />}
       {subTab === "prijave" && <PokroviteljPrijaveTab onDone={onDone} />}
-      {subTab === "dobra" && <PokroviteljstvoDobraTab onDone={onDone} superadmin={superadmin} />}
+      {subTab === "dobra" && <PokroviteljstvoDobraTab onDone={onDone} />}
       {/* Partnerstvo (donacije Glava V, set 5.1.2) — odluke samo direktor. */}
       {subTab === "partnerstvo" && <PokroviteljPartnerstvoTab onDone={onDone} superadmin={superadmin} />}
       {/* Priprema upisa i prijave od strane Fondacije (donacije čl. 16 st. 6, set 5.1.2). */}

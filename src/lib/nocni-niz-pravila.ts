@@ -5,7 +5,7 @@
  * lanac), jedan za drugim. Svaki korak je zaseban poziv sopstvene rute, pa pad jednog ne
  * zaustavlja ostale i ne troši vreme drugog.
  *
- * 🔴 Redosled je pravilo, ne slučajnost: period mora biti zatvoren pre nabavki, gazdinstava
+ * 🔴 Redosled je pravilo, ne slučajnost: period mora biti zatvoren pre nabavki
  * i POEN-a po potvrdi, a provera zero-sum je POSLEDNJA jer proverava sve pre nje.
  * 🔴 Ovi koraci nemaju sopstveni raspored u `vercel.json` — dvostruko pokretanje bi, na
  * primer, dalo dva kruga dodatnih delova nabavke u danu.
@@ -17,7 +17,6 @@
 export const NOCNI_NIZ = [
   "/api/cron/programi-revizija",
   "/api/cron/glasanje-zatvaranje",
-  "/api/cron/gazdinstva",
   "/api/cron/potvrde-uslov",
   "/api/cron/nabavke",
   "/api/cron/nadzor-integriteta",

@@ -1,16 +1,16 @@
 import { NextRequest, NextResponse } from "next/server";
 import { DRZAVE_U_FILTERU } from "@/lib/drzava-pravila";
-import { odobrenoGazdinstvo, ucitajOglasePijace, vidljivOglasivac } from "@/lib/pijaca-spisak";
+import { ucitajOglasePijace, vidljivOglasivac } from "@/lib/pijaca-spisak";
 import { koordinateZaMesto, radijusIzTeksta } from "@/lib/udaljenost";
 
-// GET /api/pijaca/jos?posle=<id>[&gazdinstvo=<id>][&oglasivac=<id>] — naredna strana spiska Pijace
+// GET /api/pijaca/jos?posle=<id>[&oglasivac=<id>] — naredna strana spiska Pijace
 // (dugme „Pokaži još"). Otvorena je i neprijavljenom posetiocu, kao i sama Pijaca.
 // GET /api/pijaca/jos?q=<tekst> — pretraga među svim oglasima, ne samo učitanim (186).
 // GET /api/pijaca/jos?drzava=BA — oglasi iz jedne države među svim oglasima.
 // GET /api/pijaca/jos?radijus=50&odakle=<mesto> — svi oglasi do toliko km od mesta.
 //
-// 🔴 Ide kroz isti upit kao prva strana (`ucitajOglasePijace`), pa filter gazdinstva
-// i oglašivača važe na svakoj strani.
+// 🔴 Ide kroz isti upit kao prva strana (`ucitajOglasePijace`), pa filter
+// oglašivača važi na svakoj strani.
 export async function GET(req: NextRequest) {
   const { searchParams } = req.nextUrl;
   const posleId = (searchParams.get("posle") ?? "").trim();
@@ -23,12 +23,10 @@ export async function GET(req: NextRequest) {
     return NextResponse.json({ error: "Nedostaje poslednji prikazani oglas." }, { status: 400 });
   }
 
-  const gazdinstvo = await odobrenoGazdinstvo(searchParams.get("gazdinstvo"));
-  const oglasivac = gazdinstvo ? null : await vidljivOglasivac(searchParams.get("oglasivac"));
+  const oglasivac = await vidljivOglasivac(searchParams.get("oglasivac"));
 
   try {
     const { oglasi, imaJos } = await ucitajOglasePijace({
-      gazdinstvoId: gazdinstvo?.id ?? null,
       oglasivacId: oglasivac?.id ?? null,
       posleId: posleId || null,
       pretraga: pretraga.length >= 2 ? pretraga : null,

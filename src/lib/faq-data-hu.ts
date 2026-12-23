@@ -59,7 +59,7 @@ A rendszerből bármikor kiléphetsz, a profilbeállításokból.`,
 
 Regisztrációkor csak becenevet, e-mail-címet és jelszót kérünk. Nem kérünk személyi számot (JMBG), személyi igazolványt vagy fényképet, sem ekkor, sem a Kolóba való belépéskor: azt, hogy valódi vagy, egy ember erősíti meg, aki ismer.
 
-Családi és utónevet csak öt dologhoz kérünk: gazdasághoz, nyilvános adományhoz, szövetkezethez, pártfogás bejelentéséhez és telefonhíváshoz. Másoknak csak akkor jelenik meg, ha bekapcsolod a név megjelenítését. A nevedet és a telefonszámodat magad megmutathatod a Kolóban lévőknek, és bármikor visszavonhatod. Nélkülük csak a könnyebb megegyezést veszíted el. Az e-mail-cím soha nem látható nyilvánosan.`,
+Családi és utónevet csak négy dologhoz kérünk: nyilvános adományhoz, szövetkezethez, pártfogás bejelentéséhez és telefonhíváshoz. Másoknak csak akkor jelenik meg, ha bekapcsolod a név megjelenítését. A nevedet és a telefonszámodat magad megmutathatod a Kolóban lévőknek, és bármikor visszavonhatod. Nélkülük csak a könnyebb megegyezést veszíted el. Az e-mail-cím soha nem látható nyilvánosan.`,
       },
       {
         id: 76,
@@ -135,9 +135,9 @@ Aki olyasvalakit erősít meg vagy vezet be, aki nem valódi személy, elveszít
         pitanje: `Szerbián kívül élek, részt vehetek?`,
         odgovor: `Igen. Az állampolgárságot nem kérdezzük, dokumentumokat nem kérünk. Hogy hol élsz, az a fiókodban megadott településből derül ki.
 
-Aki Szerbián kívül él, ugyanúgy nyit fiókot, ad fel hirdetéseket, ad és kap, ír másoknak és lép be a Kolóba, mint bárki más: valaki vezeti be, aki ismeri, és aki bárhol lehet. Aki Bosznia-Hercegovinában él, gazdaságot is bejelenthet.
+Aki Szerbián kívül él, ugyanúgy nyit fiókot, ad fel hirdetéseket, ad és kap, ír másoknak és lép be a Kolóba, mint bárki más: valaki vezeti be, aki ismeri, és aki bárhol lehet. Aki Bosznia-Hercegovinában vagy Montenegróban él, a házi élelmiszerért is kap POEN-t, utalványokat vehet fel, és céget vagy bejegyzett gazdaságot jegyezhet be árut és szolgáltatást adó pártfogóként.
 
-Egyelőre nem érhetők el számukra az adományok, az utalványok, a pártfogás, a beszerzések, a közösségi feladatok, a szövetkezetek és a támogatási programok.
+Számukra egyelőre nem érhetők el az adományok, a pénzbeli pártfogás, a beszerzések, a közösségi feladatok, a szövetkezetek és a támogatási programok. Aki más országban él, egyelőre a házi élelmiszerben, az utalványokban és a pártfogásban sem vesz részt.
 
 A szabályzatokat szerb nyelven fogadták el, és ez a változat az irányadó; a fordítások az olvasó segítségére szolgálnak.`,
       },
@@ -292,9 +292,9 @@ A teljes bejegyzett összeg, a lépések száma és a határig hátralévő rés
       {
         id: 24,
         pitanje: `Kik a pártfogók, és mi a különbség az adományhoz képest?`,
-        odgovor: `A pártfogók cégek, vállalkozók, egyesületek és bejegyzett mezőgazdasági gazdaságok vezetői, akik támogatják az Alapítvány munkáját. Egyelőre javakkal; a pénzbeli pártfogás még nem indult el.
+        odgovor: `A pártfogók Szerbiából, Bosznia-Hercegovinából és Montenegróból származó cégek, vállalkozók, egyesületek és bejegyzett mezőgazdasági gazdaságok vezetői, akik támogatják az Alapítvány munkáját. Egyelőre javakkal; a pénzbeli pártfogás még nem indult el.
 
-A pártfogónak nincs fiókja. A POEN-t annak jegyzik be, aki a pártfogót bejegyezte és a bejelentést benyújtotta, neki pedig a Kolóban kell lennie. A javak értékének minden dinárjáért egy POEN-t jegyeznek be; kivétel az élelmiszer, amelynél az együttható a termelés módjától függ. A legkisebb bejelentés 10 000 dinár.
+A pártfogónak nincs fiókja. A POEN-t annak jegyzik be, aki a pártfogót bejegyezte és a bejelentést benyújtotta, neki pedig a Kolóban kell lennie. A javak értékének minden dinárjáért egy POEN-t jegyeznek be; kivétel az élelmiszer, amelynél az együttható a termelés módjától függ. A legkisebb bejelentés 10 000 dinár. A Bosznia-Hercegovinából származó pártfogó márkában, a montenegrói euróban írja be az árat: 1 KM 60 dinárnak, 1 euró 120 dinárnak számít.
 
 Minden pártfogó nyilvánosan szerepel a „Pártfogók” oldalon. Az adókat és a könyvelést a pártfogó maga intézi, és a platformról letölti az átadási igazolást.`,
       },
@@ -302,74 +302,59 @@ Minden pártfogó nyilvánosan szerepel a „Pártfogók” oldalon. Az adókat 
   },
   {
     id: "gazdinstva",
-    naslov: "Gazdaságok",
+    naslov: "Házi élelmiszer",
     pitanja: [
       {
         id: 103,
-        pitanje: `Mi a gazdaság a KOLO rendszerben, és miért fontos?`,
+        pitanje: `Hogyan támogatja a KOLO a házi élelmiszert?`,
         odgovor: `A közösségben a legfontosabb, amit cserélnek, az élelmiszer. Minden kiló krumpli, liter tej vagy üveg méz, amelyet hazai termelőtől veszünk, köztünk marad, a belefektetett munkával és a termelő és a fogyasztó közötti bizalommal együtt.
 
-A gazdaság olyan háztartás, amely élelmiszert vagy mezőgazdasági terméket állít elő, és kínál a Piacon. A gazdaság nem felhasználója a rendszernek, és nincs saját bejegyzése a Protokollban: tagjai mind a saját fiókjukról vesznek részt, a gazdasági hozzájárulást pedig minden tag személyes bejegyzésébe jegyzik be.
-
-A jóváhagyott gazdaságok a hazai termelők térképén jelennek meg, így bárki láthatja, ki termel élelmiszert a településén vagy a környékén, és mit kínál.`,
-        link: { href: "/gazdinstva", label: "A hazai termelők térképe" },
+Ezért aki maga állít elő élelmiszert, és azt a Piacon kínálja, POEN-t kap, hirdetései DOMAĆE jelölést viselnek, az emberek pedig megtalálják a térképen és a termelők listáján.`,
+        link: { href: "/domaca-hrana", label: "Házi élelmiszer" },
       },
       {
         id: 104,
-        pitanje: `Szerepelnem kell a Mezőgazdasági Gazdaságok Nyilvántartásában?`,
-        odgovor: `Nem. Ha van kerted, gyümölcsösöd, tyúkjaid, kaptáraid, vagy házi élelmiszert készítesz és kínálsz másoknak, a gazdaságot akkor is bejelentheted, ha nincs bejegyezve a nyilvántartásba. A feltételek a bejegyzett és a be nem jegyzett gazdaságra ugyanazok.
-
-Ha be van jegyezve, a bejelentésbe beírod a mezőgazdasági gazdaság számát (BPG). Nyilvántartási kivonatot nem kell csatolni, a BPG pedig másoknak nem jelenik meg.`,
+        pitanje: `Be kell-e jegyezve lennem a Mezőgazdasági Gazdaságok Nyilvántartásába?`,
+        odgovor: `Nem. Ha van kerted, gyümölcsösöd, tyúkjaid vagy méhkaptáraid, vagy otthon télire eltett zöldséget, sajtot és süteményt készítesz, elég, ha a Piacon kínálod őket. A nyilvántartásba vétel sem több, sem kevesebb POEN-t nem jelent.`,
       },
       {
         id: 105,
-        pitanje: `Hogyan jelenthető be a gazdaság, és mennyibe kerül?`,
-        odgovor: `Gazdaságot bármely nagykorú felhasználó bejelenthet. A bejelentés ingyenes, és a személyes fiókból történik: Gazdaságok → Gazdaság bejelentése.
+        pitanje: `Mit kell tennem, és mennyibe kerül?`,
+        odgovor: `Feladsz három élelmiszer-hirdetést, és mindegyiken bejelölöd: „Házi élelmiszer, magam állítom elő”. Bejelentés nincs, és semmit sem fizetsz.
 
-A bejelentésbe beírod a gazdaság nevét, a BPG-t vagy azt a jelölést, hogy a gazdaság nincs bejegyezve, a települést, a címet és a pontot a térképen, a szerepedet (gazdaságvezető vagy tag), annak leírását, hogy mit és hogyan termeltek, valamint a gazdaságvezető telefonszámát, illetve a sajátodat, ha a gazdaságvezetőnek nincs fiókja. Nyilatkozol, hogy az adatok pontosak. Ha a profilodon még nincs megadva családi és utónév, a bejelentés kéri; ez a profilodra kerül, nem a gazdaságra, és másoknak csak akkor jelenik meg, ha bekapcsolod a név megjelenítését.
-
-Ezután legalább három élelmiszer- vagy mezőgazdasági termékhirdetést adsz fel a gazdaság nevében, és ha a gazdaságnak lehetnek tagjai, meghívod a gazdaság azon tagjait, akiket személyesen ismersz. Amikor minden kész, a bejelentést elküldöd az Alapítványnak átnézésre.
-
-Jóváhagyás előtt az Alapítvány beszél a gazdaságvezetővel, telefonon vagy személyesen, hogy meggyőződjön arról, hogy a gazdaság létezik, és azt termeli, amit megadtak; a többi taggal nem beszél. Ezzel a beszélgetéssel nem lépsz be a Kolóba, és dokumentumokat sem kérnek benne. A telefonszámot csak az Alapítvány látja, csak erre a beszélgetésre használja, és törli, amikor a bejelentésről döntött; a számot azok listájához, akik szeretnék, ha valaki felhívná őket, külön kell megadni. Ha valami hiányzik, a bejelentést kiegészítésre visszaküldik, annak magyarázatával, hogy mit kell kiegészíteni.`,
+Amikor feladod a harmadik hirdetést, mindhárom az Alapítványhoz kerül átnézésre. A hirdetések ez idő alatt is láthatók. Ha valami hiányzik, üzenetet kapsz arról, mit kell kiegészíteni, a kiegészítés után pedig a hirdetések újra átnézésre kerülnek.`,
       },
       {
         id: 106,
-        pitanje: `Ki lehet a gazdaság tagja?`,
-        odgovor: `A gazdaság tagja olyan felhasználó, aki állandóan vagy alkalmanként dolgozik a gazdaságban. Csak egy gazdaságnak lehet tagja.
+        pitanje: `Bejegyzett gazdaságom van. Adhatok utalványokat?`,
+        odgovor: `Igen, pártfogóként. A gazdaság vezetője a nyilvántartási számmal jegyzi be a gazdaságot, és amikor az Alapítvány jóváhagyja a bejegyzést, árut jelent be az utalványokhoz. Ez a Bosznia-Hercegovinából és Montenegróból származó gazdaságokra is vonatkozik.
 
-A tagokat a gazdaság olyan tagja hívja meg, aki Kolo-tag, mégpedig olyan embereket, akiket személyesen ismer; a meghívottért az felel, aki meghívta. A meghívott elfogadja a meghívást, azzal a nyilatkozattal, hogy a gazdaságban dolgozik, és megadja a családi és utónevét. Az a gazdaság, amelyet Kolo-jelölt vagy Kolo-vendég jelentett be, csak akkor fogadhat tagokat, amikor őt egy Kolo-tag, illetve az Alapítvány megerősíti.
-
-A gazdaságot a platformon azon tagjai kezelik, akik Kolo-tagok, valamint az, aki bejelentette. Az adatok pontosságáért egy személy felel: a bejegyzett gazdaság vezetője, illetve az, aki a bejelentést benyújtotta, ha a gazdaság nincs a nyilvántartásban.`,
+Az utalványok és a házi élelmiszerért járó POEN két külön dolog: megteheted az egyiket, a másikat vagy mindkettőt.`,
+        link: { href: "/postani-pokrovitelj/upis?vrsta=GAZDINSTVO", label: "Gazdaság bejegyzése" },
       },
       {
         id: 107,
-        pitanje: `Mekkora a gazdasági hozzájárulás, és mikor jegyzik be?`,
-        odgovor: `Amikor az Alapítvány jóváhagyja a gazdaságot, a tagokat a csatlakozás sorrendjében illeti meg a POEN: az első tagot 5000, a másodiktól a hatodikig pedig fejenként 2000. Egytagú gazdaságnak összesen 5000, háromtagúnak 9000, hat- vagy többtagúnak 15 000 POEN jár.
+        pitanje: `Hány POEN-t kapok házi élelmiszerért, és mikor?`,
+        odgovor: `5000 POEN-t, egyszer. Akkor illet meg, amikor az Alapítvány jóváhagyja a hirdetéseket, és akkor jegyzik be, amikor a Kolóban vagy. Addig a POEN képernyőn feljegyzett hozzájárulásként látod.
 
-A POEN-t akkor jegyzik be neked, amikor két feltételt teljesítesz: van olyan hirdetésed, amelyben kínálsz valamit, a gazdaság nevében vagy a sajátodban, és a Kolóban vagy. Addig a POEN képernyőn rögzített hozzájárulásként látod.
-
-Gazdasági hozzájárulásod csak egy gazdaság után lehet.`,
+Akkor is a tiéd marad, ha később már nem kínálsz élelmiszert. Aki gazdaságon keresztül már kapott POEN-t, nem kapja meg újra.`,
       },
       {
         id: 108,
         pitanje: `Mit jelent a DOMAĆE jelölés a hirdetésen?`,
-        odgovor: `Amikor a gazdaság tagja hirdetést tesz közzé, megválasztja, hogy a gazdaság nevében vagy személyes hirdetésként teszi-e közzé, például ha olyan szolgáltatást vagy tudást kínál, amely nem kapcsolódik a gazdasághoz.
+        odgovor: `Azt, hogy a kínáló megjelölte, hogy az élelmiszert maga állítja elő, és hogy az Alapítvány átnézte a hirdetéseit. Az Alapítvány nem ellenőrzi és nem szavatolja az élelmiszer eredetét, minőségét és biztonságát; ezért az felel, aki a hirdetést feladta.
 
-A jóváhagyott gazdaság nevében közzétett hirdetés a DOMAĆE jelölést viseli, és a gazdaság profiljára vezet. A jelölés csak azt jelenti, hogy a hirdetést a rendszerhez csatlakozott gazdaság nevében tették közzé. Az Alapítvány nem ellenőrzi és nem szavatolja a felkínált jószág eredetét, minőségét és biztonságosságát; ezekért a hirdetés közzétevője felel.
-
-A hirdetésben az összeget az határozza meg, aki a hirdetést közzéteszi. A cseréből származó POEN mindig annak a személyes bejegyzésébe kerül, aki a hirdetést közzétette; a gazdaságnak nincs közös bejegyzése.`,
+A hirdetésben szereplő összeget az határozza meg, aki a hirdetést feladja.`,
       },
       {
         id: 109,
-        pitanje: `Látszik-e a címem a térképen?`,
-        odgovor: `Látszik. A jóváhagyott gazdaság a térképen egy pontként jelenik meg a pontos helyén, a névvel, a településsel, a leírással, a hirdetésekkel és a tagok becenevével együtt, a cím pedig a bejelentésben tett nyilatkozatod alapján jelenik meg. A megjelenítés a gazdasági hozzájárulás feltétele, és addig tart, amíg a gazdaság létezik. A pontot a térképre kattintva áthelyezheted.
-
-A megjelenítés akkor szűnik meg, amikor a gazdaság megszűnik, például törléssel. Ekkor a tagoknak leírják a gazdasági hozzájárulást, akkor is, ha ezzel a bejegyzésük mínuszba kerül. A mínusz nem tartozás: az első beérkező POEN tölti fel. Törlés előtt látod, mennyit fognak leírni neked.`,
+        pitanje: `Látszik-e a térképen a címem?`,
+        odgovor: `Csak akkor, ha magad beírod. Amikor az Alapítvány jóváhagyja a hirdetéseket, beírod a települést, és a térképen annak központjában szerepelsz, a beceneved alatt. Ha szeretnéd, hogy az emberek könnyebben megtaláljanak, írd be a címet is; bármikor törölheted.`,
       },
       {
         id: 110,
-        pitanje: `Mi történik, ha a gazdaságomat valaki más jelentette be?`,
-        odgovor: `Jelezd az Alapítványnak. Egy idegen gazdaság bejelentése a tagjai tudta nélkül hamis nyilatkozat. Amikor az Alapítvány ezt megállapítja, a gazdaság megszűnik, a gazdasági hozzájárulást pedig mindenkinek leírják, aki tagja volt. A rendszerből csak azt zárják ki, aki a hamis nyilatkozatot tette, vagy tudott róla. Mindenki, akit ez érint, értesítést kap, és kifogást nyújthat be.`,
+        pitanje: `Mi van, ha valaki hamisan állítja, hogy maga állítja elő az élelmiszert?`,
+        odgovor: `Jelezd az Alapítványnak. Amikor megállapítja, hogy a nyilatkozat nem igaz, a jóváhagyást érvényteleníti, a hirdetések elveszítik a DOMAĆE jelölést, a kapott POEN-t pedig leírják, akkor is, ha a bejegyzés ezzel mínuszba kerül. Házi élelmiszerért többé nem kaphatja meg. Erről értesítést kap, és kifogást nyújthat be.`,
       },
     ],
   },
@@ -493,7 +478,7 @@ Az adókötelezettségeidet magad intézed, ugyanúgy, mint a KOLO-n kívül. Az
 
 Aki termelőként be van jegyezve, ugyanúgy kínálja őket, mint bárhol máshol: eredeti csomagolásban, címkével és jövedéki zárjeggyel. A saját szükségletre előállított pálinka és bor forgalmazását a jogszabályok nem teszik lehetővé, kis mennyiségben sem.
 
-Az alkoholos italt kínáló hirdetés ugyanúgy jelenik meg, mint bármely más. Amikor az Alapítvány megállapítja, hogy a hirdetés alkoholos italt kínál, megjelöli, és erről értesít. Az ilyen hirdetés után nem jár az első hirdetésért járó hozzájárulás, nem számít bele a gazdaság hirdetései közé, és nem kap DOMAĆE jelölést. Az Alapítvány nem ellenőrzi, hogy a kínáló be van-e jegyezve; azért, amit kínál, a kínáló felel.
+Az alkoholos italt kínáló hirdetés ugyanúgy jelenik meg, mint bármely más. Az Alapítvány nem ellenőrzi, hogy a kínáló be van-e jegyezve; azért, amit kínál, a kínáló felel.
 
 A saját esetedről kérdezd az Adóhivatalt, illetve a mezőgazdaságért felelős minisztériumot.`,
       },
@@ -557,7 +542,7 @@ A kizárt felhasználó elveszíti a hozzáférést, a POEN-t és a ZRNO-t a Pro
       {
         id: 33,
         pitanje: `Nyújthatok be kifogást az Alapítvány döntése ellen?`,
-        odgovor: `Igen. Kifogást a profiljáról bármely felhasználó benyújthat, a Kolóba való belépés előtt is: cseréhez kapcsolódó átírás ellen, közös beszerzésből kapott rész miatt, utalvány miatt, a Kolóba való belépésről hozott döntés ellen, felfüggesztés és kizárás ellen, programmal kapcsolatos döntés ellen, a gazdaságról, annak megszűnéséről és a leírásról hozott döntés ellen, eltávolított hirdetés miatt, magáról szóló pontatlan adat miatt, és az Alapítvány minden más, rá vonatkozó döntése ellen.
+        odgovor: `Igen. Kifogást a profiljáról bármely felhasználó benyújthat, a Kolóba való belépés előtt is: cseréhez kapcsolódó átírás ellen, közös beszerzésből kapott rész miatt, utalvány miatt, a Kolóba való belépésről hozott döntés ellen, felfüggesztés és kizárás ellen, programmal kapcsolatos döntés ellen, a házi élelmiszerről hozott döntés ellen, eltávolított hirdetés miatt, magáról szóló pontatlan adat miatt, és az Alapítvány minden más, rá vonatkozó döntése ellen.
 
 Az Alapítványnak 30 napon belül, indoklással kell döntenie a kifogásról.
 

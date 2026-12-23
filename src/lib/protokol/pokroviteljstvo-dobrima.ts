@@ -69,16 +69,11 @@ import {
   FUNKCIJA_NOSIOCA_GAZDINSTVA,
   rangListaDobara,
   stanjeEvidencijeDobra,
-  vrednostUgovora,
-  uGranicamaVrednosti,
   obimPoStatusu,
   statusZatvaraPokroviteljstvo,
   PORUKA_STATUS_ZATVARA,
-  MIN_VREDNOST_UGOVORA_RSD,
-  MAX_VREDNOST_UGOVORA_RSD,
 } from "@/lib/pokroviteljstvo-dobrima-pravila";
-import type { StipsIzracun } from "@/lib/stips-pravila";
-import { ZAOKRUZIVANJE_STIPS } from "@/lib/stips-bilten-pravila";
+import { VALUTA_DAVAOCA, drzavaDavaoca, type DrzavaDavaoca } from "@/lib/drzava-davaoca-pravila";
 import type { VrstaHrane, Kategorija } from "@/lib/hrana-pravila";
 import { upisSpremanZaPrijavu, funkcijaZaUgovor, naRangListi } from "@/lib/upis-pokrovitelja-pravila";
 import { rezervisanoZaNabavku } from "./nabavka";
@@ -193,9 +188,10 @@ async function upisiPar(
  * Aktivan red liste zabrane (čl. 35 st. 5). Lista se vezuje za UPIS (čl. 18 st. 3);
  * zatečeni redovi bez upisa prepoznaju se po MB, odnosno BPG.
  */
-async function aktivnaZabrana(upisId: string, kljuc: { maticniBroj: string } | { bpg: string }) {
+async function aktivnaZabrana(upisId: string, drzava: DrzavaDavaoca, kljuc: { maticniBroj: string } | { bpg: string }) {
   return prisma.zabranaDavaoca.findFirst({
-    where: { skinutoAt: null, OR: [{ upisId }, { upisId: null, ...kljuc }] },
+    // Red bez upisa je zatečen, dakle iz Srbije: PIB iz Crne Gore ima isti broj cifara kao matični broj.
+    where: { skinutoAt: null, OR: [{ upisId }, ...(drzava === "RS" ? [{ upisId: null, ...kljuc }] : [])] },
     select: { id: true },
   });
 }
@@ -245,12 +241,15 @@ export async function podnesiPrijavu(
       orderBy: { potpisanoAt: "desc" },
       select: { brojVaucera: true, vaziDo: true, naredniDozvoljenAt: true, _count: { select: { vauceri: { where: { status: "ISKORISCEN" } } } } },
     }),
-    aktivnaZabrana(upis.id, kljuc),
+    aktivnaZabrana(upis.id, drzavaDavaoca(upis.drzava), kljuc),
   ]);
   const spreman = upisSpremanZaPrijavu(upis, {
     userId, vrstaPrijave: "DOBRA", naListiZabrane: !!zabrana, ucesnik: korisnik.verified,
   });
   if (!spreman.ok) throw new VaucerGreska(spreman.razlog, upis.vlasnikUserId === userId ? 409 : 403);
+  // 🔴 Valutu određuje država iz upisa, ne pozivalac: ista brojka u KM i u dinarima nije ista vrednost.
+  const drzava = drzavaDavaoca(upis.drzava);
+  if (podaci.valuta.kod !== VALUTA_DAVAOCA[drzava].kod) throw new VaucerGreska("Cena nije u valuti pokrovitelja. Osveži stranicu.", 409);
   // Čl. 29 st. 6 (set 5.2.6): davalac u prekidu delatnosti — samo najmanji broj vaučera do 10.000.
   const obim = obimPoStatusu(upis.statusURegistru, podaci.brojVaucera, podaci.cenaPoJedinici);
   if (!obim.ok) throw new VaucerGreska(obim.razlog, 409);
@@ -297,6 +296,7 @@ export async function podnesiPrijavu(
       opis: podaci.opis,
       brojVaucera: podaci.brojVaucera,
       cenaPoJedinici: podaci.cenaPoJedinici,
+      ...(drzava === "RS" ? {} : { valuta: podaci.valuta.kod, cenaUValuti: podaci.cenaUValuti, odnosPremaDinaru: podaci.valuta.uDinarima }),
       vrednostRsd: podaci.vrednostRsd,
       rokVazenjaMeseci: ROK_VAZENJA_MESECI,
       mesto,
@@ -335,6 +335,8 @@ export async function podnesiPrijavu(
         opis: podaci.opis,
         brojVaucera: podaci.brojVaucera,
         cenaPoJedinici: podaci.cenaPoJedinici,
+        drzava,
+        cenaUValuti: podaci.cenaUValuti,
         vrednostRsd: podaci.vrednostRsd,
         mesto,
         adresaPredaje: podaci.adresaPredaje,
@@ -377,7 +379,6 @@ export async function prihvatiPrijavu(
   id: string,
   adminId: string,
   requestOrigin?: string,
-  stips: StipsIzracun | null = null,
 ) {
   const u = await prisma.ugovorDobra.findUnique({
     where: { id },
@@ -393,7 +394,7 @@ export async function prihvatiPrijavu(
   // Čl. 18 st. 1 i čl. 29 st. 6 (set 5.2.6): status se mogao promeniti posle podnošenja prijave.
   if (statusZatvaraPokroviteljstvo(u.upis.statusURegistru))
     throw new VaucerGreska(`${PORUKA_STATUS_ZATVARA} Odbij prijavu uz obrazloženje.`, 409);
-  const obim = obimPoStatusu(u.upis.statusURegistru, u.brojVaucera, stips ? stips.cena : Number(u.cenaPoJedinici));
+  const obim = obimPoStatusu(u.upis.statusURegistru, u.brojVaucera, Number(u.cenaPoJedinici));
   if (!obim.ok) throw new VaucerGreska(`${obim.razlog} Odbij prijavu uz obrazloženje.`, 409);
   if (u._count.dokazi === 0) throw new VaucerGreska("Uz prijavu nije priložena fotografija cenovnika.", 409);
   if (u.status !== "NA_PREGLEDU") throw new VaucerGreska("Prijava je već obrađena.", 409);
@@ -406,76 +407,6 @@ export async function prihvatiPrijavu(
   // Za firmu se beleži samo DA je poređenje sa registrom izvršeno — pri odobrenju
   // upisa (čl. 18 st. 1); gazdinstvo se ne poredi sa APR-om.
   const aprUporedjenAt = gazdinstvo ? null : u.upis.aprProveraAt;
-
-  // Set 5.1.3 (čl. 29 st. 1) — STIPS cena: vrednost se računa po ceni za Republiku Srbiju iz
-  // poslednjeg biltena (prosek dominantnih cena pijaca, `cenaStipsZa`), a ne po cenovniku. Pošto
-  // se time menja vrednost iz ugovora koji je podnosilac potpisao, ugovor se generiše ponovo (sa
-  // biltenom i cenama pijaca) i čeka ponovni potpis podnosioca; Fondacija je prijavu već
-  // prihvatila (`pregledanoAt`), pa je ugovor zaključen tim potpisom (`potpisiUgovorDobra` →
-  // `realizujUgovorDobra`). Snimak izvora (bilten, pijace) ide uz ugovor i ne računa se ponovo.
-  if (stips) {
-    const vrednostStips = vrednostUgovora(u.brojVaucera, stips.cena);
-    if (!uGranicamaVrednosti(vrednostStips))
-      throw new VaucerGreska(
-        `Po STIPS ceni vrednost ugovora iznosi ${vrednostStips.toLocaleString("sr-RS")} RSD, a mora biti od ${MIN_VREDNOST_UGOVORA_RSD.toLocaleString("sr-RS")} do ${MAX_VREDNOST_UGOVORA_RSD.toLocaleString("sr-RS")} RSD. Odbij prijavu uz obrazloženje.`,
-        409,
-      );
-    const tekstStips = generisiUgovorDobraTekst({
-      vrstaDavaoca: u.vrstaDavaoca,
-      bpg: u.bpg,
-      naziv: u.naziv,
-      pib: u.pib,
-      maticniBroj: u.maticniBroj,
-      adresaSedista: u.adresaSedista,
-      zastupnikImePrezime: u.zastupnikImePrezime,
-      zastupnikFunkcija: gazdinstvo ? FUNKCIJA_NOSIOCA_GAZDINSTVA : u.zastupnikFunkcija,
-      odnosPremaDavaocu: u.odnosPremaDavaocu,
-      kontaktEmail: u.kontaktEmail,
-      kontaktTelefon: u.kontaktTelefon,
-      vrsta: u.vrsta,
-      opis: u.opis,
-      brojVaucera: u.brojVaucera,
-      cenaPoJedinici: stips.cena,
-      vrednostRsd: vrednostStips,
-      mesto: u.mesto,
-      adresaPredaje: u.adresaPredaje,
-      dodatnaMestaPredaje: u.dodatnaMestaPredaje,
-      dodatneAdresePredaje: u.dodatneAdresePredaje,
-      datum: sada,
-      hrana: u.hranaOdgovori && u.hranaKategorija
-        ? { vrsta: (u.hranaOdgovori as { vrsta: VrstaHrane }).vrsta, kategorija: u.hranaKategorija as Kategorija }
-        : null,
-      stips: {
-        kategorija: stips.kategorija, jedinica: stips.jedinica, biltenBroj: stips.biltenBroj, biltenUrl: stips.biltenUrl,
-        datumObjave: stips.datumObjave, pijace: stips.pijace,
-      },
-    });
-    const r = await prisma.ugovorDobra.updateMany({
-      where: { id, status: "NA_PREGLEDU" },
-      data: {
-        status: "CEKA_POTPIS", ugovorTekst: tekstStips, vrednostRsd: vrednostStips,
-        stipsCena: stips.cena, stipsKategorija: stips.kategorija, stipsDatumObjave: stips.datumObjave,
-        stipsUnetaAt: sada, stipsUneoId: adminId,
-        // Snimak izvora (pravilo 11): bilten i cene pijaca iz kojih je prosek izračunat.
-        stipsBiltenId: stips.biltenId, stipsBiltenBroj: stips.biltenBroj, stipsBiltenUrl: stips.biltenUrl,
-        stipsJedinica: stips.jedinica, stipsPijace: stips.pijace as unknown as Prisma.InputJsonValue,
-        podnosilacPotpisaoAt: null, kontrolniBroj: null, potpisKodHash: null, potpisKodIstice: null,
-        pregledaoId: adminId, pregledanoAt: sada, aprUporedjenAt,
-      },
-    });
-    if (r.count === 0) throw new VaucerGreska("Prijava je već obrađena.", 409);
-    await logAdminAkcija(adminId, "POKROVITELJSTVO_DOBRA_PRIHVACENO", id,
-      `vaučera ${u.brojVaucera}, STIPS cena ${stips.cena} (${stips.kategorija}, bilten ${stips.biltenBroj}, pijaca ${stips.pijace.length}); ugovor čeka ponovni potpis`);
-    await obavesti(u.podnosilacId, {
-      tip: "pokroviteljstvo_dobra",
-      kljuc: "notifikacije.pokroviteljstvo_dobra_stips",
-      naslov: "Prijava prihvaćena po STIPS ceni — ugovor čeka ponovni potpis",
-      parametri: { opis: u.opis, bilten: stips.biltenBroj },
-      tekst: `Fondacija je prihvatila prijavu „${u.opis}“ po ceni za Republiku Srbiju iz STIPS biltena br. ${stips.biltenBroj} — proseku dominantnih cena pijaca, ${ZAOKRUZIVANJE_STIPS}. Vrednost ugovora je izmenjena, pa ugovor čeka tvoj ponovni potpis; potpisom je zaključen.`,
-      link: "/vauceri/davalac",
-    });
-    return null;
-  }
 
   if (u.podnosilacPotpisaoAt && u.ugovorTekst) {
     const ishod = await realizujUgovorDobra(
@@ -1386,6 +1317,7 @@ export async function raskiniUgovorDobra(
     select: {
       id: true, status: true, podnosilacId: true, opis: true, brojVaucera: true, poenEvidentirano: true,
       cekaPeriod: true, emisijaTxId: true, vrstaDavaoca: true, maticniBroj: true, bpg: true, naziv: true, upisId: true,
+      upis: { select: { drzava: true } },
       podnosilac: { select: { wallet: { select: { id: true } } } },
       vauceri: { select: { id: true, status: true, imalacId: true, ponisteno: true, pristanakPovucenAt: true } },
     },
@@ -1424,6 +1356,7 @@ export async function raskiniUgovorDobra(
   const sada = new Date();
   const ispravljeno: { userId: string; poen: number }[] = [];
   const kljuc = kljucDavaoca(u);
+  const drzavaUgovora = drzavaDavaoca(u.upis?.drzava);
 
   await prisma.$transaction(async (tx) => {
     // Pravilo 1: zbir svih stanja (zero-sum) se proverava na kraju ove transakcije;
@@ -1442,7 +1375,12 @@ export async function raskiniUgovorDobra(
     // listi ne dobija drugi aktivan red.
     // Lista zabrane se vezuje za upis (čl. 18 st. 3).
     const vecNaListi = await tx.zabranaDavaoca.findFirst({
-      where: { skinutoAt: null, OR: [...(u.upisId ? [{ upisId: u.upisId }] : []), { ...kljuc }] },
+      where: { skinutoAt: null, OR: [
+        ...(u.upisId ? [{ upisId: u.upisId }] : []),
+        // Isti broj u drugoj državi je drugi davalac; red bez upisa je zatečen, iz Srbije.
+        { ...kljuc, upis: { drzava: drzavaUgovora } },
+        ...(drzavaUgovora === "RS" ? [{ ...kljuc, upisId: null }] : []),
+      ] },
       select: { id: true },
     });
     if (!vecNaListi)
@@ -1559,6 +1497,7 @@ export async function raskiniUgovorDobra(
 /** Lista zabrane za administratorski tim — aktivni redovi i istorija skidanja. */
 export async function listaZabrana() {
   const redovi = await prisma.zabranaDavaoca.findMany({
+    include: { upis: { select: { drzava: true } } },
     orderBy: [{ skinutoAt: { sort: "asc", nulls: "first" } }, { upisanoAt: "desc" }],
     take: 200,
   });
@@ -1567,6 +1506,7 @@ export async function listaZabrana() {
     vrstaDavaoca: z.vrstaDavaoca,
     maticniBroj: z.maticniBroj,
     bpg: z.bpg,
+    drzava: drzavaDavaoca(z.upis?.drzava),
     naziv: z.naziv,
     razlog: z.razlog,
     upisanoAt: z.upisanoAt.toISOString(),
@@ -1627,7 +1567,7 @@ export async function javnaRangListaDobara() {
     where: { potpisanoAt: { not: null }, status: { in: ["POTPISAN", "RASKINUT"] } },
     select: {
       vrstaDavaoca: true, maticniBroj: true, bpg: true, naziv: true, logoUrl: true, vrednostRsd: true, potpisanoAt: true,
-      upis: { select: { naziv: true, logoUrl: true, uklonjenSaRangListeAt: true } },
+      upis: { select: { drzava: true, naziv: true, logoUrl: true, uklonjenSaRangListeAt: true } },
     },
   });
   // Naziv i logotip iz upisa (čl. 26 st. 2); obrisan upis ostaje na rang-listi,
@@ -1636,6 +1576,7 @@ export async function javnaRangListaDobara() {
     ugovori
       .filter((u) => naRangListi(u.upis))
       .map((u) => ({
+        drzava: u.upis?.drzava,
         vrstaDavaoca: u.vrstaDavaoca,
         maticniBroj: u.maticniBroj,
         bpg: u.bpg,

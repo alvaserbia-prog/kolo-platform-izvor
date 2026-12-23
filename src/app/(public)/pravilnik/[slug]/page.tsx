@@ -131,8 +131,8 @@ const PRAVILNICI: Record<string, { fajl: string; verzija: string }> = {
     // ne evidentira; oglas ostaje objavljen (odluka vlasnika 08.12.2026).
     // 5.3.6 — čl. 52: korisnik je samo punoletno lice, nalog maloletnog lica se gasi; čl. 17 st. 2: devet
     // osnova negativnog zapisa; čl. 19 st. 1: devet kanala (odluka vlasnika 18.12.2026: učešće dece se ukida).
-    fajl: "Pravilnik_5_3_7.md",
-    verzija: "5.3.7",
+    fajl: "Pravilnik_5_4_2.md",
+    verzija: "5.4.2",
   },
   // 4.4.6 — čl. 12 st. 4 više ne prenosi nadležnost za opšte akte na Gornje Kolo
   // (akt nižeg ranga to ne može po sopstvenom čl. 8 st. 2); nov st. 6.
@@ -143,8 +143,8 @@ const PRAVILNICI: Record<string, { fajl: string; verzija: string }> = {
   // 4.7.2 — čl. 7 st. 2: Pravilnik o gazdinstvima.
   "hijerarhija": {
     // 5.3.6 — čl. 7 st. 2: Pravilnik o učešću dece prestaje (odluka vlasnika 18.12.2026).
-    fajl: "hijerarhija_5_3_7.md",
-    verzija: "5.3.7",
+    fajl: "hijerarhija_5_4_2.md",
+    verzija: "5.4.2",
   },
   // 4.6.5 — čl. 7: POEN po potvrdi se beleži, a upisuje kad potvrđeni korisnik
   // ostvari prvi potvrđen doprinos (odobren oglas, javna donacija, pokroviteljstvo,
@@ -178,8 +178,8 @@ const PRAVILNICI: Record<string, { fajl: string; verzija: string }> = {
     // korisnika skinuti sa spiska; korisnik se obaveštava i može ponovo (odluka vlasnika 22.12.2026).
     // 5.4.0 — čl. 21: najviše pet verifikacija u kliznih 24 časa, ne po kalendarskom danu
     // (odluka vlasnika 22.12.2026).
-    fajl: "dokaz_stvarnosti_5_4_0.md",
-    verzija: "5.4.0",
+    fajl: "dokaz_stvarnosti_5_4_2.md",
+    verzija: "5.4.2",
   },
   // 4.4.3 — obrazloženje koeficijenta evidencije (čl. 4) i definicija koeficijenta
   // bez jedinične formulacije „po jednom dinaru" (čl. 2).
@@ -235,8 +235,8 @@ const PRAVILNICI: Record<string, { fajl: string; verzija: string }> = {
     // čl. 6 st. 3, čuvanje dokumentacije u čl. 21 st. 3; čl. 26 bez „ništa drugo“ i bez st. 3 o
     // logotipu; Partnerstvo je Glava V (čl. 37–42). Odluke vlasnika 09.12.2026.
     // 5.3.6 — bez odredbe o maloletnom korisniku; upućivanja na čl. 17 st. 2 Pravilnika po novim tačkama.
-    fajl: "donacije_5_3_7.md",
-    verzija: "5.3.7",
+    fajl: "donacije_5_4_2.md",
+    verzija: "5.4.2",
   },
   // 4.4.4 — pravna priroda operativnog doprinosa (čl. 27): nema naručioca, nema
   // naknade, rezultat ide u zajedničko dobro pod licencama iz Glave II. Brisan
@@ -250,8 +250,8 @@ const PRAVILNICI: Record<string, { fajl: string; verzija: string }> = {
   // 5.2.5 — Glava VIII: Tim Kola, sektori, volontiranje po ugovoru o volontiranju,
   // bez POEN-a po samom volontiranju (čl. 26–31, prilozi 1 i 2).
     // 5.3.8 — Prilog 1: među prevodima i bosanski i slovački (odluka vlasnika 22.12.2026).
-    fajl: "operativni_5_3_8.md",
-    verzija: "5.3.8",
+    fajl: "operativni_5_4_2.md",
+    verzija: "5.4.2",
   },
   // 4.4.5 — osnov gornje granice (čl. 5): utrošena sopstvena sredstva i vreme, uz
   // aritmetički razlog zašto taj rad operativni kanal ne može da evidentira (limit
@@ -316,8 +316,8 @@ const PRAVILNICI: Record<string, { fajl: string; verzija: string }> = {
     // 5.3.4 — čl. 18 st. 2 i čl. 37 st. 2: izabrani dobavljač i ukupan dinarski trošak
     // objavljuju se uz nabavku čim je dobavljač izabran (odluka vlasnika 09.12.2026).
     // 5.3.6 — čl. 4 i 46: bez odredbi o maloletnim korisnicima; upućivanja na čl. 17 st. 2 Pravilnika po novim tačkama.
-    fajl: "projekti_nabavke_5_3_7.md",
-    verzija: "5.3.7",
+    fajl: "projekti_nabavke_5_4_2.md",
+    verzija: "5.4.2",
   },
   // Nov akt uz set 4.7.0 — osnov u čl. 56 Pravilnika o KOLO sistemu. Krug i
   // zadruga su isti kolektivni oblik; zapis, pragovi rasta (svaki jednom), osnovi
@@ -363,8 +363,10 @@ const PRAVILNICI: Record<string, { fajl: string; verzija: string }> = {
     // 5.3.3 — čl. 5 st. 1 t. 7, čl. 6, 7, 16 i 18: oglas alkoholnog pića se ne računa u tri
     // oglasa, ne ispunjava uslov za doprinos i ne nosi DOMAĆE (odluka vlasnika 08.12.2026).
     // 5.3.6 — čl. 4 i 9: bez odredbi o maloletnom korisniku; upućivanje na čl. 17 st. 2 t. 4 Pravilnika.
-    fajl: "gazdinstva_5_3_7.md",
-    verzija: "5.3.7",
+    // 5.4.2 — ceo akt: Pravilnik o domaćoj hrani umesto Pravilnika o gazdinstvima (odluka vlasnika
+    // 23.12.2026). Adresa ostaje `/pravilnik/gazdinstva` zbog zatečenih veza.
+    fajl: "domaca_hrana_5_4_2.md",
+    verzija: "5.4.2",
   },
 };
 

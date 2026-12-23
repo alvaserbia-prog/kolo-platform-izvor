@@ -3,6 +3,7 @@ import { greska } from "@/lib/greska-api";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
+import { drzavaDavaoca } from "@/lib/drzava-davaoca-pravila";
 import { mestaPredaje, prikazMestaPredaje } from "@/lib/mesta-pravila";
 import { jeAdmin } from "@/lib/dozvole";
 
@@ -25,7 +26,7 @@ export async function GET() {
     take: 200,
     include: {
       podnosilac: { select: { pseudonim: true } },
-      upis: { select: { status: true, obrisanAt: true } },
+      upis: { select: { status: true, obrisanAt: true, drzava: true } },
       dokazi: { select: { id: true, vrsta: true, nazivFajla: true, contentType: true, velicina: true, izvorRedni: true } },
       vauceri: {
         orderBy: { createdAt: "asc" },
@@ -51,6 +52,7 @@ export async function GET() {
       naziv: u.naziv,
       pib: u.pib,
       maticniBroj: u.maticniBroj,
+      drzava: drzavaDavaoca(u.upis?.drzava),
       adresaSedista: u.adresaSedista,
       zastupnikImePrezime: u.zastupnikImePrezime,
       zastupnikFunkcija: u.zastupnikFunkcija,
@@ -87,6 +89,9 @@ export async function GET() {
       // Set 5.1.2: zabeleženo, a još neevidentirano (donacije čl. 33 st. 1).
       zabelezeno: u.status === "POTPISAN" && u.cekaPeriod && !u.emisijaTxId,
       poenaPoVauceru: u.poenaPoVauceru,
+      valuta: u.valuta,
+      cenaUValuti: u.cenaUValuti == null ? null : Number(u.cenaUValuti),
+      odnosPremaDinaru: u.odnosPremaDinaru,
       // Set 5.1.2 (čl. 29 st. 1): izvor cene — STIPS, ako je primenjena.
       stipsCena: u.stipsCena == null ? null : Number(u.stipsCena),
       stipsKategorija: u.stipsKategorija,

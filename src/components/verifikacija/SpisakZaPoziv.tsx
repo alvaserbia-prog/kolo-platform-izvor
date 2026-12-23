@@ -35,8 +35,6 @@ type Red = {
   zakasnio?: boolean;
   /** Rok je prošao (otvaran ili ne): otvoren poziv dobija „Skini sa spiska" (čl. 12 st. 5). */
   rokProsao?: boolean;
-  /** Naziv gazdinstva koje čeka razgovor radi odobrenja (gazd. čl. 8 st. 2). */
-  gazdinstvo?: string | null;
 };
 
 type Otvoreno = {
@@ -52,8 +50,6 @@ type Otvoreno = {
  * 8–12; set 4.8.3). Bez propova; server odbija svakog ko nije član
  * Kola, pa se tada ne prikazuje ništa (gost Kola spisak ne vidi). Zahteve
  * radi potvrde (čl. 10 st. 1, 16) server šalje samo čuvarima Kola; upisnik ZRNA je prvi.
- * Kod nosioca gazdinstva član Kola posle razgovora beleži i razgovor radi odobrenja
- * gazdinstva (gazd. čl. 8 st. 2) — jedan razgovor.
  *
  * 🔴 Ime i broj dolaze sa servera SAMO u odgovoru na „Otvori ime i broj" i drže se
  * samo u stanju ove komponente dok je poziv otvoren. Sidro `#zahtevi` ostaje zbog
@@ -70,8 +66,6 @@ export default function SpisakZaPoziv() {
   const [greska, setGreska] = useState<string | null>(null);
   const [radi, setRadi] = useState<string | null>(null);
   const [sada, setSada] = useState(() => Date.now());
-  const [sumnja, setSumnja] = useState<Record<string, boolean>>({});
-  const [zabelezeno, setZabelezeno] = useState<Record<string, boolean>>({});
   // Prvih nekoliko zahteva, ostali iza „Prikaži sve" (odluka vlasnika 05.12.2026):
   // spisak od 40 i više zahteva gurao je „Poznajemo se" hiljadama piksela niže.
   const [sviVidljivi, setSviVidljivi] = useState(false);
@@ -161,23 +155,6 @@ export default function SpisakZaPoziv() {
     const r = await fetch(`/api/zahtev-razgovor/${id}/skini`, { method: "POST" });
     setRadi(null);
     if (!r.ok) setGreska((await r.json().catch(() => ({}))).error ?? null);
-    await ucitaj();
-  }
-
-  async function zabeleziGazdinstvo(id: string) {
-    setRadi(id);
-    setGreska(null);
-    const r = await fetch(`/api/zahtev-razgovor/${id}/gazdinstvo`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ sumnja: !!sumnja[id] }),
-    });
-    setRadi(null);
-    if (!r.ok) {
-      setGreska((await r.json().catch(() => ({}))).error ?? null);
-      return;
-    }
-    setZabelezeno((pre) => ({ ...pre, [id]: true }));
     await ucitaj();
   }
 
@@ -282,24 +259,6 @@ export default function SpisakZaPoziv() {
                     <p className="text-xs text-kolo-muted">
                       {z.osnov === "POTVRDA" ? t("posle_razgovora_potvrda") : t("posle_razgovora")}
                     </p>
-                    {z.gazdinstvo && !zabelezeno[z.id] && (
-                      <div className="space-y-2 border-t border-kolo-border pt-2">
-                        <p className="text-xs text-kolo-text">{t("gazdinstvo_razgovor", { naziv: z.gazdinstvo })}</p>
-                        <label className="flex items-start gap-2 text-xs text-kolo-text">
-                          <input
-                            type="checkbox"
-                            className="mt-0.5"
-                            checked={!!sumnja[z.id]}
-                            onChange={(e) => setSumnja((p) => ({ ...p, [z.id]: e.target.checked }))}
-                          />
-                          <span>{t("gazdinstvo_sumnja")}</span>
-                        </label>
-                        <Dugme varijanta="sekundarno" velicina="sm" onClick={() => zabeleziGazdinstvo(z.id)} disabled={radi === z.id}>
-                          {t("gazdinstvo_zabelezi")}
-                        </Dugme>
-                      </div>
-                    )}
-                    {zabelezeno[z.id] && <p className="text-xs text-kolo-green-700">{t("gazdinstvo_zabelezeno")}</p>}
                   </div>
                 ) : z.zakljucan ? (
                   <p className="text-xs text-kolo-muted">{t("zakljucan")}</p>

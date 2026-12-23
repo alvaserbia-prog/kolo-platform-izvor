@@ -6,7 +6,7 @@ import { prisma } from "@/lib/prisma";
 import { pageMetadata } from "@/lib/seo";
 import { parsirajKatParam } from "@/lib/kategorije";
 import PijacaKlijent from "@/app/(app)/pijaca/PijacaKlijent";
-import { odobrenoGazdinstvo, ucitajOglasePijace, vidljivOglasivac } from "@/lib/pijaca-spisak";
+import { ucitajOglasePijace, vidljivOglasivac } from "@/lib/pijaca-spisak";
 import { brojVauceraUPonudi } from "@/lib/protokol/ponuda-vaucera";
 import { mojiUpisi } from "@/lib/protokol/upis-pokrovitelja";
 import { davaociZaposlenog } from "@/lib/protokol/pokroviteljstvo-dobrima";
@@ -29,17 +29,13 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function PijacaPage({
   searchParams,
 }: {
-  searchParams: Promise<{ kat?: string; gazdinstvo?: string; oglasivac?: string }>;
+  searchParams: Promise<{ kat?: string; oglasivac?: string }>;
 }) {
   const session = await getServerSession(authOptions);
   const t = await getTranslations("pijaca");
 
   // Predizabrane kategorije iz URL-a (?kat=slug1,slug2) — deljivi linkovi, SSR.
-  const { kat, gazdinstvo: gazdinstvoParam, oglasivac: oglasivacParam } = await searchParams;
-  // Oglasi u ime jednog gazdinstva (?gazdinstvo=<id>) — veza „Pijaca" sa kartice na
-  // mapi (Pravilnik o gazdinstvima čl. 19). Samo odobreno gazdinstvo; oznaku nosi
-  // samo odobren član, kao na profilu gazdinstva (čl. 18 st. 2).
-  const gazdinstvoFilter = await odobrenoGazdinstvo(gazdinstvoParam);
+  const { kat, oglasivac: oglasivacParam } = await searchParams;
   const initialKat = parsirajKatParam(kat);
 
   // Praćene kategorije (čip „Samo praćene") + lokacija iz profila
@@ -55,11 +51,10 @@ export default async function PijacaPage({
   // Prva strana i „Pokaži još" (`GET /api/pijaca/jos`) idu kroz isti upit, `ucitajOglasePijace`.
   // Oglasi jednog korisnika (?oglasivac=<pseudonim ili id>) — veza „Pogledaj sve oglase
   // ovog korisnika" sa profila (09.12.2026). Proveru (`vidljivOglasivac`) deli sa „Pokaži još".
-  const oglasivacFilter = gazdinstvoFilter ? null : await vidljivOglasivac(oglasivacParam);
+  const oglasivacFilter = await vidljivOglasivac(oglasivacParam);
 
   const [{ oglasi, imaJos, ukupno }, brojVaucera, upisi, davaoci] = await Promise.all([
     ucitajOglasePijace({
-      gazdinstvoId: gazdinstvoFilter?.id ?? null,
       oglasivacId: oglasivacFilter?.id ?? null,
     }),
     brojVauceraUPonudi(session?.user.id ?? null),
@@ -98,12 +93,6 @@ export default async function PijacaPage({
           </div>
         </Kartica>
       )}
-      {gazdinstvoFilter && (
-        <Kartica padding="nema" className="px-5 py-3 flex flex-wrap items-center justify-between gap-2 text-sm">
-          <span className="text-kolo-text">{t("filter_gazdinstvo", { naziv: gazdinstvoFilter.naziv })}</span>
-          <Link href="/pijaca" className="inline-flex min-h-10 items-center font-medium text-kolo-green-700 hover:underline">{t("filter_gazdinstvo_sve")}</Link>
-        </Kartica>
-      )}
       {oglasivacFilter && (
         <Kartica padding="nema" className="px-5 py-3 flex flex-wrap items-center justify-between gap-2 text-sm">
           <span className="text-kolo-text">
@@ -119,7 +108,6 @@ export default async function PijacaPage({
         brojVaucera={brojVaucera}
         ocitavaVaucere={ocitavaVaucere}
         vauceriZatvoreni={vauceriZatvoreni}
-        gazdinstvoId={gazdinstvoFilter?.id ?? null}
         oglasivacId={oglasivacFilter?.id ?? null}
         isVerified={isVerified}
         prijavljen={!!session?.user}

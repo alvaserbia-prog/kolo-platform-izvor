@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useState, useRef, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
@@ -9,10 +8,12 @@ import LokacijaSearch from "@/components/LokacijaSearch";
 import DodatnaMestaPolje from "@/components/DodatnaMestaPolje";
 import { MAX_MESTA_OGLASA } from "@/lib/mesta-pravila";
 import CenaUnos from "@/components/CenaUnos";
+import KucicaDomacaHrana from "@/components/KucicaDomacaHrana";
 import { KATEGORIJE, kategorijaEmoji, kategorijaKljuc } from "@/lib/kategorije";
 import { MAX_CENA_TEKST, parsirajCenu, type CenaParseRezultat, type CenaTip } from "@/lib/cena-oglas";
 import { jeBeogradBezOpstine, razresiMesto } from "@/lib/naselje";
 import { IZNOS, oglasIspunjavaMinimum } from "@/lib/doprinos-pravila";
+import { KATEGORIJA_HRANE } from "@/lib/domaca-hrana-pravila";
 import {
   MAX_SLIKA,
   MAX_UKUPNO,
@@ -88,6 +89,7 @@ type Nacrt = {
   location?: string;
   dodatnaMesta?: string[];
   phone?: string;
+  domacaHrana?: boolean;
 };
 
 function procitajNacrt(tip: "PONUDA" | "POTRAZNJA"): Nacrt | null {
@@ -122,8 +124,8 @@ export default function NoviOglasForma({
   initialTip = "PONUDA",
   verifikovan = true,
   ponudiDoprinos = true,
-  gazdinstvo = null,
-  uImeGazdinstva = false,
+  smeDomacaHrana = true,
+  ponudiDomacuHranu = true,
   naSpisku = false,
 }: {
   defaultLocation?: string;
@@ -137,10 +139,10 @@ export default function NoviOglasForma({
    * poništen (`DoprinosSadrzaju` postoji).
    */
   ponudiDoprinos?: boolean;
-  /** Gazdinstvo čiji je korisnik član — nudi se izbor „u ime gazdinstva" (gazdinstva čl. 18 st. 1). */
-  gazdinstvo?: { id: string; naziv: string } | null;
-  /** Početni izbor: „u ime gazdinstva" kad korisnik ima gazdinstvo (i u pripremi), osim kad link kaže drugo. */
-  uImeGazdinstva?: boolean;
+  /** Država naloga ima otvoren ovaj deo sistema (server proverava isto). */
+  smeDomacaHrana?: boolean;
+  /** Uz kućicu piše koliko donose tri oglasa domaće hrane; ne piše onome ko je doprinos već dobio. */
+  ponudiDomacuHranu?: boolean;
   /** Korisnik je već na spisku za poziv — posle objave mu se ne nudi „Želim da me neko nazove". */
   naSpisku?: boolean;
 }) {
@@ -158,7 +160,7 @@ export default function NoviOglasForma({
   const [location, setLocation] = useState(defaultLocation);
   const [dodatnaMesta, setDodatnaMesta] = useState<string[]>([]);
   const [phone, setPhone] = useState(defaultPhone);
-  const [zaGazdinstvo, setZaGazdinstvo] = useState(uImeGazdinstva && !!gazdinstvo);
+  const [domacaHrana, setDomacaHrana] = useState(false);
   const [slike, setSlike] = useState<IzabranaSlika[]>([]);
   const [loading, setLoading] = useState(false);
   const [obrada, setObrada] = useState(false);
@@ -174,8 +176,8 @@ export default function NoviOglasForma({
   const [slikeNapomena, setSlikeNapomena] = useState("");
   /** Sažetak iznad dugmeta stoji tek posle pokušaja objave. */
   const [pokusano, setPokusano] = useState(false);
-  /** Posle objave: kuda vodi uspeh (gazdinstvo ili Pijaca) i id oglasa; `null` dok oglas nije objavljen. */
-  const [uspeh, setUspeh] = useState<{ cilj: string; id: string | null; prvi: boolean } | null>(null);
+  /** Posle objave: id oglasa; `null` dok oglas nije objavljen. */
+  const [uspeh, setUspeh] = useState<{ id: string | null; prvi: boolean } | null>(null);
   /** Nacrt je pročitan; tek posle toga se upisuje, da podrazumevane vrednosti ne pregaze sačuvane. */
   const [nacrtSpreman, setNacrtSpreman] = useState(false);
   const fileRef = useRef<HTMLInputElement>(null);
@@ -206,14 +208,15 @@ export default function NoviOglasForma({
       if (tekst(n.location) !== undefined) setLocation(n.location!);
       if (Array.isArray(n.dodatnaMesta)) setDodatnaMesta(n.dodatnaMesta.filter((m): m is string => typeof m === "string"));
       if (tekst(n.phone) !== undefined) setPhone(n.phone!);
+      if (n.domacaHrana === true && n.category === KATEGORIJA_HRANE) setDomacaHrana(true);
     }
     setNacrtSpreman(true);
   }, []);
 
   useEffect(() => {
     if (!nacrtSpreman || uspeh) return;
-    upisiNacrt(tip, { tip, title, description, cenaTip, price, cenaDo, category, location, dodatnaMesta, phone });
-  }, [nacrtSpreman, uspeh, tip, title, description, cenaTip, price, cenaDo, category, location, dodatnaMesta, phone]);
+    upisiNacrt(tip, { tip, title, description, cenaTip, price, cenaDo, category, location, dodatnaMesta, phone, domacaHrana });
+  }, [nacrtSpreman, uspeh, tip, title, description, cenaTip, price, cenaDo, category, location, dodatnaMesta, phone, domacaHrana]);
 
   /** Greška polja nestaje čim se polje promeni. */
   function ocisti(...polja: PoljeOglasa[]) {
@@ -306,6 +309,9 @@ export default function NoviOglasForma({
     }
   }
 
+  /** Kućica stoji dok kategorija nije izabrana ili je hrana; čekiranje bira kategoriju hrane. */
+  const prikaziDomacuHranu = smeDomacaHrana && !jePotraznja && (!category || category === KATEGORIJA_HRANE);
+
   const mestoTekst = location.trim();
   // Mesto se šalje u kanonskom obliku iz šifarnika — isto ga razrešava i server.
   const mesto = mestoTekst ? razresiMesto(mestoTekst) : null;
@@ -379,7 +385,6 @@ export default function NoviOglasForma({
 
     setLoading(true);
     setError("");
-    const uImeGazdinstva = !!gazdinstvo && zaGazdinstvo && !jePotraznja;
 
     try {
       const fd = new FormData();
@@ -395,7 +400,7 @@ export default function NoviOglasForma({
       // Dodatna mesta stoje samo uz glavno; bez njega se ne šalju.
       if (mesto) for (const m of dodatnaMesta) if (m.trim()) fd.append("dodatnoMesto", m.trim());
       fd.append("phone", phone.trim());
-      if (uImeGazdinstva) fd.append("gazdinstvoId", gazdinstvo.id);
+      if (prikaziDomacuHranu && domacaHrana) fd.append("domacaHrana", "1");
       slike.forEach((s, i) => fd.append(`slika_${i}`, s.file));
 
       const res = await fetch("/api/pijaca", { method: "POST", body: fd });
@@ -416,17 +421,13 @@ export default function NoviOglasForma({
       const odgovor = (await res.json().catch(() => ({}))) as { id?: unknown };
       dogadjaj("oglas_objavljen", { tip: tip.toLowerCase(), kategorija: category });
       obrisiNacrt(tip);
-      // Oglas u ime gazdinstva vodi na gazdinstvo (tamo se broje oglasi uz prijavu),
-      // pa tu ostaje samopreusmeravanje. Ostali ostaju na potvrdi dok sami ne izaberu
-      // kuda dalje (odluka vlasnika 29.11.2026): potvrda kaže da je oglas već na
-      // Pijaci i, za prvi oglas kojim se nudi, šta znači odobrenje Fondacije.
-      const cilj = uImeGazdinstva ? `/gazdinstva/${gazdinstvo.id}` : "/pijaca";
+      // Korisnik ostaje na potvrdi dok sam ne izabere kuda dalje (odluka vlasnika
+      // 29.11.2026): potvrda kaže da je oglas već na Pijaci i, za prvi oglas kojim se
+      // nudi, šta znači odobrenje Fondacije.
       setUspeh({
-        cilj,
         id: typeof odgovor.id === "string" ? odgovor.id : null,
         prvi: !verifikovan && ponudiDoprinos && !jePotraznja,
       });
-      if (uImeGazdinstva) setTimeout(() => router.push(cilj), 1800);
     } catch {
       setError(t("greska_slanje"));
     } finally {
@@ -435,18 +436,6 @@ export default function NoviOglasForma({
   }
 
   if (uspeh) {
-    const naGazdinstvo = uspeh.cilj !== "/pijaca";
-    if (naGazdinstvo)
-      return (
-        <Stranica sirina="uska">
-          <UspehKartica
-            naslov={t("uspeh_naslov")}
-            opis={t("uspeh_opis_gazdinstvo")}
-            dugmeTekst={t("uspeh_dugme_gazdinstvo")}
-            onDugme={() => router.push(uspeh.cilj)}
-          />
-        </Stranica>
-      );
     const oglas = uspeh.id ? `/pijaca/${uspeh.id}` : null;
     const opis = uspeh.prvi ? t("uspeh_opis_prvi", { iznos: IZNOS.toLocaleString("sr-RS") }) : t("uspeh_opis");
     // Kandidatu Kola (i nije na spisku) potvrda kaže i SLEDEĆI korak —
@@ -554,23 +543,6 @@ export default function NoviOglasForma({
             punaSirina
           />
         </div>
-
-        {/* U ime gazdinstva ili lični oglas (Pravilnik o gazdinstvima čl. 18 st. 1) */}
-        {gazdinstvo && !jePotraznja && (
-          <div>
-            <p className="block text-sm font-semibold text-kolo-muted mb-2">{t("gazdinstvo_izbor_label")}</p>
-            <Segmenti
-              oznaka={t("gazdinstvo_izbor_label")}
-              vrednost={zaGazdinstvo ? "da" : "ne"}
-              onPromena={(v) => setZaGazdinstvo(v === "da")}
-              opcije={[
-                { vrednost: "da", oznaka: t("gazdinstvo_u_ime", { naziv: gazdinstvo.naziv }) },
-                { vrednost: "ne", oznaka: t("gazdinstvo_licni") },
-              ]}
-            />
-            <p className="mt-1.5 text-xs text-kolo-muted">{zaGazdinstvo ? t("gazdinstvo_u_ime_hint") : t("gazdinstvo_licni_hint")}</p>
-          </div>
-        )}
 
         {/* Naslov */}
         <Polje
@@ -735,7 +707,11 @@ export default function NoviOglasForma({
             <select
               id={ID_POLJA.kategorija}
               value={category}
-              onChange={(e) => { setCategory(e.target.value); ocisti("kategorija"); }}
+              onChange={(e) => {
+                setCategory(e.target.value);
+                if (e.target.value !== KATEGORIJA_HRANE) setDomacaHrana(false);
+                ocisti("kategorija");
+              }}
               className={`${KLASE_UNOSA.replace(" text-kolo-text", "")} ${
                 category ? "text-kolo-text" : "text-kolo-muted"
               }`}
@@ -748,15 +724,15 @@ export default function NoviOglasForma({
               ))}
             </select>
           </Polje>
-          {/* Poziv za gazdinstvo (117): stoji ovde, a ne u vodiču — kad čovek bez gazdinstva
-              izabere kategoriju hrane ili njive. */}
-          {!gazdinstvo && !jePotraznja && (category === "hrana-i-pice" || category === "njiva-basta-zivotinje") && (
-            <p className="mt-2 text-sm text-kolo-text">
-              {t("gazdinstvo_poziv")}{" "}
-              <Link href="/gazdinstva/prijava" className="font-semibold text-kolo-green-700 hover:underline">
-                {t("gazdinstvo_poziv_veza")} →
-              </Link>
-            </p>
+          {prikaziDomacuHranu && (
+            <KucicaDomacaHrana
+              oznaceno={domacaHrana}
+              onOznaci={(v) => {
+                setDomacaHrana(v);
+                if (v) { setCategory(KATEGORIJA_HRANE); ocisti("kategorija"); }
+              }}
+              saDoprinosom={ponudiDomacuHranu}
+            />
           )}
         </div>
 

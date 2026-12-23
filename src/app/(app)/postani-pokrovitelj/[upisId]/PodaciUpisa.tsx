@@ -1,5 +1,6 @@
 "use client";
 
+import { CIFARA_BROJA_FIRME } from "@/lib/drzava-davaoca-pravila";
 import { useMemo, useState } from "react";
 import dynamic from "next/dynamic";
 import { useRouter } from "next/navigation";
@@ -168,12 +169,14 @@ export default function PodaciUpisa({ upis }: { upis: UpisZaProfil }) {
           <Polje className="md:col-span-2" oznaka={firma ? t("forma_naziv_label") : t("dobra_naziv_gazdinstva_label")}><input value={f.naziv} onChange={postavi("naziv")} className={polje} /></Polje>
           {firma ? (
             <>
-              <div><p className={labela}>{t("forma_pib_label")}</p><p className="text-sm py-2 text-kolo-text">{upis.pib}</p></div>
-              <Polje oznaka={t("forma_mb_label")}><input value={f.maticniBroj} onChange={postavi("maticniBroj")} inputMode="numeric" maxLength={8} className={polje} /></Polje>
+              {upis.drzava === "RS" && <div><p className={labela}>{t("forma_pib_label")}</p><p className="text-sm py-2 text-kolo-text">{upis.pib}</p></div>}
+              <Polje oznaka={t(upis.drzava === "RS" ? "forma_mb_label" : `forma_broj_firme_${upis.drzava}`)}>
+                <input value={f.maticniBroj} onChange={postavi("maticniBroj")} inputMode="numeric" maxLength={upis.drzava === "RS" ? 8 : CIFARA_BROJA_FIRME[upis.drzava]} className={polje} />
+              </Polje>
               <Polje className="md:col-span-2" oznaka={t("forma_sediste_label")}><input value={f.adresaSedista} onChange={postavi("adresaSedista")} className={polje} /></Polje>
             </>
           ) : (
-            <div><p className={labela}>{t("dobra_bpg_label")}</p><p className="text-sm py-2 text-kolo-text">{upis.bpg}</p></div>
+            <div><p className={labela}>{t(upis.drzava === "RS" ? "dobra_bpg_label" : "dobra_broj_gazdinstva_label")}</p><p className="text-sm py-2 text-kolo-text">{upis.bpg}</p></div>
           )}
           {upis.imePrezime ? (
             <div>
@@ -204,7 +207,7 @@ export default function PodaciUpisa({ upis }: { upis: UpisZaProfil }) {
         <div className="pt-2"><NaslovSekcije nivo={3}>{t("upis_mapa_naslov")}</NaslovSekcije></div>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <Polje oznaka={t("upis_mapa_mesto_label")}>
-            <LokacijaSearch samoSrbija value={f.mapaMesto} onChange={postaviMapu("mapaMesto")} />
+            <LokacijaSearch value={f.mapaMesto} onChange={postaviMapu("mapaMesto")} />
           </Polje>
           <div>
             <label htmlFor="podaci-mapa-adresa" className={labela}>{t("upis_mapa_adresa_label")}</label>

@@ -1,12 +1,11 @@
 /**
- * Jedna mapa za gazdinstva i pokrovitelje — ČISTA pravila (bez Prisme, bez Leaflet-a).
+ * Jedna mapa za proizvođače domaće hrane i pokrovitelje — ČISTA pravila (bez Prisme, bez Leaflet-a).
  *
- * Osnov: Pravilnik o gazdinstvima čl. 19 st. 2 („Na istoj mapi prikazuju se i
- * pokrovitelji"), Pravilnik o pokroviteljstvu i donacijama čl. 26 st. 2 (pokrovitelj
+ * Osnov: Pravilnik o KOLO sistemu čl. 39, Pravilnik o pokroviteljstvu i donacijama čl. 26 st. 2 (pokrovitelj
  * na mapi: naziv, logotip, mesto i adresa, uz ponudu vaučera — ništa drugo).
  *
- * 🔴 Tačka nosi samo ono što akti dozvoljavaju: naziv, mesto, adresu (gazdinstvo —
- * samo uz izjavu; pokrovitelj — uz izjavu iz upisa), logotip pokrovitelja, oznaku
+ * 🔴 Tačka nosi samo ono što akti dozvoljavaju: naziv, mesto, adresu (proizvođač —
+ * samo ako je sam upiše; pokrovitelj — uz izjavu iz upisa), logotip pokrovitelja, oznaku
  * DOMAĆE i broj slobodnih vaučera. Nikad BPG, MB, PIB, imena članova ni POEN.
  */
 
@@ -16,11 +15,12 @@ export const LABELA_OD_ZUMA = 13;
 /** Poluprečnik grupisanja tačaka u pikselima ekrana. */
 export const POLUPRECNIK_GRUPE_PX = 44;
 
-export type FilterMape = "SVE" | "GAZDINSTVA" | "FIRME";
+export type FilterMape = "SVE" | "DOMACA_HRANA" | "FIRME";
 
 export type TackaMape = {
   id: string;
-  vrsta: "GAZDINSTVO" | "POKROVITELJ";
+  /** Registrovano gazdinstvo je na mapi kao pokrovitelj (odluka vlasnika 23.12.2026). */
+  vrsta: "PROIZVODJAC" | "POKROVITELJ";
   naziv: string;
   mesto: string;
   /** Adresa — samo uz izjavu o prikazu adrese; inače `null`. */
@@ -29,7 +29,7 @@ export type TackaMape = {
   lng: number;
   /** Logotip — samo pokrovitelj (čl. 26 st. 2). */
   logoUrl: string | null;
-  /** Oznaka DOMAĆE — oglasi odobrenog gazdinstva (Pravilnik o gazdinstvima čl. 18 st. 2, `jeDomace`). */
+  /** Oznaka DOMAĆE — odobren proizvođač domaće hrane (`jeDomace`). */
   domace: boolean;
   /** Upis pokrovitelja čiji su vaučeri ponuđeni (za vezu „Vaučeri"); `null` bez upisa. */
   upisId: string | null;
@@ -38,13 +38,11 @@ export type TackaMape = {
 };
 
 /**
- * Sastavlja tačke mape. Pokrovitelj dobrima ima i tačke mesta predaje
- * (donacije čl. 18 st. 4, set 5.1.2), sa sopstvenim id-jem i `upisId`. Pokrovitelj upisan iz gazdinstva (upis vezan za gazdinstvo
- * koje je na mapi) ne dobija drugu tačku na istom mestu: njegovi vaučeri idu uz
- * tačku gazdinstva.
+ * Sastavlja tačke mape: proizvođači domaće hrane i pokrovitelji. Pokrovitelj dobrima ima i
+ * tačke mesta predaje (donacije čl. 18 st. 4, set 5.1.2), sa sopstvenim id-jem i `upisId`.
  */
 export function sastaviTacke(
-  gazdinstva: { id: string; naziv: string; naselje: string; adresa: string | null; lat: number; lng: number }[],
+  proizvodjaci: { id: string; naziv: string; mesto: string; adresa: string | null; lat: number; lng: number }[],
   pokrovitelji: {
     id: string;
     naziv: string;
@@ -54,50 +52,30 @@ export function sastaviTacke(
     lat: number;
     lng: number;
     vauceri: number;
-    gazdinstvoId: string | null;
     /** Mesto predaje (set 5.1.2): id tačke nije id upisa. */
     upisId?: string;
   }[],
 ): TackaMape[] {
-  const naMapi = new Set(gazdinstva.map((g) => g.id));
-  const uzGazdinstvo = new Map<string, { upisId: string; vauceri: number }>();
-  for (const p of pokrovitelji) {
-    if (p.gazdinstvoId && naMapi.has(p.gazdinstvoId)) uzGazdinstvo.set(p.gazdinstvoId, { upisId: p.id, vauceri: p.vauceri });
-  }
   return [
-    ...gazdinstva.map((g) => ({
-      id: g.id,
-      vrsta: "GAZDINSTVO" as const,
-      naziv: g.naziv,
-      mesto: g.naselje,
-      adresa: g.adresa,
-      lat: g.lat,
-      lng: g.lng,
-      logoUrl: null,
-      domace: true,
-      upisId: uzGazdinstvo.get(g.id)?.upisId ?? null,
-      vauceri: uzGazdinstvo.get(g.id)?.vauceri ?? 0,
+    ...proizvodjaci.map((p) => ({ ...p, vrsta: "PROIZVODJAC" as const, logoUrl: null, domace: true, upisId: null, vauceri: 0 })),
+    ...pokrovitelji.map((p) => ({
+      id: p.id,
+      vrsta: "POKROVITELJ" as const,
+      naziv: p.naziv,
+      mesto: p.mesto,
+      adresa: p.adresa,
+      lat: p.lat,
+      lng: p.lng,
+      logoUrl: p.logoUrl,
+      domace: false,
+      upisId: p.upisId ?? p.id,
+      vauceri: p.vauceri,
     })),
-    ...pokrovitelji
-      .filter((p) => !(p.gazdinstvoId && naMapi.has(p.gazdinstvoId)))
-      .map((p) => ({
-        id: p.id,
-        vrsta: "POKROVITELJ" as const,
-        naziv: p.naziv,
-        mesto: p.mesto,
-        adresa: p.adresa,
-        lat: p.lat,
-        lng: p.lng,
-        logoUrl: p.logoUrl,
-        domace: false,
-        upisId: p.upisId ?? p.id,
-        vauceri: p.vauceri,
-      })),
   ];
 }
 
 export function filtriraj(tacke: TackaMape[], filter: FilterMape): TackaMape[] {
-  if (filter === "GAZDINSTVA") return tacke.filter((t) => t.vrsta === "GAZDINSTVO");
+  if (filter === "DOMACA_HRANA") return tacke.filter((t) => t.vrsta !== "POKROVITELJ");
   if (filter === "FIRME") return tacke.filter((t) => t.vrsta === "POKROVITELJ");
   return tacke;
 }
@@ -123,9 +101,9 @@ export function prikaziLabelu(zum: number): boolean {
   return zum >= LABELA_OD_ZUMA;
 }
 
-/** Veza ka Pijaci filtriranoj na oglase u ime gazdinstva (samo gazdinstvo). */
+/** Veza ka oglasima proizvođača. */
 export function pijacaHref(t: TackaMape): string | null {
-  return t.vrsta === "GAZDINSTVO" ? `/pijaca?gazdinstvo=${encodeURIComponent(t.id)}` : null;
+  return t.vrsta === "PROIZVODJAC" ? `/pijaca?oglasivac=${encodeURIComponent(t.id)}` : null;
 }
 
 /** Veza ka ponudi vaučera pokrovitelja na tabu Vaučeri Pijace. */

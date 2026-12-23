@@ -24,7 +24,11 @@
 
 import { procitajImePrezime } from "@/lib/identitet-pravila";
 import { mestaPredaje, tackaMestaPredaje } from "@/lib/mesta-pravila";
-import { lokacijaUSrbiji } from "@/lib/gazdinstvo-pravila";
+import { drzavaMesta, tackaUDrzavi } from "@/lib/drzava-pravila";
+import {
+  CIFARA_BROJA_FIRME, PORUKA_SAMO_DOBRA_VAN_SRBIJE, drzavaDavaoca, jeDrzavaDavaoca, ocistiBrojFirme,
+  ocistiBrojGazdinstvaVanSrbije, type DrzavaDavaoca,
+} from "@/lib/drzava-davaoca-pravila";
 import {
   ODNOS_U_UGOVORU,
   odnosDozvoljen,
@@ -62,6 +66,19 @@ export function ocistiMaticniBroj(v: unknown): string | null {
   return /^\d{8}$/.test(s) ? s : null;
 }
 
+/** Broj firme iz registra njene države, uz poruku koliko cifara ima. */
+export function procitajMaticniBroj(v: unknown, drzava: DrzavaDavaoca): { ok: true; broj: string } | { ok: false; razlog: string } {
+  const broj = drzava === "RS" ? ocistiMaticniBroj(v) : ocistiBrojFirme(v, drzava);
+  if (broj) return { ok: true, broj };
+  if (drzava === "RS") return { ok: false, razlog: "Matični broj ima osam cifara." };
+  return {
+    ok: false,
+    razlog: drzava === "BA"
+      ? `JIB ima ${CIFARA_BROJA_FIRME.BA} cifara.`
+      : `PIB firme iz Crne Gore ima ${CIFARA_BROJA_FIRME.ME} cifara.`,
+  };
+}
+
 export function ocistiNaziv(v: unknown): string | null {
   const s = tekst(v);
   return s && s.length <= MAX_NAZIV ? s : null;
@@ -70,10 +87,13 @@ export function ocistiNaziv(v: unknown): string | null {
 /** Podaci upisa posle provere (mesto za mapu razrešava servis kroz `razresiNaselje`). */
 export type PodaciUpisa = {
   vrsta: VrstaDavaoca;
+  /** Država u čijem je registru pokrovitelj upisan. */
+  drzava: DrzavaDavaoca;
   naziv: string;
   /** Samo FIRMA (čl. 16 st. 2). */
   pravniOblik: PravniOblik | null;
   adresaSedista: string | null;
+  /** Van Srbije: JIB, odnosno PIB te države; `pib` je tada `null`. */
   maticniBroj: string | null;
   pib: string | null;
   bpg: string | null;
@@ -92,14 +112,16 @@ export type PodaciUpisa = {
 /** Tačka i adresa za mapu (čl. 16 st. 2 t. 3) — zajednička provera za upis i izmenu. */
 export function procitajMapu(
   b: Record<string, unknown>,
+  /** Izabrano mesto: tačka mora biti u njegovoj državi. */
+  mesto: string | null,
 ): { ok: true; mapaAdresa: string; mapaLat: number; mapaLng: number } | { ok: false; razlog: string } {
   const mapaAdresa = tekst(b.mapaAdresa);
   if (mapaAdresa.length < 3 || mapaAdresa.length > MAX_ADRESA)
     return { ok: false, razlog: "Upiši adresu na kojoj se pokrovitelj prikazuje na mapi." };
   const lat = Number(b.mapaLat);
   const lng = Number(b.mapaLng);
-  if (!Number.isFinite(lat) || !Number.isFinite(lng) || !lokacijaUSrbiji(lat, lng))
-    return { ok: false, razlog: "Postavi tačku na mapi (u Srbiji)." };
+  if (!Number.isFinite(lat) || !Number.isFinite(lng) || !tackaUDrzavi(lat, lng, drzavaMesta(mesto)))
+    return { ok: false, razlog: "Postavi tačku na mapi, u državi izabranog mesta." };
   return { ok: true, mapaAdresa, mapaLat: lat, mapaLng: lng };
 }
 
@@ -112,9 +134,13 @@ export function procitajMapu(
  */
 export function procitajUpis(
   b: Record<string, unknown>,
+  mesto: string | null = null,
 ): { ok: true; podaci: PodaciUpisa } | { ok: false; razlog: string } {
   const vrsta: VrstaDavaoca = b.vrsta === "GAZDINSTVO" ? "GAZDINSTVO" : "FIRMA";
   const gazdinstvo = vrsta === "GAZDINSTVO";
+  if (b.drzava !== undefined && b.drzava !== null && !jeDrzavaDavaoca(b.drzava))
+    return { ok: false, razlog: "Izaberi državu u kojoj je pokrovitelj upisan." };
+  const drzava = drzavaDavaoca(b.drzava as string | undefined);
 
   let pravniOblik: PravniOblik | null = null;
   if (!gazdinstvo) {
@@ -139,13 +165,20 @@ export function procitajUpis(
   let bpg: string | null = null;
   let zastupnikFunkcija: string | null = null;
   if (gazdinstvo) {
-    bpg = ocistiBpgDavaoca(b.bpg);
-    if (!bpg) return { ok: false, razlog: "Broj poljoprivrednog gazdinstva (BPG) ima dvanaest cifara." };
+    bpg = drzava === "RS" ? ocistiBpgDavaoca(b.bpg) : ocistiBrojGazdinstvaVanSrbije(b.bpg);
+    if (!bpg)
+      return {
+        ok: false,
+        razlog: drzava === "RS" ? "Broj poljoprivrednog gazdinstva (BPG) ima dvanaest cifara." : "Upiši broj gazdinstva iz registra.",
+      };
   } else {
-    pib = ocistiPib(b.pib);
-    if (!pib) return { ok: false, razlog: "PIB ima devet cifara." };
-    maticniBroj = ocistiMaticniBroj(b.maticniBroj);
-    if (!maticniBroj) return { ok: false, razlog: "Matični broj ima osam cifara." };
+    if (drzava === "RS") {
+      pib = ocistiPib(b.pib);
+      if (!pib) return { ok: false, razlog: "PIB ima devet cifara." };
+    }
+    const mb = procitajMaticniBroj(b.maticniBroj, drzava);
+    if (!mb.ok) return mb;
+    maticniBroj = mb.broj;
     adresaSedista = tekst(b.adresaSedista);
     if (adresaSedista.length < 5 || adresaSedista.length > MAX_ADRESA) return { ok: false, razlog: "Upiši adresu sedišta." };
     if (odnos === "ZASTUPNIK") {
@@ -160,7 +193,7 @@ export function procitajUpis(
   const kontaktTelefon = ocistiKontaktTelefon(b.kontaktTelefon);
   if (!kontaktTelefon) return { ok: false, razlog: "Upiši ispravan broj telefona za kontakt." };
 
-  const mapa = procitajMapu(b);
+  const mapa = procitajMapu(b, mesto);
   if (!mapa.ok) return mapa;
   // 🔴 Izjava o prikazu adrese je OBAVEZNA (čl. 16 st. 2 t. 3) — nije pristanak koji se povlači.
   if (!daJe(b.izjavaAdresa))
@@ -181,6 +214,7 @@ export function procitajUpis(
     ok: true,
     podaci: {
       vrsta,
+      drzava,
       naziv,
       pravniOblik,
       adresaSedista,
@@ -243,6 +277,8 @@ export type UpisZaPrijavu = {
   pib: string | null;
   adresaSedista: string | null;
   bpg: string | null;
+  /** Država registra; `null` kod zatečenog upisa = Srbija. */
+  drzava?: string | null;
   /** Poređenje sa registrom (čl. 18 st. 1) i odluka o upisu — za prijavu dobara bez učešća. */
   aprProveraAt?: Date | null;
   odlukaAt?: Date | null;
@@ -309,6 +345,8 @@ export function upisSpremanZaPrijavu(
     return { ok: false, razlog: "Prijava se podnosi iz odobrenog upisa. Sačekaj da Fondacija odobri upis." };
   // Čl. 18 st. 1 (set 5.2.6): brisan, u likvidaciji ili u stečaju — nijedna prijava.
   if (statusZatvaraPokroviteljstvo(u.statusURegistru)) return { ok: false, razlog: PORUKA_STATUS_ZATVARA };
+  // Novac i partnerstvo su otvoreni samo pokrovitelju iz Srbije, ma ko vodio upis.
+  if (p.vrstaPrijave !== "DOBRA" && drzavaDavaoca(u.drzava) !== "RS") return { ok: false, razlog: PORUKA_SAMO_DOBRA_VAN_SRBIJE };
   if (p.vrstaPrijave === "DOBRA" && p.naListiZabrane)
     return {
       ok: false,
@@ -316,7 +354,7 @@ export function upisSpremanZaPrijavu(
     };
   const nedostaje =
     !u.imePrezime || !u.odnosPremaDavaocu || !u.naziv ||
-    (u.vrsta === "FIRMA" ? !u.maticniBroj || !u.pib || !u.adresaSedista : !u.bpg) ||
+    (u.vrsta === "FIRMA" ? !u.maticniBroj || (drzavaDavaoca(u.drzava) === "RS" && !u.pib) || !u.adresaSedista : !u.bpg) ||
     (p.vrstaPrijave !== "NOVAC" && (!u.kontaktEmail || !u.kontaktTelefon));
   if (nedostaje) return { ok: false, razlog: "Upis nema sve podatke potrebne za ugovor. Dopuni ih u podacima pokrovitelja." };
   // Čl. 28 st. 1 (set 5.1.2): kandidat Kola — samo kao lice iz registra.
@@ -392,6 +430,7 @@ export function razvrstajIzmenu(
   b: Record<string, unknown>,
   trenutno: {
     vrsta: VrstaDavaoca;
+    drzava?: string | null;
     naziv: string;
     maticniBroj: string | null;
     logoUrl: string | null;
@@ -420,7 +459,7 @@ export function razvrstajIzmenu(
     izmena.odmah.adresaSedista = a;
   }
   if (ima("mapaAdresa") || ima("mapaLat") || ima("mapaLng")) {
-    const m = procitajMapu(b);
+    const m = procitajMapu(b, mesto ?? trenutno.mapaMesto);
     if (!m.ok) return m;
     if (!mesto && !trenutno.mapaMesto) return { ok: false, razlog: "Izaberi mesto iz spiska." };
     // 🔴 Izjava o prikazu adrese ide uz svaku novu adresu — obavezna, ne povlači se.
@@ -450,9 +489,9 @@ export function razvrstajIzmenu(
     if (n !== trenutno.naziv) izmena.naProveru.naziv = n;
   }
   if (ima("maticniBroj") && trenutno.vrsta === "FIRMA") {
-    const mb = ocistiMaticniBroj(b.maticniBroj);
-    if (!mb) return { ok: false, razlog: "Matični broj ima osam cifara." };
-    if (mb !== trenutno.maticniBroj) izmena.naProveru.maticniBroj = mb;
+    const mb = procitajMaticniBroj(b.maticniBroj, drzavaDavaoca(trenutno.drzava));
+    if (!mb.ok) return mb;
+    if (mb.broj !== trenutno.maticniBroj) izmena.naProveru.maticniBroj = mb.broj;
   }
   if (typeof b.logoUrl === "string" && b.logoUrl && b.logoUrl !== trenutno.logoUrl) izmena.naProveru.logoUrl = b.logoUrl;
   return { ok: true, izmena };

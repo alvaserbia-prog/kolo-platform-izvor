@@ -8,7 +8,7 @@
  * i iznos; gostu i nepotvrđenom članu ostaje dnevni zbir.
  *
  * 🔴 Pravilo živi na JEDNOM mestu, i to je cela svrha ovog fajla. Iste zapise dižu
- * tri upita (`/sistem`, `/api/pocetna/liste`, `/api/javno/feed`), a njihov razlaz je
+ * dva upita (`/api/pocetna/liste` za kartice na `/sistem`, i `/api/javno/feed`), a njihov razlaz je
  * u ovom projektu već proizveo kvar: uslov o deci je postojao samo u feedu, pa je
  * `/sistem` prikazivao pseudonime dece. Pouka „ekran nije poslednja reč" zapisana je
  * četiri puta — svaki nov spisak transakcija uzima OVE dve funkcije, ne svoju kopiju.

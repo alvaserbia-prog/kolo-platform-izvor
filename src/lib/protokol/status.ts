@@ -203,7 +203,7 @@ export type OpcijePosledica = {
  *  - aktivno ZRNO učesnika koji više nije čuvar ide u `OTKLJUCAJ` zahtev za danas,
  *    pa prelazi u slobodno na kraju perioda (Pravilnik čl. 23 st. 5, 29 st. 2;
  *    dokaz čl. 31 st. 3);
- *  - gazdinstva: `osveziPravaGazdinstvaPoStatusu` i `probajEvidentiratiGazdinstvo`;
+ *  - domaća hrana: `probajEvidentiratiDomacuHranu`;
  *  - obaveštenje samom učesniku (za gosta Kola sa obaveznim rečenicama, §4.3).
  */
 export async function posledicePromeneStatusa(
@@ -237,16 +237,14 @@ export async function posledicePromeneStatusa(
     }
   }
 
-  // 2. Gazdinstva.
+  // 2. Zabeležen doprinos za domaću hranu čeka ulazak u Kolo.
   try {
-    const { osveziPravaGazdinstvaPoStatusu } = await import("./gazdinstvo-status");
-    await osveziPravaGazdinstvaPoStatusu(userId);
     if (jeVerifikovan(posle) && !jeVerifikovan(pre)) {
-      const { probajEvidentiratiGazdinstvo } = await import("./gazdinstvo");
-      await probajEvidentiratiGazdinstvo(userId);
+      const { probajEvidentiratiDomacuHranu } = await import("./domaca-hrana");
+      await probajEvidentiratiDomacuHranu(userId);
     }
   } catch (e) {
-    console.error("[status] posledice po gazdinstvo nisu izvršene", userId, e);
+    console.error("[status] doprinos za domaću hranu nije evidentiran", userId, e);
   }
 
   // 3. Obaveštenje učesniku.

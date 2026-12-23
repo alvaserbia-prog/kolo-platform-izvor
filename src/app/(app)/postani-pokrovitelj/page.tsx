@@ -10,6 +10,7 @@ import LogotipPokrovitelja from "@/components/LogotipPokrovitelja";
 import ProveraVaucera from "@/components/pokroviteljstvo/ProveraVaucera";
 import UkloniSaRangListe from "./UkloniSaRangListe";
 import PotvrdePartnerstva from "./PotvrdePartnerstva";
+import { razlogZatvorenogDela } from "@/lib/protokol/drzava";
 import { izvrsenjaZaOvlascenog } from "@/lib/protokol/partnerstvo";
 import Kartica from "@/components/ui/Kartica";
 import { klaseDugmeta } from "@/components/ui/Dugme";
@@ -35,11 +36,13 @@ export default async function PokroviteljstvoPage() {
   if (!session) redirect("/login");
   const t = await getTranslations("postaniPokrovitelj");
 
-  const [upisi, davaoci, pripreme, izvrsenjaZaPotvrdu] = await Promise.all([
+  const [upisi, davaoci, pripreme, izvrsenjaZaPotvrdu, novacZatvoren] = await Promise.all([
     mojiUpisi(session.user.id), davaociZaposlenog(session.user.id), pripremeKorisnika(session.user.id),
     // Set 5.1.2 — izvršenja partnerstva koja potvrđuje lice koje je direktor ovlastio (donacije čl. 40 st. 1).
     izvrsenjaZaOvlascenog(session.user.id),
+    razlogZatvorenogDela(session.user.id, "POKROVITELJSTVO"),
   ]);
+  const novacOtvoren = !novacZatvoren;
   const zivi = upisi.filter((u) => !u.obrisanAt);
   const obrisani = upisi.filter((u) => u.obrisanAt);
   // Dugme „Očitaj vaučer“ (425, Z14) vide samo oni koji očitavaju: ko vodi odobren upis
@@ -80,11 +83,14 @@ export default async function PokroviteljstvoPage() {
       </Link>
 
       <div className="grid gap-3 sm:grid-cols-2">
-        <Kartica padding="sm">
-          <NaslovSekcije nivo={3}>{t("objasnjenje_novac_naslov")}</NaslovSekcije>
-          <p className="mt-1 text-sm text-kolo-muted">{t("objasnjenje_novac")}</p>
-        </Kartica>
-        <Kartica padding="sm">
+        {/* Licu van Srbije novčano pokroviteljstvo nije otvoreno, pa se i ne objašnjava. */}
+        {novacOtvoren && (
+          <Kartica padding="sm">
+            <NaslovSekcije nivo={3}>{t("objasnjenje_novac_naslov")}</NaslovSekcije>
+            <p className="mt-1 text-sm text-kolo-muted">{t("objasnjenje_novac")}</p>
+          </Kartica>
+        )}
+        <Kartica padding="sm" className={novacOtvoren ? "" : "sm:col-span-2"}>
           <NaslovSekcije nivo={3}>{t("objasnjenje_dobra_naslov")}</NaslovSekcije>
           <p className="mt-1 text-sm text-kolo-muted">{t("objasnjenje_dobra")}</p>
         </Kartica>

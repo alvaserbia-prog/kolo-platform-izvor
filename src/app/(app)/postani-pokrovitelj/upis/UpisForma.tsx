@@ -8,7 +8,8 @@ import { useTranslations } from "next-intl";
 import LokacijaSearch from "@/components/LokacijaSearch";
 import { koordinateZaMesto } from "@/lib/udaljenost";
 import { nadjiAdresu } from "@/lib/geokodiranje";
-import { lokacijaUSrbiji } from "@/lib/gazdinstvo-pravila";
+import { NAZIV_DRZAVE, drzavaMesta, tackaUDrzavi } from "@/lib/drzava-pravila";
+import { CIFARA_BROJA_FIRME, DRZAVE_DAVAOCA, type DrzavaDavaoca } from "@/lib/drzava-davaoca-pravila";
 import { MAX_IME_PREZIME } from "@/lib/identitet-pravila";
 import {
   ODNOSI_PO_OBLIKU,
@@ -28,16 +29,6 @@ import Polje, { KLASE_UNOSA } from "@/components/ui/Polje";
 
 const MapaGazdinstava = dynamic(() => import("@/components/MapaGazdinstava"), { ssr: false });
 
-type Predlog = {
-  gazdinstvoId: string;
-  naziv: string;
-  bpg: string;
-  naselje: string;
-  adresa: string | null;
-  lat: number | null;
-  lng: number | null;
-} | null;
-
 /**
  * Obrazac upisa pokrovitelja u evidenciju (Pravilnik o pokroviteljstvu i donacijama
  * čl. 16 i 17) — na jednoj strani.
@@ -54,37 +45,32 @@ type Predlog = {
 export default function UpisForma({
   vrsta,
   upisanoIme,
-  predlog,
   telefon,
+  pocetnaDrzava,
 }: {
   vrsta: "FIRMA" | "GAZDINSTVO";
   upisanoIme: string | null;
-  predlog: Predlog;
   /** Broj telefona sa profila naloga — predlog za kontakt telefon. */
   telefon: string | null;
+  /** Država mesta sa naloga; može se promeniti. */
+  pocetnaDrzava: DrzavaDavaoca;
 }) {
   const t = useTranslations("postaniPokrovitelj");
   const tg = useTranslations("gazdinstva");
   const router = useRouter();
   const gazdinstvo = vrsta === "GAZDINSTVO";
 
-  // Podaci koji su već upisani ne traže se ponovo: telefon sa profila, a za gazdinstvo
-  // naziv, BPG, mesto, adresa i tačka iz odobrenog gazdinstva (sve se može izmeniti).
-  const izGazdinstva = gazdinstvo ? predlog : null;
-  const tackaGazdinstva =
-    izGazdinstva && izGazdinstva.lat != null && izGazdinstva.lng != null ? { lat: izGazdinstva.lat, lng: izGazdinstva.lng } : null;
+  // Telefon se ne traži ponovo: predlaže se sa profila i može se izmeniti.
   const [f, setF] = useState({
-    naziv: izGazdinstva?.naziv ?? "", adresaSedista: "", maticniBroj: "", pib: "", bpg: izGazdinstva?.bpg ?? "", zastupnikFunkcija: "",
+    naziv: "", adresaSedista: "", maticniBroj: "", pib: "", bpg: "", zastupnikFunkcija: "",
     imePrezime: upisanoIme ?? "", kontaktTelefon: telefon ?? "",
-    mapaMesto: izGazdinstva?.naselje ?? "", mapaAdresa: izGazdinstva?.adresa ?? "",
+    mapaMesto: "", mapaAdresa: "",
   });
+  const [drzava, setDrzava] = useState<DrzavaDavaoca>(pocetnaDrzava);
   const [oblik, setOblik] = useState<PravniOblik | "">("");
   const [odnos, setOdnos] = useState<OdnosPremaDavaocu | "">(gazdinstvo ? "NOSILAC_GAZDINSTVA" : "");
-  const [tacka, setTacka] = useState<{ lat: number; lng: number } | null>(tackaGazdinstva);
-  const [pronadjeno, setPronadjeno] = useState<[number, number] | null>(
-    tackaGazdinstva ? [tackaGazdinstva.lat, tackaGazdinstva.lng] : null,
-  );
-  const [gazdinstvoId] = useState<string | null>(izGazdinstva?.gazdinstvoId ?? null);
+  const [tacka, setTacka] = useState<{ lat: number; lng: number } | null>(null);
+  const [pronadjeno, setPronadjeno] = useState<[number, number] | null>(null);
   const [logoUrl, setLogoUrl] = useState<string | null>(null);
   const [izjavaAdresa, setIzjavaAdresa] = useState(false);
   const [izjavaOvlascenja, setIzjavaOvlascenja] = useState(false);
@@ -125,9 +111,9 @@ export default function UpisForma({
 
   const spremno =
     f.naziv.trim() && f.imePrezime.trim() && odnos !== "" &&
-    (gazdinstvo ? f.bpg.trim() : oblik !== "" && f.pib.trim() && f.maticniBroj.trim() && f.adresaSedista.trim() && (odnos !== "ZASTUPNIK" || f.zastupnikFunkcija.trim())) &&
+    (gazdinstvo ? f.bpg.trim() : oblik !== "" && (drzava !== "RS" || f.pib.trim()) && f.maticniBroj.trim() && f.adresaSedista.trim() && (odnos !== "ZASTUPNIK" || f.zastupnikFunkcija.trim())) &&
     !!ocistiKontaktTelefon(f.kontaktTelefon) &&
-    f.mapaMesto.trim() && f.mapaAdresa.trim() && tacka && lokacijaUSrbiji(tacka.lat, tacka.lng) &&
+    f.mapaMesto.trim() && f.mapaAdresa.trim() && tacka && tackaUDrzavi(tacka.lat, tacka.lng, drzavaMesta(f.mapaMesto)) &&
     izjavaAdresa && potvrdaEvidentiranja && (!trebaOvlascenje || izjavaOvlascenja);
 
   async function posalji(e: React.FormEvent) {
@@ -145,13 +131,13 @@ export default function UpisForma({
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         vrsta,
+        drzava,
         ...f,
         pravniOblik: oblikIliNull,
         odnosPremaDavaocu: odnos,
         mapaLat: tacka.lat,
         mapaLng: tacka.lng,
         logoUrl,
-        gazdinstvoId,
         izjavaAdresa,
         izjavaOvlascenja: trebaOvlascenje && izjavaOvlascenja,
         potvrdaEvidentiranja,
@@ -181,23 +167,26 @@ export default function UpisForma({
 
   return (
     <form onSubmit={posalji} noValidate className={`space-y-4 ${klaseKartice()}`}>
-      {izGazdinstva && (
-        <Obavestenje vrsta="info">
-          <p>{t("upis_predlog_gazdinstva", { naziv: izGazdinstva.naziv })}</p>
-        </Obavestenje>
-      )}
-
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <LogotipPolje url={logoUrl} onChange={setLogoUrl} napomena={t("logotip_napomena_upis")} />
         <Polje className="md:col-span-2" oznaka={gazdinstvo ? t("dobra_naziv_gazdinstva_label") : t("forma_naziv_label")}>
           <input value={f.naziv} onChange={postavi("naziv")} className={polje} />
         </Polje>
+        <Polje className="md:col-span-2" oznaka={t("upis_drzava_label")} pomoc={drzava === "RS" ? undefined : t("upis_drzava_samo_dobra")}>
+          <select value={drzava} onChange={(e) => setDrzava(e.target.value as DrzavaDavaoca)} className={polje}>
+            {DRZAVE_DAVAOCA.map((d) => <option key={d} value={d}>{NAZIV_DRZAVE[d]}</option>)}
+          </select>
+        </Polje>
         {gazdinstvo ? (
-          <Polje oznaka={t("dobra_bpg_label")}><input value={f.bpg} onChange={postavi("bpg")} inputMode="numeric" maxLength={12} className={polje} /></Polje>
+          <Polje oznaka={t(drzava === "RS" ? "dobra_bpg_label" : "dobra_broj_gazdinstva_label")}>
+            <input value={f.bpg} onChange={postavi("bpg")} inputMode={drzava === "RS" ? "numeric" : "text"} maxLength={drzava === "RS" ? 12 : 20} className={polje} />
+          </Polje>
         ) : (
           <>
-            <Polje oznaka={t("forma_pib_label")}><input value={f.pib} onChange={postavi("pib")} inputMode="numeric" maxLength={9} className={polje} /></Polje>
-            <Polje oznaka={t("forma_mb_label")}><input value={f.maticniBroj} onChange={postavi("maticniBroj")} inputMode="numeric" maxLength={8} className={polje} /></Polje>
+            {drzava === "RS" && <Polje oznaka={t("forma_pib_label")}><input value={f.pib} onChange={postavi("pib")} inputMode="numeric" maxLength={9} className={polje} /></Polje>}
+            <Polje oznaka={t(drzava === "RS" ? "forma_mb_label" : `forma_broj_firme_${drzava}`)}>
+              <input value={f.maticniBroj} onChange={postavi("maticniBroj")} inputMode="numeric" maxLength={drzava === "RS" ? 8 : CIFARA_BROJA_FIRME[drzava]} className={polje} />
+            </Polje>
             <Polje className="md:col-span-2" oznaka={t("forma_sediste_label")}><input value={f.adresaSedista} onChange={postavi("adresaSedista")} className={polje} /></Polje>
             <Polje oznaka={t("upis_pravni_oblik_label")}>
               <select
@@ -244,7 +233,7 @@ export default function UpisForma({
       <p className="text-xs text-kolo-muted">{t("upis_mapa_opis")}</p>
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <Polje oznaka={t("upis_mapa_mesto_label")}>
-          <LokacijaSearch samoSrbija value={f.mapaMesto} onChange={(v) => setF((s) => ({ ...s, mapaMesto: v }))} />
+          <LokacijaSearch value={f.mapaMesto} onChange={(v) => { setF((s) => ({ ...s, mapaMesto: v })); setTacka(null); setPronadjeno(null); }} />
         </Polje>
         <div>
           <label htmlFor="upis-mapa-adresa" className={labela}>{t("upis_mapa_adresa_label")}</label>
