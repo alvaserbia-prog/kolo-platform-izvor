@@ -46,6 +46,8 @@ interface Odgovor {
     potraznja: number;
     potraznjaBezPonude: number;
   };
+  /** Zbirni brojači pozivnice za period (bez podatka ko je). */
+  pozivnice: { pritisnuto: number; otvoreno: number; brojiSeOd: string | null };
   aktivnostOd: string | null;
 }
 
@@ -206,6 +208,18 @@ export default function LevakTab() {
                 oznaka={t("levak_kocnica_potraznja", { ukupno: s.potraznja })}
                 vrednost={`${s.potraznjaBezPonude} / ${s.potraznja}`}
               />
+            </div>
+
+            <h3 className="text-sm font-semibold text-kolo-text">{t("levak_naslov_pozivnice")}</h3>
+            <p className="text-xs text-kolo-muted">
+              {t("levak_pozivnice_opis")}{" "}
+              {podaci.pozivnice.brojiSeOd
+                ? t("levak_pozivnice_od", { datum: new Date(podaci.pozivnice.brojiSeOd).toLocaleDateString("sr-RS") })
+                : t("levak_pozivnice_prazno")}
+            </p>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <StatKartica oznaka={t("levak_pozivnice_pritisnuto")} vrednost={String(podaci.pozivnice.pritisnuto)} />
+              <StatKartica oznaka={t("levak_pozivnice_otvoreno")} vrednost={String(podaci.pozivnice.otvoreno)} />
             </div>
 
             {podaci.aktivnostOd && (

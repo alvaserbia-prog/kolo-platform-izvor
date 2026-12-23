@@ -1,9 +1,9 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
-import { zapamtiKodPozivnice } from "@/lib/pozivnica-klijent";
+import { zabeleziBrojPozivnice, zapamtiKodPozivnice } from "@/lib/pozivnica-klijent";
 
 /**
  * Neprijavljen posetilac linka pozivnice: kod ide u kolačić, pa na otvaranje naloga, gde
@@ -12,7 +12,12 @@ import { zapamtiKodPozivnice } from "@/lib/pozivnica-klijent";
 export default function PozivnicaUlaz({ kod }: { kod: string }) {
   const t = useTranslations("common");
   const router = useRouter();
+  const brojano = useRef(false);
   useEffect(() => {
+    if (!brojano.current) {
+      brojano.current = true;
+      zabeleziBrojPozivnice({ sta: "otvoreno", kod });
+    }
     zapamtiKodPozivnice(kod);
     router.replace(`/registracija?pozivnica=${encodeURIComponent(kod)}`);
   }, [kod, router]);

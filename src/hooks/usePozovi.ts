@@ -3,13 +3,15 @@
 import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { useMe } from "@/hooks/useMe";
+import { zabeleziBrojPozivnice } from "@/lib/pozivnica-klijent";
 
 export type IshodPozivanja = "podeljeno" | "odustao" | "kopirano" | "greska";
 
 /**
  * „Pozovi u Kolo" (odluka vlasnika 22.12.2026): dodir odmah otvara deljenje telefona
  * sa gotovom porukom i linkom pozivnice; gde pregledač to ne ume, poruka i link se
- * kopiraju. Sajt ništa ne beleži — ne zna kome je poslato (stavka 446).
+ * kopiraju. Sajt ne zna ko je pozvao ni kome je poslato (stavka 446); uvećava se samo
+ * dnevni zbir pritisaka na dugme (odluka vlasnika 23.12.2026).
  *
  * Kod stiže unapred iz `useMe`: `navigator.share` radi samo neposredno posle dodira,
  * pa se pri dodiru ništa ne sme čekati sa servera.
@@ -23,6 +25,8 @@ export function usePozovi() {
   async function pozovi(): Promise<IshodPozivanja | null> {
     if (!kod) return null;
     setIshod(null);
+    // Bez `await`: deljenje mora da krene neposredno posle dodira.
+    zabeleziBrojPozivnice({ sta: "pritisnuto" });
     const tekst = `${t("poruka")}\n${window.location.origin}/pozivnica/${kod}`;
     if (typeof navigator.share === "function") {
       try {

@@ -19,6 +19,19 @@ function obrisiKod(): void {
   document.cookie = `${KOLACIC_POZIVNICE}=; path=/; max-age=0; samesite=lax`;
 }
 
+/**
+ * Zbirno brojanje (odluka vlasnika 23.12.2026): šalje se samo da se nešto desilo, ne i ko.
+ * Ne čeka se i ne baca, a `keepalive` ga dovršava i kad telefon pređe u drugu aplikaciju.
+ */
+export function zabeleziBrojPozivnice(podatak: { sta: "pritisnuto" } | { sta: "otvoreno"; kod: string }): void {
+  void fetch("/api/pozivnica/broj", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(podatak),
+    keepalive: true,
+  }).catch(() => {});
+}
+
 let uToku: Promise<boolean> | null = null;
 
 /**

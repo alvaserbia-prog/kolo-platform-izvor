@@ -6,6 +6,7 @@ import { jeSuperadmin } from "@/lib/dozvole";
 import { USLOV_RAZMENE } from "@/lib/razmena-brojac-pravila";
 import { mestaOglasa } from "@/lib/mesta-pravila";
 import { raspolozivo } from "@/lib/protokol/nadoknada";
+import { zbirBrojacaPozivnice } from "@/lib/protokol/pozivnica-brojac";
 import { beogradskiDan, ponocUSrbiji } from "@/lib/protokol/obracunski-dan";
 import {
   drugaStranaPoruke,
@@ -75,6 +76,7 @@ export async function GET(req: Request) {
     razmene,
     aktivni7,
     najstarijaAktivnost,
+    pozivnice,
   ] = await Promise.all([
     // Osnivači su koren lanca — njihove radnje bi iskrivile svaki korak.
     prisma.user.findMany({
@@ -142,6 +144,7 @@ export async function GET(req: Request) {
       where: { createdAt: { gte: new Date(sada.getTime() - 7 * DAN_MS) } },
     }),
     prisma.aktivnostLog.findFirst({ orderBy: { createdAt: "asc" }, select: { createdAt: true } }),
+    zbirBrojacaPozivnice(odDan, doDan),
   ]);
 
   const ziv = (u: { status: string; deaktiviranAt: Date | null }) =>
@@ -269,6 +272,7 @@ export async function GET(req: Request) {
       potraznja: aktivnaPotraznja.length,
       potraznjaBezPonude,
     },
+    pozivnice,
     aktivnostOd: najstarijaAktivnost?.createdAt.toISOString() ?? null,
   });
 }

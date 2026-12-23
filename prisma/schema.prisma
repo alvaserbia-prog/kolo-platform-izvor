@@ -3750,6 +3750,15 @@ model Pozivnica {
   @@index([pozivalacId])
 }
 
+/// Zbirni dnevni brojači pozivnice (odluka vlasnika 23.12.2026): koliko puta je pritisnuto
+/// „Pozovi u Kolo" i koliko puta je link otvoren. 🔴 Bez ijednog podatka o licu: ni ko je
+/// pritisnuo, ni čiji je link, ni ko ga je otvorio. `dan` je po srpskom vremenu.
+model PozivnicaBrojDan {
+  dan        DateTime @id @db.Date
+  pritisnuto Int      @default(0)
+  otvoreno   Int      @default(0)
+}
+
 model ZahtevZaRazgovor {
   id             String      @id @default(uuid())
   userId         String      @unique

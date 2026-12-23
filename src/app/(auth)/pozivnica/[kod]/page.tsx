@@ -55,7 +55,7 @@ export default async function PozivnicaPage({ params }: Props) {
       return (
         <div className="w-full max-w-xl">
           <Kartica padding="lg">
-            <PozivnicaLinkPrijavljen pseudonim={stanje.pseudonim} odgovoreno={stanje.stanje === "CEKA_POZIVAOCA"} />
+            <PozivnicaLinkPrijavljen kod={kod} pseudonim={stanje.pseudonim} odgovoreno={stanje.stanje === "CEKA_POZIVAOCA"} />
           </Kartica>
         </div>
       );
