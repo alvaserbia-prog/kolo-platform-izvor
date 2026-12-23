@@ -37,8 +37,17 @@ const poPoenu = (a: CovekNaKartici, b: CovekNaKartici) =>
 /** „U Kolu": svi koji su u Kolu, po POEN-ima. */
 export const uKolu = (ljudi: CovekNaKartici[]) => ljudi.filter((c) => jeVerifikovan(c.status)).sort(poPoenu);
 
-/** „Čuvari Kola": čuvari i osnivači, po POEN-ima. */
-export const cuvariKola = (ljudi: CovekNaKartici[]) => ljudi.filter((c) => jeCuvar(c.status)).sort(poPoenu);
+/**
+ * „Čuvari Kola": čuvari i osnivači po mestu, da se vidi ko je čuvar u kom kraju (odluka
+ * vlasnika 23.12.2026). Prvo mesto sa najviše čuvara, na kraju oni bez upisanog mesta; u
+ * istom mestu po POEN-ima.
+ */
+export function cuvariKola(ljudi: CovekNaKartici[]): CovekNaKartici[] {
+  const cuvari = ljudi.filter((c) => jeCuvar(c.status));
+  const rang = new Map(mestaUSpisku(cuvari).map((m, i) => [m.kljuc, i]));
+  const mesto = (c: CovekNaKartici) => rang.get(normalizujLokaciju(c.mesto)) ?? rang.size;
+  return cuvari.sort((a, b) => mesto(a) - mesto(b) || poPoenu(a, b));
+}
 
 /** „Aktivni oglasi": ljudi po broju aktivnih oglasa, izjednačeni po POEN-ima. */
 export const poBrojuOglasa = (ljudi: CovekNaKartici[]) =>

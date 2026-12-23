@@ -384,7 +384,6 @@
     "rast_opticaja_cilj": "Порог: {cilj} ПОЕНОВ",
     "rast_opticaja_trenutno": "Записано:",
     "emisija_14_dana": "Записанный вклад за последние 14 дней",
-    "emisija_limit_danas": "Дневной лимит программ и задач: {limit} ПОЕНОВ",
     "emisija_danas": "Записано сегодня:",
     "transakcija_count": "записей: {count}",
     "posalje": "Отдающий",

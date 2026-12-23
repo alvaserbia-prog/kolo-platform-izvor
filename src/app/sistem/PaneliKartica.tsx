@@ -13,6 +13,7 @@ import { useInfiniteQuery, useQuery } from "@tanstack/react-query";
 import { useLocale, useTranslations } from "next-intl";
 import { intlTag } from "@/lib/format";
 import { profilHref } from "@/lib/profil-link";
+import { normalizujLokaciju } from "@/lib/lokacija-kljuc";
 import {
   PO_UCITAVANJU,
   aktivniPoDanima,
@@ -22,6 +23,7 @@ import {
   type CovekNaKartici,
   type MestoNaRangListi,
 } from "@/lib/sistem-kartice-pravila";
+import type { ZapisanoDana } from "@/lib/protokol/zapisano-po-danima";
 import KorisnikAvatar from "@/components/KorisnikAvatar";
 import Pseudonim from "@/components/Pseudonim";
 import { SpisakZapisa, type Transakcija } from "@/components/SistemListe";
@@ -114,6 +116,7 @@ export function PanelLjudi({ vrsta, gost, verified }: { vrsta: VrstaLjudi; gost:
 function SpisakLjudi({ vrsta }: { vrsta: VrstaLjudi }) {
   const t = useTranslations("sistem");
   const tc = useTranslations("common");
+  const tk = useTranslations("korisnici");
   // Četiri kartice dele jedan odgovor servera.
   const { data, isError } = useQuery({
     queryKey: ["sistem-ljudi"],
@@ -130,27 +133,33 @@ function SpisakLjudi({ vrsta }: { vrsta: VrstaLjudi }) {
   const ljudi = IZBOR[vrsta](data);
   if (ljudi.length === 0) return <Poruka>{t(vrsta === "oglasi" ? "nema_oglasa" : "nema_aktivnih")}</Poruka>;
 
-  const naslovDana = (dana: number) =>
-    dana <= 2 ? t(`aktivni_dan_${dana as 0 | 1 | 2}`) : t("aktivni_dan_n", { n: dana });
+  // Aktivni su u grupama po danu, čuvari po mestu; ostali spiskovi su rang-liste bez grupa.
+  const grupisano = vrsta === "aktivni" || vrsta === "cuvari";
+  const grupa = (c: CovekNaKartici) => (vrsta === "aktivni" ? c.dana : normalizujLokaciju(c.mesto));
+  const naslovGrupe = (c: CovekNaKartici) => {
+    if (vrsta === "cuvari") return c.mesto?.trim() || tk("bez_mesta");
+    const dana = c.dana ?? 0;
+    return dana <= 2 ? t(`aktivni_dan_${dana as 0 | 1 | 2}`) : t("aktivni_dan_n", { n: dana });
+  };
 
   return (
     <PoDelovima
       stavke={ljudi}
       red={(c, i, sve) => (
         <li key={c.id}>
-          {vrsta === "aktivni" && c.dana !== sve[i - 1]?.dana && (
+          {grupisano && (i === 0 || grupa(c) !== grupa(sve[i - 1])) && (
             <p className="mt-3 rounded-kontrola bg-kolo-green-50 px-3 py-1.5 text-sm font-semibold text-kolo-green-700">
-              {naslovDana(c.dana ?? 0)} ({sve.filter((x) => x.dana === c.dana).length})
+              {naslovGrupe(c)} ({sve.filter((x) => grupa(x) === grupa(c)).length})
             </p>
           )}
           <div className={RED}>
-            {vrsta !== "aktivni" && <Rang n={i + 1} />}
+            {!grupisano && <Rang n={i + 1} />}
             <KorisnikAvatar avatar={c.avatar} pseudonim={c.pseudonim} userId={c.id} size={32} />
             <div className="min-w-0 flex-1">
               <Link href={profilHref(c)} className="block truncate text-sm font-semibold text-kolo-green-700 hover:underline">
                 <Pseudonim>{c.pseudonim}</Pseudonim>
               </Link>
-              {c.mesto && <p className="truncate text-xs text-kolo-muted">{c.mesto}</p>}
+              {c.mesto && vrsta !== "cuvari" && <p className="truncate text-xs text-kolo-muted">{c.mesto}</p>}
             </div>
             <span className="shrink-0 text-right text-sm font-bold tabular-nums text-kolo-text">
               {vrsta === "oglasi" ? t("oglasa_n", { n: c.oglasa }) : tc("poen_n", { n: c.poen })}
@@ -206,12 +215,6 @@ export function PanelRazmene({ gost, verified, razmene }: { gost: boolean; verif
 
 // ── Ukupno POENA ──────────────────────────────────────────────────────────────
 
-export interface EmisijaChart {
-  date: string;
-  emitted: number;
-  limit: number;
-}
-
 export interface ProgramPregled {
   datum: string;
   program: string;
@@ -221,7 +224,7 @@ export interface ProgramPregled {
 }
 
 export function PanelPoen({
-  gost, verified, uRavnotezi, zapisao, ponistio, opticaj, danasEmitovano, danasLimit, emisijeChart, programiPregled,
+  gost, verified, uRavnotezi, zapisao, ponistio, opticaj, poDanima, programiPregled,
 }: {
   gost: boolean;
   verified: boolean;
@@ -229,9 +232,7 @@ export function PanelPoen({
   zapisao: number;
   ponistio: number;
   opticaj: number;
-  danasEmitovano: number;
-  danasLimit: number;
-  emisijeChart: EmisijaChart[];
+  poDanima: ZapisanoDana[];
   programiPregled: ProgramPregled[];
 }) {
   const locale = useLocale();
@@ -258,9 +259,7 @@ export function PanelPoen({
         {uRavnotezi && <p className="mt-2 text-xs text-kolo-muted">{t("zero_sum_ok_opis")}</p>}
       </div>
 
-      {verified && emisijeChart.length > 0 && (
-        <Emisija14Dana chart={emisijeChart} danasEmitovano={danasEmitovano} danasLimit={danasLimit} />
-      )}
+      {verified && poDanima.length > 0 && <Zapisano14Dana dani={poDanima} />}
 
       {/* 🔴 Dnevni zbir po programu: gostu i kandidatu stoji UMESTO pojedinačnih zapisa
           (programi čl. 20 st. 2), pa je njima otvoren; ko je u Kolu, zapise vidi ispod. */}
@@ -320,33 +319,32 @@ function Zapisi({ verified }: { verified: boolean }) {
   );
 }
 
-function Emisija14Dana({ chart, danasEmitovano, danasLimit }: { chart: EmisijaChart[]; danasEmitovano: number; danasLimit: number }) {
+function Zapisano14Dana({ dani }: { dani: ZapisanoDana[] }) {
   const locale = useLocale();
   const t = useTranslations("sistem");
   const tc = useTranslations("common");
-  const najvise = Math.max(...chart.map((e) => e.emitted), 1);
+  const najvise = Math.max(...dani.map((d) => d.poen), 1);
+  const datum = (d: ZapisanoDana) => `${d.dan.slice(8)}.${d.dan.slice(5, 7)}.`;
+  const danas = dani[dani.length - 1];
   return (
     <div>
       <p className="text-sm font-semibold text-kolo-text">{t("emisija_14_dana")}</p>
       <div className="mt-3 flex h-24 items-end gap-1.5">
-        {chart.map((e) => (
+        {dani.map((d) => (
           <div
-            key={e.date}
-            title={`${e.date.slice(8)}.${e.date.slice(5, 7)}. ${e.emitted.toLocaleString(intlTag(locale))}`}
+            key={d.dan}
+            title={`${datum(d)} ${d.poen.toLocaleString(intlTag(locale))}`}
             className="flex-1 rounded-t-sm bg-kolo-green-500"
-            style={{ height: `${Math.max((e.emitted / najvise) * 100, 4)}%` }}
+            style={{ height: `${Math.max((d.poen / najvise) * 100, 2)}%` }}
           />
         ))}
       </div>
       <div className="mt-1 flex justify-between text-[11px] tabular-nums text-kolo-muted">
-        {[chart[0], chart[chart.length - 1]].map((e, i) => (
-          <span key={i}>{e.date.slice(8)}.{e.date.slice(5, 7)}.</span>
-        ))}
+        <span>{datum(dani[0])}</span>
+        <span>{datum(danas)}</span>
       </div>
       <p className="mt-2 text-xs text-kolo-muted">
-        {t("emisija_danas")} <strong className="text-kolo-text">{tc("poen_n", { n: danasEmitovano })}</strong>
-        {" · "}
-        {t("emisija_limit_danas", { limit: danasLimit.toLocaleString(intlTag(locale)) })}
+        {t("emisija_danas")} <strong className="text-kolo-text">{tc("poen_n", { n: danas.poen })}</strong>
       </p>
     </div>
   );

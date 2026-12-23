@@ -384,7 +384,6 @@
     "rast_opticaja_cilj": "Threshold: {cilj} POEN",
     "rast_opticaja_trenutno": "Recorded:",
     "emisija_14_dana": "Contributions recorded in the last 14 days",
-    "emisija_limit_danas": "Daily limit for programmes and tasks: {limit} POEN",
     "emisija_danas": "Recorded today:",
     "transakcija_count": "{count} records",
     "posalje": "Giver",

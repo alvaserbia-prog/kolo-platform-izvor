@@ -12,6 +12,7 @@ import PokazateljiSistemaKartica from "@/components/PokazateljiSistemaKartica";
 import type { Transakcija } from "@/components/SistemListe";
 import type { SirovoStanje } from "@/lib/pokazatelji-pravila";
 import type { MestoNaRangListi } from "@/lib/sistem-kartice-pravila";
+import type { ZapisanoDana } from "@/lib/protokol/zapisano-po-danima";
 import { PRAG_FAZE_2_POEN } from "@/lib/faza-sistema-pravila";
 import { PRAG_PRVE_ZADRUGE } from "@/lib/zadruga-pravila";
 import { pocetnoIzAdrese } from "@/hooks/useStanjeUAdresi";
@@ -26,7 +27,6 @@ import {
   PanelRazmene,
   PanelVauceri,
   Veza,
-  type EmisijaChart,
   type FirmaNaKartici,
   type ProizvodjacNaKartici,
   type ProgramPregled,
@@ -49,11 +49,10 @@ interface Props {
   danasTransakcija: number;
   ukupanIznosTx: number;
   danasIznosTx: number;
-  danasEmitovano: number;
-  danasLimit: number;
   racunFondacije: number;
   imaPokrovitelja: boolean;
-  emisijeChart: EmisijaChart[];
+  /** Zapisi Protokola po danu, poslednjih 14; poslednji je današnji. */
+  poDanima: ZapisanoDana[];
   /** Dnevni zbir po socijalnom programu (R-03, M-1) — gostu i kandidatu umesto pojedinačnih redova. */
   programiPregled: ProgramPregled[];
   /** Poslednje razmene — kartice „Razmene" i „Razmenjeno POENA". */
@@ -98,11 +97,12 @@ type Kartica = {
 
 export default function SistemKlijent({
   gost, verified, opticaj, protokolBalance, zapisao, ponistio, verifikovanih, korisnika,
-  ukupnoTransakcija, danasTransakcija, ukupanIznosTx, danasIznosTx, danasEmitovano, danasLimit,
-  racunFondacije, imaPokrovitelja, emisijeChart, programiPregled, razmene, mesta, proizvodjaci,
+  ukupnoTransakcija, danasTransakcija, ukupanIznosTx, danasIznosTx,
+  racunFondacije, imaPokrovitelja, poDanima, programiPregled, razmene, mesta, proizvodjaci,
   firme, vauceri, pokazatelji: pk, pokazateljiSistema, pocetnaSekcija,
 }: Props) {
   const t = useTranslations("sistem");
+  const tf = useTranslations("firme");
   // Adresa je merodavna i pri povratku (back) — vidi `pocetnoIzAdrese`.
   const [otvorena, postaviOtvorenu] = useState<Sekcija>(() =>
     pocetnoIzAdrese("sekcija", SEKCIJE, pocetnaSekcija),
@@ -183,14 +183,13 @@ export default function SistemKlijent({
           panel: spisakRazmena,
         },
         {
-          id: "pregled", label: t("kartica_opticaj"), broj: opticaj, danas: danasEmitovano,
+          id: "pregled", label: t("kartica_opticaj"), broj: opticaj, danas: poDanima.at(-1)?.poen,
           podnaslov: uRavnotezi ? `✓ ${t("zero_sum_ok")}` : `✗ ${t("zero_sum_greska")}`,
           panel: (
             <PanelPoen
               gost={gost} verified={verified} uRavnotezi={uRavnotezi}
               zapisao={zapisao} ponistio={ponistio} opticaj={opticaj}
-              danasEmitovano={danasEmitovano} danasLimit={danasLimit}
-              emisijeChart={emisijeChart} programiPregled={programiPregled}
+              poDanima={poDanima} programiPregled={programiPregled}
             />
           ),
         },
@@ -210,7 +209,12 @@ export default function SistemKlijent({
           tekst: pk.firmi === 0 ? t("nula_firme") : undefined,
           podnaslov: pk.firmi > 0 && t("firme_vauceri", { n: pk.firmiSaVaucerima }),
           panel: <PanelFirme firme={firme} />,
-          veza: <Veza href="/firme">{t("veza_firme")}</Veza>,
+          veza:
+            pk.firmi === 0 && verified ? (
+              <Veza href="/postani-pokrovitelj/upis?vrsta=FIRMA">{tf("upisi_firmu")}</Veza>
+            ) : (
+              <Veza href="/firme">{t("veza_firme")}</Veza>
+            ),
         },
         {
           id: "vauceri", label: t("kartica_vauceri"), broj: pk.vauceraPreuzeto,

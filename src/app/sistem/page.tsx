@@ -12,7 +12,7 @@ import { dnevniPregledPrograma, labelPrograma } from "@/lib/protokol/programi";
 import { opisTransakcije } from "@/lib/prevod-servera";
 import { USLOV_RAZMENE, jeRazmenaVaucerom, straneVidiKandidat } from "@/lib/razmena-brojac-pravila";
 import { idZapisaRazmenaVaucerom, razmeneVaucerom } from "@/lib/protokol/razmene-vaucerom";
-import { dnevniLimitDanas } from "@/lib/protokol/dnevni-limit";
+import { zapisanoPoDanima } from "@/lib/protokol/zapisano-po-danima";
 import { USLOV_CLANA_U_SPISKU } from "@/lib/clanovi-spisak";
 import { rangMesta, RAZMENA_NA_KARTICI } from "@/lib/sistem-kartice-pravila";
 import { uslovPonudeVaucera } from "@/lib/protokol/ponuda-vaucera";
@@ -70,7 +70,7 @@ export default async function SistemPage({
   const [
     protokol,
     verifikovanih,
-    emisije,
+    poDanima,
     razmeneZapisi,
     ukupnoTransakcija,
     danasTransakcija,
@@ -94,10 +94,7 @@ export default async function SistemPage({
     prisma.user.count({
       where: { AND: [USLOVI_STATUSA.verifikovan, ZIV_NALOG] },
     }),
-    prisma.dailyEmissionSummary.findMany({
-      orderBy: { date: "desc" },
-      take: 30,
-    }),
+    zapisanoPoDanima(14),
     // Spisak razmena → prepisi između korisnika (TRANSFER), i to oni od najmanje
     // `MIN_POEN_RAZMENE`, kroz isti uslov kao prepisi u brojaču iznad njega, i uzeti
     // vaučeri (zapis o poništenju, uz pseudonim imaoca; odluka vlasnika 07.12.2026)
@@ -223,12 +220,6 @@ export default async function SistemPage({
 
   const ukupanIznosTx = (ukupanIznosTxRaw._sum.amount ?? 0) + vauceriUkupno.poen;
   const danasIznosTx = (danasIznosTxRaw._sum.amount ?? 0) + vauceriDanas.poen;
-  const danasEmisija = emisije[0];
-  const danasEmitovano = danasEmisija?.totalEmitted ?? 0;
-  // Limit iz današnjeg obračuna; pre prvog obračuna izračunat istom formulom
-  // (operativni čl. 20, set 5.2.0).
-  const danasLimit = danasEmisija?.limit ?? (await dnevniLimitDanas()).limit;
-
   const locale = await getLocale();
   // 🔴 Strane zapisa (pseudonim i id) dobija verifikovan posmatrač, a kandidat Kola
   // samo uz zapis razmene (Pravilnik čl. 56 st. 2; set 5.3.2, O4); inače `null` —
@@ -266,15 +257,6 @@ export default async function SistemPage({
   // Pokazatelji sistema: samo zbirni brojevi, isti za gosta i za prijavljenog.
   const pokazateljiSistema = await danasnjeStanje();
 
-  const emisijeChart = emisije
-    .slice(0, 14)
-    .reverse()
-    .map((e) => ({
-      date: e.date.toISOString().split("T")[0],
-      emitted: e.totalEmitted,
-      limit: e.limit,
-    }));
-
   return (
     <SistemKlijent
       gost={gost}
@@ -289,11 +271,9 @@ export default async function SistemPage({
       danasTransakcija={danasTransakcija + vauceriDanas.broj}
       ukupanIznosTx={ukupanIznosTx}
       danasIznosTx={danasIznosTx}
-      danasEmitovano={danasEmitovano}
-      danasLimit={danasLimit}
       racunFondacije={saldoFondacije.saldo}
       imaPokrovitelja={pokroviteljiLista.length > 0}
-      emisijeChart={emisijeChart}
+      poDanima={poDanima}
       programiPregled={programiPregled.map((r) => ({ ...r, label: labelPrograma(r.program) }))}
       razmene={razmene}
       mesta={rangMesta(mesta)}
