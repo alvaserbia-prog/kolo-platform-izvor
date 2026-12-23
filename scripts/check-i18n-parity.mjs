@@ -15,7 +15,7 @@ const IZVOR = "sr";
 // Namespace "admin" u ru.json OSTAJE srpski po odluci vlasnika; to ne remeti
 // paritet jer se porede KLJUČEVI, ne vrednosti. NE dodavati izuzetke ovde —
 // time bi se izgubila zaštita nad ostalim namespace-ovima.
-const CILJEVI = ["en", "ru", "hr", "hu", "bs", "sk", "de", "it", "es"];
+const CILJEVI = ["en", "ru", "hr", "hu", "bs", "sk", "de", "it", "es", "fr"];
 
 function leafKeys(obj, prefix = "") {
   let keys = [];
@@ -134,6 +134,64 @@ const ISTO_KAO_EN_PO_JEZIKU = {
     "nadzor.greska",
     "greske.greska",
     "vauceri.potvrda_zbir",
+  ]),
+  // Francuski i engleski dele mnogo reči: „Messages“, „Description“, „Date“, „Version“, „Phase 1“, „Photos“, „Contact“…
+  fr: new Set([
+    "nav.poruke",
+    "header.obavestenja",
+    "header.aria_poruke",
+    "header.aria_notifikacije",
+    "common.opis",
+    "sistem.faza_1",
+    "sistem.faza_2",
+    "sistem.fondacija_col_opis",
+    "sistem.programi_zbir_program",
+    "sistem.col_datum",
+    "sistem.racun_dinara",
+    "novcanik.filter_emisije",
+    "novcanik.col_datum",
+    "novcanik.send_opis",
+    "profil.crop_zoom",
+    "profil.vidljivo",
+    "profil.trx_verifikacija",
+    "profil.oglas_aktivan",
+    "poruke.naslov",
+    "pravne.dokumentacija",
+    "pravne.verzija",
+    "pravne.meta_whitepaper_desc",
+    "javneKomponente.nav_kontakt",
+    "javneKomponente.footer_link_faq",
+    "javneKomponente.footer_link_kolacici",
+    "landing.kome_5_naslov",
+    "landing.statistike_clan",
+    "landing.sta_2_istakni",
+    "oNama.kontakt_tag",
+    "oSistemu.svg_udruzenja",
+    "osnivackiDoprinosPage.col_datum",
+    "cestoPage.meta_title",
+    "cestoPage.naslov",
+    "pijaca.opis_label",
+    "pijaca.slike_label",
+    "pijaca.opis_label_obavezno",
+    "pijaca.slike_label_obavezno",
+    "postaniPokrovitelj.dobra_vrsta_usluga",
+    "postaniPokrovitelj.pravni_oblik_PREDUZETNIK",
+    "postaniPokrovitelj.pravni_oblik_UDRUZENJE",
+    "doprinosOglasi.datum",
+    "doprinosOglasi.uc_primedbe",
+    "nadzor.predmet_potvrda",
+    "politikaPrihvati.verzija_label",
+    "pravilnikPrihvati.verzija_label",
+    "transakcije.program",
+    "vauceri.potvrda_zbir",
+    "pomoc.vodic_naslov",
+    "pomoc.faq_naslov",
+    "lanac.hrana_djubrenje",
+    "timKola.odseka_n",
+    "stranaPoen.kraj_pitanja",
+    "stranaPetStvari.licence_naslov",
+    "pozivnica.blok_naslov",
+    "pozivnica.vodic_oznaka",
   ]),
 };
 

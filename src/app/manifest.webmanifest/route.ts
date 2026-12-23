@@ -23,6 +23,7 @@ const OPIS: Record<string, string> = {
   de: "Eine Gemeinschaft von Menschen, die einander helfen",
   it: "Una comunità di persone che si aiutano a vicenda",
   es: "Una comunidad de personas que se ayudan unas a otras",
+  fr: "Une communauté de personnes qui s’entraident",
 };
 
 export async function GET() {

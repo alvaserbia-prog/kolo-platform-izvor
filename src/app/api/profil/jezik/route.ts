@@ -5,7 +5,7 @@ import { authOptions } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 
 // Dozvoljeni jezici (next-intl locale). Mora da prati src/i18n/routing.ts.
-const JEZICI = ["sr", "sr-Cyrl", "en", "ru", "hr", "hu", "bs", "sk", "de", "it", "es"];
+const JEZICI = ["sr", "sr-Cyrl", "en", "ru", "hr", "hu", "bs", "sk", "de", "it", "es", "fr"];
 
 /**
  * Trajno čuva izabrani jezik prijavljenog korisnika (za notifikacije/email i

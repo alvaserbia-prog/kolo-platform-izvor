@@ -31,9 +31,12 @@ export const routing = defineRouting({
   // 🇪🇸 ŠPANSKI (Španija) dodat 23.12.2026 (odluka vlasnika): tekst sajta i česta pitanja; akti se
   // ne prevode, pa čitalac dobija srpski original sa napomenom na španskom.
   //
+  // 🇫🇷 FRANCUSKI dodat 23.12.2026 (odluka vlasnika): tekst sajta i česta pitanja, obraćanje je „tu";
+  // akti se NE prevode, pa idu na srpskom sa napomenom na francuskom. Termini: docs/recnik-fr.md.
+  //
   // 🇷🇺 RUSKI je aktivan i izložen u prekidaču jezika (od 2026-08-05).
   // Prevod: messages/ru.json — vidi docs/i18n-ruski-plan.md.
-  locales: ["sr", "sr-Cyrl", "en", "ru", "hr", "hu", "bs", "sk", "de", "it", "es"],
+  locales: ["sr", "sr-Cyrl", "en", "ru", "hr", "hu", "bs", "sk", "de", "it", "es", "fr"],
   defaultLocale: "sr",
   localePrefix: "never",
 });

@@ -27,6 +27,8 @@ const PREVEDENI: Record<string, string> = {
   it: "it",
   // Ni na španski (odluka vlasnika 23.12.2026) — isto kao za italijanski.
   es: "es",
+  // Ni na francuski se akti ne prevode (odluka vlasnika 23.12.2026): folder `fr/` ne postoji.
+  fr: "fr",
 };
 
 /**
@@ -53,6 +55,7 @@ const NAPOMENA_BEZ_PREVODA: Record<string, string> = {
   de: "> **Übersetzung noch nicht veröffentlicht.** Die Übersetzung dieser Fassung des Akts ist noch nicht veröffentlicht, deshalb steht unten das serbische Original. Das serbische Original ist in jedem Fall die rechtlich verbindliche Fassung.",
   it: "> **Traduzione non disponibile.** Questo atto non è tradotto in italiano, perciò qui sotto trovi l’originale serbo. L’originale serbo è in ogni caso la versione giuridicamente vincolante.",
   es: "> **Este documento solo está disponible en serbio.** No está traducido al español, por lo que a continuación se muestra el original en serbio, que es la versión jurídicamente vinculante.",
+  fr: "> **Cet acte n’est pas traduit en français.** Le texte original serbe est affiché ci-dessous. L’original serbe est dans tous les cas la version juridiquement contraignante.",
 };
 
 /**

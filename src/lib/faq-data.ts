@@ -671,6 +671,7 @@ import { FAQ_SEKCIJE_SK } from "./faq-data-sk";
 import { FAQ_SEKCIJE_DE } from "./faq-data-de";
 import { FAQ_SEKCIJE_IT } from "./faq-data-it";
 import { FAQ_SEKCIJE_ES } from "./faq-data-es";
+import { FAQ_SEKCIJE_FR } from "./faq-data-fr";
 
 /**
  * Svaki prevedeni jezik ima svoj FAQ set; „sr“ i „sr-Cyrl“ koriste original
@@ -690,6 +691,7 @@ const PO_JEZIKU: Record<string, FaqSekcija[]> = {
   de: FAQ_SEKCIJE_DE,
   it: FAQ_SEKCIJE_IT,
   es: FAQ_SEKCIJE_ES,
+  fr: FAQ_SEKCIJE_FR,
 };
 
 /**
