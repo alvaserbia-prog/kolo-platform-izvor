@@ -40,7 +40,7 @@ export default async function PublicFooter() {
               <li><Link href="/mapa" className="inline-flex min-h-9 items-center hover:text-kolo-green-700 transition-colors">{t("footer_link_mapa")}</Link></li>
               <li><Link href="/sistem" className="inline-flex min-h-9 items-center hover:text-kolo-green-700 transition-colors">{t("footer_link_sistem")}</Link></li>
               <li><Link href="/zadruge" className="inline-flex min-h-9 items-center hover:text-kolo-green-700 transition-colors">{t("footer_link_zadruge")}</Link></li>
-              <li><Link href="/domaca-hrana" className="inline-flex min-h-9 items-center hover:text-kolo-green-700 transition-colors">{t("footer_link_gazdinstva")}</Link></li>
+              <li><Link href="/pijaca?domace=1" className="inline-flex min-h-9 items-center hover:text-kolo-green-700 transition-colors">{t("footer_link_gazdinstva")}</Link></li>
             </ul>
           </div>
           <div>

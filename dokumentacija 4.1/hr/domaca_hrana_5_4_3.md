@@ -28,6 +28,8 @@
 
 (3) Oglasi se objavljuju odmah i ostaju objavljeni dok traje pregled.
 
+(4) Oglas hrane objavljen bez oznake iz stavka 1. Zaklada može označiti sama i o tome odmah obavještava korisnika. Korisnik oznaku može ukloniti u svakom trenutku; dok je ne ukloni, ona vrijedi kao njegova izjava iz stavka 1.
+
 ### Članak 4. — Pregled
 
 (1) Zaklada provjerava ispunjavaju li oglasi sadržajni minimum i predstavljaju li stvarnu ponudu hrane koju korisnik sam proizvodi. Ispunjava li korisnik propise za ponuđeno dobro Zaklada ne ocjenjuje.

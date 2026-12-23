@@ -4,7 +4,7 @@ import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { jeAdmin } from "@/lib/dozvole";
-import { DomacaHranaGreska, oglasiDomaceHrane, oglasivaciHrane, posaljiPozivDomaceHrane } from "@/lib/protokol/domaca-hrana";
+import { DomacaHranaGreska, obeleziDomacuHranu, oglasiDomaceHrane, oglasiHraneBezOznake } from "@/lib/protokol/domaca-hrana";
 
 const ODOBRENIH = 100;
 
@@ -19,7 +19,7 @@ export async function GET() {
   const [naPregledu, odobreni, oglasivaci] = await Promise.all([
     prisma.proizvodjacHrane.findMany({ where: { status: "NA_PREGLEDU" }, orderBy: { podnetoAt: "asc" }, select: izbor }),
     prisma.proizvodjacHrane.findMany({ where: { status: "ODOBREN" }, orderBy: { odlucenoAt: "desc" }, take: ODOBRENIH, select: izbor }),
-    oglasivaciHrane(),
+    oglasiHraneBezOznake(),
   ]);
   return NextResponse.json({
     oglasivaci,
@@ -33,7 +33,7 @@ export async function GET() {
   });
 }
 
-/** POST { korisnici: string[] } — javlja izabranim oglašivačima hrane za doprinos po tri oglasa. */
+/** POST { oglasi: string[] } — Fondacija označava zatečene oglase hrane kao domaću hranu i javlja oglašivaču. */
 export async function POST(req: Request) {
   const session = await getServerSession(authOptions);
   if (!session) return await greska("Nisi prijavljen. Prijavi se ponovo.", 401);
@@ -41,7 +41,7 @@ export async function POST(req: Request) {
   if (!jeAdmin(me)) return await greska("Nemaš pristup ovome.", 403);
   const b = await req.json().catch(() => ({}));
   try {
-    return NextResponse.json({ poslato: await posaljiPozivDomaceHrane(session.user.id, b?.korisnici) });
+    return NextResponse.json({ obelezeno: await obeleziDomacuHranu(session.user.id, b?.oglasi) });
   } catch (e) {
     if (e instanceof DomacaHranaGreska) return await greska(e.message, e.status);
     throw e;

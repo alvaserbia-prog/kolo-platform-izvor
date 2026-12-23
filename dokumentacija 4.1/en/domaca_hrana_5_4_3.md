@@ -28,6 +28,8 @@
 
 (3) Listings are published immediately and remain published while the review is in progress.
 
+(4) The Foundation may itself mark a food listing published without the indication under paragraph 1, and notifies the user of this immediately. The user may remove the mark at any time; until they remove it, it counts as their declaration under paragraph 1.
+
 ### Article 4 — Review
 
 (1) The Foundation checks that the listings meet the content minimum and that they represent a genuine offer of food that the user produces themselves. The Foundation does not assess whether the user complies with the regulations for the good offered.

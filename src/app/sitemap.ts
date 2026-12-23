@@ -28,7 +28,6 @@ const JAVNE_PUTANJE: { path: string; priority: number; changeFrequency: Metadata
   { path: "/pijaca", priority: 0.7, changeFrequency: "daily" },
   // Mapa domaćih proizvođača (Pravilnik o gazdinstvima čl. 19) i spisak mesta sa
   // zadrugama — javni; profil zadruge traži prijavu i ovde se ne navodi.
-  { path: "/domaca-hrana", priority: 0.6, changeFrequency: "weekly" },
   { path: "/mapa", priority: 0.6, changeFrequency: "weekly" },
   { path: "/firme", priority: 0.5, changeFrequency: "weekly" },
   { path: "/zadruge", priority: 0.5, changeFrequency: "weekly" },

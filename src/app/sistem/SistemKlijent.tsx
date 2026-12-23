@@ -58,7 +58,7 @@ interface Props {
   /** Poslednje razmene — kartice „Razmene" i „Razmenjeno POENA". */
   razmene: Transakcija[];
   mesta: MestoNaRangListi[];
-  /** Odobreni proizvođači domaće hrane, isti spisak kao `/domaca-hrana`. */
+  /** Odobreni proizvođači domaće hrane, isti ljudi kao na mapi. */
   proizvodjaci: ProizvodjacNaKartici[];
   firme: FirmaNaKartici[];
   vauceri: VaucerNaKartici[];
@@ -202,7 +202,7 @@ export default function SistemKlijent({
           id: "gazdinstva", label: t("kartica_gazdinstva"), broj: proizvodjaci.length,
           tekst: proizvodjaci.length === 0 ? t("nula_gazdinstva") : undefined,
           panel: <PanelDomaceHrane proizvodjaci={proizvodjaci} />,
-          veza: <Veza href="/domaca-hrana">{t("veza_gazdinstva")}</Veza>,
+          veza: <Veza href="/pijaca?domace=1">{t("veza_gazdinstva")}</Veza>,
         },
         {
           id: "firme", label: t("kartica_firme"), broj: pk.firmi,

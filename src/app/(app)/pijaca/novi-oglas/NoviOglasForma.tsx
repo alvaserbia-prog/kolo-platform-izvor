@@ -9,11 +9,13 @@ import DodatnaMestaPolje from "@/components/DodatnaMestaPolje";
 import { MAX_MESTA_OGLASA } from "@/lib/mesta-pravila";
 import CenaUnos from "@/components/CenaUnos";
 import KucicaDomacaHrana from "@/components/KucicaDomacaHrana";
+import { useRecenicaDomaceHrane } from "@/components/DomacaHranaStanje";
+import Dugme from "@/components/ui/Dugme";
 import { KATEGORIJE, kategorijaEmoji, kategorijaKljuc } from "@/lib/kategorije";
 import { MAX_CENA_TEKST, parsirajCenu, type CenaParseRezultat, type CenaTip } from "@/lib/cena-oglas";
 import { jeBeogradBezOpstine, razresiMesto } from "@/lib/naselje";
 import { IZNOS, oglasIspunjavaMinimum } from "@/lib/doprinos-pravila";
-import { KATEGORIJA_HRANE } from "@/lib/domaca-hrana-pravila";
+import { KATEGORIJA_HRANE, MIN_OGLASA_DOMACE_HRANE } from "@/lib/domaca-hrana-pravila";
 import {
   MAX_SLIKA,
   MAX_UKUPNO,
@@ -177,7 +179,9 @@ export default function NoviOglasForma({
   /** Sažetak iznad dugmeta stoji tek posle pokušaja objave. */
   const [pokusano, setPokusano] = useState(false);
   /** Posle objave: id oglasa; `null` dok oglas nije objavljen. */
-  const [uspeh, setUspeh] = useState<{ id: string | null; prvi: boolean } | null>(null);
+  const [uspeh, setUspeh] = useState<{ id: string | null; prvi: boolean; domaceHrane: number | null } | null>(null);
+  const recenicaHrane = useRecenicaDomaceHrane();
+  const tHrana = useTranslations("domaca_hrana");
   /** Nacrt je pročitan; tek posle toga se upisuje, da podrazumevane vrednosti ne pregaze sačuvane. */
   const [nacrtSpreman, setNacrtSpreman] = useState(false);
   const fileRef = useRef<HTMLInputElement>(null);
@@ -418,7 +422,7 @@ export default function NoviOglasForma({
         );
         return;
       }
-      const odgovor = (await res.json().catch(() => ({}))) as { id?: unknown };
+      const odgovor = (await res.json().catch(() => ({}))) as { id?: unknown; domaceHrane?: unknown };
       dogadjaj("oglas_objavljen", { tip: tip.toLowerCase(), kategorija: category });
       obrisiNacrt(tip);
       // Korisnik ostaje na potvrdi dok sam ne izabere kuda dalje (odluka vlasnika
@@ -427,6 +431,7 @@ export default function NoviOglasForma({
       setUspeh({
         id: typeof odgovor.id === "string" ? odgovor.id : null,
         prvi: !verifikovan && ponudiDoprinos && !jePotraznja,
+        domaceHrane: ponudiDomacuHranu && typeof odgovor.domaceHrane === "number" ? odgovor.domaceHrane : null,
       });
     } catch {
       setError(t("greska_slanje"));
@@ -437,7 +442,18 @@ export default function NoviOglasForma({
 
   if (uspeh) {
     const oglas = uspeh.id ? `/pijaca/${uspeh.id}` : null;
-    const opis = uspeh.prvi ? t("uspeh_opis_prvi", { iznos: IZNOS.toLocaleString("sr-RS") }) : t("uspeh_opis");
+    const osnovni = uspeh.prvi ? t("uspeh_opis_prvi", { iznos: IZNOS.toLocaleString("sr-RS") }) : t("uspeh_opis");
+    const hrana = uspeh.domaceHrane;
+    const opis = hrana === null ? osnovni : (
+      <>
+        <span className="block">{osnovni}</span>
+        <span className="mt-3 block font-semibold text-kolo-text">{recenicaHrane(hrana)}</span>
+      </>
+    );
+    // Dok ne skupi tri, sledeći oglas je na dodir. Obrazac se otvara iznova, pun učitavanjem.
+    const sledeci = hrana !== null && hrana > 0 && hrana < MIN_OGLASA_DOMACE_HRANE
+      ? { tekst: tHrana("sledeci_oglas"), onKlik: () => window.location.assign("/pijaca/novi-oglas") }
+      : null;
     // Kandidatu Kola (i nije na spisku) potvrda kaže i SLEDEĆI korak —
     // upoznavanje — sa glavnim dugmetom „Želim da me neko nazove" (29.11.2026; ranije
     // posle objave nije pisalo šta dalje). Obrazac za poziv popunjava se iz oglasa.
@@ -457,7 +473,12 @@ export default function NoviOglasForma({
             dugmeTekst={t("uspeh_nazove")}
             onDugme={() => router.push(nazove)}
             drugoDugme={oglas ? { tekst: t("uspeh_pogledaj"), onKlik: () => router.push(oglas) } : undefined}
-            dodatak={<PokaziKodDugme tekst={t("uspeh_pokazi_kod")} velicina="lg" />}
+            dodatak={
+              <>
+                {sledeci && <Dugme velicina="lg" varijanta="sekundarno" onClick={sledeci.onKlik}>{sledeci.tekst}</Dugme>}
+                <PokaziKodDugme tekst={t("uspeh_pokazi_kod")} velicina="lg" />
+              </>
+            }
           />
         </Stranica>
       );
@@ -467,9 +488,9 @@ export default function NoviOglasForma({
         <UspehKartica
           naslov={t("uspeh_naslov")}
           opis={opis}
-          dugmeTekst={oglas ? t("uspeh_pogledaj") : t("uspeh_dugme")}
-          onDugme={() => router.push(oglas ?? "/pijaca")}
-          drugoDugme={oglas ? { tekst: t("uspeh_dugme"), onKlik: () => router.push("/pijaca") } : undefined}
+          dugmeTekst={sledeci ? sledeci.tekst : oglas ? t("uspeh_pogledaj") : t("uspeh_dugme")}
+          onDugme={sledeci ? sledeci.onKlik : () => router.push(oglas ?? "/pijaca")}
+          drugoDugme={sledeci && oglas ? { tekst: t("uspeh_pogledaj"), onKlik: () => router.push(oglas) } : oglas ? { tekst: t("uspeh_dugme"), onKlik: () => router.push("/pijaca") } : undefined}
         />
       </Stranica>
     );

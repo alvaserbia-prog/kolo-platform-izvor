@@ -28,6 +28,8 @@
 
 (3) Inzeráty sa zverejňujú ihneď a zostávajú zverejnené, kým posudzovanie trvá.
 
+(4) Inzerát potravín zverejnený bez vyznačenia podľa odseku 1 môže Fondácia označiť sama a používateľa o tom ihneď upovedomí. Používateľ môže označenie kedykoľvek odstrániť; kým ho neodstráni, platí ako jeho vyhlásenie podľa odseku 1.
+
 ### Článok 4 — Posúdenie
 
 (1) Fondácia overuje, či inzeráty spĺňajú obsahové minimum a či predstavujú skutočnú ponuku potravín, ktoré používateľ sám vyrába. Či používateľ spĺňa predpisy pre ponúkaný statok, Fondácia neposudzuje.

@@ -298,8 +298,8 @@ All sponsors are shown publicly on the “Sponsors” page. The sponsor handles 
         pitanje: `How does KOLO support home-produced food?`,
         odgovor: `The most important thing exchanged in a community is food. Every kilogram of potatoes, litre of milk or jar of honey taken from a local producer stays among us, together with the work put into it and the trust between the one who produces and the one who eats.
 
-That is why someone who makes food themselves and offers it on the Marketplace gets POEN, their listings carry the DOMAĆE label, and people find them on the map and on the list of producers.`,
-        link: { href: "/domaca-hrana", label: "Home-produced food" },
+That is why someone who makes food themselves and offers it on the Marketplace gets POEN, their listings carry the DOMAĆE label, and people find them on the Marketplace and on the map.`,
+        link: { href: "/pijaca?domace=1", label: "Home-produced food" },
       },
       {
         id: 104,
@@ -309,7 +309,7 @@ That is why someone who makes food themselves and offers it on the Marketplace g
       {
         id: 105,
         pitanje: `What do I need to do and how much does it cost?`,
-        odgovor: `You post three food listings and on each of them tick “Home-produced food, I make it myself”. There is no application and you pay nothing.
+        odgovor: `You post three food listings and on each of them tick “Home-produced food. I make it myself and I am responsible for it.”. There is no application and you pay nothing.
 
 When you post the third listing, all three go to the Foundation for review. The listings are published in the meantime. If something is missing, you get a message saying what to complete, and once you do, the listings go for review again.`,
       },
@@ -338,7 +338,7 @@ The amount in the listing is set by the person who posts it.`,
       {
         id: 109,
         pitanje: `Is my address visible on the map?`,
-        odgovor: `Only if you enter it yourself. Once the Foundation approves the listings, you enter your place, and on the map you stand at the centre of that place, under your nickname. If you want people to find you more easily, enter your address too; you can delete it whenever you like.`,
+        odgovor: `Only if you enter it yourself. Once the Foundation approves the listings, you enter your place in your profile, and on the map you stand at the centre of that place, under your nickname. If you want people to find you more easily, enter your address too; you can delete it whenever you like.`,
       },
       {
         id: 110,

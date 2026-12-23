@@ -298,8 +298,8 @@ Svi pokrovitelji javno su prikazani na stranici „Pokrovitelji“. Poreze i knj
         pitanje: `Kako KOLO podržava domaću hranu?`,
         odgovor: `Najvažnije što se u zajednici razmjenjuje jest hrana. Svaki kilogram krumpira, litra mlijeka ili staklenka meda uzeti od domaćeg proizvođača ostaju među nama, zajedno s radom koji je u njih uložen i povjerenjem između onoga tko proizvodi i onoga tko jede.
 
-Zato onaj tko sam proizvodi hranu i nudi je na Pijaci dobiva POENE, njegovi oglasi nose oznaku DOMAĆE, a ljudi ga nalaze na karti i na popisu proizvođača.`,
-        link: { href: "/domaca-hrana", label: "Domaća hrana" },
+Zato onaj tko sam proizvodi hranu i nudi je na Pijaci dobiva POENE, njegovi oglasi nose oznaku DOMAĆE, a ljudi ga nalaze na Pijaci i na karti.`,
+        link: { href: "/pijaca?domace=1", label: "Domaća hrana" },
       },
       {
         id: 104,
@@ -309,7 +309,7 @@ Zato onaj tko sam proizvodi hranu i nudi je na Pijaci dobiva POENE, njegovi ogla
       {
         id: 105,
         pitanje: `Što trebam napraviti i koliko košta?`,
-        odgovor: `Postaviš tri oglasa hrane i na svakom označiš „Domaća hrana, sam je proizvodim“. Prijave nema i ništa ne plaćaš.
+        odgovor: `Postaviš tri oglasa hrane i na svakom označiš „Domaća hrana. Sam je proizvodim i odgovaram za nju.“. Prijave nema i ništa ne plaćaš.
 
 Kad postaviš treći oglas, sva tri stižu Fondaciji na pregled. Oglasi su za to vrijeme objavljeni. Ako nešto nedostaje, dobivaš poruku što dopuniti, a kad dopuniš, oglasi ponovno stižu na pregled.`,
       },
@@ -338,7 +338,7 @@ Iznos u oglasu određuje onaj tko oglas postavlja.`,
       {
         id: 109,
         pitanje: `Vidi li se na karti moja adresa?`,
-        odgovor: `Samo ako je sam upišeš. Kad Fondacija odobri oglase, upisuješ mjesto i na karti stojiš u središtu tog mjesta, pod svojim nadimkom. Ako želiš da te ljudi lakše nađu, upiši i adresu; možeš je izbrisati kad god želiš.`,
+        odgovor: `Samo ako je sam upišeš. Kad Fondacija odobri oglase, u svojem profilu upisuješ mjesto i na karti stojiš u središtu tog mjesta, pod svojim nadimkom. Ako želiš da te ljudi lakše nađu, upiši i adresu; možeš je izbrisati kad god želiš.`,
       },
       {
         id: 110,

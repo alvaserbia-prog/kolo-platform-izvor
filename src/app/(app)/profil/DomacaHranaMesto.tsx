@@ -21,7 +21,7 @@ type Tacka = { lat: number; lng: number };
  * Mesto je obavezno, adresa po izboru (odluka vlasnika 23.12.2026). Mapa za izbor tačke
  * stoji samo uz upisanu adresu: bez adrese tačka je središte mesta.
  */
-export default function MestoForma({ pocetno, sacuvano }: { pocetno: { mesto: string; adresa: string; tacka: Tacka | null }; sacuvano: boolean }) {
+export default function DomacaHranaMesto({ pocetno, sacuvano }: { pocetno: { mesto: string; adresa: string; tacka: Tacka | null }; sacuvano: boolean }) {
   const t = useTranslations("domaca_hrana");
   const tg = useTranslations("gazdinstva");
   const router = useRouter();

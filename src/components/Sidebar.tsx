@@ -79,9 +79,6 @@ function NavIkona({ href, mali }: { href: string; mali?: boolean }) {
     // Mapa — čioda na presavijenoj karti: mesto, ne putanja.
     case "/mapa":
       return <svg {...p}><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2Z" /><path d="M9 4v14" /><path d="M15 6v14" /></svg>;
-    // Domaća hrana — klas: hrana sa njive, a ne zgrada ni ograda.
-    case "/domaca-hrana":
-      return <svg {...p}><path d="M12 22V8" /><path d="M12 13c-3 0-5-2-5-5 3 0 5 2 5 5Z" /><path d="M12 13c3 0 5-2 5-5-3 0-5 2-5 5Z" /><path d="M12 18c-3 0-5-2-5-5 3 0 5 2 5 5Z" /><path d="M12 18c3 0 5-2 5-5-3 0-5 2-5 5Z" /><path d="M12 8c-1.5-1-2-2.5-1.5-5 1.5.5 2 2 1.5 5Z" /></svg>;
     case "/novcanik":
       return <svg {...p}><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v15" /><path d="M4 4.5v15A2.5 2.5 0 0 0 6.5 22H20" /><path d="M20 18H6.5a2.5 2.5 0 0 0 0 4" /><path d="M9 7h7" /><path d="M9 11h7" /></svg>;
     case "/pijaca":
@@ -324,7 +321,6 @@ function SidebarContent({
         { label: t("grupa_zajednica"), padajuca: "zajednica", links: [
           ...(korisnik ? [] : [{ href: HREF_KORISNICI, label: t("korisnici") }]),
           { href: "/mapa", label: t("mapa") },
-          { href: "/domaca-hrana", label: t("gazdinstva") },
           { href: "/firme", label: t("firme") },
           { href: "/sistem", label: t("sistem") },
         ] },

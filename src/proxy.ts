@@ -27,7 +27,6 @@ export const JAVNE_RUTE = [
   "/podrzi-kolo",
   // Spisak proizvođača domaće hrane je javan kao i mapa; mesto i adresu upisuje samo
   // prijavljen proizvođač, što proveravaju strana i ruta.
-  "/domaca-hrana",
   // Jedna mapa proizvođača domaće hrane i pokrovitelja (donacije čl. 26 st. 2).
   "/mapa",
   // Spisak firmi sa vaučerima — javan kao mapa (donacije čl. 26 st. 2).
@@ -62,7 +61,7 @@ export const JAVNE_TACNE_RUTE = ["/zadruge", "/sistem", "/sistem/zdravlje"];
  */
 export const POZNATI_SEGMENTI = [
   "admin", "bagovi", "cesto-postavljena-pitanja", "dashboard",
-  "dobrodosli", "domaca-hrana", "donacije", "doniraj", "doprinos-oglasi", "dpia", "firme",
+  "dobrodosli", "donacije", "doniraj", "doprinos-oglasi", "dpia", "firme",
   "glasanje", "kako-funkcionise", "kako-sistem-radi", "kontaktiraj-nas", "korisnici", "login", "m",
   "mapa", "nabavke", "nadzor", "novcanik", "o-nama", "o-sistemu", "oauth",
   "odjava-obavestenja", "odluke", "odrzavanje", "osnivacki-doprinos", "pijaca", "pocetna",

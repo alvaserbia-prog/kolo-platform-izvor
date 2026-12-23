@@ -28,6 +28,8 @@
 
 (3) Oglasi se objavljuju odmah i ostaju objavljeni dok traje pregled.
 
+(4) Oglas hrane objavljen bez oznake iz stava 1 Fondacija može da označi sama i o tome odmah obavještava korisnika. Korisnik oznaku može da skine u svakom trenutku; dok je ne skine, ona važi kao njegova izjava iz stava 1.
+
 ### Član 4 — Pregled
 
 (1) Fondacija provjerava da oglasi ispunjavaju sadržinski minimum i da predstavljaju stvarnu ponudu hrane koju korisnik sam proizvodi. Da li korisnik ispunjava propise za ponuđeno dobro Fondacija ne ocjenjuje.

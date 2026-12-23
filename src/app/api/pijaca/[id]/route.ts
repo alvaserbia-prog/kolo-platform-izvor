@@ -109,6 +109,8 @@ export async function PATCH(
       if (!smem.ok) return await greska(smem.razlog, smem.status);
       // Menja se samo status; zatečeni `razmenjenoAt`/`primalacId` ostaju kao zapis.
       await prisma.marketplaceListing.update({ where: { id }, data: { status: "ACTIVE" } });
+      // Vraćen oglas može da bude treći oglas domaće hrane. Ne baca.
+      await probajPoslatiNaPregled(session.user.id);
       return NextResponse.json({ ok: true });
     }
     return await greska("Nepoznata akcija.", 400);

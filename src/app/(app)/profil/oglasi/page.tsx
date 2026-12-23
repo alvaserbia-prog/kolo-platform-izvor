@@ -4,6 +4,7 @@ import { getServerSession } from "next-auth";
 import { redirect } from "next/navigation";
 import { authOptions } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
+import { stanjeDomaceHrane } from "@/lib/protokol/domaca-hrana";
 import MojiOglasiKlijent from "./MojiOglasiKlijent";
 
 // Naslov kartice pregledača (iza „ — KOLO" iz korenskog šablona); tekst iz prevoda.
@@ -34,8 +35,11 @@ export default async function MojiOglasiPage({
     },
   });
 
+  const hrana = await stanjeDomaceHrane(session.user.id);
+
   return (
     <MojiOglasiKlijent
+      domacaHrana={hrana && { status: hrana.status, razlog: hrana.razlog ?? null, imaMesto: !!hrana.mesto, n: hrana.n }}
       provera={provera}
       listings={listings.map((l) => ({
         id: l.id,

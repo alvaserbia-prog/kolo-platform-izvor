@@ -251,8 +251,8 @@ V stĺpcoch „Príjemcovia / sprostredkovatelia“ a „Prenos do tretej krajin
 
 | **Účel spracúvania** | Zisťovanie podmienok pre príspevok za domáce potraviny, označenie DOMAĆE a zobrazenie výrobcu na mape a v zozname (Poriadok o domácich potravinách). |
 | --- | --- |
-| **Kategórie osôb** | Používatelia, ktorí na inzeráte vyznačia, že potraviny sami vyrábajú. |
-| **Kategórie údajov** | Vyznačenie na inzeráte a okamih, keď bolo urobené; rozhodnutie Fondácie o inzerátoch (schválenie, vrátenie, zrušenie), dôvod, okamih a osoba, ktorá rozhodla; po schválení obec a podľa voľby používateľa adresa a bod na mape. Pri usadlostiach prihlásených podľa skoršieho poriadku: názov, opis, číslo z registra, vyhlásenia a väzba účtu na usadlosť. |
+| **Kategórie osôb** | Používatelia, ktorí na inzeráte vyznačia, že potraviny sami vyrábajú, resp. ktorých inzerát potravín označila Fondácia. |
+| **Kategórie údajov** | Vyznačenie na inzeráte, okamih, keď bolo urobené, a údaj o tom, či ho urobila Fondácia; rozhodnutie Fondácie o inzerátoch (schválenie, vrátenie, zrušenie), dôvod, okamih a osoba, ktorá rozhodla; po schválení obec a podľa voľby používateľa adresa a bod na mape. Pri usadlostiach prihlásených podľa skoršieho poriadku: názov, opis, číslo z registra, vyhlásenia a väzba účtu na usadlosť. |
 | **Právny základ** | Plnenie zmluvy (článok 12 ods. 1 bod 2 ZZPL). |
 | **Príjemcovia / sprostredkovatelia** | Infraštruktúra. Pseudonym, obec, odkaz na inzeráty a adresa, ak ju používateľ zapísal, sú verejné pre všetkých; rozhodnutia a dôvody vidia používateľ a administrátorský tím. Mapa používa verejné mapové podklady, ktorým sa poloha nedoručuje ako údaj viazaný na používateľa; vyhľadávanie adresy ide z prehliadača používateľa do služby OpenStreetMap Foundation (Nominatim, Spojené kráľovstvo). |
 | **Prenos do tretej krajiny** | Iba podľa spoločných ustanovení; požiadavku na vyhľadanie adresy používateľ zasiela sám, zo svojho prehliadača. |

@@ -364,9 +364,9 @@
 
 ### Článok 25 — Domáce potraviny a mapa
 
-(1) Keď na inzeráte vyznačíte, že potraviny sami vyrábate, a keď máte tri takéto inzeráty, predložia sa Fondácii na posúdenie (Poriadok o domácich potravinách).
+(1) Keď na inzeráte vyznačíte, že potraviny sami vyrábate, alebo keď Váš inzerát potravín takto označí Fondácia a Vy označenie neodstránite, a keď máte tri takéto inzeráty, predložia sa Fondácii na posúdenie (Poriadok o domácich potravinách).
 
-(2) Spracúvame: vyznačenie na inzeráte a okamih, keď ste ho urobili, rozhodnutie Fondácie o inzerátoch a dôvod, keď ich vráti alebo schválenie zruší, údaj o príspevku a po schválení obec a, ak ju zapíšete, adresu s bodom na mape.
+(2) Spracúvame: vyznačenie na inzeráte, okamih, keď bolo urobené, a údaj o tom, či ho urobila Fondácia, rozhodnutie Fondácie o inzerátoch a dôvod, keď ich vráti alebo schválenie zruší, údaj o príspevku a po schválení obec a, ak ju zapíšete, adresu s bodom na mape.
 
 (3) Na mape a v zozname výrobcov domácich potravín sa všetkým návštevníkom vrátane neprihlásených osôb zobrazujú Váš pseudonym, obec a odkaz na Vaše inzeráty, adresa však iba vtedy, keď ste ju sami zapísali. Bez adresy stojí bod v strede obce. Adresu môžete kedykoľvek zmeniť alebo vymazať.
 

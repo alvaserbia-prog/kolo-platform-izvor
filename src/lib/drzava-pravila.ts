@@ -202,7 +202,8 @@ export const STRANICE_DELA: Record<DeoSistema, readonly string[]> = {
   TIM_KOLA: ["/tim-kola"],
   ZADRUGE: ["/zadruge"],
   PROGRAMI: ["/programi"],
-  GAZDINSTVA: ["/domaca-hrana"],
+  // Domaća hrana nema svoju stranu (23.12.2026): kućica je na oglasu, stanje u „Mojim oglasima".
+  GAZDINSTVA: [],
 };
 
 /** Kom delu sistema pripada stranica; `null` za sve ostale. */

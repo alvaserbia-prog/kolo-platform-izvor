@@ -11,7 +11,7 @@ import { emitujNoviOglas } from "@/lib/oglas-dogadjaji";
 import { razresiMesto, PORUKA_MESTO_IZ_SPISKA } from "@/lib/naselje";
 import { MAX_MESTA_OGLASA, procitajDodatnaMesta } from "@/lib/mesta-pravila";
 import { smeDaPostaviOglas, zabeleziDoprinos } from "@/lib/protokol/doprinos-sadrzaju";
-import { jeDomace, probajEvidentiratiDomacuHranu, probajPoslatiNaPregled, smeOznakaDomaceHrane } from "@/lib/protokol/domaca-hrana";
+import { jeDomace, oglasiDomaceHrane, probajEvidentiratiDomacuHranu, probajPoslatiNaPregled, smeOznakaDomaceHrane } from "@/lib/protokol/domaca-hrana";
 import { proveriDeoSistema } from "@/lib/protokol/drzava";
 import { smeProsireno } from "@/lib/dozvole";
 import { writeFile, mkdir } from "fs/promises";
@@ -263,7 +263,9 @@ export async function POST(req: NextRequest) {
     tip,
   }).catch((e) => console.error("[POST /api/pijaca] obaveštenja", e));
 
-  return NextResponse.json({ id: listing.id });
+  // „Imaš 1 od 3" posle objave: koliko se oglasa domaće hrane računa, sa ovim.
+  const domaceHrane = domacaHrana ? (await oglasiDomaceHrane(session.user.id)).length : null;
+  return NextResponse.json({ id: listing.id, domaceHrane });
   } catch (err) {
     // Detalji idu samo u dnevnik servera; korisniku ide opšta rečenica — poruka
     // izuzetka (Prisma, skladište) nije za ekran i ume da nosi unutrašnje podatke.

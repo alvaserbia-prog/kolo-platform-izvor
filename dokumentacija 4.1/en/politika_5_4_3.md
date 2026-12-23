@@ -364,9 +364,9 @@
 
 ### Article 25 — Home-Produced Food and the Map
 
-(1) When you indicate on a listing that you produce the food yourself, and when you have three such listings, they are submitted to the Foundation for review (Rulebook on Home-Produced Food).
+(1) When you indicate on a listing that you produce the food yourself, or when the Foundation marks your food listing in this way and you do not remove the mark, and when you have three such listings, they are submitted to the Foundation for review (Rulebook on Home-Produced Food).
 
-(2) We process: the indication on the listing and the moment you gave it, the Foundation's decision on the listings and the reason when it returns them or annuls the approval, the data on the contribution and, after approval, the place and, if you enter it, the address with a point on the map.
+(2) We process: the indication on the listing, the moment it was set and the datum whether it was set by the Foundation, the Foundation's decision on the listings and the reason when it returns them or annuls the approval, the data on the contribution and, after approval, the place and, if you enter it, the address with a point on the map.
 
 (3) On the map and on the list of home food producers, your pseudonym, place and a link to your listings are displayed to all visitors, including persons who are not signed in, and the address only if you entered it yourself. Without an address, the point stands at the centre of the place. You may change or delete the address at any time.
 

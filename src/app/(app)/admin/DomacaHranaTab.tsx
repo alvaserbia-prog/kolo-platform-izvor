@@ -3,7 +3,8 @@
 /**
  * Domaća hrana — Fondacija pregleda tri oglasa proizvođača i odobrava 5.000 POEN-a (odluka
  * vlasnika 23.12.2026). Vraćanje traži razlog; oglasi ostaju na Pijaci. Poništenje
- * odobrenja (neistinita izjava) otpisuje POEN i vidi ga samo superadmin.
+ * odobrenja (neistinita izjava) otpisuje POEN i vidi ga samo superadmin. Zatečene oglase hrane
+ * bez oznake označava Fondacija, a oglašivač dobija obaveštenje i može da skine oznaku.
  */
 
 import { useCallback, useEffect, useState } from "react";
@@ -24,7 +25,7 @@ import { useDijalog } from "@/components/ui/Dijalog";
 
 type Korisnik = { id: string; pseudonim: string };
 type NaPregledu = { id: string; korisnik: Korisnik; podnetoAt: string; oglasi: { id: string; title: string; opis: string; location: string | null }[] };
-type Oglasivac = { korisnik: Korisnik; oglasi: { id: string; title: string }[]; javljeno: boolean };
+type Oglasivac = { korisnik: Korisnik; oglasi: { id: string; title: string }[] };
 type Odobren = { id: string; korisnik: Korisnik; mesto: string | null; odlucenoAt: string | null };
 
 export default function DomacaHranaTab({ jeSuperadmin, onDone }: { jeSuperadmin: boolean; onDone?: () => void }) {
@@ -35,7 +36,7 @@ export default function DomacaHranaTab({ jeSuperadmin, onDone }: { jeSuperadmin:
   const [oglasivaci, setOglasivaci] = useState<Oglasivac[]>([]);
   const [izabrani, setIzabrani] = useState<string[]>([]);
   const [salje, setSalje] = useState(false);
-  const [poslato, setPoslato] = useState<number | null>(null);
+  const [obelezeno, setObelezeno] = useState<number | null>(null);
   const [ucitava, setUcitava] = useState(true);
   const [radiId, setRadiId] = useState<string | null>(null);
   const [greska, setGreska] = useState("");
@@ -77,20 +78,20 @@ export default function DomacaHranaTab({ jeSuperadmin, onDone }: { jeSuperadmin:
     }
   }
 
-  async function posaljiPoruku() {
-    if (!(await potvrdi({ poruka: t("dh_poziv_potvrda", { n: izabrani.length }), dugme: t("dh_poziv_dugme") }))) return;
+  async function obelezi() {
+    if (!(await potvrdi({ poruka: t("dh_obelezi_potvrda", { n: izabrani.length }), dugme: t("dh_obelezi") }))) return;
     setSalje(true);
     setGreska("");
-    setPoslato(null);
+    setObelezeno(null);
     try {
       const res = await fetch("/api/admin/domaca-hrana", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ korisnici: izabrani }),
+        body: JSON.stringify({ oglasi: izabrani }),
       });
       const d = await res.json().catch(() => ({}));
       if (!res.ok) return setGreska(d.error ?? t("dh_greska"));
-      setPoslato(d.poslato ?? 0);
+      setObelezeno(d.obelezeno ?? 0);
       setIzabrani([]);
       await ucitaj();
     } finally {
@@ -162,29 +163,28 @@ export default function DomacaHranaTab({ jeSuperadmin, onDone }: { jeSuperadmin:
         {oglasivaci.length > 0 && (
           <ul className={`${klaseKartice({ padding: "sm" })} divide-y divide-kolo-border`}>
             {oglasivaci.map((c) => (
-              <li key={c.korisnik.id} className="flex items-start gap-3 py-3 text-sm">
-                <input
-                  type="checkbox"
-                  className="mt-0.5 size-5 shrink-0 accent-kolo-green-700"
-                  aria-label={c.korisnik.pseudonim}
-                  disabled={c.javljeno || salje}
-                  checked={izabrani.includes(c.korisnik.id)}
-                  onChange={(e) => setIzabrani((s) => (e.target.checked ? [...s, c.korisnik.id] : s.filter((x) => x !== c.korisnik.id)))}
-                />
-                <span className="min-w-0">
-                  <Link href={profilHref(c.korisnik)} className="font-semibold hover:underline"><Pseudonim>{c.korisnik.pseudonim}</Pseudonim></Link>
-                  {c.javljeno && <span className="text-kolo-muted"> · {t("dh_javljeno")}</span>}
-                  {c.oglasi.map((o) => (
-                    <Link key={o.id} href={izAdmina(`/pijaca/${o.id}`)} className="block text-xs text-kolo-green-700 hover:underline">{o.title}</Link>
-                  ))}
-                </span>
+              <li key={c.korisnik.id} className="py-3 text-sm">
+                <Link href={profilHref(c.korisnik)} className="font-semibold hover:underline"><Pseudonim>{c.korisnik.pseudonim}</Pseudonim></Link>
+                {c.oglasi.map((o) => (
+                  <label key={o.id} className="mt-2 flex items-center gap-3">
+                    <input
+                      type="checkbox"
+                      className="size-5 shrink-0 accent-kolo-green-700"
+                      aria-label={o.title}
+                      disabled={salje}
+                      checked={izabrani.includes(o.id)}
+                      onChange={(e) => setIzabrani((s) => (e.target.checked ? [...s, o.id] : s.filter((x) => x !== o.id)))}
+                    />
+                    <Link href={izAdmina(`/pijaca/${o.id}`)} className="text-kolo-green-700 hover:underline">{o.title}</Link>
+                  </label>
+                ))}
               </li>
             ))}
           </ul>
         )}
-        {poslato !== null && <Obavestenje vrsta="uspeh">{t("dh_poziv_poslat", { n: poslato })}</Obavestenje>}
-        <button type="button" className={klaseDugmeta({ velicina: "sm" })} disabled={salje || izabrani.length === 0} onClick={() => void posaljiPoruku()}>
-          {t("dh_poziv_dugme")}
+        {obelezeno !== null && <Obavestenje vrsta="uspeh">{t("dh_obelezeno", { n: obelezeno })}</Obavestenje>}
+        <button type="button" className={klaseDugmeta({ velicina: "sm" })} disabled={salje || izabrani.length === 0} onClick={() => void obelezi()}>
+          {t("dh_obelezi")}
         </button>
       </section>
 

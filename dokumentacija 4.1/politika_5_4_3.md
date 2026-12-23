@@ -362,9 +362,9 @@
 
 ### Član 25 — Domaća hrana i mapa
 
-(1) Kada na oglasu označite da hranu sami proizvodite, i kada imate tri takva oglasa, oni se dostavljaju Fondaciji na pregled (Pravilnik o domaćoj hrani).
+(1) Kada na oglasu označite da hranu sami proizvodite, ili Vaš oglas hrane tako označi Fondacija a Vi oznaku ne skinete, i kada imate tri takva oglasa, oni se dostavljaju Fondaciji na pregled (Pravilnik o domaćoj hrani).
 
-(2) Obrađujemo: oznaku na oglasu i trenutak kada ste je dali, odluku Fondacije o oglasima i razlog kada ih vrati ili odobrenje poništi, podatak o doprinosu i, posle odobrenja, mesto i, ako je upišete, adresu sa tačkom na mapi.
+(2) Obrađujemo: oznaku na oglasu, trenutak kada je stavljena i podatak da li ju je stavila Fondacija, odluku Fondacije o oglasima i razlog kada ih vrati ili odobrenje poništi, podatak o doprinosu i, posle odobrenja, mesto i, ako je upišete, adresu sa tačkom na mapi.
 
 (3) Na mapi i na spisku proizvođača domaće hrane svim posetiocima, uključujući neprijavljena lica, prikazuju se Vaš pseudonim, mesto i veza ka Vašim oglasima, a adresa samo ako ste je sami upisali. Bez adrese tačka stoji u središtu mesta. Adresu možete izmeniti ili obrisati u svakom trenutku.
 

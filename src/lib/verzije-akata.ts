@@ -153,8 +153,9 @@ export const AKT_POLITIKA: Akt = {
   // 5.4.1 — čl. 34 st. 3 t. 5: upozorenja Fondaciji idu mejlom odmah ili u dnevnom pregledu, koji
   // se u bazi čuva 30 dana (odluka vlasnika 23.12.2026).
   // 5.4.2 — čl. 25: domaća hrana i mapa (adresa po izboru); čl. 22: broj firme iz BiH i Crne Gore.
-  verzija: "5.4.2",
-  fajl: "politika_5_4_2.md",
+  // 5.4.3 — čl. 25 st. 1 i 2: oznaku domaće hrane na zatečen oglas može da stavi Fondacija.
+  verzija: "5.4.3",
+  fajl: "politika_5_4_3.md",
 };
 
 /**

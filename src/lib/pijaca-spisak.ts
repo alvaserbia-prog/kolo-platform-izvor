@@ -24,6 +24,7 @@ export async function ucitajOglasePijace({
   posleId = null,
   pretraga = null,
   drzava = null,
+  domace = false,
   radijus = null,
 }: {
   /** Već proveren oglašivač (`vidljivOglasivac`), ili `null`. */
@@ -37,6 +38,8 @@ export async function ucitajOglasePijace({
   pretraga?: string | null;
   /** Filter države, među SVIM oglasima: učitane strane ne moraju da sadrže nijedan. */
   drzava?: Drzava | null;
+  /** Filter „Samo DOMAĆE", među SVIM oglasima; isto pravilo kao `jeDomace`. */
+  domace?: boolean;
   /**
    * Filter udaljenosti, među SVIM oglasima. Vraća sve oglase u krugu odjednom (bez
    * strana), jer se ređaju od najbližeg, a ne po datumu.
@@ -61,6 +64,10 @@ export async function ucitajOglasePijace({
         ],
       }
     : osnov;
+
+  if (domace) {
+    uslov = { AND: [uslov, { domacaHranaAt: { not: null }, seller: { proizvodjacHrane: { status: "ODOBREN" } } }] };
+  }
 
   // Država i udaljenost čitaju se iz naziva mesta, i to iz svih mesta oglasa, pa se
   // biraju u kodu: baza ne ume da traži deo teksta unutar niza `dodatnaMesta`.
@@ -122,7 +129,7 @@ export async function ucitajOglasePijace({
   // Tačan broj oglasa na karticama „Ponude" i „Potražnja" (13.12.2026: broj učitanih
   // sa „+" nije govorio koliko oglasa ima). Broji se istim uslovom kao spisak, pa
   // filteri važe i za broj; računa se samo uz prvu stranu.
-  const ukupno = posleId || q || drzava || radijus
+  const ukupno = posleId || q || drzava || domace || radijus
     ? null
     : await Promise.all([
         prisma.marketplaceListing.count({ where: uslov }),

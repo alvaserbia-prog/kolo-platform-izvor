@@ -364,9 +364,9 @@
 
 ### Članak 25. — Domaća hrana i karta
 
-(1) Kada na oglasu označite da hranu sami proizvodite i kada imate tri takva oglasa, oni se dostavljaju Zakladi na pregled (Pravilnik o domaćoj hrani).
+(1) Kada na oglasu označite da hranu sami proizvodite, ili Vaš oglas hrane tako označi Zaklada a Vi oznaku ne uklonite, i kada imate tri takva oglasa, oni se dostavljaju Zakladi na pregled (Pravilnik o domaćoj hrani).
 
-(2) Obrađujemo: oznaku na oglasu i trenutak kada ste je dali, odluku Zaklade o oglasima i razlog kada ih vrati ili odobrenje poništi, podatak o doprinosu i, nakon odobrenja, mjesto i, ako je upišete, adresu s točkom na karti.
+(2) Obrađujemo: oznaku na oglasu, trenutak kada je stavljena i podatak je li ju stavila Zaklada, odluku Zaklade o oglasima i razlog kada ih vrati ili odobrenje poništi, podatak o doprinosu i, nakon odobrenja, mjesto i, ako je upišete, adresu s točkom na karti.
 
 (3) Na karti i na popisu proizvođača domaće hrane svim posjetiteljima, uključujući neprijavljene osobe, prikazuju se Vaš pseudonim, mjesto i poveznica na Vaše oglase, a adresa samo ako ste je sami upisali. Bez adrese točka stoji u središtu mjesta. Adresu možete izmijeniti ili izbrisati u svakom trenutku.
 

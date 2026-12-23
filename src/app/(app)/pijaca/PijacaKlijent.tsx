@@ -3,7 +3,7 @@
 import { useState, useMemo, useCallback, useEffect, useRef, memo } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useStanjeUAdresi, upisiUAdresu } from "@/hooks/useStanjeUAdresi";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import Link from "next/link";
 import Image from "next/image";
 import dynamic from "next/dynamic";
@@ -19,6 +19,8 @@ import { mestaOglasa } from "@/lib/mesta-pravila";
 import { GRAD_BEOGRAD, jeUBeogradu, mestoUIzboru } from "@/lib/beograd-pravila";
 import { PISI_PARAM } from "@/lib/kontakt-oglas";
 import { klaseDugmeta } from "@/components/ui/Dugme";
+import { intlTag } from "@/lib/format";
+import { IZNOS_DOMACA_HRANA, MIN_OGLASA_DOMACE_HRANE } from "@/lib/domaca-hrana-pravila";
 import { KLASE_UNOSA } from "@/components/ui/Polje";
 import Segmenti from "@/components/ui/Segmenti";
 import NaslovStranice from "@/components/ui/NaslovStranice";
@@ -100,6 +102,8 @@ export default function PijacaKlijent({
   mojaLokacija = null,
 }: Props) {
   const t = useTranslations("pijaca");
+  const tHrana = useTranslations("domaca_hrana");
+  const locale = useLocale();
   const router = useRouter();
   // „Pokaži još": naredne strane se dopisuju na prvu, a svi filteri i brojači rade
   // nad celim učitanim spiskom. Server bira oglase istim upitom kao za prvu stranu
@@ -251,8 +255,15 @@ export default function PijacaKlijent({
   const cekaRadijus = imaJos && !!upitRadijusa && ishodRadijusa === undefined;
   // Server je dao sve oglase iz kruga, pa „Pokaži još" nema šta da doda.
   const sviURadijusu = ishodRadijusa === true;
-  // „Samo DOMAĆE" — oglasi odobrenih članova gazdinstava (oznaka se izvodi, `jeDomace`).
-  const [samoDomace, setSamoDomace] = useState(false);
+  // „Samo DOMAĆE" (oznaka se izvodi, `jeDomace`). Živi u adresi: `/pijaca?domace=1` je mesto na
+  // koje vode stare veze domaće hrane i gazdinstava (odluka vlasnika 23.12.2026).
+  const [domaceIzAdrese, setDomace] = useStanjeUAdresi("domace");
+  const samoDomace = domaceIzAdrese === "1";
+  useEffect(() => {
+    if (jeVauceri || !imaJos || !samoDomace) return;
+    void traziNaServeru({ domace: "1" });
+  }, [samoDomace, imaJos, traziNaServeru, jeVauceri]);
+  const cekaDomace = imaJos && samoDomace && ishodi[kljucUpita({ domace: "1" })] === undefined;
   // Na telefonu su filteri iza dugmeta „Filteri (n)", pretraga ostaje vidljiva.
   const [filteriOtvoreni, setFilteriOtvoreni] = useState(false);
 
@@ -398,7 +409,7 @@ export default function PijacaKlijent({
   );
 
   // Pretraga je već pitala server, pa prazan spisak znači da takvog oglasa nema.
-  const pretragaSaServera = (pretraga ?? "").trim().length >= 2 || !!drzava || sviURadijusu;
+  const pretragaSaServera = (pretraga ?? "").trim().length >= 2 || !!drzava || samoDomace || sviURadijusu;
   const nazivSorta = (s: string) => t(s === "novo" && radijus ? "sort_blizu" : `sort_${s}`);
 
   const brojAktivnihFiltera =
@@ -527,7 +538,7 @@ export default function PijacaKlijent({
       {/* Filteri: na telefonu ih otvara dugme „Filteri", na većem ekranu stoje u redu. */}
           <div className={`${filteriOtvoreni ? "flex" : "hidden"} sm:flex gap-2 flex-wrap items-center`}>
             {!jePotraznja && !jeVauceri && (
-              <Filter ukljucen={samoDomace} onClick={() => setSamoDomace((v) => !v)}>
+              <Filter ukljucen={samoDomace} onClick={() => setDomace(samoDomace ? "" : "1")}>
                 {t("samo_domace")}
               </Filter>
             )}
@@ -746,8 +757,16 @@ export default function PijacaKlijent({
         />
       ) : (<>
       {/* Lista oglasa */}
-      {filtrirani.length === 0 && (trazi || cekaDrzavu || cekaRadijus) ? (
+      {filtrirani.length === 0 && (trazi || cekaDrzavu || cekaDomace || cekaRadijus) ? (
         <Ucitavanje className="py-12 text-center" />
+      ) : filtrirani.length === 0 && samoDomace && !jePotraznja && !listings.some((l) => l.domace) ? (
+        <div className={klaseKartice({ padding: "md" })}>
+          <PraznoStanje
+            naslov={tHrana("prazno_naslov")}
+            opis={tHrana("prazno_opis", { broj: MIN_OGLASA_DOMACE_HRANE, iznos: IZNOS_DOMACA_HRANA.toLocaleString(intlTag(locale)) })}
+            radnja={<Link href="/pijaca/novi-oglas" className={klaseDugmeta()}>{tHrana("postavi_oglas")}</Link>}
+          />
+        </div>
       ) : filtrirani.length === 0 ? (
         <div className={klaseKartice({ padding: "md" })}>
           <PraznoStanje

@@ -16,7 +16,6 @@
     "grupa_poverenje": "Trust",
     "nabavke": "Procurement",
     "zadruge": "Cooperatives",
-    "gazdinstva": "Home-produced food",
     "mapa": "Map",
     "firme": "Companies",
     "vauceri": "Vouchers",
@@ -87,7 +86,7 @@
     "naslov": "Map",
     "meta_opis": "Map of users, home food producers and sponsors of the KOLO system.",
     "uvod": "Where you can find KOLO users, the people whose home-produced food is on the Marketplace and the companies whose vouchers you can take.",
-    "link_gazdinstva": "List of home food producers →"
+    "link_gazdinstva": "Home-produced food listings on the Marketplace →"
   },
   "gazdinstva": {
     "mapa_napomena": "You can see a home food producer's address only if they entered it themselves. You contact them through their listings on the Marketplace.",
@@ -110,8 +109,6 @@
   },
   "domaca_hrana": {
     "naslov": "Home-produced food",
-    "uvod": "Do you make food at home: cakes, preserves, cheese, honey, vegetables? For {broj} listings of home-produced food you get {iznos} POEN, once the Foundation reviews and approves them.",
-    "napredak": "Home-produced food listings: {n} of {broj}. On the listing, tick “Home-produced food, I make it myself”.",
     "na_pregledu": "Your listings are being reviewed by the Foundation.",
     "vraceno": "Not approved yet: {razlog} Complete the listings and they go for review again.",
     "ponisteno": "The approval has been cancelled. Reason: {razlog}",
@@ -125,16 +122,15 @@
     "sacuvaj": "Save",
     "prikazi_na_mapi": "Show me on the map",
     "sacuvano": "Saved. You are on the map.",
-    "meta_opis": "Who makes home-produced food in KOLO and how you get POEN for it.",
-    "gost_dugme": "Open an account",
-    "spisak_naslov": "Who makes home-produced food",
-    "spisak_prazno": "No approved producers yet.",
-    "mapa": "View on the map",
-    "gazdinstvo_tekst": "Do you have a farm entered in the register and want to give vouchers?",
-    "gazdinstvo_veza": "Enter it as a sponsor →",
-    "imas_oglase": "You already have food listings. If you make the food yourself, confirm it:",
-    "potvrdi_oglas": "I make it myself",
-    "potvrda_greska": "Not saved. Check your internet connection and try again."
+    "imas": "You have {n} of {broj} home-produced food listings. Add {jos} more and you get {iznos} POEN, once the Foundation reviews and approves them.",
+    "imas_sve": "You have {broj} home-produced food listings. Once the Foundation reviews and approves them, you get {iznos} POEN.",
+    "ne_racuna_se": "This listing does not count as home-produced food yet: add a description, a photo and a place.",
+    "sledeci_oglas": "Post the next listing",
+    "odobreno": "Your home-produced food listings are approved and carry the DOMAĆE label.",
+    "na_mapu": "Enter your place for the map →",
+    "mapa_naslov": "My place on the home-produced food map",
+    "prazno_naslov": "There are no listings with the DOMAĆE label yet",
+    "prazno_opis": "Do you make food at home? For {broj} listings of home-produced food you get {iznos} POEN, once the Foundation reviews and approves them."
   },
   "header": {
     "moj_profil": "My profile",
@@ -507,7 +503,7 @@
     "jos": "Show more",
     "veza_korisnici": "Search all users →",
     "veza_pijaca": "See the Marketplace →",
-    "veza_gazdinstva": "Home-produced food →",
+    "veza_gazdinstva": "Home-produced food listings →",
     "veza_firme": "Companies with vouchers →",
     "veza_vauceri": "All vouchers on the Marketplace →",
     "zapisano_ukupno": "Recorded by the Protocol in total",
@@ -1344,7 +1340,7 @@
     },
     "privatnost": {
       "naslov": "Privacy Policy of the KOLO Platform",
-      "ver": "5.4.2"
+      "ver": "5.4.3"
     },
     "statut": {
       "naslov": "Statute of the KOLO Foundation",
@@ -1356,7 +1352,7 @@
     },
     "radnjeObrade": {
       "naslov": "Records of Processing Activities of Personal Data",
-      "ver": "5.4.2"
+      "ver": "5.4.3"
     },
     "rizici": {
       "naslov": "Risk Acceptance Statement",
@@ -1368,7 +1364,7 @@
     },
     "pravilnik": {
       "naslov": "KOLO System Rulebooks",
-      "ver": "5.4.2",
+      "ver": "5.4.3",
       "sviPravilnici": "← All rulebooks",
       "pravilnici": "Rulebooks"
     },
@@ -1391,19 +1387,19 @@
     "meta_uslovi_title": "Terms of Use · KOLO",
     "meta_uslovi_desc": "Terms of Use of the KOLO Platform, version 5.4.2",
     "meta_privatnost_title": "Privacy Policy · KOLO",
-    "meta_privatnost_desc": "Privacy Policy of the KOLO Platform, version 5.4.2",
+    "meta_privatnost_desc": "Privacy Policy of the KOLO Platform, version 5.4.3",
     "meta_statut_title": "Statute of the KOLO Foundation · KOLO",
     "meta_statut_desc": "Statute of the KOLO Foundation, version 4.1",
     "meta_dpia_title": "DPIA · KOLO",
     "meta_dpia_desc": "Data Protection Impact Assessment, version 5.4.2",
     "meta_radnje_title": "Records of Processing Activities · KOLO",
-    "meta_radnje_desc": "Records of Processing Activities of Personal Data, version 5.4.2",
+    "meta_radnje_desc": "Records of Processing Activities of Personal Data, version 5.4.3",
     "meta_rizici_title": "Risk Acceptance Statement · KOLO",
     "meta_rizici_desc": "Risk acceptance statement for participation in the KOLO system, version 5.3.7",
     "meta_whitepaper_title": "Whitepaper · KOLO",
     "meta_whitepaper_desc": "KOLO Whitepaper, version 5.4.2",
     "meta_pravilnik_title": "Acts · KOLO",
-    "meta_pravilnik_desc": "Index of KOLO system rulebooks, version 5.4.2",
+    "meta_pravilnik_desc": "Index of KOLO system rulebooks, version 5.4.3",
     "rb": {
       "kolo-sistem": {
         "naziv": "Rulebook on the KOLO System",
@@ -2135,7 +2131,7 @@
     "cena_iznos_hint": "You set the amount. Many start from the price in dinars.",
     "cena_po_dogovoru": "Negotiable",
     "kategorija_label": "Category *",
-    "domaca_hrana_kucica": "Home-produced food, I make it myself",
+    "domaca_hrana_kucica": "Home-produced food. I make it myself and I am responsible for it.",
     "domaca_hrana_doprinos": "For {broj} listings like this you get {iznos} POEN, once the Foundation reviews and approves them.",
     "kategorija_izaberi": "Choose a category",
     "dodaj_mesto": "Add another place",
@@ -3308,8 +3304,10 @@
     "pozivnica_podsetnik_tekst": "If you know each other, bring them into the Kolo. If not, press “I don't know them”.",
     "gazdinstvo_prijava_ukinuta_naslov": "Farm registration is no longer needed",
     "gazdinstvo_prijava_ukinuta_tekst": "For home-produced food, three listings on which you tick that you make it yourself are enough. A farm entered in the register can be entered as a sponsor and give vouchers. The POEN you have received remain.",
-    "domaca_hrana_poziv_naslov": "For three home-produced food listings you get {iznos} POEN",
-    "domaca_hrana_poziv_tekst": "From today, food listings are counted separately. If you make the food yourself, confirm it on the listing you already have and add more, up to three. Once the Foundation reviews and approves them, you get {iznos} POEN. If you are not in the Kolo yet, they are recorded when you join."
+    "domaca_hrana_obelezena_naslov": "You have {n} of {broj} home-produced food listings",
+    "domaca_hrana_obelezena_tekst": "Add {jos} more and you get {iznos} POEN, once the Foundation reviews and approves them. If you are not in the Kolo yet, they are recorded when you join. The mark was set by the Foundation: if you do not make the food yourself, remove it when editing the listing.",
+    "domaca_hrana_obelezena_sve_naslov": "You have {broj} home-produced food listings",
+    "domaca_hrana_obelezena_sve_tekst": "Once the Foundation reviews and approves them, you get {iznos} POEN. If you are not in the Kolo yet, they are recorded when you join. The mark was set by the Foundation: if you do not make the food yourself, remove it when editing the listing."
   },
   "transakcije": {
     "verifikacija": "Confirmation of member {pseudonim}",

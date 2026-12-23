@@ -16,7 +16,6 @@
     "grupa_poverenje": "Dôvera",
     "nabavke": "Obstarávanie",
     "zadruge": "Družstvá",
-    "gazdinstva": "Domáce potraviny",
     "mapa": "Mapa",
     "firme": "Firmy",
     "vauceri": "Poukážky",
@@ -87,7 +86,7 @@
     "naslov": "Mapa",
     "meta_opis": "Mapa používateľov, výrobcov domácich potravín a patrónov systému KOLO.",
     "uvod": "Kde sú používatelia systému KOLO, ľudia, ktorých domáce potraviny nájdeš na Pijaci, a firmy, ktorých poukážky si môžeš vziať.",
-    "link_gazdinstva": "Zoznam výrobcov domácich potravín →"
+    "link_gazdinstva": "Inzeráty domácich potravín na Pijaci →"
   },
   "gazdinstva": {
     "mapa_napomena": "Adresu výrobcu domácich potravín vidíš, iba ak ju sám zapísal. Ozveš sa mu cez inzeráty na Pijaci.",
@@ -110,8 +109,6 @@
   },
   "domaca_hrana": {
     "naslov": "Domáce potraviny",
-    "uvod": "Vyrábaš doma potraviny: koláče, zaváraniny, syr, med, zeleninu? Za {broj} inzeráty domácich potravín dostaneš {iznos} POENOV, keď ich Fondácia posúdi a schváli.",
-    "napredak": "Inzeráty domácich potravín: {n} z {broj}. Na inzeráte označ „Domáce potraviny, sám ich vyrábam“.",
     "na_pregledu": "Tvoje inzeráty práve posudzuje Fondácia.",
     "vraceno": "Ešte nie je schválené: {razlog} Doplň inzeráty a znova pôjdu na posúdenie.",
     "ponisteno": "Schválenie bolo zrušené. Dôvod: {razlog}",
@@ -125,16 +122,15 @@
     "sacuvaj": "Uložiť",
     "prikazi_na_mapi": "Zobraziť ma na mape",
     "sacuvano": "Uložené. Si na mape.",
-    "meta_opis": "Kto v KOLE vyrába domáce potraviny a ako sa za ne dostávajú POENY.",
-    "gost_dugme": "Otvoriť účet",
-    "spisak_naslov": "Kto vyrába domáce potraviny",
-    "spisak_prazno": "Zatiaľ niet schválených výrobcov.",
-    "mapa": "Pozrieť na mape",
-    "gazdinstvo_tekst": "Máš usadlosť zapísanú v registri a chceš dávať poukážky?",
-    "gazdinstvo_veza": "Zapíš ju ako patróna →",
-    "imas_oglase": "Už máš inzeráty potravín. Ak ich sám vyrábaš, potvrď:",
-    "potvrdi_oglas": "Sám ich vyrábam",
-    "potvrda_greska": "Neuložilo sa. Skontroluj internet a skús znova."
+    "imas": "Máš {n} z {broj} inzerátov domácich potravín. Pridaj ešte {jos} a dostaneš {iznos} POENOV, keď ich Fondácia posúdi a schváli.",
+    "imas_sve": "Máš {broj} inzeráty domácich potravín. Keď ich Fondácia posúdi a schváli, dostaneš {iznos} POENOV.",
+    "ne_racuna_se": "Tento inzerát sa ešte nepočíta medzi domáce potraviny: pridaj opis, fotografiu a obec.",
+    "sledeci_oglas": "Pridať ďalší inzerát",
+    "odobreno": "Tvoje inzeráty domácich potravín sú schválené a nesú označenie DOMAĆE.",
+    "na_mapu": "Zapísať obec na mapu →",
+    "mapa_naslov": "Moje miesto na mape domácich potravín",
+    "prazno_naslov": "Zatiaľ niet inzerátov s označením DOMAĆE",
+    "prazno_opis": "Vyrábaš doma potraviny? Za {broj} inzeráty domácich potravín dostaneš {iznos} POENOV, keď ich Fondácia posúdi a schváli."
   },
   "header": {
     "moj_profil": "Môj profil",
@@ -507,7 +503,7 @@
     "jos": "Zobraziť viac",
     "veza_korisnici": "Hľadať medzi všetkými používateľmi →",
     "veza_pijaca": "Pozrieť Pijacu →",
-    "veza_gazdinstva": "Domáce potraviny →",
+    "veza_gazdinstva": "Inzeráty domácich potravín →",
     "veza_firme": "Firmy s poukážkami →",
     "veza_vauceri": "Všetky poukážky na Pijaci →",
     "zapisano_ukupno": "Protokol spolu zapísal",
@@ -1344,7 +1340,7 @@
     },
     "privatnost": {
       "naslov": "Zásady ochrany súkromia platformy KOLO",
-      "ver": "5.4.2"
+      "ver": "5.4.3"
     },
     "statut": {
       "naslov": "Štatút KOLO Fondácie",
@@ -1356,7 +1352,7 @@
     },
     "radnjeObrade": {
       "naslov": "Záznamy o spracovateľských činnostiach osobných údajov",
-      "ver": "5.4.2"
+      "ver": "5.4.3"
     },
     "rizici": {
       "naslov": "Vyhlásenie o prijatí rizík",
@@ -1368,7 +1364,7 @@
     },
     "pravilnik": {
       "naslov": "Poriadky systému KOLO",
-      "ver": "5.4.2",
+      "ver": "5.4.3",
       "sviPravilnici": "← Všetky poriadky",
       "pravilnici": "Poriadky"
     },
@@ -1391,19 +1387,19 @@
     "meta_uslovi_title": "Podmienky používania · KOLO",
     "meta_uslovi_desc": "Podmienky používania platformy KOLO, verzia 5.4.2",
     "meta_privatnost_title": "Zásady ochrany súkromia · KOLO",
-    "meta_privatnost_desc": "Zásady ochrany súkromia platformy KOLO, verzia 5.4.2",
+    "meta_privatnost_desc": "Zásady ochrany súkromia platformy KOLO, verzia 5.4.3",
     "meta_statut_title": "Štatút KOLO Fondácie · KOLO",
     "meta_statut_desc": "Štatút KOLO Fondácie, verzia 4.1",
     "meta_dpia_title": "DPIA · KOLO",
     "meta_dpia_desc": "Posúdenie vplyvu na ochranu osobných údajov, verzia 5.4.2",
     "meta_radnje_title": "Záznamy o spracovateľských činnostiach · KOLO",
-    "meta_radnje_desc": "Záznamy o spracovateľských činnostiach osobných údajov, verzia 5.4.2",
+    "meta_radnje_desc": "Záznamy o spracovateľských činnostiach osobných údajov, verzia 5.4.3",
     "meta_rizici_title": "Vyhlásenie o prijatí rizík · KOLO",
     "meta_rizici_desc": "Vyhlásenie o prijatí rizík účasti v systéme KOLO, verzia 5.3.7",
     "meta_whitepaper_title": "Whitepaper · KOLO",
     "meta_whitepaper_desc": "KOLO Whitepaper, verzia 5.4.2",
     "meta_pravilnik_title": "Akty · KOLO",
-    "meta_pravilnik_desc": "Register poriadkov systému KOLO, verzia 5.4.2",
+    "meta_pravilnik_desc": "Register poriadkov systému KOLO, verzia 5.4.3",
     "rb": {
       "kolo-sistem": {
         "naziv": "Poriadok systému KOLO",
@@ -2135,7 +2131,7 @@
     "cena_iznos_hint": "Sumu určuješ ty. Mnohí vychádzajú z ceny v dinároch.",
     "cena_po_dogovoru": "Dohodou",
     "kategorija_label": "Kategória *",
-    "domaca_hrana_kucica": "Domáce potraviny, sám ich vyrábam",
+    "domaca_hrana_kucica": "Domáce potraviny. Sám ich vyrábam a zodpovedám za ne.",
     "domaca_hrana_doprinos": "Za {broj} takéto inzeráty dostaneš {iznos} POENOV, keď ich Fondácia posúdi a schváli.",
     "kategorija_izaberi": "Vyber kategóriu",
     "dodaj_mesto": "Pridať ďalšie miesto",
@@ -3308,8 +3304,10 @@
     "pozivnica_podsetnik_tekst": "Ak sa poznáte, uveď ho do Kola. Ak nie, stlač „Nepoznám“.",
     "gazdinstvo_prijava_ukinuta_naslov": "Prihláška usadlosti už nie je potrebná",
     "gazdinstvo_prijava_ukinuta_tekst": "Na domáce potraviny stačia tri inzeráty, na ktorých označíš, že ich sám vyrábaš. Usadlosť zapísanú v registri môžeš zapísať ako patróna a dávať poukážky. POENY, ktoré si dostal, zostávajú.",
-    "domaca_hrana_poziv_naslov": "Za tri inzeráty domácich potravín dostaneš {iznos} POENOV",
-    "domaca_hrana_poziv_tekst": "Inzeráty potravín sa odo dneška počítajú osobitne. Ak potraviny sám vyrábaš, potvrď to na inzeráte, ktorý už máš, a pridaj ďalšie do troch. Keď ich Fondácia posúdi a schváli, dostaneš {iznos} POENOV. Ak ešte nie si v Kole, zapíšu sa ti, keď vstúpiš."
+    "domaca_hrana_obelezena_naslov": "Máš {n} z {broj} inzerátov domácich potravín",
+    "domaca_hrana_obelezena_tekst": "Pridaj ešte {jos} a dostaneš {iznos} POENOV, keď ich Fondácia posúdi a schváli. Ak ešte nie si v Kole, zapíšu sa ti, keď vstúpiš. Označenie pridala Fondácia: ak potraviny sám nevyrábaš, odstráň ho pri úprave inzerátu.",
+    "domaca_hrana_obelezena_sve_naslov": "Máš {broj} inzeráty domácich potravín",
+    "domaca_hrana_obelezena_sve_tekst": "Keď ich Fondácia posúdi a schváli, dostaneš {iznos} POENOV. Ak ešte nie si v Kole, zapíšu sa ti, keď vstúpiš. Označenie pridala Fondácia: ak potraviny sám nevyrábaš, odstráň ho pri úprave inzerátu."
   },
   "transakcije": {
     "verifikacija": "Potvrdenie člena {pseudonim}",

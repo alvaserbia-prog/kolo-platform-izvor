@@ -60,82 +60,98 @@ export async function oglasiDomaceHrane(userId: string) {
   return oglasi.filter(racunaSeUTri);
 }
 
-/** Zatečeni oglasi hrane na kojima oglašivač još nije rekao da li je sam proizvodi. */
+/** Aktivne ponude hrane bez oznake „sam proizvodim”. */
 const NEOZNACEN_OGLAS_HRANE = {
   tip: "PONUDA", category: KATEGORIJA_HRANE, status: "ACTIVE", uklonjenAt: null, domacaHranaAt: null,
 } satisfies Prisma.MarketplaceListingWhereInput;
 
-export async function neoznaceniOglasiHrane(userId: string) {
-  return prisma.marketplaceListing.findMany({
-    where: { sellerId: userId, ...NEOZNACEN_OGLAS_HRANE },
-    orderBy: { createdAt: "asc" },
-    select: { id: true, title: true },
-  });
-}
+const AKCIJA_OBELEZENO = "DOMACA_HRANA_OBELEZENA";
 
 /**
- * Oglašivač na već objavljenom oglasu izjavljuje da hranu sam proizvodi (isto što i kućica u
- * obrascu). 🔴 Izjavu daje samo on: nijedna admin radnja ne upisuje `domacaHranaAt`.
+ * Oglasi hrane bez oznake, po oglašivaču, za Admin → Domaća hrana. Izostaju ljudi koji već imaju
+ * odluku ili su na pregledu, oni čijoj državi domaća hrana nije otvorena, i oglasi koje je Fondacija
+ * već jednom označila: oglašivač je tada oznaku skinuo, a njegova reč je poslednja.
  */
-export async function potvrdiDomacuHranu(userId: string, oglasId: string) {
-  const r = await prisma.marketplaceListing.updateMany({
-    where: { id: oglasId, sellerId: userId, ...NEOZNACEN_OGLAS_HRANE },
-    data: { domacaHranaAt: new Date() },
-  });
-  if (r.count !== 1) throw new DomacaHranaGreska("Oglas je u međuvremenu promenjen. Osveži stranicu.", 409);
-  await probajPoslatiNaPregled(userId);
-}
-
-const TIP_POZIVA = "DOMACA_HRANA_POZIV";
-
-/**
- * Ljudi sa oglasom hrane koji nisu ni na pregledu ni odobreni — kome Fondacija može da javi za
- * doprinos. Ko živi u državi kojoj domaća hrana nije otvorena ne ulazi u spisak.
- */
-export async function oglasivaciHrane() {
+export async function oglasiHraneBezOznake() {
   const oglasi = await prisma.marketplaceListing.findMany({
     where: { ...NEOZNACEN_OGLAS_HRANE, seller: { status: "ACTIVE", deaktiviranAt: null, proizvodjacHrane: null } },
     orderBy: { createdAt: "asc" },
     select: { id: true, title: true, seller: { select: { id: true, pseudonim: true, location: true } } },
   });
+  const vec = new Set(
+    (await prisma.auditLog.findMany({
+      where: { akcija: AKCIJA_OBELEZENO, targetId: { in: oglasi.map((o) => o.id) } }, select: { targetId: true },
+    })).map((a) => a.targetId),
+  );
   const ljudi = new Map<string, { korisnik: { id: string; pseudonim: string }; oglasi: { id: string; title: string }[] }>();
   for (const o of oglasi) {
-    if (!deoOtvorenZaMesto("GAZDINSTVA", o.seller.location)) continue;
+    if (vec.has(o.id) || !deoOtvorenZaMesto("GAZDINSTVA", o.seller.location)) continue;
     const c = ljudi.get(o.seller.id) ?? { korisnik: { id: o.seller.id, pseudonim: o.seller.pseudonim }, oglasi: [] };
     c.oglasi.push({ id: o.id, title: o.title });
     ljudi.set(o.seller.id, c);
   }
-  const pozvani = await prisma.notifikacija.findMany({
-    where: { tip: TIP_POZIVA, userId: { in: [...ljudi.keys()] } }, select: { userId: true },
-  });
-  const javljeno = new Set(pozvani.map((p) => p.userId));
-  return [...ljudi.values()].map((c) => ({ ...c, javljeno: javljeno.has(c.korisnik.id) }));
+  return [...ljudi.values()];
 }
 
-/** Javlja izabranima za tri oglasa domaće hrane; istom licu samo jednom. Vraća broj poslatih. */
-export async function posaljiPozivDomaceHrane(adminId: string, izabrani: unknown): Promise<number> {
+/**
+ * Fondacija označava zatečene oglase hrane kao domaću hranu (Pravilnik o domaćoj hrani čl. 3 st. 4;
+ * odluka vlasnika 23.12.2026). 🔴 Oglašivač se uvek obaveštava i oznaku sam skida u izmeni oglasa.
+ * Vraća broj označenih oglasa.
+ */
+export async function obeleziDomacuHranu(adminId: string, izabrani: unknown): Promise<number> {
   const ids = new Set(Array.isArray(izabrani) ? izabrani.filter((x): x is string => typeof x === "string") : []);
-  const primaoci = (await oglasivaciHrane()).filter((c) => ids.has(c.korisnik.id) && !c.javljeno);
-  if (primaoci.length === 0) throw new DomacaHranaGreska("Izaberi bar jednu osobu kojoj poruka još nije poslata.");
-  const iznos = IZNOS_DOMACA_HRANA.toLocaleString("sr-RS");
-  let poslato = 0;
-  for (const { korisnik } of primaoci) {
-    try {
-      await obavesti(korisnik.id, {
-        tip: TIP_POZIVA, kljuc: "notifikacije.domaca_hrana_poziv", parametri: { iznos },
-        naslov: `Za tri oglasa domaće hrane dobijaš ${iznos} POENA`,
-        tekst:
-          "Oglasi hrane se od danas računaju posebno. Ako hranu sam proizvodiš, potvrdi to na oglasu koji već imaš " +
-          `i dodaj ostale do tri. Kad ih Fondacija pregleda i odobri, dobijaš ${iznos} POENA. Ako još nisi u Kolu, upisuju ti se kad uđeš.`,
-        link: "/domaca-hrana",
+  let ukupno = 0;
+  for (const { korisnik, oglasi } of await oglasiHraneBezOznake()) {
+    let novih = 0;
+    for (const o of oglasi) {
+      if (!ids.has(o.id)) continue;
+      const r = await prisma.marketplaceListing.updateMany({
+        where: { id: o.id, ...NEOZNACEN_OGLAS_HRANE }, data: { domacaHranaAt: new Date() },
       });
-      poslato++;
-    } catch (e) {
-      console.error("[domaca-hrana] poziv nije poslat", { userId: korisnik.id, e });
+      if (r.count !== 1) continue;
+      novih++;
+      await logAdminAkcija(adminId, AKCIJA_OBELEZENO, o.id, korisnik.pseudonim);
     }
+    if (novih === 0) continue;
+    ukupno += novih;
+    await javiObelezeno(korisnik.id).catch((e) => console.error("[domaca-hrana] javljanje", e));
+    await probajPoslatiNaPregled(korisnik.id);
   }
-  await logAdminAkcija(adminId, "DOMACA_HRANA_POZIV_POSLAT", undefined, `${poslato} od ${primaoci.length}`);
-  return poslato;
+  if (ukupno === 0) throw new DomacaHranaGreska("Izaberi bar jedan oglas.");
+  return ukupno;
+}
+
+async function javiObelezeno(userId: string) {
+  const n = (await oglasiDomaceHrane(userId)).length;
+  const sve = n >= MIN_OGLASA_DOMACE_HRANE;
+  const iznos = IZNOS_DOMACA_HRANA.toLocaleString("sr-RS");
+  const broj = String(MIN_OGLASA_DOMACE_HRANE);
+  const jos = String(MIN_OGLASA_DOMACE_HRANE - n);
+  await obavesti(userId, {
+    tip: AKCIJA_OBELEZENO,
+    kljuc: sve ? "notifikacije.domaca_hrana_obelezena_sve" : "notifikacije.domaca_hrana_obelezena",
+    parametri: sve ? { iznos, broj } : { iznos, broj, jos, n: String(n) },
+    naslov: sve ? `Imaš ${broj} oglasa domaće hrane` : `Imaš ${n} od ${broj} oglasa domaće hrane`,
+    tekst:
+      (sve
+        ? `Kad ih Fondacija pregleda i odobri, dobijaš ${iznos} POENA.`
+        : `Dodaj još ${jos} i dobijaš ${iznos} POENA, kad ih Fondacija pregleda i odobri.`) +
+      " Ako još nisi u Kolu, upisuju ti se kad uđeš. Oznaku je stavila Fondacija: ako hranu ne proizvodiš sam, skini je u izmeni oglasa.",
+    link: "/profil/oglasi",
+  });
+}
+
+/** Dokle je lice stiglo sa domaćom hranom; `null` kad nema nijednog takvog oglasa ni odluke. */
+export async function stanjeDomaceHrane(userId: string) {
+  const [p, oglasi] = await Promise.all([
+    prisma.proizvodjacHrane.findUnique({
+      where: { userId },
+      select: { status: true, razlog: true, mesto: true, adresa: true, lat: true, lng: true },
+    }),
+    oglasiDomaceHrane(userId),
+  ]);
+  if (!p && oglasi.length === 0) return null;
+  return { ...p, status: p?.status ?? null, n: oglasi.length };
 }
 
 /**
@@ -242,7 +258,7 @@ export async function odobriProizvodjaca(adminId: string, id: string) {
     tekst:
       (zabelezeno ? "Upisuju se u tvoj zapis kad si u Kolu. " : "") +
       "Oglasi od sada nose oznaku DOMAĆE. Upiši mesto, a ako želiš i adresu, da te ljudi nađu na mapi.",
-    link: "/domaca-hrana",
+    link: "/profil#domaca-hrana",
   }).catch((e) => console.error("[domaca-hrana] javljanje", e));
   await probajEvidentiratiDomacuHranu(p.userId);
 }
@@ -262,7 +278,7 @@ export async function vratiProizvodjaca(adminId: string, id: string, razlogUnos:
     tip: "DOMACA_HRANA_VRACENA", kljuc: "notifikacije.domaca_hrana_vracena", parametri: { razlog },
     naslov: "Oglasi domaće hrane čekaju dopunu",
     tekst: `Doprinos za domaću hranu još nije odobren: ${razlog} Oglasi ostaju na Pijaci. Kad ih dopuniš, ponovo stižu na pregled.`,
-    link: "/domaca-hrana",
+    link: "/profil/oglasi",
   }).catch((e) => console.error("[domaca-hrana] javljanje", e));
 }
 

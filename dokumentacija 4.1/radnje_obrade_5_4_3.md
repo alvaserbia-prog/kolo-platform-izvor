@@ -249,8 +249,8 @@ Radnja je prestala; broj se ne dodeljuje drugoj radnji.
 
 | **Svrha obrade** | Utvrđivanje uslova za doprinos za domaću hranu, oznaka DOMAĆE i prikaz proizvođača na mapi i na spisku (Pravilnik o domaćoj hrani). |
 | --- | --- |
-| **Kategorije lica** | Korisnici koji na oglasu označe da hranu sami proizvode. |
-| **Kategorije podataka** | Oznaka na oglasu i trenutak kada je data; odluka Fondacije o oglasima (odobrenje, vraćanje, poništenje), razlog, trenutak i lice koje je odlučilo; posle odobrenja mesto i, po izboru korisnika, adresa i tačka na mapi. Za gazdinstva prijavljena po ranijem pravilniku: naziv, opis, broj iz registra, izjave i veza naloga sa gazdinstvom. |
+| **Kategorije lica** | Korisnici koji na oglasu označe da hranu sami proizvode, odnosno čiji je oglas hrane označila Fondacija. |
+| **Kategorije podataka** | Oznaka na oglasu, trenutak kada je stavljena i podatak da li ju je stavila Fondacija; odluka Fondacije o oglasima (odobrenje, vraćanje, poništenje), razlog, trenutak i lice koje je odlučilo; posle odobrenja mesto i, po izboru korisnika, adresa i tačka na mapi. Za gazdinstva prijavljena po ranijem pravilniku: naziv, opis, broj iz registra, izjave i veza naloga sa gazdinstvom. |
 | **Pravni osnov** | Izvršenje ugovora (član 12 stav 1 tačka 2 ZZPL-a). |
 | **Primaoci / obrađivači** | Infrastruktura. Pseudonim, mesto, veza ka oglasima i adresa, ako ju je korisnik upisao, javni su svima; odluke i razloge vide korisnik i administratorski tim. Mapa koristi javne kartografske podloge, kojima se lokacija ne dostavlja kao podatak vezan za korisnika; pretraga adrese ide iz pretraživača korisnika servisu OpenStreetMap Foundation (Nominatim, Ujedinjeno Kraljevstvo). |
 | **Prenos u treću zemlju** | Samo po zajedničkim odredbama; upit za pretragu adrese korisnik šalje sam, iz svog pretraživača. |

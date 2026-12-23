@@ -364,9 +364,9 @@
 
 ### 25. cikk — Házi élelmiszer és térkép
 
-(1) Amikor a hirdetésen megjelöli, hogy az élelmiszert Ön maga állítja elő, és három ilyen hirdetése van, azok az Alapítványhoz kerülnek átvizsgálásra (a házi élelmiszerről szóló szabályzat).
+(1) Amikor a hirdetésen megjelöli, hogy az élelmiszert Ön maga állítja elő, vagy élelmiszer-hirdetését az Alapítvány jelöli meg így, és Ön a megjelölést nem távolítja el, és három ilyen hirdetése van, azok az Alapítványhoz kerülnek átvizsgálásra (a házi élelmiszerről szóló szabályzat).
 
-(2) Kezeljük: a hirdetésen tett megjelölést és annak időpontját, az Alapítvány hirdetésekről hozott döntését és annak okát, ha azokat visszaküldi vagy a jóváhagyást érvényteleníti, a hozzájárulásra vonatkozó adatot, valamint a jóváhagyás után a helységet és, ha beírja, a címet a térképen lévő ponttal.
+(2) Kezeljük: a hirdetésen tett megjelölést, annak időpontját és azt az adatot, hogy azt az Alapítvány tette-e, az Alapítvány hirdetésekről hozott döntését és annak okát, ha azokat visszaküldi vagy a jóváhagyást érvényteleníti, a hozzájárulásra vonatkozó adatot, valamint a jóváhagyás után a helységet és, ha beírja, a címet a térképen lévő ponttal.
 
 (3) A térképen és a házi élelmiszer termelőinek jegyzékében minden látogató számára, ideértve a be nem jelentkezett személyeket is, megjelenik az Ön álneve, helysége és a hirdetéseire mutató hivatkozás, a cím pedig csak akkor, ha Ön maga beírta. Cím nélkül a pont a helység központjában áll. A címet bármikor módosíthatja vagy törölheti.
 

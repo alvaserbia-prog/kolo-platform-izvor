@@ -19,8 +19,7 @@ export async function generateMetadata(): Promise<Metadata> {
 /**
  * Mapa — jedna mapa proizvođača domaće hrane i pokrovitelja (Pravilnik čl. 39;
  * donacije čl. 26 st. 2), sa sopstvenim mestom u meniju odmah ispod Pijace i
- * Vaučera (odluka vlasnika 20.10.2026). Spisak proizvođača je na
- * `/domaca-hrana`, koja mapu ne ponavlja.
+ * Vaučera (odluka vlasnika 20.10.2026). Ponuda domaće hrane je na Pijaci, uz filter DOMAĆE.
  */
 export default async function MapaPage({ searchParams }: { searchParams: Promise<{ prikaz?: string }> }) {
   const session = await sesija();
@@ -62,7 +61,7 @@ export default async function MapaPage({ searchParams }: { searchParams: Promise
       />
       <p className="text-xs text-kolo-muted">{tg("mapa_napomena")}</p>
       <p className="text-sm">
-        <Link href="/domaca-hrana" className="font-medium text-kolo-green-700 hover:underline">
+        <Link href="/pijaca?domace=1" className="font-medium text-kolo-green-700 hover:underline">
           {t("link_gazdinstva")}
         </Link>
       </p>

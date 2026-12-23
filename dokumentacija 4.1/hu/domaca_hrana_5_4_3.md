@@ -28,6 +28,8 @@
 
 (3) A hirdetések azonnal közzétételre kerülnek, és az átvizsgálás ideje alatt közzétéve maradnak.
 
+(4) Az (1) bekezdés szerinti megjelölés nélkül közzétett élelmiszer-hirdetést az Alapítvány maga is megjelölheti, és erről haladéktalanul értesíti a felhasználót. A felhasználó a megjelölést bármikor eltávolíthatja; amíg nem távolítja el, az az (1) bekezdés szerinti nyilatkozatának számít.
+
 ### 4. cikk — Átvizsgálás
 
 (1) Az Alapítvány ellenőrzi, hogy a hirdetések megfelelnek-e a tartalmi minimumnak, és valós ajánlatot képeznek-e olyan élelmiszerre, amelyet a felhasználó maga állít elő. Azt, hogy a felhasználó megfelel-e a kínált jószágra vonatkozó jogszabályoknak, az Alapítvány nem vizsgálja.

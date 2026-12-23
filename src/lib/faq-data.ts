@@ -316,8 +316,8 @@ Svi pokrovitelji su javno prikazani na strani „Pokrovitelji“. Poreze i knji�
         pitanje: `Kako KOLO podržava domaću hranu?`,
         odgovor: `Najvažnije što se u zajednici razmenjuje je hrana. Svaki kilogram krompira, litar mleka ili tegla meda uzeti od domaćeg proizvođača ostaju među nama, zajedno sa radom koji je u njih uložen i poverenjem između onoga ko proizvodi i onoga ko jede.
 
-Zato onaj ko sam proizvodi hranu i nudi je na Pijaci dobija POENE, njegovi oglasi nose oznaku DOMAĆE, a ljudi ga nalaze na mapi i na spisku proizvođača.`,
-        link: { href: "/domaca-hrana", label: "Domaća hrana" },
+Zato onaj ko sam proizvodi hranu i nudi je na Pijaci dobija POENE, njegovi oglasi nose oznaku DOMAĆE, a ljudi ga nalaze na Pijaci i na mapi.`,
+        link: { href: "/pijaca?domace=1", label: "Domaća hrana" },
       },
       {
         id: 104,
@@ -327,7 +327,7 @@ Zato onaj ko sam proizvodi hranu i nudi je na Pijaci dobija POENE, njegovi oglas
       {
         id: 105,
         pitanje: `Šta treba da uradim i koliko košta?`,
-        odgovor: `Postaviš tri oglasa hrane i na svakom označiš „Domaća hrana, sam je proizvodim“. Prijave nema i ništa ne plaćaš.
+        odgovor: `Postaviš tri oglasa hrane i na svakom označiš „Domaća hrana. Sam je proizvodim i odgovaram za nju.“. Prijave nema i ništa ne plaćaš.
 
 Kad postaviš treći oglas, sva tri stižu Fondaciji na pregled. Oglasi su za to vreme objavljeni. Ako nešto nedostaje, dobijaš poruku šta da dopuniš, a kad dopuniš, oglasi ponovo stižu na pregled.`,
       },
@@ -356,7 +356,7 @@ Iznos u oglasu određuje onaj ko oglas postavlja.`,
       {
         id: 109,
         pitanje: `Da li se na mapi vidi moja adresa?`,
-        odgovor: `Samo ako je sam upišeš. Kad Fondacija odobri oglase, upisuješ mesto i na mapi stojiš u središtu tog mesta, pod svojim nadimkom. Ako hoćeš da te ljudi lakše nađu, upiši i adresu; možeš da je obrišeš kad god hoćeš.`,
+        odgovor: `Samo ako je sam upišeš. Kad Fondacija odobri oglase, u svom profilu upisuješ mesto i na mapi stojiš u središtu tog mesta, pod svojim nadimkom. Ako hoćeš da te ljudi lakše nađu, upiši i adresu; možeš da je obrišeš kad god hoćeš.`,
       },
       {
         id: 110,

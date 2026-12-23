@@ -16,7 +16,6 @@
     "grupa_poverenje": "Poverenje",
     "nabavke": "Nabavke",
     "zadruge": "Zadruge",
-    "gazdinstva": "Domaća hrana",
     "mapa": "Mapa",
     "firme": "Firme",
     "vauceri": "Vaučeri",
@@ -87,7 +86,7 @@
     "naslov": "Mapa",
     "meta_opis": "Mapa korisnika, proizvođača domaće hrane i pokrovitelja KOLO sistema.",
     "uvod": "Gde su korisnici KOLO sistema, ljudi čiju domaću hranu nađeš na Pijaci i firme čije vaučere možeš da uzmeš.",
-    "link_gazdinstva": "Spisak proizvođača domaće hrane →"
+    "link_gazdinstva": "Oglasi domaće hrane na Pijaci →"
   },
   "gazdinstva": {
     "mapa_napomena": "Adresu proizvođača domaće hrane vidiš samo ako ju je sam upisao. Javljaš mu se preko oglasa na Pijaci.",
@@ -110,8 +109,6 @@
   },
   "domaca_hrana": {
     "naslov": "Domaća hrana",
-    "uvod": "Praviš hranu kod kuće: kolače, zimnicu, sir, med, povrće? Za {broj} oglasa domaće hrane dobijaš {iznos} POENA, kad ih Fondacija pregleda i odobri.",
-    "napredak": "Oglasa domaće hrane: {n} od {broj}. Na oglasu označi „Domaća hrana, sam je proizvodim“.",
     "na_pregledu": "Tvoji oglasi su kod Fondacije na pregledu.",
     "vraceno": "Još nije odobreno: {razlog} Dopuni oglase i ponovo stižu na pregled.",
     "ponisteno": "Odobrenje je poništeno. Razlog: {razlog}",
@@ -125,16 +122,15 @@
     "sacuvaj": "Sačuvaj",
     "prikazi_na_mapi": "Prikaži me na mapi",
     "sacuvano": "Sačuvano. Na mapi si.",
-    "meta_opis": "Ko u KOLU pravi domaću hranu i kako se za nju dobijaju POENI.",
-    "gost_dugme": "Otvori nalog",
-    "spisak_naslov": "Ko pravi domaću hranu",
-    "spisak_prazno": "Još nema odobrenih proizvođača.",
-    "mapa": "Pogledaj na mapi",
-    "gazdinstvo_tekst": "Imaš gazdinstvo upisano u registar i hoćeš da daješ vaučere?",
-    "gazdinstvo_veza": "Upiši ga kao pokrovitelja →",
-    "imas_oglase": "Već imaš oglase hrane. Ako je sam proizvodiš, potvrdi:",
-    "potvrdi_oglas": "Sam je proizvodim",
-    "potvrda_greska": "Nije sačuvano. Proveri internet i pokušaj ponovo."
+    "imas": "Imaš {n} od {broj} oglasa domaće hrane. Dodaj još {jos} i dobijaš {iznos} POENA, kad ih Fondacija pregleda i odobri.",
+    "imas_sve": "Imaš {broj} oglasa domaće hrane. Kad ih Fondacija pregleda i odobri, dobijaš {iznos} POENA.",
+    "ne_racuna_se": "Ovaj oglas se još ne računa u domaću hranu: dodaj mu opis, fotografiju i mesto.",
+    "sledeci_oglas": "Postavi sledeći oglas",
+    "odobreno": "Tvoji oglasi domaće hrane su odobreni i nose oznaku DOMAĆE.",
+    "na_mapu": "Upiši mesto za mapu →",
+    "mapa_naslov": "Moje mesto na mapi domaće hrane",
+    "prazno_naslov": "Još nema oglasa sa oznakom DOMAĆE",
+    "prazno_opis": "Praviš hranu kod kuće? Za {broj} oglasa domaće hrane dobijaš {iznos} POENA, kad ih Fondacija pregleda i odobri."
   },
   "header": {
     "moj_profil": "Moj profil",
@@ -507,7 +503,7 @@
     "jos": "Prikaži još",
     "veza_korisnici": "Pretraži sve korisnike →",
     "veza_pijaca": "Pogledaj Pijacu →",
-    "veza_gazdinstva": "Domaća hrana →",
+    "veza_gazdinstva": "Oglasi domaće hrane →",
     "veza_firme": "Firme sa vaučerima →",
     "veza_vauceri": "Svi vaučeri na Pijaci →",
     "zapisano_ukupno": "Protokol je ukupno zapisao",
@@ -1344,7 +1340,7 @@
     },
     "privatnost": {
       "naslov": "Politika privatnosti KOLO platforme",
-      "ver": "5.4.2"
+      "ver": "5.4.3"
     },
     "statut": {
       "naslov": "Statut KOLO Fondacije",
@@ -1356,7 +1352,7 @@
     },
     "radnjeObrade": {
       "naslov": "Registar radnji obrade podataka o ličnosti",
-      "ver": "5.4.2"
+      "ver": "5.4.3"
     },
     "rizici": {
       "naslov": "Izjava o prihvatanju rizika",
@@ -1368,7 +1364,7 @@
     },
     "pravilnik": {
       "naslov": "Pravilnici KOLO sistema",
-      "ver": "5.4.2",
+      "ver": "5.4.3",
       "sviPravilnici": "← Svi pravilnici",
       "pravilnici": "Pravilnici"
     },
@@ -1391,19 +1387,19 @@
     "meta_uslovi_title": "Uslovi korišćenja · KOLO",
     "meta_uslovi_desc": "Uslovi korišćenja KOLO platforme, verzija 5.4.2",
     "meta_privatnost_title": "Politika privatnosti · KOLO",
-    "meta_privatnost_desc": "Politika privatnosti KOLO platforme, verzija 5.4.2",
+    "meta_privatnost_desc": "Politika privatnosti KOLO platforme, verzija 5.4.3",
     "meta_statut_title": "Statut KOLO Fondacije · KOLO",
     "meta_statut_desc": "Statut KOLO Fondacije, verzija 4.1",
     "meta_dpia_title": "DPIA · KOLO",
     "meta_dpia_desc": "Procena uticaja na zaštitu podataka o ličnosti, verzija 5.4.2",
     "meta_radnje_title": "Registar radnji obrade · KOLO",
-    "meta_radnje_desc": "Registar radnji obrade podataka o ličnosti, verzija 5.4.2",
+    "meta_radnje_desc": "Registar radnji obrade podataka o ličnosti, verzija 5.4.3",
     "meta_rizici_title": "Izjava o prihvatanju rizika · KOLO",
     "meta_rizici_desc": "Izjava o prihvatanju rizika učešća u KOLO sistemu, verzija 5.3.7",
     "meta_whitepaper_title": "Whitepaper · KOLO",
     "meta_whitepaper_desc": "KOLO Whitepaper, verzija 5.4.2",
     "meta_pravilnik_title": "Akti · KOLO",
-    "meta_pravilnik_desc": "Indeks pravilnika KOLO sistema, verzija 5.4.2",
+    "meta_pravilnik_desc": "Indeks pravilnika KOLO sistema, verzija 5.4.3",
     "rb": {
       "kolo-sistem": {
         "naziv": "Pravilnik o KOLO sistemu",
@@ -2135,7 +2131,7 @@
     "cena_iznos_hint": "Iznos određuješ ti. Mnogi polaze od cene u dinarima.",
     "cena_po_dogovoru": "Po dogovoru",
     "kategorija_label": "Kategorija *",
-    "domaca_hrana_kucica": "Domaća hrana, sam je proizvodim",
+    "domaca_hrana_kucica": "Domaća hrana. Sam je proizvodim i odgovaram za nju.",
     "domaca_hrana_doprinos": "Za {broj} ovakva oglasa dobijaš {iznos} POENA, kad ih Fondacija pregleda i odobri.",
     "kategorija_izaberi": "Izaberi kategoriju",
     "dodaj_mesto": "Dodaj još jedno mesto",
@@ -4111,12 +4107,11 @@
     "np_nepostojeci_opis": "Bez ovoga pada samo ova potvrda, a potvrđeni zadržava status i potvrde koje je sam dao (čl. 33). Sa ovim padaju sve potvrde koje nalog dodiruje, a dalje se staje na prvom stvarnom čoveku (čl. 34).",
     "np_ucitavanje": "Učitavanje…",
     "np_odustani": "Odustani",
-    "dh_oglasivaci": "Imaju oglas hrane, a nisu ga potvrdili ({n})",
-    "dh_oglasivaci_opis": "Izaberi kome ide poruka da za {broj} oglasa domaće hrane dobija {iznos} POENA. Da hranu sam proizvodi potvrđuje samo oglašivač, jednim dodirom na strani „Domaća hrana“. Istom čoveku poruka ide jednom.",
-    "dh_javljeno": "poruka je poslata",
-    "dh_poziv_dugme": "Pošalji poruku izabranima",
-    "dh_poziv_potvrda": "{n, plural, one {Poslati obaveštenje i mejl za # osobu?} few {Poslati obaveštenje i mejl za # osobe?} other {Poslati obaveštenje i mejl za # osoba?}}",
-    "dh_poziv_poslat": "{n, plural, one {Poruka je poslata # osobi.} other {Poruka je poslata za # osoba.}}"
+    "dh_oglasivaci": "Stari oglasi hrane bez oznake ({n})",
+    "dh_oglasivaci_opis": "Izaberi oglase koji su domaća hrana. Odmah se računaju u {broj} oglasa za {iznos} POENA, a čoveku stiže poruka koliko ih ima i koliko mu fali. Oznaku može sam da skine; takav oglas se ovde više ne pojavljuje.",
+    "dh_obelezi": "Označi kao domaću hranu",
+    "dh_obelezi_potvrda": "{n, plural, one {Označiti # oglas kao domaću hranu? Oglašivaču stiže obaveštenje i mejl.} few {Označiti # oglasa kao domaću hranu? Oglašivačima stiže obaveštenje i mejl.} other {Označiti # oglasa kao domaću hranu? Oglašivačima stiže obaveštenje i mejl.}}",
+    "dh_obelezeno": "{n, plural, one {Označen je # oglas.} few {Označena su # oglasa.} other {Označeno je # oglasa.}}"
   },
   "kolacici": {
     "aria": "Pristanak na kolačiće",
@@ -4557,8 +4552,10 @@
     "pozivnica_podsetnik_tekst": "Ako se poznajete, uvedi ga u Kolo. Ako ne, pritisni „Ne poznajem“.",
     "gazdinstvo_prijava_ukinuta_naslov": "Prijava gazdinstva više nije potrebna",
     "gazdinstvo_prijava_ukinuta_tekst": "Za domaću hranu su dovoljna tri oglasa na kojima označiš da je sam proizvodiš. Gazdinstvo upisano u registar možeš da upišeš kao pokrovitelja i da daješ vaučere. POENI koje si dobio ostaju.",
-    "domaca_hrana_poziv_naslov": "Za tri oglasa domaće hrane dobijaš {iznos} POENA",
-    "domaca_hrana_poziv_tekst": "Oglasi hrane se od danas računaju posebno. Ako hranu sam proizvodiš, potvrdi to na oglasu koji već imaš i dodaj ostale do tri. Kad ih Fondacija pregleda i odobri, dobijaš {iznos} POENA. Ako još nisi u Kolu, upisuju ti se kad uđeš."
+    "domaca_hrana_obelezena_naslov": "Imaš {n} od {broj} oglasa domaće hrane",
+    "domaca_hrana_obelezena_tekst": "Dodaj još {jos} i dobijaš {iznos} POENA, kad ih Fondacija pregleda i odobri. Ako još nisi u Kolu, upisuju ti se kad uđeš. Oznaku je stavila Fondacija: ako hranu ne proizvodiš sam, skini je u izmeni oglasa.",
+    "domaca_hrana_obelezena_sve_naslov": "Imaš {broj} oglasa domaće hrane",
+    "domaca_hrana_obelezena_sve_tekst": "Kad ih Fondacija pregleda i odobri, dobijaš {iznos} POENA. Ako još nisi u Kolu, upisuju ti se kad uđeš. Oznaku je stavila Fondacija: ako hranu ne proizvodiš sam, skini je u izmeni oglasa."
   },
   "transakcije": {
     "verifikacija": "Potvrda člana {pseudonim}",

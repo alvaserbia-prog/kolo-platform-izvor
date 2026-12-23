@@ -309,8 +309,8 @@ Minden pártfogó nyilvánosan szerepel a „Pártfogók” oldalon. Az adókat 
         pitanje: `Hogyan támogatja a KOLO a házi élelmiszert?`,
         odgovor: `A közösségben a legfontosabb, amit cserélnek, az élelmiszer. Minden kiló krumpli, liter tej vagy üveg méz, amelyet hazai termelőtől veszünk, köztünk marad, a belefektetett munkával és a termelő és a fogyasztó közötti bizalommal együtt.
 
-Ezért aki maga állít elő élelmiszert, és azt a Piacon kínálja, POEN-t kap, hirdetései DOMAĆE jelölést viselnek, az emberek pedig megtalálják a térképen és a termelők listáján.`,
-        link: { href: "/domaca-hrana", label: "Házi élelmiszer" },
+Ezért aki maga állít elő élelmiszert, és azt a Piacon kínálja, POEN-t kap, hirdetései DOMAĆE jelölést viselnek, az emberek pedig megtalálják a Piacon és a térképen.`,
+        link: { href: "/pijaca?domace=1", label: "Házi élelmiszer" },
       },
       {
         id: 104,
@@ -320,7 +320,7 @@ Ezért aki maga állít elő élelmiszert, és azt a Piacon kínálja, POEN-t ka
       {
         id: 105,
         pitanje: `Mit kell tennem, és mennyibe kerül?`,
-        odgovor: `Feladsz három élelmiszer-hirdetést, és mindegyiken bejelölöd: „Házi élelmiszer, magam állítom elő”. Bejelentés nincs, és semmit sem fizetsz.
+        odgovor: `Feladsz három élelmiszer-hirdetést, és mindegyiken bejelölöd: „Házi élelmiszer. Magam állítom elő, és felelek érte.”. Bejelentés nincs, és semmit sem fizetsz.
 
 Amikor feladod a harmadik hirdetést, mindhárom az Alapítványhoz kerül átnézésre. A hirdetések ez idő alatt is láthatók. Ha valami hiányzik, üzenetet kapsz arról, mit kell kiegészíteni, a kiegészítés után pedig a hirdetések újra átnézésre kerülnek.`,
       },
@@ -349,7 +349,7 @@ A hirdetésben szereplő összeget az határozza meg, aki a hirdetést feladja.`
       {
         id: 109,
         pitanje: `Látszik-e a térképen a címem?`,
-        odgovor: `Csak akkor, ha magad beírod. Amikor az Alapítvány jóváhagyja a hirdetéseket, beírod a települést, és a térképen annak központjában szerepelsz, a beceneved alatt. Ha szeretnéd, hogy az emberek könnyebben megtaláljanak, írd be a címet is; bármikor törölheted.`,
+        odgovor: `Csak akkor, ha magad beírod. Amikor az Alapítvány jóváhagyja a hirdetéseket, a profilodban beírod a települést, és a térképen annak központjában szerepelsz, a beceneved alatt. Ha szeretnéd, hogy az emberek könnyebben megtaláljanak, írd be a címet is; bármikor törölheted.`,
       },
       {
         id: 110,

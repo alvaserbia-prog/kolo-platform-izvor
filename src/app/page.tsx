@@ -308,7 +308,7 @@ export default async function Home() {
           <p className="flex flex-wrap items-center justify-center gap-x-[18px] gap-y-1 text-[15px] text-kolo-text">
             <span>{t("pruzi_organizacije")}</span>
             <Link href="/zadruge" className={VEZA}>{t("pruzi_udruzenja")} →</Link>
-            <Link href="/domaca-hrana" className={VEZA}>{t("pruzi_gazdinstva")} →</Link>
+            <Link href="/pijaca?domace=1" className={VEZA}>{t("pruzi_gazdinstva")} →</Link>
             <Link href="/podrzi-kolo#firma" className={VEZA}>{t("pruzi_firme")} →</Link>
           </p>
         </section>

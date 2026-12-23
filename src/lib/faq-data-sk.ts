@@ -298,8 +298,8 @@ Všetci patróni sú verejne zobrazení na stránke „Patróni“. Dane a účt
         pitanje: `Ako KOLO podporuje domáce potraviny?`,
         odgovor: `Najdôležitejšie, čo sa v komunite vymieňa, sú potraviny. Každý kilogram zemiakov, liter mlieka či pohár medu od domáceho výrobcu zostáva medzi nami spolu s prácou, ktorá je v nich vložená, a s dôverou medzi tým, kto vyrába, a tým, kto je.
 
-Preto ten, kto potraviny sám vyrába a ponúka ich na Pijaci, dostáva POENY, jeho inzeráty nesú označenie DOMAĆE a ľudia ho nájdu na mape a v zozname výrobcov.`,
-        link: { href: "/domaca-hrana", label: "Domáce potraviny" },
+Preto ten, kto potraviny sám vyrába a ponúka ich na Pijaci, dostáva POENY, jeho inzeráty nesú označenie DOMAĆE a ľudia ho nájdu na Pijaci a na mape.`,
+        link: { href: "/pijaca?domace=1", label: "Domáce potraviny" },
       },
       {
         id: 104,
@@ -309,7 +309,7 @@ Preto ten, kto potraviny sám vyrába a ponúka ich na Pijaci, dostáva POENY, j
       {
         id: 105,
         pitanje: `Čo mám urobiť a koľko to stojí?`,
-        odgovor: `Zverejníš tri inzeráty potravín a na každom označíš „Domáce potraviny, sám ich vyrábam“. Prihláška neexistuje a nič neplatíš.
+        odgovor: `Zverejníš tri inzeráty potravín a na každom označíš „Domáce potraviny. Sám ich vyrábam a zodpovedám za ne.“. Prihláška neexistuje a nič neplatíš.
 
 Keď zverejníš tretí inzerát, všetky tri sa dostanú k Fondácii na posúdenie. Inzeráty sú počas toho zverejnené. Ak niečo chýba, dostaneš správu, čo doplniť, a po doplnení idú inzeráty znova na posúdenie.`,
       },
@@ -338,7 +338,7 @@ Sumu v inzeráte určuje ten, kto inzerát zverejňuje.`,
       {
         id: 109,
         pitanje: `Vidno na mape moju adresu?`,
-        odgovor: `Iba ak ju sám zapíšeš. Keď Fondácia inzeráty schváli, zapíšeš obec a na mape stojíš v jej strede pod svojou prezývkou. Ak chceš, aby ťa ľudia ľahšie našli, zapíš aj adresu; môžeš ju kedykoľvek vymazať.`,
+        odgovor: `Iba ak ju sám zapíšeš. Keď Fondácia inzeráty schváli, vo svojom profile zapíšeš obec a na mape stojíš v jej strede pod svojou prezývkou. Ak chceš, aby ťa ľudia ľahšie našli, zapíš aj adresu; môžeš ju kedykoľvek vymazať.`,
       },
       {
         id: 110,

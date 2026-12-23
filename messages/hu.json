@@ -16,7 +16,6 @@
     "grupa_poverenje": "Bizalom",
     "nabavke": "Beszerzések",
     "zadruge": "Szövetkezetek",
-    "gazdinstva": "Házi élelmiszer",
     "mapa": "Térkép",
     "firme": "Cégek",
     "vauceri": "Utalványok",
@@ -87,7 +86,7 @@
     "naslov": "Térkép",
     "meta_opis": "A KOLO rendszer felhasználóinak, házi élelmiszer-termelőinek és pártfogóinak térképe.",
     "uvod": "Hol vannak a KOLO rendszer felhasználói, azok az emberek, akiknek a házi élelmiszerét megtalálod a Piacon, és azok a cégek, amelyek utalványait felveheted.",
-    "link_gazdinstva": "A házi élelmiszer termelőinek listája →"
+    "link_gazdinstva": "Házi élelmiszer-hirdetések a Piacon →"
   },
   "gazdinstva": {
     "mapa_napomena": "A házi élelmiszer termelőjének címét csak akkor látod, ha ő maga beírta. A Piacon lévő hirdetésein keresztül éred el.",
@@ -110,8 +109,6 @@
   },
   "domaca_hrana": {
     "naslov": "Házi élelmiszer",
-    "uvod": "Készítesz otthon élelmiszert: süteményt, télire eltett zöldséget, sajtot, mézet, zöldséget? {broj} házi élelmiszer-hirdetésért {iznos} POEN-t kapsz, amikor az Alapítvány átnézi és jóváhagyja őket.",
-    "napredak": "Házi élelmiszer-hirdetések: {n} / {broj}. A hirdetésen jelöld be: „Házi élelmiszer, magam állítom elő”.",
     "na_pregledu": "A hirdetéseidet az Alapítvány éppen átnézi.",
     "vraceno": "Még nincs jóváhagyva: {razlog} Egészítsd ki a hirdetéseket, és újra átnézésre kerülnek.",
     "ponisteno": "A jóváhagyást érvénytelenítették. Ok: {razlog}",
@@ -125,16 +122,15 @@
     "sacuvaj": "Mentés",
     "prikazi_na_mapi": "Mutass a térképen",
     "sacuvano": "Elmentve. Rajta vagy a térképen.",
-    "meta_opis": "Kik készítenek házi élelmiszert a KOLO-ban, és hogyan jár érte POEN.",
-    "gost_dugme": "Fiók nyitása",
-    "spisak_naslov": "Kik készítenek házi élelmiszert",
-    "spisak_prazno": "Még nincs jóváhagyott termelő.",
-    "mapa": "Megnézem a térképen",
-    "gazdinstvo_tekst": "Van nyilvántartásba bejegyzett gazdaságod, és utalványokat szeretnél adni?",
-    "gazdinstvo_veza": "Jegyezd be pártfogóként →",
-    "imas_oglase": "Már vannak élelmiszer-hirdetéseid. Ha magad állítod elő, erősítsd meg:",
-    "potvrdi_oglas": "Magam állítom elő",
-    "potvrda_greska": "Nem sikerült menteni. Ellenőrizd az internetet, és próbáld újra."
+    "imas": "{n} házi élelmiszer-hirdetésed van a szükséges {broj} közül. Adj hozzá még {jos} hirdetést, és {iznos} POEN-t kapsz, amikor az Alapítvány átnézi és jóváhagyja őket.",
+    "imas_sve": "{broj} házi élelmiszer-hirdetésed van. Amikor az Alapítvány átnézi és jóváhagyja őket, {iznos} POEN-t kapsz.",
+    "ne_racuna_se": "Ez a hirdetés még nem számít házi élelmiszernek: adj hozzá leírást, fényképet és települést.",
+    "sledeci_oglas": "Következő hirdetés feladása",
+    "odobreno": "A házi élelmiszer-hirdetéseidet jóváhagyták, és DOMAĆE jelölést viselnek.",
+    "na_mapu": "Település beírása a térképhez →",
+    "mapa_naslov": "A helyem a házi élelmiszer térképén",
+    "prazno_naslov": "Még nincs DOMAĆE jelölésű hirdetés",
+    "prazno_opis": "Készítesz otthon élelmiszert? {broj} házi élelmiszer-hirdetésért {iznos} POEN-t kapsz, amikor az Alapítvány átnézi és jóváhagyja őket."
   },
   "header": {
     "moj_profil": "Profilom",
@@ -507,7 +503,7 @@
     "jos": "Továbbiak",
     "veza_korisnici": "Keresés az összes felhasználó között →",
     "veza_pijaca": "A Piac megtekintése →",
-    "veza_gazdinstva": "Házi élelmiszer →",
+    "veza_gazdinstva": "Házi élelmiszer-hirdetések →",
     "veza_firme": "Utalványt adó cégek →",
     "veza_vauceri": "Minden utalvány a Piacon →",
     "zapisano_ukupno": "A Protokoll összesen bejegyzett",
@@ -1344,7 +1340,7 @@
     },
     "privatnost": {
       "naslov": "A KOLO platform adatvédelmi szabályzata",
-      "ver": "5.4.2"
+      "ver": "5.4.3"
     },
     "statut": {
       "naslov": "A KOLO Alapítvány alapszabálya",
@@ -1356,7 +1352,7 @@
     },
     "radnjeObrade": {
       "naslov": "Adatkezelési tevékenységek nyilvántartása",
-      "ver": "5.4.2"
+      "ver": "5.4.3"
     },
     "rizici": {
       "naslov": "Kockázatvállalási nyilatkozat",
@@ -1368,7 +1364,7 @@
     },
     "pravilnik": {
       "naslov": "KOLO rendszer szabályzatai",
-      "ver": "5.4.2",
+      "ver": "5.4.3",
       "sviPravilnici": "← Összes szabályzat",
       "pravilnici": "Szabályzatok"
     },
@@ -1391,19 +1387,19 @@
     "meta_uslovi_title": "Felhasználási feltételek · KOLO",
     "meta_uslovi_desc": "A KOLO platform felhasználási feltételei, 5.4.2-os verzió",
     "meta_privatnost_title": "Adatvédelmi szabályzat · KOLO",
-    "meta_privatnost_desc": "A KOLO platform adatvédelmi szabályzata, 5.4.2-os verzió",
+    "meta_privatnost_desc": "A KOLO platform adatvédelmi szabályzata, 5.4.3-os verzió",
     "meta_statut_title": "A KOLO Alapítvány alapszabálya · KOLO",
     "meta_statut_desc": "A KOLO Alapítvány alapszabálya, 4.1-es verzió",
     "meta_dpia_title": "DPIA · KOLO",
     "meta_dpia_desc": "Adatvédelmi hatásvizsgálat, 5.4.2-os verzió",
     "meta_radnje_title": "Adatkezelési tevékenységek nyilvántartása · KOLO",
-    "meta_radnje_desc": "Személyes adatok kezelési tevékenységeinek nyilvántartása, 5.4.2-os verzió",
+    "meta_radnje_desc": "Személyes adatok kezelési tevékenységeinek nyilvántartása, 5.4.3-os verzió",
     "meta_rizici_title": "Kockázatvállalási nyilatkozat · KOLO",
     "meta_rizici_desc": "A KOLO rendszerben való részvétel kockázatainak elfogadásáról szóló nyilatkozat, 5.3.7-es verzió",
     "meta_whitepaper_title": "Whitepaper · KOLO",
     "meta_whitepaper_desc": "KOLO Whitepaper, 5.4.2-os verzió",
     "meta_pravilnik_title": "Szabályzatok · KOLO",
-    "meta_pravilnik_desc": "A KOLO rendszer szabályzatainak indexe, 5.4.2-os verzió",
+    "meta_pravilnik_desc": "A KOLO rendszer szabályzatainak indexe, 5.4.3-os verzió",
     "rb": {
       "kolo-sistem": {
         "naziv": "Szabályzat a KOLO rendszerről",
@@ -2135,7 +2131,7 @@
     "cena_iznos_hint": "Az összeget te határozod meg. Sokan a dináros árból indulnak ki.",
     "cena_po_dogovoru": "Megegyezés szerint",
     "kategorija_label": "Kategória *",
-    "domaca_hrana_kucica": "Házi élelmiszer, magam állítom elő",
+    "domaca_hrana_kucica": "Házi élelmiszer. Magam állítom elő, és felelek érte.",
     "domaca_hrana_doprinos": "{broj} ilyen hirdetésért {iznos} POEN-t kapsz, amikor az Alapítvány átnézi és jóváhagyja őket.",
     "kategorija_izaberi": "Válassz kategóriát",
     "dodaj_mesto": "Újabb hely hozzáadása",
@@ -3308,8 +3304,10 @@
     "pozivnica_podsetnik_tekst": "Ha ismeritek egymást, vezesd be a Kolóba. Ha nem, nyomd meg a „Nem ismerem” gombot.",
     "gazdinstvo_prijava_ukinuta_naslov": "A gazdaság bejelentésére már nincs szükség",
     "gazdinstvo_prijava_ukinuta_tekst": "Házi élelmiszerhez elég három hirdetés, amelyen bejelölöd, hogy magad állítod elő. A nyilvántartásba bejegyzett gazdaságot pártfogóként jegyezheted be, és utalványokat adhatsz. A megkapott POEN megmarad.",
-    "domaca_hrana_poziv_naslov": "Három házi élelmiszer-hirdetésért {iznos} POEN-t kapsz",
-    "domaca_hrana_poziv_tekst": "Az élelmiszer-hirdetéseket mától külön számoljuk. Ha az élelmiszert magad állítod elő, erősítsd meg ezt a már meglévő hirdetéseden, és adj hozzá továbbiakat, háromig. Amikor az Alapítvány átnézi és jóváhagyja őket, {iznos} POEN-t kapsz. Ha még nem vagy a Kolóban, akkor jegyzik be, amikor belépsz."
+    "domaca_hrana_obelezena_naslov": "{n} házi élelmiszer-hirdetésed van a szükséges {broj} közül",
+    "domaca_hrana_obelezena_tekst": "Adj hozzá még {jos} hirdetést, és {iznos} POEN-t kapsz, amikor az Alapítvány átnézi és jóváhagyja őket. Ha még nem vagy a Kolóban, akkor jegyzik be, amikor belépsz. A jelölést az Alapítvány tette fel: ha az élelmiszert nem magad állítod elő, vedd le a hirdetés szerkesztésekor.",
+    "domaca_hrana_obelezena_sve_naslov": "{broj} házi élelmiszer-hirdetésed van",
+    "domaca_hrana_obelezena_sve_tekst": "Amikor az Alapítvány átnézi és jóváhagyja őket, {iznos} POEN-t kapsz. Ha még nem vagy a Kolóban, akkor jegyzik be, amikor belépsz. A jelölést az Alapítvány tette fel: ha az élelmiszert nem magad állítod elő, vedd le a hirdetés szerkesztésekor."
   },
   "transakcije": {
     "verifikacija": "Tag megerősítése: {pseudonim}",

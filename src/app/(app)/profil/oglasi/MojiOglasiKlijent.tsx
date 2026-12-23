@@ -14,6 +14,7 @@ import Kartica from "@/components/ui/Kartica";
 import PraznoStanje from "@/components/ui/PraznoStanje";
 import Stranica from "@/components/ui/Stranica";
 import Obavestenje from "@/components/ui/Obavestenje";
+import DomacaHranaStanje, { type StanjeDomaceHrane } from "@/components/DomacaHranaStanje";
 
 interface Oglas {
   id: string;
@@ -35,7 +36,9 @@ interface Oglas {
  *  Vratiti se mogu samo prva dva — uklanjanje je odluka Fondacije. */
 const MOZE_DA_SE_AKTIVIRA = new Set(["EXPIRED", "RAZMENJEN"]);
 
-export default function MojiOglasiKlijent({ listings, provera = false }: { listings: Oglas[]; provera?: boolean }) {
+export default function MojiOglasiKlijent({
+  listings, provera = false, domacaHrana = null,
+}: { listings: Oglas[]; provera?: boolean; domacaHrana?: StanjeDomaceHrane | null }) {
   const locale = useLocale();
   const t = useTranslations("profil");
   const tc = useTranslations("common");
@@ -72,6 +75,8 @@ export default function MojiOglasiKlijent({ listings, provera = false }: { listi
       {/* Dolazak sa pitanja „Da li tvoji oglasi još važe?" (29.11.2026): oglašivač sam
           bira šta sklanja; oglas se ne gasi sam (Uslovi čl. 18 st. 4). */}
       {provera && <Obavestenje vrsta="info">{t("oglasi_provera", { dugme: t("arhiviraj") })}</Obavestenje>}
+
+      {domacaHrana && <DomacaHranaStanje stanje={domacaHrana} />}
 
       {/* Tabovi levo, Novi oglas desno — jedan red */}
       <div className="flex items-center gap-2">

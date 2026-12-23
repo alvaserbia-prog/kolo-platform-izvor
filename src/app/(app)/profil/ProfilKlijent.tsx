@@ -19,6 +19,7 @@ import Obavestenje from "@/components/ui/Obavestenje";
 import { KLASE_UNOSA } from "@/components/ui/Polje";
 import Prekidac from "@/components/ui/Prekidac";
 import NaslovStranice from "@/components/ui/NaslovStranice";
+import DomacaHranaMesto from "./DomacaHranaMesto";
 import NaslovSekcije from "@/components/ui/NaslovSekcije";
 import Kartica from "@/components/ui/Kartica";
 import Fioka from "@/components/ui/Fioka";
@@ -63,6 +64,8 @@ interface ProfilProps {
    */
   status?: StatusUcesnika | null;
   zrno?: ZrnoPolozaj;
+  /** Odobren proizvođač domaće hrane upisuje mesto i, ako hoće, adresu za mapu; `null` za sve ostale. */
+  domacaHrana?: { mesto: string | null; adresa: string | null; tacka: { lat: number; lng: number } | null } | null;
 }
 
 /** Predmeti prigovora i izjašnjenja koja se od korisnika traže (Uslovi čl. 40). */
@@ -75,9 +78,10 @@ type Predmeti = {
   }[];
 };
 
-export default function ProfilKlijent({ user, praceneKategorije, status = null, zrno = null }: ProfilProps) {
+export default function ProfilKlijent({ user, praceneKategorije, status = null, zrno = null, domacaHrana = null }: ProfilProps) {
   const locale = useLocale();
   const t = useTranslations("profil");
+  const tHrana = useTranslations("domaca_hrana");
   const tc = useTranslations("common");
   const router = useRouter();
   const { update } = useSession();
@@ -745,6 +749,17 @@ export default function ProfilKlijent({ user, praceneKategorije, status = null, 
           <span aria-hidden>→</span>
         </Link>
       </Kartica>
+
+      {/* Mesto na mapi domaće hrane (odluka vlasnika 23.12.2026: posebne strane nema). */}
+      {domacaHrana && (
+        <section id="domaca-hrana" className="scroll-mt-24 space-y-3">
+          <NaslovSekcije opis={domacaHrana.mesto ? undefined : tHrana("upisi_mesto")}>{tHrana("mapa_naslov")}</NaslovSekcije>
+          <DomacaHranaMesto
+            pocetno={{ mesto: domacaHrana.mesto ?? user.location ?? "", adresa: domacaHrana.adresa ?? "", tacka: domacaHrana.tacka }}
+            sacuvano={!!domacaHrana.mesto}
+          />
+        </section>
+      )}
 
       {/* Kategorije Pijace koje pratim — multi čipovi, optimistički upis na tap.
           Vizuelno identično filteru na Pijaci, bez brojača. */}
