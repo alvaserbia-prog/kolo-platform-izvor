@@ -2338,7 +2338,12 @@
     "gazdinstvo_poziv_veza": "Зарегистрируй хозяйство",
     "pretrazi_vaucere": "Поиск ваучеров…",
     "ponudi_vaucer": "+ Предложить ваучер",
-    "filter_blizu": "Рядом со мной (до {km} км)"
+    "filter_blizu": "Рядом со мной (до {km} км)",
+    "blizu_mene": "Рядом со мной",
+    "udaljenost_do": "До {km} км",
+    "udaljenost_sve": "Все расстояния",
+    "udaljenost_odakle": "От какого населённого пункта?",
+    "sort_blizu": "Сначала ближайшие"
   },
   "pocetna": {
     "chat_ukloni_razlog": "Причина удаления (её увидит автор сообщения):",

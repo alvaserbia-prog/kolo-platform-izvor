@@ -4,6 +4,7 @@ import { GAZDINSTVO_ZA_OZNAKU, jeDomace } from "@/lib/protokol/gazdinstvo";
 import { razresiKorisnikaIzAdrese } from "@/lib/pseudonim";
 import { drzavaMesta, type Drzava } from "@/lib/drzava-pravila";
 import { mestaOglasa } from "@/lib/mesta-pravila";
+import { najblizaUdaljenost, type Koordinate } from "@/lib/udaljenost";
 
 /** Koliko oglasa Pijaca učitava odjednom; ostali stižu na „Pokaži još". */
 export const OGLASA_PO_STRANI = 60;
@@ -24,6 +25,7 @@ export async function ucitajOglasePijace({
   posleId = null,
   pretraga = null,
   drzava = null,
+  radijus = null,
 }: {
   /** Već provereno odobreno gazdinstvo (`odobrenoGazdinstvo`), ili `null`. */
   gazdinstvoId?: string | null;
@@ -38,6 +40,11 @@ export async function ucitajOglasePijace({
   pretraga?: string | null;
   /** Filter države, među SVIM oglasima: učitane strane ne moraju da sadrže nijedan. */
   drzava?: Drzava | null;
+  /**
+   * Filter udaljenosti, među SVIM oglasima. Vraća sve oglase u krugu odjednom (bez
+   * strana), jer se ređaju od najbližeg, a ne po datumu.
+   */
+  radijus?: { od: Koordinate; km: number } | null;
 }) {
   const osnov: Prisma.MarketplaceListingWhereInput = gazdinstvoId
     ? {
@@ -64,15 +71,23 @@ export async function ucitajOglasePijace({
       }
     : osnov;
 
-  // Država se čita iz naziva mesta (`drzavaMesta`), i to iz svih mesta oglasa, pa se
-  // bira u kodu: baza ne ume da traži deo teksta unutar niza `dodatnaMesta`.
-  if (drzava) {
+  // Država i udaljenost čitaju se iz naziva mesta, i to iz svih mesta oglasa, pa se
+  // biraju u kodu: baza ne ume da traži deo teksta unutar niza `dodatnaMesta`.
+  if (drzava || radijus) {
     const mesta = await prisma.marketplaceListing.findMany({
       where: uslov,
       select: { id: true, location: true, dodatnaMesta: true },
     });
-    const izDrzave = mesta.filter((l) => mestaOglasa(l).some((m) => drzavaMesta(m) === drzava)).map((l) => l.id);
-    uslov = { AND: [uslov, { id: { in: izDrzave } }] };
+    const izabrani = mesta
+      .filter((l) => {
+        const sva = mestaOglasa(l);
+        if (drzava && !sva.some((m) => drzavaMesta(m) === drzava)) return false;
+        if (!radijus) return true;
+        const d = najblizaUdaljenost(radijus.od, sva);
+        return d !== null && d <= radijus.km;
+      })
+      .map((l) => l.id);
+    uslov = { AND: [uslov, { id: { in: izabrani } }] };
   }
 
   const redovi = await prisma.marketplaceListing.findMany({
@@ -80,7 +95,7 @@ export async function ucitajOglasePijace({
     orderBy: [{ createdAt: "desc" }, { id: "desc" }],
     ...(posleId ? { cursor: { id: posleId }, skip: 1 } : {}),
     // Jedan više od strane: ako stigne, postoji i sledeća strana.
-    take: OGLASA_PO_STRANI + 1,
+    take: radijus ? undefined : OGLASA_PO_STRANI + 1,
     select: {
       id: true, title: true, description: true, tip: true,
       cenaTip: true, price: true, cenaDo: true,
@@ -92,7 +107,7 @@ export async function ucitajOglasePijace({
     },
   });
 
-  const imaJos = redovi.length > OGLASA_PO_STRANI;
+  const imaJos = !radijus && redovi.length > OGLASA_PO_STRANI;
   const strana = imaJos ? redovi.slice(0, OGLASA_PO_STRANI) : redovi;
 
   const oglasi = strana.map((l) => ({
@@ -117,7 +132,7 @@ export async function ucitajOglasePijace({
   // Tačan broj oglasa na karticama „Ponude" i „Potražnja" (13.12.2026: broj učitanih
   // sa „+" nije govorio koliko oglasa ima). Broji se istim uslovom kao spisak, pa
   // filteri važe i za broj; računa se samo uz prvu stranu.
-  const ukupno = posleId || q || drzava
+  const ukupno = posleId || q || drzava || radijus
     ? null
     : await Promise.all([
         prisma.marketplaceListing.count({ where: uslov }),

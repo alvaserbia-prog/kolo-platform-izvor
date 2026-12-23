@@ -2338,7 +2338,12 @@
     "gazdinstvo_poziv_veza": "Prijavi gazdinstvo",
     "pretrazi_vaucere": "Pretraži vaučere…",
     "ponudi_vaucer": "+ Ponudi vaučer",
-    "filter_blizu": "Blizu mene (do {km} km)"
+    "filter_blizu": "Blizu mene (do {km} km)",
+    "blizu_mene": "Blizu mene",
+    "udaljenost_do": "Do {km} km",
+    "udaljenost_sve": "Sve udaljenosti",
+    "udaljenost_odakle": "Od kog mesta?",
+    "sort_blizu": "Najbliže"
   },
   "pocetna": {
     "chat_ukloni_razlog": "Razlog uklanjanja (vidi ga autor poruke):",

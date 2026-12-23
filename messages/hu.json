@@ -2338,7 +2338,12 @@
     "gazdinstvo_poziv_veza": "Gazdaság bejelentése",
     "pretrazi_vaucere": "Utalványok keresése…",
     "ponudi_vaucer": "+ Utalvány felajánlása",
-    "filter_blizu": "A közelemben ({km} km-en belül)"
+    "filter_blizu": "A közelemben ({km} km-en belül)",
+    "blizu_mene": "A közelemben",
+    "udaljenost_do": "{km} km-en belül",
+    "udaljenost_sve": "Minden távolság",
+    "udaljenost_odakle": "Melyik településtől?",
+    "sort_blizu": "Legközelebbi"
   },
   "pocetna": {
     "chat_ukloni_razlog": "Az eltávolítás oka (az üzenet szerzője látni fogja):",

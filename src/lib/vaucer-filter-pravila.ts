@@ -59,9 +59,6 @@ export function mestaVaucera(v: Pick<VaucerZaFilter, "mestaPrikaz">): string[] {
   return [...new Set(v.mestaPrikaz.map((m) => m.split(",")[0].trim()).filter(Boolean))];
 }
 
-/** „Blizu mene": bar jedno mesto predaje do ove udaljenosti. */
-export const BLIZU_KM = 30;
-
 export type FilterVaucera = {
   pretraga: string;
   kategorije: string[];
@@ -69,11 +66,12 @@ export type FilterVaucera = {
   od: string;
   do: string;
   sort: string;
-  blizu: boolean;
+  /** „Blizu mene": bar jedno mesto predaje do toliko km (`RADIJUSI_KM`); `null` = svi. */
+  radijus: number | null;
 };
 
 export function imaFiltera(f: FilterVaucera): boolean {
-  return !!(f.pretraga.trim() || f.kategorije.length || f.mesta.length || f.od || f.do || f.blizu);
+  return !!(f.pretraga.trim() || f.kategorije.length || f.mesta.length || f.od || f.do || f.radijus);
 }
 
 /** Ulaz je poređan od najnovijeg (server); „Najnovije" ga ne dira, osim uz „Blizu mene". */
@@ -85,9 +83,9 @@ export function filtrirajVaucere<T extends VaucerZaFilter>(vauceri: T[], f: Filt
     if (f.mesta.length > 0 && !mestaVaucera(v).some((m) => mestoUIzboru(m, f.mesta))) return false;
     if (f.od && v.poen < Number(f.od)) return false;
     if (f.do && v.poen > Number(f.do)) return false;
-    return !f.blizu || (v.km !== null && v.km <= BLIZU_KM);
+    return !f.radijus || (v.km !== null && v.km <= f.radijus);
   });
   if (f.sort === "jeftino") return nadjeni.sort((a, b) => a.poen - b.poen);
   if (f.sort === "skupo") return nadjeni.sort((a, b) => b.poen - a.poen);
-  return f.blizu ? nadjeni.sort((a, b) => (a.km ?? 0) - (b.km ?? 0)) : nadjeni;
+  return f.radijus ? nadjeni.sort((a, b) => (a.km ?? 0) - (b.km ?? 0)) : nadjeni;
 }

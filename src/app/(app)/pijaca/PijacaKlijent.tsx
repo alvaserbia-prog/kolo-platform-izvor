@@ -12,7 +12,9 @@ import Pseudonim from "@/components/Pseudonim";
 import CategoryChips from "@/components/CategoryChips";
 import { formatCenaGlavni, iznosZaJedinicu, prikaziJedinicuCene } from "@/lib/cena-oglas";
 import { KATEGORIJE, kategorijaKljuc, kategorijaEmoji } from "@/lib/kategorije";
-import { koordinateZaMesto, udaljenostKm, type Koordinate } from "@/lib/udaljenost";
+import { RADIJUSI_KM, koordinateZaMesto, najblizaUdaljenost, radijusIzTeksta } from "@/lib/udaljenost";
+import { NEIZABRANO } from "@/lib/naselje";
+import LokacijaSearch from "@/components/LokacijaSearch";
 import { mestaOglasa } from "@/lib/mesta-pravila";
 import { GRAD_BEOGRAD, jeUBeogradu, mestoUIzboru } from "@/lib/beograd-pravila";
 import { PISI_PARAM } from "@/lib/kontakt-oglas";
@@ -25,7 +27,7 @@ import Filter, { klaseFiltera } from "@/components/ui/Filter";
 import Pecat from "@/components/ui/Pecat";
 import Ucitavanje from "@/components/ui/Ucitavanje";
 import PraznoStanje from "@/components/ui/PraznoStanje";
-import { BLIZU_KM, kategorijaVaucera, mestaVaucera, type VaucerZaFilter } from "@/lib/vaucer-filter-pravila";
+import { kategorijaVaucera, mestaVaucera, type VaucerZaFilter } from "@/lib/vaucer-filter-pravila";
 import { DRZAVE_U_FILTERU, NAZIV_DRZAVE, OZNAKE, drzavaMesta, type Drzava } from "@/lib/drzava-pravila";
 
 // Treći tab; kod se učitava tek kad se otvori.
@@ -143,15 +145,16 @@ export default function PijacaKlijent({
   // ostalima, a nađeni oglasi se dopisuju na spisak (isti upit, `ucitajOglasePijace`).
   const trazeno = useRef(new Set<string>());
   const [trazi, setTrazi] = useState(false);
-  // Države čiji su oglasi stigli sa servera (ili upit nije uspeo).
-  const [stigleDrzave, setStigleDrzave] = useState<string[]>([]);
-  const traziNaServeru = useCallback(async (parametar: "q" | "drzava", vrednost: string) => {
-    const kljuc = `${parametar}:${vrednost.toLowerCase()}`;
+  // Završeni upiti: `true` kad su oglasi stigli, `false` kad upit nije uspeo.
+  const [ishodi, setIshodi] = useState<Record<string, boolean>>({});
+  const traziNaServeru = useCallback(async (parametri: Record<string, string>) => {
+    const kljuc = kljucUpita(parametri);
     if (trazeno.current.has(kljuc)) return;
     trazeno.current.add(kljuc);
     setTrazi(true);
+    let uspeo = false;
     try {
-      const upit = new URLSearchParams({ [parametar]: vrednost });
+      const upit = new URLSearchParams(parametri);
       if (gazdinstvoId) upit.set("gazdinstvo", gazdinstvoId);
       if (oglasivacId) upit.set("oglasivac", oglasivacId);
       const res = await fetch(`/api/pijaca/jos?${upit}`);
@@ -161,11 +164,12 @@ export default function PijacaKlijent({
         const vec = new Set(pre.map((l) => l.id));
         return [...pre, ...data.oglasi.filter((l) => !vec.has(l.id))];
       });
+      uspeo = true;
     } catch {
       trazeno.current.delete(kljuc);
     } finally {
       setTrazi(false);
-      if (parametar === "drzava") setStigleDrzave((pre) => [...pre, vrednost]);
+      setIshodi((pre) => ({ ...pre, [kljuc]: uspeo }));
     }
   }, [gazdinstvoId, oglasivacId]);
 
@@ -178,7 +182,6 @@ export default function PijacaKlijent({
   // (odluka vlasnika 22.12.2026). Vaučere učitava `VauceriKlijent` i javlja ih ovde.
   const jeVauceri = tipPrikaza === "VAUCERI";
   const [vauceri, setVauceri] = useState<VaucerZaFilter[]>([]);
-  const [blizu, setBlizu] = useState(false);
   const setTipPrikaza = (v: TabPijace) => {
     // Spisak jednog gazdinstva ili oglašivača nema svoje vaučere: tab otvara celu ponudu.
     if (v === "VAUCERI" && (gazdinstvoId || oglasivacId)) router.push("/pijaca?tip=VAUCERI");
@@ -189,7 +192,7 @@ export default function PijacaKlijent({
   useEffect(() => {
     const q = (pretraga ?? "").trim();
     if (jeVauceri || !imaJos || q.length < 2) return;
-    const tajmer = setTimeout(() => void traziNaServeru("q", q), 350);
+    const tajmer = setTimeout(() => void traziNaServeru({ q }), 350);
     return () => clearTimeout(tajmer);
   }, [pretraga, imaJos, traziNaServeru, jeVauceri]);
   const [sort, setSort] = useStanjeUAdresi("sort", "novo");
@@ -229,9 +232,30 @@ export default function PijacaKlijent({
   const [showDrzava, setShowDrzava] = useState(false);
   useEffect(() => {
     if (jeVauceri || !imaJos || !drzava) return;
-    void traziNaServeru("drzava", drzava);
+    void traziNaServeru({ drzava });
   }, [drzava, imaJos, traziNaServeru, jeVauceri]);
-  const cekaDrzavu = imaJos && !!drzava && !stigleDrzave.includes(drzava);
+  const cekaDrzavu = imaJos && !!drzava && ishodi[kljucUpita({ drzava })] === undefined;
+  // „Blizu mene” (sve tri kartice): od mesta iz profila, a ko ga nema (i gost) bira mesto sa spiska.
+  const [radijusIzAdrese, setRadijus] = useStanjeUAdresi("radijus");
+  const [odakle, setOdakle] = useStanjeUAdresi("odakle");
+  const [unosMesta, setUnosMesta] = useState(odakle);
+  const [showUdaljenost, setShowUdaljenost] = useState(false);
+  const mojeKoord = useMemo(() => koordinateZaMesto(mojaLokacija), [mojaLokacija]);
+  const refMesto = mojeKoord ? mojaLokacija : odakle || null;
+  const refKoord = useMemo(() => koordinateZaMesto(refMesto), [refMesto]);
+  const radijus = refKoord ? radijusIzTeksta(radijusIzAdrese) : null;
+  const upitRadijusa = useMemo(
+    () => (!jeVauceri && radijus && refMesto ? { radijus: String(radijus), odakle: refMesto } : null),
+    [jeVauceri, radijus, refMesto],
+  );
+  useEffect(() => {
+    if (!imaJos || !upitRadijusa) return;
+    void traziNaServeru(upitRadijusa);
+  }, [upitRadijusa, imaJos, traziNaServeru]);
+  const ishodRadijusa = upitRadijusa ? ishodi[kljucUpita(upitRadijusa)] : undefined;
+  const cekaRadijus = imaJos && !!upitRadijusa && ishodRadijusa === undefined;
+  // Server je dao sve oglase iz kruga, pa „Pokaži još" nema šta da doda.
+  const sviURadijusu = ishodRadijusa === true;
   // „Samo DOMAĆE" — oglasi odobrenih članova gazdinstava (oznaka se izvodi, `jeDomace`).
   const [samoDomace, setSamoDomace] = useState(false);
   // Na telefonu su filteri iza dugmeta „Filteri (n)", pretraga ostaje vidljiva.
@@ -284,9 +308,11 @@ export default function PijacaKlijent({
     return brojaci;
   }, [stavkeTaba]);
 
-  // Koordinate lokacije iz profila (centar opštine) — samo za informativni
-  // prikaz udaljenosti na kartici; null kad lokacija nije zadata/prepoznata.
-  const refKoord = useMemo(() => koordinateZaMesto(mojaLokacija), [mojaLokacija]);
+  // Udaljenost od referentnog mesta po oglasu — za karticu, filter i redosled.
+  const udaljenosti = useMemo(
+    () => new Map(listings.map((l) => [l.id, refKoord ? najblizaUdaljenost(refKoord, mestaOglasa(l)) : null])),
+    [listings, refKoord],
+  );
 
   // Lokacije za padajući meni — izvedene iz stavki tekućeg taba,
   // sa brojem stavki po lokaciji, sortirane abecedno.
@@ -342,15 +368,22 @@ export default function PijacaKlijent({
         if (lokacijeIzabrane.length > 0 && !mestaOglasa(l).some((m) => mestoUIzboru(m, lokacijeIzabrane))) return false;
         if (drzava && !mestaOglasa(l).some((m) => drzavaMesta(m) === drzava)) return false;
         if (samoDomace && !l.domace) return false;
+        if (radijus) {
+          const d = udaljenosti.get(l.id);
+          if (d == null || d > radijus) return false;
+        }
         return true;
       })
       .sort((a, b) => {
         // „Po dogovoru" oglasi idu na kraj pri sortiranju po ceni.
         if (!jePotraznja && sort === "jeftino") return (a.price ?? Infinity) - (b.price ?? Infinity);
         if (!jePotraznja && sort === "skupo") return (b.price ?? -Infinity) - (a.price ?? -Infinity);
+        // Uz filter udaljenosti najbliži idu prvi.
+        const blize = radijus ? (udaljenosti.get(a.id) ?? 0) - (udaljenosti.get(b.id) ?? 0) : 0;
+        if (blize !== 0) return blize;
         return new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime();
       });
-  }, [listings, jePotraznja, selektovaneKat, pretraga, sort, minCena, maxCena, lokacijeIzabrane, samoDomace, drzava]);
+  }, [listings, jePotraznja, selektovaneKat, pretraga, sort, minCena, maxCena, lokacijeIzabrane, samoDomace, drzava, radijus, udaljenosti]);
 
   // Razmenu članovi dogovaraju međusobno (obligaciono pravo); Protokol ne posreduje.
   // Pijaca samo povezuje kupca i prodavca.
@@ -365,15 +398,16 @@ export default function PijacaKlijent({
   }, [router]);
 
   const filterVaucera = useMemo(
-    () => ({ pretraga: pretraga ?? "", kategorije: selektovaneKat, mesta: lokacijeIzabrane, od: minCena, do: maxCena, sort, blizu }),
-    [pretraga, selektovaneKat, lokacijeIzabrane, minCena, maxCena, sort, blizu],
+    () => ({ pretraga: pretraga ?? "", kategorije: selektovaneKat, mesta: lokacijeIzabrane, od: minCena, do: maxCena, sort, radijus }),
+    [pretraga, selektovaneKat, lokacijeIzabrane, minCena, maxCena, sort, radijus],
   );
 
   // Pretraga je već pitala server, pa prazan spisak znači da takvog oglasa nema.
-  const pretragaSaServera = (pretraga ?? "").trim().length >= 2 || !!drzava;
+  const pretragaSaServera = (pretraga ?? "").trim().length >= 2 || !!drzava || sviURadijusu;
+  const nazivSorta = (s: string) => t(s === "novo" && radijus ? "sort_blizu" : `sort_${s}`);
 
   const brojAktivnihFiltera =
-    ((jeVauceri ? blizu : samoDomace) ? 1 : 0) + (!jeVauceri && drzava ? 1 : 0) + (lokacijeIzabrane.length > 0 ? 1 : 0) + (minCena || maxCena ? 1 : 0) + (sort !== "novo" ? 1 : 0);
+    (!jeVauceri && samoDomace ? 1 : 0) + (!jeVauceri && drzava ? 1 : 0) + (radijus ? 1 : 0) + (lokacijeIzabrane.length > 0 ? 1 : 0) + (minCena || maxCena ? 1 : 0) + (sort !== "novo" ? 1 : 0);
 
   return (
     <div className="space-y-5 pb-24 md:pb-0">
@@ -497,11 +531,6 @@ export default function PijacaKlijent({
 
       {/* Filteri: na telefonu ih otvara dugme „Filteri", na većem ekranu stoje u redu. */}
           <div className={`${filteriOtvoreni ? "flex" : "hidden"} sm:flex gap-2 flex-wrap items-center`}>
-            {jeVauceri && (
-              <Filter ukljucen={blizu} onClick={() => setBlizu((v) => !v)} disabled={!refKoord}>
-                {t("filter_blizu", { km: BLIZU_KM })}
-              </Filter>
-            )}
             {!jePotraznja && !jeVauceri && (
               <Filter ukljucen={samoDomace} onClick={() => setSamoDomace((v) => !v)}>
                 {t("samo_domace")}
@@ -588,6 +617,51 @@ export default function PijacaKlijent({
               )}
             </div>
 
+            {/* „Blizu mene” — oglasi i vaučeri u izabranom krugu, najbliži prvi. Na telefonu se
+                spisak otvara u redu ispod, kao kod iznosa. */}
+            <div className={`relative ${showUdaljenost ? "w-full sm:w-auto" : ""}`}>
+              <button
+                type="button"
+                onClick={() => setShowUdaljenost((v) => !v)}
+                aria-expanded={showUdaljenost}
+                className={klaseFiltera(!!radijus)}
+              >
+                {radijus ? t("filter_blizu", { km: radijus }) : t("blizu_mene")}
+              </button>
+              {showUdaljenost && (
+                <div className="mt-2 bg-kolo-surface rounded-kontrola border border-kolo-border p-1 sm:absolute sm:left-0 sm:z-20 sm:mt-1 sm:min-w-[16rem] sm:shadow-lg">
+                  {!mojeKoord && (
+                    <div className="p-2">
+                      <label htmlFor="udaljenost-odakle" className="mb-1 block text-xs font-medium text-kolo-muted">
+                        {t("udaljenost_odakle")}
+                      </label>
+                      <LokacijaSearch
+                        id="udaljenost-odakle"
+                        value={unosMesta}
+                        onChange={(v) => {
+                          setUnosMesta(v);
+                          setOdakle(!v.startsWith(NEIZABRANO) && koordinateZaMesto(v) ? v : "");
+                        }}
+                      />
+                    </div>
+                  )}
+                  {([null, ...RADIJUSI_KM] as const).map((km) => (
+                    <button
+                      key={km ?? "sve"}
+                      type="button"
+                      disabled={km !== null && !refKoord}
+                      onClick={() => { setRadijus(km ? String(km) : ""); setShowUdaljenost(false); }}
+                      className={`block w-full min-h-10 text-left px-3 py-1.5 rounded-kontrola text-sm transition-colors disabled:cursor-not-allowed disabled:opacity-50 ${
+                        radijus === km ? "bg-kolo-green-100 text-kolo-green-900 font-medium" : "text-kolo-text hover:bg-kolo-bg"
+                      }`}
+                    >
+                      {km ? t("udaljenost_do", { km }) : t("udaljenost_sve")}
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
+
             {/* Cena — dropdown sa min/max. Filter cene ostaje samo za ponudu, pa se kod potražnje sakriva. */}
             {!jePotraznja && (
             // Na telefonu se polja otvaraju u redu ispod, celom širinom; kao plutajući
@@ -644,7 +718,7 @@ export default function PijacaKlijent({
                 aria-expanded={showSort}
                 className={klaseFiltera(sort !== "novo")}
               >
-                {t(`sort_${sort}`)}
+                {nazivSorta(sort)}
               </button>
               {showSort && (
                 <div className="absolute z-20 left-0 mt-1 min-w-[10rem] bg-kolo-surface rounded-kontrola border border-kolo-border shadow-lg p-1">
@@ -657,7 +731,7 @@ export default function PijacaKlijent({
                         sort === val ? "bg-kolo-green-100 text-kolo-green-900 font-medium" : "text-kolo-text hover:bg-kolo-bg"
                       }`}
                     >
-                      {t(`sort_${val}`)}
+                      {nazivSorta(val)}
                     </button>
                   ))}
                 </div>
@@ -668,7 +742,7 @@ export default function PijacaKlijent({
 
       {jeVauceri ? (
         <VauceriKlijent
-          mojaLokacija={mojaLokacija}
+          odMesta={refMesto}
           ocitava={ocitavaVaucere}
           prijavljen={prijavljen}
           zatvoreno={vauceriZatvoreni}
@@ -677,7 +751,7 @@ export default function PijacaKlijent({
         />
       ) : (<>
       {/* Lista oglasa */}
-      {filtrirani.length === 0 && (trazi || cekaDrzavu) ? (
+      {filtrirani.length === 0 && (trazi || cekaDrzavu || cekaRadijus) ? (
         <Ucitavanje className="py-12 text-center" />
       ) : filtrirani.length === 0 ? (
         <div className={klaseKartice({ padding: "md" })}>
@@ -717,13 +791,13 @@ export default function PijacaKlijent({
               onKontakt={handleKontakt}
               t={t}
               prioritet={i < 2}
-              udaljenost={izracunajUdaljenost(refKoord, mestaOglasa(l))}
+              udaljenost={udaljenosti.get(l.id) ?? null}
             />
           ))}
         </div>
       )}
 
-      {imaJos && (
+      {imaJos && !sviURadijusu && (
         <div className="flex flex-col items-center gap-2">
           <button
             type="button"
@@ -741,25 +815,13 @@ export default function PijacaKlijent({
   );
 }
 
+const kljucUpita = (parametri: Record<string, string>) => new URLSearchParams(parametri).toString().toLowerCase();
+
 /** U filteru države BiH piše „RS/BiH” (odluka vlasnika 22.12.2026) i obuhvata celu BiH. */
 const nazivUFilteru = (d: (typeof DRZAVE_U_FILTERU)[number]) => (d === "RS" ? NAZIV_DRZAVE.RS : `RS/${OZNAKE[d]}`);
 
 /** „Novi Sad, Liman” → „Novi Sad”; zarez unutar zagrade („Grab (Bijelo Polje, Crna Gora)”) ostaje. */
 const bezDodatka = (mesto: string) => mesto.replace(/,(?![^(]*\)).*$/, "").trim();
-
-// Zaokružena udaljenost (km) od referentnog mesta do NAJBLIŽEG mesta oglasa;
-// null kad referenca nije zadata ili nijedno mesto oglasa nije prepoznato.
-function izracunajUdaljenost(refKoord: Koordinate | null, mesta: string[]): number | null {
-  if (!refKoord) return null;
-  let najbliza: number | null = null;
-  for (const m of mesta) {
-    const koord = koordinateZaMesto(m);
-    if (!koord) continue;
-    const d = udaljenostKm(refKoord, koord);
-    if (najbliza === null || d < najbliza) najbliza = d;
-  }
-  return najbliza === null ? null : Math.round(najbliza);
-}
 
 // ── Kartica oglasa ─────────────────────────────────────────────────────────────
 

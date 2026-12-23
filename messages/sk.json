@@ -2338,7 +2338,12 @@
     "gazdinstvo_poziv_veza": "Prihlás usadlosť",
     "pretrazi_vaucere": "Hľadať poukážky…",
     "ponudi_vaucer": "+ Ponúknuť poukážku",
-    "filter_blizu": "Blízko mňa (do {km} km)"
+    "filter_blizu": "Blízko mňa (do {km} km)",
+    "blizu_mene": "Blízko mňa",
+    "udaljenost_do": "Do {km} km",
+    "udaljenost_sve": "Všetky vzdialenosti",
+    "udaljenost_odakle": "Od ktorej obce?",
+    "sort_blizu": "Najbližšie"
   },
   "pocetna": {
     "chat_ukloni_razlog": "Dôvod odstránenia (vidí ho autor správy):",

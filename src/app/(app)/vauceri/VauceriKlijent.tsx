@@ -6,9 +6,9 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useTranslations, useLocale } from "next-intl";
 import { intlTag } from "@/lib/format";
-import { koordinateZaMesto, udaljenostKm, type Koordinate } from "@/lib/udaljenost";
+import { koordinateZaMesto, najblizaUdaljenost } from "@/lib/udaljenost";
 import { ikonaVaucera, IKONA_DOBRO } from "@/lib/vaucer-ikona-pravila";
-import { filtrirajVaucere, imaFiltera, type FilterVaucera, type VaucerZaFilter } from "@/lib/vaucer-filter-pravila";
+import { filtrirajVaucere, imaFiltera, mestaVaucera, type FilterVaucera, type VaucerZaFilter } from "@/lib/vaucer-filter-pravila";
 import LogotipPokrovitelja from "@/components/LogotipPokrovitelja";
 import IkonaVaucera from "@/components/IkonaVaucera";
 import Dugme, { klaseDugmeta } from "@/components/ui/Dugme";
@@ -97,7 +97,7 @@ const NOVO_DANA = 7;
 const KLJUC_POSETE = "kolo-vauceri-poseta";
 
 export default function VauceriKlijent({
-  mojaLokacija = null,
+  odMesta = null,
   ocitava = false,
   prijavljen = true,
   zatvoreno = null,
@@ -108,7 +108,8 @@ export default function VauceriKlijent({
   filter: FilterVaucera;
   /** Javlja celu ponudu, da forma zna mesta i broj po kategoriji. */
   onPonuda: (ponuda: VaucerZaFilter[]) => void;
-  mojaLokacija?: string | null;
+  /** Mesto od kog se mere udaljenosti: iz profila, ili izabrano na filteru „Blizu mene". */
+  odMesta?: string | null;
   ocitava?: boolean;
   /** Država iz koje vaučeri još nisu otvoreni (napomena iznad spiska); radnju odbija server. */
   zatvoreno?: Drzava | null;
@@ -163,13 +164,13 @@ export default function VauceriKlijent({
     setPrethodnaPoseta(ranije ?? Date.now() - NOVO_DANA * 86_400_000);
   }, []);
 
-  const refKoord = useMemo(() => koordinateZaMesto(mojaLokacija), [mojaLokacija]);
+  const refKoord = useMemo(() => koordinateZaMesto(odMesta), [odMesta]);
 
   const ponuda = useMemo(
     () =>
       (upisFilter ? dostupni.filter((d) => d.upisId === upisFilter) : dostupni).map((d) => ({
         ...d,
-        km: najblizeKm(refKoord, d.mestaPrikaz),
+        km: refKoord ? najblizaUdaljenost(refKoord, mestaVaucera(d)) : null,
       })),
     [dostupni, upisFilter, refKoord],
   );
@@ -432,20 +433,6 @@ export default function VauceriKlijent({
       )}
     </div>
   );
-}
-
-/** Najmanja udaljenost (km) od mesta sa profila do nekog mesta predaje; null kad se ne zna. */
-function najblizeKm(ref: Koordinate | null, mesta: string[]): number | null {
-  if (!ref) return null;
-  let min: number | null = null;
-  for (const m of mesta) {
-    // Prikaz mesta je „Mesto, adresa" — za koordinate je dovoljno naselje.
-    const k = koordinateZaMesto(m.split(",")[0]);
-    if (!k) continue;
-    const d = udaljenostKm(ref, k);
-    if (min === null || d < min) min = d;
-  }
-  return min === null ? null : Math.round(min);
 }
 
 /** Oznaka mesta — ista linijska ikona kao na naslovnoj (`KomeKartice`, „mesto"). */

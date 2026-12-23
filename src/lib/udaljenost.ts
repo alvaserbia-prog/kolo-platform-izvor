@@ -123,3 +123,26 @@ export function udaljenostIzmedjuMesta(
   if (!a || !b) return null;
   return udaljenostKm(a, b);
 }
+
+/** Ponuđeni poluprečnici filtera „Blizu mene" na Pijaci (oglasi i vaučeri), u kilometrima. */
+export const RADIJUSI_KM = [30, 50, 100, 200] as const;
+
+export function radijusIzTeksta(v: string | null | undefined): number | null {
+  return RADIJUSI_KM.find((r) => String(r) === v) ?? null;
+}
+
+/**
+ * Udaljenost (ceo broj km) od referentne tačke do NAJBLIŽEG od datih mesta; `null` kad
+ * nijedno nije prepoznato. Isti broj stoji na kartici oglasa i po njemu se filtrira, na
+ * ekranu i na serveru.
+ */
+export function najblizaUdaljenost(od: Koordinate, mesta: string[]): number | null {
+  let najbliza: number | null = null;
+  for (const m of mesta) {
+    const koord = koordinateZaMesto(m);
+    if (!koord) continue;
+    const d = udaljenostKm(od, koord);
+    if (najbliza === null || d < najbliza) najbliza = d;
+  }
+  return najbliza === null ? null : Math.round(najbliza);
+}

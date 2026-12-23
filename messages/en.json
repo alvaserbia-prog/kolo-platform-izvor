@@ -2338,7 +2338,12 @@
     "gazdinstvo_poziv_veza": "Register a farm",
     "pretrazi_vaucere": "Search vouchers…",
     "ponudi_vaucer": "+ Offer a voucher",
-    "filter_blizu": "Near me (up to {km} km)"
+    "filter_blizu": "Near me (up to {km} km)",
+    "blizu_mene": "Near me",
+    "udaljenost_do": "Up to {km} km",
+    "udaljenost_sve": "All distances",
+    "udaljenost_odakle": "From which place?",
+    "sort_blizu": "Nearest"
   },
   "pocetna": {
     "chat_ukloni_razlog": "Reason for removal (the author of the message will see it):",
