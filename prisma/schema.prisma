@@ -2177,6 +2177,18 @@ model AuditLog {
   @@index([createdAt(sort: Desc)])
 }
 
+// Admin upozorenje koje čeka dnevni sažetak (`posaljiAdminAlert`, `{ mejl: "sazetak" }`).
+// `uSazetku` = već poslato. Briše se posle 30 dana (cron `admin-sazetak`).
+model AdminDogadjaj {
+  id        String   @id @default(uuid())
+  naslov    String
+  tekst     String
+  createdAt DateTime @default(now())
+  uSazetku  Boolean  @default(false)
+
+  @@index([uSazetku, createdAt])
+}
+
 // Dnevnik aktivnosti prijavljenih korisnika: koja stranica je otvorena i kada.
 // Beleži se SAMO za prijavljene korisnike (gosti nikad); ponovna poseta iste
 // stranice unutar 5 min se ne duplira. Retencija 12 meseci (GDPR cron —

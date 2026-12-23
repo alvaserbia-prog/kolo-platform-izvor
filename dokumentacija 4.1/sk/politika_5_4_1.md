@@ -538,7 +538,7 @@
 
 4) elektronická pošta: Resend, Inc. (Spojené štáty americké), výlučne na systémové oznámenia; oznámenie o novej správe obsahuje úryvok tejto správy;
 
-5) upozornenia Fondácii: Telegram Messenger Inc. (Spojené štáty americké), výlučne na upovedomenie Fondácie o udalostiach, ktoré vyžadujú jej konanie; upozornenie obsahuje pseudonym, druh udalosti a krátky opis, ktorý ju označuje (napríklad názov úlohy alebo nadpis nahlásenia chyby), a neobsahuje údaje z prihlášky do programu podpory ani obsah správ používateľov; rovnaké upozornenie sa zasiela aj elektronickou poštou;
+5) upozornenia Fondácii: Telegram Messenger Inc. (Spojené štáty americké), výlučne na upovedomenie Fondácie o udalostiach, ktoré vyžadujú jej konanie; upozornenie obsahuje pseudonym, druh udalosti a krátky opis, ktorý ju označuje (napríklad názov úlohy alebo nadpis nahlásenia chyby), a neobsahuje údaje z prihlášky do programu podpory ani obsah správ používateľov; upozornenie sa môže zaslať aj elektronickou poštou, ihneď alebo v dennom prehľade; upozornenie o žiadosti o nové heslo obsahuje skrátenú adresu elektronickej pošty; upozornenie určené do denného prehľadu sa uchováva v databáze a vymaže sa po uplynutí 30 dní, aj keď účet medzitým zanikne;
 
 6) meranie návštevnosti: Google Ireland Limited, resp. Google LLC, výlučne na základe súhlasu, a Vercel Inc. bez súborov cookie (článok 10);
 

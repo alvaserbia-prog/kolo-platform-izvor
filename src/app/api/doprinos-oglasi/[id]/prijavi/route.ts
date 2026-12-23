@@ -41,7 +41,8 @@ export async function POST(
     });
     void posaljiAdminAlert(
       r.primljen ? "Nova prijava za zadatak (primljena)" : "Nova prijava za zadatak (čeka odobrenje plana)",
-      `Zadatak: ${r.naslov}\nKorisnik: ${session.user.pseudonim}`
+      `Zadatak: ${r.naslov}\nKorisnik: ${session.user.pseudonim}`,
+      { mejl: "sazetak" }
     );
     return NextResponse.json({ ok: true, primljen: r.primljen });
   } catch (e) {

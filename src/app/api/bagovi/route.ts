@@ -87,7 +87,8 @@ export async function POST(req: NextRequest) {
 
   void posaljiAdminAlert(
     "Nova prijava baga",
-    `Naslov: ${naslov}\nPrijavio: ${session.user.pseudonim}`
+    `Naslov: ${naslov}\nPrijavio: ${session.user.pseudonim}`,
+    { mejl: "sazetak" }
   );
 
   return NextResponse.json({ ok: true, id: bag.id }, { status: 201 });

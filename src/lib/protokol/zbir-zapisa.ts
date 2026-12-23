@@ -79,7 +79,7 @@ export async function proveriZbir(tx: Tx, snimak: SnimakZbira, radnja: string): 
     const poruka = `Zero-sum narušen! Zbir balansa: ${zbir} (zatečeno, uočeno pri: ${radnja})`;
     if (process.env.NODE_ENV === "production") {
       console.error("[zero-sum]", poruka);
-      void posaljiAdminAlert("Zero-sum narušen", poruka);
+      void posaljiAdminAlert("Zero-sum narušen", poruka, { mejl: "odmah" });
     } else {
       throw new ZbirGreska(poruka);
     }

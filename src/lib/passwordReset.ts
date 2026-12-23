@@ -70,7 +70,8 @@ export async function posaljiResetEmail(
   if (!poslat) {
     void posaljiAdminAlert(
       "Reset lozinke — Resend greška",
-      `Email: ${skratiEmail(email)}\nTip: ${imaLozinku ? "reset" : "postavljanje"}\nDetalji u logu funkcije.`
+      `Email: ${skratiEmail(email)}\nTip: ${imaLozinku ? "reset" : "postavljanje"}\nDetalji u logu funkcije.`,
+      { mejl: "odmah" }
     );
     throw new Error("Email nije poslat");
   }
@@ -78,7 +79,8 @@ export async function posaljiResetEmail(
   // Uspešno poslat — admin alert za debugging
   void posaljiAdminAlert(
     "Reset lozinke — email poslat",
-    `Za: ${skratiEmail(email)}\nTip: ${imaLozinku ? "reset" : "postavljanje"}\nLink važi 1h.`
+    `Za: ${skratiEmail(email)}\nTip: ${imaLozinku ? "reset" : "postavljanje"}\nLink važi 1h.`,
+    { mejl: "sazetak" }
   );
 }
 

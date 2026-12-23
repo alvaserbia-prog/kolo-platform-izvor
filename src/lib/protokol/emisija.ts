@@ -89,7 +89,7 @@ async function checkZeroSum(tx: Parameters<Parameters<typeof prisma.$transaction
     const poruka = `Zero-sum narušen! Zbir balansa: ${sum}`;
     if (process.env.NODE_ENV === "production") {
       console.error("[zero-sum]", poruka);
-      void posaljiAdminAlert("Zero-sum narušen", poruka);
+      void posaljiAdminAlert("Zero-sum narušen", poruka, { mejl: "odmah" });
     } else {
       throw new Error(poruka);
     }

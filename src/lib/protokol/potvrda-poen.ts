@@ -197,6 +197,7 @@ export async function probajUpisatiPotvrdu(
       void posaljiAdminAlert(
         "Upis POEN-a po potvrdi je polovičan",
         `Veza ${vezaId}: verifikatoru je upisano ${POEN_VERIFIKATOR}, verifikovanom (${veza.verifikovani.pseudonim}) NIJE. Potrebna ručna ispravka.`,
+        { mejl: "odmah" },
       );
     }
 

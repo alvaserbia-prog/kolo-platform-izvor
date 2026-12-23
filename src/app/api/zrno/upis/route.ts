@@ -61,7 +61,8 @@ export async function POST(req: NextRequest) {
 
   void posaljiAdminAlert(
     "Zahtev za upis ZRNA",
-    `Korisnik: ${session.user.pseudonim}\nIznos: ${poenIznos.toLocaleString("sr-RS")} POEN`
+    `Korisnik: ${session.user.pseudonim}\nIznos: ${poenIznos.toLocaleString("sr-RS")} POEN`,
+    { mejl: "odmah" }
   );
 
   return NextResponse.json({ ok: true, poruka: "Zahtev je primljen. Izvršava se u ponoć." });

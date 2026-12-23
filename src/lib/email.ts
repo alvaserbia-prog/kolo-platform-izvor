@@ -11,7 +11,7 @@
  * Nikad ne baca grešku — kao `adminAlert` i `push`. Mejl je propratni kanal;
  * zvonce u aplikaciji radi nezavisno i ne sme da padne ako Resend zakaže.
  *
- * Env varijable (Vercel, sva okruženja):
+ * Mejl izlazi samo sa produkcije (`resendUkljucen`). Env varijable (Vercel):
  *   RESEND_API_KEY  — API ključ sa resend.com (bez njega je slanje no-op)
  *   RESEND_FROM     — pošiljalac, npr. "KOLO <noreply@ekolo.rs>" (opciono)
  *   NEXTAUTH_URL    — bazni URL za linkove u mejlu (fallback NEXT_PUBLIC_BASE_URL)
@@ -24,6 +24,7 @@ import { randomBytes } from "crypto";
 import { jeKopijaProdukcije } from "./kopija-produkcije";
 import { prevedi } from "./prevod-servera";
 import { prisma } from "./prisma";
+import { resendUkljucen, zabeleziResendGresku } from "./resend-limit";
 
 /** Dozvoljeni host-ovi za linkove u mejlu — sprečava host-header poisoning. */
 function jeDozvoljenHost(host: string): boolean {
@@ -139,6 +140,10 @@ export async function posaljiEmailRaw(
     console.log(`[${kontekst}] kopija produkcione baze — email nije poslat`);
     return false;
   }
+  if (!resendUkljucen()) {
+    console.log(`[${kontekst}] nije produkcija — email nije poslat`);
+    return false;
+  }
   // Env se čita u runtime-u (ne module-level) da bi se promena na Vercel-u
   // odmah pokupila, bez ostatka starog keša.
   const RESEND_KEY = process.env.RESEND_API_KEY;
@@ -160,7 +165,7 @@ export async function posaljiEmailRaw(
 
     if (!res.ok) {
       const errText = await res.text().catch(() => "");
-      console.error(`[${kontekst}] Resend HTTP ${res.status}: ${errText}`);
+      await zabeleziResendGresku(kontekst, res.status, errText);
       return false;
     }
     return true;
@@ -220,6 +225,10 @@ export async function posaljiEmailBatch(
     console.log(`[${kontekst}] kopija produkcione baze — porcija nije poslata`);
     return false;
   }
+  if (!resendUkljucen()) {
+    console.log(`[${kontekst}] nije produkcija — porcija nije poslata`);
+    return false;
+  }
 
   const RESEND_KEY = process.env.RESEND_API_KEY;
   const RESEND_FROM = process.env.RESEND_FROM ?? "KOLO <noreply@ekolo.rs>";
@@ -240,7 +249,7 @@ export async function posaljiEmailBatch(
 
     if (!res.ok) {
       const errText = await res.text().catch(() => "");
-      console.error(`[${kontekst}] Resend HTTP ${res.status}: ${errText}`);
+      await zabeleziResendGresku(kontekst, res.status, errText);
       return false;
     }
     return true;

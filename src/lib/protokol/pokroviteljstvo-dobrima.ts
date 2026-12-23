@@ -665,7 +665,7 @@ export async function potpisiUgovorDobra(
       },
     });
     if (r.count === 0) throw new VaucerGreska("Ugovor je već potpisan.", 409);
-    void posaljiAdminAlert("Nova prijava pokroviteljstva dobrima (potpisana)", `Davalac: ${u.naziv}`);
+    void posaljiAdminAlert("Nova prijava pokroviteljstva dobrima (potpisana)", `Davalac: ${u.naziv}`, { mejl: "sazetak" });
     return { cekaFondaciju: true as const };
   }
   return realizujUgovorDobra(id, userId, sada, "CEKA_POTPIS", { potpisKodHash: u.potpisKodHash }, requestOrigin);

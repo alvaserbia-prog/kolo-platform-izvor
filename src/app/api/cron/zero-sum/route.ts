@@ -26,6 +26,7 @@ export async function GET(req: NextRequest) {
     await posaljiAdminAlert(
       "Zero-sum narušen (dnevna provera)",
       `Zbir svih stanja nije nula: ${zbir}.\nProveriti poslednje radnje koje pišu stanje mimo emitujPoen().`,
+      { mejl: "odmah" },
     );
     return NextResponse.json({ ok: false, zbir }, { status: 500 });
   }

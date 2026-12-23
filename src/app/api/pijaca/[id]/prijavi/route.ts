@@ -51,6 +51,7 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
     void posaljiAdminAlert(
       "Prijavljen oglas na Pijaci",
       `Oglas: ${oglas.title}\nOglašivač: ${oglas.seller.pseudonim}\nPrijavio: ${session.user.pseudonim}\nRazlog: ${RAZLOG_OPIS[razlog]}${opis ? `\nObjašnjenje: ${opis}` : ""}`,
+      { mejl: "odmah" },
     );
   }
 

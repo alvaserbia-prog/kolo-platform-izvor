@@ -40,7 +40,8 @@ export async function POST(req: NextRequest) {
       // Debug alert — javlja zašto email NIJE poslat (nalog ne postoji ili nije aktivan)
       void posaljiAdminAlert(
         "Reset lozinke — nalog NIJE pronađen",
-        `Trazeni email: ${skratiEmail(trazeniEmail)}\nNalog postoji: ${!!user}\nStatus: ${user?.status ?? "n/a"}`
+        `Trazeni email: ${skratiEmail(trazeniEmail)}\nNalog postoji: ${!!user}\nStatus: ${user?.status ?? "n/a"}`,
+        { mejl: "sazetak" }
       );
     }
 

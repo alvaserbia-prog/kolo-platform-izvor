@@ -538,7 +538,7 @@
 
 4) email: Resend, Inc. (United States of America), exclusively for system notifications; the notification of a new message contains an excerpt of that message;
 
-5) alerts to the Foundation: Telegram Messenger Inc. (United States of America), exclusively for notifying the Foundation of events requiring its action; an alert contains the pseudonym, the type of event and a short description identifying it (for example the name of a task or the title of an error report), and does not contain data from an application for a support programme or the content of users' messages; the same alert is also sent by email;
+5) alerts to the Foundation: Telegram Messenger Inc. (United States of America), exclusively for notifying the Foundation of events requiring its action; an alert contains the pseudonym, the type of event and a short description identifying it (for example the name of a task or the title of an error report), and does not contain data from an application for a support programme or the content of users' messages; an alert may also be sent by email, immediately or in a daily summary; an alert about a request for a new password contains a shortened email address; an alert intended for the daily summary is kept in the database and deleted after 30 days, even if the account ceases to exist in the meantime;
 
 6) traffic measurement: Google Ireland Limited or Google LLC, exclusively upon consent, and Vercel Inc. without cookies (Article 10);
 

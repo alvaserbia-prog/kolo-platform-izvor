@@ -320,7 +320,8 @@ export async function pokreniNadzorIntegriteta(): Promise<NadzorRezultat> {
     );
     void posaljiAdminAlert(
       "Nadzor integriteta — HITNO",
-      `Novih HITNO nalaza: ${noviHitni}\nUkupno otvoreno: ${redovi.length} (HITNO ${hitno}, UPOZORENJE ${upozorenje})`
+      `Novih HITNO nalaza: ${noviHitni}\nUkupno otvoreno: ${redovi.length} (HITNO ${hitno}, UPOZORENJE ${upozorenje})`,
+      { mejl: "odmah" }
     );
   }
 

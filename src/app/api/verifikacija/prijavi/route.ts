@@ -60,7 +60,8 @@ export async function POST(req: NextRequest) {
 
   void posaljiAdminAlert(
     "Prijava verifikacije",
-    `Korisnik: ${session.user.pseudonim}\nVerifikatori: ${verifikatori}\n${opis}`
+    `Korisnik: ${session.user.pseudonim}\nVerifikatori: ${verifikatori}\n${opis}`,
+    { mejl: "odmah" }
   );
 
   return NextResponse.json({ ok: true });

@@ -476,7 +476,7 @@ export async function prihvatiPripremu(
       prisma.pripremaCenovnik.deleteMany({ where: { pripremaId: id } }),
       prisma.pripremaPokroviteljstva.update({ where: { id }, data: { prihvacenoAt: new Date(), prihvatanjeAt: null } }),
     ]);
-    void posaljiAdminAlert("Pripremljen upis pokrovitelja je prihvaćen", `Upis: ${upisId}`);
+    void posaljiAdminAlert("Pripremljen upis pokrovitelja je prihvaćen", `Upis: ${upisId}`, { mejl: "sazetak" });
     return { upisId, prijavaId };
   } catch (e) {
     // Zapamćeni koraci ostaju; otključava se, pa ponovni klik nastavlja od koraka koji je pao.
@@ -498,7 +498,7 @@ export async function odbijPripremu(id: string, userId: string) {
   // Kad je upis već nastao u prekinutom prihvatanju, pripremljeno se ne briše — nastavlja se.
   const d = await prisma.pripremaPokroviteljstva.deleteMany({ where: { id, prihvacenoAt: null, upisId: null, prihvatanjeAt: null } });
   if (d.count !== 1) throw new PripremaGreska("Prihvatanje je već počelo, pa pripremljeno ne može da se odbije.", 409);
-  void posaljiAdminAlert("Pripremljen upis pokrovitelja je odbijen", "Lice iz upisa je odbilo pripremljen upis; obrisan je.");
+  void posaljiAdminAlert("Pripremljen upis pokrovitelja je odbijen", "Lice iz upisa je odbilo pripremljen upis; obrisan je.", { mejl: "sazetak" });
 }
 
 /** Pregled za superadmina: pripremljeno koje čeka i prihvaćeno (bez fotografija). */

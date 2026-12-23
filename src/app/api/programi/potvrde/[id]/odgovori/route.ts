@@ -74,7 +74,8 @@ export async function POST(
   // uneti podaci ionako otvoreni samo superadminu.
       void posaljiAdminAlert(
         "Prijava spremna za odobravanje",
-        `Uslov je potvrdio član Kola, pa prijava čeka odluku Fondacije.\nDetalji su u admin panelu.`
+        `Uslov je potvrdio član Kola, pa prijava čeka odluku Fondacije.\nDetalji su u admin panelu.`,
+        { mejl: "sazetak" }
       );
       await obavesti(potvrda.enrollment.userId, {
         tip: "info",
@@ -118,9 +119,11 @@ export async function POST(
     tekst: `Tvoja prijava za program „${programLabel}" je odbijena jer je tvoj verifikator nije potvrdio. Obrazloženje: ${obrazlozenje}`,
     link: "/programi",
   });
+  // 🔴 Ni obrazloženje ne ide u kanal upozorenja: slobodan tekst može da nosi podatak o zdravlju.
   void posaljiAdminAlert(
     "Prijava na program odbijena (verifikator)",
-    `Verifikator: ${verifikatorPseudonim}\nObrazloženje: ${obrazlozenje}\nDetalji su u admin panelu.`
+    `Verifikator: ${verifikatorPseudonim}\nDetalji su u admin panelu.`,
+    { mejl: "sazetak" }
   );
 
   return NextResponse.json({ ok: true, odbijeno: true });

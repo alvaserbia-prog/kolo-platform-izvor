@@ -38,7 +38,8 @@ export async function POST(req: NextRequest) {
 
   void posaljiAdminAlert(
     "Zahtev za zaključavanje ZRNA",
-    `Korisnik: ${session.user.pseudonim}\nKoličina: ${kolicina.toLocaleString("sr-RS")} ZRNA`
+    `Korisnik: ${session.user.pseudonim}\nKoličina: ${kolicina.toLocaleString("sr-RS")} ZRNA`,
+    { mejl: "odmah" }
   );
 
   return NextResponse.json({ ok: true, poruka: "Zahtev je primljen. ZRNO se aktivira u ponoć." });

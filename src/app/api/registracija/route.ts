@@ -147,6 +147,7 @@ export async function POST(req: NextRequest) {
     void posaljiAdminAlert(
       "Nov korisnik se priključio",
       `Pseudonim: ${user.pseudonim}\nNačin: registracija (email)\nVerifikovan: ne`,
+      { mejl: "ne" },
     );
 
     return NextResponse.json({ ok: true, id: user.id }, { status: 201 });

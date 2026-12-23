@@ -136,8 +136,8 @@ export async function obavestiAdmineNoviKorisnik(noviUserId: string, pseudonim: 
         // Namerno interni id, ne pseudonim: link se ČUVA u bazi i u mejlu, a
         // pseudonim se može promeniti — id ne može. Profil prima oba.
         `/profil/${noviUserId}`,
-        // Bez mejla: admini isti događaj već dobijaju preko `posaljiAdminAlert`
-        // (email + Telegram) iz rute registracije — inače bi stigao dvaput.
+        // Bez mejla: za novog korisnika mejl ne ide ni ovde ni kroz `posaljiAdminAlert`
+        // (odluka vlasnika 23.12.2026) — ostaju zvonce i Telegram.
         { email: false },
       ),
     ),

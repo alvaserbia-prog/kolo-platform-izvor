@@ -119,6 +119,7 @@ export async function POST(req: NextRequest) {
   void posaljiAdminAlert(
     "Nov korisnik se priključio",
     `Pseudonim: ${trimmed}\nNačin: ${session.user.pendingProvider ?? "OAuth"}\nVerifikovan: ne`,
+    { mejl: "ne" },
   );
   if (!adresaPotvrdjena) void posaljiPotvrduAdrese(created.id, req.nextUrl.origin);
 

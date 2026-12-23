@@ -141,7 +141,8 @@ export async function POST(
 
   void posaljiAdminAlert(
     "Novo izvršenje (operativni doprinos)",
-    `Zadatak: ${oglas.title}\nKorisnik: ${session.user.pseudonim}\nPredloženi POEN: ${predlozeni.toLocaleString("sr-RS")}`
+    `Zadatak: ${oglas.title}\nKorisnik: ${session.user.pseudonim}\nPredloženi POEN: ${predlozeni.toLocaleString("sr-RS")}`,
+    { mejl: "sazetak" }
   );
 
   return NextResponse.json({ ok: true, predlozeniPoen: predlozeni });

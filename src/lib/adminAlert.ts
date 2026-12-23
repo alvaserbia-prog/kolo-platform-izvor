@@ -1,6 +1,6 @@
 /**
  * Centralni dispečer admin upozorenja.
- * Šalje paralelno na Telegram i email (Resend).
+ * Šalje na Telegram i, zavisno od načina, mejlom (Resend) odmah ili u jutarnjem sažetku.
  * NIKAD ne baca grešku — API poziv uvek prolazi čak i ako notifikacija ne uspe.
  *
  * Potrebne env varijable:
@@ -10,6 +10,11 @@
  *   ADMIN_EMAIL         — email adresa admina (primalac)
  *   RESEND_FROM         — pošiljalac (npr. "KOLO <noreply@ekolo.rs>"), opcionalno
  */
+import { prisma } from "./prisma";
+import { resendUkljucen, zabeleziResendGresku } from "./resend-limit";
+import { okruzenjeTag, posaljiTelegram, telegramPodesen } from "./telegram";
+
+export { escMarkdown } from "./telegram";
 
 /**
  * Tekst upozorenja često nosi ono što je korisnik ukucao (adresa, pseudonim,
@@ -27,10 +32,6 @@ export function escHtml(s: string): string {
     .replace(/'/g, "&#39;");
 }
 
-export function escMarkdown(s: string): string {
-  return s.replace(/([_*`\[])/g, "\\$1");
-}
-
 /** `marko@gmail.com` → `m***@gmail.com` — dovoljno da se slučaj prepozna, bez pune adrese. */
 export function skratiEmail(email: string): string {
   const at = email.lastIndexOf("@");
@@ -38,38 +39,40 @@ export function skratiEmail(email: string): string {
   return `${email[0]}***${email.slice(at)}`;
 }
 
-async function posaljiTelegram(naslov: string, tekst: string): Promise<void> {
-  const BOT_TOKEN = process.env.TELEGRAM_BOT_TOKEN;
-  const CHAT_ID = process.env.TELEGRAM_CHAT_ID;
-  if (!BOT_TOKEN || !CHAT_ID) return;
+/** Pošalji mejl na ADMIN_EMAIL. Vraća `true` ako ga je Resend prihvatio. Ne baca. */
+export async function posaljiAdminMejl(naslov: string, html: string): Promise<boolean> {
+  if (!resendUkljucen()) return false;
+  const RESEND_KEY = process.env.RESEND_API_KEY;
+  const ADMIN_EMAIL = process.env.ADMIN_EMAIL;
+  const RESEND_FROM = process.env.RESEND_FROM ?? "KOLO <noreply@ekolo.rs>";
+  if (!RESEND_KEY || !ADMIN_EMAIL) return false;
 
-  const poruka = `🔔 *${escMarkdown(naslov)}*\n\n${escMarkdown(tekst)}`;
-
-  const res = await fetch(
-    `https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`,
-    {
+  try {
+    const res = await fetch("https://api.resend.com/emails", {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: {
+        Authorization: `Bearer ${RESEND_KEY}`,
+        "Content-Type": "application/json",
+      },
       body: JSON.stringify({
-        chat_id: CHAT_ID,
-        text: poruka,
-        parse_mode: "Markdown",
+        from: RESEND_FROM,
+        to: ADMIN_EMAIL,
+        subject: `[KOLO] ${okruzenjeTag()} ${naslov.replace(/[\r\n]+/g, " ")}`,
+        html,
       }),
+    });
+    if (!res.ok) {
+      await zabeleziResendGresku("adminAlert", res.status, await res.text().catch(() => ""));
+      return false;
     }
-  );
-
-  if (!res.ok) {
-    const greskaTekst = await res.text().catch(() => "");
-    console.error(`[adminAlert] Telegram HTTP ${res.status}: ${greskaTekst}`);
+    return true;
+  } catch (err) {
+    console.error("[adminAlert] Email greška:", err);
+    return false;
   }
 }
 
 async function posaljiEmail(naslov: string, tekst: string): Promise<void> {
-  const RESEND_KEY = process.env.RESEND_API_KEY;
-  const ADMIN_EMAIL = process.env.ADMIN_EMAIL;
-  const RESEND_FROM = process.env.RESEND_FROM ?? "KOLO <noreply@ekolo.rs>";
-  if (!RESEND_KEY || !ADMIN_EMAIL) return;
-
   const redovi = tekst
     .split("\n")
     .map((r) => `<tr><td style="padding:4px 0;color:#374151;">${escHtml(r)}</td></tr>`)
@@ -77,7 +80,7 @@ async function posaljiEmail(naslov: string, tekst: string): Promise<void> {
 
   const html = `
     <div style="font-family:sans-serif;max-width:480px;margin:0 auto;padding:24px;">
-      <h2 style="margin:0 0 16px;font-size:18px;color:#111827;">${escHtml(naslov)}</h2>
+      <h2 style="margin:0 0 16px;font-size:18px;color:#111827;">${okruzenjeTag()} ${escHtml(naslov)}</h2>
       <table style="width:100%;border-collapse:collapse;">
         ${redovi}
       </table>
@@ -87,59 +90,54 @@ async function posaljiEmail(naslov: string, tekst: string): Promise<void> {
     </div>
   `;
 
-  const res = await fetch("https://api.resend.com/emails", {
-    method: "POST",
-    headers: {
-      Authorization: `Bearer ${RESEND_KEY}`,
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify({
-      from: RESEND_FROM,
-      to: ADMIN_EMAIL,
-      subject: `[KOLO] ${naslov.replace(/[\r\n]+/g, " ")}`,
-      html,
-    }),
-  });
+  await posaljiAdminMejl(naslov, html);
+}
 
-  if (!res.ok) {
-    const greskaTekst = await res.text().catch(() => "");
-    console.error(`[adminAlert] Resend HTTP ${res.status}: ${greskaTekst}`);
+/**
+ * Kako upozorenje ide mejlom (odluka vlasnika 23.12.2026; Resend daje 100 mejlova dnevno,
+ * a prednost imaju mejlovi članovima). Telegram ide uvek.
+ *   "odmah"   — traži brzu radnju
+ *   "sazetak" — rutinsko: upisuje se u `AdminDogadjaj` i ide u jutarnji mejl (cron `admin-sazetak`)
+ *   "ne"      — bez mejla
+ */
+export type NacinMejla = "odmah" | "sazetak" | "ne";
+
+/** Upis za jutarnji sažetak. Vraća `false` ako upis nije uspeo. */
+async function upisiZaSazetak(naslov: string, tekst: string): Promise<boolean> {
+  try {
+    await prisma.adminDogadjaj.create({ data: { naslov, tekst } });
+    return true;
+  } catch (err) {
+    console.error("[adminAlert] Upis za sažetak nije uspeo, mejl ide odmah:", err);
+    return false;
   }
 }
 
 /**
- * Pošalji admin upozorenje paralelno na Telegram i email.
+ * Pošalji admin upozorenje na Telegram i, po izabranom načinu, mejlom.
  * Pozivaj kao `void posaljiAdminAlert(...)` da ne blokiraš odgovor API rute.
+ * Način se navodi u svakom pozivu (brana: `admin-upozorenja-izvor.test.ts`).
+ *
+ * Bez podešenog Telegrama svako upozorenje ide mejlom odmah, da ne nestane.
  *
  * @param naslov - Naslov događaja (npr. "Nova verifikacija")
  * @param tekst  - Telo poruke, redovi odvojeni \n
  */
-/** Oznaka okruženja iz kog je alert poslat — da se test ne meša sa produkcijom. */
-function okruzenjeTag(): string {
-  switch (process.env.VERCEL_ENV) {
-    case "production":
-      return "[PROD]";
-    case "preview":
-      return "[TEST]";
-    default:
-      return "[DEV]";
-  }
-}
-
 export async function posaljiAdminAlert(
   naslov: string,
-  tekst: string
+  tekst: string,
+  opcije?: { mejl?: NacinMejla },
 ): Promise<void> {
-  const naslovTag = `${okruzenjeTag()} ${naslov}`;
+  const nacin = telegramPodesen() ? (opcije?.mejl ?? "sazetak") : "odmah";
+
+  const mejl = async () => {
+    if (nacin === "ne") return;
+    if (nacin === "sazetak" && (await upisiZaSazetak(naslov, tekst))) return;
+    await posaljiEmail(naslov, tekst);
+  };
+
   try {
-    await Promise.all([
-      posaljiTelegram(naslovTag, tekst).catch((err) =>
-        console.error("[adminAlert] Telegram greška:", err)
-      ),
-      posaljiEmail(naslovTag, tekst).catch((err) =>
-        console.error("[adminAlert] Email greška:", err)
-      ),
-    ]);
+    await Promise.all([posaljiTelegram(`${okruzenjeTag()} ${naslov}`, tekst), mejl()]);
   } catch (err) {
     console.error("[adminAlert] Neočekivana greška:", err);
   }

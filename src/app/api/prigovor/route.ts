@@ -203,7 +203,8 @@ export async function POST(req: NextRequest) {
 
   void posaljiAdminAlert(
     "Novi prigovor na odluku",
-    `Tip: ${tipOdluke}\nKorisnik: ${session.user.pseudonim}`
+    `Tip: ${tipOdluke}\nKorisnik: ${session.user.pseudonim}`,
+    { mejl: "odmah" }
   );
 
 

@@ -247,7 +247,8 @@ export async function POST(
     "Nova prijava na program",
     verifikatori.length > 0
       ? `Učesnik: ${korisnik.pseudonim}\nČeka potvrdu ${verifikatori.length} člana Kola.\nDetalji su u admin panelu.`
-      : `Učesnik: ${korisnik.pseudonim}\nNema člana Kola koji ga lično zna, pa ispunjenost uslova potvrđuje Fondacija.\nDetalji su u admin panelu.`
+      : `Učesnik: ${korisnik.pseudonim}\nNema člana Kola koji ga lično zna, pa ispunjenost uslova potvrđuje Fondacija.\nDetalji su u admin panelu.`,
+    { mejl: "sazetak" }
   );
 
   return NextResponse.json({ ok: true, brojVerifikatora: verifikatori.length });

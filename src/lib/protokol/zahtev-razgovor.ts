@@ -456,6 +456,7 @@ async function obavestiClanoveKola(autorId: string, pseudonim: string, mesto: st
       await posaljiAdminAlert(
         "Upisnik ZRNA čeka poziv radi potvrde",
         `„${pseudonim}" je upisao ZRNO i traži razgovor radi potvrde. Fondacija obezbeđuje da ga čuvar Kola pozove najkasnije do ${rok} (Pravilnik o dokazu stvarnosti čl. 11).`,
+        { mejl: "odmah" },
       );
     } else {
       // Rok od sedam dana važi za svakoga na spisku (čl. 11, set 4.8.3); Fondacija ga
@@ -465,6 +466,7 @@ async function obavestiClanoveKola(autorId: string, pseudonim: string, mesto: st
       await posaljiAdminAlert(
         "Nov zahtev na spisku za poziv",
         `Neko je dospeo na spisak za poziv${radiPotvrde ? " radi potvrde" : ""}. Fondacija obezbeđuje da ga ${radiPotvrde ? "čuvar" : "član"} Kola pozove najkasnije do ${rok} (Pravilnik o dokazu stvarnosti čl. 11).`,
+        { mejl: "odmah" },
       );
     }
   } catch (e) {
@@ -599,6 +601,7 @@ export async function podsetiNaZakasnelePozive(): Promise<number> {
       await posaljiAdminAlert(
         "Pozivi sa spiska kasne",
         `Na spisku za poziv ${n === 1 ? "je jedan zahtev" : `je ${n} zahteva`} čiji je rok prošao, a ime i broj niko nije otvorio. Fondacija obezbeđuje poziv (Pravilnik o dokazu stvarnosti čl. 11) — spisak je na stranici Potvrde.`,
+        { mejl: "odmah" },
       );
     }
     return n;

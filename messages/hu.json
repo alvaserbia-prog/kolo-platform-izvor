@@ -1435,7 +1435,7 @@
     },
     "privatnost": {
       "naslov": "A KOLO platform adatvédelmi szabályzata",
-      "ver": "5.3.9"
+      "ver": "5.4.1"
     },
     "statut": {
       "naslov": "A KOLO Alapítvány alapszabálya",
@@ -1447,7 +1447,7 @@
     },
     "radnjeObrade": {
       "naslov": "Adatkezelési tevékenységek nyilvántartása",
-      "ver": "5.3.9"
+      "ver": "5.4.1"
     },
     "rizici": {
       "naslov": "Kockázatvállalási nyilatkozat",
@@ -1482,13 +1482,13 @@
     "meta_uslovi_title": "Felhasználási feltételek · KOLO",
     "meta_uslovi_desc": "A KOLO platform felhasználási feltételei, 5.3.8-os verzió",
     "meta_privatnost_title": "Adatvédelmi szabályzat · KOLO",
-    "meta_privatnost_desc": "A KOLO platform adatvédelmi szabályzata, 5.3.9-os verzió",
+    "meta_privatnost_desc": "A KOLO platform adatvédelmi szabályzata, 5.4.1-os verzió",
     "meta_statut_title": "A KOLO Alapítvány alapszabálya · KOLO",
     "meta_statut_desc": "A KOLO Alapítvány alapszabálya, 4.1-es verzió",
     "meta_dpia_title": "DPIA · KOLO",
     "meta_dpia_desc": "Adatvédelmi hatásvizsgálat, 5.3.7-os verzió",
     "meta_radnje_title": "Adatkezelési tevékenységek nyilvántartása · KOLO",
-    "meta_radnje_desc": "Személyes adatok kezelési tevékenységeinek nyilvántartása, 5.3.9-os verzió",
+    "meta_radnje_desc": "Személyes adatok kezelési tevékenységeinek nyilvántartása, 5.4.1-os verzió",
     "meta_rizici_title": "Kockázatvállalási nyilatkozat · KOLO",
     "meta_rizici_desc": "A KOLO rendszerben való részvétel kockázatainak elfogadásáról szóló nyilatkozat, 5.3.7-es verzió",
     "meta_whitepaper_title": "Whitepaper · KOLO",

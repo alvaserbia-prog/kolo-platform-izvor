@@ -184,7 +184,7 @@ export async function upisiPokrovitelja(
     if (jeDvostrukiKljuc(e)) throw new UpisGreska(PORUKA_VEC_UPISAN, 409);
     throw e;
   }
-  void posaljiAdminAlert("Nov upis pokrovitelja na proveri", `Pokrovitelj: ${d.naziv}`);
+  void posaljiAdminAlert("Nov upis pokrovitelja na proveri", `Pokrovitelj: ${d.naziv}`, { mejl: "sazetak" });
   return upis;
 }
 
@@ -247,7 +247,7 @@ export async function izmeniUpis(id: string, userId: string, body: Record<string
             : {}),
         },
       });
-      if (imaProveru) void posaljiAdminAlert("Izmena upisa pokrovitelja na proveri", `Pokrovitelj: ${u.naziv}`);
+      if (imaProveru) void posaljiAdminAlert("Izmena upisa pokrovitelja na proveri", `Pokrovitelj: ${u.naziv}`, { mejl: "sazetak" });
     } else {
       await prisma.upisPokrovitelja.update({
         where: { id },

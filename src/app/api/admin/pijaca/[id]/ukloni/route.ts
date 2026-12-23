@@ -84,6 +84,7 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
     void posaljiAdminAlert(
       "Više uklonjenih oglasa istog korisnika",
       `Korisnik: ${oglas.seller.pseudonim}\nUkupno uklonjenih oglasa: ${uklonjenihUkupno}\nPoslednji razlog: ${razlog}\n\nRazmotriti suspenziju (Uslovi čl. 31) ili isključenje (čl. 32).`,
+      { mejl: "odmah" },
     );
   }
 

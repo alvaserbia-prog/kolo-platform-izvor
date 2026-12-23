@@ -45,6 +45,10 @@
     {
       "path": "/api/cron/podsetnici",
       "schedule": "30 7 * * *"
+    },
+    {
+      "path": "/api/cron/admin-sazetak",
+      "schedule": "0 6 * * *"
     }
   ]
 }

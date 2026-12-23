@@ -154,6 +154,7 @@ async function najaviNaCekanju(userId: string, pseudonim: string, oglasId: strin
       `Korisnik „${pseudonim}" (nalog bez potvrde) objavio je prvi oglas.\n` +
         `Doprinos od ${IZNOS} POEN čeka odobrenje u admin panelu → Prvi oglasi.\n` +
         `Oglas: /pijaca/${oglasId}`,
+      { mejl: "odmah" },
     );
   } catch (e) {
     console.error("[doprinos-sadrzaju] javljanje adminima nije uspelo", { userId, oglasId, e });

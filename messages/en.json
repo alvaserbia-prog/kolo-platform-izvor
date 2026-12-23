@@ -1435,7 +1435,7 @@
     },
     "privatnost": {
       "naslov": "Privacy Policy of the KOLO Platform",
-      "ver": "5.3.9"
+      "ver": "5.4.1"
     },
     "statut": {
       "naslov": "Statute of the KOLO Foundation",
@@ -1447,7 +1447,7 @@
     },
     "radnjeObrade": {
       "naslov": "Records of Processing Activities of Personal Data",
-      "ver": "5.3.9"
+      "ver": "5.4.1"
     },
     "rizici": {
       "naslov": "Risk Acceptance Statement",
@@ -1482,13 +1482,13 @@
     "meta_uslovi_title": "Terms of Use · KOLO",
     "meta_uslovi_desc": "Terms of Use of the KOLO Platform, version 5.3.8",
     "meta_privatnost_title": "Privacy Policy · KOLO",
-    "meta_privatnost_desc": "Privacy Policy of the KOLO Platform, version 5.3.9",
+    "meta_privatnost_desc": "Privacy Policy of the KOLO Platform, version 5.4.1",
     "meta_statut_title": "Statute of the KOLO Foundation · KOLO",
     "meta_statut_desc": "Statute of the KOLO Foundation, version 4.1",
     "meta_dpia_title": "DPIA · KOLO",
     "meta_dpia_desc": "Data Protection Impact Assessment, version 5.3.7",
     "meta_radnje_title": "Records of Processing Activities · KOLO",
-    "meta_radnje_desc": "Records of Processing Activities of Personal Data, version 5.3.9",
+    "meta_radnje_desc": "Records of Processing Activities of Personal Data, version 5.4.1",
     "meta_rizici_title": "Risk Acceptance Statement · KOLO",
     "meta_rizici_desc": "Risk acceptance statement for participation in the KOLO system, version 5.3.7",
     "meta_whitepaper_title": "Whitepaper · KOLO",

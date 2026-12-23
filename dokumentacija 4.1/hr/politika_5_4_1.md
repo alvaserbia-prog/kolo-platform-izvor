@@ -538,7 +538,7 @@
 
 4) elektronička pošta: Resend, Inc. (Sjedinjene Američke Države), isključivo za sustavne obavijesti; obavijest o novoj poruci sadrži isječak te poruke;
 
-5) upozorenja Zakladi: Telegram Messenger Inc. (Sjedinjene Američke Države), isključivo radi obavještavanja Zaklade o događajima koji traže njezino postupanje; upozorenje sadrži pseudonim, vrstu događaja i kratak opis koji ga označava (primjerice naziv zadatka ili naslov prijave pogreške), a ne sadrži podatke iz prijave na program potpore ni sadržaj poruka korisnika; isto upozorenje ide i elektroničkom poštom;
+5) upozorenja Zakladi: Telegram Messenger Inc. (Sjedinjene Američke Države), isključivo radi obavještavanja Zaklade o događajima koji traže njezino postupanje; upozorenje sadrži pseudonim, vrstu događaja i kratak opis koji ga označava (primjerice naziv zadatka ili naslov prijave pogreške), a ne sadrži podatke iz prijave na program potpore ni sadržaj poruka korisnika; upozorenje može ići i elektroničkom poštom, odmah ili u dnevnom pregledu; upozorenje o zahtjevu za novu lozinku sadrži skraćenu adresu elektroničke pošte; upozorenje za dnevni pregled čuva se u bazi i briše po isteku 30 dana, i kada račun u međuvremenu prestane;
 
 6) mjerenje posjećenosti: Google Ireland Limited, odnosno Google LLC, isključivo po privoli, i Vercel Inc. bez kolačića (članak 10.);
 

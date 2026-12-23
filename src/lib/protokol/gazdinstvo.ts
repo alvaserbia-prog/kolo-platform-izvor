@@ -582,7 +582,7 @@ async function najaviAdminima(naslov: string, tekst: string, link: string, kljuc
         obavesti(a.id, { tip: "GAZDINSTVO_NA_PREGLEDU", kljuc, parametri, naslov, tekst, link, email: false }),
       ),
     );
-    await posaljiAdminAlert(naslov, `${tekst}\n${link}`);
+    await posaljiAdminAlert(naslov, `${tekst}\n${link}`, { mejl: "sazetak" });
   } catch (e) {
     console.error("[gazdinstvo] javljanje adminima nije uspelo", e);
   }

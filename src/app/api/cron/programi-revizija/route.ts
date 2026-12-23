@@ -99,7 +99,8 @@ export async function GET(req: NextRequest) {
   if (ukupno > 0) {
     void posaljiAdminAlert(
       "Revizija socijalnih programa",
-      `Obustavljeno ${ukupno} prijava (istekla revizija: ${istekloRevizija}, poništena potvrda: ${palIndeks}).`
+      `Obustavljeno ${ukupno} prijava (istekla revizija: ${istekloRevizija}, poništena potvrda: ${palIndeks}).`,
+      { mejl: "sazetak" }
     );
   }
 

@@ -1435,7 +1435,7 @@
     },
     "privatnost": {
       "naslov": "Zásady ochrany súkromia platformy KOLO",
-      "ver": "5.3.9"
+      "ver": "5.4.1"
     },
     "statut": {
       "naslov": "Štatút KOLO Fondácie",
@@ -1447,7 +1447,7 @@
     },
     "radnjeObrade": {
       "naslov": "Záznamy o spracovateľských činnostiach osobných údajov",
-      "ver": "5.3.9"
+      "ver": "5.4.1"
     },
     "rizici": {
       "naslov": "Vyhlásenie o prijatí rizík",
@@ -1482,13 +1482,13 @@
     "meta_uslovi_title": "Podmienky používania · KOLO",
     "meta_uslovi_desc": "Podmienky používania platformy KOLO, verzia 5.3.8",
     "meta_privatnost_title": "Zásady ochrany súkromia · KOLO",
-    "meta_privatnost_desc": "Zásady ochrany súkromia platformy KOLO, verzia 5.3.9",
+    "meta_privatnost_desc": "Zásady ochrany súkromia platformy KOLO, verzia 5.4.1",
     "meta_statut_title": "Štatút KOLO Fondácie · KOLO",
     "meta_statut_desc": "Štatút KOLO Fondácie, verzia 4.1",
     "meta_dpia_title": "DPIA · KOLO",
     "meta_dpia_desc": "Posúdenie vplyvu na ochranu osobných údajov, verzia 5.3.7",
     "meta_radnje_title": "Záznamy o spracovateľských činnostiach · KOLO",
-    "meta_radnje_desc": "Záznamy o spracovateľských činnostiach osobných údajov, verzia 5.3.9",
+    "meta_radnje_desc": "Záznamy o spracovateľských činnostiach osobných údajov, verzia 5.4.1",
     "meta_rizici_title": "Vyhlásenie o prijatí rizík · KOLO",
     "meta_rizici_desc": "Vyhlásenie o prijatí rizík účasti v systéme KOLO, verzia 5.3.7",
     "meta_whitepaper_title": "Whitepaper · KOLO",

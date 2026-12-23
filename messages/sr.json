@@ -1435,7 +1435,7 @@
     },
     "privatnost": {
       "naslov": "Politika privatnosti KOLO platforme",
-      "ver": "5.3.9"
+      "ver": "5.4.1"
     },
     "statut": {
       "naslov": "Statut KOLO Fondacije",
@@ -1447,7 +1447,7 @@
     },
     "radnjeObrade": {
       "naslov": "Registar radnji obrade podataka o ličnosti",
-      "ver": "5.3.9"
+      "ver": "5.4.1"
     },
     "rizici": {
       "naslov": "Izjava o prihvatanju rizika",
@@ -1482,13 +1482,13 @@
     "meta_uslovi_title": "Uslovi korišćenja · KOLO",
     "meta_uslovi_desc": "Uslovi korišćenja KOLO platforme, verzija 5.3.8",
     "meta_privatnost_title": "Politika privatnosti · KOLO",
-    "meta_privatnost_desc": "Politika privatnosti KOLO platforme, verzija 5.3.9",
+    "meta_privatnost_desc": "Politika privatnosti KOLO platforme, verzija 5.4.1",
     "meta_statut_title": "Statut KOLO Fondacije · KOLO",
     "meta_statut_desc": "Statut KOLO Fondacije, verzija 4.1",
     "meta_dpia_title": "DPIA · KOLO",
     "meta_dpia_desc": "Procena uticaja na zaštitu podataka o ličnosti, verzija 5.3.7",
     "meta_radnje_title": "Registar radnji obrade · KOLO",
-    "meta_radnje_desc": "Registar radnji obrade podataka o ličnosti, verzija 5.3.9",
+    "meta_radnje_desc": "Registar radnji obrade podataka o ličnosti, verzija 5.4.1",
     "meta_rizici_title": "Izjava o prihvatanju rizika · KOLO",
     "meta_rizici_desc": "Izjava o prihvatanju rizika učešća u KOLO sistemu, verzija 5.3.7",
     "meta_whitepaper_title": "Whitepaper · KOLO",

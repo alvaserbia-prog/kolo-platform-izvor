@@ -538,7 +538,7 @@
 
 4) elektronikus levelezés: Resend, Inc. (Amerikai Egyesült Államok), kizárólag rendszerértesítésekhez; az új üzenetről szóló értesítés az adott üzenet részletét tartalmazza;
 
-5) riasztások az Alapítvány felé: Telegram Messenger Inc. (Amerikai Egyesült Államok), kizárólag az Alapítvány értesítése céljából olyan eseményekről, amelyek az ő eljárását igénylik; a riasztás az álnevet, az esemény fajtáját és egy azt megjelölő rövid leírást tartalmaz (például a feladat megnevezését vagy a hibabejelentés címét), de nem tartalmazza a támogatási programra benyújtott kérelemben megadott adatokat, sem a felhasználók üzeneteinek tartalmát; ugyanez a riasztás elektronikus levélben is elmegy;
+5) riasztások az Alapítvány felé: Telegram Messenger Inc. (Amerikai Egyesült Államok), kizárólag az Alapítvány értesítése céljából olyan eseményekről, amelyek az ő eljárását igénylik; a riasztás az álnevet, az esemény fajtáját és egy azt megjelölő rövid leírást tartalmaz (például a feladat megnevezését vagy a hibabejelentés címét), de nem tartalmazza a támogatási programra benyújtott kérelemben megadott adatokat, sem a felhasználók üzeneteinek tartalmát; a riasztás elektronikus levélben is elküldhető, azonnal vagy napi összesítőben; az új jelszó iránti kérelemről szóló riasztás rövidített elektronikus levélcímet tartalmaz; a napi összesítőbe kerülő riasztást az adatbázisban őrizzük, és 30 nap elteltével töröljük, akkor is, ha a fiók időközben megszűnik;
 
 6) látogatottságmérés: Google Ireland Limited, illetve Google LLC, kizárólag hozzájárulás alapján, valamint a Vercel Inc. sütik nélkül (10. cikk);
 

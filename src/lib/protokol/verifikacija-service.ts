@@ -664,7 +664,8 @@ async function javiZaustavljanje(verifikatorId: string): Promise<void> {
     await logAdminAkcija(verifikatorId, "POTVRDJIVANJE_ZAUSTAVLJENO", verifikatorId, `pokušaj ${MAKS_POTVRDA + 1}. potvrde u 24 časa`);
     await posaljiAdminAlert(
       "Potvrđivanje zaustavljeno: dostignuta granica u 24 časa",
-      `Član „${u?.pseudonim ?? verifikatorId}" je pokušao ${MAKS_POTVRDA + 1}. potvrdu u 24 časa (dokaz stvarnosti čl. 21). Potvrđivanje mu stoji dok ne istekne 24 časa od ranije potvrde; ostalo radi. Proceniti da li treba pokrenuti postupak iz Glave IX ili suspenziju po Uslovima.`
+      `Član „${u?.pseudonim ?? verifikatorId}" je pokušao ${MAKS_POTVRDA + 1}. potvrdu u 24 časa (dokaz stvarnosti čl. 21). Potvrđivanje mu stoji dok ne istekne 24 časa od ranije potvrde; ostalo radi. Proceniti da li treba pokrenuti postupak iz Glave IX ili suspenziju po Uslovima.`,
+      { mejl: "odmah" }
     );
   } catch (e) {
     console.error("[verifikacija] obaveštenje o zaustavljanju nije poslato", e);
