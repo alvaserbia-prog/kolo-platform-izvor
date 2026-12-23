@@ -27,6 +27,9 @@ const TAG: Record<string, string> = {
   hu: "hu-HU",
   bs: "bs-Latn-BA",
   sk: "sk-SK",
+  de: "de-DE",
+  it: "it-IT",
+  es: "es-ES",
 };
 
 /** Podrazumevano srpska latinica — nepoznat locale ne sme da obori prikaz. */

@@ -5,6 +5,9 @@ import hr from "../../messages/hr.json";
 import hu from "../../messages/hu.json";
 import bs from "../../messages/bs.json";
 import sk from "../../messages/sk.json";
+import de from "../../messages/de.json";
+import it from "../../messages/it.json";
+import es from "../../messages/es.json";
 import { lat2cyr } from "./lat2cyr";
 import { fmtBroj } from "./format";
 
@@ -24,7 +27,7 @@ import { fmtBroj } from "./format";
 // same akte, jer ih loader nije mapirao. Uz tekst pristanka to više nije samo
 // neuredno: ZZPL čl. 15 st. 2 traži da pristanak bude na jasnom i razumljivom
 // jeziku onoga ko ga daje.
-const PORUKE: Record<string, unknown> = { sr, en, ru, hr, hu, bs, sk };
+const PORUKE: Record<string, unknown> = { sr, en, ru, hr, hu, bs, sk, de, it, es };
 
 /** Vrednost po putanji "a.b.c", ili undefined. */
 function dohvati(izvor: unknown, put: string): string | undefined {

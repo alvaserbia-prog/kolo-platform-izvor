@@ -20,6 +20,9 @@ const OPIS: Record<string, string> = {
   hu: "A közösséghez való hozzájáruláson alapuló kölcsönösségi rendszer",
   bs: "Sistem uzajamnosti zasnovan na doprinosu zajednici",
   sk: "Systém vzájomnosti založený na príspevku pre spoločenstvo",
+  de: "Eine Gemeinschaft von Menschen, die einander helfen",
+  it: "Una comunità di persone che si aiutano a vicenda",
+  es: "Una comunidad de personas que se ayudan unas a otras",
 };
 
 export async function GET() {

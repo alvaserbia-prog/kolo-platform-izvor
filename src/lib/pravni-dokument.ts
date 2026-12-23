@@ -20,6 +20,13 @@ const PREVEDENI: Record<string, string> = {
   // `scripts/akti-bosanski.mjs` iz srpskog originala.
   bs: "bs",
   sk: "sk",
+  // Nemački (23.12.2026): akti još nisu prevedeni; do tada ide srpski original sa napomenom.
+  de: "de",
+  // Akti se na italijanski ne prevode (odluka vlasnika 23.12.2026): folder `it/` ne postoji, pa
+  // čitalac dobija srpski original sa napomenom ispod.
+  it: "it",
+  // Ni na španski (odluka vlasnika 23.12.2026) — isto kao za italijanski.
+  es: "es",
 };
 
 /**
@@ -43,6 +50,9 @@ const NAPOMENA_BEZ_PREVODA: Record<string, string> = {
   hu: "> **A fordítás még nem jelent meg.** Az akta ezen változatának fordítása még nem jelent meg, ezért alább a szerb eredeti olvasható. Mindenképpen a szerb eredeti a jogilag kötelező változat.",
   bs: "> **Prijevod još nije objavljen.** Prijevod ove verzije akta još nije objavljen, pa je ispod prikazan srpski original. Srpski original je u svakom slučaju pravno obavezujuća verzija.",
   sk: "> **Preklad zatiaľ nebol zverejnený.** Preklad tejto verzie aktu zatiaľ nebol zverejnený, preto je nižšie uvedený srbský originál. Srbský originál je v každom prípade právne záväzná verzia.",
+  de: "> **Übersetzung noch nicht veröffentlicht.** Die Übersetzung dieser Fassung des Akts ist noch nicht veröffentlicht, deshalb steht unten das serbische Original. Das serbische Original ist in jedem Fall die rechtlich verbindliche Fassung.",
+  it: "> **Traduzione non disponibile.** Questo atto non è tradotto in italiano, perciò qui sotto trovi l’originale serbo. L’originale serbo è in ogni caso la versione giuridicamente vincolante.",
+  es: "> **Este documento solo está disponible en serbio.** No está traducido al español, por lo que a continuación se muestra el original en serbio, que es la versión jurídicamente vinculante.",
 };
 
 /**

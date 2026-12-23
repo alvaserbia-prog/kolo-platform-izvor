@@ -9,7 +9,7 @@
  */
 
 /** Isti spisak kao `src/i18n/routing.ts` — kad se tamo doda jezik, dodati i ovde. */
-export type EkranJezik = "sr" | "sr-Cyrl" | "en" | "ru" | "hr" | "hu" | "bs" | "sk";
+export type EkranJezik = "sr" | "sr-Cyrl" | "en" | "ru" | "hr" | "hu" | "bs" | "sk" | "de" | "it" | "es";
 
 export type EkranTekst = {
   oznaka: string;
@@ -96,6 +96,30 @@ export const PAD_SISTEMA: Skup = {
     dugme: "Skúsiť znova",
     pocetna: "Na úvodnú stránku",
   },
+  de: {
+    oznaka: "Fehler",
+    naslov: "Etwas stimmt nicht",
+    telo: "Es ist ein Fehler aufgetreten, und dieser Teil ist zurzeit nicht verfügbar.",
+    dopuna: "Schau etwas später noch einmal vorbei. Deine Einträge sind sicher.",
+    dugme: "Noch einmal versuchen",
+    pocetna: "Zur Startseite",
+  },
+  it: {
+    oznaka: "Errore",
+    naslov: "Qualcosa non va",
+    telo: "Si è verificato un errore e questa parte non è al momento disponibile.",
+    dopuna: "Torna a guardare tra poco. Le tue annotazioni sono al sicuro.",
+    dugme: "Riprova",
+    pocetna: "Alla pagina iniziale",
+  },
+  es: {
+    oznaka: "Error",
+    naslov: "Algo no va bien",
+    telo: "Se ha producido un error y esta parte no está disponible en este momento.",
+    dopuna: "Vuelve a mirar un poco más tarde. Tus anotaciones están a salvo.",
+    dugme: "Volver a intentarlo",
+    pocetna: "Ir al inicio",
+  },
 };
 
 /**
@@ -170,6 +194,30 @@ export const ODRZAVANJE: Skup = {
     dugme: "",
     pocetna: "Na úvodnú stránku",
   },
+  de: {
+    oznaka: "Arbeiten laufen",
+    naslov: "Am System wird gearbeitet",
+    telo: "Wir bauen das KOLO-System gerade aus und verbessern es, deshalb ist die Plattform kurz nicht verfügbar.",
+    dopuna: "Schau etwas später noch einmal vorbei. Deine Einträge sind sicher.",
+    dugme: "",
+    pocetna: "Zur Startseite",
+  },
+  it: {
+    oznaka: "Lavori in corso",
+    naslov: "Sono in corso lavori sul sistema",
+    telo: "Stiamo realizzando e migliorando il sistema KOLO, perciò la piattaforma non è disponibile per un breve periodo.",
+    dopuna: "Torna a guardare tra poco. Le tue annotazioni sono al sicuro.",
+    dugme: "",
+    pocetna: "Alla pagina iniziale",
+  },
+  es: {
+    oznaka: "Trabajos en curso",
+    naslov: "Estamos trabajando en el sistema",
+    telo: "Estamos mejorando el sistema KOLO, por lo que la plataforma no está disponible durante un breve tiempo.",
+    dopuna: "Vuelve a mirar un poco más tarde. Tus anotaciones están a salvo.",
+    dugme: "",
+    pocetna: "Ir al inicio",
+  },
 };
 
 /** 404 — stranica ne postoji. Nije pad sistema, pa i poruka mora da bude druga. */
@@ -238,9 +286,33 @@ export const NEMA_STRANICE: Skup = {
     dugme: "",
     pocetna: "Na úvodnú stránku",
   },
+  de: {
+    oznaka: "Fehler 404",
+    naslov: "Diese Seite gibt es nicht",
+    telo: "Die Adresse hat sich vielleicht geändert.",
+    dopuna: "Das System läuft normal. Geh zurück zur Startseite und mach von dort weiter.",
+    dugme: "",
+    pocetna: "Zur Startseite",
+  },
+  it: {
+    oznaka: "Errore 404",
+    naslov: "Questa pagina non esiste",
+    telo: "Forse l’indirizzo è cambiato.",
+    dopuna: "Il sistema funziona normalmente. Torna alla pagina iniziale e continua da lì.",
+    dugme: "",
+    pocetna: "Alla pagina iniziale",
+  },
+  es: {
+    oznaka: "Error 404",
+    naslov: "Esta página no existe",
+    telo: "Puede que la dirección haya cambiado.",
+    dopuna: "El sistema funciona con normalidad. Vuelve al inicio y continúa desde allí.",
+    dugme: "",
+    pocetna: "Ir al inicio",
+  },
 };
 
-export const JEZICI: EkranJezik[] = ["sr", "sr-Cyrl", "en", "ru", "hr", "hu", "bs", "sk"];
+export const JEZICI: EkranJezik[] = ["sr", "sr-Cyrl", "en", "ru", "hr", "hu", "bs", "sk", "de", "it", "es"];
 
 export function normalizujJezik(vrednost: string | undefined | null): EkranJezik {
   return JEZICI.includes(vrednost as EkranJezik) ? (vrednost as EkranJezik) : "sr";
@@ -266,5 +338,8 @@ export function htmlLang(jezik: EkranJezik): string {
   if (jezik === "hu") return "hu";
   if (jezik === "bs") return "bs";
   if (jezik === "sk") return "sk";
+  if (jezik === "de") return "de";
+  if (jezik === "it") return "it";
+  if (jezik === "es") return "es";
   return "sr";
 }

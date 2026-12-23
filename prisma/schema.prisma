@@ -667,7 +667,7 @@ model User {
   pozivnicaNevaziAt                DateTime?
   poverljivostPozivaAt             DateTime? // izjava o poverljivosti pre prvog otvaranja poziva (dokaz stvarnosti čl. 10 st. 3, S2-M1); samo trenutak
   avatar                           String?
-  // Izabrani jezik korisnika (next-intl locale): "sr" | "sr-Cyrl" | "en" | "ru" | "hr" | "hu" | "bs" | "sk".
+  // Izabrani jezik korisnika (next-intl locale): "sr" | "sr-Cyrl" | "en" | "ru" | "hr" | "hu" | "bs" | "sk" | "de" | "it" | "es".
   // Koristi se za jezik notifikacija/email-ova i podrazumevani prikaz po prijavi.
   jezik                            String                         @default("sr")
   // Email obaveštenja o događajima koji traže pažnju (verifikacija, odluke o

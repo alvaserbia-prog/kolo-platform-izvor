@@ -15,7 +15,7 @@ const IZVOR = "sr";
 // Namespace "admin" u ru.json OSTAJE srpski po odluci vlasnika; to ne remeti
 // paritet jer se porede KLJUČEVI, ne vrednosti. NE dodavati izuzetke ovde —
 // time bi se izgubila zaštita nad ostalim namespace-ovima.
-const CILJEVI = ["en", "ru", "hr", "hu", "bs", "sk"];
+const CILJEVI = ["en", "ru", "hr", "hu", "bs", "sk", "de", "it", "es"];
 
 function leafKeys(obj, prefix = "") {
   let keys = [];
@@ -72,6 +72,72 @@ const DOZVOLJENO_ISTO_KAO_EN = new Set([
 ]);
 
 /**
+ * Reči koje su na JEDNOM jeziku tačan prevod, a slučajno se pišu isto kao engleski.
+ * Drže se po jeziku, da izuzetak za nemački ne pokrije propušten prevod na drugom.
+ */
+const ISTO_KAO_EN_PO_JEZIKU = {
+  // „Details“, „Phase 1“, „Version“, „System“, „Software“, „Cookies“, „Sponsor“, „Mediation“ i „POEN“.
+  de: new Set([
+    "common.detalji",
+    "sistem.faza_1",
+    "sistem.faza_2",
+    "pravne.verzija",
+    "javneKomponente.footer_sistem",
+    "javneKomponente.footer_softver_label",
+    "javneKomponente.footer_link_kolacici",
+    "landing.sta_2_istakni",
+    "zajednickoDobroPage.softver_naslov",
+    "doprinosOglasi.detalji",
+    "politikaPrihvati.verzija_label",
+    "pravilnikPrihvati.verzija_label",
+    "vauceri.potvrda_davalac",
+    "timKola.odsek.MEDIJACIJA.naziv",
+  ]),
+  // „Home“, „OK“, „Email“, „Password“, „Nickname“, „Zoom“, „Software“, „Partnership“, „Sponsor“, „Media“ i „POEN“.
+  it: new Set([
+    "nav.pocetna",
+    "common.u_redu",
+    "login.email",
+    "login.lozinka",
+    "zaboravljenaLozinka.email",
+    "registracija.email",
+    "registracija.pseudonim",
+    "registracija.lozinka",
+    "sistem.col_pseudonim",
+    "profil.pseudonim_label",
+    "profil.crop_zoom",
+    "profil.trx_partnerstvo",
+    "javneKomponente.nav_pocetna",
+    "javneKomponente.footer_softver_label",
+    "landing.sta_2_istakni",
+    "zajednickoDobroPage.softver_naslov",
+    "postaniPokrovitelj.tab_partnerstvo",
+    "postaniPokrovitelj.partnerstvo_naslov",
+    "vauceri.potvrda_davalac",
+    "timKola.odsek.MEDIJI.naziv",
+  ]),
+  // „Total“, „Error“, „Zoom“, „visible“, „Software“, „Cookies“ i „POEN“.
+  es: new Set([
+    "sistem.ukupno",
+    "verifikacija.greska_opsta",
+    "profil.crop_zoom",
+    "profil.vidljivo",
+    "glasanje.greska_generic",
+    "javneKomponente.footer_softver_label",
+    "javneKomponente.footer_link_kolacici",
+    "landing.sta_2_istakni",
+    "zajednickoDobroPage.softver_naslov",
+    "pijaca.greska",
+    "pijaca.greska_generalna",
+    "postaniPokrovitelj.greska",
+    "doprinosOglasi.greska",
+    "nadzor.greska",
+    "greske.greska",
+    "vauceri.potvrda_zbir",
+  ]),
+};
+
+/**
  * Namespace-ovi koji se NE prevode — postoje ISKLJUČIVO u `sr.json`, a
  * `src/i18n/request.ts` ih dodaje svakom drugom jeziku pri učitavanju poruka.
  *
@@ -120,6 +186,7 @@ for (const cilj of CILJEVI) {
     const neprevedeno = [...ciljKeys].filter(
       (k) =>
         !DOZVOLJENO_ISTO_KAO_EN.has(k) &&
+        !ISTO_KAO_EN_PO_JEZIKU[cilj]?.has(k) &&
         typeof enV[k] === "string" &&
         ciljV[k] === enV[k] &&
         ciljV[k] !== srV[k],
