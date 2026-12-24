@@ -1364,7 +1364,7 @@
     },
     "pravilnik": {
       "naslov": "Règlements du système KOLO",
-      "ver": "5.4.4",
+      "ver": "5.4.5",
       "sviPravilnici": "← Tous les règlements",
       "pravilnici": "Règlements"
     },
@@ -1399,7 +1399,7 @@
     "meta_whitepaper_title": "Whitepaper · KOLO",
     "meta_whitepaper_desc": "KOLO Whitepaper, version 5.4.2",
     "meta_pravilnik_title": "Actes · KOLO",
-    "meta_pravilnik_desc": "Index des règlements du système KOLO, version 5.4.4",
+    "meta_pravilnik_desc": "Index des règlements du système KOLO, version 5.4.5",
     "rb": {
       "kolo-sistem": {
         "naziv": "Règlement du système KOLO",
@@ -2342,7 +2342,7 @@
     "dobra_dodaj_mesto": "Ajouter une autre localité",
     "dobra_ukloni_mesto": "Retirer ce lieu",
     "dobra_vise_mesta_napomena": "Si tu remets le bien ou rends le service à plusieurs endroits, indique-les tous. Le bon est valable dans chacun d’eux, et son détenteur choisit où l’utiliser.",
-    "dobra_vrednost": "Valeur du contrat : {vrednost} RSD. La valeur de chaque contrat est comprise entre {min} et {max} RSD.",
+    "dobra_vrednost": "Valeur du contrat : {vrednost} RSD. La valeur minimale d’un contrat est de {min} RSD, et le premier contrat peut atteindre au plus {max} RSD.",
     "dobra_vrednost_prekid": "Valeur du contrat : {vrednost} RSD.",
     "dobra_broj_prekid": "D’après le registre, l’activité est temporairement interrompue. Le nombre de bons est donc calculé à partir du prix : c’est le plus petit nombre de bons dont la valeur totale atteint au moins {min} RSD. Le prix unitaire ne peut pas dépasser {max} RSD.",
     "dobra_cenovnik_label": "Photo du tarif où l’on voit le prix (une ou plusieurs)",

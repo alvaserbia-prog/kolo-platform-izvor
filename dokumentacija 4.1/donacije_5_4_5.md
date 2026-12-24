@@ -319,7 +319,7 @@ Poreske obaveze po pokroviteljstvu i partnerstvu pokrovitelj, davalac, odnosno p
 
 (2) Fondacija proverava da je fotografija cenovnika priložena. Fondacija cenu ne procenjuje, ne upoređuje i ne određuje.
 
-(3) Vrednost jednog ugovora iznosi najmanje 10.000 i najviše 50.000 dinara.
+(3) Vrednost jednog ugovora iznosi najmanje 10.000 dinara. Vrednost prvog ugovora davaoca iznosi najviše 50.000 dinara, a vrednost narednog ugovora, zaključenog po stavu 4, nije ograničena.
 
 (4) Davalac može zaključiti naredni ugovor kada je iskorišćena najmanje polovina vaučera izdatih po prethodnom ugovoru. Istek roka važenja vaučera ne otvara mogućnost narednog ugovora. Fondacija može, po sopstvenoj odluci i uz obrazloženje, dozvoliti naredni ugovor i pre nego što je iskorišćena polovina vaučera.
 

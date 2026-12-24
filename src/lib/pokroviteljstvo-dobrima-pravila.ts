@@ -49,8 +49,17 @@ import { OZNAKA_BROJA_FIRME, VALUTA_DAVAOCA, uDinare, type DrzavaDavaoca, type V
 /** Čl. 29 st. 3 — najmanja vrednost ugovora (RSD). Važi za svaki ugovor. */
 export const MIN_VREDNOST_UGOVORA_RSD = 10_000;
 
-/** Čl. 29 st. 3 — najveća vrednost ugovora (RSD). Važi za svaki ugovor (odluka vlasnika). */
-export const MAX_VREDNOST_UGOVORA_RSD = 50_000;
+/**
+ * Čl. 29 st. 3 — najveća vrednost PRVOG ugovora davaoca (RSD). Naredni ugovor, zaključen po
+ * st. 4, nema gornju granicu (set 5.4.5, odluka vlasnika 24.12.2026).
+ */
+export const MAX_VREDNOST_PRVOG_UGOVORA_RSD = 50_000;
+
+/**
+ * Tehnička granica unosa, ne granica iz akta: POEN je ceo broj (`INTEGER`, do 2,1 milijarde),
+ * a najveći koeficijent hrane je 1,50.
+ */
+export const TEHNICKI_MAX_VREDNOST_RSD = 1_000_000_000;
 
 /** Čl. 29 st. 4 — naredni ugovor tek kad je iskorišćeno bar toliko vaučera prethodnog. */
 export const UDEO_ISKORISCENIH_ZA_NAREDNI = 0.5;
@@ -72,8 +81,8 @@ export const MAX_AKTIVNIH_VAUCERA_PO_CLANU = 2;
  */
 export const MAX_AKTIVNIH_IZ_UGOVORA = 1;
 
-/** Brava na unos: najviše vaučera po ugovoru (protiv omaške u kucanju). */
-export const MAX_VAUCERA_PO_UGOVORU = 500;
+/** Brava na unos: najviše vaučera po ugovoru (protiv omaške u kucanju), ne granica iz akta. */
+export const MAX_VAUCERA_PO_UGOVORU = 5_000;
 
 /**
  * Dokaz cene je SAMO fotografija cenovnika (čl. 28 st. 2 t. 4, čl. 29 st. 2) — jedna ili više.
@@ -163,13 +172,15 @@ export function brojVauceraUPrekidu(cenaPoJedinici: number): number | null {
 
 /**
  * Provera obima ugovora prema statusu davaoca u registru (čl. 29 st. 3 i 6). Za davaoca u
- * prekidu broj vaučera mora biti tačno `brojVauceraUPrekidu(cena)`; za ostale važi okvir od
- * 10.000 do 50.000 dinara.
+ * prekidu broj vaučera mora biti tačno `brojVauceraUPrekidu(cena)`; za ostale važi najmanje
+ * 10.000 dinara, a za prvi ugovor davaoca i najviše 50.000.
  */
 export function obimPoStatusu(
   statusURegistru: string | null | undefined,
   brojVaucera: number,
   cenaPoJedinici: number,
+  /** Davalac nema zaključen ugovor na koji bi se ovaj nastavio (čl. 29 st. 3 i 4). */
+  prviUgovor: boolean,
 ): IshodProvere {
   if (statusURegistru === "PRIVREMENI_PREKID") {
     const n = brojVauceraUPrekidu(cenaPoJedinici);
@@ -185,8 +196,13 @@ export function obimPoStatusu(
       };
     return { ok: true };
   }
-  if (!uGranicamaVrednosti(vrednostUgovora(brojVaucera, cenaPoJedinici)))
-    return { ok: false, razlog: "Vrednost ugovora (broj vaučera × cena) mora biti između 10.000 i 50.000 dinara." };
+  if (!uGranicamaVrednosti(vrednostUgovora(brojVaucera, cenaPoJedinici), prviUgovor))
+    return {
+      ok: false,
+      razlog: prviUgovor
+        ? "Vrednost prvog ugovora (broj vaučera × cena) mora biti između 10.000 i 50.000 dinara."
+        : PORUKA_NAJMANJA_VREDNOST,
+    };
   return { ok: true };
 }
 
@@ -284,12 +300,14 @@ export function vrednostUgovora(brojVaucera: number, cenaPoJedinici: number): nu
 // STIPS bilten se za pokroviteljstvo ukida). Bilten ostaje samo za program raspodele hrane i lanac
 // (`protokol/lanac.ts`). Kolone `stips*` nose zatečene ugovore i ne pišu se.
 
-/** Čl. 29 st. 3 — vrednost ugovora mora biti između 10.000 i 50.000 RSD. */
-export function uGranicamaVrednosti(vrednostRsd: number): boolean {
+const PORUKA_NAJMANJA_VREDNOST = "Vrednost ugovora (broj vaučera × cena) mora biti najmanje 10.000 dinara.";
+
+/** Čl. 29 st. 3 — svaki ugovor najmanje 10.000 RSD, a prvi ugovor davaoca najviše 50.000 RSD. */
+export function uGranicamaVrednosti(vrednostRsd: number, prviUgovor: boolean): boolean {
   return (
     Number.isFinite(vrednostRsd) &&
     vrednostRsd >= MIN_VREDNOST_UGOVORA_RSD &&
-    vrednostRsd <= MAX_VREDNOST_UGOVORA_RSD
+    vrednostRsd <= (prviUgovor ? MAX_VREDNOST_PRVOG_UGOVORA_RSD : TEHNICKI_MAX_VREDNOST_RSD)
   );
 }
 
@@ -681,7 +699,7 @@ export function procitajPredmetDobra(
 
   const brojVaucera = Number(b.brojVaucera);
   if (!Number.isInteger(brojVaucera) || brojVaucera < 1 || brojVaucera > MAX_VAUCERA_PO_UGOVORU)
-    return { ok: false, razlog: "Broj vaučera mora biti ceo broj između 1 i 500." };
+    return { ok: false, razlog: `Broj vaučera mora biti ceo broj između 1 i ${MAX_VAUCERA_PO_UGOVORU.toLocaleString("sr-RS")}.` };
 
   const valuta = VALUTA_DAVAOCA[drzava];
   const cenaUValuti = Number(b.cenaPoJedinici);
@@ -690,8 +708,10 @@ export function procitajPredmetDobra(
     return { ok: false, razlog: "Cena po jedinici mora biti pozitivan iznos, najviše na dve decimale." };
 
   const vrednostRsd = vrednostUgovora(brojVaucera, cenaPoJedinici);
-  if (!uGranicamaVrednosti(vrednostRsd))
-    return { ok: false, razlog: "Vrednost ugovora (broj vaučera × cena) mora biti između 10.000 i 50.000 dinara." };
+  // Gornja granica prvog ugovora traži podatak o ranijim ugovorima, pa je proverava `obimPoStatusu`.
+  if (vrednostRsd > TEHNICKI_MAX_VREDNOST_RSD)
+    return { ok: false, razlog: "Vrednost ugovora je prevelika. Proveri broj vaučera i cenu." };
+  if (!uGranicamaVrednosti(vrednostRsd, false)) return { ok: false, razlog: PORUKA_NAJMANJA_VREDNOST };
 
   // Čl. 28 st. 2 t. 5 — mesto i adresa predaje, odnosno pružanja (mesto proverava ruta).
   const adresa = tekst(b.adresaPredaje);

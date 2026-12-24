@@ -1364,7 +1364,7 @@
     },
     "pravilnik": {
       "naslov": "Ordnungen des KOLO-Systems",
-      "ver": "5.4.4",
+      "ver": "5.4.5",
       "sviPravilnici": "← Alle Ordnungen",
       "pravilnici": "Ordnungen"
     },
@@ -1399,7 +1399,7 @@
     "meta_whitepaper_title": "Whitepaper · KOLO",
     "meta_whitepaper_desc": "KOLO Whitepaper, Version 5.4.2",
     "meta_pravilnik_title": "Akte · KOLO",
-    "meta_pravilnik_desc": "Index der Ordnungen des KOLO-Systems, Version 5.4.4",
+    "meta_pravilnik_desc": "Index der Ordnungen des KOLO-Systems, Version 5.4.5",
     "rb": {
       "kolo-sistem": {
         "naziv": "Ordnung über das KOLO-System",
@@ -2342,7 +2342,7 @@
     "dobra_dodaj_mesto": "Weiteren Ort hinzufügen",
     "dobra_ukloni_mesto": "Diesen Ort entfernen",
     "dobra_vise_mesta_napomena": "Wenn du die Ware an mehreren Orten übergibst oder die Leistung an mehreren Orten erbringst, nenne sie alle. Der Gutschein gilt an jedem dieser Orte, und der Inhaber wählt, wo er ihn einlöst.",
-    "dobra_vrednost": "Wert des Vertrags: {vrednost} RSD. Der Wert jedes Vertrags liegt zwischen {min} und {max} RSD.",
+    "dobra_vrednost": "Wert des Vertrags: {vrednost} RSD. Der Mindestwert eines Vertrags beträgt {min} RSD, der erste Vertrag darf höchstens {max} RSD betragen.",
     "dobra_vrednost_prekid": "Wert des Vertrags: {vrednost} RSD.",
     "dobra_broj_prekid": "Laut Register ist die Tätigkeit vorübergehend unterbrochen. Deshalb wird die Zahl der Gutscheine aus dem Preis berechnet: Es ist die kleinste Zahl von Gutscheinen, deren Gesamtwert mindestens {min} RSD beträgt. Der Stückpreis darf höchstens {max} RSD sein.",
     "dobra_cenovnik_label": "Foto der Preisliste, auf dem der Preis zu sehen ist (eins oder mehrere)",

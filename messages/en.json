@@ -1364,7 +1364,7 @@
     },
     "pravilnik": {
       "naslov": "KOLO System Rulebooks",
-      "ver": "5.4.4",
+      "ver": "5.4.5",
       "sviPravilnici": "← All rulebooks",
       "pravilnici": "Rulebooks"
     },
@@ -1399,7 +1399,7 @@
     "meta_whitepaper_title": "Whitepaper · KOLO",
     "meta_whitepaper_desc": "KOLO Whitepaper, version 5.4.2",
     "meta_pravilnik_title": "Acts · KOLO",
-    "meta_pravilnik_desc": "Index of KOLO system rulebooks, version 5.4.4",
+    "meta_pravilnik_desc": "Index of KOLO system rulebooks, version 5.4.5",
     "rb": {
       "kolo-sistem": {
         "naziv": "Rulebook on the KOLO System",
@@ -2342,7 +2342,7 @@
     "dobra_dodaj_mesto": "Add another place",
     "dobra_ukloni_mesto": "Remove this place",
     "dobra_vise_mesta_napomena": "If you hand over the good or provide the service in more than one place, list them all. The voucher is valid in each of them, and the holder chooses where to use it.",
-    "dobra_vrednost": "Agreement value: {vrednost} RSD. The value of each agreement is from {min} to {max} RSD.",
+    "dobra_vrednost": "Agreement value: {vrednost} RSD. The minimum value of an agreement is {min} RSD, and the first agreement may be at most {max} RSD.",
     "dobra_vrednost_prekid": "Contract value: {vrednost} RSD.",
     "dobra_broj_prekid": "According to the register, the activity is temporarily suspended. The number of vouchers is therefore calculated from the price: it is the smallest number of vouchers whose total value is at least {min} RSD. The price per unit may be at most {max} RSD.",
     "dobra_cenovnik_label": "Photograph of the price list showing the price (one or more)",

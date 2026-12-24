@@ -68,6 +68,7 @@ export default function UpisProfil({
   novac,
   dobra,
   partnerstvo,
+  prviUgovor,
 }: {
   upis: UpisZaProfil;
   naListiZabrane: boolean;
@@ -75,6 +76,8 @@ export default function UpisProfil({
   dobra: KodNespremnosti | null;
   /** Set 5.1.2 — prijava partnerstva (donacije čl. 38 st. 1). */
   partnerstvo: KodNespremnosti | null;
+  /** Pokrovitelj još nema zaključen ugovor o dobrima (čl. 29 st. 3). */
+  prviUgovor: boolean;
 }) {
   const t = useTranslations("postaniPokrovitelj");
   const sp = useSearchParams();
@@ -154,7 +157,7 @@ export default function UpisProfil({
 
       {panel === "novac" && !novac && <NovcanaPrijava upisId={upis.id} onPoslato={posle} />}
       {panel === "partnerstvo" && !partnerstvo && <PrijavaPartnerstva upisId={upis.id} onPoslato={poslePartnerstva} />}
-      {panel === "dobra" && !dobra && <PrijavaDobra upisId={upis.id} mesto={upis.mapaMesto} adresa={upis.mapaAdresa} drzava={upis.drzava} uPrekidu={upis.statusURegistru === "PRIVREMENI_PREKID"} onPoslato={posle} />}
+      {panel === "dobra" && !dobra && <PrijavaDobra upisId={upis.id} mesto={upis.mapaMesto} adresa={upis.mapaAdresa} drzava={upis.drzava} uPrekidu={upis.statusURegistru === "PRIVREMENI_PREKID"} prviUgovor={prviUgovor} onPoslato={posle} />}
 
       <nav className="overflow-x-auto">
         <Segmenti

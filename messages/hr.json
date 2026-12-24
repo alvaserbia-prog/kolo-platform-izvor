@@ -1364,7 +1364,7 @@
     },
     "pravilnik": {
       "naslov": "Pravilnici KOLO sustava",
-      "ver": "5.4.4",
+      "ver": "5.4.5",
       "sviPravilnici": "← Svi pravilnici",
       "pravilnici": "Pravilnici"
     },
@@ -1399,7 +1399,7 @@
     "meta_whitepaper_title": "Whitepaper · KOLO",
     "meta_whitepaper_desc": "KOLO Whitepaper, verzija 5.4.2",
     "meta_pravilnik_title": "Akti · KOLO",
-    "meta_pravilnik_desc": "Indeks pravilnika KOLO sustava, verzija 5.4.4",
+    "meta_pravilnik_desc": "Indeks pravilnika KOLO sustava, verzija 5.4.5",
     "rb": {
       "kolo-sistem": {
         "naziv": "Pravilnik o KOLO sustavu",
@@ -2342,7 +2342,7 @@
     "dobra_dodaj_mesto": "Dodaj još jedno mjesto",
     "dobra_ukloni_mesto": "Ukloni ovo mjesto",
     "dobra_vise_mesta_napomena": "Ako dobro predaješ, odnosno uslugu pružaš na više mjesta, navedi ih sve. Vaučer vrijedi na svakom od njih, a imatelj bira gdje će ga iskoristiti.",
-    "dobra_vrednost": "Vrijednost ugovora: {vrednost} RSD. Vrijednost svakog ugovora je od {min} do {max} RSD.",
+    "dobra_vrednost": "Vrijednost ugovora: {vrednost} RSD. Najmanja vrijednost ugovora je {min} RSD, a prvi ugovor može biti najviše {max} RSD.",
     "dobra_vrednost_prekid": "Vrijednost ugovora: {vrednost} RSD.",
     "dobra_broj_prekid": "Prema registru, djelatnost je privremeno prekinuta. Zato se broj vaučera izračunava iz cijene: to je najmanji broj vaučera čija je ukupna vrijednost barem {min} RSD. Cijena po jedinici može biti najviše {max} RSD.",
     "dobra_cenovnik_label": "Fotografija cjenika iz koje se vidi cijena (jedna ili više)",

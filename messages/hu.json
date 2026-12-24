@@ -1364,7 +1364,7 @@
     },
     "pravilnik": {
       "naslov": "KOLO rendszer szabályzatai",
-      "ver": "5.4.4",
+      "ver": "5.4.5",
       "sviPravilnici": "← Összes szabályzat",
       "pravilnici": "Szabályzatok"
     },
@@ -1399,7 +1399,7 @@
     "meta_whitepaper_title": "Whitepaper · KOLO",
     "meta_whitepaper_desc": "KOLO Whitepaper, 5.4.2-os verzió",
     "meta_pravilnik_title": "Szabályzatok · KOLO",
-    "meta_pravilnik_desc": "A KOLO rendszer szabályzatainak indexe, 5.4.4-os verzió",
+    "meta_pravilnik_desc": "A KOLO rendszer szabályzatainak indexe, 5.4.5-os verzió",
     "rb": {
       "kolo-sistem": {
         "naziv": "Szabályzat a KOLO rendszerről",
@@ -2342,7 +2342,7 @@
     "dobra_dodaj_mesto": "Újabb hely hozzáadása",
     "dobra_ukloni_mesto": "E hely eltávolítása",
     "dobra_vise_mesta_napomena": "Ha a jószágot több helyen adod át, illetve a szolgáltatást több helyen nyújtod, sorold fel mindet. Az utalvány mindegyiken érvényes, és a birtokos választja ki, hol használja fel.",
-    "dobra_vrednost": "A szerződés értéke: {vrednost} RSD. Minden szerződés értéke {min} és {max} RSD között van.",
+    "dobra_vrednost": "A szerződés értéke: {vrednost} RSD. Egy szerződés legkisebb értéke {min} RSD, az első szerződés pedig legfeljebb {max} RSD lehet.",
     "dobra_vrednost_prekid": "A szerződés értéke: {vrednost} RSD.",
     "dobra_broj_prekid": "A nyilvántartás szerint a tevékenység átmenetileg szünetel. Ezért az utalványok száma az árból számítódik: ez a legkisebb olyan utalványszám, amelyek együttes értéke legalább {min} RSD. Az egységár legfeljebb {max} RSD lehet.",
     "dobra_cenovnik_label": "Az árat mutató árlista fényképe (egy vagy több)",

@@ -42,7 +42,7 @@ import { upisSpremanZaPrijavu } from "@/lib/upis-pokrovitelja-pravila";
 import { mestaPredaje, prikazMestaPredaje } from "@/lib/mesta-pravila";
 import { upisiPokrovitelja, odobriUpis, vecUpisan, PORUKA_VEC_UPISAN, UpisGreska } from "./upis-pokrovitelja";
 import { podnesiNovcanuPrijavu, PrijavaPokroviteljstvaGreska } from "./pokrovitelj";
-import { podnesiPrijavu, VaucerGreska } from "./pokroviteljstvo-dobrima";
+import { jePrviUgovor, podnesiPrijavu, VaucerGreska } from "./pokroviteljstvo-dobrima";
 import {
   procitajPredmetDobra, proveriDokaze, obimPoStatusu, jeStatusURegistru, statusZatvaraPokroviteljstvo, PORUKA_STATUS_ZATVARA, type VrstaDokaza,
 } from "@/lib/pokroviteljstvo-dobrima-pravila";
@@ -197,7 +197,8 @@ export async function pripremiPokroviteljstvo(
     const provera = procitajPredmetDobra({ ...polja, mesto: p.mestoPredaje, izjavaPropisi: true, izjavaPodataka: true }, drzavaUpisa);
     if (!provera.ok) throw new PripremaGreska(provera.razlog);
     // Čl. 29 st. 6 (set 5.2.6): davalac u prekidu delatnosti — isto pravilo kao u prijavi.
-    const obim = obimPoStatusu(statusURegistru, provera.podaci.brojVaucera, provera.podaci.cenaPoJedinici);
+    const prvi = !postojeci || (await jePrviUgovor(postojeci.id));
+    const obim = obimPoStatusu(statusURegistru, provera.podaci.brojVaucera, provera.podaci.cenaPoJedinici, prvi);
     if (!obim.ok) throw new PripremaGreska(obim.razlog);
     const dokaz = proveriDokaze(
       p.cenovnici.map((c) => ({ vrsta: "CENOVNIK" as VrstaDokaza, tip: c.contentType, velicina: c.sadrzaj.length })),

@@ -1364,7 +1364,7 @@
     },
     "pravilnik": {
       "naslov": "Regolamenti del sistema KOLO",
-      "ver": "5.4.4",
+      "ver": "5.4.5",
       "sviPravilnici": "← Tutti i regolamenti",
       "pravilnici": "Regolamenti"
     },
@@ -1399,7 +1399,7 @@
     "meta_whitepaper_title": "Whitepaper · KOLO",
     "meta_whitepaper_desc": "Whitepaper KOLO, versione 5.4.2",
     "meta_pravilnik_title": "Atti · KOLO",
-    "meta_pravilnik_desc": "Indice dei regolamenti del sistema KOLO, versione 5.4.4",
+    "meta_pravilnik_desc": "Indice dei regolamenti del sistema KOLO, versione 5.4.5",
     "rb": {
       "kolo-sistem": {
         "naziv": "Regolamento sul sistema KOLO",
@@ -2342,7 +2342,7 @@
     "dobra_dodaj_mesto": "Aggiungi un’altra località",
     "dobra_ukloni_mesto": "Rimuovi questa località",
     "dobra_vise_mesta_napomena": "Se consegni i prodotti o presti il servizio in più località, indicale tutte. Il buono vale in ognuna, e chi lo ha sceglie dove usarlo.",
-    "dobra_vrednost": "Valore del contratto: {vrednost} RSD. Il valore di ogni contratto va da {min} a {max} RSD.",
+    "dobra_vrednost": "Valore del contratto: {vrednost} RSD. Il valore minimo di un contratto è di {min} RSD e il primo contratto può essere al massimo di {max} RSD.",
     "dobra_vrednost_prekid": "Valore del contratto: {vrednost} RSD.",
     "dobra_broj_prekid": "Secondo il registro, l’attività è temporaneamente sospesa. Per questo il numero di buoni si calcola dal prezzo: è il numero minimo di buoni il cui valore totale è di almeno {min} RSD. Il prezzo unitario può essere al massimo di {max} RSD.",
     "dobra_cenovnik_label": "Foto del listino in cui si vede il prezzo (una o più)",

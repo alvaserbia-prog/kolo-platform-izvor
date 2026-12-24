@@ -1364,7 +1364,7 @@
     },
     "pravilnik": {
       "naslov": "Reglamentos del sistema KOLO",
-      "ver": "5.4.4",
+      "ver": "5.4.5",
       "sviPravilnici": "← Todos los reglamentos",
       "pravilnici": "Reglamentos"
     },
@@ -1399,7 +1399,7 @@
     "meta_whitepaper_title": "Whitepaper · KOLO",
     "meta_whitepaper_desc": "Whitepaper de KOLO, versión 5.4.2",
     "meta_pravilnik_title": "Documentos · KOLO",
-    "meta_pravilnik_desc": "Índice de reglamentos del sistema KOLO, versión 5.4.4",
+    "meta_pravilnik_desc": "Índice de reglamentos del sistema KOLO, versión 5.4.5",
     "rb": {
       "kolo-sistem": {
         "naziv": "Reglamento del sistema KOLO",
@@ -2342,7 +2342,7 @@
     "dobra_dodaj_mesto": "Añadir otra localidad",
     "dobra_ukloni_mesto": "Quitar este lugar",
     "dobra_vise_mesta_napomena": "Si entregas el producto o prestas el servicio en varios lugares, indícalos todos. El vale sirve en cualquiera de ellos y su titular elige dónde usarlo.",
-    "dobra_vrednost": "Valor del contrato: {vrednost} RSD. Cada contrato puede tener un valor de {min} a {max} RSD.",
+    "dobra_vrednost": "Valor del contrato: {vrednost} RSD. El valor mínimo de un contrato es de {min} RSD, y el primer contrato puede ser de {max} RSD como máximo.",
     "dobra_vrednost_prekid": "Valor del contrato: {vrednost} RSD.",
     "dobra_broj_prekid": "Según el registro, la actividad está interrumpida temporalmente. Por eso el número de vales se calcula a partir del precio: es el menor número de vales cuyo valor total sea de al menos {min} RSD. El precio por unidad puede ser como máximo de {max} RSD.",
     "dobra_cenovnik_label": "Foto de la lista de precios en la que se vea el precio (una o varias)",

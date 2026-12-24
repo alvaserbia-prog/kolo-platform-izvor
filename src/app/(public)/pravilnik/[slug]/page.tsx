@@ -235,8 +235,9 @@ const PRAVILNICI: Record<string, { fajl: string; verzija: string }> = {
     // čl. 6 st. 3, čuvanje dokumentacije u čl. 21 st. 3; čl. 26 bez „ništa drugo“ i bez st. 3 o
     // logotipu; Partnerstvo je Glava V (čl. 37–42). Odluke vlasnika 09.12.2026.
     // 5.3.6 — bez odredbe o maloletnom korisniku; upućivanja na čl. 17 st. 2 Pravilnika po novim tačkama.
-    fajl: "donacije_5_4_2.md",
-    verzija: "5.4.2",
+    // 5.4.5 — čl. 29 st. 3: najviše 50.000 dinara važi samo za prvi ugovor o dobrima (24.12.2026).
+    fajl: "donacije_5_4_5.md",
+    verzija: "5.4.5",
   },
   // 4.4.4 — pravna priroda operativnog doprinosa (čl. 27): nema naručioca, nema
   // naknade, rezultat ide u zajedničko dobro pod licencama iz Glave II. Brisan

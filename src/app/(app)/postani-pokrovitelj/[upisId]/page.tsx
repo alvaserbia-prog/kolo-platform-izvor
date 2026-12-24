@@ -3,6 +3,7 @@ import { redirect, notFound } from "next/navigation";
 import { authOptions } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { upisNaListiZabrane, upisSpremanZaPrijavu, smePrijavuDobaraBezUcesca } from "@/lib/protokol/upis-pokrovitelja";
+import { jePrviUgovor } from "@/lib/protokol/pokroviteljstvo-dobrima";
 import { statusZatvaraPokroviteljstvo } from "@/lib/pokroviteljstvo-dobrima-pravila";
 import { drzavaDavaoca } from "@/lib/drzava-davaoca-pravila";
 import UpisProfil from "./UpisProfil";
@@ -77,6 +78,7 @@ export default async function UpisPokroviteljaPage({ params }: { params: Promise
       novac={novac.ok ? null : kod("NOVAC")}
       dobra={dobra.ok ? null : kod("DOBRA")}
       partnerstvo={partnerstvo.ok ? null : kod("PARTNERSTVO")}
+      prviUgovor={await jePrviUgovor(u.id)}
     />
   );
 }

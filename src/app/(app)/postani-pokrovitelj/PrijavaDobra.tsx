@@ -7,7 +7,7 @@ import MestaPredajePolja, { mestaUFormu, mestaPotpuna, type MestoUnos } from "./
 import HranaPolja, { PRAZNA_HRANA, hranaUPolja, hranaSpremna, type HranaUnos } from "./HranaPolja";
 import {
   MIN_VREDNOST_UGOVORA_RSD,
-  MAX_VREDNOST_UGOVORA_RSD,
+  MAX_VREDNOST_PRVOG_UGOVORA_RSD,
   DOKAZ_MAX_FAJLOVA,
   vrednostUgovora,
   obimPoStatusu,
@@ -50,6 +50,7 @@ export default function PrijavaDobra({
   mesto,
   adresa,
   uPrekidu = false,
+  prviUgovor,
   drzava = "RS",
   onPoslato,
 }: {
@@ -59,6 +60,8 @@ export default function PrijavaDobra({
   adresa: string | null;
   /** Davalac u prekidu delatnosti (čl. 29 st. 6) — broj vaučera se izvodi iz cene. */
   uPrekidu?: boolean;
+  /** Pokrovitelj još nema zaključen ugovor — vrednost najviše 50.000 dinara (čl. 29 st. 3). */
+  prviUgovor: boolean;
   /** Država registra pokrovitelja: cena se upisuje u njenoj valuti, a vrednost je u dinarima. */
   drzava?: DrzavaDavaoca;
   onPoslato: () => void;
@@ -80,7 +83,7 @@ export default function PrijavaDobra({
   const brojUPrekidu = uPrekidu ? brojVauceraUPrekidu(cena) : null;
   const broj = uPrekidu ? (brojUPrekidu ?? 0) : Number(f.brojVaucera) || 0;
   const vrednost = vrednostUgovora(broj, cena);
-  const vrednostOk = obimPoStatusu(uPrekidu ? "PRIVREMENI_PREKID" : null, broj, cena).ok;
+  const vrednostOk = obimPoStatusu(uPrekidu ? "PRIVREMENI_PREKID" : null, broj, cena, prviUgovor).ok;
 
   async function posalji() {
     setGreska(null);
@@ -149,7 +152,7 @@ export default function PrijavaDobra({
           : t("dobra_vrednost", {
               vrednost: vrednost.toLocaleString(intlTag(locale)),
               min: MIN_VREDNOST_UGOVORA_RSD.toLocaleString(intlTag(locale)),
-              max: MAX_VREDNOST_UGOVORA_RSD.toLocaleString(intlTag(locale)),
+              max: MAX_VREDNOST_PRVOG_UGOVORA_RSD.toLocaleString(intlTag(locale)),
             })}
       </p>
       <p className="text-xs text-kolo-muted">{t("dobra_rok_napomena")}</p>

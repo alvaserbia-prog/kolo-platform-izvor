@@ -206,6 +206,14 @@ export type DokazUlaz = {
 };
 
 /**
+ * Čl. 29 st. 3 (set 5.4.5) — da li je sledeći ugovor iz ovog upisa prvi. Raskinut ugovor se ne
+ * računa: naredni se zaključuje po st. 4, a on traži iskorišćene vaučere prethodnog ugovora.
+ */
+export async function jePrviUgovor(upisId: string): Promise<boolean> {
+  return (await prisma.ugovorDobra.count({ where: { upisId, status: "POTPISAN" } })) === 0;
+}
+
+/**
  * Podnošenje prijave (čl. 28) — iz ODOBRENOG upisa pokrovitelja (čl. 18 st. 3) koji
  * vodi podnosilac. Podaci o davaocu, odnos, kontakt, izjava o ovlašćenju i potvrda o
  * evidentiranju (trenutak i snimljen tekst) prenose se iz upisa kao SNIMAK — ugovor
@@ -251,7 +259,8 @@ export async function podnesiPrijavu(
   const drzava = drzavaDavaoca(upis.drzava);
   if (podaci.valuta.kod !== VALUTA_DAVAOCA[drzava].kod) throw new VaucerGreska("Cena nije u valuti pokrovitelja. Osveži stranicu.", 409);
   // Čl. 29 st. 6 (set 5.2.6): davalac u prekidu delatnosti — samo najmanji broj vaučera do 10.000.
-  const obim = obimPoStatusu(upis.statusURegistru, podaci.brojVaucera, podaci.cenaPoJedinici);
+  // Čl. 29 st. 3 (set 5.4.5): najviše 50.000 dinara važi samo za prvi ugovor.
+  const obim = obimPoStatusu(upis.statusURegistru, podaci.brojVaucera, podaci.cenaPoJedinici, !prethodni);
   if (!obim.ok) throw new VaucerGreska(obim.razlog, 409);
 
   // Jedan nalog, jedno ime (Pravilnik čl. 31 st. 3).
@@ -394,7 +403,7 @@ export async function prihvatiPrijavu(
   // Čl. 18 st. 1 i čl. 29 st. 6 (set 5.2.6): status se mogao promeniti posle podnošenja prijave.
   if (statusZatvaraPokroviteljstvo(u.upis.statusURegistru))
     throw new VaucerGreska(`${PORUKA_STATUS_ZATVARA} Odbij prijavu uz obrazloženje.`, 409);
-  const obim = obimPoStatusu(u.upis.statusURegistru, u.brojVaucera, Number(u.cenaPoJedinici));
+  const obim = obimPoStatusu(u.upis.statusURegistru, u.brojVaucera, Number(u.cenaPoJedinici), await jePrviUgovor(u.upisId!));
   if (!obim.ok) throw new VaucerGreska(`${obim.razlog} Odbij prijavu uz obrazloženje.`, 409);
   if (u._count.dokazi === 0) throw new VaucerGreska("Uz prijavu nije priložena fotografija cenovnika.", 409);
   if (u.status !== "NA_PREGLEDU") throw new VaucerGreska("Prijava je već obrađena.", 409);

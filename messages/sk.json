@@ -1364,7 +1364,7 @@
     },
     "pravilnik": {
       "naslov": "Poriadky systému KOLO",
-      "ver": "5.4.4",
+      "ver": "5.4.5",
       "sviPravilnici": "← Všetky poriadky",
       "pravilnici": "Poriadky"
     },
@@ -1399,7 +1399,7 @@
     "meta_whitepaper_title": "Whitepaper · KOLO",
     "meta_whitepaper_desc": "KOLO Whitepaper, verzia 5.4.2",
     "meta_pravilnik_title": "Akty · KOLO",
-    "meta_pravilnik_desc": "Register poriadkov systému KOLO, verzia 5.4.4",
+    "meta_pravilnik_desc": "Register poriadkov systému KOLO, verzia 5.4.5",
     "rb": {
       "kolo-sistem": {
         "naziv": "Poriadok systému KOLO",
@@ -2342,7 +2342,7 @@
     "dobra_dodaj_mesto": "Pridať ďalšie miesto",
     "dobra_ukloni_mesto": "Odstrániť toto miesto",
     "dobra_vise_mesta_napomena": "Ak tovar odovzdávaš, resp. službu poskytuješ na viacerých miestach, uveď ich všetky. Poukážka platí na každom z nich a držiteľ si vyberie, kde ju využije.",
-    "dobra_vrednost": "Hodnota zmluvy: {vrednost} RSD. Hodnota každej zmluvy je od {min} do {max} RSD.",
+    "dobra_vrednost": "Hodnota zmluvy: {vrednost} RSD. Najmenšia hodnota zmluvy je {min} RSD a prvá zmluva môže mať hodnotu najviac {max} RSD.",
     "dobra_vrednost_prekid": "Hodnota zmluvy: {vrednost} RSD.",
     "dobra_broj_prekid": "Podľa registra je činnosť dočasne prerušená. Preto sa počet poukážok vypočíta z ceny: je to najmenší počet poukážok, ktorých celková hodnota je aspoň {min} RSD. Cena za jednotku môže byť najviac {max} RSD.",
     "dobra_cenovnik_label": "Fotografia cenníka, z ktorej je vidieť cenu (jedna alebo viac)",
