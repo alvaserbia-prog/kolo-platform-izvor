@@ -3,12 +3,12 @@
 import { useState } from "react";
 import { useTranslations, useLocale } from "next-intl";
 import { intlTag } from "@/lib/format";
-import MestaPredajePolja, { mestaUFormu, mestaPotpuna, type MestoUnos } from "./MestaPredajePolja";
-import HranaPolja, { PRAZNA_HRANA, hranaUPolja, hranaSpremna, type HranaUnos } from "./HranaPolja";
+import CenovnikPolje from "./CenovnikPolje";
+import MestaPredajePolja, { mestaUFormu, type MestoUnos } from "./MestaPredajePolja";
+import HranaPolja, { PRAZNA_HRANA, hranaUPolja, type HranaUnos } from "./HranaPolja";
 import {
   MIN_VREDNOST_UGOVORA_RSD,
   MAX_VREDNOST_PRVOG_UGOVORA_RSD,
-  DOKAZ_MAX_FAJLOVA,
   vrednostUgovora,
   obimPoStatusu,
   brojVauceraUPrekidu,
@@ -39,8 +39,6 @@ import Polje, { KLASE_UNOSA } from "@/components/ui/Polje";
  * delatnosti (`uPrekidu`) ne bira broj vaučera — izvodi se iz cene (`brojVauceraUPrekidu`:
  * najmanji broj čija je vrednost bar 10.000 dinara, cena do 20.000). Isto pravilo proverava server.
  */
-const PRIHVATA = "image/jpeg,image/png,image/webp";
-
 const prazno = {
   vrsta: "DOBRO" as "DOBRO" | "USLUGA", opis: "", brojVaucera: "", cenaPoJedinici: "",
 };
@@ -74,6 +72,7 @@ export default function PrijavaDobra({
   // Set 5.0.2 — hrana: podaci o proizvodnji i izjava o njihovoj tačnosti (donacije čl. 28 st. 2 t. 6 i st. 3).
   const [hrana, setHrana] = useState<HranaUnos>(PRAZNA_HRANA);
   const [cenovnik, setCenovnik] = useState<File[]>([]);
+  const [obradaSlika, setObradaSlika] = useState(false);
   const [radi, setRadi] = useState(false);
   const [greska, setGreska] = useState<string | null>(null);
 
@@ -87,12 +86,9 @@ export default function PrijavaDobra({
 
   async function posalji() {
     setGreska(null);
-    if (radi) return;
-    // Dugme se ne gasi zbog nepotpunog obrasca: klik kaže šta fali (dizajn-sistem.md).
-    if (!mozeSlanje) {
-      setGreska(t("dobra_fali"));
-      return;
-    }
+    if (radi || obradaSlika) return;
+    // Dugme se ne gasi zbog nepotpunog obrasca (dizajn-sistem.md). Šta tačno fali kaže server
+    // (`procitajPredmetDobra`, `proveriDokaze`), jednom rečenicom za prvo polje koje nije u redu.
     setRadi(true);
     const fd = new FormData();
     fd.append("upisId", upisId);
@@ -109,8 +105,6 @@ export default function PrijavaDobra({
   }
 
   const polje = KLASE_UNOSA;
-  const hranaOk = f.vrsta !== "DOBRO" || hranaSpremna(hrana);
-  const mozeSlanje = izjavaPropisi && hranaOk && vrednostOk && cenovnik.length > 0 && mestaPotpuna(mesta) && f.opis.trim().length >= 10;
 
   return (
     <Kartica className="space-y-4">
@@ -158,8 +152,7 @@ export default function PrijavaDobra({
       <p className="text-xs text-kolo-muted">{t("dobra_rok_napomena")}</p>
 
       <Polje oznaka={t("dobra_cenovnik_label")}>
-        <input type="file" multiple accept={PRIHVATA}
-          onChange={(e) => setCenovnik(Array.from(e.target.files ?? []).slice(0, DOKAZ_MAX_FAJLOVA))} className="text-sm" />
+        <CenovnikPolje onChange={setCenovnik} onObrada={setObradaSlika} />
       </Polje>
       <p className="text-xs text-kolo-muted">{t("dobra_dokaz_napomena")}</p>
 
@@ -174,7 +167,7 @@ export default function PrijavaDobra({
       <p className="text-xs text-kolo-muted">{t("dobra_porezi_napomena")}</p>
 
       {greska && <Obavestenje vrsta="greska">{greska}</Obavestenje>}
-      <Dugme onClick={posalji} disabled={radi}>
+      <Dugme onClick={posalji} disabled={radi || obradaSlika}>
         {radi ? t("forma_saljem") : t("forma_podnesi")}
       </Dugme>
     </Kartica>

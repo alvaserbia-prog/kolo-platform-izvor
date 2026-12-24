@@ -2324,7 +2324,6 @@
     "forma_minimum_napomena": "The minimum sponsorship amount is {iznos} RSD. Sponsorship is a donation of money.",
     "forma_zastupnik_napomena": "The Foundation compared the name, number from the register and representative with the register when approving the entry. The first and last name from the entry are entered on your profile with the mark “name confirmed” (Article 31 of the Rulebook on the KOLO System) upon confirmation of receipt. Others see it only if you turn on name display on your profile, and it is not published in the list.",
     "dobra_naslov": "Sponsorship in goods",
-    "dobra_fali": "Something is still missing: description (at least 10 characters), value, photo of the price list, place and address of handover, and the statements below.",
     "dobra_opis": "The sponsor undertakes to hand over goods, or provide services, free of charge to the persons who take a voucher. The Foundation does not receive or possess the goods: the voucher holder receives them directly from the sponsor.",
     "dobra_vrsta_label": "What you give",
     "dobra_vrsta_dobro": "Goods",

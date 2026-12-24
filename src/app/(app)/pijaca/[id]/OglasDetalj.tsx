@@ -428,14 +428,8 @@ export default function OglasDetalj({
           {/* Javna oznaka da oglašivač nije verifikovan (Uslovi 4.1.1). Vide je i
               neprijavljeni posetioci — pregled oglasa je javan, pa i oznaka
               mora biti. Za razmenu odgovaraju sami korisnici (Pravilnik čl. 20 st. 2).
-              Stoji ISPOD dugmeta za kontakt i kao informacija, ne upozorenje
-              („informacija nije upozorenje", dizajn-sistem.md): kao zlatno upozorenje
-              iznad dugmeta čitala se kao zabrana da se oglašivaču piše. */}
-          {!oglas.sellerVerified && !oglas.isMine && (
-            // Samo oznaka, bez objašnjenja (odluka vlasnika 24.12.2026); ona mora da
-            // ostane (Uslovi čl. 18 st. 2).
-            <div>{oznakaNijeUKolu}</div>
-          )}
+              Na tuđem oglasu je samo oznaka uz ime oglašivača, u donjem redu, bez
+              objašnjenja (odluke vlasnika 24.12.2026); ona mora da ostane (Uslovi čl. 18 st. 2). */}
           {!oglas.sellerVerified && oglas.isMine && (
             // Na SOPSTVENOM oglasu kaže kako oznaka nestaje i vodi na „Želim da me neko
             // nazove" (29.11.2026: niko od simuliranih korisnika nije shvatio da je to put).
@@ -470,15 +464,18 @@ export default function OglasDetalj({
             </Obavestenje>
           )}
 
-          <div className="flex flex-wrap gap-4 text-xs text-kolo-muted pt-1 border-t border-kolo-border">
-            <span>
-              {jePotraznja ? t("narucilac") : t("prodavac")}:{" "}
-              <Link
-                href={profilHref({ id: oglas.sellerId, pseudonim: oglas.sellerPseudonim })}
-                className="font-bold text-kolo-green-700 hover:underline"
-              >
-                <Pseudonim>{oglas.sellerPseudonim}</Pseudonim>
-              </Link>
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-kolo-muted pt-3 border-t border-kolo-border">
+            <span className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
+              <span>
+                {jePotraznja ? t("narucilac") : t("prodavac")}:{" "}
+                <Link
+                  href={profilHref({ id: oglas.sellerId, pseudonim: oglas.sellerPseudonim })}
+                  className="font-bold text-kolo-green-700 hover:underline"
+                >
+                  <Pseudonim>{oglas.sellerPseudonim}</Pseudonim>
+                </Link>
+              </span>
+              {!oglas.sellerVerified && !oglas.isMine && oznakaNijeUKolu}
             </span>
             {/* Naselje vodi na Pijacu suženu na to mesto (isti `?mesto=` koji čita filter lokacije). */}
             {oglas.location && (

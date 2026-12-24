@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { useTranslations, useLocale } from "next-intl";
 import { intlTag } from "@/lib/format";
-import { DOKAZ_MAX_FAJLOVA } from "@/lib/pokroviteljstvo-dobrima-pravila";
+import CenovnikPolje from "./CenovnikPolje";
 import { vrednostPartnerstva, MIN_OPIS } from "@/lib/partnerstvo-pravila";
 import Kartica from "@/components/ui/Kartica";
 import NaslovSekcije from "@/components/ui/NaslovSekcije";
@@ -21,7 +21,6 @@ import Polje, { KLASE_UNOSA } from "@/components/ui/Polje";
  * prometu), a doprinos se ne izvodi pred partnerom. Fotografiju cenovnika vidi samo
  * administratorski tim.
  */
-const PRIHVATA = "image/jpeg,image/png,image/webp";
 
 export default function PrijavaPartnerstva({ upisId, onPoslato }: { upisId: string; onPoslato: () => void }) {
   const t = useTranslations("postaniPokrovitelj");
@@ -30,6 +29,7 @@ export default function PrijavaPartnerstva({ upisId, onPoslato }: { upisId: stri
   const [obrada, setObrada] = useState(false);
   const [izjava, setIzjava] = useState(false);
   const [cenovnik, setCenovnik] = useState<File[]>([]);
+  const [obradaSlika, setObradaSlika] = useState(false);
   const [radi, setRadi] = useState(false);
   const [greska, setGreska] = useState<string | null>(null);
   const postavi = (k: keyof typeof f) => (e: { target: { value: string } }) => setF((s) => ({ ...s, [k]: e.target.value }));
@@ -40,7 +40,7 @@ export default function PrijavaPartnerstva({ upisId, onPoslato }: { upisId: stri
 
   async function posalji() {
     setGreska(null);
-    if (radi) return;
+    if (radi || obradaSlika) return;
     // Dugme se ne gasi zbog nepotpunog obrasca: klik kaže šta fali (dizajn-sistem.md).
     if (!mozeSlanje) {
       setGreska(t("partnerstvo_fali"));
@@ -86,8 +86,7 @@ export default function PrijavaPartnerstva({ upisId, onPoslato }: { upisId: stri
       </p>
 
       <Polje oznaka={t("dobra_cenovnik_label")}>
-        <input type="file" multiple accept={PRIHVATA}
-          onChange={(e) => setCenovnik(Array.from(e.target.files ?? []).slice(0, DOKAZ_MAX_FAJLOVA))} className="text-sm" />
+        <CenovnikPolje onChange={setCenovnik} onObrada={setObradaSlika} />
       </Polje>
       <p className="text-xs text-kolo-muted">{t("dobra_dokaz_napomena")}</p>
 
@@ -105,7 +104,7 @@ export default function PrijavaPartnerstva({ upisId, onPoslato }: { upisId: stri
       <p className="text-xs text-kolo-muted">{t("partnerstvo_napomena")}</p>
 
       {greska && <Obavestenje vrsta="greska">{greska}</Obavestenje>}
-      <Dugme onClick={posalji} disabled={radi}>
+      <Dugme onClick={posalji} disabled={radi || obradaSlika}>
         {radi ? t("forma_saljem") : t("forma_podnesi")}
       </Dugme>
     </Kartica>

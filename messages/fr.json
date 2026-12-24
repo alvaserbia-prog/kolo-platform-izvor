@@ -2324,7 +2324,6 @@
     "forma_minimum_napomena": "Le montant minimum du mécénat est de {iznos} RSD. Le mécénat est un don d’argent.",
     "forma_zastupnik_napomena": "Lors de l’approbation de l’inscription, la Fondation a comparé le nom, le numéro de registre et le représentant avec le registre. Le prénom et le nom de l’inscription sont portés à ton profil avec la mention « nom confirmé » (article 31 du Règlement du système KOLO) à la confirmation de la réception. Les autres ne le voient que si tu actives l’affichage du nom sur ton profil, et il n’est pas publié sur la liste.",
     "dobra_naslov": "Mécénat en biens",
-    "dobra_fali": "Il manque encore quelque chose : la description (au moins 10 caractères), la valeur, la photo du tarif, la localité et l’adresse de remise, et les déclarations ci-dessous.",
     "dobra_opis": "Le mécène s’engage à remettre gratuitement des biens ou à rendre des services aux personnes qui prennent un bon. La Fondation ne reçoit ni ne possède ces biens : le détenteur du bon les reçoit directement du mécène.",
     "dobra_vrsta_label": "Ce que tu donnes",
     "dobra_vrsta_dobro": "Biens",

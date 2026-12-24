@@ -272,6 +272,20 @@ export async function pripremiSlike(
   return { formatOdbijen, velicinaOdbijena };
 }
 
+/**
+ * Isto za obrasce bez sličica (fotografija cenovnika): vraća samo pripremljene fajlove,
+ * jedan po jedan. `odbijeno` — bar jedna fotografija nije mogla da se pripremi.
+ */
+export async function pripremiFajlove(datoteke: readonly File[]): Promise<{ fajlovi: File[]; odbijeno: boolean }> {
+  const fajlovi: File[] = [];
+  for (const datoteka of datoteke) {
+    const ishod = await pripremiSliku(datoteka);
+    if (ishod.ok) fajlovi.push(ishod.file);
+    await new Promise((nastavi) => setTimeout(nastavi, 0));
+  }
+  return { fajlovi, odbijeno: fajlovi.length < datoteke.length };
+}
+
 /** Zbir veličina — meri se pre slanja, jer platforma odbija preveliko telo bez JSON odgovora. */
 export function ukupnaVelicina(slike: readonly File[]): number {
   return slike.reduce((zbir, f) => zbir + f.size, 0);

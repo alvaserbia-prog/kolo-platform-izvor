@@ -2324,7 +2324,6 @@
     "forma_minimum_napomena": "Najmenšia suma patronátu je {iznos} RSD. Patronát je peňažný dar.",
     "forma_zastupnik_napomena": "Fondácia pri schválení zápisu porovnala názov, číslo z registra a zástupcu s registrom. Meno a priezvisko zo zápisu sa pri potvrdení prijatia zapíše do tvojho profilu s označením „meno potvrdené“ (článok 31 Poriadku systému KOLO). Ostatní ho vidia, len ak zapneš zobrazenie mena v profile, a v zozname sa nezverejňuje.",
     "dobra_naslov": "Patronát vo forme tovaru a služieb",
-    "dobra_fali": "Ešte niečo chýba: opis (aspoň 10 znakov), hodnota, fotografia cenníka, miesto a adresa odovzdania a vyhlásenia nižšie.",
     "dobra_opis": "Patrón sa zaväzuje bezodplatne odovzdať tovar, resp. poskytnúť služby osobám, ktoré si vezmú poukážku. Fondácia tovar neprijíma ani nevlastní: držiteľ poukážky ho dostane priamo od patróna.",
     "dobra_vrsta_label": "Čo dávaš",
     "dobra_vrsta_dobro": "Tovar",

@@ -34,10 +34,6 @@ export function mestaUFormu(fd: FormData, mesta: MestoUnos[], prvoKao = { mesto:
   });
 }
 
-export function mestaPotpuna(mesta: MestoUnos[]): boolean {
-  return mesta.length > 0 && mesta.every((m) => m.mesto.trim() && m.adresa.trim());
-}
-
 /**
  * Mesta predaje, odnosno pružanja (donacije čl. 28 st. 2 t. 5; više mesta — set 5.0.6), sa
  * tačnom tačkom na mapi po izboru. Bez tačke se na mapi prikazuje centar naselja.

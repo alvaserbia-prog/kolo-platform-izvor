@@ -2324,7 +2324,6 @@
     "forma_minimum_napomena": "Najmanji iznos pokroviteljstva je {iznos} RSD. Pokroviteljstvo je donacija novca.",
     "forma_zastupnik_napomena": "Fondacija je naziv, broj iz registra i zastupnika uporedila sa registrom pri odobrenju upisa. Ime i prezime iz upisa upisuje se na tvoj profil sa oznakom „ime potvrđeno“ (član 31 Pravilnika o KOLO sistemu) pri potvrdi prijema. Drugi ga vide samo ako uključiš prikaz imena na profilu, a na spisku se ne objavljuje.",
     "dobra_naslov": "Pokroviteljstvo u dobrima",
-    "dobra_fali": "Još nešto nedostaje: opis (najmanje 10 znakova), vrednost, fotografija cenovnika, mesto i adresa predaje i izjave ispod.",
     "dobra_opis": "Pokrovitelj se obavezuje da bez naknade preda robu, odnosno pruži usluge licima koja uzmu vaučer. Fondacija dobra ne prima i ne poseduje: imalac vaučera ih prima neposredno od pokrovitelja.",
     "dobra_vrsta_label": "Šta daješ",
     "dobra_vrsta_dobro": "Roba",

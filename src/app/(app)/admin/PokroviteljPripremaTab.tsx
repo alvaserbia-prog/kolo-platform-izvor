@@ -16,6 +16,7 @@ import { useDijalog } from "@/components/ui/Dijalog";
 import { PRAVNI_OBLICI, ODNOSI_PO_OBLIKU, STATUSI_U_REGISTRU, type PravniOblik } from "@/lib/pokroviteljstvo-dobrima-pravila";
 import { koordinateZaMesto } from "@/lib/udaljenost";
 import type { TackaMesta } from "@/lib/mesta-pravila";
+import CenovnikPolje from "../postani-pokrovitelj/CenovnikPolje";
 import MestaPredajePolja, { mestaUFormu, PRAZNO_MESTO, type MestoUnos } from "../postani-pokrovitelj/MestaPredajePolja";
 import HranaPolja, { PRAZNA_HRANA, hranaUPolja, type HranaUnos } from "../postani-pokrovitelj/HranaPolja";
 
@@ -82,6 +83,7 @@ export default function PokroviteljPripremaTab({ onDone }: { onDone?: () => void
   const [hrana, setHrana] = useState<HranaUnos>(PRAZNA_HRANA);
   const [apr, setApr] = useState(false);
   const [cenovnik, setCenovnik] = useState<File[]>([]);
+  const [obradaSlika, setObradaSlika] = useState(false);
   const [radi, setRadi] = useState(false);
   const postavi = (k: string) => (e: { target: { value: string } }) => setF((s) => ({ ...s, [k]: e.target.value }));
   const gazdinstvo = f.vrsta === "GAZDINSTVO";
@@ -304,13 +306,12 @@ export default function PokroviteljPripremaTab({ onDone }: { onDone?: () => void
             )}
             <label className="text-xs text-kolo-muted space-y-1 sm:col-span-2">
               <span className="block">{t("priprema_cenovnik")}</span>
-              <input type="file" accept="image/jpeg,image/png,image/webp" multiple
-                onChange={(e) => setCenovnik(Array.from(e.target.files ?? []))} className="text-sm" />
+              <CenovnikPolje onChange={setCenovnik} onObrada={setObradaSlika} />
             </label>
           </div>
         )}
         <p className="text-xs text-kolo-muted">{t("priprema_napomena")}</p>
-        <button onClick={pripremi} disabled={radi} className={klaseDugmeta({ varijanta: "primarno", velicina: "sm" })}>
+        <button onClick={pripremi} disabled={radi || obradaSlika} className={klaseDugmeta({ varijanta: "primarno", velicina: "sm" })}>
           {t("priprema_posalji")}
         </button>
       </section>

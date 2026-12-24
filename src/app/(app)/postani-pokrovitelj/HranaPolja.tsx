@@ -36,11 +36,6 @@ export function hranaUPolja(h: HranaUnos): Record<string, string> {
   };
 }
 
-/** Obrazac je dovoljno popunjen za slanje (konačnu proveru radi server). */
-export function hranaSpremna(h: HranaUnos): boolean {
-  return !h.jeHrana || (!!h.polja.vrstaHrane && h.polja.opisProizvodnje.trim().length >= 5 && h.polja.stalnihRadnika !== "" && h.izjavaPodataka);
-}
-
 /**
  * Hrana (set 5.0.2–5.0.7; donacije čl. 22 st. 5, čl. 28 st. 2 t. 6): davalac daje samo podatke o
  * proizvodnji, a kategoriju i koeficijent izvodi sistem, poreklo utvrđuje Fondacija pri

@@ -2324,7 +2324,6 @@
     "forma_minimum_napomena": "A pártfogás legkisebb összege {iznos} RSD. A pártfogás pénzadomány.",
     "forma_zastupnik_napomena": "Az Alapítvány a bejegyzés jóváhagyásakor összevetette a nevet, a nyilvántartási számot és a képviselőt a nyilvántartással. A bejegyzésben szereplő családi és utónév a beérkezés megerősítésekor „név megerősítve” jelöléssel kerül a profilodra (a KOLO rendszerről szóló szabályzat 31. cikke). Mások csak akkor látják, ha bekapcsolod a név megjelenítését a profilodon, a listán pedig nem tesszük közzé.",
     "dobra_naslov": "Pártfogás javakkal",
-    "dobra_fali": "Még hiányzik valami: leírás (legalább 10 karakter), érték, az árlista fényképe, az átadás helye és címe, valamint az alábbi nyilatkozatok.",
     "dobra_opis": "A pártfogó vállalja, hogy ellenszolgáltatás nélkül átadja a javakat, illetve nyújtja a szolgáltatásokat azoknak, akik átveszik az utalványt. Az Alapítvány a javakat nem veszi át és nem birtokolja: az utalvány birtokosa közvetlenül a pártfogótól kapja meg azokat.",
     "dobra_vrsta_label": "Mit adsz",
     "dobra_vrsta_dobro": "Áru",
