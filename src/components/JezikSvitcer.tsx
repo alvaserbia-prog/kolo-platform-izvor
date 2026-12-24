@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useLocale } from "next-intl";
 
 // Jezik/pismo se bira preko cookie-a (NEXT_LOCALE) + osvežavanja — bez URL prefiksa
@@ -52,8 +52,11 @@ type Props = {
  * jezikom (6 jezika ≈ 205px) i lomio zaglavlje — javni header na 1140px nema
  * toliko mesta pored logotipa, 6 linkova navigacije i dva dugmeta, pa se sadržaj
  * prelamao u dva reda. Dugme ovde ima STALNU širinu (~70px) bez obzira na broj
- * jezika, a spisak se otvara preko sadržaja i skroluje (max-h) — dodavanje
- * sedmog, desetog ili dvadesetog jezika ne dira raspored zaglavlja.
+ * jezika, a spisak se otvara preko sadržaja.
+ *
+ * 🔴 Spisak nema klizač: svi jezici se vide odjednom (odluka vlasnika 24.12.2026).
+ * Zato ide u dve kolone, a po otvaranju se pomera vodoravno da stane u ekran
+ * telefona (u bočnom meniju dugme nije uz levu ivicu).
  *
  * `data-no-cyr`: nazivi jezika i skraćenice se NE transliterišu u ćirilicu kada
  * je aktivan locale "sr-Cyrl" (inače bi „Hrvatski" postao „Хрватски"); vidi
@@ -68,6 +71,7 @@ export default function JezikSvitcer({
   const trenutni = useLocale();
   const [otvoren, setOtvoren] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
+  const spisak = useRef<HTMLDivElement>(null);
 
   const aktivan = jezici.find((j) => j.kod === trenutni) ?? jezici[0];
 
@@ -85,6 +89,16 @@ export default function JezikSvitcer({
       document.removeEventListener("mousedown", naKlik);
       document.removeEventListener("keydown", naEsc);
     };
+  }, [otvoren]);
+
+  useLayoutEffect(() => {
+    const el = spisak.current;
+    if (!otvoren || !el) return;
+    const RUB = 8;
+    const { left, right } = el.getBoundingClientRect();
+    const sirina = document.documentElement.clientWidth;
+    const pomak = Math.max(RUB - left, Math.min(0, sirina - RUB - right));
+    if (pomak) el.style.transform = `translateX(${pomak}px)`;
   }, [otvoren]);
 
   const svetla = tema === "svetla";
@@ -133,8 +147,10 @@ export default function JezikSvitcer({
 
       {otvoren && (
         <div
+          ref={spisak}
           role="listbox"
-          className={`absolute z-[70] min-w-[236px] max-h-[60vh] overflow-y-auto rounded-xl border border-kolo-border bg-white py-1 shadow-xl ${
+          style={{ gridTemplateRows: `repeat(${Math.ceil(jezici.length / 2)}, auto)` }}
+          className={`absolute z-[70] grid w-max max-w-[calc(100vw-1rem)] grid-flow-col rounded-xl border border-kolo-border bg-white py-1 shadow-xl ${
             poravnaj === "desno" ? "right-0" : "left-0"
           } ${nagore ? "bottom-full mb-2" : "top-full mt-2"}`}
         >
@@ -147,8 +163,8 @@ export default function JezikSvitcer({
                 role="option"
                 aria-selected={izabran}
                 onClick={() => promeniJezik(j.kod)}
-                className={`flex w-full items-center gap-3 px-3.5 py-2 text-left text-sm transition-colors hover:bg-kolo-bg ${
-                  izabran ? "font-semibold text-kolo-green-700" : "text-kolo-text"
+                className={`flex w-full items-center gap-1.5 px-2 py-2 text-left text-[13px] min-[375px]:gap-2.5 min-[375px]:px-3 min-[375px]:text-sm transition-colors hover:bg-kolo-bg ${
+                  izabran ? "bg-kolo-bg font-semibold text-kolo-green-700" : "text-kolo-text"
                 }`}
               >
                 {/* Kutija je fiksna 24×18 da sve zastavice budu jednake i kad neka
@@ -161,25 +177,7 @@ export default function JezikSvitcer({
                   height={18}
                   className="block h-[18px] w-6 shrink-0 rounded-[3px] object-cover"
                 />
-                <span className="flex-1 whitespace-nowrap">{j.naziv}</span>
-                {/* Mesto za kvačicu se drži i na neizabranim redovima: inače je izabrani
-                    red (podebljan + kvačica) najširi, pa mu tekst ide uz samu ivicu. */}
-                <span className="w-3.5 shrink-0 flex justify-end" aria-hidden="true">
-                  {izabran && (
-                    <svg
-                      width="14"
-                      height="14"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="3"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    >
-                      <polyline points="20 6 9 17 4 12" />
-                    </svg>
-                  )}
-                </span>
+                <span className="whitespace-nowrap">{j.naziv}</span>
               </button>
             );
           })}
