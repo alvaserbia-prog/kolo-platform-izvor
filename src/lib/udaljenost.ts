@@ -12,8 +12,10 @@ import { NASELJA_BIH_KOORDINATE } from "./naselja-bih";
 import { NASELJA_KIM_KOORDINATE } from "./naselja-kim";
 import { BIH_KOORDINATE, DODATA_SRBIJA_KOORDINATE, ISPRAVKE_SRBIJA_KOORDINATE } from "./naselja-dodatna";
 import { CG_KOORDINATE } from "./naselja-cg";
+import { MESTA_HR } from "./naselja-hr";
+import { TACKE_HR } from "./naselja-hr-tacke";
 import { drzavaMesta, saOznakomDrzave } from "./drzava-pravila";
-import { NASELJA_CG, PONUDA_CG, goloIme, jeNejasno, normalizujNaselje as normalizuj, razredMesta, razresiNaseljeIliGrad } from "./naselje";
+import { NASELJA_CG, NASELJA_HR, PONUDA_CG, PONUDA_HR, goloIme, jeNejasno, normalizujNaselje as normalizuj, razredMesta, razresiNaseljeIliGrad } from "./naselje";
 
 export type Koordinate = readonly [number, number];
 
@@ -76,11 +78,28 @@ const INDEKS: Map<string, Koordinate> = (() => {
   for (const [naselje, koord] of Object.entries(CG_KOORDINATE)) {
     m.set(normalizuj(naselje), koord);
   }
+  // Naselja Hrvatske: tačke stoje istim redom kao naselja u svojoj opštini.
+  for (const [opstina, spisak] of Object.entries(MESTA_HR)) {
+    const tacke = TACKE_HR[opstina].split("|");
+    spisak.split("|").forEach((z, i) => {
+      const [lat, lng] = tacke[i].split(" ").map(Number);
+      m.set(normalizuj(z.endsWith("*") ? `${z.slice(0, -1)} (${opstina}, Hrvatska)` : `${z} (Hrvatska)`), [lat, lng]);
+    });
+  }
   // Goli zapis imena koje nose dva mesta dobija tačku prvog od njih po veličini.
-  for (const naselje of NASELJA_CG) {
-    if (m.has(normalizuj(naselje))) continue;
-    const isti = PONUDA_CG.filter((v) => goloIme(v) === goloIme(naselje)).sort((a, b) => razredMesta(b) - razredMesta(a));
-    if (isti.length > 0) m.set(normalizuj(naselje), CG_KOORDINATE[isti[0]]);
+  for (const [naselja, ponuda] of [[NASELJA_CG, PONUDA_CG], [NASELJA_HR, PONUDA_HR]] as const) {
+    const bezTacke = naselja.filter((n) => !m.has(normalizuj(n)));
+    const prvo = new Map<string, string>();
+    for (const v of ponuda) {
+      const ime = goloIme(v);
+      const dosad = prvo.get(ime);
+      if (!dosad || razredMesta(v) > razredMesta(dosad)) prvo.set(ime, v);
+    }
+    for (const naselje of bezTacke) {
+      const isto = prvo.get(goloIme(naselje));
+      const tacka = isto && m.get(normalizuj(isto));
+      if (tacka) m.set(normalizuj(naselje), tacka);
+    }
   }
   return m;
 })();

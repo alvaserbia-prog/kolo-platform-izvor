@@ -10,7 +10,7 @@
 
 (3) Imperativni propisi o zaštiti potrošača i zaštiti slabije ugovorne strane primenjuju se neposredno i ostaju nedirnuti odredbama ovih Uslova.
 
-(4) Platforma je namenjena licima koja žive u Republici Srbiji i licima koja žive u državi kojoj je sistem otvoren odlukom iz člana 53 Pravilnika, u delovima sistema koje ta odluka odredi. Odluka se objavljuje na Platformi. Mesto se bira iz šifarnika naselja u Srbiji i u državi kojoj je sistem otvoren, a lice koje živi u državi čija naselja nisu u šifarniku bira državu sa spiska i upisuje mesto.
+(4) Nalog može da otvori punoletno lice iz bilo koje države. Delovi sistema otvaraju se po državama kako se gradi infrastruktura (član 53 Pravilnika), a Platforma prikazuje koji su otvoreni. Mesto se bira sa spiska naselja; ako naselja te države nisu na spisku, bira se država i upisuje mesto.
 
 ### Član 2 — Pojmovi
 

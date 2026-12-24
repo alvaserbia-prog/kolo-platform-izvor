@@ -10,12 +10,12 @@ import type { Drzava } from "@/lib/drzava-pravila";
  * je ispisuje iznad sadržaja (`AppShell`), po spisku koji vraća `/api/me`.
  *
  * 🔴 Ovo je samo objašnjenje: radnju odbija server (`proveriDeoSistema`). Tekst ne
- * obećava rok otvaranja — deo se otvara novom odlukom (brana `drzava-izvor.test.ts`).
+ * obećava rok otvaranja — deo se otvara kad za tu državu postoji infrastruktura (brana `drzava-izvor.test.ts`).
  */
 export default function DeoNijeOtvoren({ drzava }: { drzava?: Drzava }) {
   const t = useTranslations("drzava");
-  // Crna Gora: naslov „van Srbije”, a otvoreno joj je isto što i BiH.
-  const vanSrbije = drzava === "OSTALE" || drzava === "ME";
+  // Crna Gora i Hrvatska: naslov „van Srbije”, a otvoreno im je isto što i BiH.
+  const vanSrbije = drzava !== undefined && drzava !== "BA" && drzava !== "RS";
   return (
     <Obavestenje className="mb-4 max-w-uska" naslov={t(vanSrbije ? "nije_otvoreno_ostale" : "nije_otvoreno_bih")}>
       <p>{t(drzava === "OSTALE" ? "sta_je_otvoreno_ostale" : "sta_je_otvoreno")}</p>

@@ -572,7 +572,7 @@ Gornje Kolo je posebno telo Fondacije koje se obrazuje ovim pravilnikom, na osno
 
 (2) Ako modul uvodi novu obradu podataka o ličnosti, akt kojim se uvodi donosi se po prethodno ažuriranoj proceni uticaja na zaštitu podataka o ličnosti.
 
-(3) Ovim pravilnikom predviđena su dva modula, koji se uvode po stavu 1: međuzadružna logistika, kojom se povezuju zadruge različitih mesta (razmena i izdavanje dobara među zadrugama, prevoz i podrška osnivanju zadruge u novom mestu), i širenje van Republike Srbije (član 53).
+(3) Ovim pravilnikom predviđen je modul koji se uvodi po stavu 1: međuzadružna logistika, kojom se povezuju zadruge različitih mesta (razmena i izdavanje dobara među zadrugama, prevoz i podrška osnivanju zadruge u novom mestu).
 
 ### Član 50 — Zadruge
 
@@ -610,21 +610,15 @@ Gornje Kolo je posebno telo Fondacije koje se obrazuje ovim pravilnikom, na osno
 
 (4) Nalozi maloletnih korisnika zatečeni na dan početka primene ovog člana postaju nalozi korisnika kao i svaki drugi, bez ikakve promene u evidenciji POEN-a i ZRNA (prelazna odredba).
 
-### Član 53 — Širenje van Republike Srbije
+### Član 53 — Lica koja žive van Republike Srbije
 
-(1) Sistem se van Republike Srbije širi tako što se otvara licima koja žive u drugoj državi. I tada sistem ima jedan Protokol i jednu evidenciju zajedničkog dobra.
+(1) Nalog može da otvori punoletno lice iz bilo koje države. Sistem ima jedan Protokol i jednu evidenciju zajedničkog dobra, a u otvorenim delovima sistema za sve važe ista pravila.
 
-(2) O otvaranju sistema licima koja žive u drugoj državi odlučuje se po članu 49 stav 1: u Fazi 1 odluku donosi Upravni odbor, a u Fazi 2 Gornje Kolo.
+(2) Delovi sistema koji traže infrastrukturu u državi u kojoj lice živi, kao što su spisak naselja, uplate, vaučeri, nabavke i zadruge, otvaraju se kako se ta infrastruktura gradi, po istim principima za svaku državu. Posebna odluka za pojedinu državu nije potrebna. Platforma prikazuje koji su delovi otvoreni.
 
-(3) Odluka se donosi po proveri propisa te države koji se tiču delova sistema koji se otvaraju.
+(3) Pravo na prigovor, na uvid u sopstvene podatke i na prestanak statusa ima svako lice, bez obzira na državu u kojoj živi.
 
-(4) Odlukom se određuje koji se delovi sistema otvaraju licima koja žive u toj državi. Deo sistema koji im odlukom nije otvoren nije im dostupan dok se ne otvori novom odlukom. Odlukom se ne može uskratiti pravo na prigovor, na uvid u sopstvene podatke i na prestanak statusa.
-
-(5) U otvorenim delovima sistema za lice koje živi u toj državi važe ista pravila kao za lice koje živi u Republici Srbiji. Država u kojoj lice živi utvrđuje se prema mestu koje lice navodi u svom nalogu.
-
-(6) Odluka se objavljuje na platformi pre početka primene.
-
-(7) Odlukom se sistem može otvoriti i licima koja žive u svim državama za koje posebna odluka nije doneta, u istim delovima sistema za sve te države. Provera iz stava 3 tada se odnosi naročito na propise Evropske unije o zaštiti podataka o ličnosti. Lice koje živi u državi čija naselja nisu u šifarniku naselja Platforme navodi u svom nalogu državu i mesto.
+(4) Država u kojoj lice živi utvrđuje se prema mestu koje navodi u svom nalogu. Ako naselja te države nisu na spisku, lice bira državu i upisuje mesto.
 
 ## X — Zaštita podataka o ličnosti
 

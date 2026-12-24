@@ -122,9 +122,9 @@ Anyone who confirms or brings in someone who is not a real person loses those 1,
       {
         id: 8,
         pitanje: `I live outside Serbia — can I take part?`,
-        odgovor: `You can. Citizenship is not asked about and no documents are required. Where you live is known from the place you enter in your account.
+        odgovor: `You can. KOLO is open to every country, and we add more as people from them arrive. Citizenship is not asked about and no documents are required. Where you live is known from the place you enter in your account.
 
-People who live outside Serbia open an account, post listings, give and receive, write to others and join the Kolo like everyone else: someone who knows them brings them in, and that person can be anywhere. People who live in Bosnia and Herzegovina or Montenegro also get POEN for home-produced food and take vouchers, and can enter a company or a registered farm as a sponsor that gives goods and services.
+People who live outside Serbia open an account, post listings, give and receive, write to others and join the Kolo like everyone else: someone who knows them brings them in, and that person can be anywhere. People who live in Bosnia and Herzegovina, Montenegro or Croatia also get POEN for home-produced food and take vouchers, and can enter a company or a registered farm as a sponsor that gives goods and services.
 
 For now, donations, sponsorship in money, collective purchases, tasks for the community, cooperatives and support programmes are not open to them. People who live in any other country do not yet take part in home-produced food, vouchers and sponsorship either.
 
@@ -281,9 +281,9 @@ The total amount recorded, the number of steps and what remains up to the limit 
       {
         id: 24,
         pitanje: `What are sponsors and how do they differ from a donation?`,
-        odgovor: `Sponsors are companies, sole traders, associations and holders of registered agricultural holdings, from Serbia, Bosnia and Herzegovina and Montenegro, that support the Foundation's work. For now with goods; sponsorship in money has not started yet.
+        odgovor: `Sponsors are companies, sole traders, associations and holders of registered agricultural holdings, from Serbia, Bosnia and Herzegovina, Montenegro and Croatia, that support the Foundation's work. For now with goods; sponsorship in money has not started yet.
 
-A sponsor does not have an account. The POEN are recorded for the person who entered the sponsor and submitted the application, and that person must be in the Kolo. One POEN is recorded for each dinar of the value of the goods; the exception is food, where the coefficient depends on the method of production. The smallest application is 10,000 dinars. A sponsor from Bosnia and Herzegovina enters the price in marks, and one from Montenegro in euros: 1 KM is counted as 60 dinars and 1 euro as 120 dinars.
+A sponsor does not have an account. The POEN are recorded for the person who entered the sponsor and submitted the application, and that person must be in the Kolo. One POEN is recorded for each dinar of the value of the goods; the exception is food, where the coefficient depends on the method of production. The smallest application is 10,000 dinars. A sponsor from Bosnia and Herzegovina enters the price in marks, and one from Montenegro or Croatia in euros: 1 KM is counted as 60 dinars and 1 euro as 120 dinars.
 
 All sponsors are shown publicly on the “Sponsors” page. The sponsor handles taxes and bookkeeping themselves, and downloads a handover confirmation from the platform.`,
       },
@@ -316,7 +316,7 @@ When you post the third listing, all three go to the Foundation for review. The 
       {
         id: 106,
         pitanje: `I have a registered farm. Can I give vouchers?`,
-        odgovor: `Yes, as a sponsor. The holder enters the farm with its number from the register, and once the Foundation approves the entry, registers goods for vouchers. This also applies to farms from Bosnia and Herzegovina and Montenegro.
+        odgovor: `Yes, as a sponsor. The holder enters the farm with its number from the register, and once the Foundation approves the entry, registers goods for vouchers. This also applies to farms from Bosnia and Herzegovina, Montenegro and Croatia.
 
 Vouchers and POEN for home-produced food are two separate things: you can do one, the other or both.`,
         link: { href: "/postani-pokrovitelj/upis?vrsta=GAZDINSTVO", label: "Enter a farm" },

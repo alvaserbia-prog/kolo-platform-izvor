@@ -1,7 +1,7 @@
 "use client";
 
 import { NAZIV_DRZAVE } from "@/lib/drzava-pravila";
-import { OZNAKA_BROJA_FIRME, type DrzavaDavaoca } from "@/lib/drzava-davaoca-pravila";
+import { oznakaBrojaFirme, type DrzavaDavaoca } from "@/lib/drzava-davaoca-pravila";
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { useTranslations, useLocale } from "next-intl";
@@ -174,7 +174,7 @@ export default function PokroviteljUpisiTab({ onDone }: { onDone?: () => void })
                     · {u.drzava !== "RS" && `${NAZIV_DRZAVE[u.drzava]} · `}
                     {!firma ? `${t("dobra_gazdinstvo")} · ${u.drzava === "RS" ? "BPG" : t("dobra_broj_iz_registra")} ${u.bpg ?? "—"}`
                       : u.drzava === "RS" ? `PIB ${u.pib ?? "—"} · ${t("pokr_prijave_mb")} ${u.maticniBroj ?? "—"}`
-                      : `${OZNAKA_BROJA_FIRME[u.drzava]} ${u.maticniBroj ?? "—"}`}
+                      : `${oznakaBrojaFirme(u.drzava, u.maticniBroj)} ${u.maticniBroj ?? "—"}`}
                   </span>
                 </p>
                 {firma && <p className="text-xs text-kolo-muted">{t("upis_pravni_oblik")}: {u.pravniOblik ? t(`pravni_oblik_${u.pravniOblik}`) : "—"} · {t("pokr_prijave_sediste")}: {u.adresaSedista ?? "—"}</p>}

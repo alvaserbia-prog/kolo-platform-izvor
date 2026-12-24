@@ -2,14 +2,14 @@
  * Država davaoca vaučera (pokroviteljstvo dobrima) — čista pravila, bez Prisme.
  *
  * Davalac je firma, preduzetnik ili gazdinstvo upisano u registar u Srbiji, Bosni i
- * Hercegovini ili Crnoj Gori (odluke vlasnika 23.12.2026). Od države zavise samo tri
+ * Hercegovini, Crnoj Gori ili Hrvatskoj (odluke vlasnika 23. i 24.12.2026). Od države zavise samo tri
  * stvari: koji broj iz registra upisuje, u kojoj valuti navodi cenu iz cenovnika i da li mu
  * je otvoreno pokroviteljstvo u novcu i partnerstvo (samo Srbija).
  */
 import type { DrzavaSaSifarnikom } from "@/lib/drzava-pravila";
 
 export type DrzavaDavaoca = DrzavaSaSifarnikom;
-export const DRZAVE_DAVAOCA: readonly DrzavaDavaoca[] = ["RS", "BA", "ME"];
+export const DRZAVE_DAVAOCA: readonly DrzavaDavaoca[] = ["RS", "BA", "ME", "HR"];
 
 export function jeDrzavaDavaoca(v: unknown): v is DrzavaDavaoca {
   return typeof v === "string" && (DRZAVE_DAVAOCA as readonly string[]).includes(v);
@@ -31,6 +31,7 @@ export const VALUTA_DAVAOCA: Record<DrzavaDavaoca, Valuta> = {
   RS: { kod: "RSD", oznaka: "RSD", uDinarima: 1 },
   BA: { kod: "BAM", oznaka: "KM", uDinarima: 60 },
   ME: { kod: "EUR", oznaka: "€", uDinarima: 120 },
+  HR: { kod: "EUR", oznaka: "€", uDinarima: 120 },
 };
 
 /** Iznos u dinarima, na dve decimale. */
@@ -41,20 +42,29 @@ export function uDinare(iznos: number, v: Valuta): number {
 /**
  * Identifikacioni broj firme van Srbije, umesto matičnog broja i PIB-a: BiH — JIB, 13
  * cifara; Crna Gora — PIB, 8 cifara. 🔴 Crnogorski preduzetnik ume da ima i broj od 13
- * cifara, ali to je lični matični broj, pa se ne prima.
+ * cifara, ali to je lični matični broj, pa se ne prima. Hrvatska — OIB, 11 cifara, a za
+ * preduzetnika matični broj obrta (`CIFARA_BROJA_OBRTA`), jer je OIB obrta lični broj vlasnika.
  */
-export const CIFARA_BROJA_FIRME: Record<Exclude<DrzavaDavaoca, "RS">, number> = { BA: 13, ME: 8 };
+export const CIFARA_BROJA_FIRME: Record<Exclude<DrzavaDavaoca, "RS">, number> = { BA: 13, ME: 8, HR: 11 };
+
+/** Matični broj obrta u Hrvatskoj: 8 cifara, prva je uvek 9. */
+export const CIFARA_BROJA_OBRTA = 8;
 
 /** Kako se taj broj zove; prikazuje se umesto matičnog broja i PIB-a. */
-export const OZNAKA_BROJA_FIRME: Record<Exclude<DrzavaDavaoca, "RS">, string> = { BA: "JIB", ME: "PIB" };
+const OZNAKA_BROJA_FIRME: Record<Exclude<DrzavaDavaoca, "RS">, string> = { BA: "JIB", ME: "PIB", HR: "OIB" };
 
-export function ocistiBrojFirme(v: unknown, drzava: Exclude<DrzavaDavaoca, "RS">): string | null {
+export function oznakaBrojaFirme(drzava: Exclude<DrzavaDavaoca, "RS">, broj: string | null | undefined): string {
+  return drzava === "HR" && broj?.length === CIFARA_BROJA_OBRTA ? "matični broj obrta" : OZNAKA_BROJA_FIRME[drzava];
+}
+
+export function ocistiBrojFirme(v: unknown, drzava: Exclude<DrzavaDavaoca, "RS">, preduzetnik = false): string | null {
   const s = typeof v === "string" ? v.replace(/\s/g, "") : "";
+  if (drzava === "HR" && preduzetnik) return /^9\d{7}$/.test(s) ? s : null;
   return new RegExp(`^\\d{${CIFARA_BROJA_FIRME[drzava]}}$`).test(s) ? s : null;
 }
 
 /**
- * Broj gazdinstva iz registra van Srbije. Registri BiH (po entitetima) i Crne Gore nemaju
+ * Broj gazdinstva iz registra van Srbije. Registri BiH (po entitetima), Crne Gore i Hrvatske nemaju
  * zajednički oblik broja, pa se traži samo da liči na broj iz registra; tačnost utvrđuje
  * Fondacija kad za to postoji razlog (donacije čl. 16 st. 4).
  */

@@ -128,7 +128,7 @@ Kada Fondacija pri utvrđenju prijema javne donacije utvrdi da se ime uplatioca 
 
 (2) Donacija pravnog lica za koju nije podneta prijava pokroviteljstva ne evidentira se ni u čijem zapisu POEN-a (član 36 stav 5 Pravilnika o KOLO sistemu).
 
-(3) Pokrovitelj je upisan u registar u Republici Srbiji, Bosni i Hercegovini ili Crnoj Gori. Pokrovitelj iz Bosne i Hercegovine, odnosno Crne Gore daje pokroviteljstvo dobrima; novčano pokroviteljstvo i partnerstvo otvaraju mu se posebnom odlukom.
+(3) Pokrovitelj je upisan u registar u Republici Srbiji ili u drugoj državi koju Platforma nudi pri upisu. Pokrovitelj iz druge države daje pokroviteljstvo dobrima; novčano pokroviteljstvo i partnerstvo za sada mu nisu otvoreni.
 
 ### Član 16 — Upis pokrovitelja u evidenciju
 
@@ -136,7 +136,7 @@ Kada Fondacija pri utvrđenju prijema javne donacije utvrdi da se ime uplatioca 
 
 (2) Upis pravnog lica ili preduzetnika sadrži:
 
-1) naziv, pravni oblik (privredno društvo, preduzetnik, udruženje, zadruga, ustanova ili drugo pravno lice), adresu sedišta i broj iz registra: za pokrovitelja iz Republike Srbije matični broj i PIB, iz Bosne i Hercegovine jedinstveni identifikacioni broj (JIB), a iz Crne Gore poreski identifikacioni broj (PIB);
+1) naziv, pravni oblik (privredno društvo, preduzetnik, udruženje, zadruga, ustanova ili drugo pravno lice), adresu sedišta i broj iz registra: za pokrovitelja iz Republike Srbije matični broj i PIB, a iz druge države identifikacioni broj firme u toj državi, koji Platforma navodi pri upisu; lični broj preduzetnika se ne upisuje;
 
 2) adresu elektronske pošte i broj telefona za kontakt;
 
@@ -301,7 +301,7 @@ Poreske obaveze po pokroviteljstvu i partnerstvu pokrovitelj, davalac, odnosno p
 
 2) broj vaučera;
 
-3) cenu po jedinici koju davalac primenjuje u prometu, u dinarima, a za davaoca iz Bosne i Hercegovine u konvertibilnim markama, odnosno iz Crne Gore u evrima;
+3) cenu po jedinici koju davalac primenjuje u prometu, u dinarima, a za davaoca iz druge države u konvertibilnim markama ili evrima, prema valuti te države;
 
 4) fotografiju cenovnika davaoca iz koje se ta cena vidi;
 

@@ -4,7 +4,7 @@ import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { useTranslations, useLocale } from "next-intl";
 import { NAZIV_DRZAVE } from "@/lib/drzava-pravila";
-import { OZNAKA_BROJA_FIRME, VALUTA_DAVAOCA, type DrzavaDavaoca } from "@/lib/drzava-davaoca-pravila";
+import { oznakaBrojaFirme, VALUTA_DAVAOCA, type DrzavaDavaoca } from "@/lib/drzava-davaoca-pravila";
 import { intlTag } from "@/lib/format";
 import Pseudonim from "@/components/Pseudonim";
 import AdminLogotip from "./AdminLogotip";
@@ -242,7 +242,7 @@ export default function PokroviteljstvoDobraTab({ onDone }: { onDone?: () => voi
                 ) : (
                   <>
                     <p className="font-semibold text-kolo-text">
-                      {u.naziv} <span className="text-kolo-muted font-normal">· {u.drzava === "RS" ? `PIB ${u.pib} · ${t("pokr_prijave_mb")} ${u.maticniBroj}` : `${NAZIV_DRZAVE[u.drzava]} · ${OZNAKA_BROJA_FIRME[u.drzava]} ${u.maticniBroj}`}</span>
+                      {u.naziv} <span className="text-kolo-muted font-normal">· {u.drzava === "RS" ? `PIB ${u.pib} · ${t("pokr_prijave_mb")} ${u.maticniBroj}` : `${NAZIV_DRZAVE[u.drzava]} · ${oznakaBrojaFirme(u.drzava, u.maticniBroj)} ${u.maticniBroj}`}</span>
                     </p>
                     <p className="text-xs text-kolo-muted">
                       {t("pokr_prijave_sediste")}: {u.adresaSedista} · {t("dobra_podnosilac")}: {u.zastupnikImePrezime}
@@ -444,7 +444,7 @@ export default function PokroviteljstvoDobraTab({ onDone }: { onDone?: () => voi
             <div key={z.id} className="flex items-start justify-between gap-3 border-t border-kolo-border pt-2 first:border-0 first:pt-0">
               <div className="min-w-0 text-xs">
                 <p className="font-semibold text-kolo-text">
-                  {z.naziv} <span className="font-normal text-kolo-muted">· {z.vrstaDavaoca === "GAZDINSTVO" ? `${z.drzava === "RS" ? "BPG" : t("dobra_broj_iz_registra")} ${z.bpg}` : `${z.drzava === "RS" ? t("pokr_prijave_mb") : OZNAKA_BROJA_FIRME[z.drzava]} ${z.maticniBroj}`}</span>
+                  {z.naziv} <span className="font-normal text-kolo-muted">· {z.vrstaDavaoca === "GAZDINSTVO" ? `${z.drzava === "RS" ? "BPG" : t("dobra_broj_iz_registra")} ${z.bpg}` : `${z.drzava === "RS" ? t("pokr_prijave_mb") : oznakaBrojaFirme(z.drzava, z.maticniBroj)} ${z.maticniBroj}`}</span>
                 </p>
                 <p className="text-kolo-muted">{datum(z.upisanoAt)} · {z.razlog}</p>
                 {z.skinutoAt && (

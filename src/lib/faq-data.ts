@@ -140,9 +140,9 @@ Ko potvrdi ili uvede nekoga ko nije stvarna osoba, gubi tih 1.000 POENA, i kad i
       {
         id: 8,
         pitanje: `Živim van Srbije, mogu li da učestvujem?`,
-        odgovor: `Možeš. Državljanstvo se ne pita, a dokumenti se ne traže. Gde živiš, zna se po mestu koje upišeš u nalog.
+        odgovor: `Možeš. KOLO je otvoreno za sve države, a mogućnosti dodajemo kako ljudi iz njih stižu. Državljanstvo se ne pita, a dokumenti se ne traže. Gde živiš, zna se po mestu koje upišeš u nalog.
 
-Ko živi van Srbije otvara nalog, objavljuje oglase, daje i prima, piše drugima i ulazi u Kolo kao i svi ostali: uvodi ga neko ko ga poznaje, a taj može biti bilo gde. Ko živi u Bosni i Hercegovini ili Crnoj Gori dobija i POENE za domaću hranu, uzima vaučere, a firmu ili registrovano gazdinstvo može da upiše kao pokrovitelja koji daje robu i usluge.
+Ko živi van Srbije otvara nalog, objavljuje oglase, daje i prima, piše drugima i ulazi u Kolo kao i svi ostali: uvodi ga neko ko ga poznaje, a taj može biti bilo gde. Ko živi u Bosni i Hercegovini, Crnoj Gori ili Hrvatskoj dobija i POENE za domaću hranu, uzima vaučere, a firmu ili registrovano gazdinstvo može da upiše kao pokrovitelja koji daje robu i usluge.
 
 Njima za sada nisu otvoreni donacije, pokroviteljstvo u novcu, nabavke, zadaci za zajednicu, zadruge i programi podrške. Ko živi u nekoj drugoj državi za sada ne učestvuje ni u domaćoj hrani, vaučerima i pokroviteljstvu.
 
@@ -299,9 +299,9 @@ Ukupan upisan iznos, broj koraka i preostalo do granice stoje na strani „Osniv
       {
         id: 24,
         pitanje: `Šta su pokrovitelji i koja je razlika u odnosu na donaciju?`,
-        odgovor: `Pokrovitelji su firme, preduzetnici, udruženja i nosioci registrovanih poljoprivrednih gazdinstava, iz Srbije, Bosne i Hercegovine i Crne Gore, koji podržavaju rad Fondacije. Za sada dobrima; pokroviteljstvo u novcu još nije počelo.
+        odgovor: `Pokrovitelji su firme, preduzetnici, udruženja i nosioci registrovanih poljoprivrednih gazdinstava, iz Srbije, Bosne i Hercegovine, Crne Gore i Hrvatske, koji podržavaju rad Fondacije. Za sada dobrima; pokroviteljstvo u novcu još nije počelo.
 
-Pokrovitelj nema nalog. POENI se upisuju onome ko je pokrovitelja upisao i podneo prijavu, a taj mora biti u Kolu. Za svaki dinar vrednosti dobara upisuje se jedan POEN; izuzetak je hrana, kod koje koeficijent zavisi od načina proizvodnje. Najmanja prijava je 10.000 dinara. Pokrovitelj iz Bosne i Hercegovine upisuje cenu u markama, a iz Crne Gore u evrima: 1 KM računa se kao 60 dinara, a 1 evro kao 120 dinara.
+Pokrovitelj nema nalog. POENI se upisuju onome ko je pokrovitelja upisao i podneo prijavu, a taj mora biti u Kolu. Za svaki dinar vrednosti dobara upisuje se jedan POEN; izuzetak je hrana, kod koje koeficijent zavisi od načina proizvodnje. Najmanja prijava je 10.000 dinara. Pokrovitelj iz Bosne i Hercegovine upisuje cenu u markama, a iz Crne Gore i Hrvatske u evrima: 1 KM računa se kao 60 dinara, a 1 evro kao 120 dinara.
 
 Svi pokrovitelji su javno prikazani na strani „Pokrovitelji“. Poreze i knjiženje pokrovitelj vodi sam, a sa platforme preuzima potvrdu o predaji.`,
       },
@@ -334,7 +334,7 @@ Kad postaviš treći oglas, sva tri stižu Fondaciji na pregled. Oglasi su za to
       {
         id: 106,
         pitanje: `Imam registrovano gazdinstvo. Mogu li da dajem vaučere?`,
-        odgovor: `Možeš, kao pokrovitelj. Nosilac upisuje gazdinstvo sa brojem iz registra, a kad Fondacija odobri upis, prijavljuje robu za vaučere. To važi i za gazdinstva iz Bosne i Hercegovine i Crne Gore.
+        odgovor: `Možeš, kao pokrovitelj. Nosilac upisuje gazdinstvo sa brojem iz registra, a kad Fondacija odobri upis, prijavljuje robu za vaučere. To važi i za gazdinstva iz Bosne i Hercegovine, Crne Gore i Hrvatske.
 
 Vaučeri i POENI za domaću hranu su dve odvojene stvari: možeš da uradiš jedno, drugo ili oboje.`,
         link: { href: "/postani-pokrovitelj/upis?vrsta=GAZDINSTVO", label: "Upiši gazdinstvo" },

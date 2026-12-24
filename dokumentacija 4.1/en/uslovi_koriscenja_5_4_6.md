@@ -12,7 +12,7 @@
 
 (3) Mandatory regulations on consumer protection and on the protection of the weaker contracting party apply directly and remain unaffected by the provisions of these Terms.
 
-(4) The Platform is intended for persons living in the Republic of Serbia and for persons living in a state to which the system has been opened by a decision under Article 53 of the Rulebook, in the parts of the system determined by that decision. The decision is published on the Platform. The place is selected from the register of settlements in Serbia and in the state to which the system has been opened, and a person living in a state whose settlements are not in the register selects the country from a list and enters the place.
+(4) An account may be opened by a person of full age from any state. The parts of the system are opened by state as the infrastructure is built (Article 53 of the Rulebook), and the Platform shows which are open. The place is selected from the list of settlements; if the settlements of that state are not on the list, the state is selected and the place is entered.
 
 ### Article 2 — Definitions
 

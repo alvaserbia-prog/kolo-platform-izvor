@@ -18,7 +18,7 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function DPIAPage() {
   const locale = await getLocale();
   const t = await getTranslations("pravne");
-  const sadrzaj = await ucitajPravniDokument("DPIA_5_4_2.md", locale);
+  const sadrzaj = await ucitajPravniDokument("DPIA_5_4_6.md", locale);
 
   return (
     <div className="max-w-uska pb-16">

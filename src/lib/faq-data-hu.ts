@@ -133,9 +133,9 @@ Aki olyasvalakit erősít meg vagy vezet be, aki nem valódi személy, elveszít
       {
         id: 8,
         pitanje: `Szerbián kívül élek, részt vehetek?`,
-        odgovor: `Igen. Az állampolgárságot nem kérdezzük, dokumentumokat nem kérünk. Hogy hol élsz, az a fiókodban megadott településből derül ki.
+        odgovor: `Igen. A KOLO minden ország előtt nyitva áll, a lehetőségeket pedig aszerint bővítjük, ahogy onnan emberek érkeznek. Az állampolgárságot nem kérdezzük, dokumentumokat nem kérünk. Hogy hol élsz, az a fiókodban megadott településből derül ki.
 
-Aki Szerbián kívül él, ugyanúgy nyit fiókot, ad fel hirdetéseket, ad és kap, ír másoknak és lép be a Kolóba, mint bárki más: valaki vezeti be, aki ismeri, és aki bárhol lehet. Aki Bosznia-Hercegovinában vagy Montenegróban él, a házi élelmiszerért is kap POEN-t, utalványokat vehet fel, és céget vagy bejegyzett gazdaságot jegyezhet be árut és szolgáltatást adó pártfogóként.
+Aki Szerbián kívül él, ugyanúgy nyit fiókot, ad fel hirdetéseket, ad és kap, ír másoknak és lép be a Kolóba, mint bárki más: valaki vezeti be, aki ismeri, és aki bárhol lehet. Aki Bosznia-Hercegovinában, Montenegróban vagy Horvátországban él, a házi élelmiszerért is kap POEN-t, utalványokat vehet fel, és céget vagy bejegyzett gazdaságot jegyezhet be árut és szolgáltatást adó pártfogóként.
 
 Számukra egyelőre nem érhetők el az adományok, a pénzbeli pártfogás, a beszerzések, a közösségi feladatok, a szövetkezetek és a támogatási programok. Aki más országban él, egyelőre a házi élelmiszerben, az utalványokban és a pártfogásban sem vesz részt.
 
@@ -292,9 +292,9 @@ A teljes bejegyzett összeg, a lépések száma és a határig hátralévő rés
       {
         id: 24,
         pitanje: `Kik a pártfogók, és mi a különbség az adományhoz képest?`,
-        odgovor: `A pártfogók Szerbiából, Bosznia-Hercegovinából és Montenegróból származó cégek, vállalkozók, egyesületek és bejegyzett mezőgazdasági gazdaságok vezetői, akik támogatják az Alapítvány munkáját. Egyelőre javakkal; a pénzbeli pártfogás még nem indult el.
+        odgovor: `A pártfogók Szerbiából, Bosznia-Hercegovinából, Montenegróból és Horvátországból származó cégek, vállalkozók, egyesületek és bejegyzett mezőgazdasági gazdaságok vezetői, akik támogatják az Alapítvány munkáját. Egyelőre javakkal; a pénzbeli pártfogás még nem indult el.
 
-A pártfogónak nincs fiókja. A POEN-t annak jegyzik be, aki a pártfogót bejegyezte és a bejelentést benyújtotta, neki pedig a Kolóban kell lennie. A javak értékének minden dinárjáért egy POEN-t jegyeznek be; kivétel az élelmiszer, amelynél az együttható a termelés módjától függ. A legkisebb bejelentés 10 000 dinár. A Bosznia-Hercegovinából származó pártfogó márkában, a montenegrói euróban írja be az árat: 1 KM 60 dinárnak, 1 euró 120 dinárnak számít.
+A pártfogónak nincs fiókja. A POEN-t annak jegyzik be, aki a pártfogót bejegyezte és a bejelentést benyújtotta, neki pedig a Kolóban kell lennie. A javak értékének minden dinárjáért egy POEN-t jegyeznek be; kivétel az élelmiszer, amelynél az együttható a termelés módjától függ. A legkisebb bejelentés 10 000 dinár. A Bosznia-Hercegovinából származó pártfogó márkában, a montenegrói és a horvátországi euróban írja be az árat: 1 KM 60 dinárnak, 1 euró 120 dinárnak számít.
 
 Minden pártfogó nyilvánosan szerepel a „Pártfogók” oldalon. Az adókat és a könyvelést a pártfogó maga intézi, és a platformról letölti az átadási igazolást.`,
       },
@@ -327,7 +327,7 @@ Amikor feladod a harmadik hirdetést, mindhárom az Alapítványhoz kerül átn�
       {
         id: 106,
         pitanje: `Bejegyzett gazdaságom van. Adhatok utalványokat?`,
-        odgovor: `Igen, pártfogóként. A gazdaság vezetője a nyilvántartási számmal jegyzi be a gazdaságot, és amikor az Alapítvány jóváhagyja a bejegyzést, árut jelent be az utalványokhoz. Ez a Bosznia-Hercegovinából és Montenegróból származó gazdaságokra is vonatkozik.
+        odgovor: `Igen, pártfogóként. A gazdaság vezetője a nyilvántartási számmal jegyzi be a gazdaságot, és amikor az Alapítvány jóváhagyja a bejegyzést, árut jelent be az utalványokhoz. Ez a Bosznia-Hercegovinából, Montenegróból és Horvátországból származó gazdaságokra is vonatkozik.
 
 Az utalványok és a házi élelmiszerért járó POEN két külön dolog: megteheted az egyiket, a másikat vagy mindkettőt.`,
         link: { href: "/postani-pokrovitelj/upis?vrsta=GAZDINSTVO", label: "Gazdaság bejegyzése" },

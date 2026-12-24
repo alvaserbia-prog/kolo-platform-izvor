@@ -122,9 +122,9 @@ Wer jemanden bestätigt oder ins Kolo bringt, der keine echte Person ist, verlie
       {
         id: 8,
         pitanje: `Ich lebe außerhalb Serbiens. Kann ich mitmachen?`,
-        odgovor: `Ja. Nach der Staatsangehörigkeit wird nicht gefragt, und Dokumente werden nicht verlangt. Wo du lebst, ergibt sich aus dem Ort, den du in deinem Konto einträgst.
+        odgovor: `Ja. KOLO steht allen Ländern offen, und wir erweitern die Möglichkeiten, sobald Menschen von dort dazukommen. Nach der Staatsangehörigkeit wird nicht gefragt, und Dokumente werden nicht verlangt. Wo du lebst, ergibt sich aus dem Ort, den du in deinem Konto einträgst.
 
-Wer außerhalb Serbiens lebt, eröffnet ein Konto, gibt Anzeigen auf, gibt und bekommt, schreibt anderen und kommt ins Kolo wie alle anderen: Ihn bringt jemand mit, der ihn kennt, und diese Person kann überall sein. Wer in Bosnien und Herzegowina oder Montenegro lebt, bekommt auch POEN für hausgemachte Lebensmittel, nimmt Gutscheine und kann eine Firma oder einen registrierten Hof als Sponsor eintragen, der Waren und Leistungen gibt.
+Wer außerhalb Serbiens lebt, eröffnet ein Konto, gibt Anzeigen auf, gibt und bekommt, schreibt anderen und kommt ins Kolo wie alle anderen: Ihn bringt jemand mit, der ihn kennt, und diese Person kann überall sein. Wer in Bosnien und Herzegowina, Montenegro oder Kroatien lebt, bekommt auch POEN für hausgemachte Lebensmittel, nimmt Gutscheine und kann eine Firma oder einen registrierten Hof als Sponsor eintragen, der Waren und Leistungen gibt.
 
 Für sie sind vorerst nicht geöffnet: Spenden, Sponsoring in Geld, Sammelbestellungen, Aufgaben für die Gemeinschaft, Genossenschaften und Unterstützungsprogramme. Wer in einem anderen Land lebt, nimmt vorerst auch an hausgemachten Lebensmitteln, Gutscheinen und Sponsoring nicht teil.
 
@@ -281,9 +281,9 @@ Der insgesamt eingetragene Betrag, die Zahl der Schritte und der Rest bis zur Gr
       {
         id: 24,
         pitanje: `Was sind Sponsoren, und was ist der Unterschied zu einer Spende?`,
-        odgovor: `Sponsoren sind Firmen, Selbstständige, Vereine und Inhaber registrierter landwirtschaftlicher Betriebe aus Serbien, Bosnien und Herzegowina und Montenegro, die die Arbeit der Stiftung unterstützen. Vorerst mit Gütern; das Sponsoring in Geld hat noch nicht begonnen.
+        odgovor: `Sponsoren sind Firmen, Selbstständige, Vereine und Inhaber registrierter landwirtschaftlicher Betriebe aus Serbien, Bosnien und Herzegowina, Montenegro und Kroatien, die die Arbeit der Stiftung unterstützen. Vorerst mit Gütern; das Sponsoring in Geld hat noch nicht begonnen.
 
-Ein Sponsor hat kein Konto. Die POEN werden der Person eingetragen, die den Sponsor eingetragen und die Anmeldung eingereicht hat, und sie muss im Kolo sein. Für jeden Dinar des Werts der Güter wird ein POEN eingetragen; eine Ausnahme sind Lebensmittel, bei denen der Koeffizient von der Art der Erzeugung abhängt. Die kleinste Anmeldung beträgt 10.000 Dinar. Ein Sponsor aus Bosnien und Herzegowina gibt den Preis in Mark ein, einer aus Montenegro in Euro: 1 KM wird mit 60 Dinar gerechnet, 1 Euro mit 120 Dinar.
+Ein Sponsor hat kein Konto. Die POEN werden der Person eingetragen, die den Sponsor eingetragen und die Anmeldung eingereicht hat, und sie muss im Kolo sein. Für jeden Dinar des Werts der Güter wird ein POEN eingetragen; eine Ausnahme sind Lebensmittel, bei denen der Koeffizient von der Art der Erzeugung abhängt. Die kleinste Anmeldung beträgt 10.000 Dinar. Ein Sponsor aus Bosnien und Herzegowina gibt den Preis in Mark ein, einer aus Montenegro oder Kroatien in Euro: 1 KM wird mit 60 Dinar gerechnet, 1 Euro mit 120 Dinar.
 
 Alle Sponsoren sind öffentlich auf der Seite „Sponsoren“ zu sehen. Um Steuern und Buchführung kümmert sich der Sponsor selbst; auf der Plattform lädt er eine Bestätigung der Übergabe herunter.`,
       },
@@ -316,7 +316,7 @@ Mit der dritten Anzeige gehen alle drei zur Prüfung an die Stiftung. Veröffent
       {
         id: 106,
         pitanje: `Ich habe einen registrierten Hof. Kann ich Gutscheine geben?`,
-        odgovor: `Ja, als Sponsor. Der Betriebsinhaber trägt den Hof mit der Nummer aus dem Register ein, und sobald die Stiftung den Eintrag genehmigt, meldet er Waren für Gutscheine an. Das gilt auch für Höfe aus Bosnien und Herzegowina und Montenegro.
+        odgovor: `Ja, als Sponsor. Der Betriebsinhaber trägt den Hof mit der Nummer aus dem Register ein, und sobald die Stiftung den Eintrag genehmigt, meldet er Waren für Gutscheine an. Das gilt auch für Höfe aus Bosnien und Herzegowina, Montenegro und Kroatien.
 
 Gutscheine und POEN für hausgemachte Lebensmittel sind zwei getrennte Dinge: Du kannst das eine, das andere oder beides machen.`,
         link: { href: "/postani-pokrovitelj/upis?vrsta=GAZDINSTVO", label: "Hof eintragen" },

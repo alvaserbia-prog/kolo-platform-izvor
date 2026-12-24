@@ -122,9 +122,9 @@ Quien confirma o introduce a alguien que no es una persona real pierde esos 1000
       {
         id: 8,
         pitanje: `Vivo fuera de Serbia, ¿puedo participar?`,
-        odgovor: `Sí. No se pregunta la nacionalidad ni se piden documentos. Dónde vives se sabe por la localidad que indicas en tu cuenta.
+        odgovor: `Sí. KOLO está abierto a todos los países y añadimos posibilidades a medida que llega gente de ellos. No se pregunta la nacionalidad ni se piden documentos. Dónde vives se sabe por la localidad que indicas en tu cuenta.
 
-Quien vive fuera de Serbia abre una cuenta, publica anuncios, da y recibe, escribe a otros y entra en el Kolo como todos los demás: lo introduce alguien que lo conoce, y esa persona puede estar en cualquier lugar. Quien vive en Bosnia y Herzegovina o en Montenegro recibe también POEN por alimentos caseros, coge vales y puede inscribir una empresa o una explotación agrícola registrada como patrocinadora que da productos y servicios.
+Quien vive fuera de Serbia abre una cuenta, publica anuncios, da y recibe, escribe a otros y entra en el Kolo como todos los demás: lo introduce alguien que lo conoce, y esa persona puede estar en cualquier lugar. Quien vive en Bosnia y Herzegovina, en Montenegro o en Croacia recibe también POEN por alimentos caseros, coge vales y puede inscribir una empresa o una explotación agrícola registrada como patrocinadora que da productos y servicios.
 
 Por ahora no tienen abiertas las donaciones, el patrocinio en dinero, las compras, las tareas para la comunidad, las cooperativas ni los programas de apoyo. Quien vive en otro país por ahora tampoco participa en los alimentos caseros, los vales y el patrocinio.
 
@@ -281,9 +281,9 @@ El total anotado, el número de pasos y lo que falta hasta el límite están en 
       {
         id: 24,
         pitanje: `¿Qué son los patrocinadores y en qué se diferencian de una donación?`,
-        odgovor: `Los patrocinadores son empresas, autónomos, asociaciones y titulares de explotaciones agrícolas registradas de Serbia, Bosnia y Herzegovina y Montenegro que apoyan el trabajo de la Fundación. Por ahora con bienes; el patrocinio en dinero aún no ha empezado.
+        odgovor: `Los patrocinadores son empresas, autónomos, asociaciones y titulares de explotaciones agrícolas registradas de Serbia, Bosnia y Herzegovina, Montenegro y Croacia que apoyan el trabajo de la Fundación. Por ahora con bienes; el patrocinio en dinero aún no ha empezado.
 
-El patrocinador no tiene cuenta. Los POEN se anotan a quien lo ha inscrito y ha presentado la solicitud, que debe estar en el Kolo. Por cada dinar del valor de los bienes se anota un POEN; la excepción son los alimentos, cuyo coeficiente depende de la forma de producción. La solicitud mínima es de 10.000 dinares. Un patrocinador de Bosnia y Herzegovina escribe el precio en marcos y uno de Montenegro, en euros: 1 KM se calcula como 60 dinares y 1 euro, como 120 dinares.
+El patrocinador no tiene cuenta. Los POEN se anotan a quien lo ha inscrito y ha presentado la solicitud, que debe estar en el Kolo. Por cada dinar del valor de los bienes se anota un POEN; la excepción son los alimentos, cuyo coeficiente depende de la forma de producción. La solicitud mínima es de 10.000 dinares. Un patrocinador de Bosnia y Herzegovina escribe el precio en marcos y uno de Montenegro o de Croacia, en euros: 1 KM se calcula como 60 dinares y 1 euro, como 120 dinares.
 
 Todos los patrocinadores aparecen públicamente en la página «Patrocinadores». De los impuestos y la contabilidad se ocupa el propio patrocinador, que descarga de la plataforma el justificante de entrega.`,
       },
@@ -316,7 +316,7 @@ Cuando publicas el tercer anuncio, los tres llegan a la Fundación para su revis
       {
         id: 106,
         pitanje: `Tengo una explotación agrícola registrada. ¿Puedo ofrecer vales?`,
-        odgovor: `Sí, como patrocinador. El titular inscribe la explotación con su número de registro y, cuando la Fundación aprueba la inscripción, indica los productos para los vales. Vale también para las explotaciones de Bosnia y Herzegovina y de Montenegro.
+        odgovor: `Sí, como patrocinador. El titular inscribe la explotación con su número de registro y, cuando la Fundación aprueba la inscripción, indica los productos para los vales. Vale también para las explotaciones de Bosnia y Herzegovina, de Montenegro y de Croacia.
 
 Los vales y los POEN por alimentos caseros son dos cosas distintas: puedes hacer una, la otra o ambas.`,
         link: { href: "/postani-pokrovitelj/upis?vrsta=GAZDINSTVO", label: "Inscribir la explotación" },

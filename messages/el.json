@@ -1336,11 +1336,11 @@
     "otvoriDokument": "Άνοιξε το έγγραφο →",
     "uslovi": {
       "naslov": "Όροι χρήσης της πλατφόρμας KOLO",
-      "ver": "5.4.4"
+      "ver": "5.4.6"
     },
     "privatnost": {
       "naslov": "Πολιτική απορρήτου της πλατφόρμας KOLO",
-      "ver": "5.4.3"
+      "ver": "5.4.6"
     },
     "statut": {
       "naslov": "Καταστατικό του Ιδρύματος KOLO",
@@ -1348,11 +1348,11 @@
     },
     "dpia": {
       "naslov": "DPIA. Εκτίμηση αντικτύπου σχετικά με την προστασία δεδομένων",
-      "ver": "5.4.2"
+      "ver": "5.4.6"
     },
     "radnjeObrade": {
       "naslov": "Μητρώο δραστηριοτήτων επεξεργασίας προσωπικών δεδομένων",
-      "ver": "5.4.3"
+      "ver": "5.4.6"
     },
     "rizici": {
       "naslov": "Δήλωση αποδοχής κινδύνων",
@@ -1360,11 +1360,11 @@
     },
     "whitepaper": {
       "naslov": "KOLO Whitepaper",
-      "ver": "5.4.2"
+      "ver": "5.4.6"
     },
     "pravilnik": {
       "naslov": "Κανονισμοί του συστήματος KOLO",
-      "ver": "5.4.5",
+      "ver": "5.4.6",
       "sviPravilnici": "← Όλοι οι κανονισμοί",
       "pravilnici": "Κανονισμοί"
     },
@@ -1385,21 +1385,21 @@
       "odluke": "Αποφάσεις του Ιδρύματος"
     },
     "meta_uslovi_title": "Όροι χρήσης · KOLO",
-    "meta_uslovi_desc": "Όροι χρήσης της πλατφόρμας KOLO, έκδοση 5.4.4",
+    "meta_uslovi_desc": "Όροι χρήσης της πλατφόρμας KOLO, έκδοση 5.4.6",
     "meta_privatnost_title": "Πολιτική απορρήτου · KOLO",
-    "meta_privatnost_desc": "Πολιτική απορρήτου της πλατφόρμας KOLO, έκδοση 5.4.3",
+    "meta_privatnost_desc": "Πολιτική απορρήτου της πλατφόρμας KOLO, έκδοση 5.4.6",
     "meta_statut_title": "Καταστατικό του Ιδρύματος KOLO · KOLO",
     "meta_statut_desc": "Καταστατικό του Ιδρύματος KOLO, έκδοση 4.1",
     "meta_dpia_title": "DPIA · KOLO",
-    "meta_dpia_desc": "Εκτίμηση αντικτύπου σχετικά με την προστασία δεδομένων, έκδοση 5.4.2",
+    "meta_dpia_desc": "Εκτίμηση αντικτύπου σχετικά με την προστασία δεδομένων, έκδοση 5.4.6",
     "meta_radnje_title": "Μητρώο δραστηριοτήτων επεξεργασίας · KOLO",
-    "meta_radnje_desc": "Μητρώο δραστηριοτήτων επεξεργασίας προσωπικών δεδομένων, έκδοση 5.4.3",
+    "meta_radnje_desc": "Μητρώο δραστηριοτήτων επεξεργασίας προσωπικών δεδομένων, έκδοση 5.4.6",
     "meta_rizici_title": "Δήλωση αποδοχής κινδύνων · KOLO",
     "meta_rizici_desc": "Δήλωση αποδοχής των κινδύνων συμμετοχής στο σύστημα KOLO, έκδοση 5.3.7",
     "meta_whitepaper_title": "Whitepaper · KOLO",
-    "meta_whitepaper_desc": "KOLO Whitepaper, έκδοση 5.4.2",
+    "meta_whitepaper_desc": "KOLO Whitepaper, έκδοση 5.4.6",
     "meta_pravilnik_title": "Πράξεις · KOLO",
-    "meta_pravilnik_desc": "Ευρετήριο των κανονισμών του συστήματος KOLO, έκδοση 5.4.5",
+    "meta_pravilnik_desc": "Ευρετήριο των κανονισμών του συστήματος KOLO, έκδοση 5.4.6",
     "rb": {
       "kolo-sistem": {
         "naziv": "Κανονισμός για το σύστημα KOLO",
@@ -2302,6 +2302,7 @@
     "forma_mb_label": "Αριθμός μητρώου",
     "forma_broj_firme_BA": "JIB (13 ψηφία)",
     "forma_broj_firme_ME": "PIB (8 ψηφία)",
+    "forma_broj_firme_HR": "OIB της επιχείρησης (11 ψηφία) ή, για βιοτεχνία (obrt), ο αριθμός μητρώου της (8 ψηφία)",
     "forma_sediste_label": "Διεύθυνση έδρας",
     "forma_funkcija_label": "Ιδιότητα του εκπροσώπου",
     "forma_funkcija_primer": "π.χ. διευθυντής, επαγγελματίας",

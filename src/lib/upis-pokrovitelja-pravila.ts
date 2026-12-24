@@ -26,7 +26,7 @@ import { procitajImePrezime } from "@/lib/identitet-pravila";
 import { mestaPredaje, tackaMestaPredaje } from "@/lib/mesta-pravila";
 import { drzavaMesta, tackaUDrzavi } from "@/lib/drzava-pravila";
 import {
-  CIFARA_BROJA_FIRME, PORUKA_SAMO_DOBRA_VAN_SRBIJE, drzavaDavaoca, jeDrzavaDavaoca, ocistiBrojFirme,
+  CIFARA_BROJA_FIRME, CIFARA_BROJA_OBRTA, PORUKA_SAMO_DOBRA_VAN_SRBIJE, drzavaDavaoca, jeDrzavaDavaoca, ocistiBrojFirme,
   ocistiBrojGazdinstvaVanSrbije, type DrzavaDavaoca,
 } from "@/lib/drzava-davaoca-pravila";
 import {
@@ -67,10 +67,18 @@ export function ocistiMaticniBroj(v: unknown): string | null {
 }
 
 /** Broj firme iz registra njene države, uz poruku koliko cifara ima. */
-export function procitajMaticniBroj(v: unknown, drzava: DrzavaDavaoca): { ok: true; broj: string } | { ok: false; razlog: string } {
-  const broj = drzava === "RS" ? ocistiMaticniBroj(v) : ocistiBrojFirme(v, drzava);
+export function procitajMaticniBroj(v: unknown, drzava: DrzavaDavaoca, pravniOblik: string | null | undefined): { ok: true; broj: string } | { ok: false; razlog: string } {
+  const preduzetnik = pravniOblik === "PREDUZETNIK";
+  const broj = drzava === "RS" ? ocistiMaticniBroj(v) : ocistiBrojFirme(v, drzava, preduzetnik);
   if (broj) return { ok: true, broj };
   if (drzava === "RS") return { ok: false, razlog: "Matični broj ima osam cifara." };
+  if (drzava === "HR")
+    return {
+      ok: false,
+      razlog: preduzetnik
+        ? `Matični broj obrta ima ${CIFARA_BROJA_OBRTA} cifara i počinje sa 9. OIB vlasnika se ne upisuje.`
+        : `OIB firme ima ${CIFARA_BROJA_FIRME.HR} cifara.`,
+    };
   return {
     ok: false,
     razlog: drzava === "BA"
@@ -93,7 +101,7 @@ export type PodaciUpisa = {
   /** Samo FIRMA (čl. 16 st. 2). */
   pravniOblik: PravniOblik | null;
   adresaSedista: string | null;
-  /** Van Srbije: JIB, odnosno PIB te države; `pib` je tada `null`. */
+  /** Van Srbije: broj firme u toj državi (JIB, PIB, OIB ili matični broj obrta); `pib` je tada `null`. */
   maticniBroj: string | null;
   pib: string | null;
   bpg: string | null;
@@ -176,7 +184,7 @@ export function procitajUpis(
       pib = ocistiPib(b.pib);
       if (!pib) return { ok: false, razlog: "PIB ima devet cifara." };
     }
-    const mb = procitajMaticniBroj(b.maticniBroj, drzava);
+    const mb = procitajMaticniBroj(b.maticniBroj, drzava, pravniOblik);
     if (!mb.ok) return mb;
     maticniBroj = mb.broj;
     adresaSedista = tekst(b.adresaSedista);
@@ -431,6 +439,7 @@ export function razvrstajIzmenu(
   trenutno: {
     vrsta: VrstaDavaoca;
     drzava?: string | null;
+    pravniOblik?: string | null;
     naziv: string;
     maticniBroj: string | null;
     logoUrl: string | null;
@@ -489,7 +498,7 @@ export function razvrstajIzmenu(
     if (n !== trenutno.naziv) izmena.naProveru.naziv = n;
   }
   if (ima("maticniBroj") && trenutno.vrsta === "FIRMA") {
-    const mb = procitajMaticniBroj(b.maticniBroj, drzavaDavaoca(trenutno.drzava));
+    const mb = procitajMaticniBroj(b.maticniBroj, drzavaDavaoca(trenutno.drzava), trenutno.pravniOblik);
     if (!mb.ok) return mb;
     if (mb.broj !== trenutno.maticniBroj) izmena.naProveru.maticniBroj = mb.broj;
   }

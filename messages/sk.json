@@ -1336,11 +1336,11 @@
     "otvoriDokument": "Otvoriť dokument →",
     "uslovi": {
       "naslov": "Podmienky používania platformy KOLO",
-      "ver": "5.4.4"
+      "ver": "5.4.6"
     },
     "privatnost": {
       "naslov": "Zásady ochrany súkromia platformy KOLO",
-      "ver": "5.4.3"
+      "ver": "5.4.6"
     },
     "statut": {
       "naslov": "Štatút KOLO Fondácie",
@@ -1348,11 +1348,11 @@
     },
     "dpia": {
       "naslov": "DPIA. Posúdenie vplyvu na ochranu osobných údajov",
-      "ver": "5.4.2"
+      "ver": "5.4.6"
     },
     "radnjeObrade": {
       "naslov": "Záznamy o spracovateľských činnostiach osobných údajov",
-      "ver": "5.4.3"
+      "ver": "5.4.6"
     },
     "rizici": {
       "naslov": "Vyhlásenie o prijatí rizík",
@@ -1360,11 +1360,11 @@
     },
     "whitepaper": {
       "naslov": "KOLO Whitepaper",
-      "ver": "5.4.2"
+      "ver": "5.4.6"
     },
     "pravilnik": {
       "naslov": "Poriadky systému KOLO",
-      "ver": "5.4.5",
+      "ver": "5.4.6",
       "sviPravilnici": "← Všetky poriadky",
       "pravilnici": "Poriadky"
     },
@@ -1385,21 +1385,21 @@
       "odluke": "Rozhodnutia Fondácie"
     },
     "meta_uslovi_title": "Podmienky používania · KOLO",
-    "meta_uslovi_desc": "Podmienky používania platformy KOLO, verzia 5.4.4",
+    "meta_uslovi_desc": "Podmienky používania platformy KOLO, verzia 5.4.6",
     "meta_privatnost_title": "Zásady ochrany súkromia · KOLO",
-    "meta_privatnost_desc": "Zásady ochrany súkromia platformy KOLO, verzia 5.4.3",
+    "meta_privatnost_desc": "Zásady ochrany súkromia platformy KOLO, verzia 5.4.6",
     "meta_statut_title": "Štatút KOLO Fondácie · KOLO",
     "meta_statut_desc": "Štatút KOLO Fondácie, verzia 4.1",
     "meta_dpia_title": "DPIA · KOLO",
-    "meta_dpia_desc": "Posúdenie vplyvu na ochranu osobných údajov, verzia 5.4.2",
+    "meta_dpia_desc": "Posúdenie vplyvu na ochranu osobných údajov, verzia 5.4.6",
     "meta_radnje_title": "Záznamy o spracovateľských činnostiach · KOLO",
-    "meta_radnje_desc": "Záznamy o spracovateľských činnostiach osobných údajov, verzia 5.4.3",
+    "meta_radnje_desc": "Záznamy o spracovateľských činnostiach osobných údajov, verzia 5.4.6",
     "meta_rizici_title": "Vyhlásenie o prijatí rizík · KOLO",
     "meta_rizici_desc": "Vyhlásenie o prijatí rizík účasti v systéme KOLO, verzia 5.3.7",
     "meta_whitepaper_title": "Whitepaper · KOLO",
-    "meta_whitepaper_desc": "KOLO Whitepaper, verzia 5.4.2",
+    "meta_whitepaper_desc": "KOLO Whitepaper, verzia 5.4.6",
     "meta_pravilnik_title": "Akty · KOLO",
-    "meta_pravilnik_desc": "Register poriadkov systému KOLO, verzia 5.4.5",
+    "meta_pravilnik_desc": "Register poriadkov systému KOLO, verzia 5.4.6",
     "rb": {
       "kolo-sistem": {
         "naziv": "Poriadok systému KOLO",
@@ -2302,6 +2302,7 @@
     "forma_mb_label": "Identifikačné číslo",
     "forma_broj_firme_BA": "JIB (13 číslic)",
     "forma_broj_firme_ME": "PIB (8 číslic)",
+    "forma_broj_firme_HR": "OIB firmy (11 číslic), pri živnosti (obrt) registračné číslo (8 číslic)",
     "forma_sediste_label": "Adresa sídla",
     "forma_funkcija_label": "Funkcia zástupcu",
     "forma_funkcija_primer": "napr. riaditeľ, podnikateľ",

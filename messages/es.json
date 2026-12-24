@@ -1336,11 +1336,11 @@
     "otvoriDokument": "Abrir documento →",
     "uslovi": {
       "naslov": "Términos de uso de la plataforma KOLO",
-      "ver": "5.4.4"
+      "ver": "5.4.6"
     },
     "privatnost": {
       "naslov": "Política de privacidad de la plataforma KOLO",
-      "ver": "5.4.3"
+      "ver": "5.4.6"
     },
     "statut": {
       "naslov": "Estatutos de la Fundación KOLO",
@@ -1348,11 +1348,11 @@
     },
     "dpia": {
       "naslov": "DPIA. Evaluación de impacto en la protección de datos personales",
-      "ver": "5.4.2"
+      "ver": "5.4.6"
     },
     "radnjeObrade": {
       "naslov": "Registro de actividades de tratamiento de datos personales",
-      "ver": "5.4.3"
+      "ver": "5.4.6"
     },
     "rizici": {
       "naslov": "Declaración de aceptación de riesgos",
@@ -1360,11 +1360,11 @@
     },
     "whitepaper": {
       "naslov": "Whitepaper de KOLO",
-      "ver": "5.4.2"
+      "ver": "5.4.6"
     },
     "pravilnik": {
       "naslov": "Reglamentos del sistema KOLO",
-      "ver": "5.4.5",
+      "ver": "5.4.6",
       "sviPravilnici": "← Todos los reglamentos",
       "pravilnici": "Reglamentos"
     },
@@ -1385,21 +1385,21 @@
       "odluke": "Decisiones de la Fundación"
     },
     "meta_uslovi_title": "Términos de uso · KOLO",
-    "meta_uslovi_desc": "Términos de uso de la plataforma KOLO, versión 5.4.4",
+    "meta_uslovi_desc": "Términos de uso de la plataforma KOLO, versión 5.4.6",
     "meta_privatnost_title": "Política de privacidad · KOLO",
-    "meta_privatnost_desc": "Política de privacidad de la plataforma KOLO, versión 5.4.3",
+    "meta_privatnost_desc": "Política de privacidad de la plataforma KOLO, versión 5.4.6",
     "meta_statut_title": "Estatutos de la Fundación KOLO · KOLO",
     "meta_statut_desc": "Estatutos de la Fundación KOLO, versión 4.1",
     "meta_dpia_title": "DPIA · KOLO",
-    "meta_dpia_desc": "Evaluación de impacto en la protección de datos personales, versión 5.4.2",
+    "meta_dpia_desc": "Evaluación de impacto en la protección de datos personales, versión 5.4.6",
     "meta_radnje_title": "Registro de actividades de tratamiento · KOLO",
-    "meta_radnje_desc": "Registro de actividades de tratamiento de datos personales, versión 5.4.3",
+    "meta_radnje_desc": "Registro de actividades de tratamiento de datos personales, versión 5.4.6",
     "meta_rizici_title": "Declaración de aceptación de riesgos · KOLO",
     "meta_rizici_desc": "Declaración de aceptación de los riesgos de participar en el sistema KOLO, versión 5.3.7",
     "meta_whitepaper_title": "Whitepaper · KOLO",
-    "meta_whitepaper_desc": "Whitepaper de KOLO, versión 5.4.2",
+    "meta_whitepaper_desc": "Whitepaper de KOLO, versión 5.4.6",
     "meta_pravilnik_title": "Documentos · KOLO",
-    "meta_pravilnik_desc": "Índice de reglamentos del sistema KOLO, versión 5.4.5",
+    "meta_pravilnik_desc": "Índice de reglamentos del sistema KOLO, versión 5.4.6",
     "rb": {
       "kolo-sistem": {
         "naziv": "Reglamento del sistema KOLO",
@@ -2302,6 +2302,7 @@
     "forma_mb_label": "Número de registro (matični broj)",
     "forma_broj_firme_BA": "JIB (13 cifras)",
     "forma_broj_firme_ME": "PIB (8 cifras)",
+    "forma_broj_firme_HR": "OIB de la empresa (11 cifras) o, si es un negocio artesanal (obrt), su número de registro (8 cifras)",
     "forma_sediste_label": "Domicilio social",
     "forma_funkcija_label": "Cargo del representante",
     "forma_funkcija_primer": "p. ej., director, autónomo",

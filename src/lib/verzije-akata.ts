@@ -93,8 +93,10 @@ export const AKT_USLOVI: Akt = {
   // 5.4.2 — čl. 20: domaća hrana i DOMAĆE bez prijave gazdinstva; čl. 19, 22 i 32: bez posebnih
   // pravila za alkoholno piće i bez isključenja zbog lažne prijave gazdinstva (23.12.2026).
   // 5.4.4 — čl. 46: akti se prevode samo na engleski (odluka vlasnika 23.12.2026).
-  verzija: "5.4.4",
-  fajl: "uslovi_koriscenja_5_4_4.md",
+  // 5.4.6 — čl. 1 st. 4: nalog otvara punoletno lice iz bilo koje države; delovi se otvaraju kako se gradi
+  // infrastruktura, bez odluke po državi (Pravilnik čl. 53, odluka vlasnika 24.12.2026).
+  verzija: "5.4.6",
+  fajl: "uslovi_koriscenja_5_4_6.md",
 };
 
 export const AKT_POLITIKA: Akt = {
@@ -155,8 +157,9 @@ export const AKT_POLITIKA: Akt = {
   // se u bazi čuva 30 dana (odluka vlasnika 23.12.2026).
   // 5.4.2 — čl. 25: domaća hrana i mapa (adresa po izboru); čl. 22: broj firme iz BiH i Crne Gore.
   // 5.4.3 — čl. 25 st. 1 i 2: oznaku domaće hrane na zatečen oglas može da stavi Fondacija.
-  verzija: "5.4.3",
-  fajl: "politika_5_4_3.md",
+  // 5.4.6 — čl. 4 i 38: lice iz bilo koje države; čl. 22: broj firme iz druge države bez nabrajanja; čl. 38 st. 4: nadzorni organ u Hrvatskoj.
+  verzija: "5.4.6",
+  fajl: "politika_5_4_6.md",
 };
 
 /**

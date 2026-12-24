@@ -3,7 +3,7 @@ import { redirect, notFound } from "next/navigation";
 import { getTranslations, getLocale } from "next-intl/server";
 import { authOptions } from "@/lib/auth";
 import { NAZIV_DRZAVE } from "@/lib/drzava-pravila";
-import { OZNAKA_BROJA_FIRME, drzavaDavaoca } from "@/lib/drzava-davaoca-pravila";
+import { oznakaBrojaFirme, drzavaDavaoca } from "@/lib/drzava-davaoca-pravila";
 import { prisma } from "@/lib/prisma";
 import { jeAdmin } from "@/lib/dozvole";
 import { intlTag } from "@/lib/format";
@@ -103,7 +103,7 @@ export default async function PotvrdaPredajePage({
               {drzava === "RS" ? (
                 <p>{t("potvrda_mb")}: {u.maticniBroj ?? "—"} · {t("potvrda_pib")}: {u.pib ?? "—"}</p>
               ) : (
-                <p>{NAZIV_DRZAVE[drzava]} · {OZNAKA_BROJA_FIRME[drzava]}: {u.maticniBroj ?? "—"}</p>
+                <p>{NAZIV_DRZAVE[drzava]} · {oznakaBrojaFirme(drzava, u.maticniBroj)}: {u.maticniBroj ?? "—"}</p>
               )}
             </>
           )}

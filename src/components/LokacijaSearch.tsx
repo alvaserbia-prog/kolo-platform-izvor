@@ -2,16 +2,17 @@
 
 import { useState, useRef, useEffect } from "react";
 import { useTranslations } from "next-intl";
-import { SVA_NASELJA, PONUDA_BIH, PONUDA_CG, PONUDA_SRBIJE, MAX_MESTO_VAN_SRBIJE, NEIZABRANO, goloIme, jeBeogradBezOpstine, jeNejasno, normalizujNaselje, opstinaMesta, oznakaMesta, razredMesta, razresiMestoVanSrbije } from "@/lib/naselje";
+import { SVA_NASELJA, PONUDA_SRBIJE, PONUDA_SVA, MAX_MESTO_VAN_SRBIJE, NEIZABRANO, goloIme, jeBeogradBezOpstine, jeNejasno, normalizujNaselje, opstinaMesta, oznakaMesta, razredMesta, razresiMestoVanSrbije } from "@/lib/naselje";
 import { GRAD_BEOGRAD, OPSTINE_BEOGRADA } from "@/lib/beograd-pravila";
 import { DRZAVE_SVETA } from "@/lib/drzave-sveta";
 import { bezOznakeDrzave, drzavaSaSpiska, mestoVanSrbije } from "@/lib/drzava-pravila";
 
 /**
  * Države za izbor, redom po srpskoj abecedi (naziv se čuva u nazivu mesta, na srpskom).
- * Crne Gore nema: njena mesta se biraju u glavnom polju, kao i mesta BiH.
+ * Crne Gore i Hrvatske nema: njihova mesta se biraju u glavnom polju, kao i mesta BiH.
  */
-const DRZAVE = DRZAVE_SVETA.filter((d) => d !== "Crna Gora").sort((a, b) => a.localeCompare(b, "sr-Latn"));
+const SA_SIFARNIKOM = ["Crna Gora", "Hrvatska"];
+const DRZAVE = DRZAVE_SVETA.filter((d) => !SA_SIFARNIKOM.includes(d)).sort((a, b) => a.localeCompare(b, "sr-Latn"));
 
 interface Props {
   value: string;
@@ -51,11 +52,11 @@ function uPolju(v: string): string {
 }
 const POZNATA = new Set(SVA_NASELJA);
 
-/** Mesto upisano slobodnim tekstom uz državu sa spiska. Crna Gora nije: ima šifarnik. */
+/** Mesto upisano slobodnim tekstom uz državu sa spiska. Crna Gora i Hrvatska nisu: imaju šifarnik. */
 function slobodanUnos(v: string): boolean {
   if (v.startsWith(NEIZABRANO)) return false;
   const drzava = drzavaSaSpiska(v);
-  return drzava !== null && drzava !== "Crna Gora";
+  return drzava !== null && !SA_SIFARNIKOM.includes(drzava);
 }
 
 /** Za pretragu su crtica i razmak isto: „Herceg-Novi” nalazi „Herceg Novi”. */
@@ -71,7 +72,7 @@ const poVelicini = (a: string, b: string) => razredMesta(b) - razredMesta(a) || 
  */
 function predlozi(unos: string, samoSrbija: boolean): string[] {
   const q = normalizuj(unos.trim());
-  const izvor = samoSrbija ? PONUDA_SRBIJE : [...PONUDA_SRBIJE, ...PONUDA_BIH, ...PONUDA_CG];
+  const izvor = samoSrbija ? PONUDA_SRBIJE : PONUDA_SVA;
   // Beograd je krovno mesto (`beograd-pravila.ts`): ko kuca „Beograd” dobija opštine, a
   // ispod njih ostala mesta sa istim početkom („beo” → i Beočin).
   const opstine = q.length >= 3 && normalizuj(GRAD_BEOGRAD).startsWith(q) ? OPSTINE_BEOGRADA : [];
@@ -106,7 +107,7 @@ export default function LokacijaSearch(props: Props) {
   const { value, vanSrbije = false } = props;
   const tc = useTranslations("common");
   // Jedno polje (odluka vlasnika 22.12.2026): država se određuje iz izabranog mesta. Samo
-  // ko živi van Srbije, BiH i Crne Gore bira „Živim u drugoj državi” i upisuje mesto i državu.
+  // ko živi van Srbije, BiH, Crne Gore i Hrvatske bira „Živim u drugoj državi” i upisuje mesto i državu.
   const [druga, setDruga] = useState(() => vanSrbije && slobodanUnos(value));
   const [otkucano, setOtkucano] = useState("");
   // Mesto sa naloga ume da stigne posle prvog prikaza (profil ga učitava sa servera).
@@ -195,7 +196,7 @@ function MestoVanSrbije({ value, otkucano, onChange, id }: { value: string; otku
 }
 
 /**
- * Izbor jednog naselja iz šifarnika (Srbija, BiH, Crna Gora). Mesto se bira KLIKOM na
+ * Izbor jednog naselja iz šifarnika (Srbija, BiH, Crna Gora, Hrvatska). Mesto se bira KLIKOM na
  * spisak (odluka vlasnika 22.12.2026): otkucan tekst se ne razrešava sam, ni na Enter ni
  * na napuštanje polja.
  */

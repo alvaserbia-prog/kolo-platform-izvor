@@ -42,7 +42,7 @@ import type { UcesnikProvera } from "@/lib/nabavka-pravila";
 import { FONDACIJA } from "@/lib/donacija-ugovor";
 import { MAX_MESTA_PREDAJE, mestaPredaje, prikazMestaPredaje, procitajTackePredaje, type TackaMesta } from "@/lib/mesta-pravila";
 import { NAZIV_DRZAVE, drzavaMesta, tackaUDrzavi } from "@/lib/drzava-pravila";
-import { OZNAKA_BROJA_FIRME, VALUTA_DAVAOCA, uDinare, type DrzavaDavaoca, type Valuta } from "@/lib/drzava-davaoca-pravila";
+import { oznakaBrojaFirme, VALUTA_DAVAOCA, uDinare, type DrzavaDavaoca, type Valuta } from "@/lib/drzava-davaoca-pravila";
 
 // ─── Konstante iz akta ────────────────────────────────────────────────────────
 
@@ -836,7 +836,7 @@ export function generisiUgovorDobraTekst(p: {
   const uDrzavi = drzava === "RS" ? "" : `, ${NAZIV_DRZAVE[drzava]}`;
   const brojFirme = drzava === "RS"
     ? `matični broj ${p.maticniBroj ?? ""}, PIB ${p.pib ?? ""}`
-    : `${OZNAKA_BROJA_FIRME[drzava]} ${p.maticniBroj ?? ""}`;
+    : `${oznakaBrojaFirme(drzava, p.maticniBroj)} ${p.maticniBroj ?? ""}`;
   const predmet = p.vrsta === "DOBRO" ? "dobro" : "uslugu";
   const predaja = p.vrsta === "DOBRO" ? "preda dobro" : "pruži uslugu";
   const mesta = mestaPredaje(p);

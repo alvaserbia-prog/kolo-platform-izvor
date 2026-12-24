@@ -1336,11 +1336,11 @@
     "otvoriDokument": "Отвори го документот →",
     "uslovi": {
       "naslov": "Услови за користење на платформата KOLO",
-      "ver": "5.4.4"
+      "ver": "5.4.6"
     },
     "privatnost": {
       "naslov": "Политика за приватност на платформата KOLO",
-      "ver": "5.4.3"
+      "ver": "5.4.6"
     },
     "statut": {
       "naslov": "Статут на KOLO Фондацијата",
@@ -1348,11 +1348,11 @@
     },
     "dpia": {
       "naslov": "DPIA. Процена на влијанието врз заштитата на личните податоци",
-      "ver": "5.4.2"
+      "ver": "5.4.6"
     },
     "radnjeObrade": {
       "naslov": "Регистар на дејствијата на обработка на лични податоци",
-      "ver": "5.4.3"
+      "ver": "5.4.6"
     },
     "rizici": {
       "naslov": "Изјава за прифаќање на ризиците",
@@ -1360,11 +1360,11 @@
     },
     "whitepaper": {
       "naslov": "KOLO Whitepaper",
-      "ver": "5.4.2"
+      "ver": "5.4.6"
     },
     "pravilnik": {
       "naslov": "Правилници на системот KOLO",
-      "ver": "5.4.5",
+      "ver": "5.4.6",
       "sviPravilnici": "← Сите правилници",
       "pravilnici": "Правилници"
     },
@@ -1385,21 +1385,21 @@
       "odluke": "Одлуки на Фондацијата"
     },
     "meta_uslovi_title": "Услови за користење · KOLO",
-    "meta_uslovi_desc": "Услови за користење на платформата KOLO, верзија 5.4.4",
+    "meta_uslovi_desc": "Услови за користење на платформата KOLO, верзија 5.4.6",
     "meta_privatnost_title": "Политика за приватност · KOLO",
-    "meta_privatnost_desc": "Политика за приватност на платформата KOLO, верзија 5.4.3",
+    "meta_privatnost_desc": "Политика за приватност на платформата KOLO, верзија 5.4.6",
     "meta_statut_title": "Статут на KOLO Фондацијата · KOLO",
     "meta_statut_desc": "Статут на KOLO Фондацијата, верзија 4.1",
     "meta_dpia_title": "DPIA · KOLO",
-    "meta_dpia_desc": "Процена на влијанието врз заштитата на личните податоци, верзија 5.4.2",
+    "meta_dpia_desc": "Процена на влијанието врз заштитата на личните податоци, верзија 5.4.6",
     "meta_radnje_title": "Регистар на дејствијата на обработка · KOLO",
-    "meta_radnje_desc": "Регистар на дејствијата на обработка на лични податоци, верзија 5.4.3",
+    "meta_radnje_desc": "Регистар на дејствијата на обработка на лични податоци, верзија 5.4.6",
     "meta_rizici_title": "Изјава за прифаќање на ризиците · KOLO",
     "meta_rizici_desc": "Изјава за прифаќање на ризиците од учеството во системот KOLO, верзија 5.3.7",
     "meta_whitepaper_title": "Whitepaper · KOLO",
-    "meta_whitepaper_desc": "KOLO Whitepaper, верзија 5.4.2",
+    "meta_whitepaper_desc": "KOLO Whitepaper, верзија 5.4.6",
     "meta_pravilnik_title": "Акти · KOLO",
-    "meta_pravilnik_desc": "Индекс на правилниците на системот KOLO, верзија 5.4.5",
+    "meta_pravilnik_desc": "Индекс на правилниците на системот KOLO, верзија 5.4.6",
     "rb": {
       "kolo-sistem": {
         "naziv": "Правилник за системот KOLO",
@@ -2302,6 +2302,7 @@
     "forma_mb_label": "Матичен број",
     "forma_broj_firme_BA": "JIB (13 цифри)",
     "forma_broj_firme_ME": "PIB (8 цифри)",
+    "forma_broj_firme_HR": "OIB на фирмата (11 цифри), а за занаетчија (obrt) матичен број на занаетот (8 цифри)",
     "forma_sediste_label": "Адреса на седиштето",
     "forma_funkcija_label": "Функција на застапникот",
     "forma_funkcija_primer": "на пр. директор, претприемач",

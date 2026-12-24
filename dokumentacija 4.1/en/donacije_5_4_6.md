@@ -130,7 +130,7 @@ When the Foundation, upon establishing the receipt of a public donation, establi
 
 (2) A donation by a legal entity for which no sponsorship application has been submitted is not recorded in anyone's POEN record (Article 36 paragraph 5 of the Rulebook on the KOLO System).
 
-(3) A sponsor is entered in a register in the Republic of Serbia, Bosnia and Herzegovina or Montenegro. A sponsor from Bosnia and Herzegovina or Montenegro provides sponsorship in goods and services; sponsorship in money and partnership are opened to them by a separate decision.
+(3) A sponsor is entered in a register in the Republic of Serbia or in another state offered by the Platform upon entry. A sponsor from another state provides sponsorship in goods and services; sponsorship in money and partnership are not open to them for now.
 
 ### Article 16 — Entry of the sponsor in the sponsor register
 
@@ -138,7 +138,7 @@ When the Foundation, upon establishing the receipt of a public donation, establi
 
 (2) The entry of a legal entity or entrepreneur contains:
 
-1) the name, the legal form (company, entrepreneur, association, cooperative, institution or other legal entity), the registered office address and the number from the register: for a sponsor from the Republic of Serbia the registration number and the tax identification number (PIB), from Bosnia and Herzegovina the unique identification number (JIB), and from Montenegro the tax identification number (PIB);
+1) the name, the legal form (company, entrepreneur, association, cooperative, institution or other legal entity), the registered office address and the number from the register: for a sponsor from the Republic of Serbia the registration number and the tax identification number (PIB), and from another state the identification number of the business in that state, which the Platform indicates upon entry; the personal number of an entrepreneur is not entered;
 
 2) an email address and a telephone number for contact;
 
@@ -303,7 +303,7 @@ The sponsor, the giver, or the partner, meets the tax obligations under sponsors
 
 2) the number of vouchers;
 
-3) the unit price the giver applies in trade, in dinars, and for a giver from Bosnia and Herzegovina in convertible marks, or from Montenegro in euros;
+3) the unit price the giver applies in trade, in dinars, and for a giver from another state in convertible marks or euros, according to the currency of that state;
 
 4) a photograph of the giver's price list showing that price;
 

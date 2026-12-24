@@ -122,9 +122,9 @@ Kto potvrdí alebo uvedie niekoho, kto nie je skutočná osoba, stratí tých 1 
       {
         id: 8,
         pitanje: `Žijem mimo Srbska, môžem sa zapojiť?`,
-        odgovor: `Môžeš. Na občianstvo sa nepýtame a doklady sa nevyžadujú. Kde žiješ, sa určuje podľa miesta, ktoré zapíšeš do účtu.
+        odgovor: `Môžeš. KOLO je otvorené pre všetky štáty a možnosti pridávame podľa toho, ako z nich ľudia prichádzajú. Na občianstvo sa nepýtame a doklady sa nevyžadujú. Kde žiješ, sa určuje podľa miesta, ktoré zapíšeš do účtu.
 
-Kto žije mimo Srbska, otvára si účet, zverejňuje inzeráty, dáva a prijíma, píše ostatným a vstupuje do Kola ako všetci ostatní: uvedie ho niekto, kto ho pozná, a ten môže byť kdekoľvek. Kto žije v Bosne a Hercegovine alebo Čiernej Hore, dostáva aj POENY za domáce potraviny, berie si poukážky a firmu alebo registrovanú usadlosť môže zapísať ako patróna, ktorý dáva tovar a služby.
+Kto žije mimo Srbska, otvára si účet, zverejňuje inzeráty, dáva a prijíma, píše ostatným a vstupuje do Kola ako všetci ostatní: uvedie ho niekto, kto ho pozná, a ten môže byť kdekoľvek. Kto žije v Bosne a Hercegovine, Čiernej Hore alebo Chorvátsku, dostáva aj POENY za domáce potraviny, berie si poukážky a firmu alebo registrovanú usadlosť môže zapísať ako patróna, ktorý dáva tovar a služby.
 
 Im zatiaľ nie sú otvorené dary, peňažný patronát, obstarávanie, úlohy pre komunitu, družstvá a programy podpory. Kto žije v inom štáte, sa zatiaľ nezúčastňuje ani na domácich potravinách, poukážkach a patronáte.
 
@@ -281,9 +281,9 @@ Celková zapísaná suma, počet krokov a zostatok do hranice sú na stránke �
       {
         id: 24,
         pitanje: `Čo sú patróni a aký je rozdiel oproti daru?`,
-        odgovor: `Patróni sú firmy, podnikatelia, združenia a nositelia registrovaných poľnohospodárskych usadlostí zo Srbska, Bosny a Hercegoviny a Čiernej Hory, ktorí podporujú činnosť Fondácie. Zatiaľ tovarmi; patronát v peniazoch sa ešte nezačal.
+        odgovor: `Patróni sú firmy, podnikatelia, združenia a nositelia registrovaných poľnohospodárskych usadlostí zo Srbska, Bosny a Hercegoviny, Čiernej Hory a Chorvátska, ktorí podporujú činnosť Fondácie. Zatiaľ tovarmi; patronát v peniazoch sa ešte nezačal.
 
-Patrón nemá účet. POENY sa zapisujú tomu, kto patróna zapísal a podal prihlášku, a ten musí byť v Kole. Za každý dinár hodnoty tovarov sa zapíše jeden POEN; výnimkou sú potraviny, pri ktorých koeficient závisí od spôsobu výroby. Najmenšia prihláška je 10 000 dinárov. Patrón z Bosny a Hercegoviny zapisuje cenu v markách a z Čiernej Hory v eurách: 1 KM sa počíta ako 60 dinárov a 1 euro ako 120 dinárov.
+Patrón nemá účet. POENY sa zapisujú tomu, kto patróna zapísal a podal prihlášku, a ten musí byť v Kole. Za každý dinár hodnoty tovarov sa zapíše jeden POEN; výnimkou sú potraviny, pri ktorých koeficient závisí od spôsobu výroby. Najmenšia prihláška je 10 000 dinárov. Patrón z Bosny a Hercegoviny zapisuje cenu v markách a z Čiernej Hory a Chorvátska v eurách: 1 KM sa počíta ako 60 dinárov a 1 euro ako 120 dinárov.
 
 Všetci patróni sú verejne zobrazení na stránke „Patróni“. Dane a účtovníctvo si patrón vedie sám a z platformy si stiahne potvrdenie o odovzdaní.`,
       },
@@ -316,7 +316,7 @@ Keď zverejníš tretí inzerát, všetky tri sa dostanú k Fondácii na posúde
       {
         id: 106,
         pitanje: `Mám registrovanú usadlosť. Môžem dávať poukážky?`,
-        odgovor: `Môžeš, ako patrón. Nositeľ zapíše usadlosť s číslom z registra a keď Fondácia zápis schváli, prihlási tovar na poukážky. Platí to aj pre usadlosti z Bosny a Hercegoviny a Čiernej Hory.
+        odgovor: `Môžeš, ako patrón. Nositeľ zapíše usadlosť s číslom z registra a keď Fondácia zápis schváli, prihlási tovar na poukážky. Platí to aj pre usadlosti z Bosny a Hercegoviny, Čiernej Hory a Chorvátska.
 
 Poukážky a POENY za domáce potraviny sú dve oddelené veci: môžeš urobiť jedno, druhé alebo oboje.`,
         link: { href: "/postani-pokrovitelj/upis?vrsta=GAZDINSTVO", label: "Zapísať usadlosť" },

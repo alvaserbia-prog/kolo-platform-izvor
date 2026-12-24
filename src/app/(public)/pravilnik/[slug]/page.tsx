@@ -131,8 +131,9 @@ const PRAVILNICI: Record<string, { fajl: string; verzija: string }> = {
     // ne evidentira; oglas ostaje objavljen (odluka vlasnika 08.12.2026).
     // 5.3.6 — čl. 52: korisnik je samo punoletno lice, nalog maloletnog lica se gasi; čl. 17 st. 2: devet
     // osnova negativnog zapisa; čl. 19 st. 1: devet kanala (odluka vlasnika 18.12.2026: učešće dece se ukida).
-    fajl: "Pravilnik_5_4_2.md",
-    verzija: "5.4.2",
+    // 5.4.6 — čl. 53: sistem je otvoren licima iz svih država, bez odluke po državi; čl. 49 st. 3 (24.12.2026).
+    fajl: "Pravilnik_5_4_6.md",
+    verzija: "5.4.6",
   },
   // 4.4.6 — čl. 12 st. 4 više ne prenosi nadležnost za opšte akte na Gornje Kolo
   // (akt nižeg ranga to ne može po sopstvenom čl. 8 st. 2); nov st. 6.
@@ -236,8 +237,9 @@ const PRAVILNICI: Record<string, { fajl: string; verzija: string }> = {
     // logotipu; Partnerstvo je Glava V (čl. 37–42). Odluke vlasnika 09.12.2026.
     // 5.3.6 — bez odredbe o maloletnom korisniku; upućivanja na čl. 17 st. 2 Pravilnika po novim tačkama.
     // 5.4.5 — čl. 29 st. 3: najviše 50.000 dinara važi samo za prvi ugovor o dobrima (24.12.2026).
-    fajl: "donacije_5_4_5.md",
-    verzija: "5.4.5",
+    // 5.4.6 — čl. 15, 16 i 28: države pokrovitelja se ne nabrajaju, nudi ih Platforma pri upisu (24.12.2026).
+    fajl: "donacije_5_4_6.md",
+    verzija: "5.4.6",
   },
   // 4.4.4 — pravna priroda operativnog doprinosa (čl. 27): nema naručioca, nema
   // naknade, rezultat ide u zajedničko dobro pod licencama iz Glave II. Brisan

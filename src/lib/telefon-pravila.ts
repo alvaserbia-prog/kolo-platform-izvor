@@ -24,13 +24,13 @@ export function medjunarodniBroj(upisan: string): string | null {
 /**
  * Viber i WhatsApp uz spisak za poziv (odluka vlasnika 22.12.2026): za brojeve iz
  * Hrvatske (+385), BiH (+387) i Crne Gore (+382), gde je običan poziv iz Srbije
- * međunarodni. Broj u domaćem obliku („065…”) uz mesto u BiH ili Crnoj Gori čita se sa
+ * međunarodni. Broj u domaćem obliku („065…”) uz mesto u tim državama čita se sa
  * pozivnim brojem te države.
  */
 export function vezeInostranogPoziva(upisan: string, mesto?: string | null): { viber: string; whatsapp: string } | null {
   const s = upisan.trim().replace(/[\s\-./()]/g, "");
   const drzava = drzavaMesta(mesto);
-  const domaci = (drzava === "BA" || drzava === "ME") && /^0[1-9]\d+$/.test(s);
+  const domaci = (drzava === "BA" || drzava === "ME" || drzava === "HR") && /^0[1-9]\d+$/.test(s);
   const broj = domaci ? `+${POZIVNI_BROJ[drzava]}${s.slice(1)}` : /^38[257]\d+$/.test(s) ? `+${s}` : medjunarodniBroj(s);
   if (!broj || !/^\+38[257]/.test(broj)) return null;
   // „+387 (0)65…” — nula iz domaćeg oblika ne ide uz pozivni broj

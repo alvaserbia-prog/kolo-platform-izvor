@@ -574,7 +574,7 @@ The Upper Kolo is a special body of the Foundation established by this Rulebook,
 
 (2) If a module introduces new processing of personal data, the act introducing it is adopted following a prior update of the data protection impact assessment.
 
-(3) This Rulebook provides for two modules, which are introduced under paragraph 1: inter-cooperative logistics, which connects cooperatives of different places (exchange and issuing of goods between cooperatives, transport and support for founding a cooperative in a new place), and expansion beyond the Republic of Serbia (Article 53).
+(3) This Rulebook provides for one module, which is introduced under paragraph 1: inter-cooperative logistics, which connects cooperatives of different places (exchange and issuing of goods between cooperatives, transport and support for founding a cooperative in a new place).
 
 ### Article 50 — Cooperatives
 
@@ -612,21 +612,15 @@ The Upper Kolo is a special body of the Foundation established by this Rulebook,
 
 (4) Accounts of minor users existing on the day this Article begins to apply become user accounts like any other, without any change in the records of POEN and ZRNO (transitional provision).
 
-### Article 53 — Expansion beyond the Republic of Serbia
+### Article 53 — Persons living outside the Republic of Serbia
 
-(1) The system expands beyond the Republic of Serbia by being opened to persons living in another state. Even then, the system has one Protocol and one common-good ledger.
+(1) An account may be opened by a person of full age from any state. The system has one Protocol and one common-good ledger, and in the opened parts of the system the same rules apply to everyone.
 
-(2) The opening of the system to persons living in another state is decided on under Article 49 paragraph 1: in Phase 1 the decision is adopted by the Management Board, and in Phase 2 by the Upper Kolo.
+(2) The parts of the system that require infrastructure in the state in which a person lives, such as the list of settlements, payments, vouchers, procurements and cooperatives, are opened as that infrastructure is built, on the same principles for every state. No separate decision for an individual state is required. The Platform shows which parts are open.
 
-(3) The decision is adopted after a review of the regulations of that state which concern the parts of the system being opened.
+(3) Every person has the right to a complaint, to access to their own data and to termination of status, regardless of the state in which they live.
 
-(4) The decision determines which parts of the system are opened to persons living in that state. A part of the system which the decision has not opened to them is not available to them until it is opened by a new decision. The decision may not deny the right to a complaint, to access to one's own data and to termination of status.
-
-(5) In the opened parts of the system, the same rules apply to a person living in that state as to a person living in the Republic of Serbia. The state in which a person lives is established according to the place that the person states in their account.
-
-(6) The decision is published on the platform before it begins to apply.
-
-(7) A decision may also open the system to persons living in all states for which no separate decision has been adopted, in the same parts of the system for all those states. The review under paragraph 3 then concerns in particular the regulations of the European Union on personal data protection. A person living in a state whose settlements are not in the Platform's register of settlements states the country and the place in their account.
+(4) The state in which a person lives is established according to the place that the person states in their account. If the settlements of that state are not on the list, the person selects the state and enters the place.
 
 ## X — Protection of Personal Data
 

@@ -40,9 +40,9 @@
 
 (2) Statusi korisnika (kandidat Kola, gost Kola, član Kola i čuvar Kola) utvrđeni su članovima 2 i 28 Pravilnika o KOLO sistemu. Od statusa zavisi šta korisnik vidi o drugima (Glava III).
 
-(3) Platforma je namenjena licima iz člana 1 stav 4 Uslova korišćenja. Obrada se vrši po ZZPL-u, a za lica koja žive u državi članici Evropske unije i po Opštoj uredbi o zaštiti podataka (Uredba (EU) 2016/679), u meri u kojoj se na tu obradu primenjuje; prava iz člana 38 ta lica ostvaruju na isti način i na istoj adresi.
+(3) Obrada se vrši po ZZPL-u, a za lica koja žive u državi članici Evropske unije i po Opštoj uredbi o zaštiti podataka (Uredba (EU) 2016/679), u meri u kojoj se na tu obradu primenjuje; prava iz člana 38 ta lica ostvaruju na isti način i na istoj adresi.
 
-(4) Podaci lica koje živi u državi kojoj je sistem otvoren prikupljaju se neposredno od tog lica i obrađuju u iste svrhe, na isti način i kod istih obrađivača kao podaci lica koje živi u Republici Srbiji. To lice ostvaruje prava iz člana 38 na isti način i na istoj adresi.
+(4) Podaci lica koje živi u drugoj državi prikupljaju se neposredno od tog lica i obrađuju u iste svrhe, na isti način i kod istih obrađivača kao podaci lica koje živi u Republici Srbiji. To lice ostvaruje prava iz člana 38 na isti način i na istoj adresi.
 
 ### Član 5 — Načela obrade
 
@@ -312,7 +312,7 @@
 
 ### Član 22 — Pokrovitelji
 
-(1) Pri upisu pokrovitelja u evidenciju pokrovitelja (član 16 Pravilnika o pokroviteljstvu i donacijama) obrađujemo: naziv, pravni oblik, adresu sedišta i broj iz registra pravnog lica, odnosno preduzetnika (u Srbiji matični broj i PIB, u Bosni i Hercegovini JIB, u Crnoj Gori PIB) i državu u kojoj je upisan; adresu elektronske pošte i broj telefona za kontakt; mesto i adresu za prikaz na mapi i izjavu kojom traži taj prikaz, a kod pokroviteljstva dobrima i mesta predaje, odnosno pružanja vaučera, koja se prikazuju dok vaučeri važe; logotip, ako je priložen; ime i prezime korisnika koji vrši upis i njegov odnos prema pokrovitelju, njegove izjave; status upisa i podatak da je Fondacija naziv, pravni oblik, broj iz registra i zastupnika uporedila sa registrom. Za registrovano poljoprivredno gazdinstvo obrađujemo ime i prezime nosioca, naziv gazdinstva i broj iz registra, kontakt podatke i mesto i adresu za prikaz na mapi.
+(1) Pri upisu pokrovitelja u evidenciju pokrovitelja (član 16 Pravilnika o pokroviteljstvu i donacijama) obrađujemo: naziv, pravni oblik, adresu sedišta i broj iz registra pravnog lica, odnosno preduzetnika (u Srbiji matični broj i PIB, a u drugoj državi identifikacioni broj firme u toj državi) i državu u kojoj je upisan; adresu elektronske pošte i broj telefona za kontakt; mesto i adresu za prikaz na mapi i izjavu kojom traži taj prikaz, a kod pokroviteljstva dobrima i mesta predaje, odnosno pružanja vaučera, koja se prikazuju dok vaučeri važe; logotip, ako je priložen; ime i prezime korisnika koji vrši upis i njegov odnos prema pokrovitelju, njegove izjave; status upisa i podatak da je Fondacija naziv, pravni oblik, broj iz registra i zastupnika uporedila sa registrom. Za registrovano poljoprivredno gazdinstvo obrađujemo ime i prezime nosioca, naziv gazdinstva i broj iz registra, kontakt podatke i mesto i adresu za prikaz na mapi.
 
 (2) Uz prijavu novčanog pokroviteljstva obrađuju se podaci o doprinosu i veza između pokrovitelja i korisnika u čiji se zapis doprinos evidentira. Podnosilac upisuje ime i prezime na profilu (član 24); kada ga Fondacija uporedi sa licem koje zastupa pokrovitelja, upisanim u registru, i utvrdi da se poklapa, ime dobija oznaku „ime potvrđeno“. Novčano pokroviteljstvo može podnosioca koji je kandidat Kola dovesti na spisak za poziv (član 16); pokroviteljstvo ne potvrđuje stvarnost.
 
@@ -614,7 +614,7 @@
 
 (3) Ako smatrate da je obrada Vaših podataka nezakonita, možete podneti pritužbu Povereniku, Bulevar kralja Aleksandra 15, Beograd, www.poverenik.rs.
 
-(4) Ako živite u državi kojoj je sistem otvoren odlukom iz člana 53 Pravilnika o KOLO sistemu, možete se obratiti i organu nadležnom za zaštitu podataka o ličnosti u toj državi; u Bosni i Hercegovini to je Agencija za zaštitu ličnih podataka u Bosni i Hercegovini, www.azlp.ba. Ako živite u državi članici Evropske unije, pritužbu možete podneti i nadzornom organu za zaštitu podataka o ličnosti u toj državi.
+(4) Ako živite u drugoj državi, možete se obratiti i organu nadležnom za zaštitu podataka o ličnosti u toj državi; u Bosni i Hercegovini to je Agencija za zaštitu ličnih podataka u Bosni i Hercegovini, www.azlp.ba, a u Hrvatskoj Agencija za zaštitu osobnih podataka, www.azop.hr. Ako živite u državi članici Evropske unije, pritužbu možete podneti i nadzornom organu za zaštitu podataka o ličnosti u toj državi.
 
 ## XI — Bezbednost i procena uticaja
 
