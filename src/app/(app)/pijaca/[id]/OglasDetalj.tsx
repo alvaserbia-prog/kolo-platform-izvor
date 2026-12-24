@@ -216,6 +216,12 @@ export default function OglasDetalj({
     );
   }
 
+  const oznakaNijeUKolu = (
+    <span className="inline-block shrink-0 rounded-md border border-kolo-border bg-kolo-surface px-2 py-0.5 text-[11px] font-medium text-kolo-muted">
+      {t("oznaka_neverifikovan")}
+    </span>
+  );
+
   return (
     <Stranica sirina="uska">
       {/* „← Pijaca" (`nazad_pijaca` = strelica + `naslov`); strelicu dodaje NaslovStranice. */}
@@ -425,29 +431,29 @@ export default function OglasDetalj({
               Stoji ISPOD dugmeta za kontakt i kao informacija, ne upozorenje
               („informacija nije upozorenje", dizajn-sistem.md): kao zlatno upozorenje
               iznad dugmeta čitala se kao zabrana da se oglašivaču piše. */}
-          {!oglas.sellerVerified ? (
-            // Oznaka mora da ostane i da je vidi i sam oglašivač (Uslovi čl. 18 st. 2).
-            // Na SOPSTVENOM oglasu kaže kako nestaje i vodi na „Želim da me neko nazove"
-            // (29.11.2026: niko od simuliranih korisnika nije shvatio da je to put).
+          {!oglas.sellerVerified && !oglas.isMine && (
+            // Samo oznaka, bez objašnjenja (odluka vlasnika 24.12.2026); ona mora da
+            // ostane (Uslovi čl. 18 st. 2).
+            <div>{oznakaNijeUKolu}</div>
+          )}
+          {!oglas.sellerVerified && oglas.isMine && (
+            // Na SOPSTVENOM oglasu kaže kako oznaka nestaje i vodi na „Želim da me neko
+            // nazove" (29.11.2026: niko od simuliranih korisnika nije shvatio da je to put).
             <Obavestenje vrsta="info">
               <div className="space-y-2">
                 <div className="flex items-start gap-2">
-                  <span className="shrink-0 rounded-md border border-kolo-border bg-kolo-surface px-2 py-0.5 text-[11px] font-medium text-kolo-muted">
-                    {t("oznaka_neverifikovan")}
-                  </span>
-                  <span>{oglas.isMine ? t("oznaka_neverifikovan_moj") : t("oznaka_neverifikovan_opis")}</span>
+                  {oznakaNijeUKolu}
+                  <span>{t("oznaka_neverifikovan_moj")}</span>
                 </div>
-                {oglas.isMine && (
-                  <Link
-                    href={`/kontaktiraj-nas?oglas=${encodeURIComponent(oglas.id)}`}
-                    className="inline-flex min-h-10 items-center text-sm font-semibold text-kolo-green-700 hover:underline"
-                  >
-                    {t("oznaka_neverifikovan_moj_dugme")} →
-                  </Link>
-                )}
+                <Link
+                  href={`/kontaktiraj-nas?oglas=${encodeURIComponent(oglas.id)}`}
+                  className="inline-flex min-h-10 items-center text-sm font-semibold text-kolo-green-700 hover:underline"
+                >
+                  {t("oznaka_neverifikovan_moj_dugme")} →
+                </Link>
               </div>
             </Obavestenje>
-          ) : null}
+          )}
 
           {oglas.description && (
             <p className="text-sm text-kolo-muted leading-relaxed whitespace-pre-line">{oglas.description}</p>

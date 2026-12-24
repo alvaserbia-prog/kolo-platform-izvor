@@ -9,6 +9,7 @@
 import type { Kategorija } from "./kategorije";
 import { ikonaVaucera, type IkonaVaucera } from "./vaucer-ikona-pravila";
 import { mestoUIzboru } from "./beograd-pravila";
+import { drzavaMesta, type Drzava } from "./drzava-pravila";
 
 const KATEGORIJA_IKONE: Record<IkonaVaucera, Kategorija> = {
   case: "hrana-i-pice", flasa: "hrana-i-pice", grozd: "hrana-i-pice", hleb: "hrana-i-pice",
@@ -54,15 +55,17 @@ export function kategorijaVaucera(v: Pick<VaucerZaFilter, "opis" | "vrsta" | "hr
   return v.hrana ? "hrana-i-pice" : KATEGORIJA_IKONE[ikonaVaucera(v.opis, v.vrsta)];
 }
 
-/** Naselja iz mesta predaje, bez adrese i bez ponavljanja. */
+/** Naselja iz mesta predaje, bez adrese i bez ponavljanja; zarez u zagradi („Grab (Bijelo Polje, Crna Gora)”) je deo naziva. */
 export function mestaVaucera(v: Pick<VaucerZaFilter, "mestaPrikaz">): string[] {
-  return [...new Set(v.mestaPrikaz.map((m) => m.split(",")[0].trim()).filter(Boolean))];
+  return [...new Set(v.mestaPrikaz.map((m) => m.split(/,(?![^(]*\))/)[0].trim()).filter(Boolean))];
 }
 
 export type FilterVaucera = {
   pretraga: string;
   kategorije: string[];
   mesta: string[];
+  /** Bar jedno mesto predaje u toj državi; `null` = sve. */
+  drzava: Drzava | null;
   od: string;
   do: string;
   sort: string;
@@ -71,7 +74,7 @@ export type FilterVaucera = {
 };
 
 export function imaFiltera(f: FilterVaucera): boolean {
-  return !!(f.pretraga.trim() || f.kategorije.length || f.mesta.length || f.od || f.do || f.radijus);
+  return !!(f.pretraga.trim() || f.kategorije.length || f.mesta.length || f.drzava || f.od || f.do || f.radijus);
 }
 
 /** Ulaz je poređan od najnovijeg (server); „Najnovije" ga ne dira, osim uz „Blizu mene". */
@@ -81,6 +84,7 @@ export function filtrirajVaucere<T extends VaucerZaFilter>(vauceri: T[], f: Filt
     if (q && ![v.opis, v.davalac, ...v.mestaPrikaz].some((s) => s.toLocaleLowerCase("sr-Latn-RS").includes(q))) return false;
     if (f.kategorije.length > 0 && !f.kategorije.includes(kategorijaVaucera(v))) return false;
     if (f.mesta.length > 0 && !mestaVaucera(v).some((m) => mestoUIzboru(m, f.mesta))) return false;
+    if (f.drzava && !mestaVaucera(v).some((m) => drzavaMesta(m) === f.drzava)) return false;
     if (f.od && v.poen < Number(f.od)) return false;
     if (f.do && v.poen > Number(f.do)) return false;
     return !f.radijus || (v.km !== null && v.km <= f.radijus);

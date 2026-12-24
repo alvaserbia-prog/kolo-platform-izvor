@@ -404,8 +404,8 @@ export default function PijacaKlijent({
   }, [router]);
 
   const filterVaucera = useMemo(
-    () => ({ pretraga: pretraga ?? "", kategorije: selektovaneKat, mesta: lokacijeIzabrane, od: minCena, do: maxCena, sort, radijus }),
-    [pretraga, selektovaneKat, lokacijeIzabrane, minCena, maxCena, sort, radijus],
+    () => ({ pretraga: pretraga ?? "", kategorije: selektovaneKat, mesta: lokacijeIzabrane, drzava, od: minCena, do: maxCena, sort, radijus }),
+    [pretraga, selektovaneKat, lokacijeIzabrane, drzava, minCena, maxCena, sort, radijus],
   );
 
   // Pretraga je već pitala server, pa prazan spisak znači da takvog oglasa nema.
@@ -413,7 +413,7 @@ export default function PijacaKlijent({
   const nazivSorta = (s: string) => t(s === "novo" && radijus ? "sort_blizu" : `sort_${s}`);
 
   const brojAktivnihFiltera =
-    (!jeVauceri && samoDomace ? 1 : 0) + (!jeVauceri && drzava ? 1 : 0) + (radijus ? 1 : 0) + (lokacijeIzabrane.length > 0 ? 1 : 0) + (minCena || maxCena ? 1 : 0) + (sort !== "novo" ? 1 : 0);
+    (!jeVauceri && samoDomace ? 1 : 0) + (drzava ? 1 : 0) + (radijus ? 1 : 0) + (lokacijeIzabrane.length > 0 ? 1 : 0) + (minCena || maxCena ? 1 : 0) + (sort !== "novo" ? 1 : 0);
 
   return (
     <div className="space-y-5 pb-24 md:pb-0">
@@ -542,35 +542,33 @@ export default function PijacaKlijent({
                 {t("samo_domace")}
               </Filter>
             )}
-            {/* Država — jedan izbor. Vaučeri su zasad samo u Srbiji, pa ga na tom tabu nema. */}
-            {!jeVauceri && (
-              <div className="relative">
-                <button
-                  type="button"
-                  onClick={() => setShowDrzava((v) => !v)}
-                  aria-expanded={showDrzava}
-                  className={klaseFiltera(!!drzava)}
-                >
-                  {drzava ? nazivUFilteru(drzava) : t("drzava_sve")}
-                </button>
-                {showDrzava && (
-                  <div className="absolute z-20 left-0 mt-1 min-w-[12rem] bg-kolo-surface rounded-kontrola border border-kolo-border shadow-lg p-1">
-                    {([null, ...DRZAVE_U_FILTERU] as const).map((d) => (
-                      <button
-                        key={d ?? "sve"}
-                        type="button"
-                        onClick={() => { setDrzava(d ?? ""); setShowDrzava(false); }}
-                        className={`block w-full min-h-10 text-left px-3 py-1.5 rounded-kontrola text-sm transition-colors ${
-                          drzava === d ? "bg-kolo-green-100 text-kolo-green-900 font-medium" : "text-kolo-text hover:bg-kolo-bg"
-                        }`}
-                      >
-                        {d ? nazivUFilteru(d) : t("drzava_sve")}
-                      </button>
-                    ))}
-                  </div>
-                )}
-              </div>
-            )}
+            {/* Država — jedan izbor, na sve tri kartice. */}
+            <div className="relative">
+              <button
+                type="button"
+                onClick={() => setShowDrzava((v) => !v)}
+                aria-expanded={showDrzava}
+                className={klaseFiltera(!!drzava)}
+              >
+                {drzava ? nazivUFilteru(drzava) : t("drzava_sve")}
+              </button>
+              {showDrzava && (
+                <div className="absolute z-20 left-0 mt-1 min-w-[12rem] bg-kolo-surface rounded-kontrola border border-kolo-border shadow-lg p-1">
+                  {([null, ...DRZAVE_U_FILTERU] as const).map((d) => (
+                    <button
+                      key={d ?? "sve"}
+                      type="button"
+                      onClick={() => { setDrzava(d ?? ""); setShowDrzava(false); }}
+                      className={`block w-full min-h-10 text-left px-3 py-1.5 rounded-kontrola text-sm transition-colors ${
+                        drzava === d ? "bg-kolo-green-100 text-kolo-green-900 font-medium" : "text-kolo-text hover:bg-kolo-bg"
+                      }`}
+                    >
+                      {d ? nazivUFilteru(d) : t("drzava_sve")}
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
 
             {/* Lokacija — dropdown sa multi-select listom lokacija iz oglasa.
                 Podrazumevano „Sve lokacije" (prazan izbor = bez filtriranja). */}
@@ -832,7 +830,7 @@ export default function PijacaKlijent({
 const kljucUpita = (parametri: Record<string, string>) => new URLSearchParams(parametri).toString().toLowerCase();
 
 /** U filteru države BiH piše „RS/BiH” (odluka vlasnika 22.12.2026) i obuhvata celu BiH. */
-const nazivUFilteru = (d: (typeof DRZAVE_U_FILTERU)[number]) => (d === "RS" ? NAZIV_DRZAVE.RS : `RS/${OZNAKE[d]}`);
+const nazivUFilteru = (d: (typeof DRZAVE_U_FILTERU)[number]) => (d === "BA" ? `RS/${OZNAKE.BA}` : NAZIV_DRZAVE[d]);
 
 /** „Novi Sad, Liman” → „Novi Sad”; zarez unutar zagrade („Grab (Bijelo Polje, Crna Gora)”) ostaje. */
 const bezDodatka = (mesto: string) => mesto.replace(/,(?![^(]*\)).*$/, "").trim();

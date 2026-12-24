@@ -15,7 +15,7 @@ import { KATEGORIJE, kategorijaEmoji, kategorijaKljuc } from "@/lib/kategorije";
 import { MAX_CENA_TEKST, parsirajCenu, type CenaParseRezultat, type CenaTip } from "@/lib/cena-oglas";
 import { jeBeogradBezOpstine, razresiMesto } from "@/lib/naselje";
 import { IZNOS, oglasIspunjavaMinimum } from "@/lib/doprinos-pravila";
-import { KATEGORIJA_HRANE, MIN_OGLASA_DOMACE_HRANE } from "@/lib/domaca-hrana-pravila";
+import { KATEGORIJA_HRANE, MIN_OGLASA_DOMACE_HRANE, smeOznakaDomaceHrane } from "@/lib/domaca-hrana-pravila";
 import {
   MAX_SLIKA,
   MAX_UKUPNO,
@@ -313,8 +313,8 @@ export default function NoviOglasForma({
     }
   }
 
-  /** Kućica stoji dok kategorija nije izabrana ili je hrana; čekiranje bira kategoriju hrane. */
-  const prikaziDomacuHranu = smeDomacaHrana && !jePotraznja && (!category || category === KATEGORIJA_HRANE);
+  /** Kućica se pojavljuje tek kad je izabrana kategorija hrane (odluka vlasnika 24.12.2026). */
+  const prikaziDomacuHranu = smeDomacaHrana && smeOznakaDomaceHrane({ tip, category });
 
   const mestoTekst = location.trim();
   // Mesto se šalje u kanonskom obliku iz šifarnika — isto ga razrešava i server.
@@ -748,10 +748,7 @@ export default function NoviOglasForma({
           {prikaziDomacuHranu && (
             <KucicaDomacaHrana
               oznaceno={domacaHrana}
-              onOznaci={(v) => {
-                setDomacaHrana(v);
-                if (v) { setCategory(KATEGORIJA_HRANE); ocisti("kategorija"); }
-              }}
+              onOznaci={setDomacaHrana}
               saDoprinosom={ponudiDomacuHranu}
             />
           )}
