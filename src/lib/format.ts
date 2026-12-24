@@ -27,9 +27,9 @@ const TAG: Record<string, string> = {
   ru: "ru-RU",
   hr: "hr-HR",
   hu: "hu-HU",
-  bs: "bs-Latn-BA",
+  // Chrome nema podatke za bosanski i makedonski (vidi `intl-dopuna.ts`).
+  bs: ZAMENSKI_JEZIK.bs,
   sk: "sk-SK",
-  // Chrome ne poznaje makedonski (vidi `intl-dopuna.ts`), pa bi datum bio ispisan američki.
   mk: ZAMENSKI_JEZIK.mk,
   de: "de-DE",
   it: "it-IT",
