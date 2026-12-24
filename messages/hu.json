@@ -1336,7 +1336,7 @@
     "otvoriDokument": "Dokumentum megnyitása →",
     "uslovi": {
       "naslov": "A KOLO platform felhasználási feltételei",
-      "ver": "5.4.2"
+      "ver": "5.4.4"
     },
     "privatnost": {
       "naslov": "A KOLO platform adatvédelmi szabályzata",
@@ -1364,7 +1364,7 @@
     },
     "pravilnik": {
       "naslov": "KOLO rendszer szabályzatai",
-      "ver": "5.4.3",
+      "ver": "5.4.4",
       "sviPravilnici": "← Összes szabályzat",
       "pravilnici": "Szabályzatok"
     },
@@ -1385,7 +1385,7 @@
       "odluke": "Az Alapítvány határozatai"
     },
     "meta_uslovi_title": "Felhasználási feltételek · KOLO",
-    "meta_uslovi_desc": "A KOLO platform felhasználási feltételei, 5.4.2-os verzió",
+    "meta_uslovi_desc": "A KOLO platform felhasználási feltételei, 5.4.4-os verzió",
     "meta_privatnost_title": "Adatvédelmi szabályzat · KOLO",
     "meta_privatnost_desc": "A KOLO platform adatvédelmi szabályzata, 5.4.3-os verzió",
     "meta_statut_title": "A KOLO Alapítvány alapszabálya · KOLO",
@@ -1399,7 +1399,7 @@
     "meta_whitepaper_title": "Whitepaper · KOLO",
     "meta_whitepaper_desc": "KOLO Whitepaper, 5.4.2-os verzió",
     "meta_pravilnik_title": "Szabályzatok · KOLO",
-    "meta_pravilnik_desc": "A KOLO rendszer szabályzatainak indexe, 5.4.3-os verzió",
+    "meta_pravilnik_desc": "A KOLO rendszer szabályzatainak indexe, 5.4.4-os verzió",
     "rb": {
       "kolo-sistem": {
         "naziv": "Szabályzat a KOLO rendszerről",
@@ -4484,7 +4484,7 @@
       },
       "PREVODI": {
         "naziv": "Fordítások",
-        "poslovi": "a weboldal és az aktusok fordítása angol, orosz, horvát, magyar, bosnyák és szlovák nyelvre",
+        "poslovi": "a weboldal fordítása más nyelvekre és az aktusok fordítása angol nyelvre",
         "znanje": "kiváló nyelvtudás; aktusok esetében jogi szövegekkel kapcsolatos tapasztalat"
       },
       "KORISNICKA_PODRSKA": {

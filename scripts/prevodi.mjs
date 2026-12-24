@@ -13,7 +13,7 @@
  * Uz to bi polovičan bump (sr na novoj šifri, prevod na staroj) značio da
  * `ucitajPravniDokument` TIHO servira srpski tekst engleskom čitaocu — kvar koji
  * se već desio (hr i hu do 4.1.0). Branu nosi `pravni-dokumenti.test.ts`, koji
- * `fs.access`-om traži da svaki akt fizički postoji na svih pet jezika; to je
+ * `fs.access`-om traži da svaki akt fizički postoji na srpskom i engleskom; to je
  * apsolutna provera i jača je od diferencijalnog duga.
  *
  * Ova skripta je brana tog pravila. Bez nje se razlaz ne vidi: paritet KLJUČEVA
@@ -47,7 +47,7 @@ import { dirname, join } from "node:path";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const IZVOR = "sr";
-const CILJEVI = ["en", "ru", "hr", "hu", "bs", "sk", "mk", "de", "it", "es", "fr"];
+const CILJEVI = ["en", "ru", "hr", "hu", "bs", "sk", "mk", "de", "it", "es", "fr", "el"];
 // Namespace koji se NE prevodi (vidi `check-i18n-parity.mjs` i `src/i18n/request.ts`).
 // Ne ulazi u dug — inače bi svaka izmena admin panela tražila prevod koji po
 // pravilu ne sme da postoji, pa bi objava stajala na poslu koji se ne radi.

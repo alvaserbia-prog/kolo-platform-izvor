@@ -462,9 +462,9 @@ If any provision of these Terms is found to be void or unenforceable, the remain
 
 ### Article 46 — Language
 
-(1) These Terms are drawn up in the Serbian language, which is authoritative. Translations into English, Russian, Croatian, Hungarian, Bosnian, and Slovak are available on the Platform for ease of understanding. In the event of any discrepancy between a translation and the Serbian text, the Serbian text prevails.
+(1) These Terms are drawn up in the Serbian language, which is authoritative. A translation into English is available on the Platform for ease of understanding. In the event of any discrepancy between the translation and the Serbian text, the Serbian text prevails.
 
-(2) The same applies to the other acts of the KOLO system: the Serbian text is the only authoritative one, and translations are informative in character.
+(2) The same applies to the other acts of the KOLO system: the Serbian text is the only authoritative one, and the translation into English is informative in character.
 
 ### Article 47 — Entry into force
 

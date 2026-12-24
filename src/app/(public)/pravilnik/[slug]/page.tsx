@@ -250,8 +250,9 @@ const PRAVILNICI: Record<string, { fajl: string; verzija: string }> = {
   // 5.2.5 — Glava VIII: Tim Kola, sektori, volontiranje po ugovoru o volontiranju,
   // bez POEN-a po samom volontiranju (čl. 26–31, prilozi 1 i 2).
     // 5.3.8 — Prilog 1: među prevodima i bosanski i slovački (odluka vlasnika 22.12.2026).
-    fajl: "operativni_5_4_2.md",
-    verzija: "5.4.2",
+    // 5.4.4 — Prilog 1: sajt se prevodi na druge jezike, a akti samo na engleski (23.12.2026).
+    fajl: "operativni_5_4_4.md",
+    verzija: "5.4.4",
   },
   // 4.4.5 — osnov gornje granice (čl. 5): utrošena sopstvena sredstva i vreme, uz
   // aritmetički razlog zašto taj rad operativni kanal ne može da evidentira (limit

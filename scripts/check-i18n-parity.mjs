@@ -15,7 +15,7 @@ const IZVOR = "sr";
 // Namespace "admin" u ru.json OSTAJE srpski po odluci vlasnika; to ne remeti
 // paritet jer se porede KLJUČEVI, ne vrednosti. NE dodavati izuzetke ovde —
 // time bi se izgubila zaštita nad ostalim namespace-ovima.
-const CILJEVI = ["en", "ru", "hr", "hu", "bs", "sk", "mk", "de", "it", "es", "fr"];
+const CILJEVI = ["en", "ru", "hr", "hu", "bs", "sk", "mk", "de", "it", "es", "fr", "el"];
 
 function leafKeys(obj, prefix = "") {
   let keys = [];
@@ -92,6 +92,14 @@ const ISTO_KAO_EN_PO_JEZIKU = {
     "pravilnikPrihvati.verzija_label",
     "vauceri.potvrda_davalac",
     "timKola.odsek.MEDIJACIJA.naziv",
+  ]),
+  // „Email“, „Cookies“ i „POEN“ (na grčkom latinicom i bez množine, odluka vlasnika 24.12.2026).
+  el: new Set([
+    "login.email",
+    "zaboravljenaLozinka.email",
+    "registracija.email",
+    "javneKomponente.footer_link_kolacici",
+    "landing.sta_2_istakni",
   ]),
   // „Home“, „OK“, „Email“, „Password“, „Nickname“, „Zoom“, „Software“, „Partnership“, „Sponsor“, „Media“ i „POEN“.
   it: new Set([

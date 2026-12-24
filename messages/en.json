@@ -1336,7 +1336,7 @@
     "otvoriDokument": "Open document →",
     "uslovi": {
       "naslov": "Terms of Use of the KOLO Platform",
-      "ver": "5.4.2"
+      "ver": "5.4.4"
     },
     "privatnost": {
       "naslov": "Privacy Policy of the KOLO Platform",
@@ -1364,7 +1364,7 @@
     },
     "pravilnik": {
       "naslov": "KOLO System Rulebooks",
-      "ver": "5.4.3",
+      "ver": "5.4.4",
       "sviPravilnici": "← All rulebooks",
       "pravilnici": "Rulebooks"
     },
@@ -1385,7 +1385,7 @@
       "odluke": "Foundation decisions"
     },
     "meta_uslovi_title": "Terms of Use · KOLO",
-    "meta_uslovi_desc": "Terms of Use of the KOLO Platform, version 5.4.2",
+    "meta_uslovi_desc": "Terms of Use of the KOLO Platform, version 5.4.4",
     "meta_privatnost_title": "Privacy Policy · KOLO",
     "meta_privatnost_desc": "Privacy Policy of the KOLO Platform, version 5.4.3",
     "meta_statut_title": "Statute of the KOLO Foundation · KOLO",
@@ -1399,7 +1399,7 @@
     "meta_whitepaper_title": "Whitepaper · KOLO",
     "meta_whitepaper_desc": "KOLO Whitepaper, version 5.4.2",
     "meta_pravilnik_title": "Acts · KOLO",
-    "meta_pravilnik_desc": "Index of KOLO system rulebooks, version 5.4.3",
+    "meta_pravilnik_desc": "Index of KOLO system rulebooks, version 5.4.4",
     "rb": {
       "kolo-sistem": {
         "naziv": "Rulebook on the KOLO System",
@@ -4484,7 +4484,7 @@
       },
       "PREVODI": {
         "naziv": "Translations",
-        "poslovi": "translation of the website and the acts into English, Russian, Croatian, Hungarian, Bosnian and Slovak",
+        "poslovi": "translation of the website into other languages and of the acts into English",
         "znanje": "excellent command of the language; for the acts, experience with legal texts"
       },
       "KORISNICKA_PODRSKA": {

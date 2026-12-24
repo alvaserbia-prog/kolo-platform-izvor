@@ -9,7 +9,7 @@
  */
 
 /** Isti spisak kao `src/i18n/routing.ts` — kad se tamo doda jezik, dodati i ovde. */
-export type EkranJezik = "sr" | "sr-Cyrl" | "en" | "ru" | "hr" | "hu" | "bs" | "sk" | "mk" | "de" | "it" | "es" | "fr";
+export type EkranJezik = "sr" | "sr-Cyrl" | "en" | "ru" | "hr" | "hu" | "bs" | "sk" | "mk" | "de" | "it" | "es" | "fr" | "el";
 
 export type EkranTekst = {
   oznaka: string;
@@ -136,6 +136,14 @@ export const PAD_SISTEMA: Skup = {
     dugme: "Réessayer",
     pocetna: "À l’accueil",
   },
+  el: {
+    oznaka: "Σφάλμα",
+    naslov: "Κάτι δεν πάει καλά",
+    telo: "Παρουσιάστηκε σφάλμα και αυτό το μέρος δεν είναι διαθέσιμο προς το παρόν.",
+    dopuna: "Δες ξανά λίγο αργότερα. Οι εγγραφές σου είναι ασφαλείς.",
+    dugme: "Δοκίμασε ξανά",
+    pocetna: "Στην αρχική",
+  },
 };
 
 /**
@@ -250,6 +258,14 @@ export const ODRZAVANJE: Skup = {
     dugme: "",
     pocetna: "À l’accueil",
   },
+  el: {
+    oznaka: "Εργασίες σε εξέλιξη",
+    naslov: "Γίνονται εργασίες στο σύστημα",
+    telo: "Αυτή τη στιγμή εφαρμόζουμε και βελτιώνουμε το σύστημα KOLO, γι’ αυτό η πλατφόρμα δεν είναι διαθέσιμη για λίγο.",
+    dopuna: "Δες ξανά λίγο αργότερα. Οι εγγραφές σου είναι ασφαλείς.",
+    dugme: "",
+    pocetna: "Στην αρχική",
+  },
 };
 
 /** 404 — stranica ne postoji. Nije pad sistema, pa i poruka mora da bude druga. */
@@ -358,9 +374,17 @@ export const NEMA_STRANICE: Skup = {
     dugme: "",
     pocetna: "À l’accueil",
   },
+  el: {
+    oznaka: "Σφάλμα 404",
+    naslov: "Αυτή η σελίδα δεν υπάρχει",
+    telo: "Η διεύθυνση ίσως έχει αλλάξει.",
+    dopuna: "Το σύστημα λειτουργεί κανονικά. Γύρισε στην αρχική και συνέχισε από εκεί.",
+    dugme: "",
+    pocetna: "Στην αρχική",
+  },
 };
 
-export const JEZICI: EkranJezik[] = ["sr", "sr-Cyrl", "en", "ru", "hr", "hu", "bs", "sk", "mk", "de", "it", "es", "fr"];
+export const JEZICI: EkranJezik[] = ["sr", "sr-Cyrl", "en", "ru", "hr", "hu", "bs", "sk", "mk", "de", "it", "es", "fr", "el"];
 
 export function normalizujJezik(vrednost: string | undefined | null): EkranJezik {
   return JEZICI.includes(vrednost as EkranJezik) ? (vrednost as EkranJezik) : "sr";
@@ -387,6 +411,7 @@ export function htmlLang(jezik: EkranJezik): string {
   if (jezik === "bs") return "bs";
   if (jezik === "sk") return "sk";
   if (jezik === "mk") return "mk";
+  if (jezik === "el") return "el";
   if (jezik === "de") return "de";
   if (jezik === "it") return "it";
   if (jezik === "es") return "es";

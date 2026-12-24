@@ -43,6 +43,14 @@ const interCirilica = Inter({
   preload: false,
 });
 
+// Grčki se učitava lenjo, po istom pravilu kao ćirilica: samo kad je locale "el".
+const interGrcki = Inter({
+  variable: "--font-inter",
+  subsets: ["latin", "latin-ext", "greek"],
+  display: "swap",
+  preload: false,
+});
+
 // Mono nije above-the-fold LCP tekst — ne preload-uje se da ne troši kritičnu putanju.
 // Serif samo za citate (pesma na naslovnoj, „O nama", „O sistemu"). Ranije je
 // stajao `Georgia` upisan u stil, koji na Linuxu i Androidu pada na Times.
@@ -52,6 +60,14 @@ const sourceSerif = Source_Serif_4({
   subsets: ["latin", "latin-ext", "cyrillic"],
   style: ["normal", "italic"],
   display: "swap",
+});
+
+const sourceSerifGrcki = Source_Serif_4({
+  variable: "--font-source-serif",
+  subsets: ["latin", "latin-ext", "greek"],
+  style: ["normal", "italic"],
+  display: "swap",
+  preload: false,
 });
 
 const jetbrainsMono = JetBrains_Mono({
@@ -178,10 +194,12 @@ export default async function RootLayout({
   // svi ostali podrazumevani latinički Inter. Obuhvata i "ru" i "mk" — bez toga bi ruski
   // tekst pao na sistemski fallback font (osnovni Inter nema ćirilične glifove).
   const CIRILICNI_LOCALE = new Set(["sr-Cyrl", "ru", "mk"]);
-  const fontInter = CIRILICNI_LOCALE.has(locale) ? interCirilica : inter;
+  const fontInter =
+    locale === "el" ? interGrcki : CIRILICNI_LOCALE.has(locale) ? interCirilica : inter;
+  const fontSerif = locale === "el" ? sourceSerifGrcki : sourceSerif;
 
   return (
-    <html lang={locale} className={`${fontInter.variable} ${jetbrainsMono.variable} ${sourceSerif.variable} h-full`}>
+    <html lang={locale} className={`${fontInter.variable} ${jetbrainsMono.variable} ${fontSerif.variable} h-full`}>
       <body className="h-full antialiased">
         <Script
           id="organization-jsonld"

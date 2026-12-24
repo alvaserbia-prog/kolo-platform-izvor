@@ -1336,7 +1336,7 @@
     "otvoriDokument": "Отвори го документот →",
     "uslovi": {
       "naslov": "Услови за користење на платформата KOLO",
-      "ver": "5.4.2"
+      "ver": "5.4.4"
     },
     "privatnost": {
       "naslov": "Политика за приватност на платформата KOLO",
@@ -1364,7 +1364,7 @@
     },
     "pravilnik": {
       "naslov": "Правилници на системот KOLO",
-      "ver": "5.4.3",
+      "ver": "5.4.4",
       "sviPravilnici": "← Сите правилници",
       "pravilnici": "Правилници"
     },
@@ -1385,7 +1385,7 @@
       "odluke": "Одлуки на Фондацијата"
     },
     "meta_uslovi_title": "Услови за користење · KOLO",
-    "meta_uslovi_desc": "Услови за користење на платформата KOLO, верзија 5.4.2",
+    "meta_uslovi_desc": "Услови за користење на платформата KOLO, верзија 5.4.4",
     "meta_privatnost_title": "Политика за приватност · KOLO",
     "meta_privatnost_desc": "Политика за приватност на платформата KOLO, верзија 5.4.3",
     "meta_statut_title": "Статут на KOLO Фондацијата · KOLO",
@@ -1399,7 +1399,7 @@
     "meta_whitepaper_title": "Whitepaper · KOLO",
     "meta_whitepaper_desc": "KOLO Whitepaper, верзија 5.4.2",
     "meta_pravilnik_title": "Акти · KOLO",
-    "meta_pravilnik_desc": "Индекс на правилниците на системот KOLO, верзија 5.4.3",
+    "meta_pravilnik_desc": "Индекс на правилниците на системот KOLO, верзија 5.4.4",
     "rb": {
       "kolo-sistem": {
         "naziv": "Правилник за системот KOLO",
@@ -4484,7 +4484,7 @@
       },
       "PREVODI": {
         "naziv": "Преводи",
-        "poslovi": "превод на страницата и на актите на англиски, руски, хрватски, унгарски, босански и словачки јазик",
+        "poslovi": "превод на страницата на други јазици и на актите на англиски јазик",
         "znanje": "одлично познавање на јазикот; за актите, искуство со правен текст"
       },
       "KORISNICKA_PODRSKA": {

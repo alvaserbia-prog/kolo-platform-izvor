@@ -1336,7 +1336,7 @@
     "otvoriDokument": "Abrir documento →",
     "uslovi": {
       "naslov": "Términos de uso de la plataforma KOLO",
-      "ver": "5.4.2"
+      "ver": "5.4.4"
     },
     "privatnost": {
       "naslov": "Política de privacidad de la plataforma KOLO",
@@ -1364,7 +1364,7 @@
     },
     "pravilnik": {
       "naslov": "Reglamentos del sistema KOLO",
-      "ver": "5.4.3",
+      "ver": "5.4.4",
       "sviPravilnici": "← Todos los reglamentos",
       "pravilnici": "Reglamentos"
     },
@@ -1385,7 +1385,7 @@
       "odluke": "Decisiones de la Fundación"
     },
     "meta_uslovi_title": "Términos de uso · KOLO",
-    "meta_uslovi_desc": "Términos de uso de la plataforma KOLO, versión 5.4.2",
+    "meta_uslovi_desc": "Términos de uso de la plataforma KOLO, versión 5.4.4",
     "meta_privatnost_title": "Política de privacidad · KOLO",
     "meta_privatnost_desc": "Política de privacidad de la plataforma KOLO, versión 5.4.3",
     "meta_statut_title": "Estatutos de la Fundación KOLO · KOLO",
@@ -1399,7 +1399,7 @@
     "meta_whitepaper_title": "Whitepaper · KOLO",
     "meta_whitepaper_desc": "Whitepaper de KOLO, versión 5.4.2",
     "meta_pravilnik_title": "Documentos · KOLO",
-    "meta_pravilnik_desc": "Índice de reglamentos del sistema KOLO, versión 5.4.3",
+    "meta_pravilnik_desc": "Índice de reglamentos del sistema KOLO, versión 5.4.4",
     "rb": {
       "kolo-sistem": {
         "naziv": "Reglamento del sistema KOLO",
@@ -4484,7 +4484,7 @@
       },
       "PREVODI": {
         "naziv": "Traducciones",
-        "poslovi": "traducción del sitio web y de los documentos al inglés, ruso, croata, húngaro, bosnio y eslovaco",
+        "poslovi": "traducción del sitio web a otros idiomas y de los documentos al inglés",
         "znanje": "excelente conocimiento del idioma; para los documentos, experiencia con textos jurídicos"
       },
       "KORISNICKA_PODRSKA": {

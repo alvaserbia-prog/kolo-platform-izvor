@@ -432,7 +432,7 @@ Markings for who may perform the work of a section (Article 28): U — any adult
 | --- | --- | --- | --- |
 | Development | programming; tests; code review | U | programming (TypeScript, Next.js, PostgreSQL) |
 | Design and texts | screen layout; plain texts; checking comprehensibility | U | design, editing or proofreading |
-| Translations | translation of the website and the acts into English, Russian, Croatian, Hungarian, Bosnian and Slovak | U | excellent command of the language; for the acts, experience with legal texts |
+| Translations | translation of the website into other languages and of the acts into English | U | excellent command of the language; for the acts, experience with legal texts |
 | User support | answering questions; assistance with publishing listings and re-registering POEN; instructions | K | work with people or customer service; knowledge of the platform |
 | Order on the platform | identifying listings and content that breach the Terms of Use and notifying the Foundation, which decides | K | impartiality; knowledge of the Terms of Use |
 

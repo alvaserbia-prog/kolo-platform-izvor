@@ -54,6 +54,7 @@ export const OG_LOCALE: Record<string, string> = {
   it: "it_IT",
   es: "es_ES",
   fr: "fr_FR",
+  el: "el_GR",
 };
 
 /**

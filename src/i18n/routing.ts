@@ -19,27 +19,31 @@ export const routing = defineRouting({
   // parity skripta ne vidi — pokriva ga __tests__/faq-paritet.test.ts.
   //
   // 🇧🇦 BOSANSKI i 🇸🇰 SLOVAČKI dodati 21.12.2026 (odluka vlasnika): tekst sajta i
-  // česta pitanja prevedeni; akti do prevoda idu na srpskom, sa napomenom na jeziku
-  // čitaoca (src/lib/pravni-dokument.ts).
+  // česta pitanja prevedeni.
   //
-  // 🇲🇰 MAKEDONSKI dodat 23.12.2026 (odluka vlasnika): tekst sajta i česta pitanja; akti se NE
-  // prevode, pa idu na srpskom sa napomenom na makedonskom. Termini: docs/prevodi.md.
+  // 🇲🇰 MAKEDONSKI dodat 23.12.2026 (odluka vlasnika): tekst sajta i česta pitanja.
+  // Termini: docs/prevodi.md.
   //
   // 🇩🇪 NEMAČKI dodat 23.12.2026 (odluka vlasnika): tekst sajta i česta pitanja prevedeni,
-  // obraćanje je „du"; akti do prevoda idu na srpskom, sa napomenom na nemačkom.
+  // obraćanje je „du".
   //
-  // 🇮🇹 ITALIJANSKI dodat 23.12.2026 (odluka vlasnika): tekst sajta i česta pitanja; akti se NE
-  // prevode, pa idu na srpskom sa napomenom na italijanskom. Termini: docs/recnik-it.md.
+  // 🇮🇹 ITALIJANSKI dodat 23.12.2026 (odluka vlasnika): tekst sajta i česta pitanja.
+  // Termini: docs/recnik-it.md.
   //
-  // 🇪🇸 ŠPANSKI (Španija) dodat 23.12.2026 (odluka vlasnika): tekst sajta i česta pitanja; akti se
-  // ne prevode, pa čitalac dobija srpski original sa napomenom na španskom.
+  // 🔴 Akti postoje samo na srpskom i engleskom (odluka vlasnika 23.12.2026, stalno pravilo).
+  // Nov jezik se dodaje samo sajtu; koji akt čitalac vidi određuje src/lib/pravni-dokument.ts.
   //
-  // 🇫🇷 FRANCUSKI dodat 23.12.2026 (odluka vlasnika): tekst sajta i česta pitanja, obraćanje je „tu";
-  // akti se NE prevode, pa idu na srpskom sa napomenom na francuskom. Termini: docs/recnik-fr.md.
+  // 🇪🇸 ŠPANSKI (Španija) dodat 23.12.2026 (odluka vlasnika): tekst sajta i česta pitanja.
+  //
+  // 🇫🇷 FRANCUSKI dodat 23.12.2026 (odluka vlasnika): tekst sajta i česta pitanja, obraćanje je „tu".
+  // Termini: docs/recnik-fr.md.
+  //
+  // 🇬🇷 GRČKI dodat 24.12.2026 (odluka vlasnika): tekst sajta i česta pitanja. KOLO, POEN i
+  // ZRNO ostaju latinicom. Termini: docs/recnik-el.md.
   //
   // 🇷🇺 RUSKI je aktivan i izložen u prekidaču jezika (od 2026-08-05).
   // Prevod: messages/ru.json — vidi docs/i18n-ruski-plan.md.
-  locales: ["sr", "sr-Cyrl", "en", "ru", "hr", "hu", "bs", "sk", "mk", "de", "it", "es", "fr"],
+  locales: ["sr", "sr-Cyrl", "en", "ru", "hr", "hu", "bs", "sk", "mk", "de", "it", "es", "fr", "el"],
   defaultLocale: "sr",
   localePrefix: "never",
 });

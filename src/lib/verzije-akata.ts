@@ -20,8 +20,8 @@
  * dan davanja pristanka.
  *
  * 🔴 Pri svakom bumpu Uslova ili Politike menja se i ovo. Zaključano testom
- * `pristanak-izvor.test.ts`, koji traži da fajl sa ovim imenom postoji na svih pet
- * jezika i da se broj verzije poklapa sa imenom fajla.
+ * `pristanak-izvor.test.ts`, koji traži da fajl sa ovim imenom postoji na srpskom
+ * i engleskom i da se broj verzije poklapa sa imenom fajla.
  */
 
 export type Akt = {
@@ -92,8 +92,9 @@ export const AKT_USLOVI: Akt = {
   // 5.3.8 — čl. 46 st. 1: spisak prevoda dopunjen bosanskim i slovačkim (odluka vlasnika 22.12.2026).
   // 5.4.2 — čl. 20: domaća hrana i DOMAĆE bez prijave gazdinstva; čl. 19, 22 i 32: bez posebnih
   // pravila za alkoholno piće i bez isključenja zbog lažne prijave gazdinstva (23.12.2026).
-  verzija: "5.4.2",
-  fajl: "uslovi_koriscenja_5_4_2.md",
+  // 5.4.4 — čl. 46: akti se prevode samo na engleski (odluka vlasnika 23.12.2026).
+  verzija: "5.4.4",
+  fajl: "uslovi_koriscenja_5_4_4.md",
 };
 
 export const AKT_POLITIKA: Akt = {

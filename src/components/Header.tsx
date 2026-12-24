@@ -19,6 +19,8 @@ import { profilHref } from "@/lib/profil-link";
 export default function Header({ onMenuOpen }: { onMenuOpen?: () => void }) {
   const { data: session } = useSession();
   const t = useTranslations("header");
+  // „Μενού" je šire od „Meni": bez užeg dugmeta profil na telefonu izlazi iz zaglavlja.
+  const uskoDugme = useLocale() === "el";
   const { data: me } = useMe();
   const nemaPoena = (me?.balance ?? 0) === 0;
 
@@ -46,14 +48,14 @@ export default function Header({ onMenuOpen }: { onMenuOpen?: () => void }) {
                 njega je `xs`, pa KOLO nije krupnije od „Meni" (dogovor specijalista). */}
             <button
               onClick={onMenuOpen}
-              className="flex h-[42px] items-center gap-2 rounded-full bg-white/12 pl-3 pr-4 text-white hover:bg-white/20 transition-colors"
+              className={`flex h-[42px] items-center rounded-full bg-white/12 text-white hover:bg-white/20 transition-colors ${uskoDugme ? "gap-1.5 pl-2 pr-2.5" : "gap-2 pl-3 pr-4"}`}
             >
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <line x1="3" y1="6" x2="21" y2="6" />
                 <line x1="3" y1="12" x2="21" y2="12" />
                 <line x1="3" y1="18" x2="21" y2="18" />
               </svg>
-              <span className="text-lg font-semibold">{t("aria_meni")}</span>
+              <span className={`${uskoDugme ? "text-base" : "text-lg"} font-semibold`}>{t("aria_meni")}</span>
             </button>
             <Link href="/pocetna" className="flex items-center">
               <Logo tema="tamna" velicina="xs" prioritet />

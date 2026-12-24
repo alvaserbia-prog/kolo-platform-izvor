@@ -1336,7 +1336,7 @@
     "otvoriDokument": "Dokument öffnen →",
     "uslovi": {
       "naslov": "Nutzungsbedingungen der KOLO-Plattform",
-      "ver": "5.4.2"
+      "ver": "5.4.4"
     },
     "privatnost": {
       "naslov": "Datenschutzerklärung der KOLO-Plattform",
@@ -1364,7 +1364,7 @@
     },
     "pravilnik": {
       "naslov": "Ordnungen des KOLO-Systems",
-      "ver": "5.4.3",
+      "ver": "5.4.4",
       "sviPravilnici": "← Alle Ordnungen",
       "pravilnici": "Ordnungen"
     },
@@ -1385,7 +1385,7 @@
       "odluke": "Entscheidungen der Stiftung"
     },
     "meta_uslovi_title": "Nutzungsbedingungen · KOLO",
-    "meta_uslovi_desc": "Nutzungsbedingungen der KOLO-Plattform, Version 5.4.2",
+    "meta_uslovi_desc": "Nutzungsbedingungen der KOLO-Plattform, Version 5.4.4",
     "meta_privatnost_title": "Datenschutzerklärung · KOLO",
     "meta_privatnost_desc": "Datenschutzerklärung der KOLO-Plattform, Version 5.4.3",
     "meta_statut_title": "Satzung der KOLO-Stiftung · KOLO",
@@ -1399,7 +1399,7 @@
     "meta_whitepaper_title": "Whitepaper · KOLO",
     "meta_whitepaper_desc": "KOLO Whitepaper, Version 5.4.2",
     "meta_pravilnik_title": "Akte · KOLO",
-    "meta_pravilnik_desc": "Index der Ordnungen des KOLO-Systems, Version 5.4.3",
+    "meta_pravilnik_desc": "Index der Ordnungen des KOLO-Systems, Version 5.4.4",
     "rb": {
       "kolo-sistem": {
         "naziv": "Ordnung über das KOLO-System",
@@ -4484,7 +4484,7 @@
       },
       "PREVODI": {
         "naziv": "Übersetzungen",
-        "poslovi": "Übersetzung der Seite und der Akte ins Englische, Russische, Kroatische, Ungarische, Bosnische und Slowakische",
+        "poslovi": "Übersetzung der Seite in andere Sprachen und der Akte ins Englische",
         "znanje": "hervorragende Sprachkenntnisse; für die Akte Erfahrung mit Rechtstexten"
       },
       "KORISNICKA_PODRSKA": {
