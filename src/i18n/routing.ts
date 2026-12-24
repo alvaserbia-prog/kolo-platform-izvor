@@ -22,6 +22,9 @@ export const routing = defineRouting({
   // česta pitanja prevedeni; akti do prevoda idu na srpskom, sa napomenom na jeziku
   // čitaoca (src/lib/pravni-dokument.ts).
   //
+  // 🇲🇰 MAKEDONSKI dodat 23.12.2026 (odluka vlasnika): tekst sajta i česta pitanja; akti se NE
+  // prevode, pa idu na srpskom sa napomenom na makedonskom. Termini: docs/prevodi.md.
+  //
   // 🇩🇪 NEMAČKI dodat 23.12.2026 (odluka vlasnika): tekst sajta i česta pitanja prevedeni,
   // obraćanje je „du"; akti do prevoda idu na srpskom, sa napomenom na nemačkom.
   //
@@ -36,7 +39,7 @@ export const routing = defineRouting({
   //
   // 🇷🇺 RUSKI je aktivan i izložen u prekidaču jezika (od 2026-08-05).
   // Prevod: messages/ru.json — vidi docs/i18n-ruski-plan.md.
-  locales: ["sr", "sr-Cyrl", "en", "ru", "hr", "hu", "bs", "sk", "de", "it", "es", "fr"],
+  locales: ["sr", "sr-Cyrl", "en", "ru", "hr", "hu", "bs", "sk", "mk", "de", "it", "es", "fr"],
   defaultLocale: "sr",
   localePrefix: "never",
 });

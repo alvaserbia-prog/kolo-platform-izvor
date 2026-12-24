@@ -9,7 +9,7 @@
  */
 
 /** Isti spisak kao `src/i18n/routing.ts` — kad se tamo doda jezik, dodati i ovde. */
-export type EkranJezik = "sr" | "sr-Cyrl" | "en" | "ru" | "hr" | "hu" | "bs" | "sk" | "de" | "it" | "es" | "fr";
+export type EkranJezik = "sr" | "sr-Cyrl" | "en" | "ru" | "hr" | "hu" | "bs" | "sk" | "mk" | "de" | "it" | "es" | "fr";
 
 export type EkranTekst = {
   oznaka: string;
@@ -95,6 +95,14 @@ export const PAD_SISTEMA: Skup = {
     dopuna: "Pozri sa sem znova o chvíľu. Tvoje záznamy sú v bezpečí.",
     dugme: "Skúsiť znova",
     pocetna: "Na úvodnú stránku",
+  },
+  mk: {
+    oznaka: "Грешка",
+    naslov: "Нешто не е во ред",
+    telo: "Дојде до грешка и овој дел моментално не е достапен.",
+    dopuna: "Погледни повторно малку подоцна. Твоите записи се безбедни.",
+    dugme: "Обиди се повторно",
+    pocetna: "На почетната",
   },
   de: {
     oznaka: "Fehler",
@@ -202,6 +210,14 @@ export const ODRZAVANJE: Skup = {
     dugme: "",
     pocetna: "Na úvodnú stránku",
   },
+  mk: {
+    oznaka: "Работите се во тек",
+    naslov: "Се работи на системот",
+    telo: "Моментално го воведуваме и подобруваме системот KOLO, па платформата накратко не е достапна.",
+    dopuna: "Погледни повторно малку подоцна. Твоите записи се безбедни.",
+    dugme: "",
+    pocetna: "На почетната",
+  },
   de: {
     oznaka: "Arbeiten laufen",
     naslov: "Am System wird gearbeitet",
@@ -302,6 +318,14 @@ export const NEMA_STRANICE: Skup = {
     dugme: "",
     pocetna: "Na úvodnú stránku",
   },
+  mk: {
+    oznaka: "Грешка 404",
+    naslov: "Оваа страница не постои",
+    telo: "Адресата можеби е променета.",
+    dopuna: "Системот работи нормално. Врати се на почетната и продолжи оттаму.",
+    dugme: "",
+    pocetna: "На почетната",
+  },
   de: {
     oznaka: "Fehler 404",
     naslov: "Diese Seite gibt es nicht",
@@ -336,7 +360,7 @@ export const NEMA_STRANICE: Skup = {
   },
 };
 
-export const JEZICI: EkranJezik[] = ["sr", "sr-Cyrl", "en", "ru", "hr", "hu", "bs", "sk", "de", "it", "es", "fr"];
+export const JEZICI: EkranJezik[] = ["sr", "sr-Cyrl", "en", "ru", "hr", "hu", "bs", "sk", "mk", "de", "it", "es", "fr"];
 
 export function normalizujJezik(vrednost: string | undefined | null): EkranJezik {
   return JEZICI.includes(vrednost as EkranJezik) ? (vrednost as EkranJezik) : "sr";
@@ -362,6 +386,7 @@ export function htmlLang(jezik: EkranJezik): string {
   if (jezik === "hu") return "hu";
   if (jezik === "bs") return "bs";
   if (jezik === "sk") return "sk";
+  if (jezik === "mk") return "mk";
   if (jezik === "de") return "de";
   if (jezik === "it") return "it";
   if (jezik === "es") return "es";

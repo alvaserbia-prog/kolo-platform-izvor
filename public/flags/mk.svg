@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 18">
+  <rect width="24" height="18" fill="#d20000"/>
+  <g fill="#ffe600">
+    <path d="M0 0H3.6L12 9Z"/>
+    <path d="M24 0H20.4L12 9Z"/>
+    <path d="M0 18H3.6L12 9Z"/>
+    <path d="M24 18H20.4L12 9Z"/>
+    <path d="M10.2 0H13.8L12 9Z"/>
+    <path d="M10.2 18H13.8L12 9Z"/>
+    <path d="M0 7.2V10.8L12 9Z"/>
+    <path d="M24 7.2V10.8L12 9Z"/>
+  </g>
+  <circle cx="12" cy="9" r="3.3" fill="#d20000"/>
+  <circle cx="12" cy="9" r="2.7" fill="#ffe600"/>
+</svg>

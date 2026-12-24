@@ -15,7 +15,7 @@ const IZVOR = "sr";
 // Namespace "admin" u ru.json OSTAJE srpski po odluci vlasnika; to ne remeti
 // paritet jer se porede KLJUČEVI, ne vrednosti. NE dodavati izuzetke ovde —
 // time bi se izgubila zaštita nad ostalim namespace-ovima.
-const CILJEVI = ["en", "ru", "hr", "hu", "bs", "sk", "de", "it", "es", "fr"];
+const CILJEVI = ["en", "ru", "hr", "hu", "bs", "sk", "mk", "de", "it", "es", "fr"];
 
 function leafKeys(obj, prefix = "") {
   let keys = [];

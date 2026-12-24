@@ -175,9 +175,9 @@ export default async function RootLayout({
   );
 
   // Ćirilični korisnici dobijaju Inter sa ćirilicom (lenjo, bez preload-a);
-  // svi ostali podrazumevani latinički Inter. Obuhvata i "ru" — bez toga bi ruski
+  // svi ostali podrazumevani latinički Inter. Obuhvata i "ru" i "mk" — bez toga bi ruski
   // tekst pao na sistemski fallback font (osnovni Inter nema ćirilične glifove).
-  const CIRILICNI_LOCALE = new Set(["sr-Cyrl", "ru"]);
+  const CIRILICNI_LOCALE = new Set(["sr-Cyrl", "ru", "mk"]);
   const fontInter = CIRILICNI_LOCALE.has(locale) ? interCirilica : inter;
 
   return (

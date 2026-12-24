@@ -1,3 +1,5 @@
+import { ZAMENSKI_JEZIK } from "./intl-dopuna";
+
 /**
  * Formatiranje datuma i brojeva po aktivnom jeziku.
  *
@@ -27,6 +29,8 @@ const TAG: Record<string, string> = {
   hu: "hu-HU",
   bs: "bs-Latn-BA",
   sk: "sk-SK",
+  // Chrome ne poznaje makedonski (vidi `intl-dopuna.ts`), pa bi datum bio ispisan američki.
+  mk: ZAMENSKI_JEZIK.mk,
   de: "de-DE",
   it: "it-IT",
   es: "es-ES",

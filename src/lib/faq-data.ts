@@ -668,6 +668,7 @@ import { FAQ_SEKCIJE_RU } from "./faq-data-ru";
 import { FAQ_SEKCIJE_HU } from "./faq-data-hu";
 import { FAQ_SEKCIJE_BS } from "./faq-data-bs";
 import { FAQ_SEKCIJE_SK } from "./faq-data-sk";
+import { FAQ_SEKCIJE_MK } from "./faq-data-mk";
 import { FAQ_SEKCIJE_DE } from "./faq-data-de";
 import { FAQ_SEKCIJE_IT } from "./faq-data-it";
 import { FAQ_SEKCIJE_ES } from "./faq-data-es";
@@ -688,6 +689,7 @@ const PO_JEZIKU: Record<string, FaqSekcija[]> = {
   hu: FAQ_SEKCIJE_HU,
   bs: FAQ_SEKCIJE_BS,
   sk: FAQ_SEKCIJE_SK,
+  mk: FAQ_SEKCIJE_MK,
   de: FAQ_SEKCIJE_DE,
   it: FAQ_SEKCIJE_IT,
   es: FAQ_SEKCIJE_ES,
