@@ -9,7 +9,7 @@ import { USLOV_RAZMENE } from "@/lib/razmena-brojac-pravila";
 import { IZBOR_STATUSA, statusUcesnika } from "@/lib/protokol/status";
 import { grubaStarost } from "@/lib/profil-aktivnost-pravila";
 import { koordinateZaMesto, udaljenostKm } from "@/lib/udaljenost";
-import type { KorisnikUSpisku } from "@/lib/korisnici-spisak-pravila";
+import { redPoPoseti, type KorisnikUSpisku } from "@/lib/korisnici-spisak-pravila";
 import NaslovStranice from "@/components/ui/NaslovStranice";
 import Stranica from "@/components/ui/Stranica";
 import ZakljucanModul from "@/components/ui/ZakljucanModul";
@@ -64,7 +64,9 @@ export default async function KorisniciPage() {
   const dodaj = (id: string | null, n: number) => id && razmene.set(id, (razmene.get(id) ?? 0) + n);
   for (const r of poslato) dodaj(r.fromWalletId, r._count._all);
   for (const r of primljeno) dodaj(r.toWalletId, r._count._all);
-  const poseta = new Map(posete.map((p) => [p.userId, p._max.createdAt]));
+  const uSpisku = new Set(korisnici.map((k) => k.id));
+  const poseta = new Map(posete.flatMap((p) => (p._max.createdAt && uSpisku.has(p.userId) ? [[p.userId, p._max.createdAt] as const] : [])));
+  const redPosete = redPoPoseti(poseta);
   const mojeMesto = koordinateZaMesto(ja?.location);
 
   const spisak: KorisnikUSpisku[] = korisnici.map((k) => {
@@ -84,6 +86,7 @@ export default async function KorisniciPage() {
       razmena: k.wallet ? (razmene.get(k.wallet.id) ?? 0) : 0,
       // Samo grubo vreme (Politika čl. 9 st. 2).
       vidjen: vidjen ? grubaStarost(vidjen) : null,
+      redPosete: redPosete.get(k.id) ?? null,
       imaOglas: k.listings.length > 0,
       createdAt: k.createdAt.toISOString(),
     };

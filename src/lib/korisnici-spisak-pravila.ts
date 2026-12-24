@@ -3,8 +3,9 @@
  * (odluka vlasnika 21.12.2026). Stranu vidi samo ko je u Kolu, a podatke bira server.
  *
  * 🔴 `mesto` je `null` i kad ga je korisnik na profilu sakrio, a `vidjen` nosi samo grubo
- * vreme (`grubaStarost`; Politika čl. 9 st. 2). Zato se po poseti ređa po stepenicama, pa
- * po POEN-ima: redosled ne sme da otkrije tačan trenutak.
+ * vreme (`grubaStarost`; Politika čl. 9 st. 2). „Nedavno aktivni“ se ređaju po stvarnom
+ * redosledu poslednje posete (odluka vlasnika 24.12.2026), ali server šalje samo redni broj
+ * (`redPosete`), nikad tačan trenutak.
  */
 import type { StatusUcesnika } from "./status-ucesnika-pravila";
 import type { GrubaStarost } from "./profil-aktivnost-pravila";
@@ -21,6 +22,8 @@ export type KorisnikUSpisku = {
   poen: number;
   razmena: number;
   vidjen: GrubaStarost | null;
+  /** Redni broj po poslednjoj poseti, 1 = poslednji viđen; `null` bez zabeležene posete. */
+  redPosete: number | null;
   imaOglas: boolean;
   createdAt: string;
 };
@@ -34,10 +37,9 @@ export function redosledIz(v: string): Redosled {
   return (REDOSLEDI as readonly string[]).includes(v) ? (v as Redosled) : PODRAZUMEVAN_REDOSLED;
 }
 
-const STEPENICE = ["danas", "juce", "dana", "nedelja", "meseci", "godina"] as const;
-
-function rangPosete(g: GrubaStarost | null): number {
-  return g ? STEPENICE.indexOf(g.jedinica) * 100 + g.n : Number.MAX_SAFE_INTEGER;
+/** Redni broj svakog korisnika po poslednjoj poseti, od najskorije. */
+export function redPoPoseti(posete: Map<string, Date>): Map<string, number> {
+  return new Map([...posete].sort((a, b) => b[1].getTime() - a[1].getTime()).map(([id], i) => [id, i + 1]));
 }
 
 export type MestoUSpisku = { kljuc: string; naziv: string; broj: number };
@@ -99,6 +101,7 @@ export function poredjaj(spisak: KorisnikUSpisku[], redosled: Redosled): Korisni
   const rangMesta =
     redosled === "mesto" ? new Map(mestaUSpisku(spisak).map((m, i) => [m.kljuc, i])) : new Map<string, number>();
   const mesto = (k: KorisnikUSpisku) => rangMesta.get(normalizujLokaciju(k.mesto)) ?? Number.MAX_SAFE_INTEGER;
+  const poseta = (k: KorisnikUSpisku) => k.redPosete ?? Number.MAX_SAFE_INTEGER;
   const km = (k: KorisnikUSpisku) => k.km ?? Number.MAX_SAFE_INTEGER;
 
   const prvo: Record<Redosled, (a: KorisnikUSpisku, b: KorisnikUSpisku) => number> = {
@@ -106,7 +109,7 @@ export function poredjaj(spisak: KorisnikUSpisku[], redosled: Redosled): Korisni
     mesto: (a, b) => mesto(a) - mesto(b),
     blizu: (a, b) => km(a) - km(b),
     razmene: (a, b) => b.razmena - a.razmena,
-    aktivni: (a, b) => rangPosete(a.vidjen) - rangPosete(b.vidjen),
+    aktivni: (a, b) => poseta(a) - poseta(b),
     novi: (a, b) => b.createdAt.localeCompare(a.createdAt),
   };
   return [...spisak].sort((a, b) => prvo[redosled](a, b) || poPoenu(a, b));
