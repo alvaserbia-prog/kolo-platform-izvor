@@ -66,12 +66,16 @@ const NEOZNACEN_OGLAS_HRANE = {
 } satisfies Prisma.MarketplaceListingWhereInput;
 
 const AKCIJA_OBELEZENO = "DOMACA_HRANA_OBELEZENA";
+/** Fondacija je oglas pregledala i sklonila sa spiska: nije domaća hrana. */
+const AKCIJA_NIJE = "DOMACA_HRANA_NIJE";
 
 /**
- * Oglasi hrane bez oznake, po oglašivaču, za Admin → Domaća hrana i broj uz taj tab. Ulaze i oglasi
- * odobrenih proizvođača (odluka vlasnika 25.12.2026). Izostaju ljudi na pregledu, vraćeni na dopunu i
+ * Oglasi hrane bez oznake, po oglašivaču, za Admin → Domaća hrana. Ulaze i oglasi
+ * odobrenih proizvođača. Spisak je rezerva i ne čeka radnju, pa ne ulazi u broj uz tab
+ * (odluka vlasnika 25.12.2026). Izostaju ljudi na pregledu, vraćeni na dopunu i
  * oni sa poništenim odobrenjem, oni čijoj državi domaća hrana nije otvorena, i oglasi koje je Fondacija
- * već jednom označila: oglašivač je tada oznaku skinuo, a njegova reč je poslednja.
+ * već jednom označila: oglašivač je tada oznaku skinuo, a njegova reč je poslednja. Izostaju i
+ * oglasi za koje je Fondacija rekla da nisu domaća hrana.
  */
 export async function oglasiHraneBezOznake() {
   const oglasi = await prisma.marketplaceListing.findMany({
@@ -87,7 +91,7 @@ export async function oglasiHraneBezOznake() {
   });
   const vec = new Set(
     (await prisma.auditLog.findMany({
-      where: { akcija: AKCIJA_OBELEZENO, targetId: { in: oglasi.map((o) => o.id) } }, select: { targetId: true },
+      where: { akcija: { in: [AKCIJA_OBELEZENO, AKCIJA_NIJE] }, targetId: { in: oglasi.map((o) => o.id) } }, select: { targetId: true },
     })).map((a) => a.targetId),
   );
   const ljudi = new Map<string, { korisnik: { id: string; pseudonim: string }; oglasi: { id: string; title: string }[] }>();
@@ -100,9 +104,18 @@ export async function oglasiHraneBezOznake() {
   return [...ljudi.values()];
 }
 
-/** Koliko oglasa hrane bez oznake čeka Fondaciju: isti spisak koji tab prikazuje. */
-export async function brojOglasaHraneBezOznake(): Promise<number> {
-  return (await oglasiHraneBezOznake()).reduce((z, c) => z + c.oglasi.length, 0);
+/**
+ * „Nije domaća hrana”: sklanja oglas sa spiska (odluka vlasnika 25.12.2026). Oglas se ne menja, a
+ * oglašivač se ne obaveštava i oznaku i dalje može sam da stavi. Zapis u dnevniku je ovde samo
+ * stanje, pa se upisuje neposredno: `logAdminAkcija` grešku guta.
+ */
+export async function skloniSaSpiskaHrane(adminId: string, izabrani: unknown): Promise<number> {
+  const ids = new Set(Array.isArray(izabrani) ? izabrani.filter((x): x is string => typeof x === "string") : []);
+  const redovi = (await oglasiHraneBezOznake()).flatMap(({ korisnik, oglasi }) =>
+    oglasi.filter((o) => ids.has(o.id)).map((o) => ({ adminId, akcija: AKCIJA_NIJE, targetId: o.id, detalji: korisnik.pseudonim })),
+  );
+  if (redovi.length === 0) throw new DomacaHranaGreska("Izaberi bar jedan oglas.");
+  return (await prisma.auditLog.createMany({ data: redovi })).count;
 }
 
 /**

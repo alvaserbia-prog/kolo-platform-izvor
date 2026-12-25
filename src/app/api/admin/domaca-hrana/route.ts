@@ -4,7 +4,7 @@ import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { jeAdmin } from "@/lib/dozvole";
-import { DomacaHranaGreska, obeleziDomacuHranu, oglasiDomaceHrane, oglasiHraneBezOznake } from "@/lib/protokol/domaca-hrana";
+import { DomacaHranaGreska, obeleziDomacuHranu, oglasiDomaceHrane, oglasiHraneBezOznake, skloniSaSpiskaHrane } from "@/lib/protokol/domaca-hrana";
 
 const ODOBRENIH = 100;
 
@@ -33,7 +33,10 @@ export async function GET() {
   });
 }
 
-/** POST { oglasi: string[] } — Fondacija označava zatečene oglase hrane kao domaću hranu i javlja oglašivaču. */
+/**
+ * POST { oglasi: string[], nije?: true } — Fondacija označava oglase hrane kao domaću hranu i javlja
+ * oglašivaču, a uz `nije` ih samo sklanja sa spiska.
+ */
 export async function POST(req: Request) {
   const session = await getServerSession(authOptions);
   if (!session) return await greska("Nisi prijavljen. Prijavi se ponovo.", 401);
@@ -41,6 +44,7 @@ export async function POST(req: Request) {
   if (!jeAdmin(me)) return await greska("Nemaš pristup ovome.", 403);
   const b = await req.json().catch(() => ({}));
   try {
+    if (b?.nije === true) return NextResponse.json({ sklonjeno: await skloniSaSpiskaHrane(session.user.id, b?.oglasi) });
     return NextResponse.json({ obelezeno: await obeleziDomacuHranu(session.user.id, b?.oglasi) });
   } catch (e) {
     if (e instanceof DomacaHranaGreska) return await greska(e.message, e.status);

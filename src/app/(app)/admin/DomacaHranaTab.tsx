@@ -3,8 +3,8 @@
 /**
  * Domaća hrana — Fondacija pregleda tri oglasa proizvođača i odobrava 5.000 POEN-a (odluka
  * vlasnika 23.12.2026). Vraćanje traži razlog; oglasi ostaju na Pijaci. Poništenje
- * odobrenja (neistinita izjava) otpisuje POEN i vidi ga samo superadmin. Oglase hrane
- * bez oznake, i odobrenih proizvođača, označava Fondacija, a oglašivač dobija obaveštenje i može da skine oznaku.
+ * odobrenja (neistinita izjava) otpisuje POEN i vidi ga samo superadmin. Oglasi hrane
+ * bez oznake su rezerva: Fondacija oglas označi, uz obaveštenje oglašivaču, ili ga skloni sa spiska.
  */
 
 import { useCallback, useEffect, useState } from "react";
@@ -36,7 +36,7 @@ export default function DomacaHranaTab({ jeSuperadmin, onDone }: { jeSuperadmin:
   const [oglasivaci, setOglasivaci] = useState<Oglasivac[]>([]);
   const [izabrani, setIzabrani] = useState<string[]>([]);
   const [salje, setSalje] = useState(false);
-  const [obelezeno, setObelezeno] = useState<number | null>(null);
+  const [uspeh, setUspeh] = useState("");
   const [ucitava, setUcitava] = useState(true);
   const [radiId, setRadiId] = useState<string | null>(null);
   const [greska, setGreska] = useState("");
@@ -78,20 +78,22 @@ export default function DomacaHranaTab({ jeSuperadmin, onDone }: { jeSuperadmin:
     }
   }
 
-  async function obelezi() {
-    if (!(await potvrdi({ poruka: t("dh_obelezi_potvrda", { n: izabrani.length }), dugme: t("dh_obelezi") }))) return;
+  /** Označava izabrane oglase, ili ih (`nije`) samo sklanja sa spiska. */
+  async function resi(nije: boolean) {
+    const n = izabrani.length;
+    if (!(await potvrdi(nije ? { poruka: t("dh_nije_potvrda", { n }), dugme: t("dh_nije") } : { poruka: t("dh_obelezi_potvrda", { n }), dugme: t("dh_obelezi") }))) return;
     setSalje(true);
     setGreska("");
-    setObelezeno(null);
+    setUspeh("");
     try {
       const res = await fetch("/api/admin/domaca-hrana", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ oglasi: izabrani }),
+        body: JSON.stringify({ oglasi: izabrani, nije }),
       });
       const d = await res.json().catch(() => ({}));
       if (!res.ok) return setGreska(d.error ?? t("dh_greska"));
-      setObelezeno(d.obelezeno ?? 0);
+      setUspeh(nije ? t("dh_sklonjeno", { n: d.sklonjeno ?? 0 }) : t("dh_obelezeno", { n: d.obelezeno ?? 0 }));
       setIzabrani([]);
       await ucitaj();
       onDone?.();
@@ -159,7 +161,28 @@ export default function DomacaHranaTab({ jeSuperadmin, onDone }: { jeSuperadmin:
       </section>
 
       <section className="space-y-3">
-        <NaslovSekcije nivo={3}>{t("dh_oglasivaci", { n: oglasivaci.length })}</NaslovSekcije>
+        <NaslovSekcije nivo={3}>{t("dh_odobreni")}</NaslovSekcije>
+        {odobreni.map((p) => (
+          <div key={p.id} className={klaseKartice({ padding: "sm" })}>
+            <p className="text-sm">
+              <Link href={profilHref(p.korisnik)} className="font-semibold hover:underline"><Pseudonim>{p.korisnik.pseudonim}</Pseudonim></Link>
+              <span className="text-kolo-muted"> · {p.mesto ?? t("dh_bez_mesta")}</span>
+            </p>
+            {jeSuperadmin && (
+              <div className="mt-2 flex flex-wrap items-end gap-2">
+                {poljeRazloga(p.id)}
+                <button type="button" className={klaseDugmeta({ varijanta: "opasno", velicina: "sm" })} disabled={radiId === p.id} onClick={() => void odluci(p.id, "PONISTI")}>
+                  {t("dh_ponisti")}
+                </button>
+              </div>
+            )}
+          </div>
+        ))}
+      </section>
+
+      {/* Rezerva, sklopljena: ne čeka radnju (odluka vlasnika 25.12.2026). */}
+      <details className="space-y-3">
+        <summary className="cursor-pointer text-sm text-kolo-muted">{t("dh_oglasivaci")}</summary>
         <p className="text-sm text-kolo-muted">{t("dh_oglasivaci_opis", { broj: MIN_OGLASA_DOMACE_HRANE, iznos })}</p>
         {oglasivaci.length > 0 && (
           <ul className={`${klaseKartice({ padding: "sm" })} divide-y divide-kolo-border`}>
@@ -183,31 +206,16 @@ export default function DomacaHranaTab({ jeSuperadmin, onDone }: { jeSuperadmin:
             ))}
           </ul>
         )}
-        {obelezeno !== null && <Obavestenje vrsta="uspeh">{t("dh_obelezeno", { n: obelezeno })}</Obavestenje>}
-        <button type="button" className={klaseDugmeta({ velicina: "sm" })} disabled={salje || izabrani.length === 0} onClick={() => void obelezi()}>
-          {t("dh_obelezi")}
-        </button>
-      </section>
-
-      <section className="space-y-3">
-        <NaslovSekcije nivo={3}>{t("dh_odobreni")}</NaslovSekcije>
-        {odobreni.map((p) => (
-          <div key={p.id} className={klaseKartice({ padding: "sm" })}>
-            <p className="text-sm">
-              <Link href={profilHref(p.korisnik)} className="font-semibold hover:underline"><Pseudonim>{p.korisnik.pseudonim}</Pseudonim></Link>
-              <span className="text-kolo-muted"> · {p.mesto ?? t("dh_bez_mesta")}</span>
-            </p>
-            {jeSuperadmin && (
-              <div className="mt-2 flex flex-wrap items-end gap-2">
-                {poljeRazloga(p.id)}
-                <button type="button" className={klaseDugmeta({ varijanta: "opasno", velicina: "sm" })} disabled={radiId === p.id} onClick={() => void odluci(p.id, "PONISTI")}>
-                  {t("dh_ponisti")}
-                </button>
-              </div>
-            )}
-          </div>
-        ))}
-      </section>
+        {uspeh && <Obavestenje vrsta="uspeh">{uspeh}</Obavestenje>}
+        <div className="flex flex-wrap gap-2">
+          <button type="button" className={klaseDugmeta({ velicina: "sm" })} disabled={salje || izabrani.length === 0} onClick={() => void resi(false)}>
+            {t("dh_obelezi")}
+          </button>
+          <button type="button" className={klaseDugmeta({ varijanta: "sekundarno", velicina: "sm" })} disabled={salje || izabrani.length === 0} onClick={() => void resi(true)}>
+            {t("dh_nije")}
+          </button>
+        </div>
+      </details>
     </div>
   );
 }

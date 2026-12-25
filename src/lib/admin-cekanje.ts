@@ -1,5 +1,4 @@
 import { prisma } from "@/lib/prisma";
-import { brojOglasaHraneBezOznake } from "@/lib/protokol/domaca-hrana";
 
 /**
  * Šta u admin panelu čeka radnju operative — jedan izvor za žuti krug sa brojem.
@@ -35,7 +34,7 @@ export interface CekanjeAdmina {
   prigovori: number;
   pijaca: number;
   "prvi-oglasi": number;
-  /** Proizvođač domaće hrane sa tri oglasa čeka pregled, uz oglase hrane bez oznake. */
+  /** Proizvođač domaće hrane sa tri oglasa čeka pregled. Oglasi hrane bez oznake se ne broje: rezerva (odluka vlasnika 25.12.2026). */
   "domaca-hrana": number;
   razmene: number;
   /** Nabavka sa utvrđenim redom čeka da se zabeleži plaćanje dobavljaču (nabavke čl. 23). */
@@ -50,7 +49,7 @@ export async function brojeviCekanjaAdmina(jeSuperadmin: boolean): Promise<Cekan
   const [
     donacije, programi, oglasPrijave, oglasEvidencije,
     upisi, izmene, prijave, dobra, partnerstvaNaPregledu, izvrsenjaPartnerstva,
-    prigovori, pijaca, prviOglasi, domacaHrana, hranaBezOznake, razmene,
+    prigovori, pijaca, prviOglasi, domacaHrana, razmene,
     nabavke,
     nadzor, predmeti,
   ] = await Promise.all([
@@ -75,7 +74,6 @@ export async function brojeviCekanjaAdmina(jeSuperadmin: boolean): Promise<Cekan
     // Prvi oglasi naloga bez potvrde — čekaju odobrenje doprinosa (Pravilnik čl. 38).
     prisma.doprinosSadrzaju.count({ where: { status: "ZABELEZEN" } }),
     prisma.proizvodjacHrane.count({ where: { status: "NA_PREGLEDU" } }),
-    brojOglasaHraneBezOznake(),
     // Prijave neispunjene razmene — čekaju odluku o poništenju prepisa.
     prisma.prijavaRazmene.count({ where: { status: "OTVORENA" } }),
     // Ostale faze nabavke ne čekaju Fondaciju: prijave zatvara i pozive vrti noćni
@@ -96,7 +94,7 @@ export async function brojeviCekanjaAdmina(jeSuperadmin: boolean): Promise<Cekan
     prigovori,
     pijaca,
     "prvi-oglasi": prviOglasi,
-    "domaca-hrana": domacaHrana + hranaBezOznake,
+    "domaca-hrana": domacaHrana,
     razmene,
     nabavke,
     nadzor,
