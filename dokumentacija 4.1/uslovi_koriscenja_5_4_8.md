@@ -72,7 +72,7 @@ Svako fizičko lice može imati isključivo jedan nalog na Platformi. Registraci
 
 ### Član 9 — Proces registracije
 
-(1) Prilikom registracije korisnik bira pseudonim, unosi elektronsku adresu i postavlja lozinku.
+(1) Prilikom registracije korisnik bira pseudonim, unosi elektronsku adresu, postavlja lozinku i navodi mesto u kome živi, izborom sa spiska naselja.
 
 (2) Na unetu elektronsku adresu upućuje se poruka sa linkom za potvrdu adrese. Potvrda nije uslov za korišćenje naloga: nalog radi u punom obimu i pre nje. Potvrda služi tome da obaveštenja iz člana 43 stignu korisniku i da mu pristup bude povratan ako izgubi lozinku.
 
@@ -108,9 +108,9 @@ Korisnik može imati status kandidata Kola, gosta Kola, člana Kola ili čuvara 
 
 (3) Korisnik prepisuje POEN drugom korisniku, prima prepis i uzima vaučere (Pravilnik o projektima i kolektivnim nabavkama).
 
-(4) Korisnik ne može da potvrđuje druge korisnike, da ih uvodi u Kolo niti da daje preporuke. Ne učestvuje u zadruzi, programima podrške ni kolektivnoj nabavci, ne podnosi prijavu pokroviteljstva dobrima ni partnerstva osim kao zakonski zastupnik, preduzetnik ili nosilac gazdinstva upisan u registar (Pravilnik o pokroviteljstvu i donacijama), ne izvršava operativni doprinos i ne upisuje ZRNO. Doprinos mu se evidentira samo kroz kanal doprinosa prvim oglasom i kroz kanale finansijskog doprinosa i pokroviteljstva (član 28 stav 2 Pravilnika).
+(4) Korisnik ne može da potvrđuje druge korisnike, da ih uvodi u Kolo niti da daje preporuke. Ne učestvuje u zadruzi, programima podrške ni kolektivnoj nabavci, ne upisuje pokrovitelja i ne podnosi prijavu pokroviteljstva ni partnerstva, ne izvršava operativni doprinos i ne upisuje ZRNO. Doprinos mu se evidentira samo kroz kanal doprinosa prvim oglasom i kroz kanal finansijskog doprinosa (član 28 stav 2 Pravilnika).
 
-(5) Korisnik koji ne poznaje nijednog člana Kola može dospeti na spisak za poziv, pod uslovima Pravilnika o dokazu stvarnosti. Ni dospeće na spisak, ni donacija, pokroviteljstvo ili odobrenje oglasa domaće hrane ne potvrđuju njegovu stvarnost; ona se utvrđuje samo u lancu poznanstava.
+(5) Korisnik koji ne poznaje nijednog člana Kola može dospeti na spisak za poziv, pod uslovima Pravilnika o dokazu stvarnosti. Ni dospeće na spisak, ni donacija ili odobrenje oglasa domaće hrane ne potvrđuju njegovu stvarnost; ona se utvrđuje samo u lancu poznanstava.
 
 ### Član 15 — Učesnici
 
@@ -126,7 +126,7 @@ Korisnik može imati status kandidata Kola, gosta Kola, člana Kola ili čuvara 
 
 (2) Neregistrovana lica vide isključivo opšte pokazatelje sistema.
 
-(3) Kandidati Kola vide iznose i vremenske oznake transakcija POEN-a i, uz zapise razmena, pseudonime strana, ali ne vide stanja računa niti stanje ZRNA korisnika. Profil drugog korisnika vide u suženom obimu: pseudonim, sliku, mesto ako ga je korisnik učinio vidljivim, status, datum registracije, aktivne oglase i broj primljenih preporuka.
+(3) Kandidati Kola vide iznose i vremenske oznake transakcija POEN-a i, uz zapise razmena, pseudonime strana, ali ne vide stanja računa niti stanje ZRNA korisnika. Profil drugog korisnika vide u suženom obimu: pseudonim, sliku, mesto, status, datum registracije, aktivne oglase i broj primljenih preporuka.
 
 (4) Učesnici vide pseudonime svih korisnika, stanja računa i sve transakcije sa pseudonimima strana. Zapis o evidentiranom doprinosu po programu podrške prikazuje se uz pseudonim primaoca podrške, naziv programa i iznos, a osnov po kome je pravo ostvareno ne prikazuje se nijednom korisniku; kandidatima Kola i neregistrovanim licima umesto pojedinačnih zapisa prikazuje se dnevni zbir po programu.
 

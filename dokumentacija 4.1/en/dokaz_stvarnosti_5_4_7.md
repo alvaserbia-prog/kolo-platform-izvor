@@ -92,13 +92,11 @@
 
 2) when the Foundation establishes the receipt of their public donation in an amount of at least 5,000 dinars, made in one payment, where the name of the payer from the bank statement matches the first and last name on the user's profile and the payer is not attached to another account;
 
-3) when the Foundation establishes the receipt of a sponsorship in money under an application the user submitted, under the Rulebook on Sponsorship and Donations;
+3) when their home-produced food listings are submitted to the Foundation for review (Rulebook on Home-Produced Food).
 
-4) when their home-produced food listings are submitted to the Foundation for review (Rulebook on Home-Produced Food).
+(2) In the cases under points 2 and 3 of paragraph 1, the Foundation, after comparing the data on the payer or the applicant respectively with the account, offers the list to the user, and the user is placed on the call list when they themselves leave the data under Article 9. A payment and the approval of home-produced food listings do not confirm reality.
 
-(2) In the cases under points 2 to 4 of paragraph 1, the Foundation, after comparing the data on the payer or the applicant respectively with the account, offers the list to the user, and the user is placed on the call list when they themselves leave the data under Article 9. A payment, a sponsorship and the approval of home-produced food listings do not confirm reality.
-
-(3) An anonymous donation, the sum of several smaller payments, a payment for which it has been established that the payer is attached to another account, and sponsorship in goods and services do not place a user on the call list.
+(3) An anonymous donation, the sum of several smaller payments and a payment for which it has been established that the payer is attached to another account do not place a user on the call list.
 
 (4) A Kolo guest who seeks confirmation on the basis of a telephone conversation also comes onto the call list, once they meet the conditions under Article 16 paragraph 1. A Kolo guest who has entered ZRNO comes onto the list in first place.
 

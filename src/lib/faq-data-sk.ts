@@ -46,9 +46,14 @@ Zo systému môžeš kedykoľvek odísť, v nastaveniach profilu.`,
         pitanje: `Čo je prezývka, musím prezradiť skutočné meno alebo poslať občiansky preukaz?`,
         odgovor: `Prezývka je meno, ktoré si sám vyberieš a pod ktorým ťa ostatní vidia. Je lepšie, ak neobsahuje tvoje skutočné meno: v malom prostredí môžu prezývka, miesto a to, čo ponúkaš, prezradiť, kto si.
 
-Pri registrácii žiadame len prezývku, e-mail a heslo. Nežiadame rodné číslo (JMBG), občiansky preukaz ani fotografiu, ani vtedy, ani pri vstupe do Kola: že si skutočný, potvrdzuje človek, ktorý ťa pozná.
+Pri registrácii žiadame len prezývku, miesto, e-mail a heslo. Nežiadame rodné číslo (JMBG), občiansky preukaz ani fotografiu, ani vtedy, ani pri vstupe do Kola: že si skutočný, potvrdzuje človek, ktorý ťa pozná.
 
-Meno a priezvisko sa vyžadujú len pri štyroch veciach: verejný dar, družstvo, prihláška patronátu a telefonický hovor. Ostatným sa zobrazujú, len ak zapneš zobrazovanie mena. Meno a telefónne číslo môžeš sám ukázať ľuďom v Kole a kedykoľvek to odvolať. Bez nich prichádzaš len o ľahšiu dohodu. E-mailová adresa nie je nikdy verejne viditeľná.`,
+Meno a priezvisko sa vyžadujú len pri štyroch veciach: verejný dar, družstvo, zápis firmy alebo usadlosti a telefonický hovor. Ostatným sa zobrazujú, len ak zapneš zobrazovanie mena. Meno a telefónne číslo môžeš sám ukázať ľuďom v Kole a kedykoľvek to odvolať. Bez nich prichádzaš len o ľahšiu dohodu. E-mailová adresa nie je nikdy verejne viditeľná.`,
+      },
+      {
+        id: 127,
+        pitanje: `Prečo sa pri otvorení účtu žiada miesto?`,
+        odgovor: `Podľa miesta vidíš inzeráty vo svojom okolí a ako ďaleko kto je. Žiada sa iba obec, nie adresa.`,
       },
       {
         id: 76,
@@ -124,7 +129,7 @@ Kto potvrdí alebo uvedie niekoho, kto nie je skutočná osoba, stratí tých 1 
         pitanje: `Žijem mimo Srbska, môžem sa zapojiť?`,
         odgovor: `Môžeš. KOLO je otvorené pre všetky štáty a možnosti pridávame podľa toho, ako z nich ľudia prichádzajú. Na občianstvo sa nepýtame a doklady sa nevyžadujú. Kde žiješ, sa určuje podľa miesta, ktoré zapíšeš do účtu.
 
-Kto žije mimo Srbska, otvára si účet, zverejňuje inzeráty, dáva a prijíma, píše ostatným a vstupuje do Kola ako všetci ostatní: uvedie ho niekto, kto ho pozná, a ten môže byť kdekoľvek. Kto žije v Bosne a Hercegovine, Čiernej Hore alebo Chorvátsku, dostáva aj POENY za domáce potraviny, berie si poukážky a firmu alebo registrovanú usadlosť môže zapísať ako patróna, ktorý dáva tovar a služby.
+Kto žije mimo Srbska, otvára si účet, zverejňuje inzeráty, dáva a prijíma, píše ostatným a vstupuje do Kola ako všetci ostatní: uvedie ho niekto, kto ho pozná, a ten môže byť kdekoľvek. Kto žije v Bosne a Hercegovine, Čiernej Hore alebo Chorvátsku, dostáva aj POENY za domáce potraviny, berie si poukážky, a keď vstúpi do Kola, môže zapísať firmu alebo usadlosť a vytvoriť poukážky.
 
 Im zatiaľ nie sú otvorené dary, peňažný patronát, obstarávanie, úlohy pre komunitu, družstvá a programy podpory. Kto žije v inom štáte, sa zatiaľ nezúčastňuje ani na domácich potravinách, poukážkach a patronáte.
 
@@ -276,16 +281,16 @@ Celková zapísaná suma, počet krokov a zostatok do hranice sú na stránke �
   {
     id: "podrzi",
     naslov: "Podpor KOLO",
-    uvod: "Patronát v tovaroch funguje; patronát v peniazoch sa ešte nezačal.",
+    uvod: "Poukážky firiem a usadlostí fungujú; patronát v peniazoch sa ešte nezačal.",
     pitanja: [
       {
         id: 24,
         pitanje: `Čo sú patróni a aký je rozdiel oproti daru?`,
-        odgovor: `Patróni sú firmy, podnikatelia, združenia a nositelia registrovaných poľnohospodárskych usadlostí zo Srbska, Bosny a Hercegoviny, Čiernej Hory a Chorvátska, ktorí podporujú činnosť Fondácie. Zatiaľ tovarmi; patronát v peniazoch sa ešte nezačal.
+        odgovor: `Dar dáva človek, v peniazoch. Patrón je firma, združenie alebo registrovaná usadlosť zo Srbska, Bosny a Hercegoviny, Čiernej Hory alebo Chorvátska, ktorá dáva tovar alebo služby prostredníctvom poukážok. Patronát v peniazoch sa ešte nezačal.
 
-Patrón nemá účet. POENY sa zapisujú tomu, kto patróna zapísal a podal prihlášku, a ten musí byť v Kole. Za každý dinár hodnoty tovarov sa zapíše jeden POEN; výnimkou sú potraviny, pri ktorých koeficient závisí od spôsobu výroby. Najmenšia prihláška je 10 000 dinárov. Patrón z Bosny a Hercegoviny zapisuje cenu v markách a z Čiernej Hory a Chorvátska v eurách: 1 KM sa počíta ako 60 dinárov a 1 euro ako 120 dinárov.
+Firmu alebo usadlosť zapisuje niekto, kto je v Kole, na stránke „Firmy a usadlosti“. Keď Fondácia zápis schváli, vytvára poukážky: napíše, čo sa dostane, koľko je poukážok a cenu z cenníka. Zapíše sa mu toľko POENOV, aká je hodnota zmluvy: jeden dinár, jeden POEN. Najmenšia hodnota je 10 000 dinárov a prvýkrát najviac 50 000. Cena v markách a eurách sa počíta takto: 1 KM je 60 dinárov, 1 euro 120 dinárov.
 
-Všetci patróni sú verejne zobrazení na stránke „Patróni“. Dane a účtovníctvo si patrón vedie sám a z platformy si stiahne potvrdenie o odovzdaní.`,
+Patróni sú verejne zobrazení na stránke „Patróni“. Dane a účtovníctvo si patrón vedie sám a z platformy si stiahne potvrdenie o odovzdaní.`,
       },
     ],
   },
@@ -316,10 +321,10 @@ Keď zverejníš tretí inzerát, všetky tri sa dostanú k Fondácii na posúde
       {
         id: 106,
         pitanje: `Mám registrovanú usadlosť. Môžem dávať poukážky?`,
-        odgovor: `Môžeš, ako patrón. Nositeľ zapíše usadlosť s číslom z registra a keď Fondácia zápis schváli, prihlási tovar na poukážky. Platí to aj pre usadlosti z Bosny a Hercegoviny, Čiernej Hory a Chorvátska.
+        odgovor: `Môžeš, keď si v Kole. Zapíšeš usadlosť s číslom z registra (BPG) a keď Fondácia zápis schváli, vytváraš poukážky. Platí to aj pre usadlosti z Bosny a Hercegoviny, Čiernej Hory a Chorvátska.
 
 Poukážky a POENY za domáce potraviny sú dve oddelené veci: môžeš urobiť jedno, druhé alebo oboje.`,
-        link: { href: "/postani-pokrovitelj/upis?vrsta=GAZDINSTVO", label: "Zapísať usadlosť" },
+        link: { href: "/postani-pokrovitelj/upis?vrsta=GAZDINSTVO", label: "Zapísať firmu alebo usadlosť" },
       },
       {
         id: 107,
@@ -550,7 +555,7 @@ Naraz môžeš mať najviac tri otvorené námietky rovnakého druhu.`,
 
 Návštevník bez účtu vidí súhrnné čísla systému a inzeráty na Pijaci, bez jednotlivých prepisov.
 
-Kandidát Kola vidí sumy a čas prepisov, bez prezývok strán a bez zostatkov. Cudzí profil vidí zúžený: prezývku, obrázok, miesto, ak je zobrazené, status, inzeráty a počet odporúčaní.
+Kandidát Kola vidí sumy a čas prepisov, bez prezývok strán a bez zostatkov. Cudzí profil vidí zúžený: prezývku, obrázok, miesto, status, inzeráty a počet odporúčaní.
 
 Kto je v Kole, vidí prezývky, všetky prepisy s prezývkami strán, zostatky a profily.
 

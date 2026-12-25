@@ -24,8 +24,7 @@ import { potvrdjenoIme, ishodUpisa, upisiIdentitet, PORUKA_DRUGO_IME } from "./i
 import { obavesti } from "@/lib/notifikacije";
 import { logAdminAkcija } from "@/lib/audit";
 import { gdePseudonim } from "@/lib/pseudonim";
-import { upisSpremanZaPrijavu, funkcijaZaUgovor } from "@/lib/upis-pokrovitelja-pravila";
-import { FUNKCIJA_NOSIOCA_GAZDINSTVA } from "@/lib/pokroviteljstvo-dobrima-pravila";
+import { upisSpremanZaPrijavu } from "@/lib/upis-pokrovitelja-pravila";
 import {
   generisiUgovorPartnerstvaTekst,
   jePovezanoLice,
@@ -97,17 +96,11 @@ export async function podnesiPrijavuPartnerstva(
       naziv: upis.naziv,
       pib: firma ? upis.pib : null,
       maticniBroj: firma ? upis.maticniBroj : null,
-      adresaSedista: firma ? upis.adresaSedista : null,
       bpg: firma ? null : upis.bpg,
       zastupnikImePrezime: imePrezime,
-      zastupnikFunkcija: firma ? funkcijaZaUgovor(upis) : FUNKCIJA_NOSIOCA_GAZDINSTVA,
-      odnosPremaDavaocu: upis.odnosPremaDavaocu!,
       kontaktEmail: upis.kontaktEmail!,
       kontaktTelefon: upis.kontaktTelefon!,
       logoUrl: upis.logoUrl,
-      izjavaOvlascenjeAt: upis.izjavaOvlascenjaAt,
-      potvrdaEvidentiranjaAt: upis.potvrdaEvidentiranjaAt,
-      potvrdaEvidentiranjaTekst: upis.potvrdaEvidentiranjaTekst,
       opis: podaci.opis,
       jedinicaMere: podaci.jedinicaMere,
       cenaPoJedinici: podaci.cenaPoJedinici,
@@ -294,11 +287,8 @@ export async function prihvatiPartnerstvo(id: string, adminId: string, p: { izja
     naziv: u.naziv,
     pib: u.pib,
     maticniBroj: u.maticniBroj,
-    adresaSedista: u.adresaSedista,
     bpg: u.bpg,
     zastupnikImePrezime: u.zastupnikImePrezime,
-    zastupnikFunkcija: u.zastupnikFunkcija,
-    odnosPremaDavaocu: u.odnosPremaDavaocu,
     kontaktEmail: u.kontaktEmail,
     kontaktTelefon: u.kontaktTelefon,
     opis: u.opis,
@@ -370,14 +360,13 @@ export async function zabeleziUgovorOObradi(id: string, adminId: string) {
 
 /**
  * Lica povezana sa partnerom (čl. 40 st. 2): ko vodi (ili je vodio) upis istog MB, odnosno
- * BPG, ko je podneo prijavu partnerstva ili pokroviteljstva tog partnera, i zaposleni koje
- * je partner odredio.
+ * BPG, i ko je podneo prijavu partnerstva ili pokroviteljstva tog partnera.
  */
 async function povezanaLica(p: { upisId: string; maticniBroj: string | null; bpg: string | null }) {
   const kljuc = p.maticniBroj ? { maticniBroj: p.maticniBroj } : p.bpg ? { bpg: p.bpg } : null;
   // Partner je uvek iz Srbije; isti broj u registru druge države je drugo lice.
   const upisKljuc = { ...kljuc, drzava: "RS" };
-  const [upisi, partnerstva, ugovori, zaposleni] = await Promise.all([
+  const [upisi, partnerstva, ugovori] = await Promise.all([
     prisma.upisPokrovitelja.findMany({
       where: kljuc ? { OR: [{ id: p.upisId }, upisKljuc] } : { id: p.upisId },
       select: { id: true, vlasnikUserId: true },
@@ -390,15 +379,10 @@ async function povezanaLica(p: { upisId: string; maticniBroj: string | null; bpg
       where: kljuc ? { OR: [{ upisId: p.upisId }, { ...kljuc, valuta: null }] } : { upisId: p.upisId },
       select: { podnosilacId: true },
     }),
-    prisma.davalacZaposleni.findMany({
-      where: { upis: kljuc ? { OR: [{ id: p.upisId }, upisKljuc] } : { id: p.upisId } },
-      select: { zaposleniUserId: true },
-    }),
   ]);
   return {
     vlasniciUpisa: upisi.map((u) => u.vlasnikUserId),
     podnosioci: [...partnerstva.map((x) => x.podnosilacId), ...ugovori.map((x) => x.podnosilacId)],
-    zaposleni: zaposleni.map((z) => z.zaposleniUserId),
   };
 }
 

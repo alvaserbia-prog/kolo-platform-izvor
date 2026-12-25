@@ -280,7 +280,7 @@ A project that is not a collective procurement, an allocation of vouchers or sup
 
 ### Article 31 — Number of POEN per voucher
 
-(1) The number of POEN annulled per voucher equals the number of POEN that would have been recorded under the agreement without the increase by the recording coefficient, divided by the number of vouchers and rounded to the nearest whole number. Where the object of the voucher is food, the number of POEN also includes the increase by the food recording coefficient (Article 22 paragraph 4 of the Rulebook on Sponsorship and Donations).
+(1) The number of POEN annulled per voucher equals the number of POEN that would have been recorded under the agreement without the increase by the recording coefficient, divided by the number of vouchers and rounded to the nearest whole number.
 
 (2) The number of POEN per voucher thus corresponds to the dinar value of the goods and services from the giver's price list, divided by the number of vouchers (Article 16 paragraph 4 of the Rulebook on the KOLO System). The number of POEN is displayed with the voucher, and the dinar value is not displayed; the value of the agreement is published in the report under Article 37 paragraph 2.
 
@@ -304,7 +304,7 @@ A project that is not a collective procurement, an allocation of vouchers or sup
 
 ### Article 34 — Use and expiry of a voucher
 
-(1) The giver, or the participant whom the giver has designated (Article 32 paragraph 3 of the Rulebook on Sponsorship and Donations), sees, when checking a voucher, its description, its validity period and the holder's pseudonym, and confirms the handover of the good or the provision of the service.
+(1) The user who maintains the giver's entry sees, when checking a voucher, its description, the validity period and the holder's pseudonym and confirms the handover of the good or the provision of the service.
 
 (2) Upon confirmation, the voucher is used and is noted with the giver, together with the holder's pseudonym.
 
@@ -362,7 +362,7 @@ Against the established order and the outcome of a procurement, a user may submi
 
 ### Article 40 — Agreement on the donation of livestock and milk
 
-(1) The holder of the farm concludes with the Foundation a donation agreement by which they undertake to hand over livestock, or milk, free of charge, with the data under Article 28 paragraph 2 point 6 of the Rulebook on Sponsorship and Donations, on the basis of which the origin is established (Article 22 paragraph 5 of that Rulebook).
+(1) The holder of the farm concludes with the Foundation a donation agreement by which they undertake to hand over livestock, or milk, free of charge, with the data under Article 22 paragraph 5 of the Rulebook on Sponsorship and Donations, on the basis of which the origin is established.
 
 (2) Ownership passes to the Foundation upon handover at the facility. The mass is established using the facility's scales and entered in the handover record, together with the identification marks of the animals.
 

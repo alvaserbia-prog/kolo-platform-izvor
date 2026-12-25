@@ -3,7 +3,6 @@ import { redirect } from "next/navigation";
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import { authOptions } from "@/lib/auth";
-import { davaociZaposlenog } from "@/lib/protokol/pokroviteljstvo-dobrima";
 import { mojiUpisi } from "@/lib/protokol/upis-pokrovitelja";
 import LogotipPokrovitelja from "@/components/LogotipPokrovitelja";
 import ProveraVaucera from "@/components/pokroviteljstvo/ProveraVaucera";
@@ -20,17 +19,14 @@ export async function generateMetadata() {
 }
 
 /**
- * Ulaz za proveru vaučera (nabavke čl. 34). Ugovori, potpis, zaposleni i podaci
- * pokrovitelja su od seta 4.7.8 na stranici pokrovitelja (`/postani-pokrovitelj/[id]`);
- * ova adresa ostaje zbog starih linkova iz obaveštenja i mejlova i kao ulaz za
- * zaposlenog (donacije čl. 32 st. 3), koji vidi samo proveru i potvrdu koda.
+ * Ulaz za proveru vaučera (nabavke čl. 34). Vaučeri, potpis i podaci firme su na njenoj strani
+ * (`/postani-pokrovitelj/[id]`); ova adresa ostaje zbog starih linkova iz obaveštenja i mejlova.
  */
 export default async function DavalacPage() {
   const session = await getServerSession(authOptions);
   if (!session) redirect("/login");
   const [t, tp] = await Promise.all([getTranslations("vauceri"), getTranslations("postaniPokrovitelj")]);
-  const [davaoci, upisi] = await Promise.all([davaociZaposlenog(session.user.id), mojiUpisi(session.user.id)]);
-  const moji = upisi.filter((u) => !u.obrisanAt);
+  const moji = (await mojiUpisi(session.user.id)).filter((u) => !u.obrisanAt);
 
   return (
     <Stranica>
@@ -38,7 +34,7 @@ export default async function DavalacPage() {
 
       {moji.length > 0 && (
         <Kartica as="section" className="space-y-2">
-          <NaslovSekcije>{tp("moje_firme_naslov")}</NaslovSekcije>
+          <NaslovSekcije>{tp("naslov")}</NaslovSekcije>
           <ul className="space-y-2">
             {moji.map((u) => (
               <li key={u.id}>
@@ -52,21 +48,7 @@ export default async function DavalacPage() {
         </Kartica>
       )}
 
-      {davaoci.length > 0 && (
-        <Kartica as="section" className="space-y-2">
-          <NaslovSekcije opis={tp("potvrdjujem_opis")}>{tp("potvrdjujem_naslov")}</NaslovSekcije>
-          <ul className="space-y-2">
-            {davaoci.map((d) => (
-              <li key={d.upisId} className="flex items-center gap-3 text-sm text-kolo-text">
-                <LogotipPokrovitelja url={d.logoUrl} velicina={32} />
-                {d.naziv}
-              </li>
-            ))}
-          </ul>
-        </Kartica>
-      )}
-
-      {(moji.length > 0 || davaoci.length > 0) ? (
+      {moji.length > 0 ? (
         <ProveraVaucera />
       ) : (
         <Kartica padding="nema">

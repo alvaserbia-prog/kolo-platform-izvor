@@ -46,9 +46,14 @@ Puedes salir del sistema en cualquier momento, desde los ajustes del perfil.`,
         pitanje: `¿Qué es el apodo? ¿Tengo que dar mi nombre real o enviar el documento de identidad?`,
         odgovor: `El apodo es el nombre que eliges tú y con el que te ven los demás. Es mejor que no contenga tu nombre real: en un lugar pequeño, el apodo, la localidad y lo que ofreces pueden revelar quién eres.
 
-Al registrarte solo pedimos un apodo, un correo y una contraseña. No pedimos número de identificación personal, documento de identidad ni fotografía, ni entonces ni al entrar en el Kolo: que eres una persona real lo confirma alguien que te conoce.
+Al registrarte solo pedimos un apodo, una localidad, un correo y una contraseña. No pedimos número de identificación personal, documento de identidad ni fotografía, ni entonces ni al entrar en el Kolo: que eres una persona real lo confirma alguien que te conoce.
 
-El nombre y los apellidos solo se piden para cuatro cosas: una donación pública, una cooperativa, una solicitud de patrocinio y la llamada telefónica. Los demás solo los ven si activas que se muestre tu nombre. Puedes enseñar tú mismo el nombre y el teléfono a la gente del Kolo y retirarlos cuando quieras. Sin ellos solo pierdes facilidad para poneros de acuerdo. La dirección de correo nunca es pública.`,
+El nombre y los apellidos solo se piden para cuatro cosas: una donación pública, una cooperativa, la inscripción de una empresa o explotación y la llamada telefónica. Los demás solo los ven si activas que se muestre tu nombre. Puedes enseñar tú mismo el nombre y el teléfono a la gente del Kolo y retirarlos cuando quieras. Sin ellos solo pierdes facilidad para poneros de acuerdo. La dirección de correo nunca es pública.`,
+      },
+      {
+        id: 127,
+        pitanje: `¿Por qué se pide la localidad al abrir una cuenta?`,
+        odgovor: `Por la localidad ves los anuncios cercanos y a qué distancia está cada persona. Solo se pide la localidad, no la dirección.`,
       },
       {
         id: 76,
@@ -124,7 +129,7 @@ Quien confirma o introduce a alguien que no es una persona real pierde esos 1000
         pitanje: `Vivo fuera de Serbia, ¿puedo participar?`,
         odgovor: `Sí. KOLO está abierto a todos los países y añadimos posibilidades a medida que llega gente de ellos. No se pregunta la nacionalidad ni se piden documentos. Dónde vives se sabe por la localidad que indicas en tu cuenta.
 
-Quien vive fuera de Serbia abre una cuenta, publica anuncios, da y recibe, escribe a otros y entra en el Kolo como todos los demás: lo introduce alguien que lo conoce, y esa persona puede estar en cualquier lugar. Quien vive en Bosnia y Herzegovina, en Montenegro o en Croacia recibe también POEN por alimentos caseros, coge vales y puede inscribir una empresa o una explotación agrícola registrada como patrocinadora que da productos y servicios.
+Quien vive fuera de Serbia abre una cuenta, publica anuncios, da y recibe, escribe a otros y entra en el Kolo como todos los demás: lo introduce alguien que lo conoce, y esa persona puede estar en cualquier lugar. Quien vive en Bosnia y Herzegovina, en Montenegro o en Croacia recibe también POEN por alimentos caseros, coge vales y, cuando entra en el Kolo, puede inscribir una empresa o explotación y crear vales.
 
 Por ahora no tienen abiertas las donaciones, el patrocinio en dinero, las compras, las tareas para la comunidad, las cooperativas ni los programas de apoyo. Quien vive en otro país por ahora tampoco participa en los alimentos caseros, los vales y el patrocinio.
 
@@ -276,16 +281,16 @@ El total anotado, el número de pasos y lo que falta hasta el límite están en 
   {
     id: "podrzi",
     naslov: "Apoya a KOLO",
-    uvod: "El patrocinio en bienes funciona; el patrocinio en dinero aún no ha empezado.",
+    uvod: "Los vales de empresas y explotaciones funcionan; el patrocinio en dinero aún no ha empezado.",
     pitanja: [
       {
         id: 24,
         pitanje: `¿Qué son los patrocinadores y en qué se diferencian de una donación?`,
-        odgovor: `Los patrocinadores son empresas, autónomos, asociaciones y titulares de explotaciones agrícolas registradas de Serbia, Bosnia y Herzegovina, Montenegro y Croacia que apoyan el trabajo de la Fundación. Por ahora con bienes; el patrocinio en dinero aún no ha empezado.
+        odgovor: `La donación la hace una persona, en dinero. El patrocinador es una empresa, una asociación o una explotación agrícola registrada, de Serbia, Bosnia y Herzegovina, Montenegro o Croacia, que da productos o servicios con vales. El patrocinio en dinero aún no ha empezado.
 
-El patrocinador no tiene cuenta. Los POEN se anotan a quien lo ha inscrito y ha presentado la solicitud, que debe estar en el Kolo. Por cada dinar del valor de los bienes se anota un POEN; la excepción son los alimentos, cuyo coeficiente depende de la forma de producción. La solicitud mínima es de 10.000 dinares. Un patrocinador de Bosnia y Herzegovina escribe el precio en marcos y uno de Montenegro o de Croacia, en euros: 1 KM se calcula como 60 dinares y 1 euro, como 120 dinares.
+Una empresa o explotación la inscribe alguien que está en el Kolo, en la página «Empresas y explotaciones». Cuando la Fundación aprueba la inscripción, crea vales: escribe qué se recibe, cuántos vales hay y el precio de la lista de precios. Se le anotan tantos POEN como vale el contrato: un dinar, un POEN. El valor mínimo es de 10.000 dinares y, la primera vez, como máximo de 50.000. Los precios en marcos y euros se calculan así: 1 KM son 60 dinares y 1 euro, 120 dinares.
 
-Todos los patrocinadores aparecen públicamente en la página «Patrocinadores». De los impuestos y la contabilidad se ocupa el propio patrocinador, que descarga de la plataforma el justificante de entrega.`,
+Los patrocinadores aparecen públicamente en la página «Patrocinadores». De los impuestos y la contabilidad se ocupa el propio patrocinador, que descarga de la plataforma el justificante de entrega.`,
       },
     ],
   },
@@ -316,10 +321,10 @@ Cuando publicas el tercer anuncio, los tres llegan a la Fundación para su revis
       {
         id: 106,
         pitanje: `Tengo una explotación agrícola registrada. ¿Puedo ofrecer vales?`,
-        odgovor: `Sí, como patrocinador. El titular inscribe la explotación con su número de registro y, cuando la Fundación aprueba la inscripción, indica los productos para los vales. Vale también para las explotaciones de Bosnia y Herzegovina, de Montenegro y de Croacia.
+        odgovor: `Sí, cuando estés en el Kolo. Inscribes la explotación con su número de registro (BPG) y, cuando la Fundación aprueba la inscripción, creas vales. Vale también para las explotaciones de Bosnia y Herzegovina, de Montenegro y de Croacia.
 
 Los vales y los POEN por alimentos caseros son dos cosas distintas: puedes hacer una, la otra o ambas.`,
-        link: { href: "/postani-pokrovitelj/upis?vrsta=GAZDINSTVO", label: "Inscribir la explotación" },
+        link: { href: "/postani-pokrovitelj/upis?vrsta=GAZDINSTVO", label: "Inscribir una empresa o explotación" },
       },
       {
         id: 107,
@@ -550,7 +555,7 @@ Puedes tener a la vez como máximo tres reclamaciones abiertas del mismo tipo.`,
 
 Un visitante sin cuenta ve las cifras agregadas del sistema y los anuncios del Mercado, sin traspasos individuales.
 
-Un candidato al Kolo ve las cantidades y la hora de los traspasos, sin los apodos de las partes y sin saldos. Los perfiles de otros los ve reducidos: apodo, foto, localidad si se muestra, estado, anuncios y número de recomendaciones.
+Un candidato al Kolo ve las cantidades y la hora de los traspasos, sin los apodos de las partes y sin saldos. Los perfiles de otros los ve reducidos: apodo, foto, localidad, estado, anuncios y número de recomendaciones.
 
 Quien está en el Kolo ve los apodos, todos los traspasos con los apodos de las partes, los saldos y los perfiles.
 

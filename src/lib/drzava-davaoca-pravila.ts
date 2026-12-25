@@ -57,9 +57,10 @@ export function oznakaBrojaFirme(drzava: Exclude<DrzavaDavaoca, "RS">, broj: str
   return drzava === "HR" && broj?.length === CIFARA_BROJA_OBRTA ? "matični broj obrta" : OZNAKA_BROJA_FIRME[drzava];
 }
 
-export function ocistiBrojFirme(v: unknown, drzava: Exclude<DrzavaDavaoca, "RS">, preduzetnik = false): string | null {
+/** U Hrvatskoj se OIB firme i matični broj obrta razlikuju po dužini, jer se pravni oblik ne pita. */
+export function ocistiBrojFirme(v: unknown, drzava: Exclude<DrzavaDavaoca, "RS">): string | null {
   const s = typeof v === "string" ? v.replace(/\s/g, "") : "";
-  if (drzava === "HR" && preduzetnik) return /^9\d{7}$/.test(s) ? s : null;
+  if (drzava === "HR" && /^9\d{7}$/.test(s)) return s;
   return new RegExp(`^\\d{${CIFARA_BROJA_FIRME[drzava]}}$`).test(s) ? s : null;
 }
 

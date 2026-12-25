@@ -57,7 +57,6 @@ export default async function ProfilPage() {
         imePotvrdjeno: !!user.podaci?.imePotvrdjenoAt,
         opis: user.podaci?.opis ?? null,
         avatar: user.avatar ?? null,
-        prikaziLokaciju: user.podaci?.prikaziLokaciju ?? true,
         prikaziOpis: user.podaci?.prikaziOpis ?? false,
         prikaziPunoIme: user.podaci?.prikaziPunoIme ?? false,
         prikaziTelefon: user.podaci?.prikaziTelefon ?? false,

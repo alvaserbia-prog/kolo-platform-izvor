@@ -5,10 +5,12 @@
  * Pravilnik o projektima i kolektivnim nabavkama, Glava VII (čl. 29–34);
  * Pravilnik o KOLO sistemu čl. 17 st. 2 t. 5 i čl. 18. Odluke vlasnika O-1…O-15
  * (19.10.2026) i dopuna od 20.10.2026: odnos podnosioca prema davaocu, kontakt
- * davaoca, cena samo iz fotografije cenovnika (Fondacija cenu ne upoređuje), rok
- * važenja fiksno godinu dana, potpis jednokratnim kodom na mejl, vaučeri se
+ * davaoca, rok važenja fiksno godinu dana, vaučeri se
  * uzimaju slobodno (bez krugova, roka za prijavu i reda), davalac vidi pseudonim
- * imaoca, lista zabrane umesto zabrane od 12 meseci.
+ * imaoca, lista zabrane umesto zabrane od 12 meseci. Odluke od 24.12.2026
+ * (docs/firme-i-gazdinstva-2026-12-24.md): prijava nosi samo opis, broj vaučera i cenu iz
+ * cenovnika, bez fotografije i bez pitanja o hrani; koeficijent je 1,00 i za hranu; odnos
+ * podnosioca prema davaocu se ne navodi; potpis je jedno dugme, bez koda sa mejla.
  *
  * Zaseban fajl jer ova pravila čita i obrazac u pretraživaču. Servisni sloj
  * (`protokol/pokroviteljstvo-dobrima.ts`) ih re-eksportuje, pa server ima jedan ulaz.
@@ -34,10 +36,7 @@
  * pravila o „najnižoj ceni iz javnih izvora" više nema.
  */
 
-import {
-  poenaPoVauceruHrane, procitajOdgovoreHrane, koeficijentIzOdgovora,
-  type OdgovoriHrane, type Kategorija, type VrstaHrane,
-} from "@/lib/hrana-pravila";
+import { poenaPoVauceruHrane, type Kategorija, type VrstaHrane } from "@/lib/hrana-pravila";
 import type { UcesnikProvera } from "@/lib/nabavka-pravila";
 import { FONDACIJA } from "@/lib/donacija-ugovor";
 import { MAX_MESTA_PREDAJE, mestaPredaje, prikazMestaPredaje, procitajTackePredaje, type TackaMesta } from "@/lib/mesta-pravila";
@@ -85,8 +84,8 @@ export const MAX_AKTIVNIH_IZ_UGOVORA = 1;
 export const MAX_VAUCERA_PO_UGOVORU = 5_000;
 
 /**
- * Dokaz cene je SAMO fotografija cenovnika (čl. 28 st. 2 t. 4, čl. 29 st. 2) — jedna ili više.
- * Računi i javni izvori cene se više ne traže.
+ * Fotografija cenovnika uz prijavu partnerstva (čl. 38 st. 2). Uz vaučere se od 25.12.2026
+ * ne prilaže (odluka vlasnika 24.12.2026).
  */
 export const DOKAZ_TIPOVI: readonly string[] = ["image/jpeg", "image/png", "image/webp"];
 export const DOKAZ_MAX_BAJTOVA = 2 * 1024 * 1024;
@@ -95,13 +94,6 @@ export const DOKAZ_MAX_FAJLOVA = 5;
 
 /** Uslovi čl. 40 st. 4 t. 4 — prigovor na vaučer najkasnije toliko dana od isteka roka važenja. */
 export const ROK_PRIGOVORA_POSLE_ISTEKA_DANA = 15;
-
-/** Čl. 32 st. 1 — jednokratni kod za potpis: šest cifara, važi 15 minuta, najviše 5 pokušaja. */
-export const POTPIS_KOD_CIFARA = 6;
-export const POTPIS_KOD_TRAJANJE_MIN = 15;
-export const POTPIS_KOD_MAX_POKUSAJA = 5;
-/** Novi kod se ne šalje češće od jednom u minutu (zaštita sandučeta davaoca). */
-export const POTPIS_KOD_RAZMAK_SEKUNDI = 60;
 
 /**
  * APR — javne pretrage registara, adrese kako ih daje naslovna strana apr.gov.rs
@@ -199,95 +191,22 @@ export function obimPoStatusu(
   if (!uGranicamaVrednosti(vrednostUgovora(brojVaucera, cenaPoJedinici), prviUgovor))
     return {
       ok: false,
-      razlog: prviUgovor
-        ? "Vrednost prvog ugovora (broj vaučera × cena) mora biti između 10.000 i 50.000 dinara."
-        : PORUKA_NAJMANJA_VREDNOST,
+      razlog:
+        vrednostUgovora(brojVaucera, cenaPoJedinici) < MIN_VREDNOST_UGOVORA_RSD ? PORUKA_NAJMANJA_VREDNOST
+          : prviUgovor ? PORUKA_NAJVECA_VREDNOST_PRVOG
+          : PORUKA_PREVELIKA_VREDNOST,
     };
   return { ok: true };
 }
 
-// ─── Odnos podnosioca prema davaocu (čl. 16 st. 2 t. 4, čl. 17) ───────────────────────
+// ─── Zatečeni podaci: odnos podnosioca i pravni oblik ───────────────────────
+//
+// Odnos prema davaocu i pravni oblik se od 25.12.2026 ne navode i ne proveravaju (odluka
+// vlasnika 24.12.2026, donacije čl. 16 st. 1). Ostaju samo za prikaz ranijih upisa i prijava.
 
-export const ODNOSI_FIRME = ["ZASTUPNIK", "PREDUZETNIK", "VLASNIK", "JEDAN_OD_VLASNIKA", "STVARNI_VLASNIK", "OVLASCENO_LICE"] as const;
-export const ODNOSI_GAZDINSTVA = ["NOSILAC_GAZDINSTVA"] as const;
-export type OdnosPremaDavaocu = (typeof ODNOSI_FIRME)[number] | (typeof ODNOSI_GAZDINSTVA)[number];
-
-/**
- * Kako se odnos upisuje u ugovor i u `zastupnikFunkcija` (snimljen tekst ugovora
- * je na srpskom, kao i ostatak ugovora).
- */
-export const ODNOS_U_UGOVORU: Record<OdnosPremaDavaocu, string> = {
-  ZASTUPNIK: "zakonski zastupnik",
-  PREDUZETNIK: "preduzetnik",
-  VLASNIK: "vlasnik",
-  JEDAN_OD_VLASNIKA: "jedan od vlasnika",
-  STVARNI_VLASNIK: "stvarni vlasnik",
-  OVLASCENO_LICE: "lice ovlašćeno od nadležnog organa",
-  NOSILAC_GAZDINSTVA: "nosilac registrovanog poljoprivrednog gazdinstva",
-};
-
-/**
- * Funkcija upisana uz ime nosioca gazdinstva (ugovor, evidencija). Nosilac gazdinstva
- * nije zastupnik pravnog lica — potpisuje u svoje ime.
- */
-export const FUNKCIJA_NOSIOCA_GAZDINSTVA = ODNOS_U_UGOVORU.NOSILAC_GAZDINSTVA;
-
-/**
- * Pravni oblik pokrovitelja (donacije čl. 16 st. 2 t. 1) — određuje samo koji odnos
- * podnosilac bira i koje izjave daje. 🔴 Ne utiče na obračun doprinosa: uvećan
- * koeficijent po pravnom obliku je ukinut (17.10.2026) i ne vraća se.
- */
-export const PRAVNI_OBLICI = ["PRIVREDNO_DRUSTVO", "PREDUZETNIK", "UDRUZENJE", "ZADRUGA", "USTANOVA", "DRUGO_PRAVNO_LICE"] as const;
-export type PravniOblik = (typeof PRAVNI_OBLICI)[number];
-
-export function jePravniOblik(v: unknown): v is PravniOblik {
-  return typeof v === "string" && (PRAVNI_OBLICI as readonly string[]).includes(v);
-}
-
-/** Odnosi po pravnom obliku: vlasnici samo kod društva, organ ovlašćuje kod ostalih. */
-export const ODNOSI_PO_OBLIKU: Record<PravniOblik, readonly OdnosPremaDavaocu[]> = {
-  PRIVREDNO_DRUSTVO: ["ZASTUPNIK", "VLASNIK", "JEDAN_OD_VLASNIKA", "STVARNI_VLASNIK"],
-  PREDUZETNIK: ["PREDUZETNIK"],
-  UDRUZENJE: ["ZASTUPNIK", "OVLASCENO_LICE"],
-  ZADRUGA: ["ZASTUPNIK", "OVLASCENO_LICE"],
-  USTANOVA: ["ZASTUPNIK", "OVLASCENO_LICE"],
-  DRUGO_PRAVNO_LICE: ["ZASTUPNIK", "OVLASCENO_LICE"],
-};
-
-/**
- * Članski oblici (čl. 17 st. 1): kod udruženja i zadruge podnosioca, i kad je
- * zakonski zastupnik, ovlašćuje nadležni organ — time pokrovitelj sam bira u čiji
- * zapis ide doprinos, a Fondacija ništa ne raspoređuje.
- */
-export function jeClanskiOblik(oblik: PravniOblik | null | undefined): boolean {
-  return oblik === "UDRUZENJE" || oblik === "ZADRUGA";
-}
-
-/** Kod oblika bez vlasnika podnosilac obaveštava organe i članove, ne vlasnike. */
-export function obavestavaOrgane(oblik: PravniOblik | null | undefined): boolean {
-  return oblik === "UDRUZENJE" || oblik === "ZADRUGA" || oblik === "USTANOVA" || oblik === "DRUGO_PRAVNO_LICE";
-}
-
-/**
- * Koji su odnosi dozvoljeni: gazdinstvo — samo nosilac; pravno lice — po pravnom
- * obliku, kad je poznat (zatečeni upisi ga nemaju, pa važi ceo spisak firme).
- */
-export function odnosDozvoljen(vrstaDavaoca: VrstaDavaoca, odnos: unknown, oblik?: PravniOblik | null): odnos is OdnosPremaDavaocu {
-  const dozvoljeni: readonly string[] =
-    vrstaDavaoca === "GAZDINSTVO" ? ODNOSI_GAZDINSTVA : oblik ? ODNOSI_PO_OBLIKU[oblik] : ODNOSI_FIRME;
-  return typeof odnos === "string" && dozvoljeni.includes(odnos);
-}
-
-/**
- * Čl. 17 st. 1 — podnosilac koji nije zakonski zastupnik ni preduzetnik izjavljuje
- * da je ovlašćen da u ime davaoca zaključi ugovor. Nosilac gazdinstva potpisuje u
- * svoje ime, pa izjavu ne daje. Kod udruženja i zadruge izjavu o ovlašćenju organa
- * daje i zakonski zastupnik (donacije čl. 17 st. 1).
- */
-export function trebaIzjavaOvlascenja(odnos: OdnosPremaDavaocu, oblik?: PravniOblik | null): boolean {
-  if (jeClanskiOblik(oblik)) return true;
-  return odnos !== "ZASTUPNIK" && odnos !== "PREDUZETNIK" && odnos !== "NOSILAC_GAZDINSTVA";
-}
+export type OdnosPremaDavaocu =
+  | "ZASTUPNIK" | "PREDUZETNIK" | "VLASNIK" | "JEDAN_OD_VLASNIKA" | "STVARNI_VLASNIK" | "OVLASCENO_LICE" | "NOSILAC_GAZDINSTVA";
+export type PravniOblik = "PRIVREDNO_DRUSTVO" | "PREDUZETNIK" | "UDRUZENJE" | "ZADRUGA" | "USTANOVA" | "DRUGO_PRAVNO_LICE";
 
 // ─── Vrednost i kvote (čl. 29) ───────────────────────────────────────────────
 
@@ -300,7 +219,9 @@ export function vrednostUgovora(brojVaucera: number, cenaPoJedinici: number): nu
 // STIPS bilten se za pokroviteljstvo ukida). Bilten ostaje samo za program raspodele hrane i lanac
 // (`protokol/lanac.ts`). Kolone `stips*` nose zatečene ugovore i ne pišu se.
 
-const PORUKA_NAJMANJA_VREDNOST = "Vrednost ugovora (broj vaučera × cena) mora biti najmanje 10.000 dinara.";
+const PORUKA_NAJMANJA_VREDNOST = "Ukupno mora biti najmanje 10.000 RSD.";
+const PORUKA_NAJVECA_VREDNOST_PRVOG = "Prvi put ukupno može biti najviše 50.000 RSD.";
+const PORUKA_PREVELIKA_VREDNOST = "Vrednost ugovora je prevelika. Proveri broj vaučera i cenu.";
 
 /** Čl. 29 st. 3 — svaki ugovor najmanje 10.000 RSD, a prvi ugovor davaoca najviše 50.000 RSD. */
 export function uGranicamaVrednosti(vrednostRsd: number, prviUgovor: boolean): boolean {
@@ -343,17 +264,17 @@ export function smeNoviUgovor(u: {
   if (u.naListiZabrane)
     return {
       ok: false,
-      razlog: "Davalac je na listi zabrane posle raskida ugovora i ne može zaključiti nov ugovor dok ga Fondacija sa liste ne skine.",
+      razlog: "Posle raskida ugovora nove vaučere praviš tek kad Fondacija to dozvoli.",
     };
   if (u.uToku)
-    return { ok: false, razlog: "Za ovog davaoca već postoji prijava u toku." };
+    return { ok: false, razlog: "Prethodni vaučeri još čekaju Fondaciju." };
   const p = u.prethodni;
   if (!p) return { ok: true };
   if (p.naredniDozvoljen) return { ok: true };
   if (p.brojVaucera > 0 && p.iskorisceno / p.brojVaucera >= UDEO_ISKORISCENIH_ZA_NAREDNI) return { ok: true };
   return {
     ok: false,
-    razlog: "Naredni ugovor je moguć kada je iskorišćeno najmanje polovina vaučera prethodnog ugovora, ili kada ga Fondacija odlukom dozvoli.",
+    razlog: "Nove vaučere praviš kad se iskoristi polovina prethodnih.",
   };
 }
 
@@ -395,10 +316,11 @@ export function otpisPriRaskidu(poenEvidentirano: number, brojVaucera: number, u
 
 /**
  * Čl. 33 st. 2 — koeficijent evidencije pokroviteljstva dobrima (čl. 22 st. 2):
- * 1,00, osim hrane (čl. 22 st. 4). Ne zavisi od novčanog kumulativa ni od pravnog oblika
+ * 1,00, i za hranu (odluka vlasnika 24.12.2026). Ne zavisi od novčanog kumulativa ni od pravnog oblika
  * davaoca, jer vrednost dobara utvrđuje davalac iz sopstvenog cenovnika (čl. 29). Od
  * 18.12.2026 (odluka vlasnika „donacije 1:1“) i novac ide 1:1 (`donacija-pravila.ts`), a
- * nivoa pokrovitelja nema; hrana ostaje po koeficijentu hrane.
+ * nivoa pokrovitelja nema. Koeficijent hrane ostaje samo u programu raspodele hrane i lancu, i kod
+ * ugovora o hrani koji su prijavljeni pre 25.12.2026 (čl. 33 st. 5).
  */
 export const KOEFICIJENT_DOBARA = 1.0;
 
@@ -413,9 +335,8 @@ export function poenZaUgovor(vrednostRsd: number, koeficijent: number): number {
  */
 export const KOEFICIJENT_RASPODELE = 1.0;
 /**
- * Set 5.0.2 (nabavke čl. 31 st. 1) — kad je predmet hrana, broj POEN-a po vaučeru obuhvata
- * koeficijent hrane po poreklu (`hrana-pravila.ts`); za ostala dobra ostaje bez
- * uvećanja.
+ * Prijava o hrani podneta pre 25.12.2026 nosi snimljen `hranaKoeficijent`, pa broj POEN-a po
+ * vaučeru obuhvata i njega; nova prijava ga nema.
  */
 /** Tekst porekla u ugovoru (čl. 22 st. 5: Fondacija ga utvrđuje i upisuje u ugovor). Bez koeficijenta. */
 export const HRANA_U_UGOVORU: { vrsta: Record<VrstaHrane, string>; kategorija: Record<Kategorija, string> } = {
@@ -532,96 +453,16 @@ export function normalizujKod(kod: unknown): string {
   return typeof kod === "string" ? kod.toUpperCase().replace(/[^A-Z0-9]/g, "") : "";
 }
 
-// ─── Zaposleni davaoca (donacije čl. 32 st. 3, nabavke čl. 34 st. 1) ───────
-
-/**
- * Ko sme da potvrdi vaučer: podnosilac prijave ugovora ILI njegov aktivan
- * zaposleni — i niko drugi. Ovlašćenje je vezano za podnosioca (sve njegove
- * ugovore), ne za pojedinačan ugovor.
- *
- * 🔴 Zaposleni ne stiče nijedno drugo ovlašćenje u vezi sa ugovorom: ne vidi
- * ugovor, POEN ni dokaz cene i ne određuje druge zaposlene. Ova provera je JEDINO
- * mesto gde se zaposlenom nešto otvara.
- */
-export type OvlascenjeZaVaucer = "PODNOSILAC" | "ZAPOSLENI" | null;
-
-export function ovlascenjeZaVaucer(p: {
-  korisnikId: string;
-  podnosilacId: string;
-  /** Da li korisnik ima aktivno (neopozvano) ovlašćenje kod tog podnosioca i nalog koji ispunjava uslove. */
-  aktivanZaposleni: boolean;
-}): OvlascenjeZaVaucer {
-  if (!p.korisnikId || !p.podnosilacId) return null;
-  if (p.korisnikId === p.podnosilacId) return "PODNOSILAC";
-  return p.aktivanZaposleni ? "ZAPOSLENI" : null;
-}
-
-/** Nalog koji se određuje za zaposlenog davaoca. */
-export interface NalogZaposlenog {
-  id: string;
-  status: string;
-  deaktiviranAt: Date | null;
-  /** Verifikovan korisnik (donacije čl. 32 st. 3). */
-  verified: boolean;
-}
-
-/**
- * Zaposleni može biti samo VERIFIKOVAN korisnik sa AKTIVNIM nalogom,
- * različit od podnosioca (donacije čl. 32 st. 3). Isti uslov važi i pri
- * određivanju i pri svakoj proveri i potvrdi — nalog koji je u međuvremenu
- * suspendovan, ugašen ili izgubio potvrdu ne potvrđuje.
- */
-export function smeBitiZaposleni(n: NalogZaposlenog, davalacUserId: string): IshodProvere {
-  if (n.id === davalacUserId) return { ok: false, razlog: "Ne možeš odrediti sebe." };
-  if (n.deaktiviranAt || n.status !== "ACTIVE")
-    return { ok: false, razlog: "Vaučere u ime davaoca potvrđuje samo korisnik sa aktivnim nalogom." };
-  if (!n.verified)
-    return { ok: false, razlog: "Vaučere u ime davaoca potvrđuje samo onaj ko je u Kolu." };
-  return { ok: true };
-}
-
-// ─── Jednokratni kod za potpis (čl. 32 st. 1) ───────────────────────────────
-
-export type StanjeKoda = { hash: string | null; istice: Date | null; pokusaja: number };
-
-/**
- * Da li se uneti kod uopšte sme proveravati: kod je poslat, nije istekao i nije
- * potrošen broj pokušaja. Heš se poredi u servisu (crypto nije za pretraživač).
- */
-export function kodSmeDaSeProveri(k: StanjeKoda, sada: Date): IshodProvere {
-  if (!k.hash || !k.istice) return { ok: false, razlog: "Prvo zatraži kod za potpis." };
-  if (k.pokusaja >= POTPIS_KOD_MAX_POKUSAJA)
-    return { ok: false, razlog: "Previše pogrešnih pokušaja. Zatraži novi kod." };
-  if (k.istice.getTime() <= sada.getTime()) return { ok: false, razlog: "Kod je istekao. Zatraži novi kod." };
-  return { ok: true };
-}
-
-/** Unos koda: tačno šest cifara (razmaci se zanemaruju). */
-export function ocistiKodPotpisa(unos: unknown): string | null {
-  const s = typeof unos === "string" ? unos.replace(/\s/g, "") : "";
-  return new RegExp(`^\\d{${POTPIS_KOD_CIFARA}}$`).test(s) ? s : null;
-}
-
-/**
- * Tri potvrde pre potpisa (čl. 32 st. 1): ugovor je pročitan, podnosilac je
- * ovlašćen da ga zaključi i saglasan je da se ugovor zaključuje potvrdom na platformi.
- */
-export function potvrdePotpisaOk(p: { procitao: unknown; ovlascen: unknown; saglasan: unknown }): boolean {
-  return p.procitao === true && p.ovlascen === true && p.saglasan === true;
-}
-
 // ─── Prijava (čl. 28) ────────────────────────────────────────────────────────
 
 export type VrstaDavaoca = "FIRMA" | "GAZDINSTVO";
 
 /**
- * Prijava iz odobrenog upisa (čl. 28 st. 2 i 3): samo dobro — opis,
- * broj vaučera, cena, mesto i adresa predaje i izjava o propisima. Podaci o davaocu,
- * odnos, kontakt, izjava o ovlašćenju i potvrda o evidentiranju su u UPISU (čl. 16)
- * i u ugovor ulaze kao njegov snimak.
+ * Prijava iz odobrenog upisa (čl. 28 st. 2): šta se dobija za jedan vaučer, broj vaučera, cena
+ * iz cenovnika i mesto predaje. Podaci o davaocu i kontakt su u UPISU (čl. 16) i u ugovor ulaze
+ * kao njegov snimak. Izjavu o propisima podnosilac daje potpisom ugovora (čl. 28 st. 3).
  */
 export type PredmetPrijaveDobra = {
-  vrsta: "DOBRO" | "USLUGA";
   opis: string;
   brojVaucera: number;
   /** Uvek u dinarima. */
@@ -633,7 +474,7 @@ export type PredmetPrijaveDobra = {
   rokVazenjaMeseci: number;
   adresaPredaje: string;
   /**
-   * Set 5.0.6 — dodatna mesta predaje, odnosno pružanja (čl. 28 st. 2 t. 5), posle prvog.
+   * Set 5.0.6 — dodatna mesta predaje, odnosno pružanja (čl. 28 st. 2 t. 4), posle prvog.
    * Naselje je već razrešila ruta (`razresiNaselje`); ovde se proverava adresa i ponavljanje.
    */
   dodatnaMestaPredaje: { mesto: string; adresa: string }[];
@@ -642,15 +483,15 @@ export type PredmetPrijaveDobra = {
    * naselja). Nisu obavezne.
    */
   tackePredaje: (TackaMesta | null)[];
-  /**
-   * Set 5.0.7 — kad je predmet hrana (čl. 28 st. 2 t. 6): odgovori davaoca i kategorija i
-   * koeficijent koje sistem iz njih izvodi (čl. 22 st. 4–8). 🔴 Davalac ih ne bira i ne vidi;
-   * Fondacija ih utvrđuje prihvatanjem prijave (čl. 22 st. 5). `null` = nije hrana.
-   */
-  hrana: { odgovori: OdgovoriHrane; kategorija: Kategorija; koeficijent: number } | null;
 };
 
-const MIN_OPIS = 10;
+/** Razlog uz nacrt koji je podnosilac zamenio novim pre potpisa; takav red se ne prikazuje. */
+export const NACRT_ZAMENJEN = "Zamenjeno novom prijavom.";
+
+/** Greške po poljima: ekran svaku stavlja uz njeno polje, sve odjednom. */
+export type GreskePolja = Record<string, string>;
+
+const MIN_OPIS = 3;
 const MAX_OPIS = 500;
 const MIN_ADRESA = 3;
 const MAX_ADRESA = 200;
@@ -677,98 +518,71 @@ export function ocistiKontaktTelefon(unos: unknown): string | null {
   return cifara >= 6 && cifara <= 15 ? s : null;
 }
 
-const daJe = (v: unknown) => v === true || v === "true";
-
 /**
- * Provera prijave (čl. 28 st. 2 i 3, čl. 29). Mesto (naselje) i fotografije
- * cenovnika proverava ruta — prvo kroz `razresiNaselje`, drugo kroz `proveriDokaze`.
- * Upis (čl. 16) i njegovu spremnost proverava servis (`upisSpremanZaPrijavu`).
+ * Provera prijave (čl. 28 st. 2, čl. 29) — sve greške odjednom, po poljima (`opis`,
+ * `brojVaucera`, `cenaPoJedinici`, `mesto0`, `adresa0`, `mesto1`…). Mesto (naselje) razrešava
+ * ruta kroz `razresiNaselje` i šalje prazno kad ga nema na spisku. Upis i njegovu spremnost
+ * proverava servis (`upisSpremanZaPrijavu`), a gornju granicu prvog ugovora `obimPoStatusu`.
  */
 export function procitajPredmetDobra(
   b: Record<string, unknown>,
   /** Država registra davaoca — određuje valutu cene iz cenovnika. */
   drzava: DrzavaDavaoca = "RS",
-): { ok: true; podaci: PredmetPrijaveDobra } | { ok: false; razlog: string } {
+): { ok: true; podaci: PredmetPrijaveDobra } | { ok: false; razlog: string; greske: GreskePolja } {
   const tekst = (v: unknown) => (typeof v === "string" ? v.trim().replace(/\s+/g, " ") : "");
-  const vrsta = b.vrsta === "DOBRO" || b.vrsta === "USLUGA" ? b.vrsta : null;
-  if (!vrsta) return { ok: false, razlog: "Izaberi da li se daje dobro." };
+  const greske: GreskePolja = {};
 
   const opis = tekst(b.opis);
-  if (opis.length < MIN_OPIS || opis.length > MAX_OPIS)
-    return { ok: false, razlog: "Opiši tačno dobro (od 10 do 500 znakova)." };
+  if (opis.length < MIN_OPIS || opis.length > MAX_OPIS) greske.opis = "Napiši šta se dobija za jedan vaučer.";
 
   const brojVaucera = Number(b.brojVaucera);
   if (!Number.isInteger(brojVaucera) || brojVaucera < 1 || brojVaucera > MAX_VAUCERA_PO_UGOVORU)
-    return { ok: false, razlog: `Broj vaučera mora biti ceo broj između 1 i ${MAX_VAUCERA_PO_UGOVORU.toLocaleString("sr-RS")}.` };
+    greske.brojVaucera = `Broj vaučera mora biti ceo broj između 1 i ${MAX_VAUCERA_PO_UGOVORU.toLocaleString("sr-RS")}.`;
 
   const valuta = VALUTA_DAVAOCA[drzava];
   const cenaUValuti = Number(b.cenaPoJedinici);
   const cenaPoJedinici = uDinare(cenaUValuti, valuta);
   if (!Number.isFinite(cenaUValuti) || cenaUValuti <= 0 || Math.abs(Math.round(cenaUValuti * 100) - cenaUValuti * 100) > 1e-6)
-    return { ok: false, razlog: "Cena po jedinici mora biti pozitivan iznos, najviše na dve decimale." };
+    greske.cenaPoJedinici = "Upiši cenu.";
 
   const vrednostRsd = vrednostUgovora(brojVaucera, cenaPoJedinici);
-  // Gornja granica prvog ugovora traži podatak o ranijim ugovorima, pa je proverava `obimPoStatusu`.
-  if (vrednostRsd > TEHNICKI_MAX_VREDNOST_RSD)
-    return { ok: false, razlog: "Vrednost ugovora je prevelika. Proveri broj vaučera i cenu." };
-  if (!uGranicamaVrednosti(vrednostRsd, false)) return { ok: false, razlog: PORUKA_NAJMANJA_VREDNOST };
+  if (!greske.brojVaucera && !greske.cenaPoJedinici) {
+    if (vrednostRsd > TEHNICKI_MAX_VREDNOST_RSD) greske.cenaPoJedinici = PORUKA_PREVELIKA_VREDNOST;
+    else if (!uGranicamaVrednosti(vrednostRsd, false)) greske.cenaPoJedinici = PORUKA_NAJMANJA_VREDNOST;
+  }
 
-  // Čl. 28 st. 2 t. 5 — mesto i adresa predaje, odnosno pružanja (mesto proverava ruta).
-  const adresa = tekst(b.adresaPredaje);
-  if (adresa.length < MIN_ADRESA || adresa.length > MAX_ADRESA)
-    return { ok: false, razlog: "Upiši adresu predaje, odnosno pružanja." };
-
-  // Set 5.0.6 — više mesta predaje, odnosno pružanja: svako sa adresom, bez ponavljanja.
-  const dodatnaMestaPredaje: { mesto: string; adresa: string }[] = [];
-  const unosMesta = Array.isArray(b.dodatnaMestaPredaje) ? b.dodatnaMestaPredaje : [];
-  if (unosMesta.length > MAX_MESTA_PREDAJE - 1)
-    return { ok: false, razlog: `Navedi najviše ${MAX_MESTA_PREDAJE} mesta predaje, odnosno pružanja.` };
-  const vidjeno = new Set([`${tekst(b.mesto)}|${adresa}`.toLowerCase()]);
-  for (const m of unosMesta as { mesto?: unknown; adresa?: unknown }[]) {
-    const mesto = tekst(m?.mesto);
-    const adr = tekst(m?.adresa);
-    if (!mesto) return { ok: false, razlog: "Izaberi mesto iz spiska za svako dodatno mesto." };
-    if (adr.length < MIN_ADRESA || adr.length > MAX_ADRESA)
-      return { ok: false, razlog: "Upiši adresu za svako dodatno mesto predaje, odnosno pružanja." };
-    const kljuc = `${mesto}|${adr}`.toLowerCase();
-    if (vidjeno.has(kljuc)) return { ok: false, razlog: "Isto mesto i adresa su navedeni dvaput." };
+  // Čl. 28 st. 2 t. 4 — svako mesto predaje sa adresom, bez ponavljanja.
+  const unosMesta = Array.isArray(b.dodatnaMestaPredaje) ? (b.dodatnaMestaPredaje as { mesto?: unknown; adresa?: unknown }[]) : [];
+  const mesta = [{ mesto: b.mesto, adresa: b.adresaPredaje }, ...unosMesta].map((m) => ({ mesto: tekst(m?.mesto), adresa: tekst(m?.adresa) }));
+  if (mesta.length > MAX_MESTA_PREDAJE) greske.mesto0 = `Navedi najviše ${MAX_MESTA_PREDAJE} mesta predaje.`;
+  const vidjeno = new Set<string>();
+  mesta.forEach((m, i) => {
+    if (!m.mesto) greske[`mesto${i}`] = "Izaberi mesto sa spiska.";
+    if (m.adresa.length < MIN_ADRESA || m.adresa.length > MAX_ADRESA) greske[`adresa${i}`] = "Upiši adresu predaje.";
+    const kljuc = `${m.mesto}|${m.adresa}`.toLowerCase();
+    if (m.mesto && m.adresa && vidjeno.has(kljuc)) greske[`adresa${i}`] = "Isto mesto i adresa su navedeni dvaput.";
     vidjeno.add(kljuc);
-    dodatnaMestaPredaje.push({ mesto, adresa: adr });
-  }
+  });
+  const tackePredaje = procitajTackePredaje(b.tackePredaje, mesta.length, (lat, lng, i) =>
+    tackaUDrzavi(lat, lng, drzavaMesta(mesta[i].mesto)));
+  if (!tackePredaje && !greske.mesto0) greske.mesto0 = "Tačka mesta predaje mora biti u državi izabranog mesta.";
 
-  const mestaZaTacke = [tekst(b.mesto), ...dodatnaMestaPredaje.map((m) => m.mesto)];
-  const tackePredaje = procitajTackePredaje(b.tackePredaje, mestaZaTacke.length, (lat, lng, i) =>
-    tackaUDrzavi(lat, lng, drzavaMesta(mestaZaTacke[i])));
-  if (!tackePredaje) return { ok: false, razlog: "Tačka mesta predaje mora biti u državi izabranog mesta." };
-
-  // Čl. 28 st. 3 — izjava o propisima.
-  if (!daJe(b.izjavaPropisi))
-    return { ok: false, razlog: "Potrebna je izjava da davalac ispunjava propise za promet tog dobra, odnosno pružanje te usluge." };
-
-  // Set 5.0.2 — hrana: vrsta, poreklo, broj grla odnosno obim i izjava o poreklu
-  // (čl. 22 st. 4–5, čl. 28 st. 2 t. 6 i st. 3). Hrana je samo DOBRO.
-  let hrana: PredmetPrijaveDobra["hrana"] = null;
-  if (daJe(b.jeHrana)) {
-    if (vrsta !== "DOBRO") return { ok: false, razlog: "Hrana se prijavljuje kao dobro." };
-    const o = procitajOdgovoreHrane(b);
-    if (!o.ok) return o;
-    if (!daJe(b.izjavaPodataka)) return { ok: false, razlog: "Potrebna je izjava da su podaci o proizvodnji tačni." };
-    const { kategorija, koeficijent } = koeficijentIzOdgovora(o.odgovori);
-    hrana = { odgovori: o.odgovori, kategorija, koeficijent };
-  }
-
+  const prva = Object.values(greske)[0];
+  if (prva || !tackePredaje) return { ok: false, razlog: prva, greske };
   return {
     ok: true,
-    podaci: { vrsta, opis, brojVaucera, cenaPoJedinici, cenaUValuti, valuta, vrednostRsd, rokVazenjaMeseci: ROK_VAZENJA_MESECI, adresaPredaje: adresa, dodatnaMestaPredaje, tackePredaje, hrana },
+    podaci: {
+      opis, brojVaucera, cenaPoJedinici, cenaUValuti, valuta, vrednostRsd, rokVazenjaMeseci: ROK_VAZENJA_MESECI,
+      adresaPredaje: mesta[0].adresa, dodatnaMestaPredaje: mesta.slice(1), tackePredaje,
+    },
   };
 }
 
 export type VrstaDokaza = "CENOVNIK";
 
 /**
- * Provera priloženog dokaza (čl. 28 st. 2 t. 4): SAMO fotografija cenovnika iz koje se
- * vidi cena — najmanje jedna, za firmu i za gazdinstvo isto. Računi, javni izvori
- * cene i potvrda o upisu gazdinstva se ne traže.
+ * Provera fotografija cenovnika uz prijavu partnerstva (čl. 38 st. 2): najmanje jedna, iz
+ * koje se vidi cena.
  */
 export function proveriDokaze(fajlovi: { vrsta: VrstaDokaza; tip: string; velicina: number }[]): IshodProvere {
   if (fajlovi.length > DOKAZ_MAX_FAJLOVA) return { ok: false, razlog: `Najviše ${DOKAZ_MAX_FAJLOVA} fotografija cenovnika.` };
@@ -804,14 +618,10 @@ export function generisiUgovorDobraTekst(p: {
   naziv: string;
   pib: string | null;
   maticniBroj: string | null;
-  adresaSedista: string | null;
   bpg?: string | null;
   zastupnikImePrezime: string;
-  zastupnikFunkcija: string;
-  odnosPremaDavaocu: OdnosPremaDavaocu;
   kontaktEmail: string;
   kontaktTelefon: string;
-  vrsta: "DOBRO" | "USLUGA";
   opis: string;
   brojVaucera: number;
   /** Uvek u dinarima. */
@@ -826,8 +636,6 @@ export function generisiUgovorDobraTekst(p: {
   dodatnaMestaPredaje?: string[];
   dodatneAdresePredaje?: string[];
   datum: Date;
-  /** Set 5.0.5 — vrsta i poreklo hrane (čl. 22 st. 5); `null` = nije hrana. */
-  hrana?: { vrsta: VrstaHrane; kategorija: Kategorija } | null;
 }): string {
   const rsd = (n: number) => n.toLocaleString("sr-RS", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   const gazdinstvo = p.vrstaDavaoca === "GAZDINSTVO";
@@ -837,56 +645,42 @@ export function generisiUgovorDobraTekst(p: {
   const brojFirme = drzava === "RS"
     ? `matični broj ${p.maticniBroj ?? ""}, PIB ${p.pib ?? ""}`
     : `${oznakaBrojaFirme(drzava, p.maticniBroj)} ${p.maticniBroj ?? ""}`;
-  const predmet = p.vrsta === "DOBRO" ? "dobro" : "uslugu";
-  const predaja = p.vrsta === "DOBRO" ? "preda dobro" : "pruži uslugu";
   const mesta = mestaPredaje(p);
   // Jedno mesto: tekst kao pre seta 5.0.6. Više mesta: sva, uz izbor imaoca (nabavke čl. 32).
   const mestoClan =
     mesta.length > 1
       ? `Mesta i adrese predaje, odnosno pružanja: ${mesta.map(prikazMestaPredaje).join("; ")}. Imalac vaučer koristi na mestu koje sam izabere među navedenima.`
       : `Mesto i adresa predaje, odnosno pružanja: ${prikazMestaPredaje(mesta[0] ?? { mesto: p.mesto, adresa: p.adresaPredaje })}.`;
-  const odnos = ODNOS_U_UGOVORU[p.odnosPremaDavaocu];
-  const podnosilac = p.odnosPremaDavaocu === "ZASTUPNIK"
-    ? `${p.zastupnikImePrezime}, ${odnos} (${p.zastupnikFunkcija})`
-    : `${p.zastupnikImePrezime}, ${odnos}`;
   return [
     "UGOVOR O DONACIJI Dobara",
     "(ugovor u korist trećih lica)",
     "",
     `Zaključen dana ${p.datum.toLocaleDateString("sr-RS")} između:`,
-    gazdinstvo
-      ? `1) ${p.zastupnikImePrezime}, nosilac registrovanog poljoprivrednog gazdinstva „${p.naziv}", ` +
-        `broj gazdinstva ${p.bpg ?? ""}${uDrzavi} (u daljem tekstu: Davalac), i`
-      : `1) ${p.naziv}, sa sedištem na adresi ${p.adresaSedista ?? ""}${uDrzavi}, ${brojFirme}, ` +
-        `koga zastupa ${podnosilac} (u daljem tekstu: Davalac), i`,
+    (gazdinstvo
+      ? `1) registrovano poljoprivredno gazdinstvo „${p.naziv}", broj gazdinstva ${p.bpg ?? ""}${uDrzavi}, koje zastupa `
+      : `1) ${p.naziv}${uDrzavi}, ${brojFirme}, koga zastupa `) +
+      `${p.zastupnikImePrezime} (u daljem tekstu: Davalac), i`,
     `2) ${FONDACIJA} (u daljem tekstu: Fondacija).`,
     "",
     `Kontakt Davaoca: adresa elektronske pošte ${p.kontaktEmail}, telefon ${p.kontaktTelefon}.`,
-    gazdinstvo
-      ? `Ugovor u ime Davaoca zaključuje ${p.zastupnikImePrezime}, nosilac gazdinstva.`
-      : `Ugovor u ime Davaoca zaključuje ${p.zastupnikImePrezime}; odnos prema Davaocu: ${odnos}.`,
+    `Ugovor u ime Davaoca zaključuje ${p.zastupnikImePrezime}.`,
     "",
-    `Član 1. Davalac se obavezuje da bez naknade ${predaja} licima koja uzmu vaučer u raspodeli Fondacije, i to: ${p.opis}.` +
-      (p.hrana
-        ? ` Predmet je hrana (${HRANA_U_UGOVORU.vrsta[p.hrana.vrsta]}); poreklo, koje Fondacija utvrđuje prihvatanjem prijave na osnovu podataka Davaoca: ${HRANA_U_UGOVORU.kategorija[p.hrana.kategorija]}.`
-        : ""),
-    `Član 2. Davalac izdaje ${p.brojVaucera} vaučera; svaki vaučer glasi na ${p.vrsta === "DOBRO" ? "jedno tačno određeno dobro" : "jednu tačno određenu uslugu"} iz člana 1. ` +
+    `Član 1. Davalac se obavezuje da bez naknade preda robu, odnosno pruži uslugu licima koja uzmu vaučer u raspodeli Fondacije. Za jedan vaučer lice dobija: ${p.opis}.`,
+    `Član 2. Davalac izdaje ${p.brojVaucera} vaučera; svaki vaučer glasi na ono što je navedeno u članu 1. ` +
       (valuta && p.cenaUValuti != null
-        ? `Vrednost donacije iznosi ${rsd(p.vrednostRsd)} dinara (${p.brojVaucera} × ${rsd(p.cenaUValuti)} ${valuta.oznaka}, prema ceni koju Davalac primenjuje u prometu, po stalnom odnosu 1 ${valuta.oznaka} = ${valuta.uDinarima} dinara).`
-        : `Vrednost donacije iznosi ${rsd(p.vrednostRsd)} dinara (${p.brojVaucera} × ${rsd(p.cenaPoJedinici)} dinara, prema ceni koju Davalac primenjuje u prometu).`),
+        ? `Vrednost donacije iznosi ${rsd(p.vrednostRsd)} dinara (${p.brojVaucera} × ${rsd(p.cenaUValuti)} ${valuta.oznaka}, prema ceni iz cenovnika Davaoca, po stalnom odnosu 1 ${valuta.oznaka} = ${valuta.uDinarima} dinara).`
+        : `Vrednost donacije iznosi ${rsd(p.vrednostRsd)} dinara (${p.brojVaucera} × ${rsd(p.cenaPoJedinici)} dinara, prema ceni iz cenovnika Davaoca).`),
     `Član 3. Vaučeri važe jednu godinu od izdavanja. ${mestoClan}`,
     // Član 2 i 4 po donacijama čl. 31 st. 2 t. 3 i 5 posle kruga 4 doktrine u aktima (19.12.2026);
     // član 6 ostaje ceo (odluka vlasnika za obrasce: deli odgovornost između strana).
     "Član 4. Donacija je dobrovoljna i bez naknade i Davalac njome ne stiče prednost u postupcima Fondacije.",
-    `Član 5. Davalac se obavezuje da do isteka roka važenja vaučera drži dobra raspoloživa, odnosno obezbedi termine, i da ${predmet} da u istom kvalitetu kao drugim licima.`,
+    `Član 5. Davalac se obavezuje da do isteka roka važenja vaučera drži robu raspoloživu, odnosno obezbedi termine, i da robu, odnosno uslugu da u istom kvalitetu kao drugim licima.`,
     "Član 6. Lice kome je vaučer izdat stiče sopstveno pravo da od Davaoca zahteva predaju dobra, odnosno pružanje usluge. Fondacija ne stiče svojinu ni državinu dobara, ne pruža usluge i ne odgovara za ispunjenje obaveze Davaoca. Za kvalitet, nedostatke i bezbednost Davalac odgovara imaocu vaučera neposredno.",
     "Član 7. Davalac se obavezuje da pri predaji dobra, odnosno pružanju usluge izda račun propisan za taj promet, kada je propisan.",
     "Član 8. Poreske obaveze koje proizlaze iz ove donacije snosi Davalac u skladu sa propisima. Fondacija ne pruža poreski savet.",
-    "Član 9. Ugovor se zaključuje elektronskim putem na platformi KOLO. Podnosilac ga potpisuje pri podnošenju prijave, potvrdom na platformi i unosom jednokratnog koda dostavljenog na njegovu adresu elektronske pošte, a Fondacija ga potpisuje prihvatanjem prijave; ugovor je zaključen trenutkom prihvatanja. Tako zaključen ugovor punovažan je bez pečata i svojeručnog potpisa. Platforma beleži vreme zaključenja i kontrolni broj teksta i dostavlja Davaocu primerak ugovora za štampu.",
+    "Član 9. Ugovor se zaključuje elektronskim putem na platformi KOLO. Podnosilac ga potpisuje pri podnošenju prijave, potvrdom na platformi sa sopstvenog naloga, a Fondacija ga potpisuje prihvatanjem prijave; ugovor je zaključen trenutkom prihvatanja. Tako zaključen ugovor punovažan je bez pečata i svojeručnog potpisa. Platforma beleži vreme zaključenja i kontrolni broj teksta i dostavlja Davaocu primerak ugovora za štampu.",
     "",
-    gazdinstvo
-      ? `Potvrdom na platformi ${p.zastupnikImePrezime} potvrđuje da je nosilac navedenog gazdinstva i da prihvata uslove ugovora.`
-      : `Potvrdom na platformi ${p.zastupnikImePrezime} potvrđuje svoje ovlašćenje da u ime Davaoca zaključi ovaj ugovor i da prihvata uslove ugovora.`,
+    `Potpisom ${p.zastupnikImePrezime} potvrđuje da je ugovor pročitan i da ga zaključuje u ime Davaoca, i izjavljuje da Davalac ispunjava propise koji važe za promet te robe, odnosno za pružanje te usluge.`,
   ].join("\n");
 }
 

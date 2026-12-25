@@ -49,7 +49,6 @@ export default async function KorisniciPage() {
         location: true,
         createdAt: true,
         ...IZBOR_STATUSA,
-        podaci: { select: { prikaziLokaciju: true } },
         wallet: { select: { id: true, balance: true } },
         listings: { where: { status: "ACTIVE" }, select: { id: true }, take: 1 },
       },
@@ -70,9 +69,7 @@ export default async function KorisniciPage() {
   const mojeMesto = koordinateZaMesto(ja?.location);
 
   const spisak: KorisnikUSpisku[] = korisnici.map((k) => {
-    // 🔴 Sakriveno mesto ne izlazi sa servera ni kao naziv ni kao udaljenost. Ko podešavanja
-    // nije dirao nema red u `podaci`, a prekidač na njegovom profilu stoji uključen.
-    const mesto = k.podaci?.prikaziLokaciju === false ? null : k.location;
+    const mesto = k.location;
     const tacka = mojeMesto ? koordinateZaMesto(mesto) : null;
     const vidjen = poseta.get(k.id);
     return {

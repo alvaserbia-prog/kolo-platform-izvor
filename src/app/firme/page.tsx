@@ -15,22 +15,18 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 /**
- * Firme — spisak firmi koje kroz pokroviteljstvo dobrima trenutno
- * nude vaučere (meni „Podrži", odluka vlasnika 20.10.2026). Vaučeri prikazuju
- * ponudu po dobru, ovde je ista ponuda po firmi.
+ * Firme i gazdinstva — spisak onih koji trenutno imaju slobodne vaučere (odluka vlasnika
+ * 24.12.2026, br. 1). Vaučeri prikazuju ponudu po dobru, ovde je ista ponuda po firmi.
  *
- * 🔴 Uz firmu samo naziv, logotip, mesto, adresa i ponuda vaučera (donacije čl. 26
- * st. 2) — bez opisa, reklamnog teksta i veze ka internet stranici, jer
- * pokrovitelj ne stiče promociju. Na spisku je samo firma koja trenutno ima
- * slobodne vaučere: upis bez doprinosa bi bio reklama. Novčani pokrovitelji su
- * na rang-listi (`/pokrovitelji`).
+ * 🔴 Uz naziv samo logotip, mesto, adresa i ponuda vaučera (donacije čl. 26 st. 2) — bez opisa,
+ * reklamnog teksta i veze ka internet stranici. Novčani pokrovitelji su na `/pokrovitelji`.
  */
 export default async function FirmePage() {
   const session = await sesija();
   const t = await getTranslations("firme");
 
   const firme = (await pokroviteljiZaMapu())
-    .filter((p) => p.vrsta === "FIRMA" && p.vauceri > 0)
+    .filter((p) => p.vauceri > 0)
     .sort((a, b) => a.mesto.localeCompare(b.mesto, "sr") || a.naziv.localeCompare(b.naziv, "sr"));
   const smeUpis = !!session && session.user.verified;
 
@@ -39,17 +35,14 @@ export default async function FirmePage() {
       <NaslovStranice naslov={t("naslov")} opis={t("uvod")} />
 
       {smeUpis && (
-        <Kartica className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-          <p className="text-sm text-kolo-text">{t("moje_poziv")}</p>
-          <div className="flex flex-wrap gap-2 shrink-0">
-            <Link href="/postani-pokrovitelj" className={klaseDugmeta({ varijanta: "sekundarno" })}>
-              {t("moje_firme")}
-            </Link>
-            <Link href="/postani-pokrovitelj/upis?vrsta=FIRMA" className={klaseDugmeta()}>
-              {t("upisi_firmu")}
-            </Link>
-          </div>
-        </Kartica>
+        <div className="flex flex-wrap gap-2">
+          <Link href="/postani-pokrovitelj/upis" className={klaseDugmeta()}>
+            {t("upisi_firmu")}
+          </Link>
+          <Link href="/postani-pokrovitelj" className={klaseDugmeta({ varijanta: "sekundarno" })}>
+            {t("moje_firme")}
+          </Link>
+        </div>
       )}
 
       {firme.length === 0 ? (
@@ -66,7 +59,10 @@ export default async function FirmePage() {
               >
                 <LogotipPokrovitelja url={f.logoUrl} />
                 <div className="min-w-0">
-                  <p className="font-semibold text-kolo-text">{f.naziv}</p>
+                  <p className="font-semibold text-kolo-text">
+                    {f.naziv}
+                    {f.vrsta === "GAZDINSTVO" && <span className="ml-2 text-xs font-normal text-kolo-muted">{t("oznaka_gazdinstvo")}</span>}
+                  </p>
                   <p className="mt-0.5 text-xs text-kolo-muted">{f.adresa ? `${f.adresa}, ${f.mesto}` : f.mesto}</p>
                   <p className="mt-2 text-xs text-kolo-green-700">{t("vaucera_n", { n: f.vauceri })}</p>
                 </div>

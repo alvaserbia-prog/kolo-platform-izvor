@@ -90,13 +90,11 @@
 
 2) kada Fondacija utvrdi prijem njegove javne donacije u iznosu od najmanje 5.000 dinara, izvršene jednom uplatom, pri čemu se ime uplatioca iz izvoda poklapa sa imenom i prezimenom na profilu korisnika i uplatilac ne stoji uz drugi nalog;
 
-3) kada Fondacija utvrdi prijem novčanog pokroviteljstva po prijavi koju je podneo, po Pravilniku o pokroviteljstvu i donacijama;
+3) kada se njegovi oglasi domaće hrane dostave Fondaciji na pregled (Pravilnik o domaćoj hrani).
 
-4) kada se njegovi oglasi domaće hrane dostave Fondaciji na pregled (Pravilnik o domaćoj hrani).
+(2) U slučajevima iz tačaka 2 i 3 stava 1 Fondacija, pošto podatke o uplatiocu, odnosno podnosiocu uporedi sa nalogom, korisniku nudi spisak, a korisnik se stavlja na spisak za poziv kada sam ostavi podatke iz člana 9. Uplata i odobrenje oglasa domaće hrane ne potvrđuju stvarnost.
 
-(2) U slučajevima iz tačaka 2 do 4 stava 1 Fondacija, pošto podatke o uplatiocu, odnosno podnosiocu uporedi sa nalogom, korisniku nudi spisak, a korisnik se stavlja na spisak za poziv kada sam ostavi podatke iz člana 9. Uplata, pokroviteljstvo i odobrenje oglasa domaće hrane ne potvrđuju stvarnost.
-
-(3) Anonimna donacija, zbir više manjih uplata, uplata za koju je utvrđeno da uplatilac stoji uz drugi nalog i pokroviteljstvo dobrima ne dovode na spisak za poziv.
+(3) Anonimna donacija, zbir više manjih uplata i uplata za koju je utvrđeno da uplatilac stoji uz drugi nalog ne dovode na spisak za poziv.
 
 (4) Na spisak za poziv dolazi i gost Kola koji traži potvrdu na osnovu razgovora telefonom, kada ispuni uslove iz člana 16 stav 1. Gost Kola koji je upisao ZRNO dolazi na prvo mesto spiska.
 

@@ -110,6 +110,12 @@ export default function PokroviteljUpisiTab({ onDone }: { onDone?: () => void })
       izmena ? { odobri: false, razlog: razlog.trim() } : { razlog: razlog.trim() });
   }
 
+  async function obrisi(u: Upis) {
+    const razlog = await unesi({ poruka: t("upisi_obrisi_prompt", { naziv: u.naziv }), opasno: true, dugme: t("upisi_obrisi") });
+    if (!razlog?.trim()) return;
+    void radnja(u.id, `/api/admin/pokroviteljstvo/upisi/${u.id}/obrisi`, { razlog: razlog.trim() });
+  }
+
   const STATUS: Record<Upis["status"], string> = {
     NA_PROVERI: t("upisi_status_na_proveri"),
     ODOBREN: t("upisi_status_odobren"),
@@ -177,16 +183,17 @@ export default function PokroviteljUpisiTab({ onDone }: { onDone?: () => void })
                       : `${oznakaBrojaFirme(u.drzava, u.maticniBroj)} ${u.maticniBroj ?? "—"}`}
                   </span>
                 </p>
-                {firma && <p className="text-xs text-kolo-muted">{t("upis_pravni_oblik")}: {u.pravniOblik ? t(`pravni_oblik_${u.pravniOblik}`) : "—"} · {t("pokr_prijave_sediste")}: {u.adresaSedista ?? "—"}</p>}
+                {/* Pravni oblik, sedište i odnos se od 25.12.2026 ne navode; prikazuju se kod ranijih upisa. */}
+                {firma && (u.pravniOblik || u.adresaSedista) && <p className="text-xs text-kolo-muted">{t("upis_pravni_oblik")}: {u.pravniOblik ? t(`pravni_oblik_${u.pravniOblik}`) : "—"} · {t("pokr_prijave_sediste")}: {u.adresaSedista ?? "—"}</p>}
                 <p className="text-xs text-kolo-muted">
-                  {firma ? t("pokr_prijave_zastupnik") : t("dobra_nosilac")}: {u.imePrezime ?? "—"}
+                  {t("upisi_ime")}: {u.imePrezime ?? "—"}
                   {u.odnosPremaDavaocu && ` (${t(`upisi_odnos_${u.odnosPremaDavaocu}`)}${u.zastupnikFunkcija ? `, ${u.zastupnikFunkcija}` : ""})`}
                   {" · "}{t.rich("upisi_vodi", { pseudonim: u.vlasnikPseudonim, ime: (c) => <Pseudonim>{c}</Pseudonim> })}
                 </p>
                 <p className="text-xs text-kolo-muted">{t("dobra_kontakt")}: {u.kontaktEmail ?? "—"} · {u.kontaktTelefon ?? "—"}</p>
                 <p className="text-xs text-kolo-muted">
                   {t("upisi_mapa")}: {u.mapaMesto ?? "—"}{u.mapaAdresa ? `, ${u.mapaAdresa}` : ""}
-                  {u.izjavaAdresaAt ? ` · ${t("upisi_izjava_adresa_data")}` : ` · ${t("upisi_izjava_adresa_nema")}`}
+                  {u.izjavaAdresaAt ? ` · ${t("upisi_izjava_adresa_data")}` : ""}
                 </p>
                 <p className="text-xs text-kolo-muted">
                   {u.izjavaOvlascenjaAt && `${t("dobra_izjava_ovlascenje_data")} · `}
@@ -254,6 +261,15 @@ export default function PokroviteljUpisiTab({ onDone }: { onDone?: () => void })
                   </button>
                 </div>
               </details>
+            )}
+
+            {/* Brisanje na zahtev firme čiji je upis izvršen bez njenog znanja (čl. 18 st. 5). */}
+            {u.status !== "ODBIJEN" && !u.obrisanAt && (
+              <div className="border-t border-kolo-border pt-2">
+                <button onClick={() => obrisi(u)} disabled={radi === u.id} className={klaseDugmeta({ varijanta: "tiho", velicina: "sm" })}>
+                  {t("upisi_obrisi")}
+                </button>
+              </div>
             )}
 
             {u.izmenaPodnetaAt && !u.obrisanAt && (

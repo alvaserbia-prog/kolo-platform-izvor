@@ -48,7 +48,7 @@
 
 7) **pseudonym**: the account name under which the user is visible in the system and in the ledger;
 
-8) **place**: a settlement from the register of settlements that the user states in their account; a cooperative operates in the place it has determined.
+8) **place**: a settlement from the register of settlements that the user states when opening the account and keeps in their account; a cooperative operates in the place it has determined.
 
 (4) Proof of reality:
 
@@ -194,7 +194,7 @@ A donation of money to the Foundation and sponsorship, in money and in goods and
 
 (2) Personal data are stored on the infrastructure provided by the Foundation (Article 4), with processors with whom the Foundation concludes a processing agreement.
 
-(3) Data that a user submits voluntarily for easier use of the platform may be amended or deleted by the user; their entry is not a condition for proof of reality or for access to system functions, except for the first and last name, place and telephone number, which are a condition for the call list (Article 31).
+(3) Data that a user submits voluntarily for easier use of the platform may be amended or deleted by the user; their entry is not a condition for proof of reality or for access to system functions, except for the first and last name and telephone number, which are a condition for the call list (Article 31). The user states the place when opening the account; the user may amend it, but may not delete it while the account exists.
 
 (4) The second limit is the common-good licences (Article 5): the software and content may not be re-licensed under more restrictive terms.
 
@@ -226,7 +226,7 @@ A donation of money to the Foundation and sponsorship, in money and in goods and
 
 4) write-off of the contribution for home-produced food following an untrue declaration (Article 39 and the Rulebook on Home-Produced Food), and of the difference in the farm contribution upon handover in the food distribution programme where the data on origin were incorrect (Rulebook on Projects and Collective Procurement, Article 41);
 
-5) write-off upon non-performance of sponsorship in goods and services, to the user who submitted the application, for each voucher that the giver did not perform (Rulebook on Sponsorship and Donations, Article 35);
+5) write-off upon non-performance of sponsorship in goods and services, to the user who submitted the application, for each voucher that the giver did not perform or that lapsed through the deletion of an entry made without the giver's knowledge (Rulebook on Sponsorship and Donations, Articles 18 and 35);
 
 6) write-off upon establishing a multiple account: from the account that the person retains, the net amount of re-registrations from the account that ceases is written off, while the records of other persons are not affected (Rulebook on Proof of Reality, Article 14);
 
@@ -358,7 +358,7 @@ By virtue of that position, a Kolo keeper acquires no right to a payout or to th
 
 (1) A user holds one of four statuses: Kolo candidate, Kolo guest, Kolo member or Kolo keeper.
 
-(2) The rights and restrictions according to status are established by the Terms of Use and the Rulebook on Proof of Reality. For a Kolo candidate, contribution is recorded only through the channels under points 3, 4 and 8 of Article 19.
+(2) The rights and restrictions according to status are established by the Terms of Use and the Rulebook on Proof of Reality. For a Kolo candidate, contribution is recorded only through the channels under points 3 and 8 of Article 19.
 
 (3) A Kolo guest becomes a Kolo member when confirmed, in accordance with the Rulebook on Proof of Reality; never automatically. The confirmation of a Kolo guest does not add a new step in the chain of acquaintances and no POEN is recorded for it. The activation of ZRNO and the rights arising from activation are bound to confirmed status.
 
@@ -374,7 +374,7 @@ By virtue of that position, a Kolo keeper acquires no right to a payout or to th
 
 (2) A user's reality is confirmed exclusively through the chain of acquaintances. Reality is established by one person, once: by a confirmation or by an introduction into the Kolo. A user is either in the Kolo or not; belonging to the Kolo has no degrees, and the difference between a confirmation and an introduction into the Kolo determines only the actions that the Foundation's acts attach to a Kolo member.
 
-(3) A payment, sponsorship and the approval of home-produced food listings do not confirm reality. On their basis a user may come onto the call list, under the conditions of the Rulebook on Proof of Reality. The recording of a contribution for a donation or sponsorship does not depend on the call.
+(3) A payment and the approval of home-produced food listings do not confirm reality. On their basis a user may come onto the call list, under the conditions of the Rulebook on Proof of Reality. The recording of a contribution for a donation or sponsorship does not depend on the call.
 
 (4) Proof of reality does not require the collection of personal documents or the unique citizen identification number. The contribution ledger is kept under a pseudonym; the first and last name, where entered, is kept on the profile (Article 31).
 
@@ -386,7 +386,7 @@ By virtue of that position, a Kolo keeper acquires no right to a payout or to th
 
 (1) The first and last name is a profile field entered by the user themselves. One first and last name is kept per account. Entering it is not mandatory, except as a condition for a public donation, for acquiring the capacity of a cooperative member, for a sponsorship application and for entering the call list.
 
-(2) The first and last name receives the label "name confirmed" when the Foundation compares it with a document and establishes that it matches: with the name of the payer on the statement of the Foundation's account or with the data on the person representing the sponsor from the register in which the sponsor is entered. The document against which the name was compared is recorded alongside the label. The label is information only: it does not change the user's status and does not introduce the user into the Kolo, and reality is confirmed only in the chain of acquaintances.
+(2) The first and last name receives the label "name confirmed" when the Foundation compares it with the name of the payer on the statement of the Foundation's account and establishes that it matches. The document against which the name was compared is recorded alongside the label. The label is information only: it does not change the user's status and does not introduce the user into the Kolo, and reality is confirmed only in the chain of acquaintances.
 
 (3) While the first and last name has no label, the user changes it themselves. A confirmed first and last name is changed only through the Foundation, with a new document.
 
@@ -414,7 +414,7 @@ By virtue of that position, a Kolo keeper acquires no right to a payout or to th
 
 (3) No monetary compensation is paid to the user.
 
-(4) Upon termination of status, the pseudonymisation of the user's data is initiated: the email address, voluntarily submitted data and the first and last name are deleted, except in the case under paragraph 7, the user's connections in the chain of acquaintances are pseudonymised, and the numerical history is retained under a pseudonym that does not point to the name, until the replacement of the pseudonym with a designation referred to in Article 55 paragraph 3. Confirmations and introductions that the user gave remain.
+(4) Upon termination of status, the pseudonymisation of the user's data is initiated: the email address, the place, voluntarily submitted data and the first and last name are deleted, except in the case under paragraph 7, the user's connections in the chain of acquaintances are pseudonymised, and the numerical history is retained under a pseudonym that does not point to the name, until the replacement of the pseudonym with a designation referred to in Article 55 paragraph 3. Confirmations and introductions that the user gave remain.
 
 (5) The numerical history is kept for the establishment, exercise or defence of legal claims and for preserving the integrity of the ledger on which other users rely, and the dinar records of donations and sponsorship also for compliance with a legal obligation of retention (Privacy Policy).
 
@@ -460,7 +460,7 @@ By virtue of that position, a Kolo keeper acquires no right to a payout or to th
 
 (1) Sponsorship is realised by donating money to the Foundation or by an agreement on sponsorship in goods and services for the benefit of users. Sponsorship in goods and services is deemed realised when the agreement has been signed and the vouchers issued; the Foundation does not receive or possess the goods and services. The contribution is noted when the agreement has been concluded, because at that moment the giver's obligation in favour of the voucher holders arose, and it is recorded in the following accounting period. If the giver does not perform the obligation, the ledger is corrected under Article 17 paragraph 2 point 5.
 
-(2) The sponsorship contribution is recorded in the record of the user who submitted the sponsorship application on behalf of the sponsor. Where the application is prepared by the Foundation, the agreement is accepted on behalf of the sponsor by a person authorised for the sponsor, from their own account, and the contribution is recorded to that person; it is never recorded to the person who prepared the application on behalf of the Foundation (Rulebook on Sponsorship and Donations). The Foundation establishes the receipt of sponsorship in money, or that the agreement on sponsorship in goods and services has been concluded and the price list attached; the number of POEN is determined by the Protocol automatically, pursuant to the parameters of the Rulebook on Sponsorship and Donations. The contribution of sponsorship in money is noted upon the establishment of receipt and recorded in the following accounting period; it is not recorded in advance.
+(2) The sponsorship contribution is recorded in the record of the user who submitted the sponsorship application on behalf of the sponsor. Where the application is prepared by the Foundation, the agreement is accepted on behalf of the sponsor by the participant who will maintain the entry, from their own account, and the contribution is recorded to that participant; it is never recorded to the person who prepared the application on behalf of the Foundation (Rulebook on Sponsorship and Donations). The Foundation establishes the receipt of sponsorship in money, or that the agreement on sponsorship in goods and services has been concluded; the number of POEN is determined by the Protocol automatically, pursuant to the parameters of the Rulebook on Sponsorship and Donations. The contribution of sponsorship in money is noted upon the establishment of receipt and recorded in the following accounting period; it is not recorded in advance.
 
 (3) The relationship between the Foundation and the sponsor is governed by a donation agreement. The Foundation maintains a record of the link between the sponsor and the user to whom the contribution is recorded.
 
@@ -644,7 +644,7 @@ The Upper Kolo is a special body of the Foundation established by this Rulebook,
 
 (2) Visitors see general indicators, while Kolo candidates additionally see the amounts and timestamps of transactions and, alongside records of exchanges, the pseudonyms of the parties, without the state of the records. Exceptionally, a Kolo candidate sees the list of donations, in which the donor of a public donation is stated by first and last name, together with the amount and date, without the pseudonym (Rulebook on Sponsorship and Donations).
 
-(3) The availability under paragraphs 1 and 2 does not encompass the record of the chain of acquaintances, the first and last name, voluntarily entered data or special categories of data. The scope of availability is established in more detail by the Privacy Policy.
+(3) The availability under paragraphs 1 and 2 does not encompass the record of the chain of acquaintances, the first and last name, the place, voluntarily entered data or special categories of data. The scope of availability is established in more detail by the Privacy Policy.
 
 (4) A user may at all times see their own records and their own noted contribution. A noted contribution is not visible to other users and does not enter public aggregates until it is recorded.
 

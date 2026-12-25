@@ -58,7 +58,7 @@
 
 ### Član 6 — Nalog
 
-(1) Pri otvaranju naloga obrađujemo: pseudonim koji sami birate, adresu elektronske pošte, lozinku, koja se čuva isključivo u obliku iz koga se ne može pročitati, datum otvaranja naloga i izjavu o punoletstvu. Uz nalog se vode i: izabrani jezik, podatak da ste potvrdili adresu elektronske pošte, podešavanje obaveštenja elektronskom poštom, obaveštenja koja Vam Platforma šalje i Vaši raniji pseudonimi.
+(1) Pri otvaranju naloga obrađujemo: pseudonim koji sami birate, adresu elektronske pošte, lozinku, koja se čuva isključivo u obliku iz koga se ne može pročitati, mesto u kome živite, datum otvaranja naloga i izjavu o punoletstvu. Uz nalog se vode i: izabrani jezik, podatak da ste potvrdili adresu elektronske pošte, podešavanje obaveštenja elektronskom poštom, obaveštenja koja Vam Platforma šalje i Vaši raniji pseudonimi.
 
 (2) Raniji pseudonim se čuva da bi ranije podeljene veze ka Vašem profilu vodile na Vaš nalog i da ga drugi korisnik ne bi preuzeo; briše se kada se vratite na taj pseudonim i gašenjem naloga.
 
@@ -66,7 +66,7 @@
 
 (4) Ako uključite obaveštenja na uređaju, obrađujemo adresu pretplate koju daje Vaš pretraživač i oznaku pretraživača; pretplata se briše kada obaveštenja isključite i gašenjem naloga.
 
-(5) Svrha obrade: vođenje naloga, prijava na Platformu, komunikacija sa Vama i bezbednost pristupa.
+(5) Svrha obrade: vođenje naloga, prijava na Platformu, komunikacija sa Vama i bezbednost pristupa. Mesto obrađujemo da bismo Vam prikazali oglase i korisnike po udaljenosti i da bismo primenili pravila koja zavise od mesta: pripadnost mestu u kome deluje zadruga, mesto spora i državu u kojoj živite.
 
 (6) Pravni osnov: izvršenje ugovora (član 12 stav 1 tačka 2 ZZPL-a): otvaranjem naloga i prihvatanjem Uslova korišćenja zasnivate ugovorni odnos sa Fondacijom.
 
@@ -74,9 +74,11 @@
 
 (8) Podaci iz ovog člana čuvaju se dok nalog postoji; posledice prestanka statusa utvrđene su članom 37.
 
+(9) Mesto birate sa spiska naselja; ako živite u državi čija naselja nisu na spisku, birate državu i upisujete mesto. Adresu ne tražimo. Mesto vide učesnici; kandidat Kola ga vidi samo na Vašem profilu (član 16 Uslova korišćenja). Mesto možete izmeniti, ali ne i obrisati dok nalog postoji.
+
 ### Član 7 — Dobrovoljno uneti podaci
 
-(1) Možete, po sopstvenom izboru, uneti ime i prezime, broj telefona, mesto, opis i profilnu sliku i izabrati kategorije oglasa koje pratite. Unošenje tih podataka nije uslov za dokaz stvarnosti ni za pristup funkcijama sistema, osim što je ime i prezime uslov za učešće iz člana 24 stav 1, a mesto i broj telefona za spisak za poziv (član 16).
+(1) Možete, po sopstvenom izboru, uneti ime i prezime, broj telefona, opis i profilnu sliku i izabrati kategorije oglasa koje pratite. Unošenje tih podataka nije uslov za dokaz stvarnosti ni za pristup funkcijama sistema, osim što je ime i prezime uslov za učešće iz člana 24 stav 1, a broj telefona za spisak za poziv (član 16).
 
 (2) Ime i prezime i broj telefona vidljivi su učesnicima samo ako to sami izaberete na profilu; izbor možete povući u svakom trenutku, posle čega se ti podaci više ne prikazuju drugim korisnicima. Povlačenje ne dira ono što su treća lica eventualno već zabeležila van Platforme.
 
@@ -86,7 +88,7 @@
 
 (5) Pravni osnov: pristanak (član 12 stav 1 tačka 1 ZZPL-a). Podatke možete izmeniti ili obrisati u svakom trenutku, čime povlačite pristanak, osim podataka iz stava 6; povlačenje ne utiče na zakonitost obrade pre povlačenja.
 
-(6) Mesto i broj telefona koje ste ostavili za spisak za poziv možete izmeniti, ali ne i obrisati dok nalog postoji. Posle povlačenja zahteva oni se, kao i ime i prezime, čuvaju po osnovu legitimnog interesa Fondacije da isto lice ne vodi više naloga, i na tu obradu imate pravo prigovora (članovi 16, 17 i 38).
+(6) Broj telefona koji ste ostavili za spisak za poziv možete izmeniti, ali ne i obrisati dok nalog postoji. Posle povlačenja zahteva on se, kao i ime i prezime, čuva po osnovu legitimnog interesa Fondacije da isto lice ne vodi više naloga, i na tu obradu imate pravo prigovora (članovi 16, 17 i 38).
 
 ### Član 8 — Pristanak i dokaz pristanka
 
@@ -226,7 +228,7 @@
 
 ### Član 16 — Spisak za poziv
 
-(1) Na spisak za poziv dolazite pod uslovima iz člana 8 Pravilnika o dokazu stvarnosti: kao korisnik koji ne poznaje nijednog člana Kola, kada sami podnesete zahtev za razgovor ili kada prihvatite ponudu Fondacije posle javne donacije, novčanog pokroviteljstva ili kada se Vaši oglasi domaće hrane dostave Fondaciji na pregled, odnosno kao gost Kola, zahtevom za razgovor radi potvrde.
+(1) Na spisak za poziv dolazite pod uslovima iz člana 8 Pravilnika o dokazu stvarnosti: kao korisnik koji ne poznaje nijednog člana Kola, kada sami podnesete zahtev za razgovor ili kada prihvatite ponudu Fondacije posle javne donacije ili kada se Vaši oglasi domaće hrane dostave Fondaciji na pregled, odnosno kao gost Kola, zahtevom za razgovor radi potvrde.
 
 (2) Pre nego što dođete na spisak, sami upisujete ime i prezime, mesto i broj telefona, koji su uslov za dolazak na spisak, i obaveštavamo Vas da će Vas pozvati član Kola, odnosno čuvar Kola, i da će on videti Vaše ime i prezime i broj telefona, kao i da li isti broj ili isto ime i prezime stoje uz drugi nalog, uz mesto tog naloga.
 
@@ -312,27 +314,27 @@
 
 ### Član 22 — Pokrovitelji
 
-(1) Pri upisu pokrovitelja u evidenciju pokrovitelja (član 16 Pravilnika o pokroviteljstvu i donacijama) obrađujemo: naziv, pravni oblik, adresu sedišta i broj iz registra pravnog lica, odnosno preduzetnika (u Srbiji matični broj i PIB, a u drugoj državi identifikacioni broj firme u toj državi) i državu u kojoj je upisan; adresu elektronske pošte i broj telefona za kontakt; mesto i adresu za prikaz na mapi i izjavu kojom traži taj prikaz, a kod pokroviteljstva dobrima i mesta predaje, odnosno pružanja vaučera, koja se prikazuju dok vaučeri važe; logotip, ako je priložen; ime i prezime korisnika koji vrši upis i njegov odnos prema pokrovitelju, njegove izjave; status upisa i podatak da je Fondacija naziv, pravni oblik, broj iz registra i zastupnika uporedila sa registrom. Za registrovano poljoprivredno gazdinstvo obrađujemo ime i prezime nosioca, naziv gazdinstva i broj iz registra, kontakt podatke i mesto i adresu za prikaz na mapi.
+(1) Pri upisu pokrovitelja u evidenciju pokrovitelja (član 16 Pravilnika o pokroviteljstvu i donacijama) obrađujemo: naziv i broj iz registra pravnog lica, preduzetnika, odnosno gazdinstva i državu u kojoj je upisan; adresu elektronske pošte i broj telefona za kontakt; mesto i adresu za prikaz na mapi, a kod pokroviteljstva dobrima i mesta predaje, odnosno pružanja vaučera, koja se prikazuju dok vaučeri važe; logotip, ako je priložen; ime i prezime korisnika koji vrši upis; status upisa i podatak da je Fondacija naziv i broj iz registra uporedila sa registrom.
 
-(2) Uz prijavu novčanog pokroviteljstva obrađuju se podaci o doprinosu i veza između pokrovitelja i korisnika u čiji se zapis doprinos evidentira. Podnosilac upisuje ime i prezime na profilu (član 24); kada ga Fondacija uporedi sa licem koje zastupa pokrovitelja, upisanim u registru, i utvrdi da se poklapa, ime dobija oznaku „ime potvrđeno“. Novčano pokroviteljstvo može podnosioca koji je kandidat Kola dovesti na spisak za poziv (član 16); pokroviteljstvo ne potvrđuje stvarnost.
+(2) Uz prijavu novčanog pokroviteljstva obrađuju se podaci o doprinosu i veza između pokrovitelja i korisnika u čiji se zapis doprinos evidentira. Podnosilac upisuje ime i prezime na profilu (član 24). Pokroviteljstvo ne potvrđuje stvarnost.
 
-(3) Na spisku pokrovitelja objavljuju se naziv, logotip i iznos doprinosa u dinarima; adresa sedišta, brojevi iz registra i zastupnik, odnosno nosilac, ne objavljuju se. Na mapi se pokrovitelj prikazuje nazivom, logotipom, mestom i adresom, uz ponudu vaučera.
+(3) Na spisku pokrovitelja objavljuju se naziv, logotip i iznos doprinosa u dinarima; brojevi iz registra i ime korisnika koji upis vodi ne objavljuju se. Na mapi se pokrovitelj prikazuje nazivom, logotipom, mestom i adresom, uz ponudu vaučera.
 
 (4) Svrha obrade: evidencija pokrovitelja i pokroviteljstva, uključujući partnerstvo, u kome partner usluge pruža Fondaciji (Glava V Pravilnika o pokroviteljstvu i donacijama), i vođenje finansijske evidencije Fondacije. Uz prijavu partnerstva obrađuju se isti podaci kao uz prijavu pokroviteljstva dobrima.
 
-(5) Pravni osnov: izvršenje ugovora sa pokroviteljem (član 12 stav 1 tačka 2 ZZPL-a), uključujući prikaz na mapi, sa adresom, kao deo učešća zatraženog upisom, o čemu se pri upisu daje izjava; za podatke o korisniku koji vrši upis, odnosno o zastupniku: legitimni interes Fondacije (član 12 stav 1 tačka 6 ZZPL-a); za računovodstvenu dokumentaciju: zakonska obaveza (član 12 stav 1 tačka 3 ZZPL-a).
+(5) Pravni osnov: izvršenje ugovora sa pokroviteljem (član 12 stav 1 tačka 2 ZZPL-a), uključujući prikaz na mapi, sa adresom, kao deo učešća zatraženog upisom; za podatke o korisniku koji vrši upis: legitimni interes Fondacije (član 12 stav 1 tačka 6 ZZPL-a); za računovodstvenu dokumentaciju: zakonska obaveza (član 12 stav 1 tačka 3 ZZPL-a).
 
 (6) Prikaz na mapi traje dok je pokrovitelj upisan i prestaje brisanjem upisa, koje je moguće kada pokrovitelj nema ugovor o pokroviteljstvu dobrima sa neiskorišćenim vaučerima. Doprinosi dati do brisanja ostaju na spisku, osim ako korisnik koji je vodio upis zatraži da se pokrovitelj ukloni i sa nje. Ugovori i registar pokrovitelja čuvaju se 10 godina od nastanka, u skladu sa propisima o računovodstvu.
 
 ### Član 23 — Pokroviteljstvo dobrima
 
-(1) Uz prijavu pokroviteljstva dobrima (član 28 Pravilnika o pokroviteljstvu i donacijama) obrađujemo: opis dobra, broj vaučera, cenu po jedinici koju davalac primenjuje u prometu, fotografiju cenovnika, mesto i adresu predaje, odnosno pružanja, izjavu davaoca o ispunjenosti propisa i podatke o zaključenju ugovora (vreme i kontrolni broj teksta). Podnosilac upisuje ime i prezime na profilu (član 24).
+(1) Uz prijavu pokroviteljstva dobrima (član 28 Pravilnika o pokroviteljstvu i donacijama) obrađujemo: opis dobra, broj vaučera, cenu po jedinici iz cenovnika davaoca, mesto i adresu predaje, odnosno pružanja i podatke o zaključenju ugovora (vreme i kontrolni broj teksta). Podnosilac upisuje ime i prezime na profilu (član 24).
 
-(2) Fotografiju cenovnika vidi samo administratorski tim Fondacije. Naziv pokrovitelja i vrednost pokroviteljstva dobrima objavljuju se na spisku, a naziv i logotip i na vaučerima i uz ponudu vaučera.
+(2) Naziv pokrovitelja i vrednost pokroviteljstva dobrima objavljuju se na spisku, a naziv i logotip i na vaučerima i uz ponudu vaučera.
 
 (3) Svrha i pravni osnov su isti kao u članu 22.
 
-(4) Podaci iz ovog člana, uključujući fotografiju cenovnika, čuvaju se 10 godina od isteka roka važenja vaučera, uz računovodstvenu dokumentaciju.
+(4) Podaci iz ovog člana i fotografije cenovnika priložene uz ranije prijave čuvaju se 10 godina od isteka roka važenja vaučera, uz računovodstvenu dokumentaciju.
 
 ## VI — Ime i prezime
 
@@ -340,7 +342,7 @@
 
 (1) Ime i prezime je podatak na Vašem profilu koji upisujete sami (član 31 Pravilnika o KOLO sistemu). Uz jedan nalog vodi se jedno ime i prezime. Upis nije obavezan, osim kao uslov za javnu donaciju (član 20), za sticanje svojstva zadrugara (član 26), za prijavu pokroviteljstva (član 22) i za ulazak na spisak za poziv (član 16).
 
-(2) Ime i prezime dobija oznaku „ime potvrđeno“ kada ga Fondacija uporedi sa imenom uplatioca na izvodu računa Fondacije ili sa podacima iz registra u kome je pokrovitelj upisan o licu koje ga zastupa i utvrdi da se poklapa. Uz oznaku se beleži sa kojim je dokumentom ime upoređeno. Oznaka je samo informacija: ne menja Vaš status, ne uvodi u Kolo i ne potvrđuje stvarnost.
+(2) Ime i prezime dobija oznaku „ime potvrđeno“ kada ga Fondacija uporedi sa imenom uplatioca na izvodu računa Fondacije i utvrdi da se poklapa. Uz oznaku se beleži sa kojim je dokumentom ime upoređeno. Oznaka je samo informacija: ne menja Vaš status, ne uvodi u Kolo i ne potvrđuje stvarnost. Oznaka data ranije poređenjem sa registrom pokrovitelja ostaje.
 
 (3) Dok ime i prezime nema oznaku, menjate ga sami. Potvrđeno ime i prezime menja se samo preko Fondacije, uz nov dokument.
 
@@ -440,13 +442,13 @@
 
 (1) U raspodeli vaučera iz pokroviteljstva dobrima (Glava VII Pravilnika o projektima i kolektivnim nabavkama) obrađujemo: izjavu da niste lice povezano sa davaocem, vaučer i njegov kod, vreme uzimanja, broj POEN-a poništen pri uzimanju, vreme iskorišćenja i ko ga je potvrdio, kao i prigovor povodom vaučera.
 
-(2) Davalac i učesnici koje je odredio da u njegovo ime potvrđuju vaučere pri proveri vide opis vaučera, rok važenja i Vaš pseudonim; iskorišćen vaučer beleži se kod davaoca uz Vaš pseudonim. Ako Vas davalac odredi da u njegovo ime potvrđujete vaučere, obrađuje se podatak o tom ovlašćenju (ko Vas je odredio, kada i kada je ovlašćenje opozvano) i o vaučerima koje ste potvrdili.
+(2) Korisnik koji vodi upis davaoca pri proveri vidi opis vaučera, rok važenja i Vaš pseudonim; iskorišćen vaučer beleži se kod davaoca uz Vaš pseudonim.
 
 (3) Zapis o poništenju, sa opisom dobra i nazivom davaoca, prikazuje se uz Vaš pseudonim u evidenciji doprinosa dostupnoj učesnicima, kao i svaki drugi zapis (član 33 stav 2 Pravilnika o projektima i kolektivnim nabavkama). Takav prikaz može otkriti podatke o Vama, uključujući i to da ste koristili uslugu iz koje se može zaključiti nešto o zdravlju; o tome se obaveštavate pre uzimanja, a uzimanje vaučera je dobrovoljno. Ako ste pristanak na prikaz, koji se ranije tražio, povukli, opis dobra i naziv davaoca ostaju izbrisani iz zapisa.
 
 (4) Svrha obrade: sprovođenje raspodele i zaštita prava imaoca vaučera prema davaocu.
 
-(5) Pravni osnov: izvršenje ugovora (član 12 stav 1 tačka 2 ZZPL-a), uključujući prikaz iz stava 3 i uvid davaoca i lica koje je odredio u Vaš pseudonim (stav 2).
+(5) Pravni osnov: izvršenje ugovora (član 12 stav 1 tačka 2 ZZPL-a), uključujući prikaz iz stava 3 i uvid korisnika koji vodi upis davaoca u Vaš pseudonim (stav 2).
 
 (6) Podaci iz ovog člana čuvaju se 10 godina od isteka roka važenja vaučera, uz računovodstvenu dokumentaciju; zapis o poništenju ostaje u evidenciji doprinosa.
 
@@ -546,7 +548,7 @@
 
 11) zadruga koja učestvuje u sistemu, kao izvor imena i prezimena i pseudonima zadrugara, i lice koje radi u ime zadruge, u obimu iz člana 26;
 
-12) davalac iz pokroviteljstva dobrima i učesnici koje je odredio, u obimu iz člana 29;
+12) davalac iz pokroviteljstva dobrima, u obimu iz člana 29;
 
 13) član Kola koji otvori poziv sa spiska za poziv, u obimu iz člana 16, koji podatke obrađuje po ovlašćenju Fondacije;
 
@@ -580,7 +582,7 @@
 
 (1) Prestankom statusa korisnika (istupanjem, isključenjem, smrću ili gašenjem naloga koji je otvorilo maloletno lice) sprovodi se pseudonimizacija po članu 33 Pravilnika o KOLO sistemu. Kada smrt prijavi član porodice ili drugo blisko lice (član 34 Uslova korišćenja), obrađujemo elektronsku adresu i navode tog lica i, kada je zatražen, dokaz o smrti, samo radi tog postupka; ti podaci se brišu kada postupak bude okončan, a zadržava se samo zapis da je status prestao smrću.
 
-(2) Brišu se: elektronska adresa; dobrovoljno uneti podaci; podaci u oglasima, uključujući naslov, opis, mesto i fotografije, a oglasi se uklanjaju sa Pijace i fotografije se brišu iz skladišta; slobodan tekst unet uz prepis POEN-a, kako onaj koji je uneo sam korisnik tako i onaj koji je uneo njegov sagovornik; opis zapisa koji sadrži podatak o ličnosti (član 29 stav 3); ime i prezime; podaci sa spiska za poziv i zapis o tome ko je poziv otvorio; dnevnik aktivnosti; raniji pseudonimi; preporuke koje je korisnik dao i primio; pretplata na obaveštenja na uređaju; plan, opis i dokaz o izvršenju operativnog doprinosa (član 30); opis i drugi slobodan tekst prigovora i prijava i prijave grešaka (član 32).
+(2) Brišu se: elektronska adresa; mesto; dobrovoljno uneti podaci; podaci u oglasima, uključujući naslov, opis, mesto i fotografije, a oglasi se uklanjaju sa Pijace i fotografije se brišu iz skladišta; slobodan tekst unet uz prepis POEN-a, kako onaj koji je uneo sam korisnik tako i onaj koji je uneo njegov sagovornik; opis zapisa koji sadrži podatak o ličnosti (član 29 stav 3); ime i prezime; podaci sa spiska za poziv i zapis o tome ko je poziv otvorio; dnevnik aktivnosti; raniji pseudonimi; preporuke koje je korisnik dao i primio; pretplata na obaveštenja na uređaju; plan, opis i dokaz o izvršenju operativnog doprinosa (član 30); opis i drugi slobodan tekst prigovora i prijava i prijave grešaka (član 32).
 
 (3) Veze korisnika u evidenciji lanca poznanstava se pseudonimizuju, a verifikacije koje je korisnik dao ostaju. Veza naloga sa zadrugom i sa ranijim gazdinstvom ostaje pod pseudonimom, iz razloga iz članova 25 i 26.
 

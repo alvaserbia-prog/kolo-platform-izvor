@@ -7,10 +7,8 @@ import { proveriKodZaDavaoca } from "@/lib/protokol/pokroviteljstvo-dobrima";
 /**
  * POST /api/vauceri/provera — davalac unosi ili skenira kod vaučera.
  *
- * Kod proverava podnosilac prijave ugovora ILI njegov aktivan zaposleni
- * (donacije čl. 32 st. 3) — niko drugi; za ostale je kod nepoznat. Ovlašćenje
- * se utvrđuje u `proveriKodZaDavaoca` (`ovlascenjeKorisnika`). Zaposleni dobija
- * isti odgovor kao podnosilac.
+ * Kod proverava samo korisnik koji vodi upis davaoca (nabavke čl. 34 st. 1); za ostale je
+ * kod nepoznat. Ovlašćenje se utvrđuje u `proveriKodZaDavaoca` (`smePotvrditiVaucer`).
  *
  * Odgovor nosi opis dobra odnosno usluge, stanje vaučera (važi / iskorišćen /
  * istekao / ne važi / nepoznat kod), rok važenja i PSEUDONIM imaoca (nabavke

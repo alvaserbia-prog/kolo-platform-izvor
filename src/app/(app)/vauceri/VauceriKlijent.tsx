@@ -62,7 +62,7 @@ type Dostupan = {
   opis: string;
   davalac: string;
   logoUrl: string | null;
-  vrsta: "DOBRO" | "USLUGA";
+  vrsta: "DOBRO" | "USLUGA" | null;
   hrana?: boolean;
   mesto: string;
   adresaPredaje: string | null;
@@ -81,7 +81,7 @@ type MojVaucer = {
   opis: string;
   davalac: string;
   logoUrl: string | null;
-  vrsta: "DOBRO" | "USLUGA";
+  vrsta: "DOBRO" | "USLUGA" | null;
   mesto: string;
   adresaPredaje: string | null;
   /** Sva mesta predaje, odnosno pružanja (set 5.0.6). */

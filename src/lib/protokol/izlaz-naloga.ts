@@ -210,9 +210,8 @@ export async function ugasiOznakeNaloga(tx: Tx, userId: string): Promise<IzlazNa
  *
  *  - `posledicePromeneStatusa` za sam nalog, BEZ obaveštenja njemu o statusu: aktivno
  *    ZRNO ide u otključavanje (Pravilnik čl. 33 st. 1);
- *  - vaučeri: uzeti a neiskorišćeni se oslobađaju (nabavke čl. 33), ovlašćenja
- *    zaposlenih kod davaoca prestaju (donacije čl. 32 st. 3), upis pokrovitelja bez
- *    neiskorišćenih vaučera se briše (donacije čl. 18 st. 4);
+ *  - vaučeri: uzeti a neiskorišćeni se oslobađaju (nabavke čl. 33), upis pokrovitelja
+ *    bez neiskorišćenih vaučera se briše (donacije čl. 18 st. 4);
  *  - obaveštenja DRUGIMA: delegatorima čije je delegiranje prestalo;
  *  - fotografije dokaza operativnog doprinosa se brišu sa R2.
  */
@@ -224,12 +223,11 @@ export async function poslediceIzlaskaNaloga(userId: string, izlaz: IzlazNaloga)
   }
 
   // Pomoćne funkcije ispod same hvataju greške i ne bacaju.
-  const { oslobodiPriGasenjuNaloga, opozoviZaposlenePriGasenjuNaloga } = await import("./pokroviteljstvo-dobrima");
+  const { oslobodiPriGasenjuNaloga } = await import("./pokroviteljstvo-dobrima");
   const { obrisiUpisePriGasenjuNaloga } = await import("./upis-pokrovitelja");
   await oslobodiPriGasenjuNaloga(userId);
   const { oslobodiVaucereLancaPriGasenjuNaloga } = await import("./lanac");
   await oslobodiVaucereLancaPriGasenjuNaloga(userId);
-  await opozoviZaposlenePriGasenjuNaloga(userId);
   await obrisiUpisePriGasenjuNaloga(userId);
 
   // Fotografije dokaza operativnog doprinosa sa R2 (Politika čl. 30 st. 5) —

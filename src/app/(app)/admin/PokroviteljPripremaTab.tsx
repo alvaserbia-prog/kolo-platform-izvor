@@ -13,12 +13,11 @@ import { klaseKartice } from "@/components/ui/Kartica";
 import { klaseDugmeta } from "@/components/ui/Dugme";
 import PraznoStanje from "@/components/ui/PraznoStanje";
 import { useDijalog } from "@/components/ui/Dijalog";
-import { PRAVNI_OBLICI, ODNOSI_PO_OBLIKU, STATUSI_U_REGISTRU, type PravniOblik } from "@/lib/pokroviteljstvo-dobrima-pravila";
+import { STATUSI_U_REGISTRU } from "@/lib/pokroviteljstvo-dobrima-pravila";
 import { koordinateZaMesto } from "@/lib/udaljenost";
 import type { TackaMesta } from "@/lib/mesta-pravila";
-import CenovnikPolje from "../postani-pokrovitelj/CenovnikPolje";
-import MestaPredajePolja, { mestaUFormu, PRAZNO_MESTO, type MestoUnos } from "../postani-pokrovitelj/MestaPredajePolja";
-import HranaPolja, { PRAZNA_HRANA, hranaUPolja, type HranaUnos } from "../postani-pokrovitelj/HranaPolja";
+import MestaPredajePolja from "../postani-pokrovitelj/MestaPredajePolja";
+import { PRAZNO_MESTO, saTackom, type MestoUnos } from "../postani-pokrovitelj/MestoIAdresa";
 
 const MapaGazdinstava = dynamic(() => import("@/components/MapaGazdinstava"), { ssr: false });
 
@@ -43,17 +42,15 @@ const POLJE = "w-full rounded-kontrola border border-kolo-border px-2 py-1 text-
 
 /**
  * Admin → Pokrovitelji → Priprema (Pravilnik o pokroviteljstvu i donacijama čl. 16 st. 6,
- * čl. 17 st. 4, čl. 18 st. 2; set 5.1.2). Samo superadmin.
+ * čl. 17 st. 2, čl. 18 st. 2; set 5.1.2). Samo superadmin.
  *
- * Na zahtev pokrovitelja Fondacija iz dostavljenih podataka priprema upis i, po želji,
- * prijavu za lice iz upisa koje VEĆ IMA nalog (bira se nalog — pseudonim ili mejl). Lice
- * dobija obaveštenje i sa svog naloga prihvata ili odbija; tek prihvatanjem nastaju upis i
- * prijava. 🔴 Lice koje priprema ne zastupa pokrovitelja, ne prihvata umesto njega i ne
- * dobija POEN. Za pravno lice obavezna je potvrda da je izvršeno poređenje sa registrom.
+ * Na zahtev pokrovitelja Fondacija iz dostavljenih podataka priprema upis i, po želji, prijavu
+ * za korisnika koji je U KOLU i koji će upis voditi. On dobija obaveštenje i sa svog naloga
+ * prihvata ili odbija; tek prihvatanjem nastaju upis i prijava. 🔴 Lice koje priprema ne zastupa
+ * pokrovitelja, ne prihvata umesto njega i ne dobija POEN. Za firmu je obavezna potvrda da je
+ * izvršeno poređenje sa registrom. Polja su ista kao u upisu i „Novom vaučeru“.
  *
- * Uz izbor „postojeći upis" priprema se samo prijava za pokrovitelja koji već ima živ upis;
- * prihvata je lice koje vodi taj upis. Prijava dobara ima isti deo o hrani i ista mesta
- * predaje (više mesta, tačka na mapi po izboru) kao prijava koju lice samo podnosi.
+ * Uz izbor „postojeći upis" priprema se samo prijava; prihvata je korisnik koji vodi taj upis.
  */
 export default function PokroviteljPripremaTab({ onDone }: { onDone?: () => void }) {
   const t = useTranslations("admin");
@@ -67,7 +64,7 @@ export default function PokroviteljPripremaTab({ onDone }: { onDone?: () => void
       return (await r.json()).pripreme ?? [];
     },
   });
-  const [f, setF] = useState<Record<string, string>>({ vrsta: "FIRMA", drzava: "RS", pravniOblik: "PRIVREDNO_DRUSTVO", odnosPremaDavaocu: "ZASTUPNIK", vrstaPrijave: "", dobraVrsta: "DOBRO" });
+  const [f, setF] = useState<Record<string, string>>({ vrsta: "FIRMA", drzava: "RS", vrstaPrijave: "" });
   const { data: upisi = [] } = useQuery({
     queryKey: ["admin-pokroviteljstvo-upisi-zivi"],
     queryFn: async (): Promise<ZivUpis[]> => {
@@ -80,14 +77,10 @@ export default function PokroviteljPripremaTab({ onDone }: { onDone?: () => void
   const [postojeciUpisId, setPostojeciUpisId] = useState("");
   const [tacka, setTacka] = useState<TackaMesta | null>(null);
   const [mesta, setMesta] = useState<MestoUnos[]>([PRAZNO_MESTO]);
-  const [hrana, setHrana] = useState<HranaUnos>(PRAZNA_HRANA);
   const [apr, setApr] = useState(false);
-  const [cenovnik, setCenovnik] = useState<File[]>([]);
-  const [obradaSlika, setObradaSlika] = useState(false);
   const [radi, setRadi] = useState(false);
   const postavi = (k: string) => (e: { target: { value: string } }) => setF((s) => ({ ...s, [k]: e.target.value }));
   const gazdinstvo = f.vrsta === "GAZDINSTVO";
-  const oblik = (PRAVNI_OBLICI as readonly string[]).includes(f.pravniOblik) ? (f.pravniOblik as PravniOblik) : "PRIVREDNO_DRUSTVO";
   const broj = (n: number) => n.toLocaleString(intlTag(locale));
   const drzavaPokrovitelja = drzavaDavaoca(postojeci ? upisi.find((u) => u.id === postojeciUpisId)?.drzava : f.drzava);
   // Pokroviteljstvo u novcu van Srbije nije otvoreno, pa ranije izabran novac ne važi.
@@ -107,15 +100,11 @@ export default function PokroviteljPripremaTab({ onDone }: { onDone?: () => void
       JSON.stringify({
         vrsta: f.vrsta,
         drzava: f.drzava,
-        pravniOblik: gazdinstvo ? undefined : f.pravniOblik,
-        odnosPremaDavaocu: gazdinstvo ? "NOSILAC_GAZDINSTVA" : f.odnosPremaDavaocu,
         imePrezime: f.imePrezime,
         naziv: f.naziv,
         bpg: gazdinstvo ? f.bpg : undefined,
         pib: gazdinstvo || f.drzava !== "RS" ? undefined : f.pib,
         maticniBroj: gazdinstvo ? undefined : f.maticniBroj,
-        adresaSedista: gazdinstvo ? undefined : f.adresaSedista,
-        zastupnikFunkcija: gazdinstvo ? undefined : f.zastupnikFunkcija,
         statusURegistru: gazdinstvo ? undefined : f.statusURegistru,
         kontaktTelefon: f.kontaktTelefon,
         mapaAdresa: f.mapaAdresa,
@@ -128,16 +117,13 @@ export default function PokroviteljPripremaTab({ onDone }: { onDone?: () => void
     fd.append("vrstaPrijave", vrstaPrijave);
     if (vrstaPrijave === "NOVAC") fd.append("vrednostRsd", f.vrednostRsd ?? "");
     if (vrstaPrijave === "DOBRA") {
-      fd.append(
-        "predmet",
-        JSON.stringify({
-          vrsta: f.dobraVrsta, opis: f.opis, brojVaucera: f.brojVaucera, cenaPoJedinici: f.cenaPoJedinici,
-          // Hrana — ista polja i isto pravilo (`procitajPredmetDobra`) kao u prijavi.
-          ...(f.dobraVrsta === "DOBRO" ? hranaUPolja(hrana) : {}),
-        }),
-      );
-      mestaUFormu(fd, mesta, { mesto: "mestoPredaje", adresa: "adresaPredaje" });
-      for (const c of cenovnik) fd.append("cenovnik", c);
+      fd.append("predmet", JSON.stringify({ opis: f.opis, brojVaucera: f.brojVaucera, cenaPoJedinici: f.cenaPoJedinici }));
+      (await Promise.all(mesta.map(saTackom))).forEach((m, i) => {
+        fd.append(i === 0 ? "mestoPredaje" : "dodatnoMesto", m.mesto);
+        fd.append(i === 0 ? "adresaPredaje" : "dodatnaAdresa", m.adresa.trim());
+        fd.append("tackaLat", m.tacka ? String(m.tacka.lat) : "");
+        fd.append("tackaLng", m.tacka ? String(m.tacka.lng) : "");
+      });
     }
     const r = await fetch("/api/admin/pokroviteljstvo/priprema", { method: "POST", body: fd });
     const d = await r.json().catch(() => ({}));
@@ -147,12 +133,10 @@ export default function PokroviteljPripremaTab({ onDone }: { onDone?: () => void
       return;
     }
     await obavesti(t("priprema_poslato"));
-    setF({ vrsta: "FIRMA", drzava: "RS", pravniOblik: "PRIVREDNO_DRUSTVO", odnosPremaDavaocu: "ZASTUPNIK", vrstaPrijave: "", dobraVrsta: "DOBRO" });
+    setF({ vrsta: "FIRMA", drzava: "RS", vrstaPrijave: "" });
     setApr(false);
-    setCenovnik([]);
     setTacka(null);
     setMesta([PRAZNO_MESTO]);
-    setHrana(PRAZNA_HRANA);
     setPostojeci(false);
     setPostojeciUpisId("");
     await refetch();
@@ -215,30 +199,12 @@ export default function PokroviteljPripremaTab({ onDone }: { onDone?: () => void
               {DRZAVE_DAVAOCA.map((d) => <option key={d} value={d}>{NAZIV_DRZAVE[d]}</option>)}
             </select>
           </label>
-          {!gazdinstvo && (
-            <>
-              <label className="text-xs text-kolo-muted space-y-1">
-                <span className="block">{t("priprema_pravni_oblik")}</span>
-                <select value={f.pravniOblik} onChange={postavi("pravniOblik")} className={POLJE}>
-                  {PRAVNI_OBLICI.map((o) => <option key={o} value={o}>{o}</option>)}
-                </select>
-              </label>
-              <label className="text-xs text-kolo-muted space-y-1">
-                <span className="block">{t("priprema_odnos")}</span>
-                <select value={f.odnosPremaDavaocu} onChange={postavi("odnosPremaDavaocu")} className={POLJE}>
-                  {ODNOSI_PO_OBLIKU[oblik].map((o) => <option key={o} value={o}>{o}</option>)}
-                </select>
-              </label>
-            </>
-          )}
           {unos("imePrezime", t("priprema_ime"))}
           {unos("naziv", t("priprema_naziv"))}
           {gazdinstvo ? unos("bpg", f.drzava === "RS" ? t("priprema_bpg") : t("dobra_broj_iz_registra")) : (
             <>
               {f.drzava === "RS" && unos("pib", t("priprema_pib"))}
               {unos("maticniBroj", f.drzava === "RS" ? t("priprema_mb") : t("priprema_broj_firme"))}
-              {unos("adresaSedista", t("priprema_sediste"))}
-              {f.odnosPremaDavaocu === "ZASTUPNIK" && unos("zastupnikFunkcija", t("priprema_funkcija"))}
             </>
           )}
           {unos("kontaktTelefon", t("priprema_telefon"))}
@@ -286,32 +252,16 @@ export default function PokroviteljPripremaTab({ onDone }: { onDone?: () => void
         {vrstaPrijave === "NOVAC" && <div className="grid gap-2 sm:grid-cols-2">{unos("vrednostRsd", t("priprema_iznos"), "number")}</div>}
         {vrstaPrijave === "DOBRA" && (
           <div className="grid gap-2 sm:grid-cols-2">
-            <label className="text-xs text-kolo-muted space-y-1">
-              <span className="block">{t("priprema_dobro_usluga")}</span>
-              <select value={f.dobraVrsta} onChange={postavi("dobraVrsta")} className={POLJE}>
-                <option value="DOBRO">{t("priprema_dobro")}</option>
-                <option value="USLUGA">{t("priprema_usluga")}</option>
-              </select>
-            </label>
             {unos("opis", t("priprema_opis_dobra"))}
             {unos("brojVaucera", t("priprema_broj_vaucera"), "number")}
             {unos("cenaPoJedinici", t("priprema_cena_valuta", { valuta: VALUTA_DAVAOCA[drzavaPokrovitelja].oznaka }), "number")}
             <div className="sm:col-span-2">
               <MestaPredajePolja mesta={mesta} onChange={setMesta} />
             </div>
-            {f.dobraVrsta === "DOBRO" && (
-              <div className="sm:col-span-2">
-                <HranaPolja h={hrana} onChange={setHrana} />
-              </div>
-            )}
-            <label className="text-xs text-kolo-muted space-y-1 sm:col-span-2">
-              <span className="block">{t("priprema_cenovnik")}</span>
-              <CenovnikPolje onChange={setCenovnik} onObrada={setObradaSlika} />
-            </label>
           </div>
         )}
         <p className="text-xs text-kolo-muted">{t("priprema_napomena")}</p>
-        <button onClick={pripremi} disabled={radi || obradaSlika} className={klaseDugmeta({ varijanta: "primarno", velicina: "sm" })}>
+        <button onClick={pripremi} disabled={radi} className={klaseDugmeta({ varijanta: "primarno", velicina: "sm" })}>
           {t("priprema_posalji")}
         </button>
       </section>

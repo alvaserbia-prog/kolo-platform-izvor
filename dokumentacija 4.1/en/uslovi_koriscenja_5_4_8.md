@@ -74,7 +74,7 @@ Each natural person may hold exclusively one account on the Platform. Registrati
 
 ### Article 9 — Registration process
 
-(1) Upon registration, the user selects a pseudonym, enters an email address, and sets a password.
+(1) Upon registration, the user selects a pseudonym, enters an email address, sets a password, and states the place where they live, by selecting it from the list of settlements.
 
 (2) A message with a link for confirming the address is sent to the email address entered. Confirmation is not a condition for using the account: the account operates in full even before it. Confirmation serves to ensure that the notices under Article 43 reach the user and that their access is recoverable if they lose their password.
 
@@ -110,9 +110,9 @@ A user may hold the status of a Kolo candidate, a Kolo guest, a Kolo member, or 
 
 (3) A user re-registers POEN to another user, receives re-registrations and takes vouchers (Rulebook on Projects and Collective Procurement).
 
-(4) A user may not confirm other users, introduce them into the Kolo, or give recommendations. They do not take part in a cooperative, support programmes or collective procurement, do not submit an application for sponsorship in goods and services or for partnership, except as a legal representative, an entrepreneur or the holder of a farm entered in the register (Rulebook on Sponsorship and Donations), do not perform operational contribution, and do not inscribe ZRNO. Contribution is recorded for them only through the channel of contribution for a first listing and through the channels of financial contribution and sponsorship (Article 28 paragraph 2 of the Rulebook).
+(4) A user may not confirm other users, introduce them into the Kolo, or give recommendations. They do not take part in a cooperative, support programmes or collective procurement, do not enter a sponsor and do not submit an application for sponsorship or for partnership, do not perform operational contribution, and do not inscribe ZRNO. Contribution is recorded for them only through the channel of contribution for a first listing and through the channel of financial contribution (Article 28 paragraph 2 of the Rulebook).
 
-(5) A user who does not know any Kolo member may get onto the call list, under the conditions of the Rulebook on Proof of Reality. Neither getting onto the list, nor a donation, sponsorship, or approval of home-produced food listings confirms their reality; it is established only in the chain of acquaintances.
+(5) A user who does not know any Kolo member may get onto the call list, under the conditions of the Rulebook on Proof of Reality. Neither getting onto the list, nor a donation, nor approval of home-produced food listings confirms their reality; it is established only in the chain of acquaintances.
 
 ### Article 15 — Participants
 
@@ -128,7 +128,7 @@ A user may hold the status of a Kolo candidate, a Kolo guest, a Kolo member, or 
 
 (2) Non-registered persons see only general system indicators.
 
-(3) Kolo candidates see the amounts and timestamps of POEN transactions and, alongside records of exchanges, the pseudonyms of the parties, but do not see account balances or users' ZRNO status. They see another user's profile to a restricted extent: pseudonym, picture, place if the user has made it visible, status, date of registration, active listings, and the number of recommendations received.
+(3) Kolo candidates see the amounts and timestamps of POEN transactions and, alongside records of exchanges, the pseudonyms of the parties, but do not see account balances or users' ZRNO status. They see another user's profile to a restricted extent: pseudonym, picture, place, status, date of registration, active listings, and the number of recommendations received.
 
 (4) Participants see the pseudonyms of all users, account balances, and all transactions with the pseudonyms of the parties. A record of contribution recorded under a support programme is displayed with the pseudonym of the support recipient, the name of the programme, and the amount, while the ground on which the entitlement was established is not displayed to any user; to Kolo candidates and to non-registered persons, a daily total per programme is displayed instead of individual records.
 

@@ -18,7 +18,7 @@ import { proveriDaJeDeoPoceo } from "@/lib/protokol/pocetak-delova";
  *      korisnik, sa izvršenjima. 🔴 Uz vrednost (dinari) se ne vraća broj POEN-a.
  * POST /api/pokroviteljstvo/partnerstvo — prijava partnerstva (donacije čl. 38) iz ODOBRENOG
  *      upisa, multipart: `upisId`, opis, jedinica mere, cena po jedinici, obim, rok izvršenja,
- *      obrada podataka, izjava podnosioca + `cenovnik` (fotografija cenovnika, obavezna).
+ *      obrada podataka + `cenovnik` (fotografija cenovnika, obavezna).
  *      Podaci o partneru se ovde NE primaju — snimak su upisa.
  */
 export async function GET(req: NextRequest) {
@@ -45,7 +45,7 @@ export async function POST(req: NextRequest) {
   if (!fd) return await greska("Zahtev nije ispravan. Pokušaj ponovo.", 400);
 
   const polja: Record<string, unknown> = {};
-  for (const k of ["opis", "jedinicaMere", "cenaPoJedinici", "obim", "rokIzvrsenja", "obradaPodataka", "izjavaPodnosioca"]) {
+  for (const k of ["opis", "jedinicaMere", "cenaPoJedinici", "obim", "rokIzvrsenja", "obradaPodataka"]) {
     const v = fd.get(k);
     if (typeof v === "string") polja[k] = v;
   }

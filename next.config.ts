@@ -116,6 +116,8 @@ const nextConfig: NextConfig = {
       // domaće hrane, a registrovano gazdinstvo se upisuje kao pokrovitelj. Stare veze iz
       // obaveštenja nose `/gazdinstva/...`.
       { source: "/domaca-hrana", destination: "/pijaca?domace=1", permanent: false },
+      // Stara prijava vodi pravo na upis registrovanog gazdinstva (odluka vlasnika 24.12.2026).
+      { source: "/gazdinstva/prijava", destination: "/postani-pokrovitelj/upis?vrsta=GAZDINSTVO", permanent: false },
       { source: "/gazdinstva", destination: "/pijaca?domace=1", permanent: false },
       { source: "/gazdinstva/:path*", destination: "/pijaca?domace=1", permanent: false },
       // Vaučeri su treći tab Pijace (odluka vlasnika 22.12.2026). Obaveštenja i stare veze nose

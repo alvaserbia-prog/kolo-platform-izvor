@@ -9,7 +9,6 @@ import PijacaKlijent from "@/app/(app)/pijaca/PijacaKlijent";
 import { ucitajOglasePijace, vidljivOglasivac } from "@/lib/pijaca-spisak";
 import { brojVauceraUPonudi } from "@/lib/protokol/ponuda-vaucera";
 import { mojiUpisi } from "@/lib/protokol/upis-pokrovitelja";
-import { davaociZaposlenog } from "@/lib/protokol/pokroviteljstvo-dobrima";
 import { deoOtvorenZaMesto, drzavaMesta } from "@/lib/drzava-pravila";
 import Link from "next/link";
 import Dugme from "@/components/ui/Dugme";
@@ -53,17 +52,16 @@ export default async function PijacaPage({
   // ovog korisnika" sa profila (09.12.2026). Proveru (`vidljivOglasivac`) deli sa „Pokaži još".
   const oglasivacFilter = await vidljivOglasivac(oglasivacParam);
 
-  const [{ oglasi, imaJos, ukupno }, brojVaucera, upisi, davaoci] = await Promise.all([
+  const [{ oglasi, imaJos, ukupno }, brojVaucera, upisi] = await Promise.all([
     ucitajOglasePijace({
       oglasivacId: oglasivacFilter?.id ?? null,
     }),
     brojVauceraUPonudi(session?.user.id ?? null),
     session ? mojiUpisi(session.user.id) : [],
-    session ? davaociZaposlenog(session.user.id) : [],
   ]);
-  // Dugme „Očitaj vaučer“ (425, Z14) vide samo oni koji očitavaju: ko vodi odobren upis
-  // pokrovitelja i zaposleni koga je pokrovitelj odredio. Ovlašćenje i dalje proverava server.
-  const ocitavaVaucere = upisi.some((u) => u.status === "ODOBREN" && !u.obrisanAt) || davaoci.length > 0;
+  // Dugme „Očitaj vaučer“ (425, Z14) vidi samo ko vodi odobren upis.
+  // Ovlašćenje i dalje proverava server.
+  const ocitavaVaucere = upisi.some((u) => u.status === "ODOBREN" && !u.obrisanAt);
   // Lice iz države kojoj vaučeri nisu otvoreni vidi napomenu na tabu (Pravilnik čl. 53 st. 4).
   const vauceriZatvoreni =
     session && !deoOtvorenZaMesto("VAUCERI", korisnik?.location) ? drzavaMesta(korisnik?.location) : null;

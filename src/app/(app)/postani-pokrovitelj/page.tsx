@@ -1,16 +1,16 @@
+import type { Metadata } from "next";
 import { getServerSession } from "next-auth";
 import { redirect } from "next/navigation";
 import { authOptions } from "@/lib/auth";
+import { prisma } from "@/lib/prisma";
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import { mojiUpisi } from "@/lib/protokol/upis-pokrovitelja";
-import { davaociZaposlenog } from "@/lib/protokol/pokroviteljstvo-dobrima";
 import { pripremeKorisnika } from "@/lib/protokol/priprema-pokroviteljstva";
 import LogotipPokrovitelja from "@/components/LogotipPokrovitelja";
 import ProveraVaucera from "@/components/pokroviteljstvo/ProveraVaucera";
 import UkloniSaRangListe from "./UkloniSaRangListe";
 import PotvrdePartnerstva from "./PotvrdePartnerstva";
-import { razlogZatvorenogDela } from "@/lib/protokol/drzava";
 import { izvrsenjaZaOvlascenog } from "@/lib/protokol/partnerstvo";
 import Kartica from "@/components/ui/Kartica";
 import { klaseDugmeta } from "@/components/ui/Dugme";
@@ -19,15 +19,18 @@ import NaslovSekcije from "@/components/ui/NaslovSekcije";
 import Stranica from "@/components/ui/Stranica";
 import ZakljucanModul from "@/components/ui/ZakljucanModul";
 
-export const metadata = { title: "Pokroviteljstvo — KOLO" };
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations("postaniPokrovitelj");
+  return { title: `${t("naslov")} — KOLO` };
+}
 
 /**
- * Pokroviteljstvo (Pravilnik o pokroviteljstvu i donacijama čl. 15–36).
+ * „Moje firme i gazdinstva“ (Pravilnik o pokroviteljstvu i donacijama čl. 15–36): upisi koje
+ * korisnik vodi i dugme za nov upis. Prijave se podnose na strani upisa.
  *
- * Kratko objašnjenje (novac; roba i usluge), „Moje firme i gazdinstva" — upisi u
- * evidenciju pokrovitelja koje korisnik vodi (čl. 16) — i dugme za nov upis. Iz
- * odobrenog upisa se, na stranici pokrovitelja, podnose prijave. Zaposleni koga je
- * pokrovitelj odredio ovde vidi „Firme za koje potvrđujem vaučere" i proveru koda.
+ * 🔴 Deo je zatvoren onome ko nije u Kolu (odluka vlasnika 24.12.2026, br. 13); pripadnost se
+ * čita iz baze. Kandidat koji ima raniji upis i dalje vidi taj upis, da može da ga izmeni ili
+ * obriše — nov upis, vaučere i prijave server mu odbija.
  *
  * Adresa `/postani-pokrovitelj` ostaje (stari linkovi iz obaveštenja i mejlova).
  */
@@ -36,21 +39,18 @@ export default async function PokroviteljstvoPage() {
   if (!session) redirect("/login");
   const t = await getTranslations("postaniPokrovitelj");
 
-  const [upisi, davaoci, pripreme, izvrsenjaZaPotvrdu, novacZatvoren] = await Promise.all([
-    mojiUpisi(session.user.id), davaociZaposlenog(session.user.id), pripremeKorisnika(session.user.id),
+  const [ja, upisi, pripreme, izvrsenjaZaPotvrdu] = await Promise.all([
+    prisma.user.findUnique({ where: { id: session.user.id }, select: { verified: true } }),
+    mojiUpisi(session.user.id),
+    pripremeKorisnika(session.user.id),
     // Set 5.1.2 — izvršenja partnerstva koja potvrđuje lice koje je direktor ovlastio (donacije čl. 40 st. 1).
     izvrsenjaZaOvlascenog(session.user.id),
-    razlogZatvorenogDela(session.user.id, "POKROVITELJSTVO"),
   ]);
-  const novacOtvoren = !novacZatvoren;
+  const uKolu = !!ja?.verified;
   const zivi = upisi.filter((u) => !u.obrisanAt);
   const obrisani = upisi.filter((u) => u.obrisanAt);
-  // Dugme „Očitaj vaučer“ (425, Z14) vide samo oni koji očitavaju: ko vodi odobren upis
-  // i zaposleni koga je pokrovitelj odredio. Ovlašćenje i dalje proverava server.
-  const ocitava = zivi.some((u) => u.status === "ODOBREN") || davaoci.length > 0;
-  // Potvrda stvarnosti nije uslov za upis (set 4.8.0): novčano pokroviteljstvo i samo
-  // potvrđuje podnosioca (dokaz stvarnosti čl. 8 st. 1 t. 3); prijavu dobara kandidat
-  // Kola podnosi samo kao lice iz registra (čl. 28 st. 1, set 5.1.2).
+  // Dugme „Očitaj vaučer“ (425, Z14) vidi samo ko vodi odobren upis. Ovlašćenje proverava server.
+  const ocitava = zivi.some((u) => u.status === "ODOBREN");
 
   const STATUS: Record<string, string> = {
     NA_PROVERI: t("upis_status_na_proveri"),
@@ -60,7 +60,7 @@ export default async function PokroviteljstvoPage() {
 
   return (
     <Stranica>
-      <NaslovStranice naslov={t("naslov")} opis={t("opis")} />
+      <NaslovStranice naslov={t("naslov")} opis={uKolu ? t("opis") : undefined} />
       {ocitava && <ProveraVaucera samoDugme />}
       {/* Upis koji je pripremila Fondacija (donacije čl. 16 st. 6, set 5.1.2) čeka prihvatanje. */}
       {pripreme.length > 0 && (
@@ -77,42 +77,21 @@ export default async function PokroviteljstvoPage() {
           </ul>
         </Kartica>
       )}
-      {/* Prvo radnja (odluka vlasnika 02.11.2026): upis odmah ispod uvoda. */}
-      <Link href="/postani-pokrovitelj/upis" className={klaseDugmeta()}>
-        {t("upis_dugme")}
-      </Link>
-
-      <div className="grid gap-3 sm:grid-cols-2">
-        {/* Licu van Srbije novčano pokroviteljstvo nije otvoreno, pa se i ne objašnjava. */}
-        {novacOtvoren && (
-          <Kartica padding="sm">
-            <NaslovSekcije nivo={3}>{t("objasnjenje_novac_naslov")}</NaslovSekcije>
-            <p className="mt-1 text-sm text-kolo-muted">{t("objasnjenje_novac")}</p>
-          </Kartica>
-        )}
-        <Kartica padding="sm" className={novacOtvoren ? "" : "sm:col-span-2"}>
-          <NaslovSekcije nivo={3}>{t("objasnjenje_dobra_naslov")}</NaslovSekcije>
-          <p className="mt-1 text-sm text-kolo-muted">{t("objasnjenje_dobra")}</p>
-        </Kartica>
-        {/* Nalaz građana (24.10.2026): „Šta ja dobijam?“ — samo ono što je tačno (donacije čl. 26). */}
-        <Kartica padding="sm" className="sm:col-span-2">
-          <NaslovSekcije nivo={3}>{t("sta_dobija_naslov")}</NaslovSekcije>
-          <p className="mt-1 text-sm text-kolo-muted">{t("sta_dobija_tekst")}</p>
-        </Kartica>
-      </div>
-
-      {/* Novčano pokroviteljstvo nikad nije zaključano; prijavu dobara korisnik koji nije u
-          Kolu podnosi samo kao lice iz registra (donacije čl. 28 st. 1, set 5.1.2). */}
-      {!session.user.verified && (
-        <ZakljucanModul poruka={t("dobra_zakljucano")} />
+      {uKolu ? (
+        <Link href="/postani-pokrovitelj/upis" className={klaseDugmeta()}>
+          {t("upis_dugme")}
+        </Link>
+      ) : (
+        <ZakljucanModul poruka={t("samo_u_kolu")} />
       )}
 
       <section className="space-y-3">
-        <NaslovSekcije>{t("moje_firme_naslov")}</NaslovSekcije>
         {zivi.length === 0 ? (
-          <Kartica>
-            <p className="text-sm text-kolo-muted">{t("moje_firme_prazno")}</p>
-          </Kartica>
+          uKolu && (
+            <Kartica>
+              <p className="text-sm text-kolo-muted">{t("moje_firme_prazno")}</p>
+            </Kartica>
+          )
         ) : (
           <ul className="grid gap-3 sm:grid-cols-2">
             {zivi.map((u) => (
@@ -153,29 +132,9 @@ export default async function PokroviteljstvoPage() {
 
       {izvrsenjaZaPotvrdu.length > 0 && <PotvrdePartnerstva izvrsenja={izvrsenjaZaPotvrdu} />}
 
-      {davaoci.length > 0 && (
-        <section className="space-y-3">
-          <Kartica className="space-y-2">
-            <NaslovSekcije opis={t("potvrdjujem_opis")}>{t("potvrdjujem_naslov")}</NaslovSekcije>
-            <ul className="space-y-2">
-              {davaoci.map((d) => (
-                <li key={d.upisId} className="flex items-center gap-3 text-sm text-kolo-text">
-                  <LogotipPokrovitelja url={d.logoUrl} velicina={32} />
-                  {d.naziv}
-                </li>
-              ))}
-            </ul>
-          </Kartica>
-          <ProveraVaucera />
-        </section>
-      )}
-
       <p className="text-sm">
         <Link href="/pokrovitelji" className="inline-flex min-h-10 items-center font-medium text-kolo-green-700 hover:underline">{t("ranglista_link")}</Link>
       </p>
-
-      {/* Nivoa pokrovitelja više nema (odluka vlasnika 18.12.2026): za svaki dinar jedan
-          POEN, dobra 1,00, osim hrane (donacije čl. 22). To kaže „Šta dobija“ iznad. */}
     </Stranica>
   );
 }

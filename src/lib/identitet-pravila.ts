@@ -6,15 +6,15 @@
  * Ime i prezime je JEDNO polje profila (`UserPodaci.punoIme`) koje upisuje sam
  * korisnik; obavezno je samo za gazdinstvo, javnu donaciju, zadrugu,
  * pokroviteljstvo i spisak za poziv. Oznaku „ime potvrđeno“ daje samo dokument:
- * izvod računa Fondacije (uplatilac po javnoj donaciji) ili registar u kome je
- * pokrovitelj upisan. Oznaka je samo informacija i u Kolo ne vodi. Nepotvrđeno ime
+ * izvod računa Fondacije (uplatilac po javnoj donaciji). Oznaka po registru
+ * pokrovitelja se od 25.12.2026 ne daje, a ranije data ostaje (odluka vlasnika 24.12.2026). Oznaka je samo informacija i u Kolo ne vodi. Nepotvrđeno ime
  * korisnik menja sam; potvrđeno samo Fondacija, uz nov dokument.
  *
  * 🔴 Ime se nikad ne upisuje u zapis POEN-a (opis transakcije); kandidatima Kola se
  * ne prikazuje. Brana: `__tests__/identitet-izvor.test.ts`.
  */
 
-/** Učešće uz koje se ime traži; donacija i pokroviteljstvo uz to i potvrđuju ime. */
+/** Učešće uz koje se ime traži; donacija uz to i potvrđuje ime. */
 export type IzvorIdentiteta = "GAZDINSTVO" | "DONACIJA" | "ZADRUGA" | "POKROVITELJSTVO" | "SPISAK_ZA_POZIV";
 
 export const MAX_IME_PREZIME = 100;
@@ -73,10 +73,8 @@ export function ishodUpisa(potvrdjeno: string | null | undefined, novo: string):
 }
 
 /** Dokument kojim se ime potvrđuje, po učešću. Ostala učešća ime ne potvrđuju. */
-export function potvrdaPoUcescu(izvor: IzvorIdentiteta): "IZVOD" | "REGISTAR" | null {
-  if (izvor === "DONACIJA") return "IZVOD";
-  if (izvor === "POKROVITELJSTVO") return "REGISTAR";
-  return null;
+export function potvrdaPoUcescu(izvor: IzvorIdentiteta): "IZVOD" | null {
+  return izvor === "DONACIJA" ? "IZVOD" : null;
 }
 
 export const PORUKA_DRUGO_IME =

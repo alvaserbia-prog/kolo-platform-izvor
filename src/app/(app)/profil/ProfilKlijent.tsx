@@ -8,6 +8,7 @@ import { useRouter } from "next/navigation";
 import { signOut, useSession } from "next-auth/react";
 import Link from "next/link";
 import LokacijaSearch from "@/components/LokacijaSearch";
+import { useMePatch } from "@/hooks/useMe";
 import Pseudonim from "@/components/Pseudonim";
 import CategoryChips from "@/components/CategoryChips";
 import PushObavestenja from "@/components/PushObavestenja";
@@ -47,7 +48,6 @@ interface ProfilProps {
     imePotvrdjeno?: boolean;
     opis: string | null;
     avatar: string | null;
-    prikaziLokaciju: boolean;
     prikaziOpis: boolean;
     prikaziPunoIme: boolean;
     prikaziTelefon: boolean;
@@ -149,9 +149,10 @@ export default function ProfilKlijent({ user, praceneKategorije, status = null, 
     });
   }, []);
 
+  const patchMe = useMePatch();
+
   // Vidljivost profila
   const [togglei, setTogglei] = useState({
-    prikaziLokaciju: user.prikaziLokaciju,
     prikaziOpis: user.prikaziOpis,
     prikaziPunoIme: user.prikaziPunoIme,
     prikaziTelefon: user.prikaziTelefon,
@@ -382,6 +383,7 @@ export default function ProfilKlijent({ user, praceneKategorije, status = null, 
         return;
       }
       setPodaciSuccess(t("sacuvano"));
+      patchMe({ mestoPotrebno: false });
       router.refresh();
     } finally {
       setPodaciLoading(false);
@@ -632,13 +634,8 @@ export default function ProfilKlijent({ user, praceneKategorije, status = null, 
           </div>
           {/* Mesto / lokacija; `#mesto` je veza iz obaveštenja o izboru mesta. */}
           <div id="mesto" className="scroll-mt-24">
-            <label htmlFor="polje2-profil-3" className="block text-sm text-kolo-muted mb-1.5">{t("mesto")} <span className="text-kolo-muted">({tc("opciono")})</span></label>
-            <div className="flex items-center gap-3">
-              <div className="flex-1 min-w-0">
-                <LokacijaSearch vanSrbije id="polje2-profil-3" value={location} onChange={setLocation} />
-              </div>
-              {renderSwitch("prikaziLokaciju")}
-            </div>
+            <label htmlFor="polje2-profil-3" className="block text-sm text-kolo-muted mb-1.5">{t("mesto")}</label>
+            <LokacijaSearch vanSrbije id="polje2-profil-3" value={location} onChange={setLocation} />
           </div>
           {/* Telefon */}
           <div>

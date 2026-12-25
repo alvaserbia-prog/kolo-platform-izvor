@@ -49,6 +49,11 @@ function flat(locale) {
  * spisak kratkim; sve ostalo što je identično engleskom je propušten prevod.
  */
 const DOZVOLJENO_ISTO_KAO_EN = new Set([
+  // „email“, „total“ i „dinars“ pišu se isto (ru/it/el, es/fr).
+  "postaniPokrovitelj.fali_kontaktEmail",
+  "postaniPokrovitelj.dobra_ukupno",
+  "postaniPokrovitelj.dobra_sazetak",
+  "postaniPokrovitelj.dobra_cena_odnos",
   // Slovački „Menu“ i godina bez tačke („2026“) pišu se isto kao engleski.
   "header.aria_meni",
   "oNama.status_datum",

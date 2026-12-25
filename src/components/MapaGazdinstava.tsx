@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import "leaflet/dist/leaflet.css";
 import { dodajPodlogu } from "@/lib/mapa-podloga";
-import type { Map as LeafletMap, CircleMarker } from "leaflet";
+import type { Map as LeafletMap, Marker } from "leaflet";
 
 /** Centar Srbije — početni pogled kad nema tačaka. */
 const SRBIJA: [number, number] = [44.2, 20.9];
@@ -33,7 +33,7 @@ export default function MapaGazdinstava({
   const tMapa = useTranslations("common");
   const [zakljucana, setZakljucana] = useState(false);
   const mapa = useRef<LeafletMap | null>(null);
-  const izabrana = useRef<CircleMarker | null>(null);
+  const izabrana = useRef<Marker | null>(null);
   const onIzborRef = useRef(onIzbor);
   useEffect(() => {
     onIzborRef.current = onIzbor;
@@ -82,13 +82,20 @@ export default function MapaGazdinstava({
       izabrana.current?.remove();
       izabrana.current = null;
       if (izbor) {
-        izabrana.current = L.circleMarker([izbor.lat, izbor.lng], {
-          radius: 10,
-          color: "#ffffff",
-          weight: 3,
-          fillColor: "#b8862b",
-          fillOpacity: 1,
+        // Tačka se pomera prevlačenjem ili klikom na mapu.
+        const oznaka = L.marker([izbor.lat, izbor.lng], {
+          draggable: true,
+          icon: L.divIcon({
+            className: "",
+            iconSize: [26, 26],
+            html: '<span style="display:block;width:26px;height:26px;border-radius:9999px;border:3px solid #ffffff;background:#b8862b;box-shadow:0 1px 4px rgba(0,0,0,.4)"></span>',
+          }),
         }).addTo(m);
+        oznaka.on("dragend", () => {
+          const { lat, lng } = oznaka.getLatLng();
+          onIzborRef.current?.({ lat, lng });
+        });
+        izabrana.current = oznaka;
       }
     };
     void crtaj();

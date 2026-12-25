@@ -27,7 +27,8 @@ export const PRAG_POTVRDE_UPLATOM_RSD = 5_000;
 
 /**
  * Osnovi dospeća na spisak (čl. 8 st. 1) — iste vrednosti kao enum `OsnovSpiska` u
- * šemi. `POTVRDA` je zahtev gosta Kola za razgovor radi potvrde (čl. 16 st. 2;
+ * šemi. `POKROVITELJSTVO` je istorija: pokroviteljstvo od 25.12.2026 ne vodi na spisak, jer ga
+ * daje samo ko je već u Kolu (odluka vlasnika 24.12.2026). `POTVRDA` je zahtev gosta Kola za razgovor radi potvrde (čl. 16 st. 2;
  * set 4.8.3); `GAZDINSTVO_RPG` od seta 4.8.3 znači svako gazdinstvo (ime ostaje).
  */
 export const OSNOVI_SPISKA = ["ZAHTEV", "DONACIJA", "POKROVITELJSTVO", "GAZDINSTVO_RPG", "POTVRDA"] as const;
@@ -81,12 +82,4 @@ export function donacijaVodiNaSpisak(u: DonacijaZaSpisak): boolean {
     u.uplatilacJedinstven &&
     u.iznosRsd >= PRAG_POTVRDE_UPLATOM_RSD
   );
-}
-
-/**
- * Da li pokroviteljstvo vodi podnosioca na spisak (čl. 8 st. 1 t. 3). Samo novac:
- * pokroviteljstvo dobrima ne vodi na spisak (st. 3).
- */
-export function pokroviteljstvoVodiNaSpisak(p: { novcano: boolean }): boolean {
-  return p.novcano;
 }

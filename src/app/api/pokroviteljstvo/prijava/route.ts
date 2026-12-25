@@ -62,11 +62,8 @@ export async function GET(req: NextRequest) {
 
 // POST /api/pokroviteljstvo/prijava — prijava novčanog pokroviteljstva (čl. 19) iz
 // ODOBRENOG upisa (čl. 18 st. 3): telo nosi samo `upisId` i iznos. Podaci o pokrovitelju
-// i zastupniku su snimak upisa; ugovor se generiše iz njih (`podnesiNovcanuPrijavu`). Od seta
-// 4.7.9 i iz upisa registrovanog gazdinstva (čl. 15 st. 1, 16 st. 4).
-// Verifikacija nije uslov: novčano pokroviteljstvo podnosi i korisnik (donacije
-// čl. 16 st. 1, 20 st. 4). Potvrđen prijem ga NE potvrđuje — samo ga vodi na spisak za
-// poziv (dokaz stvarnosti čl. 8 st. 1 t. 3). 🔴 Maloletni nalog ne podnosi prijavu (čl. 16 st. 1).
+// su snimak upisa; ugovor se generiše iz njih (`podnesiNovcanuPrijavu`). Podnosi je samo ko je u
+// Kolu (čl. 16 st. 1, odluka vlasnika 24.12.2026); pripadnost čita servis iz baze.
 export async function POST(req: NextRequest) {
   const session = await getServerSession(authOptions);
   if (!session) return await greska("Nisi prijavljen. Prijavi se ponovo.", 401);
@@ -83,7 +80,7 @@ export async function POST(req: NextRequest) {
       typeof body.upisId === "string" ? body.upisId : "",
       Number(body.vrednostRsd),
     );
-    return NextResponse.json({ ok: true, id: prijava.id });
+    return NextResponse.json({ ok: true, id: prijava.id, ugovorTekst: prijava.ugovorTekst });
   } catch (e) {
     if (e instanceof PrijavaPokroviteljstvaGreska) return await greska(e.message, e.status);
     throw e;

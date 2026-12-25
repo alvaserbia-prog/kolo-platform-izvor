@@ -8,6 +8,9 @@ import { useTranslations } from "next-intl";
 import Kartica from "@/components/ui/Kartica";
 import Dugme from "@/components/ui/Dugme";
 import Obavestenje from "@/components/ui/Obavestenje";
+import Polje from "@/components/ui/Polje";
+import LokacijaSearch from "@/components/LokacijaSearch";
+import { razresiMesto } from "@/lib/naselje";
 import { ocistiOdrediste } from "@/lib/prijava-pravila";
 import { prvoOdrediste } from "@/lib/prijava-klijent";
 
@@ -30,6 +33,7 @@ export default function OAuthDovrsiPage() {
   const { data: session, status, update } = useSession();
   const router = useRouter();
   const [pseudonim, setPseudonim] = useState("");
+  const [mesto, setMesto] = useState("");
   const [pseudonimStatus, setPseudonimStatus] = useState<"idle" | "checking" | "slobodan" | "zauzet">("idle");
   // Jedno polje, kao pri registraciji lozinkom (odluka vlasnika 18.12.2026; Uslovi čl. 6 st. 1).
   const [prihvatam, setPrihvatam] = useState(false);
@@ -89,6 +93,7 @@ export default function OAuthDovrsiPage() {
     if (pseudonim.trim().length < 3) { setError(t("greska_pseudonim_kratak")); return; }
     if (pseudonimStatus === "zauzet") { setError(t("greska_pseudonim_zauzet")); return; }
     if (pseudonimStatus === "checking") return;
+    if (!razresiMesto(mesto)) { setError(tReg("greska_mesto")); return; }
     if (!prihvatam) { setError(tReg("greska_uslovi")); return; }
 
     setLoading(true);
@@ -100,7 +105,7 @@ export default function OAuthDovrsiPage() {
       const res = await fetch("/api/oauth/dovrsi", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ pseudonim: pseudonim.trim(), prihvatamUslove: prihvatam, prihvatamPolitiku: prihvatam, punoletan: prihvatam }),
+        body: JSON.stringify({ pseudonim: pseudonim.trim(), location: mesto.trim(), prihvatamUslove: prihvatam, prihvatamPolitiku: prihvatam, punoletan: prihvatam }),
       });
       data = await res.json();
       uspeh = res.ok;
@@ -169,6 +174,11 @@ export default function OAuthDovrsiPage() {
             {pseudonimStatus === "zauzet" && <p className="mt-1 text-xs text-kolo-danger">{tReg("pseudonim_zauzet")}</p>}
             {pseudonimStatus !== "zauzet" && <p className="mt-1 text-xs text-kolo-muted">{tReg("pseudonim_opis")}</p>}
           </div>
+
+          {/* Mesto — obavezno na oba puta, istim rečima (odluka vlasnika 25.12.2026). */}
+          <Polje oznaka={`${tReg("mesto")} *`} pomoc={tReg("mesto_opis")}>
+            <LokacijaSearch vanSrbije value={mesto} onChange={setMesto} placeholder={tReg("mesto_primer")} />
+          </Polje>
 
           {/* Jedno polje za potvrdu, isto kao pri registraciji lozinkom. */}
           <div className="pt-1">

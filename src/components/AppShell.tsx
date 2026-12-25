@@ -6,6 +6,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import Sidebar from "./Sidebar";
 import Header from "./Header";
 import PolitikaPristanak from "./PolitikaPristanak";
+import MestoPotrebno from "./MestoPotrebno";
 import PlutajucaPotvrda from "./PlutajucaPotvrda";
 import AppFooter from "./AppFooter";
 import { useMe, useMeEventBridge, useMePatch, ME_KEY } from "@/hooks/useMe";
@@ -74,6 +75,8 @@ export default function AppShell({ verified, isAdmin, jeNadzornik, children }: A
     !!me?.politikaPotrebno &&
     pathname !== "/politika-prihvati" &&
     pathname !== "/profil";
+  // Zatečen nalog bez mesta (odluka vlasnika 25.12.2026). Pristanak na akte ide prvi.
+  const prikaziMesto = !!me?.mestoPotrebno && !me.politikaPotrebno && pathname !== "/profil";
 
   // Kad korisnik otvori Novčanik/Pijaca → označi "viđeno" (badge ide na 0).
   // Optimistički nuliramo lokalno (setQueryData), pa serveru javimo da pomeri
@@ -151,8 +154,9 @@ export default function AppShell({ verified, isAdmin, jeNadzornik, children }: A
       </div>
       </div>
       {prikaziPristanak && <PolitikaPristanak />}
+      {prikaziMesto && <MestoPotrebno />}
       {/* Gost Kola: „Želim da me neko nazove radi potvrde" (dokaz čl. 8, 16). */}
-      {!prikaziPristanak && <PlutajucaPotvrda />}
+      {!prikaziPristanak && !prikaziMesto && <PlutajucaPotvrda />}
     </div>
   );
 }

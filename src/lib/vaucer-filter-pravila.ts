@@ -42,7 +42,8 @@ const KATEGORIJA_IKONE: Record<IkonaVaucera, Kategorija> = {
 export type VaucerZaFilter = {
   opis: string;
   davalac: string;
-  vrsta: "DOBRO" | "USLUGA";
+  /** `null` kod vaučera od 25.12.2026: roba ili usluga se ne bira, kategorija ide po opisu. */
+  vrsta: "DOBRO" | "USLUGA" | null;
   /** Pokrovitelj je u prijavi naveo da je predmet hrana. */
   hrana?: boolean;
   /** Mesta predaje kao „Mesto, adresa". */

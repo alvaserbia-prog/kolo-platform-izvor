@@ -46,9 +46,14 @@ Du kannst jederzeit gehen, über die Profileinstellungen.`,
         pitanje: `Was ist ein Nutzername? Muss ich meinen echten Namen nennen oder einen Ausweis schicken?`,
         odgovor: `Der Nutzername ist der Name, den du selbst wählst und unter dem dich andere sehen. Besser, er enthält deinen echten Namen nicht: In einem kleinen Ort können Nutzername, Ort und das, was du anbietest, verraten, wer du bist.
 
-Bei der Registrierung fragen wir nur nach Nutzername, E-Mail und Passwort. Wir verlangen weder Personennummer noch Ausweis noch Foto, auch nicht auf dem Weg ins Kolo: Dass du echt bist, bestätigt ein Mensch, der dich kennt.
+Bei der Registrierung fragen wir nur nach Nutzername, Ort, E-Mail und Passwort. Wir verlangen weder Personennummer noch Ausweis noch Foto, auch nicht auf dem Weg ins Kolo: Dass du echt bist, bestätigt ein Mensch, der dich kennt.
 
-Vor- und Nachname werden nur für vier Dinge gebraucht: eine öffentliche Spende, eine Genossenschaft, die Anmeldung eines Sponsorings und einen Anruf. Andere sehen sie nur, wenn du die Anzeige des Namens einschaltest. Name und Telefonnummer kannst du den Menschen im Kolo selbst zeigen und das jederzeit zurücknehmen. Ohne sie wird nur das Absprechen etwas umständlicher. Deine E-Mail-Adresse ist nie öffentlich zu sehen.`,
+Vor- und Nachname werden nur für vier Dinge gebraucht: eine öffentliche Spende, eine Genossenschaft, den Eintrag einer Firma oder eines Hofs und einen Anruf. Andere sehen sie nur, wenn du die Anzeige des Namens einschaltest. Name und Telefonnummer kannst du den Menschen im Kolo selbst zeigen und das jederzeit zurücknehmen. Ohne sie wird nur das Absprechen etwas umständlicher. Deine E-Mail-Adresse ist nie öffentlich zu sehen.`,
+      },
+      {
+        id: 127,
+        pitanje: `Warum wird beim Eröffnen eines Kontos nach dem Ort gefragt?`,
+        odgovor: `Anhand des Ortes siehst du Anzeigen in deiner Nähe und wie weit jemand entfernt ist. Gefragt wird nur nach der Ortschaft, nicht nach der Adresse.`,
       },
       {
         id: 76,
@@ -124,7 +129,7 @@ Wer jemanden bestätigt oder ins Kolo bringt, der keine echte Person ist, verlie
         pitanje: `Ich lebe außerhalb Serbiens. Kann ich mitmachen?`,
         odgovor: `Ja. KOLO steht allen Ländern offen, und wir erweitern die Möglichkeiten, sobald Menschen von dort dazukommen. Nach der Staatsangehörigkeit wird nicht gefragt, und Dokumente werden nicht verlangt. Wo du lebst, ergibt sich aus dem Ort, den du in deinem Konto einträgst.
 
-Wer außerhalb Serbiens lebt, eröffnet ein Konto, gibt Anzeigen auf, gibt und bekommt, schreibt anderen und kommt ins Kolo wie alle anderen: Ihn bringt jemand mit, der ihn kennt, und diese Person kann überall sein. Wer in Bosnien und Herzegowina, Montenegro oder Kroatien lebt, bekommt auch POEN für hausgemachte Lebensmittel, nimmt Gutscheine und kann eine Firma oder einen registrierten Hof als Sponsor eintragen, der Waren und Leistungen gibt.
+Wer außerhalb Serbiens lebt, eröffnet ein Konto, gibt Anzeigen auf, gibt und bekommt, schreibt anderen und kommt ins Kolo wie alle anderen: Ihn bringt jemand mit, der ihn kennt, und diese Person kann überall sein. Wer in Bosnien und Herzegowina, Montenegro oder Kroatien lebt, bekommt auch POEN für hausgemachte Lebensmittel, nimmt Gutscheine und kann, sobald er im Kolo ist, eine Firma oder einen Hof eintragen und Gutscheine erstellen.
 
 Für sie sind vorerst nicht geöffnet: Spenden, Sponsoring in Geld, Sammelbestellungen, Aufgaben für die Gemeinschaft, Genossenschaften und Unterstützungsprogramme. Wer in einem anderen Land lebt, nimmt vorerst auch an hausgemachten Lebensmitteln, Gutscheinen und Sponsoring nicht teil.
 
@@ -276,16 +281,16 @@ Der insgesamt eingetragene Betrag, die Zahl der Schritte und der Rest bis zur Gr
   {
     id: "podrzi",
     naslov: "KOLO unterstützen",
-    uvod: "Das Sachsponsoring läuft; das Sponsoring in Geld hat noch nicht begonnen.",
+    uvod: "Die Gutscheine von Firmen und Höfen laufen; das Sponsoring in Geld hat noch nicht begonnen.",
     pitanja: [
       {
         id: 24,
         pitanje: `Was sind Sponsoren, und was ist der Unterschied zu einer Spende?`,
-        odgovor: `Sponsoren sind Firmen, Selbstständige, Vereine und Inhaber registrierter landwirtschaftlicher Betriebe aus Serbien, Bosnien und Herzegowina, Montenegro und Kroatien, die die Arbeit der Stiftung unterstützen. Vorerst mit Gütern; das Sponsoring in Geld hat noch nicht begonnen.
+        odgovor: `Eine Spende gibt ein Mensch, in Geld. Ein Sponsor ist eine Firma, ein Verein oder ein registrierter Hof aus Serbien, Bosnien und Herzegowina, Montenegro oder Kroatien, der über Gutscheine Waren oder Leistungen gibt. Das Sponsoring in Geld hat noch nicht begonnen.
 
-Ein Sponsor hat kein Konto. Die POEN werden der Person eingetragen, die den Sponsor eingetragen und die Anmeldung eingereicht hat, und sie muss im Kolo sein. Für jeden Dinar des Werts der Güter wird ein POEN eingetragen; eine Ausnahme sind Lebensmittel, bei denen der Koeffizient von der Art der Erzeugung abhängt. Die kleinste Anmeldung beträgt 10.000 Dinar. Ein Sponsor aus Bosnien und Herzegowina gibt den Preis in Mark ein, einer aus Montenegro oder Kroatien in Euro: 1 KM wird mit 60 Dinar gerechnet, 1 Euro mit 120 Dinar.
+Eine Firma oder einen Hof trägt jemand ein, der im Kolo ist, auf der Seite „Firmen und Höfe“. Sobald die Stiftung den Eintrag genehmigt, erstellt diese Person Gutscheine: Sie schreibt, was man bekommt, wie viele Gutscheine es gibt und welcher Preis in der Preisliste steht. Ihr werden so viele POEN eingetragen, wie der Vertrag wert ist: ein Dinar, ein POEN. Der kleinste Wert beträgt 10.000 Dinar, beim ersten Mal höchstens 50.000. Preise in Mark und Euro werden so gerechnet: 1 KM sind 60 Dinar, 1 Euro sind 120 Dinar.
 
-Alle Sponsoren sind öffentlich auf der Seite „Sponsoren“ zu sehen. Um Steuern und Buchführung kümmert sich der Sponsor selbst; auf der Plattform lädt er eine Bestätigung der Übergabe herunter.`,
+Die Sponsoren sind öffentlich auf der Seite „Sponsoren“ zu sehen. Um Steuern und Buchführung kümmert sich der Sponsor selbst; auf der Plattform lädt er eine Bestätigung der Übergabe herunter.`,
       },
     ],
   },
@@ -316,10 +321,10 @@ Mit der dritten Anzeige gehen alle drei zur Prüfung an die Stiftung. Veröffent
       {
         id: 106,
         pitanje: `Ich habe einen registrierten Hof. Kann ich Gutscheine geben?`,
-        odgovor: `Ja, als Sponsor. Der Betriebsinhaber trägt den Hof mit der Nummer aus dem Register ein, und sobald die Stiftung den Eintrag genehmigt, meldet er Waren für Gutscheine an. Das gilt auch für Höfe aus Bosnien und Herzegowina, Montenegro und Kroatien.
+        odgovor: `Ja, sobald du im Kolo bist. Du trägst den Hof mit der Nummer aus dem Register (BPG) ein, und sobald die Stiftung den Eintrag genehmigt, erstellst du Gutscheine. Das gilt auch für Höfe aus Bosnien und Herzegowina, Montenegro und Kroatien.
 
 Gutscheine und POEN für hausgemachte Lebensmittel sind zwei getrennte Dinge: Du kannst das eine, das andere oder beides machen.`,
-        link: { href: "/postani-pokrovitelj/upis?vrsta=GAZDINSTVO", label: "Hof eintragen" },
+        link: { href: "/postani-pokrovitelj/upis?vrsta=GAZDINSTVO", label: "Firma oder Hof eintragen" },
       },
       {
         id: 107,
@@ -550,7 +555,7 @@ Du kannst höchstens drei offene Widersprüche derselben Art gleichzeitig haben.
 
 Ein Besucher ohne Konto sieht die Gesamtzahlen des Systems und die Anzeigen auf dem Marktplatz, aber keine einzelnen Vorgänge.
 
-Ein Kolo-Kandidat sieht Beträge und Zeitpunkte, aber weder die Nutzernamen der Beteiligten noch die Stände. Fremde Profile sieht er eingeschränkt: Nutzername, Bild, Ort, falls angezeigt, Status, Anzeigen und die Zahl der Empfehlungen.
+Ein Kolo-Kandidat sieht Beträge und Zeitpunkte, aber weder die Nutzernamen der Beteiligten noch die Stände. Fremde Profile sieht er eingeschränkt: Nutzername, Bild, Ort, Status, Anzeigen und die Zahl der Empfehlungen.
 
 Wer im Kolo ist, sieht Nutzernamen, jedes Umschreiben mit den Nutzernamen der Beteiligten, Stände und Profile.
 

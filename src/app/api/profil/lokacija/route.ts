@@ -25,10 +25,14 @@ export async function PATCH(req: NextRequest) {
     select: { location: true, telefonZaPozivAt: true },
   });
 
-  // Posle ulaska na spisak za poziv mesto i broj se menjaju, ali ne brišu (set 4.8.4,
-  // N4-M2; dokaz stvarnosti čl. 9 st. 2, 13): porede se sa drugim nalozima radi sprečavanja
-  // višestrukih naloga, a brišu se gašenjem naloga.
-  if (trenutni?.telefonZaPozivAt && (telefon === "" || location === "")) {
+  // Mesto se menja, ali ne briše (Politika čl. 6 st. 9, odluka vlasnika 25.12.2026).
+  if (location === "") {
+    return await greska("Mesto je obavezno uz nalog. Možeš da ga izmeniš, ali ne i da ga obrišeš.", 409);
+  }
+  // Isto važi za broj telefona posle ulaska na spisak za poziv (set 4.8.4, N4-M2; dokaz
+  // stvarnosti čl. 9 st. 2, 13): poredi se sa drugim nalozima radi sprečavanja višestrukih
+  // naloga, a briše se gašenjem naloga.
+  if (trenutni?.telefonZaPozivAt && telefon === "") {
     return await greska("Mesto i broj telefona su uz nalog od ulaska na spisak za poziv. Možeš da ih izmeniš, ali ne i da ih obrišeš.", 409);
   }
 
@@ -38,19 +42,16 @@ export async function PATCH(req: NextRequest) {
   // lokacije koju korisnik nije ni pipnuo.
   let mesto: string | null = null;
   if (location) {
-    if (location === trenutni?.location) {
-      mesto = location;
-    } else {
-      mesto = razresiMesto(location);
-      if (!mesto) return await greska(PORUKA_MESTO_IZ_SPISKA, 400);
-    }
+    mesto = location === trenutni?.location ? location : razresiMesto(location);
+    if (!mesto) return await greska(PORUKA_MESTO_IZ_SPISKA, 400);
   }
 
+  // 🔴 Menja se samo poslato polje: ekran koji upisuje samo mesto ne sme da obriše broj telefona.
   await prisma.user.update({
     where: { id: session.user.id },
     data: {
-      location: mesto,
-      telefon: telefon === "" ? null : telefon,
+      ...(mesto ? { location: mesto } : {}),
+      ...(telefon === null ? {} : { telefon: telefon === "" ? null : telefon }),
     },
   });
 

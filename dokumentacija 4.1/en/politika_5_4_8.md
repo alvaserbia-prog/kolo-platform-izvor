@@ -60,7 +60,7 @@
 
 ### Article 6 — Account
 
-(1) When an account is opened we process: the pseudonym you choose yourself, your email address, your password, which is kept exclusively in a form from which it cannot be read, the date the account was opened and the declaration of legal age. The following are also kept with the account: the selected language, the fact that you have confirmed your email address, your email notification settings, the notifications the Platform sends you and your earlier pseudonyms.
+(1) When an account is opened we process: the pseudonym you choose yourself, your email address, your password, which is kept exclusively in a form from which it cannot be read, the place where you live, the date the account was opened and the declaration of legal age. The following are also kept with the account: the selected language, the fact that you have confirmed your email address, your email notification settings, the notifications the Platform sends you and your earlier pseudonyms.
 
 (2) An earlier pseudonym is kept so that links to your profile shared earlier lead to your account and so that another user does not take it over; it is deleted when you return to that pseudonym and upon closure of the account.
 
@@ -68,7 +68,7 @@
 
 (4) If you turn on notifications on your device, we process the subscription address provided by your browser and the browser designation; the subscription is deleted when you turn notifications off and upon closure of the account.
 
-(5) Purpose of processing: maintaining the account, signing in to the Platform, communication with you and access security.
+(5) Purpose of processing: maintaining the account, signing in to the Platform, communication with you and access security. We process the place in order to show you listings and users by distance and to apply the rules that depend on the place: belonging to the place in which a cooperative operates, the place of a dispute and the country in which you live.
 
 (6) Legal basis: execution of a contract (Article 12 paragraph 1 point 2 of the LPDP): by opening an account and accepting the Terms of Use you establish a contractual relationship with the Foundation.
 
@@ -76,9 +76,11 @@
 
 (8) The data under this Article are kept for as long as the account exists; the consequences of termination of status are established by Article 37.
 
+(9) You select the place from the list of settlements; if you live in a country whose settlements are not on the list, you select the country and enter the place. We do not ask for an address. The place is seen by participants; a Kolo candidate sees it only on your profile (Article 16 of the Terms of Use). You may change the place, but not delete it, as long as the account exists.
+
 ### Article 7 — Voluntarily Entered Data
 
-(1) You may, at your own choice, enter your first and last name, telephone number, place, description and profile picture, and select the categories of listings you follow. Entering these data is not a condition for proof of reality or for access to the functions of the system, except that the first and last name is a condition for the participation under Article 24 paragraph 1, and the place and telephone number for the call list (Article 16).
+(1) You may, at your own choice, enter your first and last name, telephone number, description and profile picture, and select the categories of listings you follow. Entering these data is not a condition for proof of reality or for access to the functions of the system, except that the first and last name is a condition for the participation under Article 24 paragraph 1, and the telephone number for the call list (Article 16).
 
 (2) Your first and last name and telephone number are visible to participants only if you yourself choose this on your profile; you may withdraw that choice at any time, after which those data are no longer displayed to other users. Withdrawal does not affect anything third parties may already have recorded outside the Platform.
 
@@ -88,7 +90,7 @@
 
 (5) Legal basis: consent (Article 12 paragraph 1 point 1 of the LPDP). You may change or delete the data at any time, thereby withdrawing consent, except for the data under paragraph 6; withdrawal does not affect the lawfulness of processing before withdrawal.
 
-(6) The place and telephone number you left for the call list may be changed, but not deleted, as long as the account exists. After the request is withdrawn they, like the first and last name, are kept on the basis of the legitimate interest of the Foundation in ensuring that the same person does not run more than one account, and you have the right to object to that processing (Articles 16, 17 and 38).
+(6) The telephone number you left for the call list may be changed, but not deleted, as long as the account exists. After the request is withdrawn it, like the first and last name, is kept on the basis of the legitimate interest of the Foundation in ensuring that the same person does not run more than one account, and you have the right to object to that processing (Articles 16, 17 and 38).
 
 ### Article 8 — Consent and Proof of Consent
 
@@ -228,7 +230,7 @@
 
 ### Article 16 — Call List
 
-(1) You get onto the call list under the conditions under Article 8 of the Rulebook on Proof of Reality: as a user who does not know any Kolo member, when you yourself submit a conversation request or when you accept the Foundation's offer after a public donation, a sponsorship in money or when your home-produced food listings are submitted to the Foundation for review, or as a Kolo guest, by a request for a conversation for confirmation.
+(1) You get onto the call list under the conditions under Article 8 of the Rulebook on Proof of Reality: as a user who does not know any Kolo member, when you yourself submit a conversation request or when you accept the Foundation's offer after a public donation or when your home-produced food listings are submitted to the Foundation for review, or as a Kolo guest, by a request for a conversation for confirmation.
 
 (2) Before you get onto the list, you yourself enter your first and last name, place and telephone number, which are a condition for getting onto the list, and we inform you that a Kolo member, or a Kolo keeper, will call you and that they will see your first and last name and telephone number, as well as whether the same number or the same first and last name is kept with another account, together with the place of that account.
 
@@ -314,27 +316,27 @@
 
 ### Article 22 — Sponsors
 
-(1) When a sponsor is entered in the sponsor register (Article 16 of the Rulebook on Sponsorship and Donations) we process: the name, legal form, registered office address and number from the register of the legal entity or entrepreneur (in Serbia the registration number and PIB, and in another state the identification number of the business in that state) and the state in which it is entered; the email address and telephone number for contact; the place and address for display on the map and the statement requesting that display, and for sponsorship in goods and services also the places of handover of goods, or of provision of services, under vouchers, which are displayed while the vouchers are valid; the logo, if attached; the first and last name of the user making the entry and their relationship to the sponsor, and their statements; the status of the entry and the fact that the Foundation compared the name, legal form, number from the register and representative with the register. For a registered agricultural holding we process the first and last name of the holder, the name of the holding and its number from the register, the contact details and the place and address for display on the map.
+(1) When a sponsor is entered in the sponsor register (Article 16 of the Rulebook on Sponsorship and Donations) we process: the name and number from the register of the legal entity, entrepreneur or holding and the state in which it is entered; the email address and telephone number for contact; the place and address for display on the map, and for sponsorship in goods and services also the places of handover of goods, or of provision of services, under vouchers, which are displayed while the vouchers are valid; the logo, if attached; the first and last name of the user making the entry; the status of the entry and the fact that the Foundation compared the name and number from the register with the register.
 
-(2) With an application for sponsorship in money, the data on the contribution and the link between the sponsor and the user in whose record the contribution is recorded are processed. The applicant enters their first and last name on the profile (Article 24); when the Foundation compares it with the person representing the sponsor, entered in the register, and establishes that it matches, the name receives the label "name confirmed". A sponsorship in money may bring an applicant who is a Kolo candidate onto the call list (Article 16); a sponsorship does not confirm reality.
+(2) With an application for sponsorship in money, the data on the contribution and the link between the sponsor and the user in whose record the contribution is recorded are processed. The applicant enters their first and last name on the profile (Article 24). A sponsorship does not confirm reality.
 
-(3) The name, logo and amount of the contribution in dinars are published on the list of sponsors; the registered office address, numbers from the register and representative, or holder, are not published. On the map, the sponsor is displayed with its name, logo, place and address, together with the offer of vouchers.
+(3) The name, logo and amount of the contribution in dinars are published on the list of sponsors; the numbers from the register and the name of the user who maintains the entry are not published. On the map, the sponsor is displayed with its name, logo, place and address, together with the offer of vouchers.
 
 (4) Purpose of processing: the register of sponsors and of sponsorship, including partnership, in which the partner provides services to the Foundation (Chapter V of the Rulebook on Sponsorship and Donations), and keeping the financial records of the Foundation. With an application for partnership the same data are processed as with an application for sponsorship in goods and services.
 
-(5) Legal basis: execution of the contract with the sponsor (Article 12 paragraph 1 point 2 of the LPDP), including the display on the map, with the address, as part of the participation requested by the entry, for which a statement is given upon entry; for the data on the user making the entry, or on the representative: legitimate interest of the Foundation (Article 12 paragraph 1 point 6 of the LPDP); for accounting documentation: legal obligation (Article 12 paragraph 1 point 3 of the LPDP).
+(5) Legal basis: execution of the contract with the sponsor (Article 12 paragraph 1 point 2 of the LPDP), including the display on the map, with the address, as part of the participation requested by the entry; for the data on the user making the entry: legitimate interest of the Foundation (Article 12 paragraph 1 point 6 of the LPDP); for accounting documentation: legal obligation (Article 12 paragraph 1 point 3 of the LPDP).
 
 (6) The display on the map lasts for as long as the sponsor is entered and ceases upon deletion of the entry, which is possible when the sponsor has no agreement on sponsorship in goods and services with unused vouchers. Contributions made up to the deletion remain on the list, unless the user who kept the entry requests that the sponsor also be removed from it. Agreements and the sponsor register are kept for 10 years from their creation, in accordance with accounting regulations.
 
 ### Article 23 — Sponsorship in Goods and Services
 
-(1) With an application for sponsorship in goods and services (Article 28 of the Rulebook on Sponsorship and Donations) we process: the description of the good or service, the number of vouchers, the unit price the giver applies in trade, a photograph of the price list, the place and address of handover or provision, the giver's declaration of compliance with regulations and the data on the conclusion of the agreement (time and checksum of the text). The applicant enters their first and last name on the profile (Article 24).
+(1) With an application for sponsorship in goods and services (Article 28 of the Rulebook on Sponsorship and Donations) we process: the description of the good or service, the number of vouchers, the unit price from the giver's price list, the place and address of handover or provision and the data on the conclusion of the agreement (time and checksum of the text). The applicant enters their first and last name on the profile (Article 24).
 
-(2) The photograph of the price list is seen only by the Foundation's administrator team. The sponsor's name and the value of the sponsorship in goods and services are published on the list, and the name and logo also on the vouchers and alongside the offer of vouchers.
+(2) The sponsor's name and the value of the sponsorship in goods and services are published on the list, and the name and logo also on the vouchers and alongside the offer of vouchers.
 
 (3) The purpose and the legal basis are the same as under Article 22.
 
-(4) The data under this Article, including the photograph of the price list, are kept for 10 years from the expiry of the vouchers' validity period, together with the accounting documentation.
+(4) The data under this Article, and photographs of price lists attached to earlier applications, are kept for 10 years from the expiry of the vouchers' validity period, together with the accounting documentation.
 
 ## VI — First and Last Name
 
@@ -342,7 +344,7 @@
 
 (1) The first and last name is a field on your profile that you enter yourself (Article 31 of the Rulebook on the KOLO System). One first and last name is kept per account. Entering it is not mandatory, except as a condition for a public donation (Article 20), for acquiring the status of cooperative member (Article 26), for a sponsorship application (Article 22) and for getting onto the call list (Article 16).
 
-(2) The first and last name receives the label "name confirmed" when the Foundation compares it with the name of the payer on the statement of the Foundation's account or with the data on the person representing the sponsor from the register in which the sponsor is entered, and establishes that it matches. The document against which the name was compared is recorded alongside the label. The label is information only: it does not change your status, does not introduce you into the Kolo and does not confirm reality.
+(2) The first and last name receives the label "name confirmed" when the Foundation compares it with the name of the payer on the statement of the Foundation's account and establishes that it matches. The document against which the name was compared is recorded alongside the label. The label is information only: it does not change your status, does not introduce you into the Kolo and does not confirm reality. A label given earlier by comparison with the sponsor's register remains.
 
 (3) While the first and last name has no label, you change it yourself. A confirmed first and last name is changed only through the Foundation, with a new document.
 
@@ -442,13 +444,13 @@
 
 (1) In the allocation of vouchers from sponsorship in goods and services (Chapter VII of the Rulebook on Projects and Collective Procurement) we process: the declaration that you are not a person connected with the giver, the voucher and its code, the time of taking, the number of POEN annulled upon taking, the time of use and who confirmed it, as well as any complaint concerning the voucher.
 
-(2) The giver and the participants it has designated to confirm vouchers on its behalf see, when checking, the description of the voucher, the validity period and your pseudonym; a used voucher is recorded with the giver together with your pseudonym. If the giver designates you to confirm vouchers on its behalf, the datum on that authorisation (who designated you, when, and when the authorisation was revoked) and on the vouchers you have confirmed is processed.
+(2) The user who maintains the giver's entry sees, when checking, the description of the voucher, the validity period and your pseudonym; a used voucher is recorded with the giver together with your pseudonym.
 
 (3) The record of the annulment, with the description of the good or service and the name of the giver, is displayed alongside your pseudonym in the contribution ledger accessible to participants, like any other record (Article 33 paragraph 2 of the Rulebook on Projects and Collective Procurement). Such a display may reveal data about you, including the fact that you used a service from which something about health can be inferred; you are informed of this before taking the voucher, and taking a voucher is voluntary. If you withdrew the consent to the display that was previously requested, the description of the good or service and the name of the giver remain deleted from the record.
 
 (4) Purpose of processing: carrying out the allocation and protecting the rights of the voucher holder towards the giver.
 
-(5) Legal basis: execution of a contract (Article 12 paragraph 1 point 2 of the LPDP), including the display under paragraph 3 and the giver's and its designated persons' insight into your pseudonym (paragraph 2).
+(5) Legal basis: execution of a contract (Article 12 paragraph 1 point 2 of the LPDP), including the display under paragraph 3 and the insight of the user who maintains the giver's entry into your pseudonym (paragraph 2).
 
 (6) The data under this Article are kept for 10 years from the expiry of the voucher's validity period, together with the accounting documentation; the record of the annulment remains in the contribution ledger.
 
@@ -548,7 +550,7 @@
 
 11) a cooperative participating in the system, as the source of the first and last name and the pseudonym of cooperative members, and the person acting on behalf of the cooperative, to the extent under Article 26;
 
-12) a giver under sponsorship in goods and services and the participants it has designated, to the extent under Article 29;
+12) a giver under sponsorship in goods and services, to the extent under Article 29;
 
 13) a Kolo member who opens a call from the call list, to the extent under Article 16, who processes the data under the authority of the Foundation;
 
@@ -582,7 +584,7 @@
 
 (1) Upon termination of user status (by withdrawal, exclusion, death or the closure of an account opened by a minor), pseudonymisation is carried out under Article 33 of the Rulebook on the KOLO System. When a death is reported by a family member or another close person (Article 34 of the Terms of Use), we process that person's email address and allegations and, where requested, proof of death, only for the purpose of that procedure; those data are deleted when the procedure is concluded, and only the record that the status terminated by death is retained.
 
-(2) The following are deleted: the email address; voluntarily entered data; the data in listings, including the title, description, place and photographs, and the listings are removed from the Pijaca and the photographs are deleted from storage; the free text entered alongside a re-registration of POEN, both the text entered by the user and the text entered by their counterparty; a record description containing personal data (Article 29 paragraph 3); the first and last name; the data from the call list and the record of who opened the call; the activity log; earlier pseudonyms; the recommendations the user gave and received; the subscription to device notifications; the plan, description and proof of execution of operational contribution (Article 30); the description and other free text of complaints and reports and error reports (Article 32).
+(2) The following are deleted: the email address; the place; voluntarily entered data; the data in listings, including the title, description, place and photographs, and the listings are removed from the Pijaca and the photographs are deleted from storage; the free text entered alongside a re-registration of POEN, both the text entered by the user and the text entered by their counterparty; a record description containing personal data (Article 29 paragraph 3); the first and last name; the data from the call list and the record of who opened the call; the activity log; earlier pseudonyms; the recommendations the user gave and received; the subscription to device notifications; the plan, description and proof of execution of operational contribution (Article 30); the description and other free text of complaints and reports and error reports (Article 32).
 
 (3) The user's links in the record of the chain of acquaintances are pseudonymised, while the verifications the user gave remain. The link between the account and a cooperative and an earlier farm remains under the pseudonym, for the reasons under Articles 25 and 26.
 

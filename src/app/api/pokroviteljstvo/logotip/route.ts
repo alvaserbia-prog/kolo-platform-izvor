@@ -3,6 +3,7 @@ import { greska } from "@/lib/greska-api";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
+import { PORUKA_SAMO_U_KOLU } from "@/lib/upis-pokrovitelja-pravila";
 import { sacuvajLogotip, LogotipGreska } from "@/lib/protokol/logotip-pokrovitelja";
 
 /**
@@ -11,13 +12,13 @@ import { sacuvajLogotip, LogotipGreska } from "@/lib/protokol/logotip-pokrovitel
  * `logotip`: JPG, PNG ili WebP, najviše 1 MB. Vraća javni URL koji prijava nosi
  * u polju `logoUrl`.
  *
- * Isti uslov kao za prijavu: potvrđen, punoletan nalog.
+ * Isti uslov kao za upis: ko je u Kolu (odluka vlasnika 24.12.2026).
  */
 export async function POST(req: NextRequest) {
   const session = await getServerSession(authOptions);
   if (!session) return await greska("Nisi prijavljen. Prijavi se ponovo.", 401);
-  // Potvrda stvarnosti nije uslov (set 4.8.0): novčano pokroviteljstvo podnosioca
-  // ne potvrđuje, nego ga može dovesti na spisak za poziv (dokaz stvarnosti čl. 8 st. 1 t. 3).
+  const ja = await prisma.user.findUnique({ where: { id: session.user.id }, select: { verified: true } });
+  if (!ja?.verified) return await greska(PORUKA_SAMO_U_KOLU, 403);
 
   const fd = await req.formData().catch(() => null);
   const fajl = fd?.get("logotip");

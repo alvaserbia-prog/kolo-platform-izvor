@@ -6,12 +6,12 @@ import { intlTag } from "@/lib/format";
 import Kartica from "@/components/ui/Kartica";
 import Dugme from "@/components/ui/Dugme";
 import Obavestenje from "@/components/ui/Obavestenje";
-import PraznoStanje from "@/components/ui/PraznoStanje";
+import NaslovSekcije from "@/components/ui/NaslovSekcije";
 import Polje, { KLASE_UNOSA } from "@/components/ui/Polje";
 import { useDijalog } from "@/components/ui/Dijalog";
 
 /**
- * Partnerstva pokrovitelja (tab „Partnerstvo", donacije Glava V): prijave, snimljen ugovor,
+ * Partnerstva firme (donacije Glava V), samo kad postoje: prijave, snimljen ugovor,
  * izvršenja i prijava izvršenog dela (čl. 40).
  *
  * 🔴 Uz vrednost (dinari) se ne prikazuje broj POEN-a — zabeležen i evidentiran doprinos je
@@ -99,14 +99,14 @@ export default function PartnerstvoUpisa({ upisId }: { upisId: string }) {
     await ucitaj();
   }
 
+  if (lista?.length === 0) return null;
   if (lista === null) return greska ? <Obavestenje vrsta="greska">{greska}</Obavestenje> : null;
   return (
     <div className="space-y-3">
       {dijalog}
       {greska && <Obavestenje vrsta="greska">{greska}</Obavestenje>}
-      {lista.length === 0 ? (
-        <Kartica padding="nema"><PraznoStanje naslov={t("partnerstvo_prazno")} opis={t("partnerstvo_prazno_opis")} /></Kartica>
-      ) : (
+      <NaslovSekcije>{t("tab_partnerstvo")}</NaslovSekcije>
+      {
         lista.map((p) => {
           const zauzeto = p.izvrsenja
             .filter((i) => i.status === "PRIJAVLJENO" || i.status === "ZABELEZENO" || i.status === "EVIDENTIRANO")
@@ -174,7 +174,7 @@ export default function PartnerstvoUpisa({ upisId }: { upisId: string }) {
             </Kartica>
           );
         })
-      )}
+      }
     </div>
   );
 }

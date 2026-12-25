@@ -200,7 +200,7 @@ export default function KontaktObrazac({
             />
           </Polje>
           <div className="grid gap-4 sm:grid-cols-2">
-            <Polje oznaka={obavezno(t("mesto"), true)} pomoc={t("mesto_opis")} greska={greske.mesto}>
+            <Polje oznaka={obavezno(t("mesto"), true)} greska={greske.mesto}>
               <LokacijaSearch vanSrbije id="polje-kontaktirajn-1" value={p.mesto} onChange={(mesto) => postavi("mesto", mesto)} placeholder={t("mesto_placeholder")} />
             </Polje>
             <Polje

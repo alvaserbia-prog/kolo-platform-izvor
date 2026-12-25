@@ -95,8 +95,10 @@ export const AKT_USLOVI: Akt = {
   // 5.4.4 — čl. 46: akti se prevode samo na engleski (odluka vlasnika 23.12.2026).
   // 5.4.6 — čl. 1 st. 4: nalog otvara punoletno lice iz bilo koje države; delovi se otvaraju kako se gradi
   // infrastruktura, bez odluke po državi (Pravilnik čl. 53, odluka vlasnika 24.12.2026).
-  verzija: "5.4.6",
-  fajl: "uslovi_koriscenja_5_4_6.md",
+  // 5.4.7 — čl. 14 st. 4 i 5: kandidat Kola ne upisuje pokrovitelja i ne podnosi prijavu pokroviteljstva (24.12.2026).
+  // 5.4.8 — čl. 9 st. 1: mesto je obavezno pri registraciji; čl. 16 st. 3: mesto se ne sakriva (25.12.2026).
+  verzija: "5.4.8",
+  fajl: "uslovi_koriscenja_5_4_8.md",
 };
 
 export const AKT_POLITIKA: Akt = {
@@ -158,8 +160,10 @@ export const AKT_POLITIKA: Akt = {
   // 5.4.2 — čl. 25: domaća hrana i mapa (adresa po izboru); čl. 22: broj firme iz BiH i Crne Gore.
   // 5.4.3 — čl. 25 st. 1 i 2: oznaku domaće hrane na zatečen oglas može da stavi Fondacija.
   // 5.4.6 — čl. 4 i 38: lice iz bilo koje države; čl. 22: broj firme iz druge države bez nabrajanja; čl. 38 st. 4: nadzorni organ u Hrvatskoj.
-  verzija: "5.4.6",
-  fajl: "politika_5_4_6.md",
+  // 5.4.7 — čl. 22, 23, 24 i 29: upis bez odnosa i sedišta, bez fotografije cenovnika; vaučer potvrđuje samo ko vodi upis; čl. 16 st. 1 (24.12.2026).
+  // 5.4.8 — čl. 6 i 7: mesto je podatak naloga (osnov: ugovor), ne dobrovoljan; čl. 37: briše se prestankom statusa.
+  verzija: "5.4.8",
+  fajl: "politika_5_4_8.md",
 };
 
 /**

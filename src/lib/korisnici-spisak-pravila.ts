@@ -2,7 +2,7 @@
  * Spisak korisnika (`/korisnici`) — čista pravila redosleda i filtera, bez Prisme
  * (odluka vlasnika 21.12.2026). Stranu vidi samo ko je u Kolu, a podatke bira server.
  *
- * 🔴 `mesto` je `null` i kad ga je korisnik na profilu sakrio, a `vidjen` nosi samo grubo
+ * 🔴 `mesto` je `null` samo kod naloga koji ga još nije upisao, a `vidjen` nosi samo grubo
  * vreme (`grubaStarost`; Politika čl. 9 st. 2). „Nedavno aktivni“ se ređaju po stvarnom
  * redosledu poslednje posete (odluka vlasnika 24.12.2026), ali server šalje samo redni broj
  * (`redPosete`), nikad tačan trenutak.

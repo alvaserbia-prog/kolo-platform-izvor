@@ -4,6 +4,7 @@ import { getServerSession } from "next-auth";
 import { authOptions, uniqueMemberHash } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { normalizujEmail, validanPseudonim, PSEUDONIM_PRAVILO } from "@/lib/validacija";
+import { razresiMesto, PORUKA_MESTO_IZ_SPISKA } from "@/lib/naselje";
 import { poljaPseudonima, porukaZauzeca, proveriZauzece } from "@/lib/pseudonim";
 import { WalletType } from "@/generated/prisma/client";
 import { obavestiAdmineNoviKorisnik } from "@/lib/notifikacije";
@@ -36,6 +37,13 @@ export async function POST(req: NextRequest) {
   if (!punoletstvoIzjavljeno(body.punoletan)) {
     return await greska(PORUKA_PUNOLETSTVO_OBAVEZNO, 400);
   }
+  // 🔴 Mesto je obavezno i na ovom putu (odluka vlasnika 25.12.2026, Uslovi čl. 9 st. 1): dok ga
+  // ovaj korak nije tražio, 70% naloga otvorenih Google prijavom ostalo je bez mesta.
+  const location = typeof body.location === "string" ? body.location.trim() : "";
+  const mesto = location && location.length <= 80 ? razresiMesto(location) : null;
+  if (!mesto) {
+    return await greska(PORUKA_MESTO_IZ_SPISKA, 400);
+  }
   const trimmed = pseudonim.trim();
   const jezik = await getLocale();
 
@@ -52,7 +60,7 @@ export async function POST(req: NextRequest) {
     await prisma.$transaction(async (tx) => {
       await tx.user.update({
         where: { id },
-        data: { ...poljaPseudonima(trimmed), oauthPending: false, jezik },
+        data: { ...poljaPseudonima(trimmed), oauthPending: false, jezik, location: mesto },
       });
       await upisiPristankeRegistracije(tx, id, jezik, "oauth", { punoletstvo: true });
     });
@@ -72,7 +80,7 @@ export async function POST(req: NextRequest) {
     await prisma.$transaction(async (tx) => {
       await tx.user.update({
         where: { id: postojeci.id },
-        data: { ...poljaPseudonima(trimmed), oauthPending: false, jezik },
+        data: { ...poljaPseudonima(trimmed), oauthPending: false, jezik, location: mesto },
       });
       await upisiPristankeRegistracije(tx, postojeci.id, jezik, "oauth", { punoletstvo: true });
     });
@@ -97,6 +105,7 @@ export async function POST(req: NextRequest) {
         memberHash,
         avatar: session.user.pendingAvatar ?? undefined,
         jezik,
+        location: mesto,
         emailPotvrdjenAt: adresaPotvrdjena ? new Date() : undefined,
         wallet: { create: { type: WalletType.USER, balance: 0 } },
       },

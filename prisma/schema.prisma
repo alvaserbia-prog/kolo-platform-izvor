@@ -1006,36 +1006,36 @@ enum IzvorPotvrdePostojanja {
 /// (`RoditeljstvoPotvrda`, `RoditeljstvoPotvrdaFondacije`) nema novih upisa.
 /// `aktivnaKljuc` = `roditeljstvoId` dok je zahtev otvoren ili potvrđen.
 model PotvrdaPostojanjaDeteta {
-  id              String                  @id @default(uuid())
+  id                String                  @id @default(uuid())
   /// Null kad je veza ukinuta (deca čl. 18): potvrda i njen nadzorni predmet ostaju,
   /// da bi se moglo oceniti da li je potvrda bila lažna (deca čl. 13 st. 5).
-  roditeljstvoId  String?
-  roditeljstvo    Roditeljstvo?           @relation(fields: [roditeljstvoId], references: [id], onDelete: SetNull)
-  deteId          String
-  dete            User                    @relation("PostojanjeDete", fields: [deteId], references: [id], onDelete: Cascade)
+  roditeljstvoId    String?
+  roditeljstvo      Roditeljstvo?           @relation(fields: [roditeljstvoId], references: [id], onDelete: SetNull)
+  deteId            String
+  dete              User                    @relation("PostojanjeDete", fields: [deteId], references: [id], onDelete: Cascade)
   /// Denormalizovano zbog upita.
-  roditeljId      String
-  roditelj        User                    @relation("PostojanjeRoditelj", fields: [roditeljId], references: [id], onDelete: Cascade)
+  roditeljId        String
+  roditelj          User                    @relation("PostojanjeRoditelj", fields: [roditeljId], references: [id], onDelete: Cascade)
   /// Null kod prelaznih (ZATECENA, OSNIVAC_PRELAZNA).
-  trazenoAt       DateTime?
+  trazenoAt         DateTime?
   /// Trenutak kad je roditelj pri podnošenju zahteva pristao da se uz zahtev prikažu
   /// pseudonim i uzrast deteta (deca čl. 13 st. 2, set 5.1.2). Zatečeni zahtevi ostaju
   /// `null` i prikazuju samo pseudonim roditelja — ne popunjava se retroaktivno.
   prikazPristanakAt DateTime?
-  izvor           IzvorPotvrdePostojanja?
-  potvrdioId      String?
-  potvrdio        User?                   @relation("PostojanjePotvrdio", fields: [potvrdioId], references: [id], onDelete: SetNull)
-  potvrdjenoAt    DateTime?
-  podlezeNadzoru  Boolean                 @default(false)
-  nadzornikId     String?
-  nadzoranAt      DateTime?
-  nadzorIshod     NadzorIshod?
-  nadzorZapisi    NadzorZapis[]
-  nadzorniPredmet NadzorniPredmet?
-  ponistenaAt     DateTime?
-  ponistioId      String?
-  aktivnaKljuc    String?                 @unique
-  createdAt       DateTime                @default(now())
+  izvor             IzvorPotvrdePostojanja?
+  potvrdioId        String?
+  potvrdio          User?                   @relation("PostojanjePotvrdio", fields: [potvrdioId], references: [id], onDelete: SetNull)
+  potvrdjenoAt      DateTime?
+  podlezeNadzoru    Boolean                 @default(false)
+  nadzornikId       String?
+  nadzoranAt        DateTime?
+  nadzorIshod       NadzorIshod?
+  nadzorZapisi      NadzorZapis[]
+  nadzorniPredmet   NadzorniPredmet?
+  ponistenaAt       DateTime?
+  ponistioId        String?
+  aktivnaKljuc      String?                 @unique
+  createdAt         DateTime                @default(now())
 
   @@index([deteId])
   @@index([roditeljId])
@@ -1185,18 +1185,18 @@ enum PotvrdaImena {
 }
 
 model UserPodaci {
-  id        String   @id @default(uuid())
-  userId    String   @unique
-  user      User     @relation(fields: [userId], references: [id])
+  id                 String        @id @default(uuid())
+  userId             String        @unique
+  user               User          @relation(fields: [userId], references: [id])
   /// Ime i prezime (Pravilnik čl. 31; set 5.3.2, O5): jedno polje, upisuje ga sam
   /// korisnik. Oznaka „ime potvrđeno“ je samo informacija (ne menja status).
-  punoIme   String?
+  punoIme            String?
   /// Kada je Fondacija uporedila ime sa dokumentom i utvrdila poklapanje.
   imePotvrdjenoAt    DateTime?
   /// Sa kojim je dokumentom ime upoređeno.
   imePotvrdjenoIzvor PotvrdaImena?
-  opis      String?
-  updatedAt DateTime @updatedAt
+  opis               String?
+  updatedAt          DateTime      @updatedAt
 
   // Vidljivost profila
   prikaziLokaciju     Boolean @default(true)
@@ -2509,16 +2509,16 @@ model PokroviteljPrijava {
 // 🔴 Vrednost ugovora NE ulazi u `Pokrovitelj.rsdKumulativ` ni u novčani deo rang-liste
 // (donacije čl. 33 st. 3, čl. 25 st. 1). Zato ovaj model ne pravi red `Pokrovitelj`.
 model UgovorDobra {
-  id                        String                 @id @default(uuid())
+  id                        String                  @id @default(uuid())
   /// Upis iz koga je prijava podneta (donacije čl. 18 st. 3, čl. 28 st. 1). Podaci o
   /// davaocu ispod su SNIMAK upisa u trenutku podnošenja.
   upisId                    String?
-  upis                      UpisPokrovitelja?      @relation(fields: [upisId], references: [id])
+  upis                      UpisPokrovitelja?       @relation(fields: [upisId], references: [id])
   podnosilacId              String
-  podnosilac                User                   @relation("PodnosilacUgovoraDobra", fields: [podnosilacId], references: [id])
+  podnosilac                User                    @relation("PodnosilacUgovoraDobra", fields: [podnosilacId], references: [id])
   /// FIRMA (pravno lice, preduzetnik) ili GAZDINSTVO (nosilac registrovanog
   /// poljoprivrednog gazdinstva, čl. 28 st. 1).
-  vrstaDavaoca              VrstaDavaoca           @default(FIRMA)
+  vrstaDavaoca              VrstaDavaoca            @default(FIRMA)
   /// Naziv pravnog lica ili preduzetnika, odnosno naziv gazdinstva.
   naziv                     String
   /// PIB, matični broj i sedište — samo FIRMA. Gazdinstvo umesto njih navodi broj
@@ -2533,7 +2533,7 @@ model UgovorDobra {
   /// odnosno nosioca gazdinstva) ide u evidenciju identiteta pri potpisu (donacije čl. 28 st. 4,
   /// Pravilnik čl. 31). `zastupnikFunkcija` nosi funkciju zastupnika, odnosno opis odnosa.
   zastupnikImePrezime       String
-  zastupnikFunkcija         String
+  zastupnikFunkcija         String?
   /// Odnos podnosioca prema davaocu (čl. 16 st. 2 t. 4). Zatečeni redovi ostaju `null`.
   odnosPremaDavaocu         OdnosPremaDavaocu?
   /// Kontakt sa davaocem (čl. 16 st. 2 t. 2): primerak zaključenog ugovora ide na ovaj mejl.
@@ -2553,19 +2553,20 @@ model UgovorDobra {
   /// pokušaja. Posle potpisa se briše.
   potpisKodHash             String?
   potpisKodIstice           DateTime?
-  potpisKodPokusaja         Int                    @default(0)
+  potpisKodPokusaja         Int                     @default(0)
   potpisKodPoslatAt         DateTime?
-  vrsta                     VrstaDobraPokrovitelja
+  /// Roba ili usluga, samo kod prijava do 25.12.2026; novi redovi `null`.
+  vrsta                     VrstaDobraPokrovitelja?
   opis                      String
   brojVaucera               Int
-  cenaPoJedinici            Decimal                @db.Decimal(12, 2)
+  cenaPoJedinici            Decimal                 @db.Decimal(12, 2)
   /// Davalac van Srbije: cena iz cenovnika u njegovoj valuti i stalan odnos prema dinaru u
   /// trenutku prijave (snimak). `null` = cena je u dinarima. `cenaPoJedinici` je uvek u dinarima.
   valuta                    String?
-  cenaUValuti               Decimal?               @db.Decimal(12, 2)
+  cenaUValuti               Decimal?                @db.Decimal(12, 2)
   odnosPremaDinaru          Int?
   /// brojVaucera × cenaPoJedinici (čl. 29 st. 1). Snima se pri prijavi.
-  vrednostRsd               Decimal                @db.Decimal(12, 2)
+  vrednostRsd               Decimal                 @db.Decimal(12, 2)
   /// Rok važenja u mesecima od izdavanja — jedna godina (čl. 29 st. 5).
   rokVazenjaMeseci          Int
   /// Naselje iz šifarnika (`razresiNaselje`).
@@ -2575,8 +2576,8 @@ model UgovorDobra {
   /// Dodatna mesta predaje, odnosno pružanja (donacije čl. 28 st. 2 t. 5, set 5.0.6):
   /// paralelni nizovi naselja i adresa, uz `mesto`/`adresaPredaje` kao prvo mesto.
   /// Imalac bira mesto među njima (nabavke čl. 32). Čita se kroz `mestaPredaje()`.
-  dodatnaMestaPredaje       String[]               @default([])
-  dodatneAdresePredaje      String[]               @default([])
+  dodatnaMestaPredaje       String[]                @default([])
+  dodatneAdresePredaje      String[]                @default([])
   /// Logotip davaoca (donacije čl. 26 st. 2): uz naziv na rang-listi „Dobra i
   /// usluge", na vaučerima i uz ponudu vaučera. Nije obavezan; javni URL na R2.
   /// 🔴 Bez veze ka internet stranici davaoca (čl. 26 st. 3).
@@ -2584,8 +2585,8 @@ model UgovorDobra {
   /// Napušteno (set 4.7.8, 20.10.2026): kapacitet se više ne traži. Kolona ostaje
   /// zbog zatečenih redova; kod je ne čita.
   nedeljniKapacitet         Int?
-  /// Izjava o propisima za promet (čl. 28 st. 3) — trenutak davanja izjave.
-  izjavaPropisiAt           DateTime
+  /// Izjava o propisima za promet (čl. 28 st. 3): daje se potpisom ugovora. `null` do potpisa.
+  izjavaPropisiAt           DateTime?
   /// Set 5.0.2 — kad je predmet hrana (donacije čl. 28 st. 2 t. 6): vrsta i poreklo hrane,
   /// broj grla, odnosno obim proizvodnje, i trenutak izjave o tačnosti porekla (čl. 28 st. 3).
   /// Svi `null` = predmet nije hrana, koeficijent 1,00. Zatečeni redovi ostaju `null`.
@@ -2598,11 +2599,11 @@ model UgovorDobra {
   /// utvrđuje prihvatanjem. `vrstaHrane`/`porekloHrane`/`obimProizvodnje` su zapisi seta 5.0.4.
   hranaOdgovori             Json?
   hranaKategorija           String?
-  hranaKoeficijent          Decimal?               @db.Decimal(4, 2)
+  hranaKoeficijent          Decimal?                @db.Decimal(4, 2)
   /// Set 5.0.5 (čl. 31–32) — trenutak kad je podnosilac potpisao ugovor pri podnošenju;
   /// ugovor je zaključen prihvatanjem Fondacije (`potpisanoAt`).
   podnosilacPotpisaoAt      DateTime?
-  status                    UgovorDobraStatus      @default(NA_PREGLEDU)
+  status                    UgovorDobraStatus       @default(NA_PREGLEDU)
   odbijenoRazlog            String?
   pregledaoId               String?
   pregledanoAt              DateTime?
@@ -2618,13 +2619,13 @@ model UgovorDobra {
   /// Snimci pri potpisu: koeficijent (1,00, a za hranu koeficijent hrane; donacije čl. 22
   /// st. 2 i 4, čl. 33 st. 2) i broj evidentiranih POEN-a. Zatečeni ugovori mogu nositi
   /// koeficijent iz ranijeg pravila. Otpis po neizvršenju čita ove snimke, ne računa ponovo.
-  koeficijent               Decimal?               @db.Decimal(4, 2)
+  koeficijent               Decimal?                @db.Decimal(4, 2)
   poenEvidentirano          Int?
   emisijaTxId               String?
   // 🔴 Napušteno (set 4.7.8, 20.10.2026): raspodele u krugovima nema — vaučeri se
   // uzimaju slobodno od izdavanja (nabavke čl. 32 st. 2). Kolone krugova ostaju zbog
   // zatečenih redova; kod ih ne čita.
-  raspodelaKrug             Int                    @default(0)
+  raspodelaKrug             Int                     @default(0)
   /// Broj POEN-a po vaučeru (nabavke čl. 31) — snima se pri potpisu.
   poenaPoVauceru            Int?
   raspodelaObjavljenaAt     DateTime?
@@ -2647,12 +2648,12 @@ model UgovorDobra {
   /// BELEŽI (`cekaPeriod`), a Protokol ga evidentira u narednom obračunskom periodu (noćni
   /// obračun, `evidentirajZabelezenoPokroviteljstvoDobrima`). Raskid pre evidentiranja poništava
   /// zabeleženo bez otpisa. Zatečeni (već evidentirani) ugovori ostaju `false` sa `emisijaTxId`.
-  cekaPeriod                Boolean                @default(false)
+  cekaPeriod                Boolean                 @default(false)
   /// Set 5.1.2/5.1.3 (donacije čl. 29 st. 1): kad je predmet poljoprivredni proizvod za koji STIPS
   /// objavljuje cenu, cena po jedinici je cena za Republiku Srbiju — prosek dominantnih cena pijaca
   /// iz poslednjeg biltena (`cenaStipsZa`). Fondacija pri prihvatanju bira kategoriju; cena se snima
   /// uz ugovor (izvor cene). `null` = cenovnik. `cenaPoJedinici` ostaje cena iz cenovnika (snimak prijave).
-  stipsCena                 Decimal?               @db.Decimal(12, 2)
+  stipsCena                 Decimal?                @db.Decimal(12, 2)
   stipsKategorija           String?
   stipsDatumObjave          DateTime?
   stipsUnetaAt              DateTime?
@@ -2668,8 +2669,8 @@ model UgovorDobra {
   /// Tačne tačke mesta predaje, odnosno pružanja na mapi: niz paralelan sa `mestaPredaje()`
   /// (`{lat, lng}` ili `null`). Bez tačke se prikazuje centar naselja. Zatečeni redovi `null`.
   tackePredaje              Json?
-  createdAt                 DateTime               @default(now())
-  updatedAt                 DateTime               @updatedAt
+  createdAt                 DateTime                @default(now())
+  updatedAt                 DateTime                @updatedAt
 
   dokazi  DokazCeneDobra[]
   izvori  IzvorCeneDobra[]
@@ -2951,11 +2952,11 @@ enum IzvrsenjePartnerstvaStatus {
 /// Prihvatanjem nastaje ugovor sa snimljenim tekstom (čl. 42 st. 1, pravilo 11).
 /// 🔴 Ugovor ne sadrži broj POEN-a; vrednost nije ograničena (čl. 42 st. 2).
 model Partnerstvo {
-  id                        String            @id @default(uuid())
+  id                        String             @id @default(uuid())
   upisId                    String
-  upis                      UpisPokrovitelja  @relation(fields: [upisId], references: [id])
+  upis                      UpisPokrovitelja   @relation(fields: [upisId], references: [id])
   podnosilacId              String
-  podnosilac                User              @relation("PodnosilacPartnerstva", fields: [podnosilacId], references: [id])
+  podnosilac                User               @relation("PodnosilacPartnerstva", fields: [podnosilacId], references: [id])
   // ── Snimak upisa (čl. 41 st. 1)
   vrstaDavaoca              VrstaDavaoca
   naziv                     String
@@ -2964,8 +2965,8 @@ model Partnerstvo {
   adresaSedista             String?
   bpg                       String?
   zastupnikImePrezime       String
-  zastupnikFunkcija         String
-  odnosPremaDavaocu         OdnosPremaDavaocu
+  zastupnikFunkcija         String?
+  odnosPremaDavaocu         OdnosPremaDavaocu?
   kontaktEmail              String
   kontaktTelefon            String
   logoUrl                   String?
@@ -2979,20 +2980,20 @@ model Partnerstvo {
   jedinicaMere              String
   /// Cena po jedinici koju partner primenjuje u prometu (iz cenovnika). Fondacija je
   /// ne procenjuje, ne upoređuje i ne određuje (čl. 42 st. 2).
-  cenaPoJedinici            Decimal           @db.Decimal(12, 2)
+  cenaPoJedinici            Decimal            @db.Decimal(12, 2)
   /// Predviđeni obim u jedinicama — gornja granica zbira potvrđenih izvršenja.
-  obim                      Decimal           @db.Decimal(12, 2)
+  obim                      Decimal            @db.Decimal(12, 2)
   /// obim × cenaPoJedinici (čl. 42 st. 2). Snima se pri prijavi; nije ograničena.
-  vrednostRsd               Decimal           @db.Decimal(14, 2)
+  vrednostRsd               Decimal            @db.Decimal(14, 2)
   rokIzvrsenja              DateTime
   /// Da li partner u izvršenju obrađuje podatke o ličnosti korisnika (čl. 42 st. 3).
-  obradaPodataka            Boolean           @default(false)
+  obradaPodataka            Boolean            @default(false)
   /// Ugovor o obradi zabeležen — uslov prve potvrde izvršenja kad je `obradaPodataka`.
   dpaZabelezenAt            DateTime?
   dpaZabelezioId            String?
   /// Izjava podnosioca pri prijavi: ovlašćenje i prihvatanje uslova ugovora o partnerstvu.
   izjavaPodnosiocaAt        DateTime
-  status                    PartnerstvoStatus @default(NA_PREGLEDU)
+  status                    PartnerstvoStatus  @default(NA_PREGLEDU)
   odlucioId                 String?
   odlucenoAt                DateTime?
   odbijenoRazlog            String?
@@ -3009,8 +3010,8 @@ model Partnerstvo {
   prestaloAt                DateTime?
   prestanakRazlog           String?
   prestanakId               String?
-  createdAt                 DateTime          @default(now())
-  updatedAt                 DateTime          @updatedAt
+  createdAt                 DateTime           @default(now())
+  updatedAt                 DateTime           @updatedAt
 
   dokazi    DokazPartnerstva[]
   izvrsenja IzvrsenjePartnerstva[]
@@ -3069,9 +3070,9 @@ model IzvrsenjePartnerstva {
 /// (`pripremioId`) ne zastupa pokrovitelja, ne prihvata umesto njega i ne dobija POEN.
 /// Odbijanjem se red briše.
 model PripremaPokroviteljstva {
-  id              String   @id @default(uuid())
+  id              String    @id @default(uuid())
   korisnikId      String
-  korisnik        User     @relation("KorisnikPripreme", fields: [korisnikId], references: [id], onDelete: Cascade)
+  korisnik        User      @relation("KorisnikPripreme", fields: [korisnikId], references: [id], onDelete: Cascade)
   pripremioId     String
   /// Podaci upisa (polja koja čita `procitajUpis`, bez izjava korisnika) i mesto za mapu.
   /// `null` kad se priprema samo prijava iz postojećeg upisa (`postojeciUpisId`).
@@ -3085,7 +3086,7 @@ model PripremaPokroviteljstva {
   aprUporedjenAt  DateTime?
   /// `NOVAC` | `DOBRA` | `null` (samo upis).
   vrstaPrijave    String?
-  vrednostRsd     Decimal? @db.Decimal(12, 2)
+  vrednostRsd     Decimal?  @db.Decimal(12, 2)
   /// Polja prijave dobara (koja čita `procitajPredmetDobra`) i mesto predaje.
   predmetDobra    Json?
   mestoPredaje    String?
@@ -3098,7 +3099,7 @@ model PripremaPokroviteljstva {
   /// Upis iz pripreme je odobren poređenjem koje je Fondacija izvršila pri pripremi.
   odobrenoAt      DateTime?
   prijavaId       String?
-  createdAt       DateTime @default(now())
+  createdAt       DateTime  @default(now())
 
   cenovnici PripremaCenovnik[]
 
@@ -4245,25 +4246,25 @@ model Nabavka {
   preuzimanjeOd    DateTime?
   preuzimanjeDo    DateTime?
 
-  objavljenoAt   DateTime?
-  redUtvrdjenAt  DateTime?
-  placenoAt      DateTime?
-  placenoRSD     Decimal?  @db.Decimal(12, 2)
+  objavljenoAt      DateTime?
+  redUtvrdjenAt     DateTime?
+  placenoAt         DateTime?
+  placenoRSD        Decimal?  @db.Decimal(12, 2)
   /// Čl. 23 — broj nabavljenih delova (potvrđeni delovi u trenutku plaćanja). Snimak iz
   /// seta 5.1.4; zatečene nabavke ostaju `null` (pravilo 11), a broj se tada izvodi
   /// (`nabavljenihDelova` u `nabavka-pravila.ts`).
-  nabavljenoDelova Int?
+  nabavljenoDelova  Int?
   /// Čl. 26 (set 5.1.4) — dopunski rok je otvoren i preuzimaoci su obavešteni. Sam rok se
   /// ne snima: računa se iz `preuzimanjeDo` (`krajDopunskogRoka`).
   dopunskiOtvorenAt DateTime?
-  zavrsenoAt     DateTime?
-  obustavljenoAt DateTime?
-  obustavaRazlog String?
+  zavrsenoAt        DateTime?
+  obustavljenoAt    DateTime?
+  obustavaRazlog    String?
 
-  ponude  NabavkaPonuda[]
-  prijave NabavkaPrijava[]
+  ponude        NabavkaPonuda[]
+  prijave       NabavkaPrijava[]
   dodatniDelovi NabavkaDodatniDeo[]
-  trosak  ProjekatTrosak?
+  trosak        ProjekatTrosak?
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -4553,11 +4554,11 @@ model ProizvodjacHrane {
 /// više nije jedinstven. Živ doprinos (ZABELEZEN/EVIDENTIRAN, neotpisan) je najviše
 /// jedan po licu — to drži `aktivanKljuc @unique` (= userId dok je živ, null posle).
 model DoprinosGazdinstva {
-  id                 String         @id @default(uuid())
+  id                 String            @id @default(uuid())
   userId             String
   /// = `userId` dok je doprinos živ; null pri poništenju ili otpisu.
-  aktivanKljuc       String?        @unique
-  user               User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  aktivanKljuc       String?           @unique
+  user               User              @relation(fields: [userId], references: [id], onDelete: Cascade)
   /// Zatečen doprinos gazdinstva; novi doprinosi su samo za proizvođača (`proizvodjacId`).
   gazdinstvoId       String?
   gazdinstvo         Gazdinstvo?       @relation(fields: [gazdinstvoId], references: [id], onDelete: Cascade)
@@ -4568,9 +4569,9 @@ model DoprinosGazdinstva {
   proizvodjac        ProizvodjacHrane? @relation(fields: [proizvodjacId], references: [id], onDelete: SetNull)
   redniBroj          Int
   iznos              Int
-  status             DoprinosStatus @default(ZABELEZEN)
+  status             DoprinosStatus    @default(ZABELEZEN)
   transakcijaId      String?
-  zabelezenAt        DateTime       @default(now())
+  zabelezenAt        DateTime          @default(now())
   evidentiranAt      DateTime?
   obavestenAt        DateTime?
   ponistenAt         DateTime?
@@ -4727,23 +4728,23 @@ model OdgovorNaZelju {
 /// se red briše. Vidi ga samo superadmin; ne ide u GDPR izvoz, audit log ni obaveštenje.
 /// Poređenje sa novim nalozima ništa ne blokira (`negativan-zapis-prestanak.ts`).
 model NegativanZapisPrestanak {
-  id           String   @id @default(uuid())
+  id          String   @id @default(uuid())
   /// Interni identifikator prestalog naloga (red `User` ostaje, pseudonimizovan).
-  prestaliId   String   @unique
+  prestaliId  String   @unique
   /// Pseudonim prestalog naloga u trenutku prestanka, pre pseudonimizacije.
-  pseudonim    String
+  pseudonim   String
   /// Iznos negativnog zapisa u trenutku prestanka, kao pozitivan broj.
-  iznos        Int
+  iznos       Int
   /// ISTUPANJE ili ISKLJUCENJE (smrt i nepostojeći nalog ne čuvaju red).
-  osnov        String
-  prestanakAt  DateTime
+  osnov       String
+  prestanakAt DateTime
   /// Prestanak + 5 godina; posle toga red briše noćni cron.
-  istice       DateTime
+  istice      DateTime
   /// Ime i prezime iz evidencije identiteta, ako je bilo upisano.
-  imePrezime   String?
+  imePrezime  String?
   /// Mesto i broj telefona sa profila, ako su bili upisani.
-  mesto        String?
-  telefon      String?
+  mesto       String?
+  telefon     String?
 
   @@index([istice])
 }
@@ -4751,15 +4752,15 @@ model NegativanZapisPrestanak {
 /// Odluka o prenosu negativnog zapisa na nov nalog (Pravilnik čl. 33 st. 7, Registar br. 29:
 /// „odluka o prenosu"). Bez imena i broja — samo nalozi, iznos, obrazloženje i zapis.
 model PrenosNegativnogZapisa {
-  id                 String   @id @default(uuid())
-  prestaliId         String
-  prestaliPseudonim  String
-  noviId             String
-  iznos              Int
-  obrazlozenje       String
-  utvrdioId          String
-  utvrdjenoAt        DateTime @default(now())
-  transakcijaId      String
+  id                String   @id @default(uuid())
+  prestaliId        String
+  prestaliPseudonim String
+  noviId            String
+  iznos             Int
+  obrazlozenje      String
+  utvrdioId         String
+  utvrdjenoAt       DateTime @default(now())
+  transakcijaId     String
 
   @@index([noviId])
 }
@@ -5136,7 +5137,7 @@ enum TimPrijavaStatus {
 /// Spisak odseka je u `tim-kola-pravila.ts` (`SEKTORI`); red nastaje kad se odsek prvi put
 /// otvori. Upisuje ga admin (operativa) — UO odlučuje van platforme.
 model TimOdsek {
-  kod        String              @id
+  kod        String        @id
   otvorenAt  DateTime?
   zatvorenAt DateTime?
   /// Odluka na koju se upis poziva (obavezna pri otvaranju i zatvaranju).

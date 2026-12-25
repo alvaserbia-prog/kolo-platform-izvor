@@ -57,9 +57,14 @@ A rendszerből bármikor kiléphetsz, a profilbeállításokból.`,
         pitanje: `Mi a becenév, fel kell fednem a valódi nevemet, vagy el kell küldenem a személyi igazolványomat?`,
         odgovor: `A becenév egy név, amelyet te magad választasz, és amelyen mások látnak. Jobb, ha nem tartalmazza a valódi nevedet: kis közösségben a becenév, a település és az, amit kínálsz, elárulhatja, ki vagy.
 
-Regisztrációkor csak becenevet, e-mail-címet és jelszót kérünk. Nem kérünk személyi számot (JMBG), személyi igazolványt vagy fényképet, sem ekkor, sem a Kolóba való belépéskor: azt, hogy valódi vagy, egy ember erősíti meg, aki ismer.
+Regisztrációkor csak becenevet, települést, e-mail-címet és jelszót kérünk. Nem kérünk személyi számot (JMBG), személyi igazolványt vagy fényképet, sem ekkor, sem a Kolóba való belépéskor: azt, hogy valódi vagy, egy ember erősíti meg, aki ismer.
 
-Családi és utónevet csak négy dologhoz kérünk: nyilvános adományhoz, szövetkezethez, pártfogás bejelentéséhez és telefonhíváshoz. Másoknak csak akkor jelenik meg, ha bekapcsolod a név megjelenítését. A nevedet és a telefonszámodat magad megmutathatod a Kolóban lévőknek, és bármikor visszavonhatod. Nélkülük csak a könnyebb megegyezést veszíted el. Az e-mail-cím soha nem látható nyilvánosan.`,
+Családi és utónevet csak négy dologhoz kérünk: nyilvános adományhoz, szövetkezethez, cég vagy gazdaság bejegyzéséhez és telefonhíváshoz. Másoknak csak akkor jelenik meg, ha bekapcsolod a név megjelenítését. A nevedet és a telefonszámodat magad megmutathatod a Kolóban lévőknek, és bármikor visszavonhatod. Nélkülük csak a könnyebb megegyezést veszíted el. Az e-mail-cím soha nem látható nyilvánosan.`,
+      },
+      {
+        id: 127,
+        pitanje: `Miért kérjük a települést a fiók megnyitásakor?`,
+        odgovor: `A település alapján látod a közeledben lévő hirdetéseket, és azt, hogy ki milyen messze van. Csak a települést kérjük, a címet nem.`,
       },
       {
         id: 76,
@@ -135,7 +140,7 @@ Aki olyasvalakit erősít meg vagy vezet be, aki nem valódi személy, elveszít
         pitanje: `Szerbián kívül élek, részt vehetek?`,
         odgovor: `Igen. A KOLO minden ország előtt nyitva áll, a lehetőségeket pedig aszerint bővítjük, ahogy onnan emberek érkeznek. Az állampolgárságot nem kérdezzük, dokumentumokat nem kérünk. Hogy hol élsz, az a fiókodban megadott településből derül ki.
 
-Aki Szerbián kívül él, ugyanúgy nyit fiókot, ad fel hirdetéseket, ad és kap, ír másoknak és lép be a Kolóba, mint bárki más: valaki vezeti be, aki ismeri, és aki bárhol lehet. Aki Bosznia-Hercegovinában, Montenegróban vagy Horvátországban él, a házi élelmiszerért is kap POEN-t, utalványokat vehet fel, és céget vagy bejegyzett gazdaságot jegyezhet be árut és szolgáltatást adó pártfogóként.
+Aki Szerbián kívül él, ugyanúgy nyit fiókot, ad fel hirdetéseket, ad és kap, ír másoknak és lép be a Kolóba, mint bárki más: valaki vezeti be, aki ismeri, és aki bárhol lehet. Aki Bosznia-Hercegovinában, Montenegróban vagy Horvátországban él, a házi élelmiszerért is kap POEN-t, utalványokat vehet fel, és ha belépett a Kolóba, céget vagy gazdaságot jegyezhet be, és utalványokat készíthet.
 
 Számukra egyelőre nem érhetők el az adományok, a pénzbeli pártfogás, a beszerzések, a közösségi feladatok, a szövetkezetek és a támogatási programok. Aki más országban él, egyelőre a házi élelmiszerben, az utalványokban és a pártfogásban sem vesz részt.
 
@@ -287,16 +292,16 @@ A teljes bejegyzett összeg, a lépések száma és a határig hátralévő rés
   {
     id: "podrzi",
     naslov: "A KOLO támogatása",
-    uvod: "Javakkal történő pártfogás működik; a pénzbeli pártfogás még nem indult el.",
+    uvod: "A cégek és gazdaságok utalványai működnek; a pénzbeli pártfogás még nem indult el.",
     pitanja: [
       {
         id: 24,
         pitanje: `Kik a pártfogók, és mi a különbség az adományhoz képest?`,
-        odgovor: `A pártfogók Szerbiából, Bosznia-Hercegovinából, Montenegróból és Horvátországból származó cégek, vállalkozók, egyesületek és bejegyzett mezőgazdasági gazdaságok vezetői, akik támogatják az Alapítvány munkáját. Egyelőre javakkal; a pénzbeli pártfogás még nem indult el.
+        odgovor: `Adományt ember ad, pénzben. A pártfogó szerbiai, bosznia-hercegovinai, montenegrói vagy horvátországi cég, egyesület vagy bejegyzett gazdaság, amely utalványokkal árut vagy szolgáltatást ad. A pénzbeli pártfogás még nem indult el.
 
-A pártfogónak nincs fiókja. A POEN-t annak jegyzik be, aki a pártfogót bejegyezte és a bejelentést benyújtotta, neki pedig a Kolóban kell lennie. A javak értékének minden dinárjáért egy POEN-t jegyeznek be; kivétel az élelmiszer, amelynél az együttható a termelés módjától függ. A legkisebb bejelentés 10 000 dinár. A Bosznia-Hercegovinából származó pártfogó márkában, a montenegrói és a horvátországi euróban írja be az árat: 1 KM 60 dinárnak, 1 euró 120 dinárnak számít.
+A céget vagy gazdaságot olyan valaki jegyzi be, aki a Kolóban van, a „Cégek és gazdaságok” oldalon. Amikor az Alapítvány jóváhagyja a bejegyzést, utalványokat készít: leírja, mit kap az ember, hány utalvány van, és mennyi az ár az árjegyzékben. Annyi POEN-t jegyeznek be neki, amennyi a szerződés értéke: egy dinár, egy POEN. A legkisebb érték 10 000 dinár, első alkalommal pedig legfeljebb 50 000. A márkában és euróban megadott ár így számít: 1 KM 60 dinár, 1 euró 120 dinár.
 
-Minden pártfogó nyilvánosan szerepel a „Pártfogók” oldalon. Az adókat és a könyvelést a pártfogó maga intézi, és a platformról letölti az átadási igazolást.`,
+A pártfogók nyilvánosan szerepelnek a „Pártfogók” oldalon. Az adókat és a könyvelést a pártfogó maga intézi, és a platformról letölti az átadási igazolást.`,
       },
     ],
   },
@@ -327,10 +332,10 @@ Amikor feladod a harmadik hirdetést, mindhárom az Alapítványhoz kerül átn�
       {
         id: 106,
         pitanje: `Bejegyzett gazdaságom van. Adhatok utalványokat?`,
-        odgovor: `Igen, pártfogóként. A gazdaság vezetője a nyilvántartási számmal jegyzi be a gazdaságot, és amikor az Alapítvány jóváhagyja a bejegyzést, árut jelent be az utalványokhoz. Ez a Bosznia-Hercegovinából, Montenegróból és Horvátországból származó gazdaságokra is vonatkozik.
+        odgovor: `Igen, ha a Kolóban vagy. A gazdaságot a nyilvántartási számával (BPG) jegyzed be, és amikor az Alapítvány jóváhagyja a bejegyzést, utalványokat készítesz. Ez a Bosznia-Hercegovinából, Montenegróból és Horvátországból származó gazdaságokra is vonatkozik.
 
 Az utalványok és a házi élelmiszerért járó POEN két külön dolog: megteheted az egyiket, a másikat vagy mindkettőt.`,
-        link: { href: "/postani-pokrovitelj/upis?vrsta=GAZDINSTVO", label: "Gazdaság bejegyzése" },
+        link: { href: "/postani-pokrovitelj/upis?vrsta=GAZDINSTVO", label: "Cég vagy gazdaság bejegyzése" },
       },
       {
         id: 107,
@@ -561,7 +566,7 @@ Egyszerre legfeljebb három azonos fajtájú nyitott kifogásod lehet.`,
 
 A fiók nélküli látogató a rendszer összesített számait és a Piac hirdetéseit látja, az egyes átírások nélkül.
 
-A Kolo-jelölt az átírások összegét és idejét látja, a felek beceneve és az egyenlegek nélkül. Mások profilját szűkítve látja: becenév, kép, település, ha meg van jelenítve, státusz, hirdetések és az ajánlások száma.
+A Kolo-jelölt az átírások összegét és idejét látja, a felek beceneve és az egyenlegek nélkül. Mások profilját szűkítve látja: becenév, kép, település, státusz, hirdetések és az ajánlások száma.
 
 Aki a Kolóban van, látja a beceneveket, minden átírást a felek becenevével, az egyenlegeket és a profilokat.
 

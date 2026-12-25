@@ -64,9 +64,14 @@ Iz sistema izlaziš u svakom trenutku, iz podešavanja profila.`,
         pitanje: `Šta je nadimak, moram li otkriti pravo ime ili poslati ličnu kartu?`,
         odgovor: `Nadimak je ime koje sam biraš i pod kojim te drugi vide. Bolje je da ne sadrži tvoje pravo ime: u maloj sredini nadimak, mesto i ono što nudiš mogu otkriti ko si.
 
-Pri registraciji tražimo samo nadimak, imejl i lozinku. Ne tražimo JMBG, ličnu kartu ni fotografiju, ni tada ni pri ulasku u Kolo: da si stvaran, potvrđuje čovek koji te zna.
+Pri registraciji tražimo samo nadimak, mesto, imejl i lozinku. Ne tražimo JMBG, ličnu kartu ni fotografiju, ni tada ni pri ulasku u Kolo: da si stvaran, potvrđuje čovek koji te zna.
 
-Ime i prezime traže se samo za četiri stvari: javnu donaciju, zadrugu, prijavu pokroviteljstva i poziv telefonom. Drugima se prikazuju samo ako uključiš prikaz imena. Ime i broj telefona možeš sam da pokažeš ljudima u Kolu i da to povučeš kad hoćeš. Bez njih gubiš samo lakši dogovor. Imejl adresa nikada nije javno vidljiva.`,
+Ime i prezime traže se samo za četiri stvari: javnu donaciju, zadrugu, upis firme ili gazdinstva i poziv telefonom. Drugima se prikazuju samo ako uključiš prikaz imena. Ime i broj telefona možeš sam da pokažeš ljudima u Kolu i da to povučeš kad hoćeš. Bez njih gubiš samo lakši dogovor. Imejl adresa nikada nije javno vidljiva.`,
+      },
+      {
+        id: 127,
+        pitanje: `Zašto se pri otvaranju naloga traži mesto?`,
+        odgovor: `Po mestu vidiš oglase u svojoj blizini i koliko je ko daleko. Traži se samo naselje, ne adresa.`,
       },
       {
         id: 76,
@@ -142,7 +147,7 @@ Ko potvrdi ili uvede nekoga ko nije stvarna osoba, gubi tih 1.000 POENA, i kad i
         pitanje: `Živim van Srbije, mogu li da učestvujem?`,
         odgovor: `Možeš. KOLO je otvoreno za sve države, a mogućnosti dodajemo kako ljudi iz njih stižu. Državljanstvo se ne pita, a dokumenti se ne traže. Gde živiš, zna se po mestu koje upišeš u nalog.
 
-Ko živi van Srbije otvara nalog, objavljuje oglase, daje i prima, piše drugima i ulazi u Kolo kao i svi ostali: uvodi ga neko ko ga poznaje, a taj može biti bilo gde. Ko živi u Bosni i Hercegovini, Crnoj Gori ili Hrvatskoj dobija i POENE za domaću hranu, uzima vaučere, a firmu ili registrovano gazdinstvo može da upiše kao pokrovitelja koji daje robu i usluge.
+Ko živi van Srbije otvara nalog, objavljuje oglase, daje i prima, piše drugima i ulazi u Kolo kao i svi ostali: uvodi ga neko ko ga poznaje, a taj može biti bilo gde. Ko živi u Bosni i Hercegovini, Crnoj Gori ili Hrvatskoj dobija i POENE za domaću hranu, uzima vaučere, a kad uđe u Kolo, može da upiše firmu ili gazdinstvo i napravi vaučere.
 
 Njima za sada nisu otvoreni donacije, pokroviteljstvo u novcu, nabavke, zadaci za zajednicu, zadruge i programi podrške. Ko živi u nekoj drugoj državi za sada ne učestvuje ni u domaćoj hrani, vaučerima i pokroviteljstvu.
 
@@ -294,16 +299,16 @@ Ukupan upisan iznos, broj koraka i preostalo do granice stoje na strani „Osniv
   {
     id: "podrzi",
     naslov: "Podrži KOLO",
-    uvod: "Pokroviteljstvo u dobrima radi; pokroviteljstvo u novcu još nije počelo.",
+    uvod: "Vaučeri firmi i gazdinstava rade; pokroviteljstvo u novcu još nije počelo.",
     pitanja: [
       {
         id: 24,
         pitanje: `Šta su pokrovitelji i koja je razlika u odnosu na donaciju?`,
-        odgovor: `Pokrovitelji su firme, preduzetnici, udruženja i nosioci registrovanih poljoprivrednih gazdinstava, iz Srbije, Bosne i Hercegovine, Crne Gore i Hrvatske, koji podržavaju rad Fondacije. Za sada dobrima; pokroviteljstvo u novcu još nije počelo.
+        odgovor: `Donaciju daje čovek, u novcu. Pokrovitelj je firma, udruženje ili registrovano gazdinstvo koje daje robu ili usluge preko vaučera, iz Srbije, Bosne i Hercegovine, Crne Gore ili Hrvatske. Pokroviteljstvo u novcu još nije počelo.
 
-Pokrovitelj nema nalog. POENI se upisuju onome ko je pokrovitelja upisao i podneo prijavu, a taj mora biti u Kolu. Za svaki dinar vrednosti dobara upisuje se jedan POEN; izuzetak je hrana, kod koje koeficijent zavisi od načina proizvodnje. Najmanja prijava je 10.000 dinara. Pokrovitelj iz Bosne i Hercegovine upisuje cenu u markama, a iz Crne Gore i Hrvatske u evrima: 1 KM računa se kao 60 dinara, a 1 evro kao 120 dinara.
+Firmu ili gazdinstvo upisuje neko ko je u Kolu, na strani „Firme i gazdinstva“. Kad Fondacija odobri upis, pravi vaučere: napiše šta se dobija, koliko vaučera i cenu iz cenovnika. Njemu se upisuje onoliko POENA kolika je vrednost ugovora: jedan dinar, jedan POEN. Najmanja vrednost je 10.000 dinara, a prvi put najviše 50.000. Cena u markama i evrima računa se ovako: 1 KM je 60 dinara, 1 evro 120 dinara.
 
-Svi pokrovitelji su javno prikazani na strani „Pokrovitelji“. Poreze i knjiženje pokrovitelj vodi sam, a sa platforme preuzima potvrdu o predaji.`,
+Pokrovitelji su javno prikazani na strani „Pokrovitelji“. Poreze i knjiženje pokrovitelj vodi sam, a sa platforme preuzima potvrdu o predaji.`,
       },
     ],
   },
@@ -334,10 +339,10 @@ Kad postaviš treći oglas, sva tri stižu Fondaciji na pregled. Oglasi su za to
       {
         id: 106,
         pitanje: `Imam registrovano gazdinstvo. Mogu li da dajem vaučere?`,
-        odgovor: `Možeš, kao pokrovitelj. Nosilac upisuje gazdinstvo sa brojem iz registra, a kad Fondacija odobri upis, prijavljuje robu za vaučere. To važi i za gazdinstva iz Bosne i Hercegovine, Crne Gore i Hrvatske.
+        odgovor: `Možeš, kad si u Kolu. Upišeš gazdinstvo sa brojem iz registra (BPG), a kad Fondacija odobri upis, praviš vaučere. To važi i za gazdinstva iz Bosne i Hercegovine, Crne Gore i Hrvatske.
 
 Vaučeri i POENI za domaću hranu su dve odvojene stvari: možeš da uradiš jedno, drugo ili oboje.`,
-        link: { href: "/postani-pokrovitelj/upis?vrsta=GAZDINSTVO", label: "Upiši gazdinstvo" },
+        link: { href: "/postani-pokrovitelj/upis?vrsta=GAZDINSTVO", label: "Upiši firmu ili gazdinstvo" },
       },
       {
         id: 107,
@@ -568,7 +573,7 @@ Istovremeno možeš imati najviše tri otvorena prigovora iste vrste.`,
 
 Posetilac bez naloga vidi zbirne brojeve sistema i oglase na Pijaci, bez pojedinačnih prepisa.
 
-Kandidat Kola vidi iznose i vreme prepisa, bez nadimaka strana i bez stanja. Tuđi profil vidi sužen: nadimak, sliku, mesto ako je prikazano, status, oglase i broj preporuka.
+Kandidat Kola vidi iznose i vreme prepisa, bez nadimaka strana i bez stanja. Tuđi profil vidi sužen: nadimak, sliku, mesto, status, oglase i broj preporuka.
 
 Ko je u Kolu, vidi nadimke, sve prepise sa nadimcima strana, stanja i profile.
 

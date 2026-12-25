@@ -208,12 +208,11 @@ export async function podaciZaSpisak(userId: string) {
 }
 
 /**
- * Osnovi van zahteva po kojima korisnik SME na spisak (čl. 8 st. 1 t. 2–4).
+ * Osnovi van zahteva po kojima korisnik SME na spisak (čl. 8 st. 1 t. 2 i 3).
  * Zahtev (t. 1) je uvek moguć i ne navodi se. Prazan niz za svakog ko nije korisnik.
  *
  *  - DONACIJA: javna, potvrđena, jedna uplata od praga, ime uplatioca iz izvoda se
  *    poklapa sa imenom uz donaciju, a uplatilac ne stoji uz drugi nalog (C-1);
- *  - POKROVITELJSTVO: novčana prijava koju je on podneo, čiji je prijem potvrđen;
  *  - GAZDINSTVO_RPG (ime osnova ostaje): postavio je tri oglasa domaće hrane i oni
  *    su kod Fondacije ili ih je ona odobrila.
  */
@@ -243,11 +242,6 @@ export async function osnoviZaSpisak(userId: string): Promise<OsnovSpiska[]> {
       break;
     }
   }
-
-  const pokroviteljstvo = await prisma.pokroviteljPrijava.count({
-    where: { podnosilacId: userId, vrstaDonacije: "NOVAC", status: "POTVRDJENA" },
-  });
-  if (pokroviteljstvo > 0) osnovi.push("POKROVITELJSTVO");
 
   const domacaHrana = await prisma.proizvodjacHrane.count({ where: { userId, status: { not: "PONISTEN" } } });
   if (domacaHrana > 0) osnovi.push("GAZDINSTVO_RPG");

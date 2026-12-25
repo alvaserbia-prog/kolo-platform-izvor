@@ -46,3 +46,16 @@ export async function greska(
   const prevedeno = prevedi(locale, `greske.${kljucGreske(tekst)}`, undefined, tekst);
   return NextResponse.json({ error: prevedeno }, { ...init, status });
 }
+
+/**
+ * Greška obrasca: `{ error, polja }` — `error` je prva greška, a `polja` nosi po jednu
+ * prevedenu poruku za svako polje koje nije u redu (odluka vlasnika 24.12.2026: sve odjednom).
+ */
+export async function greskaPoPoljima(razlog: string, polja: Record<string, string>, status = 400): Promise<NextResponse> {
+  const locale = await getLocale();
+  const prevod = (p: string) => prevedi(locale, `greske.${kljucGreske(p)}`, undefined, p);
+  return NextResponse.json(
+    { error: prevod(razlog), polja: Object.fromEntries(Object.entries(polja).map(([k, v]) => [k, prevod(v)])) },
+    { status },
+  );
+}

@@ -19,7 +19,7 @@ export type CovekNaKartici = {
   pseudonim: string;
   avatar: string | null;
   status: StatusUcesnika;
-  /** `null` i kad je mesto na profilu sakriveno. */
+  /** `null` samo kod naloga koji mesto još nije upisao. */
   mesto: string | null;
   poen: number;
   /**

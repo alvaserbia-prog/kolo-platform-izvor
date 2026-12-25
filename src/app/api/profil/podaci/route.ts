@@ -6,7 +6,6 @@ import { prisma } from "@/lib/prisma";
 import { istoIme } from "@/lib/identitet-pravila";
 
 const TOGGLE_FIELDS = [
-  "prikaziLokaciju",
   "prikaziOpis",
   "prikaziPunoIme",
   "prikaziTelefon",

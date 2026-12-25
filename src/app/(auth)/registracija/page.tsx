@@ -13,6 +13,7 @@ import Obavestenje from "@/components/ui/Obavestenje";
 import LokacijaSearch from "@/components/LokacijaSearch";
 import PrikaziLozinkuDugme from "@/components/PrikaziLozinkuDugme";
 import { dogadjaj } from "@/lib/analitika";
+import { razresiMesto } from "@/lib/naselje";
 import { ocistiOdrediste } from "@/lib/prijava-pravila";
 import { useUgradjeniPregledac } from "@/hooks/useUgradjeniPregledac";
 import { zapamtiKodPozivnice } from "@/lib/pozivnica-klijent";
@@ -127,6 +128,7 @@ export default function RegistracijaPage() {
     if (pseudonimStatus === "zauzet") { setError(t("greska_pseudonim_zauzet")); return; }
     if (pseudonimStatus === "checking") return;
     if (form.password.length < 8) { setError(t("greska_lozinka_duljina")); return; }
+    if (!razresiMesto(mesto)) { setError(t("greska_mesto")); return; }
     if (!prihvatam) { setError(t("greska_uslovi")); return; }
 
     setLoading(true);
@@ -135,7 +137,7 @@ export default function RegistracijaPage() {
       headers: { "Content-Type": "application/json" },
       // 🔴 Pristanak se šalje serveru i tamo se proverava ponovo (R-06). Kvačica u
       // pretraživaču je obaveštenje čoveku, ne brana — brana je na serveru.
-      body: JSON.stringify({ email: form.email, pseudonim: form.pseudonim, password: form.password, location: mesto.trim() || undefined, prihvatamUslove: prihvatam, prihvatamPolitiku: prihvatam, punoletan: prihvatam }),
+      body: JSON.stringify({ email: form.email, pseudonim: form.pseudonim, password: form.password, location: mesto.trim(), prihvatamUslove: prihvatam, prihvatamPolitiku: prihvatam, punoletan: prihvatam }),
     });
     const data = await res.json();
     setLoading(false);
@@ -277,8 +279,8 @@ export default function RegistracijaPage() {
             )}
           </div>
 
-          {/* Mesto (opciono) */}
-          <Polje oznaka={t("mesto")} opciono={t("opciono")} pomoc={t("mesto_opis")}>
+          {/* Mesto — obavezno (odluka vlasnika 25.12.2026) */}
+          <Polje oznaka={`${t("mesto")} *`} pomoc={t("mesto_opis")}>
             <LokacijaSearch vanSrbije value={mesto} onChange={setMesto} placeholder={t("mesto_primer")} />
           </Polje>
 

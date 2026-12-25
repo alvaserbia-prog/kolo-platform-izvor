@@ -132,8 +132,9 @@ const PRAVILNICI: Record<string, { fajl: string; verzija: string }> = {
     // 5.3.6 — čl. 52: korisnik je samo punoletno lice, nalog maloletnog lica se gasi; čl. 17 st. 2: devet
     // osnova negativnog zapisa; čl. 19 st. 1: devet kanala (odluka vlasnika 18.12.2026: učešće dece se ukida).
     // 5.4.6 — čl. 53: sistem je otvoren licima iz svih država, bez odluke po državi; čl. 49 st. 3 (24.12.2026).
-    fajl: "Pravilnik_5_4_6.md",
-    verzija: "5.4.6",
+    // 5.4.7 — čl. 28, 31 i 37: pokrovitelja upisuje učesnik; ime se potvrđuje samo po izvodu računa (odluke vlasnika 24.12.2026).
+    fajl: "Pravilnik_5_4_8.md",
+    verzija: "5.4.8",
   },
   // 4.4.6 — čl. 12 st. 4 više ne prenosi nadležnost za opšte akte na Gornje Kolo
   // (akt nižeg ranga to ne može po sopstvenom čl. 8 st. 2); nov st. 6.
@@ -179,8 +180,9 @@ const PRAVILNICI: Record<string, { fajl: string; verzija: string }> = {
     // korisnika skinuti sa spiska; korisnik se obaveštava i može ponovo (odluka vlasnika 22.12.2026).
     // 5.4.0 — čl. 21: najviše pet verifikacija u kliznih 24 časa, ne po kalendarskom danu
     // (odluka vlasnika 22.12.2026).
-    fajl: "dokaz_stvarnosti_5_4_2.md",
-    verzija: "5.4.2",
+    // 5.4.7 — čl. 8: pokroviteljstvo više ne dovodi na spisak za poziv (odluke vlasnika 24.12.2026).
+    fajl: "dokaz_stvarnosti_5_4_7.md",
+    verzija: "5.4.7",
   },
   // 4.4.3 — obrazloženje koeficijenta evidencije (čl. 4) i definicija koeficijenta
   // bez jedinične formulacije „po jednom dinaru" (čl. 2).
@@ -238,8 +240,9 @@ const PRAVILNICI: Record<string, { fajl: string; verzija: string }> = {
     // 5.3.6 — bez odredbe o maloletnom korisniku; upućivanja na čl. 17 st. 2 Pravilnika po novim tačkama.
     // 5.4.5 — čl. 29 st. 3: najviše 50.000 dinara važi samo za prvi ugovor o dobrima (24.12.2026).
     // 5.4.6 — čl. 15, 16 i 28: države pokrovitelja se ne nabrajaju, nudi ih Platforma pri upisu (24.12.2026).
-    fajl: "donacije_5_4_6.md",
-    verzija: "5.4.6",
+    // 5.4.7 — čl. 16–35: upis firme i gazdinstva bez odnosa i izjava, potpis bez koda, hrana uz vaučer 1:1, kandidat ne upisuje pokrovitelja (odluke vlasnika 24.12.2026).
+    fajl: "donacije_5_4_8.md",
+    verzija: "5.4.8",
   },
   // 4.4.4 — pravna priroda operativnog doprinosa (čl. 27): nema naručioca, nema
   // naknade, rezultat ide u zajedničko dobro pod licencama iz Glave II. Brisan
@@ -320,8 +323,9 @@ const PRAVILNICI: Record<string, { fajl: string; verzija: string }> = {
     // 5.3.4 — čl. 18 st. 2 i čl. 37 st. 2: izabrani dobavljač i ukupan dinarski trošak
     // objavljuju se uz nabavku čim je dobavljač izabran (odluka vlasnika 09.12.2026).
     // 5.3.6 — čl. 4 i 46: bez odredbi o maloletnim korisnicima; upućivanja na čl. 17 st. 2 Pravilnika po novim tačkama.
-    fajl: "projekti_nabavke_5_4_2.md",
-    verzija: "5.4.2",
+    // 5.4.7 — čl. 31, 34 i 40: hrana uz vaučer bez koeficijenta; vaučer potvrđuje samo ko vodi upis (odluke vlasnika 24.12.2026).
+    fajl: "projekti_nabavke_5_4_7.md",
+    verzija: "5.4.7",
   },
   // Nov akt uz set 4.7.0 — osnov u čl. 56 Pravilnika o KOLO sistemu. Krug i
   // zadruga su isti kolektivni oblik; zapis, pragovi rasta (svaki jednom), osnovi

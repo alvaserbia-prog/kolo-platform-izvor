@@ -46,7 +46,7 @@
 
 7) **pseudonim**: ime naloga pod kojim je korisnik vidljiv u sistemu i u evidenciji;
 
-8) **mesto**: naselje iz šifarnika naselja koje korisnik navodi u svom nalogu; zadruga deluje u mestu koje je odredila.
+8) **mesto**: naselje iz šifarnika naselja koje korisnik navodi pri otvaranju naloga i vodi u svom nalogu; zadruga deluje u mestu koje je odredila.
 
 (4) Dokaz stvarnosti:
 
@@ -192,7 +192,7 @@ Donacija novca Fondaciji i pokroviteljstvo, novcem i dobrima, su nepovratni. Don
 
 (2) Podaci o ličnosti čuvaju se na infrastrukturi koju obezbeđuje Fondacija (član 4), kod obrađivača sa kojima Fondacija zaključuje ugovor o obradi.
 
-(3) Podatke koje korisnik dostavlja dobrovoljno radi lakšeg korišćenja platforme korisnik može izmeniti ili obrisati; njihov unos nije uslov za dokaz stvarnosti ni za pristup funkcijama sistema, osim imena i prezimena, mesta i broja telefona, koji su uslov za spisak za poziv (član 31).
+(3) Podatke koje korisnik dostavlja dobrovoljno radi lakšeg korišćenja platforme korisnik može izmeniti ili obrisati; njihov unos nije uslov za dokaz stvarnosti ni za pristup funkcijama sistema, osim imena i prezimena i broja telefona, koji su uslov za spisak za poziv (član 31). Mesto korisnik navodi pri otvaranju naloga; može ga izmeniti, a ne može ga obrisati dok nalog postoji.
 
 (4) Druga granica su licence zajedničkog dobra (član 5): softver i sadržaj ne mogu se relicencirati pod restriktivnijim uslovima.
 
@@ -224,7 +224,7 @@ Donacija novca Fondaciji i pokroviteljstvo, novcem i dobrima, su nepovratni. Don
 
 4) otpis doprinosa za domaću hranu po neistinitoj izjavi (član 39 i Pravilnik o domaćoj hrani) i razlike u doprinosu gazdinstva po predaji u programu raspodele hrane kada su podaci o poreklu bili netačni (Pravilnik o projektima i kolektivnim nabavkama, član 41);
 
-5) otpis po neizvršenju pokroviteljstva dobrima, korisniku koji je podneo prijavu, za svaki vaučer koji davalac nije izvršio (Pravilnik o pokroviteljstvu i donacijama, član 35);
+5) otpis po neizvršenju pokroviteljstva dobrima, korisniku koji je podneo prijavu, za svaki vaučer koji davalac nije izvršio ili koji je prestao brisanjem upisa izvršenog bez znanja davaoca (Pravilnik o pokroviteljstvu i donacijama, članovi 18 i 35);
 
 6) otpis po utvrđenju višestrukog naloga: sa naloga koji lice zadržava otpisuje se neto iznos prepisa sa naloga koji prestaje, a zapisi drugih lica se ne diraju (Pravilnik o dokazu stvarnosti, član 14);
 
@@ -356,7 +356,7 @@ Obračunski period traje 24 časa, od ponoći do ponoći po vremenu u Srbiji. Na
 
 (1) Korisnik ima jedan od četiri statusa: kandidat Kola, gost Kola, član Kola ili čuvar Kola.
 
-(2) Prava i ograničenja po statusu utvrđuju Uslovi korišćenja i Pravilnik o dokazu stvarnosti. Kandidatu Kola doprinos se evidentira samo kroz kanale pod tačkama 3, 4 i 8 člana 19.
+(2) Prava i ograničenja po statusu utvrđuju Uslovi korišćenja i Pravilnik o dokazu stvarnosti. Kandidatu Kola doprinos se evidentira samo kroz kanale pod tačkama 3 i 8 člana 19.
 
 (3) Gost Kola postaje član Kola kada bude potvrđen, u skladu sa Pravilnikom o dokazu stvarnosti; nikad automatski. Potvrda gosta Kola ne dodaje nov korak u lancu poznanstava i po njoj se POEN ne evidentira. Aktiviranje ZRNA i prava koja iz aktiviranja proizlaze vezani su za potvrđenost.
 
@@ -372,7 +372,7 @@ Obračunski period traje 24 časa, od ponoći do ponoći po vremenu u Srbiji. Na
 
 (2) Stvarnost korisnika potvrđuje se isključivo kroz lanac poznanstava. Stvarnost utvrđuje jedno lice, jednom: potvrdom ili uvođenjem u Kolo. Korisnik je u Kolu ili nije; pripadnost Kolu nema stepene, a razlika između potvrde i uvođenja u Kolo određuje samo radnje koje akti Fondacije vezuju za člana Kola.
 
-(3) Uplata, pokroviteljstvo i odobrenje oglasa domaće hrane ne potvrđuju stvarnost. Po njima korisnik može doći na spisak za poziv, pod uslovima Pravilnika o dokazu stvarnosti. Evidentiranje doprinosa po donaciji i pokroviteljstvu ne zavisi od poziva.
+(3) Uplata i odobrenje oglasa domaće hrane ne potvrđuju stvarnost. Po njima korisnik može doći na spisak za poziv, pod uslovima Pravilnika o dokazu stvarnosti. Evidentiranje doprinosa po donaciji i pokroviteljstvu ne zavisi od poziva.
 
 (4) Dokaz stvarnosti ne zahteva prikupljanje ličnih dokumenata ni jedinstvenog matičnog broja građana. Evidencija doprinosa vodi se pod pseudonimom; ime i prezime, kada je upisano, vodi se na profilu (član 31).
 
@@ -384,7 +384,7 @@ Obračunski period traje 24 časa, od ponoći do ponoći po vremenu u Srbiji. Na
 
 (1) Ime i prezime je podatak na profilu koji upisuje sam korisnik. Uz jedan nalog vodi se jedno ime i prezime. Upis nije obavezan, osim kao uslov za javnu donaciju, za sticanje svojstva zadrugara, za prijavu pokroviteljstva i za ulazak na spisak za poziv.
 
-(2) Ime i prezime dobija oznaku „ime potvrđeno“ kada ga Fondacija uporedi sa dokumentom i utvrdi da se poklapa: sa imenom uplatioca na izvodu računa Fondacije ili sa podacima iz registra u kome je pokrovitelj upisan o licu koje ga zastupa. Uz oznaku se beleži sa kojim je dokumentom ime upoređeno. Oznaka je samo informacija: ne menja status korisnika i ne uvodi u Kolo, a stvarnost se potvrđuje samo u lancu poznanstava.
+(2) Ime i prezime dobija oznaku „ime potvrđeno“ kada ga Fondacija uporedi sa imenom uplatioca na izvodu računa Fondacije i utvrdi da se poklapa. Uz oznaku se beleži sa kojim je dokumentom ime upoređeno. Oznaka je samo informacija: ne menja status korisnika i ne uvodi u Kolo, a stvarnost se potvrđuje samo u lancu poznanstava.
 
 (3) Dok ime i prezime nema oznaku, korisnik ga menja sam. Potvrđeno ime i prezime menja se samo preko Fondacije, uz nov dokument.
 
@@ -412,7 +412,7 @@ Obračunski period traje 24 časa, od ponoći do ponoći po vremenu u Srbiji. Na
 
 (3) Korisniku se ne isplaćuje novčana naknada.
 
-(4) Prestankom statusa pokreće se pseudonimizacija podataka korisnika: brišu se elektronska adresa, dobrovoljno dostavljeni podaci i ime i prezime, osim u slučaju iz stava 7, pseudonimizuju se veze korisnika u lancu poznanstava, a numerička istorija zadržava se pod pseudonimom koji ne upućuje na ime, do zamene pseudonima oznakom iz člana 55 stav 3. Potvrde i uvođenja koje je korisnik dao ostaju.
+(4) Prestankom statusa pokreće se pseudonimizacija podataka korisnika: brišu se elektronska adresa, mesto, dobrovoljno dostavljeni podaci i ime i prezime, osim u slučaju iz stava 7, pseudonimizuju se veze korisnika u lancu poznanstava, a numerička istorija zadržava se pod pseudonimom koji ne upućuje na ime, do zamene pseudonima oznakom iz člana 55 stav 3. Potvrde i uvođenja koje je korisnik dao ostaju.
 
 (5) Numerička istorija čuva se radi podnošenja, ostvarivanja ili odbrane pravnih zahteva i očuvanja integriteta evidencije na koju se oslanjaju drugi korisnici, a dinarski zapisi o donacijama i pokroviteljstvu i radi ispunjenja zakonske obaveze čuvanja (Politika privatnosti).
 
@@ -458,7 +458,7 @@ Obračunski period traje 24 časa, od ponoći do ponoći po vremenu u Srbiji. Na
 
 (1) Pokroviteljstvo se ostvaruje doniranjem novca Fondaciji ili ugovorom o pokroviteljstvu dobrima u korist korisnika. Pokroviteljstvo dobrima smatra se ostvarenim kada je ugovor potpisan i vaučeri izdati; Fondacija dobra ne prima i ne poseduje. Doprinos se beleži kada je ugovor zaključen, jer je tada nastala obaveza davaoca u korist imalaca vaučera, a evidentira se u narednom obračunskom periodu. Ako davalac obavezu ne izvrši, evidencija se ispravlja po članu 17 stav 2 tačka 5.
 
-(2) Doprinos pokroviteljstva evidentira se u zapisu korisnika koji je podneo prijavu pokroviteljstva u ime pokrovitelja. Kada prijavu pripremi Fondacija, ugovor u ime pokrovitelja prihvata lice ovlašćeno za pokrovitelja, sa sopstvenog naloga, i doprinos se evidentira njemu; licu koje je prijavu pripremilo u ime Fondacije ne evidentira se nikad (Pravilnik o pokroviteljstvu i donacijama). Fondacija utvrđuje prijem novčanog pokroviteljstva, odnosno da je ugovor o pokroviteljstvu dobrima zaključen i cenovnik priložen; broj POEN-a određuje Protokol automatski, prema parametrima Pravilnika o pokroviteljstvu i donacijama. Doprinos novčanog pokroviteljstva beleži se utvrđenjem prijema, a evidentira u narednom obračunskom periodu; ne evidentira se unapred.
+(2) Doprinos pokroviteljstva evidentira se u zapisu korisnika koji je podneo prijavu pokroviteljstva u ime pokrovitelja. Kada prijavu pripremi Fondacija, ugovor u ime pokrovitelja prihvata učesnik koji će upis voditi, sa sopstvenog naloga, i doprinos se evidentira njemu; licu koje je prijavu pripremilo u ime Fondacije ne evidentira se nikad (Pravilnik o pokroviteljstvu i donacijama). Fondacija utvrđuje prijem novčanog pokroviteljstva, odnosno da je ugovor o pokroviteljstvu dobrima zaključen; broj POEN-a određuje Protokol automatski, prema parametrima Pravilnika o pokroviteljstvu i donacijama. Doprinos novčanog pokroviteljstva beleži se utvrđenjem prijema, a evidentira u narednom obračunskom periodu; ne evidentira se unapred.
 
 (3) Odnos između Fondacije i pokrovitelja uređuje se ugovorom o donaciji. Fondacija vodi evidenciju o vezi između pokrovitelja i korisnika kome se evidentira doprinos.
 
@@ -642,7 +642,7 @@ Gornje Kolo je posebno telo Fondacije koje se obrazuje ovim pravilnikom, na osno
 
 (2) Posetioci vide opšte pokazatelje, a kandidati Kola, pored toga, iznose i vremenske oznake transakcija i, uz zapise razmena, pseudonime strana, bez stanja zapisa. Izuzetno, kandidat Kola vidi listu donacija, u kojoj se donator javne donacije navodi imenom i prezimenom, uz iznos i datum, bez pseudonima (Pravilnik o pokroviteljstvu i donacijama).
 
-(3) Dostupnost iz stavova 1 i 2 ne obuhvata evidenciju lanca poznanstava, ime i prezime, dobrovoljno unete podatke ni posebne kategorije podataka. Obim dostupnosti bliže utvrđuje Politika privatnosti.
+(3) Dostupnost iz stavova 1 i 2 ne obuhvata evidenciju lanca poznanstava, ime i prezime, mesto, dobrovoljno unete podatke ni posebne kategorije podataka. Obim dostupnosti bliže utvrđuje Politika privatnosti.
 
 (4) Korisnik u svakom trenutku vidi sopstvene zapise i sopstveni zabeleženi doprinos. Zabeleženi doprinos nije vidljiv drugim korisnicima i ne ulazi u javne agregate dok ne bude evidentiran.
 

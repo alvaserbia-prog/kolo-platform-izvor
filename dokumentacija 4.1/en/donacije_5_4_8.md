@@ -14,13 +14,13 @@
 
 The following terms are also used in this Rulebook:
 
-1) **donation recording coefficient**: the number by which the value of the contribution is multiplied when determining the number of POEN; for a donation by a natural person, sponsorship in money and sponsorship in goods and services it is 1.00, so that one POEN is recorded for each dinar, except for food and for services in the food distribution programme (Article 22 paragraph 4), and, for a raw material in the production and distribution chain, it is the coefficient from the decision on the chain (Rulebook on Projects and Collective Procurement); it is not an accounting coefficient within the meaning of the Rulebook on the KOLO System;
+1) **donation recording coefficient**: the number by which the value of the contribution is multiplied when determining the number of POEN; for a donation by a natural person, sponsorship in money and sponsorship in goods and services it is 1.00, so that one POEN is recorded for each dinar, except for the farm contribution and services in the food distribution programme (Article 22 paragraph 4), and, for a raw material in the production and distribution chain, it is the coefficient from the decision on the chain (Rulebook on Projects and Collective Procurement); it is not an accounting coefficient within the meaning of the Rulebook on the KOLO System;
 
 2) **sponsorship in money**: a donation of money to the Foundation made by a sponsor;
 
 3) **sponsor's cumulative contribution**: the sum of all sponsorships in money of one sponsor whose receipt the Foundation has established;
 
-4) **sponsorship application**: a request that an adult user submits on the Platform to initiate the recording of a sponsorship contribution;
+4) **sponsorship application**: a request that a participant submits on the Platform to initiate the recording of a sponsorship contribution;
 
 5) **sponsorship in goods and services**: the obligation of a legal entity, an entrepreneur or a holder of a registered agricultural holding to hand over goods, or to provide services, free of charge to persons who take a voucher in the allocation under the Rulebook on Projects and Collective Procurement;
 
@@ -134,47 +134,45 @@ When the Foundation, upon establishing the receipt of a public donation, establi
 
 ### Article 16 — Entry of the sponsor in the sponsor register
 
-(1) Before the first sponsorship application, in money or in goods and services, an adult user enters the legal entity, entrepreneur or registered agricultural holding in the sponsor register, from their own account. Belonging to the Kolo is not a condition for the entry nor for an application for sponsorship in money.
+(1) Before the first sponsorship application, in money or in goods and services, a participant enters the legal entity, entrepreneur or registered agricultural holding in the sponsor register, from their own account. The participant's relationship to the sponsor is not stated and is not checked; the participant who maintains the entry acts on behalf of the sponsor and is responsible for the accuracy of the data.
 
-(2) The entry of a legal entity or entrepreneur contains:
+(2) The entry contains:
 
-1) the name, the legal form (company, entrepreneur, association, cooperative, institution or other legal entity), the registered office address and the number from the register: for a sponsor from the Republic of Serbia the registration number and the tax identification number (PIB), and from another state the identification number of the business in that state, which the Platform indicates upon entry; the personal number of an entrepreneur is not entered;
+1) the name and the number from the register: for a legal entity and an entrepreneur from the Republic of Serbia the registration number and the tax identification number (PIB), and from another state the identification number of the business in that state, which the Platform indicates upon entry, and for a registered agricultural holding the number of the holding from the register; the personal number of an entrepreneur is not entered;
 
 2) an email address and a telephone number for contact;
 
-3) the place and address at which the sponsor is displayed on the map and a statement by which the sponsor requests that display; in sponsorship in goods and services, the sponsor is also displayed at the places of handover or provision under the agreement (Article 28 paragraph 2 point 5);
+3) the place and address at which the sponsor is displayed on the map; in sponsorship in goods and services, the sponsor is also displayed at the places of handover or provision under the agreement (Article 28 paragraph 2 point 4);
 
-4) the first and last name of the user making the entry and their relationship to the sponsor: legal representative, entrepreneur, owner, one of the owners, beneficial owner, or a person authorised by the competent body of the sponsor;
+4) the first and last name of the user making the entry;
 
 5) the logo, if submitted.
 
 (3) The legal form does not affect the calculation of the contribution.
 
-(4) A registered agricultural holding is a holding entered in the register of agricultural holdings in one of the states under Article 15 paragraph 3. It is entered exclusively by its holder, stating their first and last name, the name of the holding and its number from the register, contact details, the place and address for display on the map, with the declaration under paragraph 2 point 3, and the logo, if submitted. The Foundation may request a certificate of entry of the holding in the register where there is a reason to do so.
+(4) A registered agricultural holding is a holding entered in the register of agricultural holdings in one of the states under Article 15 paragraph 3. The Foundation may request a certificate of entry of the holding in the register where there is a reason to do so.
 
 (5) The logo is not mandatory; a sponsor who does not submit one is displayed by name only.
 
-(6) At the sponsor's request, the entry and the sponsorship application may be prepared by the Foundation, from the data the sponsor delivers to it. The prepared entry, application and agreement are accepted by the person under paragraph 2 point 4, or by the holder of the holding, from their own account, which they open before the sponsorship is realised; they give consent to the acts personally, upon opening the account. A person who prepares the entry or the application on behalf of the Foundation does not represent the sponsor, does not accept the agreement on its behalf and no contribution is recorded to them on that basis.
+(6) At the sponsor's request, the entry and the sponsorship application may be prepared by the Foundation, from the data the sponsor delivers to it. The prepared entry, application and agreement are accepted by the participant who will maintain the entry, from their own account. A person who prepares the entry or the application on behalf of the Foundation does not represent the sponsor, does not accept the agreement on its behalf and no contribution is recorded to them on that basis.
 
-### Article 17 — Statements of the user making the entry
+### Article 17 — To whom the contribution is recorded
 
-(1) A user who is not the legal representative, the entrepreneur or the holder of the holding declares that they are authorised to conclude donation agreements on behalf of the sponsor. Where the sponsor is an association or a cooperative, the user, including the legal representative, declares that the competent body of the sponsor has authorised them to make the entry and to conclude donation agreements on behalf of the sponsor.
+(1) The contribution under applications from an entry is recorded in the record of the user who submitted the application (Article 23). The Foundation does not distribute it among the owners, members or bodies of the sponsor.
 
-(2) The user confirms that they are aware that the contribution under the applications they submit is recorded in their record, that the Foundation does not distribute it among the owners, members or bodies of the sponsor, and that they are obliged to inform of the agreements and of the recorded contribution the owners, if they are not the sole owner, and, in the case of an association, a cooperative, an institution or another legal entity, the competent bodies and the members of the sponsor.
-
-(3) The Platform records the statement and the confirmation.
-
-(4) When a prepared agreement (Article 16 paragraph 6) is accepted by a person who meets the conditions for submitting an application (Articles 19 and 28), the contribution is recorded in that person's record, as if they had submitted the application themselves; the person gives the statements under paragraphs 1 and 2 upon acceptance. A legal entity, an entrepreneur or a holding whose representative does not wish to open an account may give the Foundation a donation of money under a donation agreement, without entry in the sponsor register and without recording of POEN (Article 36 paragraph 5 of the Rulebook on the KOLO System); the name of the giver and the amount are displayed on the list (Article 25). The Foundation does not accept goods and services without entry in the sponsor register, except in the food distribution programme and in the production and distribution chain (Rulebook on Projects and Collective Procurement).
+(2) When a prepared agreement (Article 16 paragraph 6) is accepted by a user who meets the conditions for submitting an application (Articles 19 and 28), the contribution is recorded in that user's record, as if they had submitted the application themselves. A legal entity, an entrepreneur or a holding that no participant enters may give the Foundation a donation of money under a donation agreement, without entry in the sponsor register and without recording of POEN (Article 36 paragraph 5 of the Rulebook on the KOLO System); the name of the giver and the amount are displayed on the list (Article 25). The Foundation does not accept goods and services without entry in the sponsor register, except in the food distribution programme and in the production and distribution chain (Rulebook on Projects and Collective Procurement).
 
 ### Article 18 — Check, amendment and deletion of the entry
 
-(1) The Foundation compares the name, the legal form, the number from the register and the representative with the data of the register in which the sponsor is entered, records that the comparison was carried out and the sponsor's status in the register, and approves or rejects the entry with a statement of reasons. The entry is rejected when the sponsor is deleted from the register, in liquidation or in bankruptcy. The Foundation may compare the sponsor's status with the register again at any time; when it establishes that the sponsor is deleted, in liquidation or in bankruptcy, no new application is submitted from the entry, while concluded contracts and issued vouchers remain.
+(1) The Foundation compares the name and the number from the register of the legal entity or entrepreneur with the data of the register in which it is entered, records that the comparison was carried out and the sponsor's status in the register, and approves or rejects the entry with a statement of reasons. The entry is rejected when the sponsor is deleted from the register, in liquidation or in bankruptcy. The Foundation may compare the sponsor's status with the register again at any time; when it establishes that the sponsor is deleted, in liquidation or in bankruptcy, no new application is submitted from the entry, while concluded contracts and issued vouchers remain.
 
-(2) The same legal entity, entrepreneur or holding is entered once, and the entry is maintained by the user who made it, or by the person who accepted, from their own account, an entry prepared by the Foundation (Article 16 paragraph 6). A change of the name, the number from the register or the logo is subject to a renewed check by the Foundation; contact details are changed without a check.
+(2) The same legal entity, entrepreneur or holding is entered once, and the entry is maintained by the user who made it, or by the user who accepted, from their own account, an entry prepared by the Foundation (Article 16 paragraph 6). A change of the name, the number from the register or the logo is subject to a renewed check by the Foundation; contact details are changed without a check.
 
 (3) From an approved entry, the user submits applications for sponsorship in money (Article 19) and for sponsorship in goods and services (Article 28). The ban list under Article 35 is tied to the entry.
 
 (4) The sponsor is displayed on the map at the address under Article 16 paragraph 2 point 3 as long as it is entered, and, as long as it has valid vouchers, also at the places of handover or provision. The user who maintains the entry may delete it if the sponsor has no agreement on sponsorship in goods and services with unused vouchers. Upon deletion, the display on the map and the offer of vouchers cease, while the contributions made up to the deletion remain on the list, with the name and logo. At the request of the user who maintained the entry, the sponsor is also removed from the list.
+
+(5) Where a legal entity, an entrepreneur or the holder of a holding requests the deletion of an entry made without its knowledge, the Foundation deletes the entry, also removes the sponsor from the list and informs the user who maintained the entry. If there are valid vouchers under that entry, the Foundation terminates the agreement and proceeds under Article 35 paragraphs 2 to 4: the write-off affects the user who maintained the entry, while the legal entity, entrepreneur or holding is not entered on the ban list and may be entered by another participant.
 
 ### Article 19 — Application for sponsorship in money
 
@@ -182,19 +180,19 @@ When the Foundation, upon establishing the receipt of a public donation, establi
 
 (2) The application contains the amount of the donation in dinars. The minimum amount of a sponsorship application is 10,000 dinars.
 
-(3) The application is submitted by a user who has entered their first and last name on the profile (Article 31 of the Rulebook on the KOLO System). When the Foundation, in the comparison under Article 18 paragraph 1, establishes that their name matches the representative entered in the register, the name receives the label "name confirmed".
+(3) The application is submitted by a user who has entered their first and last name on the profile (Article 31 of the Rulebook on the KOLO System).
 
-(4) Upon submission of the application, the Platform generates a donation agreement between the entered sponsor, represented by the user who submitted the application, and the Foundation. For a registered agricultural holding, the agreement is concluded by the holder of the holding, stating the name and number of the holding. Article 14 paragraph 2 applies mutatis mutandis to the content of the agreement.
+(4) Upon submission of the application, the Platform generates a donation agreement between the entered sponsor, represented by the user who submitted the application, and the Foundation. For a registered agricultural holding, the agreement states the name and number of the holding. Article 14 paragraph 2 applies mutatis mutandis to the content of the agreement.
 
 ### Article 20 — Conclusion of the agreement and confirmation of receipt
 
-(1) The applicant concludes the donation agreement on behalf of the legal entity or entrepreneur, or as the holder of a registered agricultural holding, electronically on the Platform, in the manner under Article 32 paragraph 1. The Platform records the time of conclusion and the checksum of the text and delivers a copy of the agreement to the sponsor and to the applicant. No POEN is recorded upon conclusion of the agreement.
+(1) The applicant concludes the donation agreement on behalf of the sponsor, electronically on the Platform, in the manner under Article 32 paragraph 1. The Platform records the time of conclusion and the checksum of the text and delivers a copy of the agreement to the sponsor and to the applicant. No POEN is recorded upon conclusion of the agreement.
 
 (2) The donation is made by a transfer from the sponsor's account to the Foundation's account, in the manner under Article 4 paragraph 1, with the reference number that the Platform assigns to the application. The holder of a registered agricultural holding pays the donation from the account of the holding or from their own account. After the payment, the applicant submits the payment confirmation, in the manner under Article 6 paragraph 4.
 
 (3) When the Foundation establishes receipt of the donation, it confirms it on the Platform. Upon confirmation of receipt the contribution is noted in the applicant's record, and the Protocol records it under Article 22 in the following accounting period. Sponsorship in money is not recorded in advance.
 
-(4) Confirmation of receipt does not confirm the applicant's reality. An applicant who is a user may, through confirmation of receipt, come onto the call list, under the conditions of Article 8 of the Rulebook on Proof of Reality. The sponsorship and the contribution recorded on its basis do not depend on the call.
+(4) Confirmation of receipt does not confirm the applicant's reality.
 
 (5) If the donation has not been received or the amount received does not correspond to the agreement, the Foundation rejects the confirmation with a statement of reasons. The applicant may submit a new application.
 
@@ -210,11 +208,11 @@ When the Foundation, upon establishing the receipt of a public donation, establi
 
 (1) Sponsorship in money is recorded with a recording coefficient of 1.00: one POEN for each dinar, regardless of the sponsor's legal form and of its earlier contributions. The number of POEN is rounded to the nearest whole number, and Article 9 applies mutatis mutandis to the recording.
 
-(2) Except in the cases under paragraph 4, sponsorship in goods and services is recorded with a recording coefficient of 1.00, regardless of the value of the goods and services, of the sponsor's cumulative contribution and of the giver's legal form, because the value of the goods and services is determined by the giver from its own price list (Article 29). The number of POEN is rounded to the nearest whole number.
+(2) Sponsorship in goods and services is recorded with a recording coefficient of 1.00, including where the object is food, regardless of the value of the goods and services, of the sponsor's cumulative contribution and of the giver's legal form, because the value of the goods and services is determined by the giver from its own price list (Article 29). The number of POEN is rounded to the nearest whole number.
 
 (3) The sponsor's cumulative contribution is kept separately from the user's personal donations, including where the sponsor's contribution is recorded in the record of a user who also donates personally. The sponsor's contribution is recorded in the record of the user who submitted the application (Article 23). The cumulative contribution of a registered agricultural holding is kept for the holding, separately from the personal donation of its holder and from the cumulative contribution of a legal entity or entrepreneur with which the holder is connected.
 
-(4) Where the object of sponsorship in goods is food, as well as for the farm contribution and services in the food distribution programme (Article 47 paragraph 6 of the Rulebook on the KOLO System), the food recording coefficient equals the base according to production scale, reduced by the deductions for local inputs, and is not lower than 1.00. The base according to scale is:
+(4) For the farm contribution and services in the food distribution programme (Article 47 paragraph 6 of the Rulebook on the KOLO System), the food recording coefficient equals the base according to production scale, reduced by the deductions for local inputs, and is not lower than 1.00. The base according to scale is:
 
 | Kind of food | Domestic | Family farm | Industrial |
 | --- | --- | --- | --- |
@@ -224,7 +222,7 @@ When the Foundation, upon establishing the receipt of a public donation, establi
 | processed products | 1.50 | 1.50 | 1.20 |
 | factory-processed food from purchased raw materials | 1.00 | 1.00 | 1.00 |
 
-(5) The production scale is determined by the number of permanent workers, not counting household members and seasonal workers: for meat, milk and eggs, production without permanent workers is domestic, with one to five permanent workers it is a family farm, and with more than five it is industrial; for plants, honey and processed products, production with no more than five permanent workers is domestic, and with more than five it is industrial. Production is also industrial where the number of head of livestock or the area exceeds the threshold under paragraph 6. The category and the coefficient are derived by the Platform from the data in the application (Article 28 paragraph 2 point 6) and are established by the Foundation by accepting the application, or upon conclusion of the donation agreement in the food distribution programme, and the Foundation enters the origin in the agreement; the giver does not choose the category or the coefficient.
+(5) The production scale is determined by the number of permanent workers, not counting household members and seasonal workers: for meat, milk and eggs, production without permanent workers is domestic, with one to five permanent workers it is a family farm, and with more than five it is industrial; for plants, honey and processed products, production with no more than five permanent workers is domestic, and with more than five it is industrial. Production is also industrial where the number of head of livestock or the area exceeds the threshold under paragraph 6. The category and the coefficient are derived by the Platform from the data given in the food distribution programme: the kind of food, a description of production (species and number of head of livestock, or area and method of production), the number of permanent workers and the answers on local inputs under paragraph 7. They are established by the Foundation upon conclusion of the donation agreement in the food distribution programme, and the Foundation enters the origin in the agreement; the giver does not choose the category or the coefficient.
 
 (6) Thresholds above which production is industrial (capacity, head of livestock kept at the same time):
 
@@ -271,9 +269,9 @@ The sponsor, the giver, or the partner, meets the tax obligations under sponsors
 
 ### Article 25 — List of sponsors
 
-(1) The Platform maintains a public list of sponsors based on the cumulative value of contributions from the sponsor register. The list is kept in two separate parts: according to the contribution in money and according to the value of sponsorship in goods and services. In both parts, the sponsor's name and the amount in dinars are published; the number of POEN is not published. The part on contributions in money also displays legal entities, entrepreneurs and holdings that gave a donation of money without entry in the sponsor register (Article 17 paragraph 4), with an indication that no POEN was recorded under that donation.
+(1) The Platform maintains a public list of sponsors based on the cumulative value of contributions from the sponsor register. The list is kept in two separate parts: according to the contribution in money and according to the value of sponsorship in goods and services. In both parts, the sponsor's name and the amount in dinars are published; the number of POEN is not published. The part on contributions in money also displays legal entities, entrepreneurs and holdings that gave a donation of money without entry in the sponsor register (Article 17 paragraph 2), with an indication that no POEN was recorded under that donation.
 
-(2) A sponsor is identified on the list by its full registered name, abbreviated name, or the trade name under which it operates, according to the data entered by the user upon entry. The registered office address, the numbers from the register and the representative, or the holder of the holding, are not published on the list.
+(2) A sponsor is identified on the list by its full registered name, abbreviated name, or the trade name under which it operates, according to the data entered by the user upon entry. The numbers from the register and the name of the user who maintains the entry are not published on the list.
 
 ### Article 26 — Visibility of the sponsor
 
@@ -295,23 +293,19 @@ The sponsor, the giver, or the partner, meets the tax obligations under sponsors
 
 ### Article 28 — Application
 
-(1) The application for sponsorship in goods and services is submitted by the user who entered the giver in the sponsor register (Article 16), from the approved entry, or it is prepared by the Foundation under Article 16 paragraph 6. The applicant is the legal representative, the entrepreneur or the holder of the holding whose name the Foundation has compared with the register (Article 18 paragraph 1), and in that case need not be a participant; a person authorised by the sponsor who is not entered in the register submits the application only if they are a participant. For a registered agricultural holding, that is exclusively its holder.
+(1) The application for sponsorship in goods and services is submitted by the participant who entered the giver in the sponsor register (Article 16), from the approved entry, or it is prepared by the Foundation under Article 16 paragraph 6.
 
 (2) The application contains:
 
-1) a precise description of the good or service;
+1) a description of the good or service;
 
 2) the number of vouchers;
 
-3) the unit price the giver applies in trade, in dinars, and for a giver from another state in convertible marks or euros, according to the currency of that state;
+3) the unit price from the giver's price list, in dinars, and for a giver from another state in convertible marks or euros, according to the currency of that state;
 
-4) a photograph of the giver's price list showing that price;
+4) the place and address of handover or provision, and where the good is handed over or the service provided at more than one place, each place and address.
 
-5) the place and address of handover or provision, and where the good is handed over or the service provided at more than one place, each place and address;
-
-6) where the object is food: the kind of food, a description of production (species and number of head of livestock, or area and method of production), the number of permanent workers and the answers on local inputs under Article 22 paragraph 7, on the basis of which the origin is established (Article 22 paragraph 5).
-
-(3) In the application, the giver declares that it complies with the regulations applicable to trade in that good or to the provision of that service, and, where the object is food, that the data under paragraph 2 point 6 are accurate.
+(3) By signing the agreement (Article 32), the applicant declares that the giver complies with the regulations applicable to trade in that good or to the provision of that service.
 
 (4) Article 19 paragraph 3 applies to the first and last name of the applicant.
 
@@ -319,7 +313,7 @@ The sponsor, the giver, or the partner, meets the tax obligations under sponsors
 
 (1) The value of sponsorship in goods and services equals the number of vouchers multiplied by the unit price from the application, according to the giver's price list. The value is expressed in dinars. A price in convertible marks or euros is converted at a fixed ratio: 1 convertible mark = 60 dinars, 1 euro = 120 dinars. A change of that ratio does not alter contracts already concluded.
 
-(2) The Foundation checks that the photograph of the price list has been attached. The Foundation does not appraise, compare or determine the price.
+(2) The price is entered by the giver from its own price list. The Foundation does not appraise, compare or determine the price.
 
 (3) The value of a single agreement is at least 10,000 dinars. The value of a giver's first agreement is at most 50,000 dinars, while the value of a subsequent agreement concluded under paragraph 4 is not limited.
 
@@ -343,7 +337,7 @@ The sponsor, the giver, or the partner, meets the tax obligations under sponsors
 
 1) the data on the giver and the contact details;
 
-2) the first and last name of the applicant and their relationship to the giver;
+2) the first and last name of the applicant;
 
 3) a description of the good or service, the number of vouchers and the value under Article 29 paragraph 1 and, where the price is not in dinars, also the price in the giver's currency and the ratio at which it was converted;
 
@@ -355,27 +349,29 @@ The sponsor, the giver, or the partner, meets the tax obligations under sponsors
 
 7) the right of the voucher holder under Article 27 paragraph 2;
 
-8) the giver's obligation to issue, upon handover or provision, the invoice prescribed for that transaction, where one is prescribed.
+8) the giver's obligation to issue, upon handover or provision, the invoice prescribed for that transaction, where one is prescribed;
+
+9) the applicant's declaration under Article 28 paragraph 3.
 
 (3) The agreement does not contain the number of POEN or the recording coefficient.
 
 ### Article 32 — Conclusion of the agreement and issuance of vouchers
 
-(1) The agreement is concluded electronically on the Platform. The applicant signs it upon submission of the application, by confirmation on the Platform, after confirming that they have read the agreement and that they are authorised to conclude it, and entering a one-time code delivered to their email address, and the Foundation signs it by accepting the application; the agreement is concluded at the moment of acceptance. An agreement so concluded is valid without a seal or handwritten signature. The Platform records the time of the applicant's signature, the time of conclusion and the checksum of the text and delivers to the giver a copy of the agreement for printing.
+(1) The agreement is concluded electronically on the Platform. The applicant signs it upon submission of the application, by confirmation on the Platform from their own account; by signing, the applicant confirms that they have read the agreement and that they conclude it on behalf of the giver. The Foundation signs it by accepting the application; the agreement is concluded at the moment of acceptance. An agreement so concluded is valid without a seal or handwritten signature. The Platform records the time of the applicant's signature, the time of conclusion and the checksum of the text and delivers to the giver a copy of the agreement for printing.
 
 (2) Upon conclusion of the agreement, the Platform issues the vouchers.
-
-(3) The giver may designate on the Platform participants who confirm, on the giver's behalf, the handover of the good or the provision of the service under a voucher, and may revoke that authorisation at any time. Such a participant confirms vouchers through their own account and acquires no other authority in connection with the agreement; the giver is responsible for their confirmations.
 
 ### Article 33 — Recording
 
 (1) When the agreement has been signed by both parties, that is, concluded (Article 32 paragraph 1), and the vouchers issued, the Foundation establishes that the sponsorship in goods and services has been realised (Article 37 paragraph 1 of the Rulebook on the KOLO System); the contribution is then noted, and the Protocol records it in the applicant's record in the next accounting period. If the giver does not perform the obligation, the ledger is corrected under Article 35.
 
-(2) The number of POEN recorded equals the value under Article 29 paragraph 1 multiplied by the recording coefficient of sponsorship in goods and services (Article 22 paragraphs 2 and 4), rounded to the nearest whole number.
+(2) The number of POEN recorded equals the value under Article 29 paragraph 1, rounded to the nearest whole number: one POEN for each dinar (Article 22 paragraph 2).
 
 (3) The value of sponsorship in goods and services does not enter the sponsor's cumulative contribution.
 
 (4) The recording is an automatic act of the Protocol and does not count towards the common daily limit.
+
+(5) An agreement on food concluded while the food recording coefficient applied to sponsorship in goods and services remains recorded with the coefficient with which it was concluded.
 
 ### Article 34 — Moment of recording
 
@@ -394,8 +390,6 @@ The sponsor, the giver, or the partner, meets the tax obligations under sponsors
 (4) Without termination, no write-off is made: for a voucher that has not been issued to a user; for a voucher that the holder did not use before the expiry of the period; nor where the good was handed over or the service provided but the holder is not satisfied with the quality; in that case the holder exercises their rights against the giver under Article 27.
 
 (5) A giver whose agreement has been terminated is entered on the ban list and may not conclude a new agreement on sponsorship in goods and services until the Foundation removes it from that list.
-
-(6) Where the Foundation establishes that the data on food under Article 28 paragraph 2 point 6 are inaccurate, the giver is entered on the ban list under paragraph 5. The agreement remains in force and the giver is obliged to hand over the goods to the voucher holders; it is terminated only under paragraph 1.
 
 ### Article 36 — Exclusion of connected persons
 

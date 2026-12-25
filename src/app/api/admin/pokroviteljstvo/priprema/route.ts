@@ -63,11 +63,6 @@ export async function POST(req: NextRequest) {
     if (!polja) return await greska("Nedostaju podaci prijave dobara.", 400);
     const mestoPredaje = razresiNaselje(fd.get("mestoPredaje"));
     if (!mestoPredaje) return await greska(PORUKA_MESTO_IZ_SPISKA, 400);
-    const cenovnici: { nazivFajla: string; contentType: string; sadrzaj: Buffer }[] = [];
-    for (const f of fd.getAll("cenovnik")) {
-      if (f instanceof File && f.size > 0)
-        cenovnici.push({ nazivFajla: f.name || "cenovnik", contentType: f.type, sadrzaj: Buffer.from(await f.arrayBuffer()) });
-    }
     // Više mesta predaje (set 5.0.6) i tačke mesta — isto kao u prijavi koju lice samo podnosi.
     const dodatnaMesta = fd.getAll("dodatnoMesto");
     const dodatneAdrese = fd.getAll("dodatnaAdresa");
@@ -89,7 +84,6 @@ export async function POST(req: NextRequest) {
         tackePredaje: tackeLat.map((lat, i) => ({ lat, lng: tackeLng[i] })),
       },
       mestoPredaje,
-      cenovnici,
     };
   }
 

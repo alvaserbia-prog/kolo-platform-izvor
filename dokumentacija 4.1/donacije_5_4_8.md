@@ -12,13 +12,13 @@
 
 U ovom pravilniku koriste se i sledeći izrazi:
 
-1) **koeficijent evidencije donacija**: broj kojim se množi vrednost doprinosa pri utvrđivanju broja POEN-a; za donaciju fizičkog lica, novčano pokroviteljstvo i pokroviteljstvo dobrima iznosi 1,00, tako da se za svaki dinar evidentira jedan POEN, osim za hranu i za usluge u programu raspodele hrane (član 22 stav 4), odnosno za sirovinu u lancu proizvodnje i distribucije koeficijent iz odluke o lancu (Pravilnik o projektima i kolektivnim nabavkama); nije obračunski koeficijent u smislu Pravilnika o KOLO sistemu;
+1) **koeficijent evidencije donacija**: broj kojim se množi vrednost doprinosa pri utvrđivanju broja POEN-a; za donaciju fizičkog lica, novčano pokroviteljstvo i pokroviteljstvo dobrima iznosi 1,00, tako da se za svaki dinar evidentira jedan POEN, osim za doprinos gazdinstva i usluge u programu raspodele hrane (član 22 stav 4), odnosno za sirovinu u lancu proizvodnje i distribucije koeficijent iz odluke o lancu (Pravilnik o projektima i kolektivnim nabavkama); nije obračunski koeficijent u smislu Pravilnika o KOLO sistemu;
 
 2) **novčano pokroviteljstvo**: donacija novca Fondaciji koju daje pokrovitelj;
 
 3) **kumulativni doprinos pokrovitelja**: zbir svih novčanih pokroviteljstava jednog pokrovitelja čiji je prijem Fondacija utvrdila;
 
-4) **prijava pokroviteljstva**: zahtev koji punoletni korisnik podnosi na Platformi radi pokretanja evidencije doprinosa pokroviteljstva;
+4) **prijava pokroviteljstva**: zahtev koji učesnik podnosi na Platformi radi pokretanja evidencije doprinosa pokroviteljstva;
 
 5) **pokroviteljstvo dobrima**: obaveza pravnog lica, preduzetnika ili nosioca registrovanog poljoprivrednog gazdinstva da bez naknade preda robu, odnosno pruži usluge licima koja vaučer uzmu u raspodeli po Pravilniku o projektima i kolektivnim nabavkama;
 
@@ -132,47 +132,45 @@ Kada Fondacija pri utvrđenju prijema javne donacije utvrdi da se ime uplatioca 
 
 ### Član 16 — Upis pokrovitelja u evidenciju
 
-(1) Pre prve prijave pokroviteljstva, novčanog ili dobrima, punoletni korisnik upisuje pravno lice, preduzetnika ili registrovano poljoprivredno gazdinstvo u evidenciju pokrovitelja, sa sopstvenog naloga. Pripadnost Kolu nije uslov za upis ni za prijavu novčanog pokroviteljstva.
+(1) Pre prve prijave pokroviteljstva, novčanog ili dobrima, učesnik upisuje pravno lice, preduzetnika ili registrovano poljoprivredno gazdinstvo u evidenciju pokrovitelja, sa sopstvenog naloga. Odnos učesnika prema pokrovitelju se ne navodi i ne proverava; učesnik koji upis vodi postupa u ime pokrovitelja i odgovara za tačnost podataka.
 
-(2) Upis pravnog lica ili preduzetnika sadrži:
+(2) Upis sadrži:
 
-1) naziv, pravni oblik (privredno društvo, preduzetnik, udruženje, zadruga, ustanova ili drugo pravno lice), adresu sedišta i broj iz registra: za pokrovitelja iz Republike Srbije matični broj i PIB, a iz druge države identifikacioni broj firme u toj državi, koji Platforma navodi pri upisu; lični broj preduzetnika se ne upisuje;
+1) naziv i broj iz registra: za pravno lice i preduzetnika iz Republike Srbije matični broj i PIB, a iz druge države identifikacioni broj firme u toj državi, koji Platforma navodi pri upisu, a za registrovano poljoprivredno gazdinstvo broj gazdinstva iz registra; lični broj preduzetnika se ne upisuje;
 
 2) adresu elektronske pošte i broj telefona za kontakt;
 
-3) mesto i adresu na kojoj se pokrovitelj prikazuje na mapi i izjavu kojom traži taj prikaz; kod pokroviteljstva dobrima pokrovitelj se prikazuje i na mestima predaje, odnosno pružanja iz ugovora (član 28 stav 2 tačka 5);
+3) mesto i adresu na kojoj se pokrovitelj prikazuje na mapi; kod pokroviteljstva dobrima pokrovitelj se prikazuje i na mestima predaje, odnosno pružanja iz ugovora (član 28 stav 2 tačka 4);
 
-4) ime i prezime korisnika koji upis vrši i njegov odnos prema pokrovitelju: zakonski zastupnik, preduzetnik, vlasnik, jedan od vlasnika, stvarni vlasnik ili lice koje je ovlastio nadležni organ pokrovitelja;
+4) ime i prezime korisnika koji upis vrši;
 
 5) logotip, ako je priložen.
 
 (3) Pravni oblik ne utiče na obračun doprinosa.
 
-(4) Registrovano poljoprivredno gazdinstvo je gazdinstvo upisano u registar poljoprivrednih gazdinstava u jednoj od država iz člana 15 stav 3. Upisuje ga isključivo njegov nosilac, navođenjem svog imena i prezimena, naziva gazdinstva i broja iz registra, kontakt podataka, mesta i adrese za prikaz na mapi, uz izjavu iz stava 2 tačka 3, i logotipa, ako je priložen. Fondacija može zatražiti potvrdu o upisu gazdinstva u registar kada za to postoji razlog.
+(4) Registrovano poljoprivredno gazdinstvo je gazdinstvo upisano u registar poljoprivrednih gazdinstava u jednoj od država iz člana 15 stav 3. Fondacija može zatražiti potvrdu o upisu gazdinstva u registar kada za to postoji razlog.
 
 (5) Logotip nije obavezan; pokrovitelj koji ga ne priloži prikazuje se samo nazivom.
 
-(6) Na zahtev pokrovitelja upis i prijavu pokroviteljstva može pripremiti Fondacija, iz podataka koje joj pokrovitelj dostavi. Pripremljen upis, prijavu i ugovor prihvata lice iz stava 2 tačka 4, odnosno nosilac gazdinstva, sa sopstvenog naloga, koji otvara pre nego što se pokroviteljstvo ostvari; pristanak na akte daje lično, pri otvaranju naloga. Lice koje upis ili prijavu priprema u ime Fondacije ne zastupa pokrovitelja, ne prihvata ugovor u njegovo ime i po tom osnovu mu se doprinos ne evidentira.
+(6) Na zahtev pokrovitelja upis i prijavu pokroviteljstva može pripremiti Fondacija, iz podataka koje joj pokrovitelj dostavi. Pripremljen upis, prijavu i ugovor prihvata učesnik koji će upis voditi, sa sopstvenog naloga. Lice koje upis ili prijavu priprema u ime Fondacije ne zastupa pokrovitelja, ne prihvata ugovor u njegovo ime i po tom osnovu mu se doprinos ne evidentira.
 
-### Član 17 — Izjave korisnika koji vrši upis
+### Član 17 — Kome se doprinos evidentira
 
-(1) Korisnik koji nije zakonski zastupnik, preduzetnik ni nosilac gazdinstva izjavljuje da je ovlašćen da u ime pokrovitelja zaključuje ugovore o donaciji. Kad je pokrovitelj udruženje ili zadruga, korisnik, uključujući i zakonskog zastupnika, izjavljuje da ga je nadležni organ pokrovitelja ovlastio da izvrši upis i u ime pokrovitelja zaključuje ugovore o donaciji.
+(1) Doprinos po prijavama iz upisa evidentira se u zapisu korisnika koji je prijavu podneo (član 23). Fondacija ga ne raspoređuje na vlasnike, članove ni organe pokrovitelja.
 
-(2) Korisnik potvrđuje da je upoznat da se doprinos po prijavama koje podnese evidentira u njegovom zapisu, da ga Fondacija ne raspoređuje na vlasnike, članove ni organe pokrovitelja i da je dužan da o ugovorima i o evidentiranom doprinosu obavesti vlasnike, ako nije jedini vlasnik, a kod udruženja, zadruge, ustanove i drugog pravnog lica nadležne organe i članove pokrovitelja.
-
-(3) Platforma beleži izjavu i potvrdu.
-
-(4) Kada pripremljen ugovor (član 16 stav 6) prihvati lice koje ispunjava uslove za podnošenje prijave (članovi 19 i 28), doprinos se evidentira u njegovom zapisu, kao da je prijavu samo podnelo; izjave iz stavova 1 i 2 lice daje pri prihvatanju. Pravno lice, preduzetnik ili gazdinstvo čiji zastupnik ne želi da otvori nalog može Fondaciji dati donaciju novca po ugovoru o donaciji, bez upisa u evidenciju pokrovitelja i bez evidentiranja POEN-a (član 36 stav 5 Pravilnika o KOLO sistemu); naziv davaoca i iznos prikazuju se na spisku (član 25). Robu i usluge bez upisa u evidenciju pokrovitelja Fondacija ne prima, osim u programu raspodele hrane i u lancu proizvodnje i distribucije (Pravilnik o projektima i kolektivnim nabavkama).
+(2) Kada pripremljen ugovor (član 16 stav 6) prihvati korisnik koji ispunjava uslove za podnošenje prijave (članovi 19 i 28), doprinos se evidentira u njegovom zapisu, kao da je prijavu sam podneo. Pravno lice, preduzetnik ili gazdinstvo koje ne upiše nijedan učesnik može Fondaciji dati donaciju novca po ugovoru o donaciji, bez upisa u evidenciju pokrovitelja i bez evidentiranja POEN-a (član 36 stav 5 Pravilnika o KOLO sistemu); naziv davaoca i iznos prikazuju se na spisku (član 25). Robu i usluge bez upisa u evidenciju pokrovitelja Fondacija ne prima, osim u programu raspodele hrane i u lancu proizvodnje i distribucije (Pravilnik o projektima i kolektivnim nabavkama).
 
 ### Član 18 — Provera, izmena i brisanje upisa
 
-(1) Fondacija naziv, pravni oblik, broj iz registra i zastupnika upoređuje sa podacima registra u kojem je pokrovitelj upisan, beleži da je poređenje izvršeno i status pokrovitelja u registru i upis odobrava ili odbija uz obrazloženje. Upis se odbija kada je pokrovitelj u registru brisan, u likvidaciji ili u stečaju. Fondacija status pokrovitelja može ponovo uporediti sa registrom u svakom trenutku; kada utvrdi da je pokrovitelj brisan, u likvidaciji ili u stečaju, iz upisa se ne podnosi nova prijava, a zaključeni ugovori i izdati vaučeri ostaju.
+(1) Fondacija naziv i broj iz registra pravnog lica, odnosno preduzetnika upoređuje sa podacima registra u kojem je upisan, beleži da je poređenje izvršeno i status pokrovitelja u registru i upis odobrava ili odbija uz obrazloženje. Upis se odbija kada je pokrovitelj u registru brisan, u likvidaciji ili u stečaju. Fondacija status pokrovitelja može ponovo uporediti sa registrom u svakom trenutku; kada utvrdi da je pokrovitelj brisan, u likvidaciji ili u stečaju, iz upisa se ne podnosi nova prijava, a zaključeni ugovori i izdati vaučeri ostaju.
 
-(2) Isto pravno lice, preduzetnik odnosno gazdinstvo upisuje se jednom, a upis vodi korisnik koji ga je izvršio, odnosno lice koje je sa sopstvenog naloga prihvatilo upis koji je pripremila Fondacija (član 16 stav 6). Izmena naziva, broja iz registra i logotipa ide na ponovnu proveru Fondacije; kontakt podaci menjaju se bez provere.
+(2) Isto pravno lice, preduzetnik odnosno gazdinstvo upisuje se jednom, a upis vodi korisnik koji ga je izvršio, odnosno korisnik koji je sa sopstvenog naloga prihvatio upis koji je pripremila Fondacija (član 16 stav 6). Izmena naziva, broja iz registra i logotipa ide na ponovnu proveru Fondacije; kontakt podaci menjaju se bez provere.
 
 (3) Iz odobrenog upisa korisnik podnosi prijave novčanog pokroviteljstva (član 19) i pokroviteljstva dobrima (član 28). Lista zabrane iz člana 35 vezuje se za upis.
 
 (4) Pokrovitelj se na mapi prikazuje na adresi iz člana 16 stav 2 tačka 3 dok je upisan, a dok ima vaučere koji važe i na mestima predaje, odnosno pružanja. Korisnik koji vodi upis može ga obrisati ako pokrovitelj nema ugovor o pokroviteljstvu dobrima sa neiskorišćenim vaučerima. Brisanjem prestaju prikaz na mapi i ponuda vaučera, a doprinosi dati do brisanja ostaju na spisku, sa nazivom i logotipom. Na zahtev korisnika koji je vodio upis pokrovitelj se uklanja i sa spiska.
+
+(5) Kada pravno lice, preduzetnik ili nosilac gazdinstva zatraži brisanje upisa koji je izvršen bez njegovog znanja, Fondacija upis briše, pokrovitelja uklanja i sa spiska i o tome obaveštava korisnika koji je upis vodio. Ako po tom upisu ima vaučera koji važe, Fondacija raskida ugovor i postupa po članu 35 stavovi 2 do 4: otpis pogađa korisnika koji je upis vodio, a pravno lice, preduzetnik, odnosno gazdinstvo ne upisuje se na listu zabrane i može ga upisati drugi učesnik.
 
 ### Član 19 — Prijava novčanog pokroviteljstva
 
@@ -180,19 +178,19 @@ Kada Fondacija pri utvrđenju prijema javne donacije utvrdi da se ime uplatioca 
 
 (2) Prijava sadrži iznos donacije u dinarima. Najmanji iznos prijave pokroviteljstva je 10.000 dinara.
 
-(3) Prijavu podnosi korisnik koji je upisao ime i prezime na profilu (član 31 Pravilnika o KOLO sistemu). Kada Fondacija pri poređenju iz člana 18 stav 1 utvrdi da se njegovo ime poklapa sa zastupnikom upisanim u registru, ime dobija oznaku „ime potvrđeno“.
+(3) Prijavu podnosi korisnik koji je upisao ime i prezime na profilu (član 31 Pravilnika o KOLO sistemu).
 
-(4) Po podnošenju prijave Platforma generiše ugovor o donaciji između upisanog pokrovitelja, koga zastupa korisnik koji je prijavu podneo, i Fondacije. Kod registrovanog poljoprivrednog gazdinstva ugovor zaključuje nosilac gazdinstva, uz navođenje naziva i broja gazdinstva. Na sadržinu ugovora shodno se primenjuje član 14 stav 2.
+(4) Po podnošenju prijave Platforma generiše ugovor o donaciji između upisanog pokrovitelja, koga zastupa korisnik koji je prijavu podneo, i Fondacije. Kod registrovanog poljoprivrednog gazdinstva u ugovoru se navode naziv i broj gazdinstva. Na sadržinu ugovora shodno se primenjuje član 14 stav 2.
 
 ### Član 20 — Zaključenje ugovora i potvrda prijema
 
-(1) Podnosilac prijave zaključuje ugovor o donaciji u ime pravnog lica ili preduzetnika, odnosno kao nosilac registrovanog poljoprivrednog gazdinstva, elektronskim putem na Platformi, na način iz člana 32 stav 1. Platforma beleži vreme zaključenja i kontrolni broj teksta i dostavlja primerak ugovora pokrovitelju i podnosiocu. Zaključenjem ugovora POEN se ne evidentira.
+(1) Podnosilac prijave zaključuje ugovor o donaciji u ime pokrovitelja, elektronskim putem na Platformi, na način iz člana 32 stav 1. Platforma beleži vreme zaključenja i kontrolni broj teksta i dostavlja primerak ugovora pokrovitelju i podnosiocu. Zaključenjem ugovora POEN se ne evidentira.
 
 (2) Donacija se izvršava prenosom sa računa pokrovitelja na račun Fondacije, na način iz člana 4 stav 1, uz poziv na broj koji Platforma dodeli prijavi. Nosilac registrovanog poljoprivrednog gazdinstva donaciju uplaćuje sa računa gazdinstva ili sa sopstvenog računa. Podnosilac posle uplate dostavlja potvrdu o uplati, na način iz člana 6 stav 4.
 
 (3) Kada Fondacija utvrdi prijem donacije, potvrđuje ga na Platformi. Potvrdom prijema doprinos se beleži u zapisu podnosioca prijave, a Protokol ga evidentira prema članu 22 u narednom obračunskom periodu. Novčano pokroviteljstvo ne evidentira se unapred.
 
-(4) Potvrda prijema ne potvrđuje stvarnost podnosioca prijave. Podnosilac koji je korisnik potvrdom prijema može doći na spisak za poziv, pod uslovima člana 8 Pravilnika o dokazu stvarnosti. Pokroviteljstvo i doprinos evidentiran po njemu ne zavise od poziva.
+(4) Potvrda prijema ne potvrđuje stvarnost podnosioca prijave.
 
 (5) Ako donacija nije primljena ili primljeni iznos ne odgovara ugovoru, Fondacija odbija potvrdu uz obrazloženje. Podnosilac može podneti novu prijavu.
 
@@ -208,11 +206,11 @@ Kada Fondacija pri utvrđenju prijema javne donacije utvrdi da se ime uplatioca 
 
 (1) Novčano pokroviteljstvo evidentira se sa koeficijentom evidencije 1,00: za svaki dinar jedan POEN, bez obzira na pravni oblik pokrovitelja i na njegove ranije doprinose. Broj POEN-a zaokružuje se na najbliži ceo broj, a na evidentiranje se shodno primenjuje član 9.
 
-(2) Osim u slučajevima iz stava 4, pokroviteljstvo dobrima evidentira se sa koeficijentom evidencije 1,00, bez obzira na vrednost dobara, na kumulativni doprinos pokrovitelja i na pravni oblik davaoca, jer vrednost dobara utvrđuje davalac iz sopstvenog cenovnika (član 29). Broj POEN-a zaokružuje se na najbliži ceo broj.
+(2) Pokroviteljstvo dobrima evidentira se sa koeficijentom evidencije 1,00, i kada je predmet hrana, bez obzira na vrednost dobara, na kumulativni doprinos pokrovitelja i na pravni oblik davaoca, jer vrednost dobara utvrđuje davalac iz sopstvenog cenovnika (član 29). Broj POEN-a zaokružuje se na najbliži ceo broj.
 
 (3) Kumulativni doprinos pokrovitelja vodi se odvojeno od ličnih donacija korisnika, i kada se doprinos pokrovitelja evidentira u zapisu korisnika koji donira i lično. Doprinos pokrovitelja evidentira se u zapisu korisnika koji je prijavu podneo (član 23). Kumulativni doprinos registrovanog poljoprivrednog gazdinstva vodi se za gazdinstvo, odvojeno od lične donacije njegovog nosioca i od kumulativnog doprinosa pravnog lica ili preduzetnika sa kojim je nosilac povezan.
 
-(4) Kada je predmet pokroviteljstva dobrima hrana, kao i za doprinos gazdinstva i usluge u programu raspodele hrane (član 47 stav 6 Pravilnika o KOLO sistemu), koeficijent evidencije hrane jednak je osnovi po meri proizvodnje, umanjenoj za umanjenja po lokalnim sirovinama, i nije manji od 1,00. Osnova po meri iznosi:
+(4) Za doprinos gazdinstva i usluge u programu raspodele hrane (član 47 stav 6 Pravilnika o KOLO sistemu), koeficijent evidencije hrane jednak je osnovi po meri proizvodnje, umanjenoj za umanjenja po lokalnim sirovinama, i nije manji od 1,00. Osnova po meri iznosi:
 
 | Vrsta hrane | Domaće | Porodična farma | Industrijsko |
 |---|---|---|---|
@@ -222,7 +220,7 @@ Kada Fondacija pri utvrđenju prijema javne donacije utvrdi da se ime uplatioca 
 | prerađevine | 1,50 | 1,50 | 1,20 |
 | hrana koju je fabrika preradila od kupljenih sirovina | 1,00 | 1,00 | 1,00 |
 
-(5) Meru proizvodnje određuje broj stalnih radnika, ne računajući ukućane i sezonske radnike: kod mesa, mleka i jaja proizvodnja bez stalnih radnika je domaća, sa jednim do pet stalnih radnika porodična farma, a sa više od pet industrijska; kod biljaka, meda i prerađevina proizvodnja sa najviše pet stalnih radnika je domaća, a sa više od pet industrijska. Proizvodnja je industrijska i kada broj grla, odnosno površina pređe granicu iz stava 6. Kategoriju i koeficijent Platforma izvodi iz podataka iz prijave (član 28 stav 2 tačka 6), a Fondacija ih utvrđuje prihvatanjem prijave, odnosno pri zaključenju ugovora o donaciji u programu raspodele hrane, i poreklo upisuje u ugovor; davalac kategoriju i koeficijent ne bira.
+(5) Meru proizvodnje određuje broj stalnih radnika, ne računajući ukućane i sezonske radnike: kod mesa, mleka i jaja proizvodnja bez stalnih radnika je domaća, sa jednim do pet stalnih radnika porodična farma, a sa više od pet industrijska; kod biljaka, meda i prerađevina proizvodnja sa najviše pet stalnih radnika je domaća, a sa više od pet industrijska. Proizvodnja je industrijska i kada broj grla, odnosno površina pređe granicu iz stava 6. Kategoriju i koeficijent Platforma izvodi iz podataka datih u programu raspodele hrane: vrste hrane, opisa proizvodnje (vrsta i broj grla, odnosno površina i način proizvodnje), broja stalnih radnika i odgovora o lokalnim sirovinama iz stava 7. Fondacija ih utvrđuje pri zaključenju ugovora o donaciji u programu raspodele hrane i poreklo upisuje u ugovor; davalac kategoriju i koeficijent ne bira.
 
 (6) Granice iznad kojih je proizvodnja industrijska (kapacitet, grla istovremeno u uzgoju):
 
@@ -269,9 +267,9 @@ Poreske obaveze po pokroviteljstvu i partnerstvu pokrovitelj, davalac, odnosno p
 
 ### Član 25 — Spisak pokrovitelja
 
-(1) Platforma vodi javni spisak pokrovitelja na osnovu kumulativne vrednosti doprinosa iz registra pokrovitelja. Spisak se vodi u dva odvojena dela: prema novčanom doprinosu i prema vrednosti pokroviteljstva dobrima. U oba dela objavljuju se naziv pokrovitelja i iznos u dinarima; broj POEN-a se ne objavljuje. U delu novčanog doprinosa prikazuju se i pravna lica, preduzetnici i gazdinstva koji su dali donaciju novca bez upisa u evidenciju pokrovitelja (član 17 stav 4), uz oznaku da po toj donaciji POEN nije evidentiran.
+(1) Platforma vodi javni spisak pokrovitelja na osnovu kumulativne vrednosti doprinosa iz registra pokrovitelja. Spisak se vodi u dva odvojena dela: prema novčanom doprinosu i prema vrednosti pokroviteljstva dobrima. U oba dela objavljuju se naziv pokrovitelja i iznos u dinarima; broj POEN-a se ne objavljuje. U delu novčanog doprinosa prikazuju se i pravna lica, preduzetnici i gazdinstva koji su dali donaciju novca bez upisa u evidenciju pokrovitelja (član 17 stav 2), uz oznaku da po toj donaciji POEN nije evidentiran.
 
-(2) Pokrovitelj se identifikuje na spisku punim registrovanim nazivom, skraćenim nazivom ili komercijalnim nazivom pod kojim posluje, prema podatku koji je korisnik uneo pri upisu. Adresa sedišta, brojevi iz registra i zastupnik, odnosno nosilac gazdinstva, ne objavljuju se na spisku.
+(2) Pokrovitelj se identifikuje na spisku punim registrovanim nazivom, skraćenim nazivom ili komercijalnim nazivom pod kojim posluje, prema podatku koji je korisnik uneo pri upisu. Brojevi iz registra i ime korisnika koji upis vodi ne objavljuju se na spisku.
 
 ### Član 26 — Vidljivost pokrovitelja
 
@@ -293,23 +291,19 @@ Poreske obaveze po pokroviteljstvu i partnerstvu pokrovitelj, davalac, odnosno p
 
 ### Član 28 — Prijava
 
-(1) Prijavu pokroviteljstva dobrima podnosi korisnik koji je davaoca upisao u evidenciju pokrovitelja (član 16), iz odobrenog upisa, ili je priprema Fondacija po članu 16 stav 6. Podnosilac je zakonski zastupnik, preduzetnik ili nosilac gazdinstva čije je ime Fondacija uporedila sa registrom (član 18 stav 1), i tada ne mora biti učesnik; lice koje je pokrovitelj ovlastio, a koje nije upisano u registar, prijavu podnosi samo ako je učesnik. Za registrovano poljoprivredno gazdinstvo to je isključivo njegov nosilac.
+(1) Prijavu pokroviteljstva dobrima podnosi učesnik koji je davaoca upisao u evidenciju pokrovitelja (član 16), iz odobrenog upisa, ili je priprema Fondacija po članu 16 stav 6.
 
 (2) Prijava sadrži:
 
-1) tačan opis dobra;
+1) opis dobra;
 
 2) broj vaučera;
 
-3) cenu po jedinici koju davalac primenjuje u prometu, u dinarima, a za davaoca iz druge države u konvertibilnim markama ili evrima, prema valuti te države;
+3) cenu po jedinici iz cenovnika davaoca, u dinarima, a za davaoca iz druge države u konvertibilnim markama ili evrima, prema valuti te države;
 
-4) fotografiju cenovnika davaoca iz koje se ta cena vidi;
+4) mesto i adresu predaje, odnosno pružanja, a kada se roba predaje, odnosno usluga pruža na više mesta, svako mesto i adresu.
 
-5) mesto i adresu predaje, odnosno pružanja, a kada se roba predaje, odnosno usluga pruža na više mesta, svako mesto i adresu;
-
-6) kada je predmet hrana: vrstu hrane, opis proizvodnje (vrsta i broj grla, odnosno površina i način proizvodnje), broj stalnih radnika i odgovore o lokalnim sirovinama iz člana 22 stav 7, na osnovu kojih se utvrđuje poreklo (član 22 stav 5).
-
-(3) Davalac u prijavi izjavljuje da ispunjava propise koji važe za promet te robe, odnosno za pružanje te usluge, a kada je predmet hrana i da su podaci iz stava 2 tačka 6 tačni.
+(3) Potpisom ugovora (član 32) podnosilac izjavljuje da davalac ispunjava propise koji važe za promet te robe, odnosno za pružanje te usluge.
 
 (4) Na ime i prezime podnosioca primenjuje se član 19 stav 3.
 
@@ -317,7 +311,7 @@ Poreske obaveze po pokroviteljstvu i partnerstvu pokrovitelj, davalac, odnosno p
 
 (1) Vrednost pokroviteljstva dobrima jednaka je broju vaučera pomnoženom cenom po jedinici iz prijave, prema cenovniku davaoca. Vrednost se iskazuje u dinarima. Cena u konvertibilnim markama i evrima preračunava se po stalnom odnosu: 1 konvertibilna marka = 60 dinara, 1 evro = 120 dinara. Izmena tog odnosa ne menja zaključene ugovore.
 
-(2) Fondacija proverava da je fotografija cenovnika priložena. Fondacija cenu ne procenjuje, ne upoređuje i ne određuje.
+(2) Cenu upisuje davalac iz sopstvenog cenovnika. Fondacija cenu ne procenjuje, ne upoređuje i ne određuje.
 
 (3) Vrednost jednog ugovora iznosi najmanje 10.000 dinara. Vrednost prvog ugovora davaoca iznosi najviše 50.000 dinara, a vrednost narednog ugovora, zaključenog po stavu 4, nije ograničena.
 
@@ -341,7 +335,7 @@ Poreske obaveze po pokroviteljstvu i partnerstvu pokrovitelj, davalac, odnosno p
 
 1) podatke o davaocu i kontakt podatke;
 
-2) ime i prezime podnosioca i njegov odnos prema davaocu;
+2) ime i prezime podnosioca;
 
 3) opis dobra, broj vaučera i vrednost iz člana 29 stav 1, a kada cena nije u dinarima, i cenu u valuti davaoca i odnos po kome je preračunata;
 
@@ -353,27 +347,29 @@ Poreske obaveze po pokroviteljstvu i partnerstvu pokrovitelj, davalac, odnosno p
 
 7) pravo imaoca vaučera iz člana 27 stav 2;
 
-8) obavezu davaoca da pri predaji, odnosno pružanju izda račun propisan za taj promet, kada je propisan.
+8) obavezu davaoca da pri predaji, odnosno pružanju izda račun propisan za taj promet, kada je propisan;
+
+9) izjavu podnosioca iz člana 28 stav 3.
 
 (3) Ugovor ne sadrži broj POEN-a ni koeficijent evidencije.
 
 ### Član 32 — Zaključenje ugovora i izdavanje vaučera
 
-(1) Ugovor se zaključuje elektronskim putem na Platformi. Podnosilac ga potpisuje pri podnošenju prijave, potvrdom na Platformi, pošto potvrdi da je ugovor pročitao i da je ovlašćen da ga zaključi i unese jednokratni kod dostavljen na njegovu adresu elektronske pošte, a Fondacija ga potpisuje prihvatanjem prijave; ugovor je zaključen trenutkom prihvatanja. Tako zaključen ugovor je punovažan bez pečata i svojeručnog potpisa. Platforma beleži vreme potpisa podnosioca, vreme zaključenja i kontrolni broj teksta i dostavlja davaocu primerak ugovora za štampu.
+(1) Ugovor se zaključuje elektronskim putem na Platformi. Podnosilac ga potpisuje pri podnošenju prijave, potvrdom na Platformi sa sopstvenog naloga; potpisom potvrđuje da je ugovor pročitao i da ga zaključuje u ime davaoca. Fondacija ga potpisuje prihvatanjem prijave; ugovor je zaključen trenutkom prihvatanja. Tako zaključen ugovor je punovažan bez pečata i svojeručnog potpisa. Platforma beleži vreme potpisa podnosioca, vreme zaključenja i kontrolni broj teksta i dostavlja davaocu primerak ugovora za štampu.
 
 (2) Zaključenjem ugovora Platforma izdaje vaučere.
-
-(3) Davalac može na Platformi odrediti učesnike koji u njegovo ime potvrđuju predaju robe, odnosno pružanje usluge po vaučeru, i to ovlašćenje u svakom trenutku opozvati. Takav učesnik potvrđuje vaučere preko sopstvenog naloga i ne stiče nijedno drugo ovlašćenje u vezi sa ugovorom; za njegove potvrde odgovara davalac.
 
 ### Član 33 — Evidentiranje
 
 (1) Kada je ugovor potpisan od obe strane, odnosno zaključen (član 32 stav 1), i vaučeri izdati, Fondacija utvrđuje da je pokroviteljstvo dobrima ostvareno (član 37 stav 1 Pravilnika o KOLO sistemu); doprinos se tada beleži, a Protokol ga evidentira u zapisu podnosioca prijave u narednom obračunskom periodu. Ako davalac obavezu ne izvrši, evidencija se ispravlja po članu 35.
 
-(2) Broj evidentiranih POEN-a jednak je vrednosti iz člana 29 stav 1 pomnoženoj koeficijentom evidencije pokroviteljstva dobrima (član 22 stavovi 2 i 4) i zaokruženoj na najbliži ceo broj.
+(2) Broj evidentiranih POEN-a jednak je vrednosti iz člana 29 stav 1, zaokruženoj na najbliži ceo broj: za svaki dinar jedan POEN (član 22 stav 2).
 
 (3) Vrednost pokroviteljstva dobrima ne ulazi u kumulativni doprinos pokrovitelja.
 
 (4) Evidentiranje je automatski akt Protokola i ne ulazi u zajednički dnevni limit.
+
+(5) Ugovor o hrani zaključen dok se na pokroviteljstvo dobrima primenjivao koeficijent evidencije hrane ostaje evidentiran sa koeficijentom sa kojim je zaključen.
 
 ### Član 34 — Trenutak evidentiranja
 
@@ -392,8 +388,6 @@ Poreske obaveze po pokroviteljstvu i partnerstvu pokrovitelj, davalac, odnosno p
 (4) Bez raskida otpis se ne vrši: za vaučer koji nije izdat korisniku; za vaučer koji imalac nije iskoristio do isteka roka; ni kada je roba predata, odnosno usluga pružena, a imalac nije zadovoljan kvalitetom; tada imalac ostvaruje prava prema davaocu iz člana 27.
 
 (5) Davalac čiji je ugovor raskinut upisuje se na listu zabrane i ne može zaključiti nov ugovor o pokroviteljstvu dobrima dok ga Fondacija sa te liste ne skine.
-
-(6) Kada Fondacija utvrdi da su podaci o hrani iz člana 28 stav 2 tačka 6 netačni, davalac se upisuje na listu zabrane iz stava 5. Ugovor ostaje na snazi i davalac je dužan da preda dobra imaocima vaučera; raskida se samo po stavu 1.
 
 ### Član 36 — Isključenje povezanih lica
 

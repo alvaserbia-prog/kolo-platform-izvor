@@ -1,261 +1,156 @@
 "use client";
 
-import { CIFARA_BROJA_FIRME } from "@/lib/drzava-davaoca-pravila";
-import { useMemo, useState } from "react";
-import dynamic from "next/dynamic";
+import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
-import LokacijaSearch from "@/components/LokacijaSearch";
-import LogotipPokrovitelja from "@/components/LogotipPokrovitelja";
-import { koordinateZaMesto } from "@/lib/udaljenost";
-import { nadjiAdresu } from "@/lib/geokodiranje";
+import { CIFARA_BROJA_FIRME } from "@/lib/drzava-davaoca-pravila";
 import { MAX_IME_PREZIME } from "@/lib/identitet-pravila";
-import { ODNOSI_FIRME, type OdnosPremaDavaocu } from "@/lib/pokroviteljstvo-dobrima-pravila";
-import LogotipPolje from "../LogotipPolje";
+import MestoIAdresa, { saTackom, type MestoUnos } from "../MestoIAdresa";
+import FaliUzDugme, { type OdgovorSaGreskama } from "../FaliUzDugme";
 import type { UpisZaProfil } from "./UpisProfil";
-import Kartica from "@/components/ui/Kartica";
-import NaslovSekcije from "@/components/ui/NaslovSekcije";
+import { klaseKartice } from "@/components/ui/Kartica";
 import Dugme from "@/components/ui/Dugme";
 import Obavestenje from "@/components/ui/Obavestenje";
 import Polje, { KLASE_UNOSA } from "@/components/ui/Polje";
 import { useDijalog } from "@/components/ui/Dijalog";
 
-const MapaGazdinstava = dynamic(() => import("@/components/MapaGazdinstava"), { ssr: false });
-
 /**
- * Podaci pokrovitelja (donacije čl. 18 st. 2 i 4).
+ * „Izmeni podatke“ i „Obriši upis“ na dnu strane firme (donacije čl. 18 st. 2 i 4; odluka
+ * vlasnika 24.12.2026, br. 16).
  *
- * Kontakt, sedište i podaci za mapu menjaju se odmah; naziv, matični broj i
- * logotip idu na ponovnu proveru Fondacije — do odluke važe ranije odobreni. PIB i
- * BPG se ne menjaju (drugi PIB je drugi pokrovitelj).
- *
- * 🔴 Uz novu adresu za mapu ide i nova izjava da se adresa prikazuje — obavezna;
- * izjava se ne povlači. Izlaz je samo brisanje upisa, kad pokrovitelj nema ugovor
- * sa neiskorišćenim vaučerima. Brisanjem prestaju prikaz na mapi i ponuda vaučera;
- * doprinosi ostaju na rang-listi, osim ako korisnik zatraži i uklanjanje sa nje.
+ * Kontakt i adresa na mapi menjaju se odmah; naziv i broj idu na ponovnu proveru Fondacije, a do
+ * odluke važe ranije odobreni. PIB i BPG se ne menjaju (drugi PIB je drugi pokrovitelj), pa
+ * stoje kao tekst. Logotip se menja na vrhu strane. Brisanje je jedno pitanje; uklanjanje sa
+ * spiska pokrovitelja je u „Obrisani upisi“.
  */
 export default function PodaciUpisa({ upis }: { upis: UpisZaProfil }) {
   const t = useTranslations("postaniPokrovitelj");
-  const tg = useTranslations("gazdinstva");
   const router = useRouter();
   const firma = upis.vrsta === "FIRMA";
-
+  const srbija = upis.drzava === "RS";
+  const pocetnoMesto: MestoUnos = {
+    mesto: upis.mapaMesto ?? "",
+    adresa: upis.mapaAdresa ?? "",
+    tacka: upis.mapaLat != null && upis.mapaLng != null ? { lat: upis.mapaLat, lng: upis.mapaLng } : null,
+  };
+  const [otvoreno, setOtvoreno] = useState(false);
   const [f, setF] = useState({
     naziv: upis.izmenaNaziv ?? upis.naziv,
     maticniBroj: upis.izmenaMaticniBroj ?? upis.maticniBroj ?? "",
-    adresaSedista: upis.adresaSedista ?? "",
     kontaktEmail: upis.kontaktEmail ?? "",
     kontaktTelefon: upis.kontaktTelefon ?? "",
     imePrezime: "",
-    zastupnikFunkcija: "",
-    mapaMesto: upis.mapaMesto ?? "",
-    mapaAdresa: upis.mapaAdresa ?? "",
   });
-  const [odnos, setOdnos] = useState<OdnosPremaDavaocu | "">("");
-  const [logoUrl, setLogoUrl] = useState<string | null>(null);
-  const [tacka, setTacka] = useState<{ lat: number; lng: number } | null>(
-    upis.mapaLat != null && upis.mapaLng != null ? { lat: upis.mapaLat, lng: upis.mapaLng } : null,
-  );
-  const [mapaMenjana, setMapaMenjana] = useState(false);
-  const [pronadjeno, setPronadjeno] = useState<[number, number] | null>(tacka ? [tacka.lat, tacka.lng] : null);
-  const [izjavaAdresa, setIzjavaAdresa] = useState(false);
-  const [trazi, setTrazi] = useState(false);
+  const [mesto, setMesto] = useState(pocetnoMesto);
+  const [mestoMenjano, setMestoMenjano] = useState(false);
   const [radi, setRadi] = useState(false);
-  const [poruka, setPoruka] = useState<{ tekst: string; ok: boolean } | null>(null);
-  const [brisanje, setBrisanje] = useState(false);
-  const [ukloniSaRangListe, setUkloniSaRangListe] = useState(false);
-  const { dijalog, potvrdi } = useDijalog();
+  const [odgovor, setOdgovor] = useState<OdgovorSaGreskama | null>(null);
+  const [poruka, setPoruka] = useState<string | null>(null);
+  const { dijalog, potvrdi, obavesti } = useDijalog();
+  const greske = odgovor?.polja ?? {};
+  const postavi = (k: keyof typeof f) => (e: { target: { value: string } }) => {
+    setF((s) => ({ ...s, [k]: e.target.value }));
+    setOdgovor(null);
+  };
 
-  const postavi = (k: keyof typeof f) => (e: { target: { value: string } }) => setF((s) => ({ ...s, [k]: e.target.value }));
-  const postaviMapu = (k: "mapaMesto" | "mapaAdresa") => (v: string) => { setF((s) => ({ ...s, [k]: v })); setMapaMenjana(true); };
-  const centar = useMemo(() => {
-    if (pronadjeno) return pronadjeno;
-    const k = koordinateZaMesto(f.mapaMesto);
-    return k ? ([k[0], k[1]] as [number, number]) : null;
-  }, [f.mapaMesto, pronadjeno]);
-  // Zatečeni upis bez izjave i tačke: podaci za mapu se dopunjuju ovde.
-  const trebaIzjava = mapaMenjana || !upis.imaIzjavuAdrese;
-
-  async function pronadji() {
-    if (!f.mapaAdresa.trim() || trazi) return;
-    setTrazi(true);
-    try {
-      const t0 = await nadjiAdresu(f.mapaAdresa, f.mapaMesto);
-      if (t0) { setTacka(t0); setPronadjeno([t0.lat, t0.lng]); setMapaMenjana(true); }
-      else setPoruka({ tekst: tg("adresa_nije_nadjena"), ok: false });
-    } catch {
-      setPoruka({ tekst: tg("adresa_nije_nadjena"), ok: false });
-    } finally {
-      setTrazi(false);
-    }
-  }
-
-  async function sacuvaj() {
+  async function sacuvaj(e: React.FormEvent) {
+    e.preventDefault();
+    if (radi) return;
     setRadi(true);
     setPoruka(null);
-    const telo: Record<string, unknown> = {
-      naziv: f.naziv,
-      kontaktEmail: f.kontaktEmail,
-      kontaktTelefon: f.kontaktTelefon,
-      ...(firma ? { maticniBroj: f.maticniBroj, adresaSedista: f.adresaSedista } : {}),
-      ...(logoUrl ? { logoUrl } : {}),
-      ...(!upis.imePrezime && f.imePrezime.trim() ? { imePrezime: f.imePrezime } : {}),
-      ...(!upis.odnosPremaDavaocu && odnos ? { odnosPremaDavaocu: odnos, zastupnikFunkcija: f.zastupnikFunkcija } : {}),
-      ...(trebaIzjava && tacka
-        ? { mapaMesto: f.mapaMesto, mapaAdresa: f.mapaAdresa, mapaLat: tacka.lat, mapaLng: tacka.lng, izjavaAdresa }
-        : {}),
-    };
+    const m = mestoMenjano ? await saTackom(mesto) : null;
+    if (m) setMesto(m);
+    const { imePrezime, maticniBroj, ...ostalo } = f;
     const r = await fetch(`/api/pokroviteljstvo/upis/${upis.id}`, {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(telo),
-    });
-    const d = await r.json().catch(() => ({}));
+      body: JSON.stringify({
+        ...ostalo,
+        ...(firma ? { maticniBroj } : {}),
+        ...(!upis.imePrezime && imePrezime.trim() ? { imePrezime } : {}),
+        ...(m ? { mapaMesto: m.mesto, mapaAdresa: m.adresa, mapaLat: m.tacka?.lat, mapaLng: m.tacka?.lng } : {}),
+      }),
+    }).catch(() => null);
+    const d = await r?.json().catch(() => ({}));
     setRadi(false);
-    if (r.ok) {
-      setPoruka({ tekst: t("podaci_sacuvano"), ok: true });
-      setMapaMenjana(false);
-      setIzjavaAdresa(false);
-      router.refresh();
-    } else setPoruka({ tekst: d.error ?? t("forma_greska_slanja"), ok: false });
+    if (!r?.ok) {
+      setOdgovor(d ?? {});
+      return;
+    }
+    const naProveru = upis.status === "ODOBREN" && (f.naziv.trim() !== upis.naziv || (firma && maticniBroj.trim() !== (upis.maticniBroj ?? "")));
+    setPoruka(naProveru ? t("podaci_ceka_potvrdu") : t("podaci_sacuvano"));
+    setOdgovor(null);
+    setMestoMenjano(false);
+    setOtvoreno(false);
+    router.refresh();
   }
 
   async function obrisi() {
-    if (!(await potvrdi({ poruka: ukloniSaRangListe ? t("brisanje_potvrda_rang") : t("brisanje_potvrda"), opasno: true, dugme: t("brisanje_potvrdi") }))) return;
+    if (!(await potvrdi({ poruka: t("brisanje_pitanje", { naziv: upis.naziv }), opasno: true, dugme: t("brisanje_potvrdi") }))) return;
     setRadi(true);
-    const r = await fetch(`/api/pokroviteljstvo/upis/${upis.id}`, {
-      method: "DELETE",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ ukloniSaRangListe }),
-    });
-    const d = await r.json().catch(() => ({}));
+    const r = await fetch(`/api/pokroviteljstvo/upis/${upis.id}`, { method: "DELETE" }).catch(() => null);
+    const d = await r?.json().catch(() => ({}));
     setRadi(false);
-    if (r.ok) {
+    if (r?.ok) {
       router.push("/postani-pokrovitelj");
       router.refresh();
-    } else setPoruka({ tekst: d.error ?? t("forma_greska_slanja"), ok: false });
+    } else await obavesti(d?.error ?? t("forma_greska_slanja"));
   }
 
-  const polje = KLASE_UNOSA;
-  const labela = "mb-1.5 block text-sm font-medium text-kolo-text";
-  const ODNOS: Record<OdnosPremaDavaocu, string> = {
-    ZASTUPNIK: t("dobra_odnos_zastupnik"),
-    PREDUZETNIK: t("dobra_odnos_preduzetnik"),
-    VLASNIK: t("dobra_odnos_vlasnik"),
-    JEDAN_OD_VLASNIKA: t("dobra_odnos_jedan_od_vlasnika"),
-    STVARNI_VLASNIK: t("dobra_odnos_stvarni_vlasnik"),
-    OVLASCENO_LICE: t("dobra_odnos_ovlasceno_lice"),
-    NOSILAC_GAZDINSTVA: t("dobra_odnos_nosilac"),
-  };
+  const nepromenljivo = (oznaka: string, vrednost: string | null) => (
+    <div>
+      <p className="mb-1.5 text-sm font-medium text-kolo-text">{oznaka}</p>
+      <p className="py-2 text-sm text-kolo-text">{vrednost ?? "—"}</p>
+    </div>
+  );
 
   return (
-    <div className="space-y-5">
+    <section className="space-y-4 border-t border-kolo-border pt-4">
       {dijalog}
-      <Kartica as="section" className="space-y-4">
-        {poruka && (
-          <Obavestenje vrsta={poruka.ok ? "uspeh" : "greska"}>
-            {poruka.tekst}
-          </Obavestenje>
-        )}
-        {upis.izmenaNaProveri && <Obavestenje vrsta="info">{t("podaci_izmena_na_proveri")}</Obavestenje>}
-        {upis.izmenaOdbijenaRazlog && <Obavestenje vrsta="greska">{t("podaci_izmena_odbijena", { razlog: upis.izmenaOdbijenaRazlog })}</Obavestenje>}
-        <p className="text-xs text-kolo-muted">{t("podaci_napomena")}</p>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div className="md:col-span-2 flex items-center gap-3">
-            <LogotipPokrovitelja url={upis.izmenaLogoUrl ?? upis.logoUrl} velicina={48} />
-          </div>
-          <LogotipPolje url={logoUrl} onChange={setLogoUrl} napomena={t("logotip_napomena_izmena")} />
-          <Polje className="md:col-span-2" oznaka={firma ? t("forma_naziv_label") : t("dobra_naziv_gazdinstva_label")}><input value={f.naziv} onChange={postavi("naziv")} className={polje} /></Polje>
-          {firma ? (
-            <>
-              {upis.drzava === "RS" && <div><p className={labela}>{t("forma_pib_label")}</p><p className="text-sm py-2 text-kolo-text">{upis.pib}</p></div>}
-              <Polje oznaka={t(upis.drzava === "RS" ? "forma_mb_label" : `forma_broj_firme_${upis.drzava}`)}>
-                <input value={f.maticniBroj} onChange={postavi("maticniBroj")} inputMode="numeric" maxLength={upis.drzava === "RS" ? 8 : CIFARA_BROJA_FIRME[upis.drzava]} className={polje} />
-              </Polje>
-              <Polje className="md:col-span-2" oznaka={t("forma_sediste_label")}><input value={f.adresaSedista} onChange={postavi("adresaSedista")} className={polje} /></Polje>
-            </>
-          ) : (
-            <div><p className={labela}>{t(upis.drzava === "RS" ? "dobra_bpg_label" : "dobra_broj_gazdinstva_label")}</p><p className="text-sm py-2 text-kolo-text">{upis.bpg}</p></div>
-          )}
-          {upis.imePrezime ? (
-            <div>
-              <p className={labela}>{firma ? t("dobra_podnosilac_label") : t("dobra_nosilac_label")}</p>
-              <p className="text-sm py-2 text-kolo-text">{upis.imePrezime}</p>
-            </div>
-          ) : (
-            <Polje oznaka={firma ? t("dobra_podnosilac_label") : t("dobra_nosilac_label")}>
-              <input value={f.imePrezime} onChange={postavi("imePrezime")} maxLength={MAX_IME_PREZIME} autoComplete="name" className={polje} />
-            </Polje>
-          )}
-          {firma && !upis.odnosPremaDavaocu && (
-            <div>
-              <label htmlFor="podaci-odnos" className={labela}>{t("upis_odnos_label")}</label>
-              <select id="podaci-odnos" value={odnos} onChange={(e) => setOdnos(e.target.value as OdnosPremaDavaocu | "")} className={polje}>
-                <option value="">{t("dobra_odnos_izaberi")}</option>
-                {ODNOSI_FIRME.map((o) => <option key={o} value={o}>{ODNOS[o]}</option>)}
-              </select>
-              {odnos === "ZASTUPNIK" && (
-                <input value={f.zastupnikFunkcija} onChange={postavi("zastupnikFunkcija")} placeholder={t("forma_funkcija_primer")} aria-label={t("forma_funkcija_label")} className={`${polje} mt-2`} />
-              )}
-            </div>
-          )}
-          <Polje oznaka={t("upis_kontakt_email_label")}><input type="email" value={f.kontaktEmail} onChange={postavi("kontaktEmail")} className={polje} /></Polje>
-          <Polje oznaka={t("upis_kontakt_telefon_label")}><input type="tel" value={f.kontaktTelefon} onChange={postavi("kontaktTelefon")} className={polje} /></Polje>
-        </div>
-
-        <div className="pt-2"><NaslovSekcije nivo={3}>{t("upis_mapa_naslov")}</NaslovSekcije></div>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <Polje oznaka={t("upis_mapa_mesto_label")}>
-            <LokacijaSearch value={f.mapaMesto} onChange={postaviMapu("mapaMesto")} />
+      {poruka && <Obavestenje vrsta="uspeh">{poruka}</Obavestenje>}
+      {upis.izmenaOdbijenaRazlog && <Obavestenje vrsta="greska">{t("podaci_izmena_odbijena", { razlog: upis.izmenaOdbijenaRazlog })}</Obavestenje>}
+      {otvoreno && (
+        <form onSubmit={sacuvaj} noValidate className={`space-y-4 ${klaseKartice()}`}>
+          <Polje oznaka={firma ? t("forma_naziv_label") : t("dobra_naziv_gazdinstva_label")} greska={greske.naziv}>
+            <input value={f.naziv} onChange={postavi("naziv")} className={KLASE_UNOSA} />
           </Polje>
-          <div>
-            <label htmlFor="podaci-mapa-adresa" className={labela}>{t("upis_mapa_adresa_label")}</label>
-            <div className="flex gap-2">
-              <input id="podaci-mapa-adresa" value={f.mapaAdresa} onChange={(e) => postaviMapu("mapaAdresa")(e.target.value)} className={polje} autoComplete="off" />
-              <Dugme varijanta="sekundarno" className="shrink-0 min-h-11" onClick={() => void pronadji()} disabled={trazi || !f.mapaAdresa.trim()}>
-                {trazi ? tg("adresa_trazim") : tg("adresa_pronadji")}
-              </Dugme>
-            </div>
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+            {firma ? (
+              <>
+                <Polje oznaka={t(srbija ? "forma_mb_label" : `forma_broj_firme_${upis.drzava}`)} greska={greske.maticniBroj}>
+                  <input value={f.maticniBroj} onChange={postavi("maticniBroj")} inputMode="numeric" maxLength={upis.drzava === "RS" ? 8 : CIFARA_BROJA_FIRME[upis.drzava]} className={KLASE_UNOSA} />
+                </Polje>
+                {srbija && nepromenljivo(t("forma_pib_label"), upis.pib)}
+              </>
+            ) : nepromenljivo(t(srbija ? "dobra_bpg_label" : "dobra_broj_gazdinstva_label"), upis.bpg)}
           </div>
-        </div>
-        <MapaGazdinstava izbor={tacka} onIzbor={(x) => { setTacka(x); setMapaMenjana(true); }} centar={centar} zumCentra={16} visina={260} />
-        {trebaIzjava && (
-          <label className="flex items-start gap-2 text-sm text-kolo-text">
-            <input type="checkbox" className="mt-0.5" checked={izjavaAdresa} onChange={(e) => setIzjavaAdresa(e.target.checked)} />
-            {t("upis_izjava_adresa")}
-          </label>
-        )}
-        <Dugme onClick={sacuvaj} disabled={radi || (trebaIzjava && mapaMenjana && !izjavaAdresa)}>
-          {t("podaci_sacuvaj")}
-        </Dugme>
-      </Kartica>
-
-      {/* Brisanje upisa (čl. 18 st. 4). */}
-      <Kartica as="section" ton="opasnost" className="space-y-3">
-        <NaslovSekcije nivo={3}>{t("brisanje_naslov")}</NaslovSekcije>
-        <p className="text-xs text-kolo-muted">{t("brisanje_opis")}</p>
-        {!brisanje ? (
-          <Dugme varijanta="opasno" onClick={() => setBrisanje(true)}>
-            {t("brisanje_dugme")}
-          </Dugme>
-        ) : (
-          <div className="space-y-2">
-            <label className="flex items-start gap-2 text-sm text-kolo-text">
-              <input type="checkbox" className="mt-0.5" checked={ukloniSaRangListe} onChange={(e) => setUkloniSaRangListe(e.target.checked)} />
-              {t("brisanje_rang_lista")}
-            </label>
-            <div className="flex gap-2">
-              <Dugme varijanta="opasno" onClick={obrisi} disabled={radi}>
-                {t("brisanje_potvrdi")}
-              </Dugme>
-              <Dugme varijanta="sekundarno" onClick={() => setBrisanje(false)}>
-                {t("brisanje_odustani")}
-              </Dugme>
-            </div>
+          <MestoIAdresa
+            vrednost={mesto}
+            onChange={(m) => { setMesto(m); setMestoMenjano(true); setOdgovor(null); }}
+            oznakaAdrese={t("upis_mapa_adresa_label")}
+            greske={{ mesto: greske.mapaMesto, adresa: greske.mapaAdresa }}
+          />
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+            {!upis.imePrezime && (
+              <Polje oznaka={t("dobra_podnosilac_label")} greska={greske.imePrezime}>
+                <input value={f.imePrezime} onChange={postavi("imePrezime")} maxLength={MAX_IME_PREZIME} autoComplete="name" className={KLASE_UNOSA} />
+              </Polje>
+            )}
+            <Polje oznaka={t("upis_kontakt_email_label")} greska={greske.kontaktEmail}>
+              <input type="email" value={f.kontaktEmail} onChange={postavi("kontaktEmail")} className={KLASE_UNOSA} />
+            </Polje>
+            <Polje oznaka={t("upis_kontakt_telefon_label")} greska={greske.kontaktTelefon}>
+              <input type="tel" value={f.kontaktTelefon} onChange={postavi("kontaktTelefon")} className={KLASE_UNOSA} />
+            </Polje>
           </div>
-        )}
-      </Kartica>
-    </div>
+          <FaliUzDugme odgovor={odgovor} />
+          <Dugme type="submit" disabled={radi}>{t("podaci_sacuvaj")}</Dugme>
+        </form>
+      )}
+      <div className="flex flex-wrap gap-2">
+        <Dugme varijanta="sekundarno" onClick={() => { setPoruka(null); setOtvoreno(!otvoreno); }}>{t("podaci_izmeni")}</Dugme>
+        <Dugme varijanta="tiho" className="text-kolo-danger" onClick={obrisi} disabled={radi}>{t("brisanje_dugme")}</Dugme>
+      </div>
+    </section>
   );
 }

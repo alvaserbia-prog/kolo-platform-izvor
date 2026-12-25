@@ -3,8 +3,6 @@ import { redirect, notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { authOptions } from "@/lib/auth";
 import { pripremaZaKorisnika } from "@/lib/protokol/priprema-pokroviteljstva";
-import { jePravniOblik } from "@/lib/pokroviteljstvo-dobrima-pravila";
-import { kljuceviIzjavaUpisa } from "@/lib/upis-pokrovitelja-pravila";
 import NaslovStranice from "@/components/ui/NaslovStranice";
 import Stranica from "@/components/ui/Stranica";
 import PripremaPrihvatanje from "./PripremaPrihvatanje";
@@ -15,9 +13,9 @@ export async function generateMetadata() {
 }
 
 /**
- * Pregled upisa i prijave koje je pripremila Fondacija (donacije čl. 16 st. 6, čl. 17 st. 4;
- * set 5.1.2). Vidi ga SAMO lice iz upisa kome je pripremljeno; tuđe izgleda kao nepostojeće.
- * Prihvatanjem, uz izjave iz čl. 17, nastaju upis i prijava kao da ih je samo podnelo.
+ * Pregled upisa i prijave koje je pripremila Fondacija (donacije čl. 16 st. 6, čl. 17 st. 2;
+ * set 5.1.2). Vidi ga SAMO korisnik kome je pripremljeno; tuđe izgleda kao nepostojeće.
+ * Prihvatanjem nastaju upis i prijava kao da ih je sam podneo.
  */
 export default async function PripremaPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
@@ -26,8 +24,6 @@ export default async function PripremaPage({ params }: { params: Promise<{ id: s
   const p = await pripremaZaKorisnika(id, session.user.id);
   if (!p) notFound();
   const t = await getTranslations("postaniPokrovitelj");
-  const oblik = p.upis.vrsta !== "GAZDINSTVO" && jePravniOblik(p.upis.pravniOblik) ? p.upis.pravniOblik : null;
-  const kljucevi = kljuceviIzjavaUpisa(oblik);
   const tekst = (k: string) => (typeof p.upis[k] === "string" || typeof p.upis[k] === "number" ? String(p.upis[k]) : null);
 
   return (
@@ -43,11 +39,9 @@ export default async function PripremaPage({ params }: { params: Promise<{ id: s
           naziv: tekst("naziv") ?? "",
           gazdinstvo: p.upis.vrsta === "GAZDINSTVO",
           imePrezime: tekst("imePrezime"),
-          odnos: tekst("odnosPremaDavaocu"),
           maticniBroj: tekst("maticniBroj"),
           pib: tekst("pib"),
           bpg: tekst("bpg"),
-          adresaSedista: tekst("adresaSedista"),
           kontaktTelefon: tekst("kontaktTelefon"),
           mapa: [p.mapaMesto, tekst("mapaAdresa")].filter(Boolean).join(", "),
           vrstaPrijave: p.vrstaPrijave,
@@ -57,13 +51,7 @@ export default async function PripremaPage({ params }: { params: Promise<{ id: s
           cenaPoJedinici: p.predmetDobra ? Number(p.predmetDobra.cenaPoJedinici) || null : null,
           valuta: p.valuta,
           mestoPredaje: p.mestaPredaje.join("; "),
-          brojCenovnika: p.brojCenovnika,
         }}
-        trebaIzjavaOvlascenja={p.trebaIzjavaOvlascenja}
-        izjaveUpisaDate={p.samoPrijava || p.upisNastao}
-        jeHrana={p.jeHrana}
-        kljucOvlascenja={kljucevi.ovlascenje}
-        kljucPotvrde={kljucevi.potvrda}
       />
     </Stranica>
   );

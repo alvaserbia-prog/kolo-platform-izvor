@@ -2,13 +2,12 @@ import { prisma } from "@/lib/prisma";
 import { emitujPoen } from "./emisija";
 import { probajEvidentiratiPotvrde } from "./potvrda-poen";
 import { potvrdjenoIme, ishodUpisa, upisiIdentitet, PORUKA_DRUGO_IME } from "./identitet";
-import { ponudiSpisak, pokroviteljstvoVodiNaSpisak } from "./zahtev-razgovor";
 import { VrstaDonacije } from "@/generated/prisma/client";
 import { poenZaPokroviteljstvo, BEZ_NIVOA } from "@/lib/donacija-pravila";
 import {
-  naRangListi, kljucNovcanogPokrovitelja, upisOdobrenZaPotvrdu, upisSpremanZaPrijavu, funkcijaZaUgovor,
+  naRangListi, kljucNovcanogPokrovitelja, upisOdobrenZaPotvrdu, upisSpremanZaPrijavu,
 } from "@/lib/upis-pokrovitelja-pravila";
-import { FUNKCIJA_NOSIOCA_GAZDINSTVA, type VrstaDavaoca } from "@/lib/pokroviteljstvo-dobrima-pravila";
+import type { VrstaDavaoca } from "@/lib/pokroviteljstvo-dobrima-pravila";
 import { MINIMUM_PRIJAVE_POKROVITELJSTVA as MINIMUM_PRIJAVE } from "@/lib/donacija-pravila";
 import { FONDACIJA } from "@/lib/donacija-ugovor";
 import { obavesti } from "@/lib/notifikacije";
@@ -173,9 +172,9 @@ export class PrijavaPokroviteljstvaGreska extends Error {
  * podaci o pokrovitelju i zastupniku su snimak upisa; ugovor se generiše iz njih. Poziva je
  * ruta `POST /api/pokroviteljstvo/prijava` i prihvatanje prijave koju je pripremila Fondacija
  * (čl. 16 st. 6, čl. 19 st. 1) — tada je podnosilac lice koje je prihvatilo, kao da je samo podnelo.
- * Verifikacija nije uslov (čl. 16 st. 1).
+ * Podnosi je samo ko je u Kolu (čl. 16 st. 1, odluka vlasnika 24.12.2026).
  */
-export async function podnesiNovcanuPrijavu(userId: string, upisId: string, vrednostRsd: number): Promise<{ id: string }> {
+export async function podnesiNovcanuPrijavu(userId: string, upisId: string, vrednostRsd: number): Promise<{ id: string; ugovorTekst: string }> {
   if (!vrednostRsd || isNaN(vrednostRsd) || vrednostRsd <= 0)
     throw new PrijavaPokroviteljstvaGreska("Vrednost donacije mora biti pozitivna.", 400);
   if (vrednostRsd < MINIMUM_PRIJAVE)
@@ -187,7 +186,8 @@ export async function podnesiNovcanuPrijavu(userId: string, upisId: string, vred
   // 🔴 Upis je uslov prijave (čl. 18 st. 3, čl. 19 st. 1): odobren, neobrisan, vodi ga podnosilac.
   const upis = upisId ? await prisma.upisPokrovitelja.findUnique({ where: { id: upisId } }) : null;
   if (!upis) throw new PrijavaPokroviteljstvaGreska("Prijava se podnosi iz upisa pokrovitelja.", 400);
-  const spreman = upisSpremanZaPrijavu(upis, { userId, vrstaPrijave: "NOVAC", naListiZabrane: false });
+  const korisnik = await prisma.user.findUnique({ where: { id: userId }, select: { verified: true } });
+  const spreman = upisSpremanZaPrijavu(upis, { userId, vrstaPrijave: "NOVAC", naListiZabrane: false, ucesnik: !!korisnik?.verified });
   if (!spreman.ok) throw new PrijavaPokroviteljstvaGreska(spreman.razlog, upis.vlasnikUserId === userId ? 409 : 403);
 
   // Jedan nalog, jedno ime (Pravilnik čl. 31 st. 3): ime iz upisa mora biti ime
@@ -202,10 +202,8 @@ export async function podnesiNovcanuPrijavu(userId: string, upisId: string, vred
     naziv: upis.naziv,
     pib: gazdinstvo ? null : upis.pib!,
     maticniBroj: gazdinstvo ? null : upis.maticniBroj!,
-    adresaSedista: gazdinstvo ? null : upis.adresaSedista!,
     bpg: gazdinstvo ? upis.bpg! : null,
     zastupnikImePrezime,
-    zastupnikFunkcija: gazdinstvo ? FUNKCIJA_NOSIOCA_GAZDINSTVA : funkcijaZaUgovor(upis),
   };
   const vrstaDonacije: VrstaDonacije = "NOVAC";
   const ugovorTekst = generisiUgovorTekst({ ...podaci, vrstaDonacije, vrednostRsd });
@@ -229,7 +227,7 @@ export async function podnesiNovcanuPrijavu(userId: string, upisId: string, vred
       where: { id: prijava.id },
       data: { pozivNaBroj: pozivNaBrojZaPrijavu(prijava.pozivBroj) },
     });
-    return { id: prijava.id };
+    return { id: prijava.id, ugovorTekst };
   });
 }
 
@@ -237,16 +235,13 @@ export async function podnesiNovcanuPrijavu(userId: string, upisId: string, vred
  * Auto-generisani tekst ugovora o donaciji (čl. 19 st. 4, čl. 20 st. 1). Ne sadrži odredbe o POEN-u.
  */
 export function generisiUgovorTekst(p: {
-  /** FIRMA (pravno lice, preduzetnik) ili GAZDINSTVO (nosilac registrovanog
-   *  poljoprivrednog gazdinstva, čl. 16 st. 4 i 19 st. 4, set 4.7.9). Podrazumevano FIRMA. */
+  /** FIRMA (pravno lice, preduzetnik) ili GAZDINSTVO (čl. 16 st. 4 i 19 st. 4). Podrazumevano FIRMA. */
   vrstaDavaoca?: VrstaDavaoca;
   naziv: string;
   pib: string | null;
   maticniBroj: string | null;
-  adresaSedista: string | null;
   bpg?: string | null;
   zastupnikImePrezime: string;
-  zastupnikFunkcija: string;
   vrstaDonacije: VrstaDonacije;
   vrednostRsd: number;
 }): string {
@@ -256,24 +251,22 @@ export function generisiUgovorTekst(p: {
   // 🔴 Tekst se snima pri podnošenju i ne generiše ponovo; zatečeni ugovori
   // (bez MB, sedišta i zastupnika) ostaju kakvi su bili.
   //
-  // Gazdinstvo (čl. 19 st. 4, čl. 20 st. 1): ugovor zaključuje sam nosilac, uz naziv i
-  // broj gazdinstva — umesto sedišta, MB, PIB-a i zastupnika (isto kao ugovor o
-  // dobrima za gazdinstvo); uplata ide sa računa gazdinstva ili nosioca.
+  // Gazdinstvo (čl. 19 st. 4): u ugovoru stoje naziv i broj gazdinstva umesto MB i PIB-a;
+  // uplata ide sa računa gazdinstva ili nosioca (čl. 20 st. 2).
   const datum = new Date().toLocaleDateString("sr-RS");
   const gazdinstvo = p.vrstaDavaoca === "GAZDINSTVO";
   return [
     "UGOVOR O DONACIJI",
     "",
     `Zaključen dana ${datum} između:`,
-    gazdinstvo
-      ? `1) ${p.zastupnikImePrezime}, nosilac registrovanog poljoprivrednog gazdinstva „${p.naziv}", ` +
-        `broj gazdinstva ${p.bpg ?? ""} (u daljem tekstu: Donator), i`
-      : `1) ${p.naziv}, sa sedištem na adresi ${p.adresaSedista ?? ""}, matični broj ${p.maticniBroj ?? ""}, PIB ${p.pib ?? ""}, ` +
-        `koga zastupa ${p.zastupnikImePrezime}, ${p.zastupnikFunkcija} (u daljem tekstu: Donator), i`,
+    (gazdinstvo
+      ? `1) registrovano poljoprivredno gazdinstvo „${p.naziv}", broj gazdinstva ${p.bpg ?? ""}, koje zastupa `
+      : `1) ${p.naziv}, matični broj ${p.maticniBroj ?? ""}, PIB ${p.pib ?? ""}, koga zastupa `) +
+      `${p.zastupnikImePrezime} (u daljem tekstu: Donator), i`,
     `2) ${FONDACIJA} (u daljem tekstu: Primalac).`,
     "",
     gazdinstvo
-      ? `Član 1. Donator donira Primaocu novčani iznos od ${p.vrednostRsd.toLocaleString("sr-RS")} RSD, uplatom na račun Primaoca sa računa gazdinstva ili sa sopstvenog računa.`
+      ? `Član 1. Donator donira Primaocu novčani iznos od ${p.vrednostRsd.toLocaleString("sr-RS")} RSD, uplatom na račun Primaoca sa računa gazdinstva ili sa računa njegovog nosioca.`
       : `Član 1. Donator donira Primaocu novčani iznos od ${p.vrednostRsd.toLocaleString("sr-RS")} RSD.`,
     // 🔴 Član 2 po donacijama čl. 19 st. 4 (shodno čl. 14 st. 2), posle kruga 4 i 5 doktrine u
     // aktima (odluke vlasnika 19.12.2026): dobrovoljno, bez naknade, ne vraća se, namenska
@@ -281,11 +274,9 @@ export function generisiUgovorTekst(p: {
     "Član 2. Donacija je dobrovoljna i bez naknade i ne vraća se. Primalac se obavezuje da donaciju upotrebi isključivo za ostvarivanje ciljeva zbog kojih je osnovan.",
     "Član 3. Poreske obaveze koje proizlaze iz donacije snosi Donator u skladu sa važećim propisima.",
     // F5-M1 (registar 2026-10): isti način zaključenja kao ugovor o dobrima (donacije čl. 32 st. 1).
-    "Član 4. Ugovor se zaključuje elektronskim putem na platformi KOLO, potvrdom podnosioca na platformi i unosom jednokratnog koda dostavljenog na njegovu adresu elektronske pošte. Tako zaključen ugovor punovažan je bez pečata i svojeručnog potpisa. Platforma beleži vreme zaključenja i kontrolni broj teksta i dostavlja Donatoru primerak ugovora za štampu.",
+    "Član 4. Ugovor se zaključuje elektronskim putem na platformi KOLO, potvrdom podnosioca na platformi sa sopstvenog naloga. Tako zaključen ugovor punovažan je bez pečata i svojeručnog potpisa. Platforma beleži vreme zaključenja i kontrolni broj teksta i dostavlja Donatoru primerak ugovora za štampu.",
     "",
-    gazdinstvo
-      ? `Potpisom ${p.zastupnikImePrezime} potvrđuje da je nosilac gazdinstva i da prihvata uslove ugovora.`
-      : `Potpisom ${p.zastupnikImePrezime} potvrđuje svoje ovlašćenje da zastupa Donatora i da prihvata uslove ugovora.`,
+    `Potpisom ${p.zastupnikImePrezime} potvrđuje da je ugovor pročitan i da ga zaključuje u ime Donatora.`,
   ].join("\n");
 }
 
@@ -301,20 +292,11 @@ export async function potvrdiPrijavu(prijavaId: string, adminId: string, aprUpor
   if (prijava.status !== "POTPISANA")
     throw new Error("Samo potpisana prijava može biti potvrđena.");
 
-  // Upis pokrovitelja (donacije čl. 16–18): Fondacija je naziv, MB i zastupnika
-  // uporedila sa registrom PRI ODOBRENJU UPISA (čl. 18 st. 1, čl. 19 st. 3), pa se
-  // poređenje ovde ne ponavlja — čita se iz upisa. Obrisan upis ne sprečava potvrdu
-  // već potpisane prijave (donacija je možda uplaćena; registar se čuva).
-  //
-  // Zatečene prijave bez upisa zadržavaju raniji tok: poređenje pri potvrdi.
-  //
-  // 🔴 Banka potvrđuje firmu, a registar ko je firmu zastupa: tek posle poređenja
-  // ime ide u evidenciju identiteta (Pravilnik čl. 31 st. 2). Beleži se samo
-  // DA je poređenje izvršeno.
-  //
-  // 🔴 Registrovano gazdinstvo se ne poredi sa APR-om (čl. 16 st. 4, čl. 18 st. 1): dovoljno je
-  // da je upis odobren (čl. 19 st. 3, set 4.7.9). Ime nosioca ide u evidenciju
-  // identiteta uz broj gazdinstva koji je naveo (Pravilnik čl. 31 st. 2).
+  // Upis pokrovitelja (donacije čl. 16 i 18): Fondacija je naziv i broj uporedila sa registrom
+  // PRI ODOBRENJU UPISA (čl. 18 st. 1), pa se poređenje ovde ne ponavlja — čita se iz upisa.
+  // Obrisan upis ne sprečava potvrdu već potpisane prijave (donacija je možda uplaćena; registar
+  // se čuva). Zatečene prijave bez upisa zadržavaju raniji tok: poređenje pri potvrdi.
+  // Registrovano gazdinstvo se ne poredi sa APR-om: dovoljno je da je upis odobren.
   const gazdinstvo = prijava.vrstaDavaoca === "GAZDINSTVO";
   const upis = prijava.upisId
     ? await prisma.upisPokrovitelja.findUnique({
@@ -330,7 +312,7 @@ export async function potvrdiPrijavu(prijavaId: string, adminId: string, aprUpor
   const zastupnik = prijava.zastupnikImePrezime;
   if (zastupnik) {
     if (!gazdinstvo && !uporedjenoAt)
-      throw new Error("Pre potvrde uporedi naziv, matični broj i zastupnika sa podacima APR-a.");
+      throw new Error("Pre potvrde uporedi naziv i matični broj sa podacima APR-a.");
     // Jedan nalog, jedno ime (Pravilnik čl. 31 st. 3) — proverava se PRE evidentiranja,
     // da doprinos ne ode u zapis naloga uz koji stoji drugo ime.
     if (ishodUpisa(await potvrdjenoIme(prijava.podnosilacId), zastupnik) === "RAZLIKUJE_SE")
@@ -412,14 +394,6 @@ export async function potvrdiPrijavu(prijavaId: string, adminId: string, aprUpor
     await upisiIdentitet(prijava.podnosilacId, zastupnik, "POKROVITELJSTVO").catch((e) => {
       console.error("[pokroviteljstvo] upis u evidenciju identiteta nije uspeo", { prijavaId, e });
     });
-  }
-
-  // Spisak za poziv (dokaz stvarnosti čl. 8 st. 1 t. 3, set 4.8.2): utvrđen prijem
-  // NOVČANOG pokroviteljstva podnosiocu koji je korisnik NUDI spisak. Dobra
-  // ne vode na spisak (čl. 8 st. 3). Potvrda pokroviteljstvom je ukinuta: prijem ne
-  // verifikuje. 🔴 Pokroviteljstvo i POEN po njemu ne zavise od ovoga (čl. 12 st. 1). Ne baca.
-  if (pokroviteljstvoVodiNaSpisak({ novcano: prijava.vrstaDonacije === "NOVAC" })) {
-    await ponudiSpisak(prijava.podnosilacId, "POKROVITELJSTVO");
   }
 
   return { bonus: poen, vlasnikId: primalacId, pokroviteljId: pokrovitelj.id };

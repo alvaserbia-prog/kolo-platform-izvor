@@ -27,7 +27,6 @@ export default function PrijavaPartnerstva({ upisId, onPoslato }: { upisId: stri
   const locale = useLocale();
   const [f, setF] = useState({ opis: "", jedinicaMere: "", obim: "", cenaPoJedinici: "", rokIzvrsenja: "" });
   const [obrada, setObrada] = useState(false);
-  const [izjava, setIzjava] = useState(false);
   const [cenovnik, setCenovnik] = useState<File[]>([]);
   const [obradaSlika, setObradaSlika] = useState(false);
   const [radi, setRadi] = useState(false);
@@ -35,7 +34,7 @@ export default function PrijavaPartnerstva({ upisId, onPoslato }: { upisId: stri
   const postavi = (k: keyof typeof f) => (e: { target: { value: string } }) => setF((s) => ({ ...s, [k]: e.target.value }));
   const vrednost = vrednostPartnerstva(Number(f.obim) || 0, Number(f.cenaPoJedinici) || 0);
   const mozeSlanje =
-    izjava && cenovnik.length > 0 && f.opis.trim().length >= MIN_OPIS && !!f.jedinicaMere.trim() &&
+    cenovnik.length > 0 && f.opis.trim().length >= MIN_OPIS && !!f.jedinicaMere.trim() &&
     Number(f.obim) > 0 && Number(f.cenaPoJedinici) > 0 && !!f.rokIzvrsenja;
 
   async function posalji() {
@@ -51,7 +50,6 @@ export default function PrijavaPartnerstva({ upisId, onPoslato }: { upisId: stri
     fd.append("upisId", upisId);
     for (const [k, v] of Object.entries(f)) fd.append(k, v);
     fd.append("obradaPodataka", obrada ? "true" : "false");
-    fd.append("izjavaPodnosioca", izjava ? "true" : "false");
     for (const c of cenovnik) fd.append("cenovnik", c);
     const res = await fetch("/api/pokroviteljstvo/partnerstvo", { method: "POST", body: fd });
     const d = await res.json().catch(() => ({}));
@@ -97,10 +95,8 @@ export default function PrijavaPartnerstva({ upisId, onPoslato }: { upisId: stri
       </label>
       {obrada && <p className="text-xs text-kolo-muted">{t("partnerstvo_obrada_napomena")}</p>}
 
-      <label className="flex items-start gap-2 text-sm text-kolo-text">
-        <input type="checkbox" checked={izjava} onChange={(e) => setIzjava(e.target.checked)} className="mt-0.5" />
-        {t("partnerstvo_izjava")}
-      </label>
+      {/* Podnošenje je i potpis (odluka vlasnika 24.12.2026): izjava stoji kao rečenica, bez kvačice. */}
+      <p className="text-sm text-kolo-text">{t("partnerstvo_izjava")}</p>
       <p className="text-xs text-kolo-muted">{t("partnerstvo_napomena")}</p>
 
       {greska && <Obavestenje vrsta="greska">{greska}</Obavestenje>}

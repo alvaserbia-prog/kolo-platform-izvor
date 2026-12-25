@@ -15,8 +15,7 @@ export const USLOV_CLANA_U_SPISKU = {
 
 /**
  * Red koji ulazi samo u zbir po mestu: bez imena, slike i stanja, sa rednim brojem umesto
- * id-ja. Dobijaju ga gost i kandidat za sve, a ko je u Kolu za one koji su mesto na profilu
- * sakrili (Uslovi čl. 16) — inače bi ih rang-lista mesta otkrila.
+ * id-ja. Dobijaju ga posetilac i kandidat Kola (Uslovi čl. 16).
  */
 export function bezImena(u: { verified: boolean; location: string | null }, i: number) {
   return {

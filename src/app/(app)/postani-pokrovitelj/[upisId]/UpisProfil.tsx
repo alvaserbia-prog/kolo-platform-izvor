@@ -1,23 +1,21 @@
 "use client";
 
-import { useCallback, useState } from "react";
-import { useSearchParams } from "next/navigation";
+import { useState } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
-import LogotipPokrovitelja from "@/components/LogotipPokrovitelja";
-import ProveraVaucera from "@/components/pokroviteljstvo/ProveraVaucera";
-import type { OdnosPremaDavaocu } from "@/lib/pokroviteljstvo-dobrima-pravila";
 import type { DrzavaDavaoca } from "@/lib/drzava-davaoca-pravila";
 import NovcanaPrijava from "../NovcanaPrijava";
 import PrijavaDobra from "../PrijavaDobra";
 import PrijavaPartnerstva from "../PrijavaPartnerstva";
+import LogotipPolje from "../LogotipPolje";
 import PartnerstvoUpisa from "./PartnerstvoUpisa";
-import UgovoriUpisa, { IskorisceniVauceri } from "./UgovoriUpisa";
-import ZaposleniUpisa from "./ZaposleniUpisa";
+import UgovoriUpisa from "./UgovoriUpisa";
 import PodaciUpisa from "./PodaciUpisa";
 import Dugme from "@/components/ui/Dugme";
-import Segmenti from "@/components/ui/Segmenti";
 import NaslovStranice from "@/components/ui/NaslovStranice";
+import Obavestenje from "@/components/ui/Obavestenje";
 import Stranica from "@/components/ui/Stranica";
+import ZakljucanModul from "@/components/ui/ZakljucanModul";
 
 export type UpisZaProfil = {
   id: string;
@@ -26,20 +24,16 @@ export type UpisZaProfil = {
   status: "NA_PROVERI" | "ODOBREN" | "ODBIJEN";
   naziv: string;
   logoUrl: string | null;
-  adresaSedista: string | null;
   maticniBroj: string | null;
   pib: string | null;
   bpg: string | null;
   imePrezime: string | null;
-  odnosPremaDavaocu: OdnosPremaDavaocu | null;
-  zastupnikFunkcija: string | null;
   kontaktEmail: string | null;
   kontaktTelefon: string | null;
   mapaMesto: string | null;
   mapaAdresa: string | null;
   mapaLat: number | null;
   mapaLng: number | null;
-  imaIzjavuAdrese: boolean;
   odbijenoRazlog: string | null;
   izmenaNaziv: string | null;
   izmenaMaticniBroj: string | null;
@@ -50,28 +44,23 @@ export type UpisZaProfil = {
   statusURegistru: string | null;
 };
 
-type KodNespremnosti = "NIJE_ODOBREN" | "ZABRANA" | "NEPOTPUN" | "NIJE_UCESNIK" | "STATUS_REGISTRA" | "SAMO_DOBRA";
-type Tab = "ugovori" | "partnerstvo" | "vauceri" | "zaposleni" | "podaci";
-const TABOVI: Tab[] = ["ugovori", "partnerstvo", "vauceri", "zaposleni", "podaci"];
+type KodNespremnosti = "NIJE_ODOBREN" | "ZABRANA" | "NEPOTPUN" | "NIJE_U_KOLU" | "STATUS_REGISTRA" | "SAMO_DOBRA";
 
 /**
- * Stranica pokrovitelja — upis (donacije čl. 16) koji korisnik vodi.
+ * Strana firme ili gazdinstva koji korisnik vodi — bez kartica i bez objašnjenja (odluka
+ * vlasnika 24.12.2026, br. 16 i 17). `?novi=1` (iz poruke o odobrenju) otvara „Novi vaučer“.
  *
- * 🔴 „Doniraj novac" i „Doniraj robu ili usluge" su dostupni samo iz odobrenog
- * upisa (server ponovo proverava u obe rute). Novčano pokroviteljstvo daje pravno
- * lice, preduzetnik ili nosilac registrovanog gazdinstva (čl. 15, set 4.7.9); lista
- * zabrane zatvara samo nov ugovor o pokroviteljstvu dobrima (čl. 35 st. 5).
+ * 🔴 „Novi vaučer“, novac i partnerstvo su dostupni samo iz odobrenog upisa i samo onome ko je u
+ * Kolu; server ponovo proverava u svakoj ruti.
  */
 export default function UpisProfil({
   upis,
-  naListiZabrane,
   novac,
   dobra,
   partnerstvo,
   prviUgovor,
 }: {
   upis: UpisZaProfil;
-  naListiZabrane: boolean;
   novac: KodNespremnosti | null;
   dobra: KodNespremnosti | null;
   /** Set 5.1.2 — prijava partnerstva (donacije čl. 38 st. 1). */
@@ -80,43 +69,55 @@ export default function UpisProfil({
   prviUgovor: boolean;
 }) {
   const t = useTranslations("postaniPokrovitelj");
+  const tv = useTranslations("vauceri");
+  const router = useRouter();
   const sp = useSearchParams();
-  const pocetni = TABOVI.includes(sp.get("tab") as Tab) ? (sp.get("tab") as Tab) : "ugovori";
-  const [tab, setTab] = useState<Tab>(pocetni);
-  // Van Srbije su otvoreni samo vaučeri: bez partnerstva i novčanog pokroviteljstva.
-  const samoDobra = upis.drzava !== "RS";
-  const tabovi = samoDobra ? TABOVI.filter((x) => x !== "partnerstvo") : TABOVI;
-  const [panel, setPanel] = useState<"novac" | "dobra" | "partnerstvo" | null>(null);
+  const [panel, setPanel] = useState<"novac" | "dobra" | "partnerstvo" | null>(sp.get("novi") && !dobra ? "dobra" : null);
   const [osvezi, setOsvezi] = useState(0);
-  const posle = useCallback(() => { setPanel(null); setTab("ugovori"); setOsvezi((n) => n + 1); }, []);
-  const poslePartnerstva = useCallback(() => { setPanel(null); setTab("partnerstvo"); setOsvezi((n) => n + 1); }, []);
+  const [poruka, setPoruka] = useState<{ tekst: string; ok: boolean } | null>(null);
 
   const STATUS: Record<UpisZaProfil["status"], string> = {
     NA_PROVERI: t("upis_status_na_proveri"),
     ODOBREN: t("upis_status_odobren"),
     ODBIJEN: t("upis_status_odbijen"),
   };
-  const RAZLOG: Record<KodNespremnosti, string> = {
+  const RAZLOG: Record<Exclude<KodNespremnosti, "NIJE_U_KOLU">, string> = {
     NIJE_ODOBREN: t("razlog_nije_odobren"),
     ZABRANA: t("razlog_zabrana"),
     NEPOTPUN: t("razlog_nepotpun"),
-    NIJE_UCESNIK: t("razlog_nije_ucesnik"),
     STATUS_REGISTRA: t("razlog_status_registra"),
     SAMO_DOBRA: t("razlog_samo_dobra"),
   };
-  const NASLOV_TABA: Record<Tab, string> = {
-    ugovori: t("tab_ugovori"),
-    partnerstvo: t("tab_partnerstvo"),
-    vauceri: t("tab_vauceri"),
-    zaposleni: t("tab_zaposleni"),
-    podaci: t("tab_podaci"),
-  };
 
+  function gotovo(tekst: string) {
+    setPanel(null);
+    setPoruka({ tekst, ok: true });
+    setOsvezi((n) => n + 1);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    router.refresh();
+  }
+
+  // Logotip stoji na vrhu i odatle ide na vaučere, mapu i spisak. Kod odobrenog upisa izmena
+  // čeka proveru Fondacije (čl. 18 st. 2), a do odluke važi dosadašnji.
+  async function sacuvajLogotip(url: string | null) {
+    if (!url) return;
+    const r = await fetch(`/api/pokroviteljstvo/upis/${upis.id}`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ logoUrl: url }),
+    }).catch(() => null);
+    const d = await r?.json().catch(() => ({}));
+    if (r?.ok) setPoruka({ tekst: upis.status === "ODOBREN" ? t("podaci_ceka_potvrdu") : t("podaci_sacuvano"), ok: true });
+    else setPoruka({ tekst: d?.error ?? t("forma_greska_slanja"), ok: false });
+    router.refresh();
+  }
+
+  const veza = "min-h-10 font-medium text-kolo-green-700 underline disabled:text-kolo-muted disabled:no-underline";
   return (
     <Stranica>
+      <LogotipPolje url={upis.izmenaLogoUrl ?? upis.logoUrl} onChange={(url) => void sacuvajLogotip(url)} />
       <NaslovStranice
         nazad={{ href: "/postani-pokrovitelj", oznaka: t("naslov") }}
-        slika={<LogotipPokrovitelja url={upis.logoUrl} velicina={64} />}
         naslov={upis.naziv}
         opis={
           <>
@@ -129,55 +130,51 @@ export default function UpisProfil({
           </>
         }
       />
+      {poruka && <Obavestenje vrsta={poruka.ok ? "uspeh" : "greska"}>{poruka.tekst}</Obavestenje>}
       {upis.status === "ODBIJEN" && upis.odbijenoRazlog && (
-        <p className="text-xs text-kolo-danger">{t("odbijena_razlog")} {upis.odbijenoRazlog}</p>
-      )}
-      {naListiZabrane && <p className="text-xs text-kolo-danger">{t("razlog_zabrana")}</p>}
-
-      <div className="flex flex-wrap gap-2">
-        {upis.drzava === "RS" && (
-          <Dugme onClick={() => setPanel(panel === "novac" ? null : "novac")} disabled={!!novac}>
-            {t("doniraj_novac")}
-          </Dugme>
-        )}
-        <Dugme varijanta={upis.drzava === "RS" ? "sekundarno" : "primarno"} onClick={() => setPanel(panel === "dobra" ? null : "dobra")} disabled={!!dobra}>
-          {t("doniraj_dobra")}
-        </Dugme>
-        {upis.drzava === "RS" && (
-          <Dugme varijanta="sekundarno" onClick={() => setPanel(panel === "partnerstvo" ? null : "partnerstvo")} disabled={!!partnerstvo}>
-            {t("partnerstvo_dugme")}
-          </Dugme>
-        )}
-      </div>
-      {(novac || dobra) && (
-        <p className="text-xs text-kolo-muted">
-          {novac && dobra && novac === dobra ? RAZLOG[novac] : [novac && `${t("doniraj_novac")}: ${RAZLOG[novac]}`, dobra && `${t("doniraj_dobra")}: ${RAZLOG[dobra]}`].filter(Boolean).join(" · ")}
-        </p>
+        <p className="text-sm text-kolo-danger">{t("odbijena_razlog")} {upis.odbijenoRazlog}</p>
       )}
 
-      {panel === "novac" && !novac && <NovcanaPrijava upisId={upis.id} onPoslato={posle} />}
-      {panel === "partnerstvo" && !partnerstvo && <PrijavaPartnerstva upisId={upis.id} onPoslato={poslePartnerstva} />}
-      {panel === "dobra" && !dobra && <PrijavaDobra upisId={upis.id} mesto={upis.mapaMesto} adresa={upis.mapaAdresa} drzava={upis.drzava} uPrekidu={upis.statusURegistru === "PRIVREMENI_PREKID"} prviUgovor={prviUgovor} onPoslato={posle} />}
-
-      <nav className="overflow-x-auto">
-        <Segmenti
-          oznaka={upis.naziv}
-          opcije={tabovi.map((x) => ({ vrednost: x, oznaka: <span className="whitespace-nowrap">{NASLOV_TABA[x]}</span> }))}
-          vrednost={tab}
-          onPromena={setTab}
-        />
-      </nav>
-
-      {tab === "ugovori" && <UgovoriUpisa key={osvezi} upisId={upis.id} samoDobra={samoDobra} />}
-      {tab === "partnerstvo" && !samoDobra && <PartnerstvoUpisa key={osvezi} upisId={upis.id} />}
-      {tab === "vauceri" && (
-        <div className="space-y-4">
-          <ProveraVaucera onRealizovano={() => setOsvezi((n) => n + 1)} />
-          <IskorisceniVauceri key={osvezi} upisId={upis.id} />
+      {dobra === "NIJE_U_KOLU" ? (
+        <ZakljucanModul poruka={t("samo_u_kolu")} />
+      ) : (
+        <div className="space-y-2">
+          <Dugme velicina="lg" onClick={() => { setPoruka(null); setPanel(panel === "dobra" ? null : "dobra"); }} disabled={!!dobra}>
+            {t("doniraj_dobra")}
+          </Dugme>
+          {dobra && <p className="text-sm text-kolo-muted">{RAZLOG[dobra]}</p>}
+          {upis.drzava === "RS" && !(novac && partnerstvo) && (
+            <p className="text-sm text-kolo-muted">
+              {t("drugi_nacini")}{" "}
+              <button type="button" className={veza} disabled={!!novac} onClick={() => setPanel(panel === "novac" ? null : "novac")}>{t("drugi_nacini_novac")}</button>
+              {" · "}
+              <button type="button" className={veza} disabled={!!partnerstvo} onClick={() => setPanel(panel === "partnerstvo" ? null : "partnerstvo")}>{t("drugi_nacini_partnerstvo")}</button>
+            </p>
+          )}
         </div>
       )}
-      {tab === "zaposleni" && <ZaposleniUpisa upisId={upis.id} />}
-      {tab === "podaci" && <PodaciUpisa upis={upis} />}
+
+      {panel === "novac" && !novac && <NovcanaPrijava upisId={upis.id} naziv={upis.naziv} onPotpisano={() => gotovo(t("novac_potpisano"))} />}
+      {panel === "partnerstvo" && !partnerstvo && <PrijavaPartnerstva upisId={upis.id} onPoslato={() => gotovo(t("partnerstvo_status_na_pregledu"))} />}
+      {panel === "dobra" && !dobra && (
+        <PrijavaDobra
+          upisId={upis.id}
+          naziv={upis.naziv}
+          predaja={{
+            mesto: upis.mapaMesto ?? "",
+            adresa: upis.mapaAdresa ?? "",
+            tacka: upis.mapaLat != null && upis.mapaLng != null ? { lat: upis.mapaLat, lng: upis.mapaLng } : null,
+          }}
+          drzava={upis.drzava}
+          uPrekidu={upis.statusURegistru === "PRIVREMENI_PREKID"}
+          prviUgovor={prviUgovor}
+          onPotpisano={(ceka) => gotovo(ceka ? tv("potpisano_ceka_fondaciju") : tv("potpisano"))}
+        />
+      )}
+
+      <UgovoriUpisa key={`u${osvezi}`} upisId={upis.id} naziv={upis.naziv} onPotpisano={gotovo} />
+      {upis.drzava === "RS" && <PartnerstvoUpisa key={`p${osvezi}`} upisId={upis.id} />}
+      <PodaciUpisa upis={upis} />
     </Stranica>
   );
 }

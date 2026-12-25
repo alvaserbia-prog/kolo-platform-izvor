@@ -191,7 +191,7 @@ function normalizuj(s: string): string {
 export const IKONA_DOBRO = "poklon" as const;
 export const IKONA_USLUGA = "usluga" as const;
 
-export function ikonaVaucera(opis: string, vrsta: "DOBRO" | "USLUGA"): IkonaVaucera {
+export function ikonaVaucera(opis: string, vrsta: "DOBRO" | "USLUGA" | null): IkonaVaucera {
   const n = normalizuj(opis);
   for (const [ikona, reci] of RECI) {
     // Reč se traži od početka reči u opisu (ispred nje je razmak).

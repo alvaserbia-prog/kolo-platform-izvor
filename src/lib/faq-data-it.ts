@@ -46,9 +46,14 @@ Puoi uscire dal sistema in qualsiasi momento, dalle impostazioni del profilo.`,
         pitanje: `Che cos’è il nickname? Devo rivelare il mio vero nome o inviare la carta d’identità?`,
         odgovor: `Il nickname è il nome che scegli tu e con cui gli altri ti vedono. È meglio che non contenga il tuo vero nome: in un piccolo centro, il nickname, la località e quello che offri possono rivelare chi sei.
 
-All’iscrizione chiediamo solo nickname, email e password. Non chiediamo il JMBG (codice identificativo personale serbo), la carta d’identità né una fotografia, né in quel momento né all’ingresso nel Kolo: che sei una persona reale lo conferma qualcuno che ti conosce.
+All’iscrizione chiediamo solo nickname, località, email e password. Non chiediamo il JMBG (codice identificativo personale serbo), la carta d’identità né una fotografia, né in quel momento né all’ingresso nel Kolo: che sei una persona reale lo conferma qualcuno che ti conosce.
 
-Nome e cognome si chiedono solo per quattro cose: donazione pubblica, cooperativa, domanda di sponsorizzazione e chiamata telefonica. Agli altri vengono mostrati solo se attivi la visualizzazione del nome. Puoi scegliere tu di mostrare nome e numero di telefono alle persone nel Kolo e revocarlo quando vuoi. Senza, perdi soltanto un modo più semplice di mettersi d’accordo. L’indirizzo email non è mai visibile pubblicamente.`,
+Nome e cognome si chiedono solo per quattro cose: donazione pubblica, cooperativa, registrazione di un’impresa o di un’azienda agricola e chiamata telefonica. Agli altri vengono mostrati solo se attivi la visualizzazione del nome. Puoi scegliere tu di mostrare nome e numero di telefono alle persone nel Kolo e revocarlo quando vuoi. Senza, perdi soltanto un modo più semplice di mettersi d’accordo. L’indirizzo email non è mai visibile pubblicamente.`,
+      },
+      {
+        id: 127,
+        pitanje: `Perché all’apertura dell’account si chiede la località?`,
+        odgovor: `In base alla località vedi gli annunci vicino a te e quanto è lontano ciascuno. Si chiede solo la località, non l’indirizzo.`,
       },
       {
         id: 76,
@@ -124,7 +129,7 @@ Chi conferma o introduce qualcuno che non è una persona reale perde quei 1.000 
         pitanje: `Vivo fuori dalla Serbia: posso partecipare?`,
         odgovor: `Sì. KOLO è aperto a tutti i paesi e aggiungiamo le possibilità man mano che arrivano persone da lì. Non si chiede la cittadinanza e non si chiedono documenti. Dove vivi si sa dalla località che indichi nell’account.
 
-Chi vive fuori dalla Serbia apre un account, pubblica annunci, dà e riceve, scrive agli altri ed entra nel Kolo come tutti: lo introduce qualcuno che lo conosce, e questa persona può trovarsi ovunque. Chi vive in Bosnia ed Erzegovina, in Montenegro o in Croazia ottiene anche i POEN per il cibo nostrano, prende buoni e può registrare un’impresa o un’azienda agricola registrata come sponsor che dà beni e servizi.
+Chi vive fuori dalla Serbia apre un account, pubblica annunci, dà e riceve, scrive agli altri ed entra nel Kolo come tutti: lo introduce qualcuno che lo conosce, e questa persona può trovarsi ovunque. Chi vive in Bosnia ed Erzegovina, in Montenegro o in Croazia ottiene anche i POEN per il cibo nostrano, prende buoni e, quando entra nel Kolo, può registrare un’impresa o un’azienda agricola e creare buoni.
 
 Per loro al momento non sono aperti le donazioni, la sponsorizzazione in denaro, gli acquisti collettivi, gli incarichi per la comunità, le cooperative e i programmi di sostegno. Chi vive in un altro paese per ora non partecipa neppure al cibo nostrano, ai buoni e alla sponsorizzazione.
 
@@ -276,16 +281,16 @@ L’importo complessivo annotato, il numero di passi e quanto manca al limite si
   {
     id: "podrzi",
     naslov: "Sostieni KOLO",
-    uvod: "La sponsorizzazione in beni è attiva; la sponsorizzazione in denaro non è ancora iniziata.",
+    uvod: "I buoni di imprese e aziende agricole sono attivi; la sponsorizzazione in denaro non è ancora iniziata.",
     pitanja: [
       {
         id: 24,
         pitanje: `Chi sono gli sponsor e che differenza c’è rispetto a una donazione?`,
-        odgovor: `Gli sponsor sono imprese, imprenditori, associazioni e titolari di aziende agricole registrate, di Serbia, Bosnia ed Erzegovina, Montenegro e Croazia, che sostengono l’attività della Fondazione. Per ora con beni; la sponsorizzazione in denaro non è ancora iniziata.
+        odgovor: `La donazione la fa una persona, in denaro. Lo sponsor è un’impresa, un’associazione o un’azienda agricola registrata, di Serbia, Bosnia ed Erzegovina, Montenegro o Croazia, che dà beni o servizi con i buoni. La sponsorizzazione in denaro non è ancora iniziata.
 
-Lo sponsor non ha un account. I POEN vengono annotati a chi ha registrato lo sponsor e presentato la domanda, e questa persona deve essere nel Kolo. Per ogni dinaro di valore dei beni si annota un POEN; fa eccezione il cibo, per il quale il coefficiente dipende dal modo di produzione. La domanda minima è di 10.000 dinari. Lo sponsor della Bosnia ed Erzegovina indica il prezzo in marchi, quello del Montenegro o della Croazia in euro: 1 KM conta come 60 dinari e 1 euro come 120 dinari.
+Un’impresa o un’azienda agricola la registra qualcuno che è nel Kolo, nella pagina “Imprese e aziende agricole”. Quando la Fondazione approva la registrazione, crea i buoni: scrive che cosa si riceve, quanti sono i buoni e il prezzo del listino. Gli vengono annotati tanti POEN quanto vale il contratto: un dinaro, un POEN. Il valore minimo è di 10.000 dinari e la prima volta al massimo di 50.000. I prezzi in marchi e in euro si calcolano così: 1 KM vale 60 dinari, 1 euro 120 dinari.
 
-Tutti gli sponsor sono mostrati pubblicamente nella pagina “Sponsor”. Imposte e contabilità le gestisce lo sponsor, che dalla piattaforma scarica la conferma di consegna.`,
+Gli sponsor sono mostrati pubblicamente nella pagina “Sponsor”. Imposte e contabilità le gestisce lo sponsor, che dalla piattaforma scarica la conferma di consegna.`,
       },
     ],
   },
@@ -316,10 +321,10 @@ Quando pubblichi il terzo annuncio, tutti e tre arrivano alla Fondazione per la 
       {
         id: 106,
         pitanje: `Ho un’azienda agricola registrata. Posso dare buoni?`,
-        odgovor: `Sì, come sponsor. Il titolare registra l’azienda agricola con il numero del registro e, quando la Fondazione approva la registrazione, propone i beni per i buoni. Vale anche per le aziende agricole della Bosnia ed Erzegovina, del Montenegro e della Croazia.
+        odgovor: `Sì, quando sei nel Kolo. Registri l’azienda agricola con il numero del registro (BPG) e, quando la Fondazione approva la registrazione, crei i buoni. Vale anche per le aziende agricole della Bosnia ed Erzegovina, del Montenegro e della Croazia.
 
 I buoni e i POEN per il cibo nostrano sono due cose separate: puoi fare l’una, l’altra o entrambe.`,
-        link: { href: "/postani-pokrovitelj/upis?vrsta=GAZDINSTVO", label: "Registra l’azienda agricola" },
+        link: { href: "/postani-pokrovitelj/upis?vrsta=GAZDINSTVO", label: "Registra un’impresa o un’azienda agricola" },
       },
       {
         id: 107,
@@ -550,7 +555,7 @@ Puoi avere al massimo tre reclami aperti dello stesso tipo contemporaneamente.`,
 
 Un visitatore senza account vede i numeri complessivi del sistema e gli annunci al Mercato, senza i singoli passaggi.
 
-Un candidato del Kolo vede importi e orari dei passaggi, senza i nickname delle parti e senza lo stato delle annotazioni. Degli altri vede un profilo ridotto: nickname, immagine, località se è mostrata, status, annunci e numero di referenze.
+Un candidato del Kolo vede importi e orari dei passaggi, senza i nickname delle parti e senza lo stato delle annotazioni. Degli altri vede un profilo ridotto: nickname, immagine, località, status, annunci e numero di referenze.
 
 Chi è nel Kolo vede i nickname, tutti i passaggi con i nickname delle parti, lo stato delle annotazioni e i profili.
 

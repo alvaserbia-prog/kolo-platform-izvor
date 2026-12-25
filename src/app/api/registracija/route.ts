@@ -74,14 +74,11 @@ export async function POST(req: NextRequest) {
     if (!punoletstvoIzjavljeno(body.punoletan)) {
       return await greska(PORUKA_PUNOLETSTVO_OBAVEZNO, 400);
     }
-    // Mesto je opciono, ali kad se navede mora biti JEDNO naselje iz šifarnika —
-    // slobodan tekst („Stanišić (Sombor)") se ne poklapa ni sa filterom po mestu
-    // ni sa koordinatama za udaljenost. Upisuje se kanonski naziv.
-    let mesto: string | null = null;
-    if (location) {
-      mesto = razresiMesto(location);
-      if (!mesto) return await greska(PORUKA_MESTO_IZ_SPISKA, 400);
-    }
+    // 🔴 Mesto je obavezno (odluka vlasnika 25.12.2026, Uslovi čl. 9 st. 1) i mora biti JEDNO
+    // naselje iz šifarnika — slobodan tekst („Stanišić (Sombor)") se ne poklapa ni sa filterom
+    // po mestu ni sa koordinatama za udaljenost. Upisuje se kanonski naziv.
+    const mesto = location ? razresiMesto(location) : null;
+    if (!mesto) return await greska(PORUKA_MESTO_IZ_SPISKA, 400);
 
     const emailNorm = normalizujEmail(email);
     const pseudonimClean = pseudonim.trim();

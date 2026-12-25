@@ -10,7 +10,7 @@ export * from "@/lib/identitet-pravila";
  *
  * 🔴 Jedan nalog, jedno ime: ime je samo `UserPodaci.punoIme`. Učešće (gazdinstvo,
  * donacija, zadruga, pokroviteljstvo, spisak za poziv) upisuje ime kroz
- * `upisiIdentitet`; donacija i pokroviteljstvo uz to daju oznaku „ime potvrđeno“.
+ * `upisiIdentitet`; donacija uz to daje oznaku „ime potvrđeno“.
  * Potvrđeno ime menja samo Fondacija (`ispraviIdentitet`), uz nov dokument.
  *
  * 🔴 Ime se nikad ne upisuje u opis transakcije, obaveštenje ni audit log. Briše se

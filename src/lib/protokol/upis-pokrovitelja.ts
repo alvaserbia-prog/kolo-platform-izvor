@@ -5,8 +5,8 @@
  * (prijave iz odobrenog upisa), čl. 26 st. 2 (javni prikaz), čl. 35 st. 5 (lista
  * zabrane uz upis); Politika privatnosti 4.5.
  *
- * Tok: punoletni verifikovani korisnik upisuje pravno lice, preduzetnika ili
- * registrovano gazdinstvo (NA_PROVERI) → Fondacija naziv, MB i zastupnika poredi sa
+ * Tok: korisnik koji je u Kolu upisuje pravno lice, preduzetnika ili
+ * registrovano gazdinstvo (NA_PROVERI) → Fondacija naziv i broj poredi sa
  * registrom i odobrava (ODOBREN, beleži se samo DA je poređenje izvršeno) ili
  * odbija uz obrazloženje → iz odobrenog upisa korisnik podnosi prijave. Izmena
  * naziva, MB i logotipa ide na ponovnu proveru (do odluke važe ranije odobrene
@@ -14,7 +14,7 @@
  *
  * 🔴 Ime i prezime iz upisa NE ide ovde u evidenciju identiteta — tek pri potvrdi
  * prijema donacije (čl. 19 st. 3, čl. 28 st. 4).
- * 🔴 Adresa na mapi: izjava je obavezna i ne povlači se; izlaz je samo brisanje
+ * 🔴 Adresa na mapi je deo upisa, bez posebne izjave (odluka vlasnika 24.12.2026); izlaz je samo brisanje
  * upisa, kad nema neiskorišćenih vaučera. Doprinosi dati do brisanja ostaju na
  * rang-listi; sa nje se pokrovitelj uklanja samo na zahtev korisnika koji je vodio upis.
  *
@@ -26,6 +26,7 @@ import { logAdminAkcija } from "@/lib/audit";
 import { posaljiAdminAlert } from "@/lib/adminAlert";
 import {
   procitajUpis,
+  PORUKA_SAMO_U_KOLU,
   razvrstajIzmenu,
   smeObrisatiUpis,
   javniPrikazUpisa,
@@ -44,16 +45,19 @@ export * from "@/lib/upis-pokrovitelja-pravila";
 
 export class UpisGreska extends Error {
   status: number;
-  constructor(poruka: string, status = 400) {
+  /** Greške obrasca po poljima, kad ih ima. */
+  polja?: Record<string, string>;
+  constructor(poruka: string, status = 400, polja?: Record<string, string>) {
     super(poruka);
     this.status = status;
+    this.polja = polja;
   }
 }
 
 /** Odgovor rute na izuzetak iz ovog modula. */
 export async function odgovorNaGreskuUpisa(e: unknown) {
-  const { greska } = await import("@/lib/greska-api");
-  if (e instanceof UpisGreska) return greska(e.message, e.status);
+  const { greska, greskaPoPoljima } = await import("@/lib/greska-api");
+  if (e instanceof UpisGreska) return e.polja ? greskaPoPoljima(e.message, e.polja, e.status) : greska(e.message, e.status);
   console.error("[upis-pokrovitelja]", e);
   return greska(e instanceof Error ? e.message : "Greška.", 500);
 }
@@ -84,7 +88,7 @@ function jeDvostrukiKljuc(e: unknown): boolean {
   return typeof e === "object" && e !== null && (e as { code?: unknown }).code === "P2002";
 }
 
-export const PORUKA_VEC_UPISAN = "Ovaj pokrovitelj je već upisan u evidenciju. Upis vodi korisnik koji ga je izvršio.";
+export const PORUKA_VEC_UPISAN = "Ovo je već upisano. Ako je firma ili gazdinstvo tvoje, javi se Fondaciji.";
 
 /** Lista zabrane (čl. 35 st. 5) — vezuje se za upis. */
 export async function upisNaListiZabrane(upisId: string): Promise<boolean> {
@@ -92,34 +96,26 @@ export async function upisNaListiZabrane(upisId: string): Promise<boolean> {
   return !!z;
 }
 
-/**
- * Upis (čl. 16–17). `potvrdaTekst` je tekst potvrde o evidentiranju koji je
- * korisniku bio prikazan — ruta ga sklapa na serveru iz istog ključa i on se SNIMA.
- */
+/** Upis (čl. 16) — samo ko je u Kolu; pripadnost se čita iz baze. */
 export async function upisiPokrovitelja(
   userId: string,
   body: Record<string, unknown>,
-  p: { mesto: string | null; logoUrl: string | null; potvrdaTekst: string },
+  p: { mesto: string | null; logoUrl: string | null },
 ) {
   const korisnik = await prisma.user.findUnique({
     where: { id: userId },
     select: { verified: true, deaktiviranAt: true, email: true },
   });
   if (!korisnik || korisnik.deaktiviranAt) throw new UpisGreska("Korisnik nije pronađen.", 404);
-  // 🔴 Potvrda stvarnosti NIJE uslov za upis (set 4.8.0): novčano pokroviteljstvo je
-  // jedan od dva puta kojim nov član postaje potvrđen (dokaz stvarnosti čl. 8 st. 1 t. 3).
-  // Prijavu dobara kandidat Kola podnosi samo kao lice iz registra (čl. 28 st. 1,
-  // set 5.1.2; `upisSpremanZaPrijavu`).
+  if (!korisnik.verified) throw new UpisGreska(PORUKA_SAMO_U_KOLU, 403);
 
   // Adresa elektronske pošte za kontakt (donacije čl. 16 st. 2 t. 2) se ne traži u formi:
-  // uzima se adresa naloga, upisana pri registraciji; kasnije se menja u „Podaci" upisa.
+  // uzima se adresa naloga, upisana pri registraciji; kasnije se menja u „Izmeni podatke".
   if (!korisnik.email) throw new UpisGreska("Nalog nema imejl. Dodaj ga u podešavanjima profila.");
   const r = procitajUpis({ ...body, kontaktEmail: korisnik.email }, p.mesto);
-  if (!r.ok) throw new UpisGreska(r.razlog);
+  if (!r.ok) throw new UpisGreska(r.razlog, 400, r.greske);
   const d = r.podaci;
-  if (!p.mesto) throw new UpisGreska("Izaberi mesto iz spiska.");
   // Logotip nije obavezan (donacije čl. 16 st. 5, odluka vlasnika 24.10.2026): bez njega se prikazuje samo naziv.
-  if (!p.potvrdaTekst.trim()) throw new UpisGreska("Potvrdi da si upoznat sa načinom na koji se doprinos zapisuje.");
   if (await vecUpisan(d)) throw new UpisGreska(PORUKA_VEC_UPISAN, 409);
 
   const sada = new Date();
@@ -131,14 +127,10 @@ export async function upisiPokrovitelja(
         drzava: d.drzava,
         vlasnikUserId: userId,
         naziv: d.naziv,
-        pravniOblik: d.pravniOblik,
-        adresaSedista: d.adresaSedista,
         maticniBroj: d.maticniBroj,
         pib: d.pib,
         bpg: d.bpg,
         imePrezime: d.imePrezime,
-        zastupnikFunkcija: d.zastupnikFunkcija,
-        odnosPremaDavaocu: d.odnosPremaDavaocu,
         kontaktEmail: d.kontaktEmail,
         kontaktTelefon: d.kontaktTelefon,
         logoUrl: p.logoUrl,
@@ -146,10 +138,6 @@ export async function upisiPokrovitelja(
         mapaAdresa: d.mapaAdresa,
         mapaLat: d.mapaLat,
         mapaLng: d.mapaLng,
-        izjavaAdresaAt: sada,
-        izjavaOvlascenjaAt: d.izjavaOvlascenja ? sada : null,
-        potvrdaEvidentiranjaAt: sada,
-        potvrdaEvidentiranjaTekst: p.potvrdaTekst,
       },
       select: { id: true },
     });
@@ -187,7 +175,7 @@ export async function upisVlasnika(id: string, userId: string) {
 }
 
 /**
- * Izmena upisa (čl. 18 st. 2). Kontakt, sedište i mapa važe odmah. Naziv, MB i
+ * Izmena upisa (čl. 18 st. 2). Kontakt i mapa važe odmah. Naziv, MB i
  * logotip: dok upis nije odobren — menjaju se odmah (upis je ionako na proveri;
  * odbijen upis se time ponovo šalje na proveru); kod odobrenog upisa idu na
  * ponovnu proveru, a do odluke važe ranije odobrene vrednosti.
@@ -196,20 +184,19 @@ export async function izmeniUpis(id: string, userId: string, body: Record<string
   const u = await upisVlasnika(id, userId);
   if (u.obrisanAt) throw new UpisGreska("Upis je obrisan.", 409);
   const r = razvrstajIzmenu(body, u, mesto);
-  if (!r.ok) throw new UpisGreska(r.razlog);
+  if (!r.ok) throw new UpisGreska(r.razlog, 400, r.greske);
   const { odmah, naProveru } = r.izmena;
   const sada = new Date();
   if (naProveru.maticniBroj && (await vecUpisan({ drzava: u.drzava, maticniBroj: naProveru.maticniBroj }, u.id)))
     throw new UpisGreska(PORUKA_VEC_UPISAN, 409);
 
   const imaProveru = Object.keys(naProveru).length > 0;
-  const odmahSaIzjavom = odmah.mapaAdresa ? { ...odmah, izjavaAdresaAt: sada } : odmah;
   try {
     if (u.status === "ODOBREN") {
       await prisma.upisPokrovitelja.update({
         where: { id },
         data: {
-          ...odmahSaIzjavom,
+          ...odmah,
           ...(imaProveru
             ? {
                 izmenaNaziv: naProveru.naziv ?? null,
@@ -226,7 +213,7 @@ export async function izmeniUpis(id: string, userId: string, body: Record<string
       await prisma.upisPokrovitelja.update({
         where: { id },
         data: {
-          ...odmahSaIzjavom,
+          ...odmah,
           ...naProveru,
           // Odbijen upis se ispravkom ponovo šalje na proveru (čl. 18 st. 1).
           ...(u.status === "ODBIJEN" ? { status: "NA_PROVERI" as const, odbijenoRazlog: null } : {}),
@@ -243,7 +230,7 @@ export async function izmeniUpis(id: string, userId: string, body: Record<string
  * Brisanje upisa (čl. 18 st. 4) — samo korisnik koji vodi upis, i samo kad
  * pokrovitelj nema ugovor sa neiskorišćenim vaučerima. Prestaju prikaz na mapi i
  * ponuda vaučera; ugovori i registar ostaju. Prijave koje još nisu potpisane se
- * povlače, a ovlašćenja zaposlenih prestaju. Doprinosi ostaju na rang-listi, osim
+ * povlače. Doprinosi ostaju na rang-listi, osim
  * kad korisnik zatraži i uklanjanje sa nje (`ukloniSaRangListe`).
  */
 export async function obrisiUpis(id: string, userId: string, ukloniSaRangListe: boolean) {
@@ -283,10 +270,6 @@ export async function obrisiUpis(id: string, userId: string, ukloniSaRangListe: 
       where: { upisId: id, status: "CEKA_POTPIS" },
       data: { status: "ODBIJENA", odbijenoRazlog: "Upis pokrovitelja je obrisan." },
     });
-    await tx.davalacZaposleni.updateMany({
-      where: { upisId: id, opozvanAt: null },
-      data: { opozvanAt: sada, opozvanRazlog: "BRISANJE_UPISA" },
-    });
   });
 }
 
@@ -297,6 +280,33 @@ export async function ukloniUpisSaRangListe(id: string, userId: string) {
   await prisma.upisPokrovitelja.updateMany({
     where: { id, uklonjenSaRangListeAt: null },
     data: { uklonjenSaRangListeAt: new Date() },
+  });
+}
+
+/**
+ * Brisanje upisa na zahtev firme, preduzetnika ili nosioca gazdinstva čiji je upis izvršen bez
+ * njihovog znanja (čl. 18 st. 5, odluka vlasnika 24.12.2026, br. 10). Ugovori sa vaučerima koji
+ * važe se raskidaju po čl. 35 st. 2–4 (otpis onome ko je upis vodio, firma ne ide na listu
+ * zabrane), pa se upis briše, a pokrovitelj skida i sa spiska. Korisnik koji ga je vodio dobija
+ * obaveštenje sa razlogom (za raskid zasebno, sa iznosom otpisa — pravilo 3).
+ */
+export async function obrisiUpisNaZahtevFirme(id: string, adminId: string, razlogUnos: unknown) {
+  const razlog = typeof razlogUnos === "string" ? razlogUnos.trim() : "";
+  if (razlog.length < 10) throw new UpisGreska("Upiši obrazloženje; ide korisniku i u dnevnik izmena.");
+  const u = await prisma.upisPokrovitelja.findUnique({ where: { id }, select: { vlasnikUserId: true, naziv: true, obrisanAt: true } });
+  if (!u) throw new UpisGreska("Upis nije pronađen.", 404);
+  if (u.obrisanAt) throw new UpisGreska("Upis je već obrisan.", 409);
+  const { raskiniUgovoreObrisanogUpisa } = await import("./pokroviteljstvo-dobrima");
+  const raskinuto = await raskiniUgovoreObrisanogUpisa(id, adminId, razlog);
+  await obrisiUpis(id, u.vlasnikUserId, true);
+  await logAdminAkcija(adminId, "UPIS_POKROVITELJA_OBRISAN", id, `na zahtev firme; raskinuto ugovora ${raskinuto}; razlog: ${razlog}`);
+  await obavesti(u.vlasnikUserId, {
+    tip: "upis_pokrovitelja",
+    kljuc: "notifikacije.upis_pokrovitelja_obrisan",
+    parametri: { naziv: u.naziv, razlog },
+    naslov: "Upis je obrisan",
+    tekst: `Fondacija je obrisala upis „${u.naziv}“. Razlog: ${razlog}`,
+    link: "/postani-pokrovitelj",
   });
 }
 
@@ -375,7 +385,7 @@ export async function listaUpisaZaAdmina() {
 
 /**
  * Odobrenje upisa (čl. 18 st. 1). 🔴 Za pravno lice i preduzetnika obavezna je
- * izričita potvrda da su naziv, MB i zastupnik upoređeni sa registrom privrednih
+ * izričita potvrda da su naziv i broj upoređeni sa registrom privrednih
  * subjekata; beleži se samo DA je poređenje izvršeno. Gazdinstvo se ne poredi sa
  * APR-om (Fondacija može zatražiti potvrdu o upisu u registar kad za to postoji razlog).
  */
@@ -389,7 +399,7 @@ export async function odobriUpis(
   if (u.obrisanAt) throw new UpisGreska("Upis je obrisan.", 409);
   const firma = u.vrsta === "FIRMA";
   if (firma && !potvrde.aprUporedjeno)
-    throw new UpisGreska("Pre odobrenja potvrdi da se naziv, matični broj i zastupnik poklapaju sa registrom.");
+    throw new UpisGreska("Pre odobrenja potvrdi da se naziv i broj poklapaju sa registrom.");
   // Čl. 18 st. 1 (set 5.2.6): uz poređenje Fondacija beleži i status u registru.
   const statusURegistru: StatusURegistru | null = firma && jeStatusURegistru(potvrde.statusURegistru) ? potvrde.statusURegistru : null;
   if (firma && !statusURegistru) throw new UpisGreska("Izaberi status pokrovitelja u registru (APR).");
@@ -409,9 +419,10 @@ export async function odobriUpis(
     tip: "upis_pokrovitelja",
     kljuc: "notifikacije.upis_pokrovitelja_odobren",
     parametri: { naziv: u.naziv },
-    naslov: "Upis pokrovitelja je odobren",
-    tekst: `Fondacija je odobrila upis „${u.naziv}". Sada možeš da podneseš prijavu pokroviteljstva.`,
-    link: `/postani-pokrovitelj/${id}`,
+    naslov: "Upis je odobren",
+    tekst: `Upis „${u.naziv}“ je odobren. Sada možeš da napraviš vaučere.`,
+    // Poruka vodi pravo na „Novi vaučer“ (odluka vlasnika 24.12.2026, br. 12).
+    link: `/postani-pokrovitelj/${id}?novi=1`,
   });
 }
 
@@ -467,7 +478,7 @@ export async function odbijUpis(id: string, adminId: string, razlog: string) {
     tip: "upis_pokrovitelja",
     kljuc: "notifikacije.upis_pokrovitelja_odbijen",
     parametri: { naziv: u.naziv, razlog: r0 },
-    naslov: "Upis pokrovitelja je odbijen",
+    naslov: "Upis je odbijen",
     tekst: `Upis „${u.naziv}" je odbijen. Razlog: ${r0}`,
     link: `/postani-pokrovitelj/${id}`,
   });
@@ -544,10 +555,10 @@ export type TackaPokroviteljaSaVaucerima = TackaPokrovitelja & {
 export async function pokroviteljiZaMapu(): Promise<TackaPokroviteljaSaVaucerima[]> {
   const sada = new Date();
   const upisi = await prisma.upisPokrovitelja.findMany({
-    where: { status: "ODOBREN", obrisanAt: null, mapaLat: { not: null }, mapaLng: { not: null }, izjavaAdresaAt: { not: null } },
+    where: { status: "ODOBREN", obrisanAt: null, mapaLat: { not: null }, mapaLng: { not: null } },
     select: {
       id: true, vrsta: true, status: true, obrisanAt: true, naziv: true, logoUrl: true,
-      mapaMesto: true, mapaAdresa: true, mapaLat: true, mapaLng: true, izjavaAdresaAt: true,
+      mapaMesto: true, mapaAdresa: true, mapaLat: true, mapaLng: true,
     },
   });
   const ids = upisi.map((u) => u.id);

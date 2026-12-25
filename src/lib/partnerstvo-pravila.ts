@@ -24,7 +24,7 @@
  */
 
 import { FONDACIJA } from "@/lib/donacija-ugovor";
-import { ODNOS_U_UGOVORU, type OdnosPremaDavaocu, type IshodProvere } from "@/lib/pokroviteljstvo-dobrima-pravila";
+import type { IshodProvere } from "@/lib/pokroviteljstvo-dobrima-pravila";
 
 export type { IshodProvere };
 
@@ -79,7 +79,7 @@ const dveDecimale = (n: number) => Math.abs(Math.round(n * 100) - n * 100) < 1e-
 /**
  * Čita prijavu partnerstva: opis usluge, odnosno ustupanja, jedinica mere, predviđeni obim,
  * rok izvršenja, cena po jedinici iz cenovnika, da li partner obrađuje podatke korisnika i
- * izjava podnosioca. Fotografiju cenovnika proverava ruta (`proveriDokaze`).
+ * izjava podnosioca data samim podnošenjem (bez kvačice, odluka vlasnika 24.12.2026). Fotografiju cenovnika proverava ruta (`proveriDokaze`).
  */
 export function procitajPrijavuPartnerstva(
   b: Record<string, unknown>,
@@ -106,12 +106,6 @@ export function procitajPrijavuPartnerstva(
   const danas = new Date(sada);
   danas.setHours(0, 0, 0, 0);
   if (rok.getTime() < danas.getTime()) return { ok: false, razlog: "Rok izvršenja ne može biti u prošlosti." };
-
-  if (!daJe(b.izjavaPodnosioca))
-    return {
-      ok: false,
-      razlog: "Potrebna je izjava da si ovlašćen da u ime partnera podneseš prijavu i da prihvataš uslove ugovora o partnerstvu.",
-    };
 
   return {
     ok: true,
@@ -165,13 +159,13 @@ export function smePrijavitiIzvrsenje(p: {
 /**
  * Lice povezano sa partnerom (čl. 40 st. 2): ko vodi upis tog partnera (i raniji, obrisan
  * upis istog MB, odnosno BPG), ko je podneo prijavu partnerstva ili pokroviteljstva tog
- * partnera, i zaposleni koga je partner odredio.
+ * partnera.
  */
 export function jePovezanoLice(
   userId: string,
-  p: { vlasniciUpisa: string[]; podnosioci: string[]; zaposleni: string[] },
+  p: { vlasniciUpisa: string[]; podnosioci: string[] },
 ): boolean {
-  return p.vlasniciUpisa.includes(userId) || p.podnosioci.includes(userId) || p.zaposleni.includes(userId);
+  return p.vlasniciUpisa.includes(userId) || p.podnosioci.includes(userId);
 }
 
 /**
@@ -246,11 +240,8 @@ export function generisiUgovorPartnerstvaTekst(p: {
   naziv: string;
   pib: string | null;
   maticniBroj: string | null;
-  adresaSedista: string | null;
   bpg: string | null;
   zastupnikImePrezime: string;
-  zastupnikFunkcija: string;
-  odnosPremaDavaocu: OdnosPremaDavaocu;
   kontaktEmail: string;
   kontaktTelefon: string;
   opis: string;
@@ -265,19 +256,14 @@ export function generisiUgovorPartnerstvaTekst(p: {
   const rsd = (n: number) => n.toLocaleString("sr-RS", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   const broj = (n: number) => n.toLocaleString("sr-RS", { maximumFractionDigits: 2 });
   const gazdinstvo = p.vrstaDavaoca === "GAZDINSTVO";
-  const odnos = ODNOS_U_UGOVORU[p.odnosPremaDavaocu];
-  const podnosilac = p.odnosPremaDavaocu === "ZASTUPNIK"
-    ? `${p.zastupnikImePrezime}, ${odnos} (${p.zastupnikFunkcija})`
-    : `${p.zastupnikImePrezime}, ${odnos}`;
   return [
     "UGOVOR O PARTNERSTVU",
     "",
     `Zaključen dana ${p.datum.toLocaleDateString("sr-RS")} između:`,
-    gazdinstvo
-      ? `1) ${p.zastupnikImePrezime}, nosilac registrovanog poljoprivrednog gazdinstva „${p.naziv}", ` +
-        `broj gazdinstva ${p.bpg ?? ""} (u daljem tekstu: Partner), i`
-      : `1) ${p.naziv}, sa sedištem na adresi ${p.adresaSedista ?? ""}, matični broj ${p.maticniBroj ?? ""}, PIB ${p.pib ?? ""}, ` +
-        `koga zastupa ${podnosilac} (u daljem tekstu: Partner), i`,
+    (gazdinstvo
+      ? `1) registrovano poljoprivredno gazdinstvo „${p.naziv}", broj gazdinstva ${p.bpg ?? ""}, koje zastupa `
+      : `1) ${p.naziv}, matični broj ${p.maticniBroj ?? ""}, PIB ${p.pib ?? ""}, koga zastupa `) +
+      `${p.zastupnikImePrezime} (u daljem tekstu: Partner), i`,
     `2) ${FONDACIJA} (u daljem tekstu: Fondacija).`,
     "",
     `Kontakt Partnera: adresa elektronske pošte ${p.kontaktEmail}, telefon ${p.kontaktTelefon}.`,
@@ -297,8 +283,6 @@ export function generisiUgovorPartnerstvaTekst(p: {
     "Član 7. Poreske obaveze koje proizlaze iz ovog partnerstva snosi Partner u skladu sa propisima. Fondacija ne pruža poreski savet.",
     "Član 8. Ugovor se zaključuje elektronskim putem na platformi KOLO. Podnosilac ga prihvata podnošenjem prijave, a Fondacija prihvatanjem prijave; ugovor je zaključen trenutkom prihvatanja. Platforma beleži vreme zaključenja i kontrolni broj teksta.",
     "",
-    gazdinstvo
-      ? `Podnošenjem prijave ${p.zastupnikImePrezime} je potvrdio da je nosilac navedenog gazdinstva i da prihvata uslove ugovora.`
-      : `Podnošenjem prijave ${p.zastupnikImePrezime} je potvrdio svoje ovlašćenje da u ime Partnera zaključi ovaj ugovor i da prihvata uslove ugovora.`,
+    `Podnošenjem prijave ${p.zastupnikImePrezime} je potvrdio da ovaj ugovor zaključuje u ime Partnera i da prihvata uslove ugovora.`,
   ].join("\n");
 }

@@ -210,11 +210,11 @@ export default function SistemKlijent({
           podnaslov: pk.firmi > 0 && t("firme_vauceri", { n: pk.firmiSaVaucerima }),
           panel: <PanelFirme firme={firme} />,
           veza:
-            pk.firmi === 0 && verified ? (
-              <Veza href="/postani-pokrovitelj/upis?vrsta=FIRMA">{tf("upisi_firmu")}</Veza>
-            ) : (
-              <Veza href="/firme">{t("veza_firme")}</Veza>
-            ),
+              pk.firmi === 0 && verified ? (
+                <Veza href="/postani-pokrovitelj/upis">{tf("upisi_firmu")}</Veza>
+              ) : (
+                <Veza href="/firme">{t("veza_firme")}</Veza>
+              ),
         },
         {
           id: "vauceri", label: t("kartica_vauceri"), broj: pk.vauceraPreuzeto,

@@ -60,7 +60,8 @@ type Ugovor = {
   potvrdaEvidentiranjaAt: string | null;
   /** Upis pokrovitelja odobren uz poređenje sa registrom (donacije čl. 18 st. 1). */
   upisOdobren: boolean;
-  vrsta: "DOBRO" | "USLUGA";
+  /** Roba ili usluga, samo kod prijava do 25.12.2026. */
+  vrsta: "DOBRO" | "USLUGA" | null;
   opis: string;
   brojVaucera: number;
   cenaPoJedinici: number;
@@ -223,7 +224,6 @@ export default function PokroviteljstvoDobraTab({ onDone }: { onDone?: () => voi
         <div className={klaseKartice({ padding: "nema" })}><PraznoStanje naslov={t("dobra_nema")} /></div>
       )}
       {ugovori.map((u) => {
-        const imaCenovnik = u.dokazi.some((d) => d.vrsta === "CENOVNIK");
         const slobodnih = u.vauceri.filter((v) => v.status === "SLOBODAN").length;
         return (
           <div key={u.id} className={`${klaseKartice({ padding: "sm" })} space-y-2`}>
@@ -235,7 +235,7 @@ export default function PokroviteljstvoDobraTab({ onDone }: { onDone?: () => voi
                       {u.naziv} <span className="text-kolo-muted font-normal">· {t("dobra_gazdinstvo")} · {u.drzava === "RS" ? "BPG" : `${NAZIV_DRZAVE[u.drzava]} · ${t("dobra_broj_iz_registra")}`} {u.bpg}</span>
                     </p>
                     <p className="text-xs text-kolo-muted">
-                      {t("dobra_nosilac")}: {u.zastupnikImePrezime}
+                      {t("dobra_podnosilac")}: {u.zastupnikImePrezime}
                       {" · "}{t.rich("pokr_prijave_podneo", { pseudonim: u.podnosilacPseudonim, ime: (c) => <Pseudonim>{c}</Pseudonim> })}
                     </p>
                   </>
@@ -245,9 +245,9 @@ export default function PokroviteljstvoDobraTab({ onDone }: { onDone?: () => voi
                       {u.naziv} <span className="text-kolo-muted font-normal">· {u.drzava === "RS" ? `PIB ${u.pib} · ${t("pokr_prijave_mb")} ${u.maticniBroj}` : `${NAZIV_DRZAVE[u.drzava]} · ${oznakaBrojaFirme(u.drzava, u.maticniBroj)} ${u.maticniBroj}`}</span>
                     </p>
                     <p className="text-xs text-kolo-muted">
-                      {t("pokr_prijave_sediste")}: {u.adresaSedista} · {t("dobra_podnosilac")}: {u.zastupnikImePrezime}
+                      {u.adresaSedista && `${t("pokr_prijave_sediste")}: ${u.adresaSedista} · `}{t("dobra_podnosilac")}: {u.zastupnikImePrezime}
                       {u.odnosPremaDavaocu ? `, ${ODNOS[u.odnosPremaDavaocu]}` : ""}
-                      {u.odnosPremaDavaocu === "ZASTUPNIK" || !u.odnosPremaDavaocu ? ` (${u.zastupnikFunkcija})` : ""}
+                      {u.zastupnikFunkcija && (u.odnosPremaDavaocu === "ZASTUPNIK" || !u.odnosPremaDavaocu) ? ` (${u.zastupnikFunkcija})` : ""}
                       {" · "}{t.rich("pokr_prijave_podneo", { pseudonim: u.podnosilacPseudonim, ime: (c) => <Pseudonim>{c}</Pseudonim> })}
                     </p>
                   </>
@@ -263,7 +263,7 @@ export default function PokroviteljstvoDobraTab({ onDone }: { onDone?: () => voi
                   {u.potvrdaEvidentiranjaAt ? t("dobra_potvrda_evidentiranja_data") : ""}
                 </p>
                 <p className="text-sm text-kolo-text mt-1">
-                  {u.vrsta === "DOBRO" ? t("dobra_vrsta_dobro") : t("dobra_vrsta_usluga")}: {u.opis}
+                  {u.vrsta && `${u.vrsta === "DOBRO" ? t("dobra_vrsta_dobro") : t("dobra_vrsta_usluga")}: `}{u.opis}
                 </p>
                 {u.hranaOdgovori && u.hranaKategorija && (
                   <div className="text-sm text-kolo-muted space-y-1">
@@ -302,7 +302,7 @@ export default function PokroviteljstvoDobraTab({ onDone }: { onDone?: () => voi
               )}
             </div>
 
-            {/* Dokaz cene — samo administratorski tim (ruta pod /api/admin/). */}
+            {/* Fotografija cenovnika, samo kod prijava do 25.12.2026 (ruta pod /api/admin/). */}
             <div className="flex flex-wrap gap-2">
               {u.dokazi.map((d) => (
                 <a
@@ -328,13 +328,13 @@ export default function PokroviteljstvoDobraTab({ onDone }: { onDone?: () => voi
                   {u.valuta && u.cenaUValuti != null && ` ${t("dobra_cena_valuta", { cena: broj(u.cenaUValuti), valuta: VALUTA_DAVAOCA[u.drzava].oznaka, odnos: u.odnosPremaDinaru ?? 0 })}`}
                 </p>
                 {/* Podatke o davaocu Fondacija je uporedila sa registrom pri odobrenju
-                    upisa (čl. 18 st. 1) — ovde se proverava samo cenovnik. */}
+                    upisa (čl. 18 st. 1). */}
                 <p className="text-xs text-kolo-muted">{u.upisOdobren ? t("dobra_upis_odobren") : t("dobra_upis_nije_odobren")}</p>
                 {u.hranaOdgovori && <p className="text-xs text-kolo-muted">{t("dobra_hrana_proveri")}</p>}
                 {u.podnosilacPotpisaoAt && <p className="text-xs text-kolo-muted">{t("dobra_potpisao_podnosilac")}</p>}
                 <div className="flex gap-2">
                   <button
-                    disabled={!u.upisOdobren || !imaCenovnik || radi === u.id}
+                    disabled={!u.upisOdobren || radi === u.id}
                     onClick={() => radnja(u.id, `/api/admin/pokroviteljstvo/dobra/${u.id}/prihvati`)}
                     className={klaseDugmeta({ varijanta: "primarno", velicina: "sm" })}
                   >

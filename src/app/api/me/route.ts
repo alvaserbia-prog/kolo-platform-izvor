@@ -105,6 +105,8 @@ export async function GET() {
     dnevniBrojevi,
     nadzorBroj,
     politikaPotrebno: pristanak.potrebno,
+    // Zatečen nalog bez mesta upisuje ga preko ekrana u `AppShell`-u (odluka vlasnika 25.12.2026).
+    mestoPotrebno: !!user && !user.location?.trim(),
     // Prva prijava naloga koji vodič još nije video vodi na `/dobrodosli`
     // (obrazac prijave to čita; vidi `LoginForm`).
     vodicPotreban: user?.vodicVidjenAt == null,

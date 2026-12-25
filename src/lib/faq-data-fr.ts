@@ -46,9 +46,14 @@ Tu peux quitter le système à tout moment, depuis les réglages de ton profil.`
         pitanje: `Qu’est-ce qu’un pseudo, dois-je révéler mon vrai nom ou envoyer ma carte d’identité ?`,
         odgovor: `Le pseudo est le nom que tu choisis et sous lequel les autres te voient. Il vaut mieux qu’il ne contienne pas ton vrai nom : dans une petite localité, le pseudo, le lieu et ce que tu proposes peuvent révéler qui tu es.
 
-À l’inscription, nous demandons seulement un pseudo, un e-mail et un mot de passe. Nous ne demandons ni numéro d’identité, ni carte d’identité, ni photo, ni à ce moment-là ni à l’entrée dans le Kolo : c’est une personne qui te connaît qui confirme que tu es réel.
+À l’inscription, nous demandons seulement un pseudo, une localité, un e-mail et un mot de passe. Nous ne demandons ni numéro d’identité, ni carte d’identité, ni photo, ni à ce moment-là ni à l’entrée dans le Kolo : c’est une personne qui te connaît qui confirme que tu es réel.
 
-Le prénom et le nom ne sont demandés que pour quatre choses : un don public, une coopérative, une demande de mécénat et un appel téléphonique. Les autres ne les voient que si tu actives l’affichage du nom. Tu peux montrer toi-même ton nom et ton numéro de téléphone aux gens du Kolo, et revenir dessus quand tu veux. Sans eux, tu perds seulement un peu de facilité pour te mettre d’accord. Ton adresse e-mail n’est jamais visible publiquement.`,
+Le prénom et le nom ne sont demandés que pour quatre choses : un don public, une coopérative, l’inscription d’une entreprise ou d’une exploitation et un appel téléphonique. Les autres ne les voient que si tu actives l’affichage du nom. Tu peux montrer toi-même ton nom et ton numéro de téléphone aux gens du Kolo, et revenir dessus quand tu veux. Sans eux, tu perds seulement un peu de facilité pour te mettre d’accord. Ton adresse e-mail n’est jamais visible publiquement.`,
+      },
+      {
+        id: 127,
+        pitanje: `Pourquoi demande-t-on la localité à l’ouverture du compte ?`,
+        odgovor: `La localité te permet de voir les annonces près de chez toi et la distance qui te sépare de chacun. On ne demande que la localité, pas l’adresse.`,
       },
       {
         id: 76,
@@ -124,7 +129,7 @@ Celui qui confirme ou fait entrer quelqu’un qui n’est pas une personne réel
         pitanje: `Je vis hors de Serbie, puis-je participer ?`,
         odgovor: `Oui. KOLO est ouvert à tous les pays, et nous ajoutons des possibilités à mesure que des gens en arrivent. On ne te demande ni ta nationalité ni aucun document. L’endroit où tu vis est connu par la localité que tu indiques dans ton compte.
 
-Celui qui vit hors de Serbie ouvre un compte, publie des annonces, donne et reçoit, écrit aux autres et entre dans le Kolo comme tout le monde : quelqu’un qui le connaît le fait entrer, et cette personne peut être n’importe où. Celui qui vit en Bosnie-Herzégovine, au Monténégro ou en Croatie reçoit aussi des POEN pour les aliments maison, prend des bons, et peut inscrire une entreprise ou une exploitation agricole enregistrée comme mécène donnant des biens et des services.
+Celui qui vit hors de Serbie ouvre un compte, publie des annonces, donne et reçoit, écrit aux autres et entre dans le Kolo comme tout le monde : quelqu’un qui le connaît le fait entrer, et cette personne peut être n’importe où. Celui qui vit en Bosnie-Herzégovine, au Monténégro ou en Croatie reçoit aussi des POEN pour les aliments maison, prend des bons et, une fois entré dans le Kolo, peut inscrire une entreprise ou une exploitation et créer des bons.
 
 Les dons, le mécénat en argent, les achats groupés, les tâches pour la communauté, les coopératives et les programmes de soutien ne leur sont pas encore ouverts. Celui qui vit dans un autre pays ne participe pas non plus, pour l’instant, aux aliments maison, aux bons et au mécénat.
 
@@ -276,16 +281,16 @@ Le montant total inscrit, le nombre d’étapes et ce qu’il reste jusqu’au p
   {
     id: "podrzi",
     naslov: "Soutenir KOLO",
-    uvod: "Le mécénat en biens fonctionne ; le mécénat en argent n’a pas encore commencé.",
+    uvod: "Les bons des entreprises et des exploitations fonctionnent ; le mécénat en argent n’a pas encore commencé.",
     pitanja: [
       {
         id: 24,
         pitanje: `Que sont les mécènes et quelle est la différence avec un don ?`,
-        odgovor: `Les mécènes sont des entreprises, des entrepreneurs, des associations et des titulaires d’exploitations agricoles enregistrées, de Serbie, de Bosnie-Herzégovine, du Monténégro et de Croatie, qui soutiennent le travail de la Fondation. Pour l’instant en biens ; le mécénat en argent n’a pas encore commencé.
+        odgovor: `Un don est fait par une personne, en argent. Un mécène est une entreprise, une association ou une exploitation agricole enregistrée, de Serbie, de Bosnie-Herzégovine, du Monténégro ou de Croatie, qui donne des biens ou des services par des bons. Le mécénat en argent n’a pas encore commencé.
 
-Un mécène n’a pas de compte. Les POEN sont inscrits au nom de la personne qui a inscrit le mécène et déposé la demande, et elle doit être dans le Kolo. Un POEN est inscrit pour chaque dinar de la valeur des biens ; les aliments font exception, leur coefficient dépend du mode de production. La demande minimale est de 10 000 dinars. Un mécène de Bosnie-Herzégovine indique le prix en marks, et un mécène du Monténégro ou de Croatie en euros : 1 KM compte pour 60 dinars, et 1 euro pour 120 dinars.
+Une entreprise ou une exploitation est inscrite par une personne du Kolo, sur la page « Entreprises et exploitations ». Quand la Fondation approuve l’inscription, cette personne crée des bons : elle écrit ce que l’on reçoit, le nombre de bons et le prix du tarif. On lui inscrit autant de POEN que vaut le contrat : un dinar, un POEN. La valeur minimale est de 10 000 dinars et, la première fois, de 50 000 au maximum. Les prix en marks et en euros se calculent ainsi : 1 KM fait 60 dinars, 1 euro fait 120 dinars.
 
-Tous les mécènes sont présentés publiquement sur la page « Mécènes ». Le mécène gère lui-même ses impôts et sa comptabilité, et télécharge l’attestation de remise sur la plateforme.`,
+Les mécènes sont présentés publiquement sur la page « Mécènes ». Le mécène gère lui-même ses impôts et sa comptabilité, et télécharge l’attestation de remise sur la plateforme.`,
       },
     ],
   },
@@ -316,10 +321,10 @@ Quand tu publies la troisième annonce, les trois sont envoyées à la Fondation
       {
         id: 106,
         pitanje: `J’ai une exploitation agricole enregistrée. Puis-je donner des bons ?`,
-        odgovor: `Oui, comme mécène. Le titulaire inscrit l’exploitation avec son numéro de registre et, quand la Fondation approuve l’inscription, il déclare les biens à proposer en bons. Cela vaut aussi pour les exploitations de Bosnie-Herzégovine, du Monténégro et de Croatie.
+        odgovor: `Oui, quand tu es dans le Kolo. Tu inscris l’exploitation avec son numéro de registre (BPG) et, quand la Fondation approuve l’inscription, tu crées des bons. Cela vaut aussi pour les exploitations de Bosnie-Herzégovine, du Monténégro et de Croatie.
 
 Les bons et les POEN pour les aliments maison sont deux choses distinctes : tu peux faire l’une, l’autre ou les deux.`,
-        link: { href: "/postani-pokrovitelj/upis?vrsta=GAZDINSTVO", label: "Inscrire l’exploitation" },
+        link: { href: "/postani-pokrovitelj/upis?vrsta=GAZDINSTVO", label: "Inscrire une entreprise ou une exploitation" },
       },
       {
         id: 107,
@@ -550,7 +555,7 @@ Tu peux avoir au maximum trois réclamations du même type ouvertes en même tem
 
 Un visiteur sans compte voit les chiffres globaux du système et les annonces du Marché, sans les transferts individuels.
 
-Un candidat au Kolo voit les montants et l’heure des transferts, sans les pseudos des parties ni les soldes. Il voit le profil des autres en version réduite : le pseudo, la photo, la localité si elle est affichée, le statut, les annonces et le nombre de recommandations.
+Un candidat au Kolo voit les montants et l’heure des transferts, sans les pseudos des parties ni les soldes. Il voit le profil des autres en version réduite : le pseudo, la photo, la localité, le statut, les annonces et le nombre de recommandations.
 
 Celui qui est dans le Kolo voit les pseudos, tous les transferts avec les pseudos des parties, les soldes et les profils.
 

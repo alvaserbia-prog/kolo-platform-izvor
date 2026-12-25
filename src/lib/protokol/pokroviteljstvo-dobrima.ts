@@ -8,12 +8,11 @@
  * Čista pravila žive u `@/lib/pokroviteljstvo-dobrima-pravila` i odavde se
  * re-eksportuju, pa server ima jedan ulaz.
  *
- * Tok: prijava (NA_PREGLEDU) → Fondacija proverava da je fotografija cenovnika
- * priložena i da podaci o davaocu odgovaraju APR-u, cenu NE upoređuje (CEKA_POTPIS,
- * ugovor se generiše i SNIMA) → podnosilac potpisuje na platformi jednokratnim
- * kodom sa mejla (POTPISAN: kontrolni broj teksta, vaučeri izdati, POEN
- * evidentiran podnosiocu, primerak ugovora davaocu) → korisnici uzimaju vaučere
- * slobodno, ko prvi zatraži (PONIŠTENJE POEN-a u korist Protokola pri uzimanju)
+ * Tok: prijava iz odobrenog upisa (CEKA_POTPIS, ugovor se generiše i SNIMA) → podnosilac
+ * potpisuje na platformi jednim dugmetom (NA_PREGLEDU: vreme potpisa, kontrolni broj teksta) →
+ * Fondacija prihvata (POTPISAN: vaučeri izdati, POEN zabeležen podnosiocu, primerak ugovora
+ * davaocu) → korisnici uzimaju vaučere slobodno, ko prvi zatraži (PONIŠTENJE POEN-a u korist
+ * Protokola pri uzimanju)
  * → davalac potvrđuje realizaciju (vaučer je iskorišćen, POEN se ne pomera) →
  * istek (vaučer prestaje, poništenje se ne ispravlja) → po prigovoru raskid
  * ugovora: neiskorišćeni vaučeri prestaju, imaocima se poništenje ispravlja,
@@ -24,7 +23,7 @@
  * ovaj modul `Pokrovitelj` samo čita, nikad ne piše i ne pravi.
  * 🔴 Uz potpis se NE beleže IP adresa ni podaci o uređaju (Politika čl. 8 st. 3).
  */
-import { createHash, randomBytes, randomInt, timingSafeEqual } from "crypto";
+import { createHash, randomBytes } from "crypto";
 import { prisma } from "@/lib/prisma";
 import type { Prisma } from "@/generated/prisma/client";
 import { TransactionType, Prisma as PrismaVrednosti } from "@/generated/prisma/client";
@@ -36,7 +35,6 @@ import { obavesti } from "@/lib/notifikacije";
 import { logAdminAkcija } from "@/lib/audit";
 import { posaljiAdminAlert } from "@/lib/adminAlert";
 import { proveriZbir, snimiZbir } from "./zbir-zapisa";
-import { gdePseudonim } from "@/lib/pseudonim";
 import { bazniUrl, emailLayout, esc, posaljiEmailRaw } from "@/lib/email";
 import { prevedi } from "@/lib/prevod-servera";
 import {
@@ -51,22 +49,12 @@ import {
   smeNoviUgovor,
   smeUzetiVaucer,
   kljucDavaoca,
-  kodSmeDaSeProveri,
-  ocistiKodPotpisa,
-  potvrdePotpisaOk,
-  type VrstaDokaza,
   stanjeZaDavaoca,
   normalizujKod,
-  ovlascenjeZaVaucer,
-  smeBitiZaposleni,
-  type OvlascenjeZaVaucer,
   type PredmetPrijaveDobra,
   type StanjeZaDavaoca,
-  POTPIS_KOD_CIFARA,
-  POTPIS_KOD_TRAJANJE_MIN,
-  POTPIS_KOD_RAZMAK_SEKUNDI,
   ROK_VAZENJA_MESECI,
-  FUNKCIJA_NOSIOCA_GAZDINSTVA,
+  NACRT_ZAMENJEN,
   rangListaDobara,
   stanjeEvidencijeDobra,
   obimPoStatusu,
@@ -74,8 +62,7 @@ import {
   PORUKA_STATUS_ZATVARA,
 } from "@/lib/pokroviteljstvo-dobrima-pravila";
 import { VALUTA_DAVAOCA, drzavaDavaoca, type DrzavaDavaoca } from "@/lib/drzava-davaoca-pravila";
-import type { VrstaHrane, Kategorija } from "@/lib/hrana-pravila";
-import { upisSpremanZaPrijavu, funkcijaZaUgovor, naRangListi } from "@/lib/upis-pokrovitelja-pravila";
+import { upisSpremanZaPrijavu, naRangListi } from "@/lib/upis-pokrovitelja-pravila";
 import { rezervisanoZaNabavku } from "./nabavka";
 
 export * from "@/lib/pokroviteljstvo-dobrima-pravila";
@@ -84,9 +71,12 @@ const PROTOKOL_WALLET_ID = "banka-singleton";
 
 export class VaucerGreska extends Error {
   status: number;
-  constructor(poruka: string, status = 400) {
+  /** Greške obrasca po poljima, kad ih ima. */
+  polja?: Record<string, string>;
+  constructor(poruka: string, status = 400, polja?: Record<string, string>) {
     super(poruka);
     this.status = status;
+    this.polja = polja;
   }
 }
 
@@ -109,23 +99,9 @@ export function prikazKoda(kod: string): string {
   return kod.length === 10 ? `${kod.slice(0, 5)}-${kod.slice(5)}` : kod;
 }
 
-/**
- * Heš jednokratnog koda za potpis (čl. 32 st. 1). Kod se NIKAD ne čuva u
- * čistom obliku; heš je vezan za ugovor, pa isti kod ne važi za drugi ugovor.
- */
-export function hesKodaPotpisa(ugovorId: string, kod: string): string {
-  return createHash("sha256").update(`${ugovorId}:${kod}`).digest("hex");
-}
-
 /** Kontrolni broj teksta ugovora (čl. 32 st. 1): SHA-256 snimljenog teksta. */
 export function kontrolniBrojTeksta(tekst: string): string {
   return createHash("sha256").update(tekst, "utf8").digest("hex");
-}
-
-function istiHes(a: string, b: string): boolean {
-  const ba = Buffer.from(a, "hex");
-  const bb = Buffer.from(b, "hex");
-  return ba.length === bb.length && timingSafeEqual(ba, bb);
 }
 
 /**
@@ -198,13 +174,6 @@ async function aktivnaZabrana(upisId: string, drzava: DrzavaDavaoca, kljuc: { ma
 
 // ─── Prijava (čl. 28) ───────────────────────────────────────────────────────
 
-export type DokazUlaz = {
-  vrsta: VrstaDokaza;
-  nazivFajla: string;
-  contentType: string;
-  sadrzaj: Buffer;
-};
-
 /**
  * Čl. 29 st. 3 (set 5.4.5) — da li je sledeći ugovor iz ovog upisa prvi. Raskinut ugovor se ne
  * računa: naredni se zaključuje po st. 4, a on traži iskorišćene vaučere prethodnog ugovora.
@@ -215,26 +184,21 @@ export async function jePrviUgovor(upisId: string): Promise<boolean> {
 
 /**
  * Podnošenje prijave (čl. 28) — iz ODOBRENOG upisa pokrovitelja (čl. 18 st. 3) koji
- * vodi podnosilac. Podaci o davaocu, odnos, kontakt, izjava o ovlašćenju i potvrda o
- * evidentiranju (trenutak i snimljen tekst) prenose se iz upisa kao SNIMAK — ugovor
- * se generiše iz njih i posle se ne menja.
+ * vodi podnosilac, i samo za onoga ko je u Kolu. Podaci o davaocu i kontakt prenose se iz
+ * upisa kao SNIMAK — ugovor se generiše iz njih i posle se ne menja. Prijava čeka potpis;
+ * nacrt koji podnosilac nije potpisao zamenjuje se novom prijavom.
  */
 export async function podnesiPrijavu(
   userId: string,
   upisId: string,
   podaci: PredmetPrijaveDobra,
   mesto: string,
-  dokazi: DokazUlaz[],
 ) {
   const korisnik = await prisma.user.findUnique({
     where: { id: userId },
     select: { verified: true, deaktiviranAt: true },
   });
   if (!korisnik || korisnik.deaktiviranAt) throw new VaucerGreska("Korisnik nije pronađen.", 404);
-  // 🔴 Pripadnost Kolu se proverava uz upis (čl. 28 st. 1, set 5.1.2): korisnik koji nije u
-  // Kolu podnosi prijavu samo kao zakonski zastupnik, preduzetnik ili nosilac gazdinstva iz
-  // odobrenog upisa (`upisSpremanZaPrijavu`, `ucesnik`).
-
   // 🔴 Upis je uslov prijave (čl. 18 st. 3, čl. 28 st. 1).
   const upis = upisId ? await prisma.upisPokrovitelja.findUnique({ where: { id: upisId } }) : null;
   if (!upis) throw new VaucerGreska("Prijava se podnosi iz upisa pokrovitelja.", 400);
@@ -242,7 +206,9 @@ export async function podnesiPrijavu(
   const kljuc = kljucDavaoca({ vrstaDavaoca: upis.vrsta, maticniBroj: upis.maticniBroj, bpg: upis.bpg });
   const [uToku, prethodni, zabrana] = await Promise.all([
     prisma.ugovorDobra.count({
-      where: { upisId: upis.id, status: { in: ["NA_PREGLEDU", "CEKA_POTPIS"] } },
+      // Nacrt koji podnosilac nije potpisao ne zatvara novu prijavu: „Izmeni“ ga zamenjuje. Ugovor
+      // koji je Fondacija prihvatila pre potpisa (zatečeni tok) ga zatvara.
+      where: { upisId: upis.id, OR: [{ status: "NA_PREGLEDU" }, { status: "CEKA_POTPIS", pregledanoAt: { not: null } }] },
     }),
     prisma.ugovorDobra.findFirst({
       where: { upisId: upis.id, status: "POTPISAN" },
@@ -261,7 +227,7 @@ export async function podnesiPrijavu(
   // Čl. 29 st. 6 (set 5.2.6): davalac u prekidu delatnosti — samo najmanji broj vaučera do 10.000.
   // Čl. 29 st. 3 (set 5.4.5): najviše 50.000 dinara važi samo za prvi ugovor.
   const obim = obimPoStatusu(upis.statusURegistru, podaci.brojVaucera, podaci.cenaPoJedinici, !prethodni);
-  if (!obim.ok) throw new VaucerGreska(obim.razlog, 409);
+  if (!obim.ok) throw new VaucerGreska(obim.razlog, 409, { cenaPoJedinici: obim.razlog });
 
   // Jedan nalog, jedno ime (Pravilnik čl. 31 st. 3).
   const imePrezime = upis.imePrezime!;
@@ -283,10 +249,14 @@ export async function podnesiPrijavu(
   });
   if (!kvota.ok) throw new VaucerGreska(kvota.razlog, 409);
 
-  if (!upis.odnosPremaDavaocu || !upis.kontaktEmail || !upis.kontaktTelefon)
-    throw new VaucerGreska("Upis nema odnos prema davaocu ili kontakt davaoca. Dopuni upis.", 409);
+  if (!upis.kontaktEmail || !upis.kontaktTelefon) throw new VaucerGreska("Upis nema kontakt. Dopuni ga.", 409);
   const sada = new Date();
-  const ugovor = await prisma.ugovorDobra.create({
+  const [, ugovor] = await prisma.$transaction([
+    prisma.ugovorDobra.updateMany({
+      where: { upisId: upis.id, status: "CEKA_POTPIS", pregledanoAt: null },
+      data: { status: "ODBIJEN", odbijenoRazlog: NACRT_ZAMENJEN, potpisKodHash: null, potpisKodIstice: null },
+    }),
+    prisma.ugovorDobra.create({
     data: {
       podnosilacId: userId,
       upisId: upis.id,
@@ -294,14 +264,10 @@ export async function podnesiPrijavu(
       naziv: upis.naziv,
       pib: upis.vrsta === "FIRMA" ? upis.pib : null,
       maticniBroj: upis.vrsta === "FIRMA" ? upis.maticniBroj : null,
-      adresaSedista: upis.vrsta === "FIRMA" ? upis.adresaSedista : null,
       bpg: upis.vrsta === "GAZDINSTVO" ? upis.bpg : null,
       zastupnikImePrezime: imePrezime,
-      zastupnikFunkcija: upis.vrsta === "GAZDINSTVO" ? FUNKCIJA_NOSIOCA_GAZDINSTVA : funkcijaZaUgovor(upis),
-      odnosPremaDavaocu: upis.odnosPremaDavaocu,
       kontaktEmail: upis.kontaktEmail,
       kontaktTelefon: upis.kontaktTelefon,
-      vrsta: podaci.vrsta,
       opis: podaci.opis,
       brojVaucera: podaci.brojVaucera,
       cenaPoJedinici: podaci.cenaPoJedinici,
@@ -317,14 +283,6 @@ export async function podnesiPrijavu(
         ? (podaci.tackePredaje as unknown as Prisma.InputJsonValue)
         : undefined,
       logoUrl: upis.logoUrl,
-      izjavaPropisiAt: sada,
-      // Set 5.0.5 — hrana: odgovori davaoca (snimak), kategorija i koeficijent koje sistem
-      // izvodi iz odgovora (čl. 22 st. 4–8), i izjava o tačnosti podataka (čl. 28 st. 3).
-      // 🔴 Davalac ih ne bira i ne vidi; Fondacija ih utvrđuje prihvatanjem prijave (čl. 22 st. 5).
-      hranaOdgovori: podaci.hrana ? (podaci.hrana.odgovori as unknown as Prisma.InputJsonValue) : undefined,
-      hranaKategorija: podaci.hrana?.kategorija ?? null,
-      hranaKoeficijent: podaci.hrana?.koeficijent ?? null,
-      izjavaPoreklaAt: podaci.hrana ? sada : null,
       // Set 5.0.5 (čl. 31 st. 1) — ugovor se generiše pri podnošenju i podnosilac ga odmah
       // potpisuje; zaključen je kad ga Fondacija potpiše prihvatanjem prijave.
       status: "CEKA_POTPIS",
@@ -334,13 +292,9 @@ export async function podnesiPrijavu(
         naziv: upis.naziv,
         pib: upis.vrsta === "FIRMA" ? upis.pib : null,
         maticniBroj: upis.vrsta === "FIRMA" ? upis.maticniBroj : null,
-        adresaSedista: upis.vrsta === "FIRMA" ? upis.adresaSedista : null,
         zastupnikImePrezime: imePrezime,
-        zastupnikFunkcija: upis.vrsta === "GAZDINSTVO" ? FUNKCIJA_NOSIOCA_GAZDINSTVA : funkcijaZaUgovor(upis),
-        odnosPremaDavaocu: upis.odnosPremaDavaocu!,
-        kontaktEmail: upis.kontaktEmail!,
-        kontaktTelefon: upis.kontaktTelefon!,
-        vrsta: podaci.vrsta,
+        kontaktEmail: upis.kontaktEmail,
+        kontaktTelefon: upis.kontaktTelefon,
         opis: podaci.opis,
         brojVaucera: podaci.brojVaucera,
         cenaPoJedinici: podaci.cenaPoJedinici,
@@ -352,24 +306,11 @@ export async function podnesiPrijavu(
         dodatnaMestaPredaje: podaci.dodatnaMestaPredaje.map((m) => m.mesto),
         dodatneAdresePredaje: podaci.dodatnaMestaPredaje.map((m) => m.adresa),
         datum: sada,
-        hrana: podaci.hrana ? { vrsta: podaci.hrana.odgovori.vrsta, kategorija: podaci.hrana.kategorija } : null,
       }),
-      // Snimak izjava iz upisa (čl. 17).
-      izjavaOvlascenjeAt: upis.izjavaOvlascenjaAt,
-      potvrdaEvidentiranjaAt: upis.potvrdaEvidentiranjaAt,
-      potvrdaEvidentiranjaTekst: upis.potvrdaEvidentiranjaTekst,
-      dokazi: {
-        create: dokazi.map((d) => ({
-          vrsta: d.vrsta,
-          nazivFajla: d.nazivFajla.slice(0, 200),
-          contentType: d.contentType,
-          velicina: d.sadrzaj.length,
-          sadrzaj: new Uint8Array(d.sadrzaj),
-        })),
-      },
     },
-    select: { id: true },
-  });
+    select: { id: true, ugovorTekst: true },
+    }),
+  ]);
 
   // Admin dobija obaveštenje tek kad podnosilac potpiše (potpisiUgovorDobra).
   return ugovor;
@@ -378,11 +319,10 @@ export async function podnesiPrijavu(
 // ─── Pregled Fondacije (čl. 29 st. 2) ───────────────────────────────────────
 
 /**
- * Prihvatanje prijave (čl. 29 st. 2, čl. 32; set 5.0.5). Fondacija proverava da je
- * fotografija cenovnika priložena i, za hranu, da odgovori odgovaraju opisu proizvodnje;
- * cenu ne procenjuje. Prijavu je podnosilac već potpisao, pa se prihvatanjem ugovor
- * zaključuje: izdaju se vaučeri i Protokol evidentira POEN (čl. 33).
- * Zatečene prijave bez potpisa podnosioca idu starim tokom: generiše se ugovor i čeka potpis.
+ * Prihvatanje prijave (čl. 32; set 5.0.5). Fondacija cenu ne procenjuje. Prijavu je podnosilac
+ * već potpisao, pa se prihvatanjem ugovor zaključuje: izdaju se vaučeri i Protokol beleži POEN
+ * (čl. 33). Zatečene prijave bez potpisa podnosioca idu starim tokom: generiše se ugovor i čeka
+ * potpis.
  */
 export async function prihvatiPrijavu(
   id: string,
@@ -392,7 +332,6 @@ export async function prihvatiPrijavu(
   const u = await prisma.ugovorDobra.findUnique({
     where: { id },
     include: {
-      _count: { select: { dokazi: { where: { vrsta: "CENOVNIK" } } } },
       upis: { select: { status: true, obrisanAt: true, aprProveraAt: true, statusURegistru: true } },
     },
   });
@@ -405,10 +344,9 @@ export async function prihvatiPrijavu(
     throw new VaucerGreska(`${PORUKA_STATUS_ZATVARA} Odbij prijavu uz obrazloženje.`, 409);
   const obim = obimPoStatusu(u.upis.statusURegistru, u.brojVaucera, Number(u.cenaPoJedinici), await jePrviUgovor(u.upisId!));
   if (!obim.ok) throw new VaucerGreska(`${obim.razlog} Odbij prijavu uz obrazloženje.`, 409);
-  if (u._count.dokazi === 0) throw new VaucerGreska("Uz prijavu nije priložena fotografija cenovnika.", 409);
   if (u.status !== "NA_PREGLEDU") throw new VaucerGreska("Prijava je već obrađena.", 409);
-  if (!u.odnosPremaDavaocu || !u.kontaktEmail || !u.kontaktTelefon)
-    throw new VaucerGreska("Prijava nema odnos podnosioca prema davaocu ili kontakt davaoca. Odbij je uz obrazloženje.", 409);
+  if (!u.kontaktEmail || !u.kontaktTelefon)
+    throw new VaucerGreska("Prijava nema kontakt davaoca. Odbij je uz obrazloženje.", 409);
   if (ishodUpisa(await potvrdjenoIme(u.podnosilacId), u.zastupnikImePrezime) === "RAZLIKUJE_SE")
     throw new VaucerGreska(PORUKA_DRUGO_IME, 409);
 
@@ -433,13 +371,9 @@ export async function prihvatiPrijavu(
     naziv: u.naziv,
     pib: u.pib,
     maticniBroj: u.maticniBroj,
-    adresaSedista: u.adresaSedista,
     zastupnikImePrezime: u.zastupnikImePrezime,
-    zastupnikFunkcija: gazdinstvo ? FUNKCIJA_NOSIOCA_GAZDINSTVA : u.zastupnikFunkcija,
-    odnosPremaDavaocu: u.odnosPremaDavaocu,
     kontaktEmail: u.kontaktEmail,
     kontaktTelefon: u.kontaktTelefon,
-    vrsta: u.vrsta,
     opis: u.opis,
     brojVaucera: u.brojVaucera,
     cenaPoJedinici: Number(u.cenaPoJedinici),
@@ -491,124 +425,39 @@ export async function odbijPrijavuDobra(id: string, adminId: string, razlog: str
   });
 }
 
-// ─── Potpis jednokratnim kodom (čl. 32 st. 1) ───────────────────────────────
+// ─── Potpis (čl. 32 st. 1) ──────────────────────────────────────────────────
 
 /**
- * Šalje jednokratni šestocifreni kod na adresu elektronske pošte podnosioca.
- * U bazi ostaje samo heš koda, rok (15 minuta) i brojač pokušaja (nula).
- * Novi kod poništava prethodni.
- */
-export async function posaljiKodZaPotpis(id: string, userId: string) {
-  const u = await prisma.ugovorDobra.findUnique({
-    where: { id },
-    select: {
-      podnosilacId: true, status: true, ugovorTekst: true, potpisKodPoslatAt: true, opis: true,
-      podnosilac: { select: { email: true, jezik: true, pseudonim: true } },
-    },
-  });
-  if (!u) throw new VaucerGreska("Ugovor nije pronađen.", 404);
-  if (u.podnosilacId !== userId) throw new VaucerGreska("Nije tvoj ugovor.", 403);
-  if (u.status !== "CEKA_POTPIS" || !u.ugovorTekst) throw new VaucerGreska("Ugovor nije u stanju čekanja potpisa.", 409);
-  if (!u.podnosilac.email) throw new VaucerGreska("Nalog nema imejl na koji bi kod stigao.", 409);
-  const sada = new Date();
-  if (u.potpisKodPoslatAt && sada.getTime() - u.potpisKodPoslatAt.getTime() < POTPIS_KOD_RAZMAK_SEKUNDI * 1000)
-    throw new VaucerGreska("Kod je upravo poslat. Novi kod možeš zatražiti za minut.", 429);
-
-  const kod = String(randomInt(0, 10 ** POTPIS_KOD_CIFARA)).padStart(POTPIS_KOD_CIFARA, "0");
-  const r = await prisma.ugovorDobra.updateMany({
-    where: { id, status: "CEKA_POTPIS" },
-    data: {
-      potpisKodHash: hesKodaPotpisa(id, kod),
-      potpisKodIstice: new Date(sada.getTime() + POTPIS_KOD_TRAJANJE_MIN * 60 * 1000),
-      potpisKodPokusaja: 0,
-      potpisKodPoslatAt: sada,
-    },
-  });
-  if (r.count === 0) throw new VaucerGreska("Ugovor nije u stanju čekanja potpisa.", 409);
-
-  const jezik = u.podnosilac.jezik ?? "sr";
-  const poslato = await posaljiEmailRaw(
-    u.podnosilac.email,
-    prevedi(jezik, "vauceri.mejl_kod_naslov"),
-    emailLayout({
-      naslov: prevedi(jezik, "vauceri.mejl_kod_naslov"),
-      pozdrav: u.podnosilac.pseudonim,
-      telo: [
-        prevedi(jezik, "vauceri.mejl_kod_telo", { opis: esc(u.opis) }),
-        `<strong style="font-size:22px;letter-spacing:4px;">${kod}</strong>`,
-        prevedi(jezik, "vauceri.mejl_kod_rok", { minuta: POTPIS_KOD_TRAJANJE_MIN }),
-      ],
-      jezik,
-    }),
-    "potpis-ugovora-dobra",
-  );
-  if (!poslato) throw new VaucerGreska("Kod nije poslat. Pokušaj ponovo za minut.", 502);
-  return { istice: new Date(sada.getTime() + POTPIS_KOD_TRAJANJE_MIN * 60 * 1000).toISOString() };
-}
-
-/**
- * Potpis ugovora (čl. 32 st. 1): tri potvrde (pročitao, ovlašćen, saglasan sa
- * zaključenjem potvrdom na platformi) i tačan jednokratni kod.
+ * Potpis ugovora (čl. 32 st. 1; odluka vlasnika 24.12.2026, br. 8): jedno dugme, sa sopstvenog
+ * naloga, bez koda sa mejla i bez kvačica. Beleže se vreme potpisa i kontrolni broj snimljenog
+ * teksta, i izjava o propisima koju ugovor nosi (čl. 28 st. 3). Zatečen nacrt se potpisuje isto.
  *
- * U jednoj transakciji: ugovor prelazi u POTPISAN, beleže se vreme zaključenja i
- * kontrolni broj snimljenog teksta, briše se heš koda, izdaju se vaučeri (SLOBODAN,
- * odmah dostupni — nabavke čl. 32) i snimaju koeficijent i broj POEN-a; doprinos se
- * beleži, a evidentira ga noćni obračun narednog obračunskog perioda (set 5.1.2). Primerak
- * ugovora ide davaocu (kontakt mejl) i podnosiocu.
- *
- * 🔴 Koeficijent je 1,00, osim hrane, kad je koeficijent hrane iz odgovora (donacije čl. 22
- * st. 2 i 4, `koeficijentZaUgovor`); novčani kumulativ pokrovitelja se ne čita i na njega ne
- * utiče. Ništa se ne upisuje u kumulativ ni u `PokroviteljDoprinos`.
+ * 🔴 Potpis ne izdaje vaučere: ugovor je zaključen tek kad ga prihvati Fondacija, osim
+ * zatečenih koje je prihvatila pre potpisa (`pregledanoAt`).
  * 🔴 Ne beleže se IP adresa ni podaci o uređaju.
  */
-export async function potpisiUgovorDobra(
-  id: string,
-  userId: string,
-  unos: { kod: unknown; procitao: unknown; ovlascen: unknown; saglasan: unknown },
-  requestOrigin?: string,
-) {
-  if (!potvrdePotpisaOk(unos))
-    throw new VaucerGreska("Pre potpisa potvrdi da si ugovor pročitao, da si ovlašćen da ga zaključiš i da si saglasan sa zaključenjem na platformi.");
-  const kod = ocistiKodPotpisa(unos.kod);
-  if (!kod) throw new VaucerGreska("Upiši šestocifreni kod sa mejla.");
-
+export async function potpisiUgovorDobra(id: string, userId: string, requestOrigin?: string) {
   const u = await prisma.ugovorDobra.findUnique({ where: { id } });
   if (!u) throw new VaucerGreska("Ugovor nije pronađen.", 404);
   if (u.podnosilacId !== userId) throw new VaucerGreska("Nije tvoj ugovor.", 403);
   if (u.status !== "CEKA_POTPIS" || !u.ugovorTekst) throw new VaucerGreska("Ugovor nije u stanju čekanja potpisa.", 409);
-
-  const sada = new Date();
-  const smeKod = kodSmeDaSeProveri({ hash: u.potpisKodHash, istice: u.potpisKodIstice, pokusaja: u.potpisKodPokusaja }, sada);
-  if (!smeKod.ok) throw new VaucerGreska(smeKod.razlog, 409);
-  if (!istiHes(hesKodaPotpisa(id, kod), u.potpisKodHash!)) {
-    // Pokušaj se broji atomarno — dva istovremena pogrešna unosa troše dva pokušaja.
-    await prisma.ugovorDobra.updateMany({
-      where: { id, status: "CEKA_POTPIS" },
-      data: { potpisKodPokusaja: { increment: 1 } },
-    });
-    throw new VaucerGreska("Kod nije tačan.", 400);
-  }
-
   if (ishodUpisa(await potvrdjenoIme(userId), u.zastupnikImePrezime) === "RAZLIKUJE_SE")
     throw new VaucerGreska(PORUKA_DRUGO_IME, 409);
 
-  // Set 5.0.5 (donacije čl. 31–32): podnosilac potpisuje ugovor pri podnošenju prijave,
-  // a ugovor je zaključen kad ga Fondacija potpiše prihvatanjem prijave. Zatečeni ugovori
-  // koje je Fondacija prihvatila pre potpisa podnosioca (`pregledanoAt`) zaključuju se
-  // ovim potpisom, kao do sada.
+  const sada = new Date();
   if (!u.pregledanoAt) {
     const r = await prisma.ugovorDobra.updateMany({
-      where: { id, status: "CEKA_POTPIS", potpisKodHash: u.potpisKodHash },
+      where: { id, status: "CEKA_POTPIS" },
       data: {
         status: "NA_PREGLEDU", podnosilacPotpisaoAt: sada, kontrolniBroj: kontrolniBrojTeksta(u.ugovorTekst),
-        potpisKodHash: null, potpisKodIstice: null,
+        izjavaPropisiAt: u.izjavaPropisiAt ?? sada, potpisKodHash: null, potpisKodIstice: null,
       },
     });
     if (r.count === 0) throw new VaucerGreska("Ugovor je već potpisan.", 409);
     void posaljiAdminAlert("Nova prijava pokroviteljstva dobrima (potpisana)", `Davalac: ${u.naziv}`, { mejl: "sazetak" });
     return { cekaFondaciju: true as const };
   }
-  return realizujUgovorDobra(id, userId, sada, "CEKA_POTPIS", { potpisKodHash: u.potpisKodHash }, requestOrigin);
+  return realizujUgovorDobra(id, userId, sada, "CEKA_POTPIS", {}, requestOrigin);
 }
 
 /**
@@ -637,13 +486,10 @@ async function realizujUgovorDobra(
   if (ishodUpisa(await potvrdjenoIme(userId), u.zastupnikImePrezime) === "RAZLIKUJE_SE")
     throw new VaucerGreska(PORUKA_DRUGO_IME, 409);
 
-  // Koeficijent evidencije pokroviteljstva je 1,00 (čl. 22 i 33 st. 2, set 5.0.0, izmena 28.10.2026) —
-  // ne čita se novčani kumulativ — osim za hranu, gde se čita iz tabele po poreklu
-  // (čl. 22 st. 4, set 5.0.2) i ulazi i u broj POEN-a po vaučeru (nabavke čl. 31 st. 1).
-  // Snima se uz ugovor, jer otpis po raskidu ide po koeficijentu sa kojim je ugovor
-  // evidentiran (čl. 35 st. 2).
-  // Set 5.0.5 — koeficijent hrane je izveden iz odgovora pri podnošenju (`hranaKoeficijent`),
-  // a Fondacija ga je utvrdila prihvatanjem prijave (čl. 22 st. 5).
+  // Koeficijent evidencije pokroviteljstva dobrima je 1,00, i za hranu (čl. 22 st. 2, čl. 33
+  // st. 2, odluka vlasnika 24.12.2026). Prijava o hrani podneta ranije nosi snimljen
+  // `hranaKoeficijent` i zaključuje se sa njim (čl. 33 st. 5). Snima se uz ugovor, jer otpis po
+  // raskidu ide po koeficijentu sa kojim je ugovor evidentiran (čl. 35 st. 2).
   const jeHrana = u.hranaKoeficijent != null;
   const koeficijent = koeficijentZaUgovor(jeHrana ? Number(u.hranaKoeficijent) : null);
   const vrednost = Number(u.vrednostRsd);
@@ -974,9 +820,8 @@ export async function proveriKodZaDavaoca(korisnikId: string, kodUnos: string): 
         },
       })
     : null;
-  // Kod tuđeg davaoca — ili korisnika koji ne vodi upis niti je njegov aktivan
-  // zaposleni — ponaša se kao nepoznat.
-  if (!v || !(await ovlascenjeKorisnika(korisnikId, v.ugovor)))
+  // Kod tuđeg davaoca ponaša se kao nepoznat.
+  if (!v || !smePotvrditiVaucer(korisnikId, v.ugovor))
     return { stanje: "NEPOZNAT", opis: null, vaziDo: null, pseudonim: null };
   return {
     stanje: stanjeZaDavaoca({ status: v.status, vaziDo: v.ugovor.vaziDo, sada: new Date() }),
@@ -1004,15 +849,14 @@ export async function potvrdiRealizaciju(korisnikId: string, kodUnos: string) {
       ugovor: { select: { ...UGOVOR_ZA_OVLASCENJE, id: true, opis: true, naziv: true, vaziDo: true } },
     },
   });
-  if (!v || !(await ovlascenjeKorisnika(korisnikId, v.ugovor)))
+  if (!v || !smePotvrditiVaucer(korisnikId, v.ugovor))
     throw new VaucerGreska("Nepoznat kod.", 404);
   const stanje = stanjeZaDavaoca({ status: v.status, vaziDo: v.ugovor.vaziDo, sada: new Date() });
   if (stanje !== "VAZI" || !v.imalacId) throw new VaucerGreska("Vaučer se ne može realizovati.", 409);
-  // Niko ne potvrđuje sopstveni vaučer (zaposleni koji je i sam imalac).
+  // Niko ne potvrđuje sopstveni vaučer.
   if (v.imalacId === korisnikId) throw new VaucerGreska("Sopstveni vaučer ne možeš potvrditi.", 403);
   const opis = v.ugovor.opis;
 
-  // Ko je potvrdio — podnosilac ili zaposleni davaoca (za njegovu potvrdu odgovara davalac).
   const r = await prisma.vaucer.updateMany({
     where: { id: v.id, status: "DODELJEN" },
     data: { status: "ISKORISCEN", iskoriscenAt: new Date(), potvrdioId: korisnikId },
@@ -1066,193 +910,16 @@ export async function iskorisceniVauceriUpisa(upisId: string) {
   }));
 }
 
-// ─── Zaposleni davaoca (donacije čl. 32 st. 3, nabavke čl. 34 st. 1) ───────
-
 /**
- * Da li korisnik sme da proveri i potvrdi vaučer ugovora: korisnik koji vodi upis
- * pokrovitelja (ili je ugovor podneo), odnosno AKTIVAN zaposleni određen za taj upis
- * (neopozvano ovlašćenje, verifikovan punoletan aktivan nalog u trenutku provere).
- * Niko drugi. Zaposleni se od seta 4.7.8 vezuju za upis (čl. 18), ne za nalog.
+ * 🔴 Vaučer proverava i potvrđuje SAMO korisnik koji vodi upis davaoca (donacije čl. 32,
+ * nabavke čl. 34 st. 1; odluka vlasnika 24.12.2026, br. 14: potvrđivanje u ime firme je
+ * ukinuto). Zatečen ugovor bez upisa potvrđuje podnosilac prijave.
  */
-export async function ovlascenjeKorisnika(
+export function smePotvrditiVaucer(
   korisnikId: string,
-  ugovor: { podnosilacId: string; upisId: string | null; upis?: { vlasnikUserId: string } | null },
-): Promise<OvlascenjeZaVaucer> {
-  const vodi = ugovor.upis?.vlasnikUserId ?? ugovor.podnosilacId;
-  if (korisnikId === ugovor.podnosilacId || korisnikId === vodi)
-    return ovlascenjeZaVaucer({ korisnikId, podnosilacId: korisnikId, aktivanZaposleni: false });
-  if (!ugovor.upisId) return null;
-  const z = await prisma.davalacZaposleni.findFirst({
-    where: { upisId: ugovor.upisId, zaposleniUserId: korisnikId, opozvanAt: null, upis: { obrisanAt: null } },
-    select: { zaposleni: { select: { id: true, status: true, deaktiviranAt: true, verified: true } } },
-  });
-  const aktivanZaposleni = !!z && smeBitiZaposleni(z.zaposleni, vodi).ok;
-  return ovlascenjeZaVaucer({ korisnikId, podnosilacId: vodi, aktivanZaposleni });
-}
-
-/** Upis koji vodi korisnik, živ (nije obrisan) — inače 403/409. */
-async function upisKojiVodi(userId: string, upisId: string) {
-  const u = upisId
-    ? await prisma.upisPokrovitelja.findUnique({
-        where: { id: upisId },
-        select: { id: true, vlasnikUserId: true, obrisanAt: true, naziv: true },
-      })
-    : null;
-  if (!u || u.vlasnikUserId !== userId) throw new VaucerGreska("Zaposlene određuje korisnik koji vodi upis pokrovitelja.", 403);
-  if (u.obrisanAt) throw new VaucerGreska("Upis pokrovitelja je obrisan.", 409);
-  return u;
-}
-
-/**
- * Korisnik koji vodi upis određuje korisnika (po pseudonimu) koji u ime pokrovitelja
- * potvrđuje vaučere. 🔴 Određuje SAMO korisnik koji vodi upis — zaposleni ne može
- * odrediti drugog zaposlenog. 🔴 Zaposleni mora biti verifikovan korisnik (donacije
- * čl. 32 st. 3).
- */
-export async function odrediZaposlenog(davalacUserId: string, upisId: string, pseudonimUnos: string) {
-  const pseudonim = typeof pseudonimUnos === "string" ? pseudonimUnos.trim() : "";
-  if (!pseudonim) throw new VaucerGreska("Upiši nadimak korisnika.");
-  const upis = await upisKojiVodi(davalacUserId, upisId);
-
-  const nalog = await prisma.user.findFirst({
-    where: gdePseudonim(pseudonim),
-    select: { id: true, pseudonim: true, status: true, deaktiviranAt: true, verified: true },
-  });
-  if (!nalog) throw new VaucerGreska("Korisnik sa tim nadimkom nije pronađen.", 404);
-  const provera = smeBitiZaposleni(nalog, davalacUserId);
-  if (!provera.ok) throw new VaucerGreska(provera.razlog);
-
-  const postoji = await prisma.davalacZaposleni.findFirst({
-    where: { upisId: upis.id, zaposleniUserId: nalog.id, opozvanAt: null },
-    select: { id: true },
-  });
-  if (postoji) throw new VaucerGreska("Taj korisnik je već određen.", 409);
-
-  let red: { id: string; dodatAt: Date };
-  try {
-    red = await prisma.davalacZaposleni.create({
-      data: { upisId: upis.id, davalacUserId, zaposleniUserId: nalog.id },
-      select: { id: true, dodatAt: true },
-    });
-  } catch {
-    // Delimičan jedinstveni indeks (aktivan par po upisu) — istovremen dvostruki zahtev.
-    throw new VaucerGreska("Taj korisnik je već određen.", 409);
-  }
-
-  try {
-    await obavesti(nalog.id, {
-      tip: "vaucer",
-      kljuc: "notifikacije.vaucer_zaposleni_dodat",
-      parametri: { davalac: upis.naziv },
-      naslov: "Potvrđivanje vaučera",
-      tekst:
-        `Određen si da u ime pokrovitelja „${upis.naziv}" potvrđuješ vaučere. ` +
-        "Kod proveravaš i potvrđuješ na stranici Pokroviteljstvo.",
-      link: "/postani-pokrovitelj",
-    });
-  } catch (e) {
-    console.error("[vaucer] obaveštenje zaposlenom nije poslato", nalog.id, e);
-  }
-  return { id: red.id, pseudonim: nalog.pseudonim, dodatAt: red.dodatAt.toISOString() };
-}
-
-/** Korisnik koji vodi upis opoziva ovlašćenje — u svakom trenutku, bez obrazloženja. */
-export async function opozoviZaposlenog(davalacUserId: string, id: string) {
-  const red = await prisma.davalacZaposleni.findFirst({
-    where: { id, opozvanAt: null, OR: [{ upis: { vlasnikUserId: davalacUserId } }, { upisId: null, davalacUserId }] },
-    select: { id: true, zaposleniUserId: true, upis: { select: { naziv: true } }, davalac: { select: { pseudonim: true } } },
-  });
-  if (!red) throw new VaucerGreska("Ovlašćenje nije pronađeno.", 404);
-  await prisma.davalacZaposleni.update({
-    where: { id: red.id },
-    data: { opozvanAt: new Date(), opozvanRazlog: "DAVALAC" },
-  });
-  await obavestiOPrestanku(red.zaposleniUserId, red.upis?.naziv ?? red.davalac.pseudonim);
-}
-
-async function obavestiOPrestanku(zaposleniUserId: string, davalac: string) {
-  try {
-    await obavesti(zaposleniUserId, {
-      tip: "vaucer",
-      kljuc: "notifikacije.vaucer_zaposleni_opozvan",
-      parametri: { davalac },
-      naslov: "Potvrđivanje vaučera",
-      tekst: `Prestalo je tvoje ovlašćenje da potvrđuješ vaučere u ime pokrovitelja „${davalac}".`,
-      link: "/postani-pokrovitelj",
-    });
-  } catch (e) {
-    console.error("[vaucer] obaveštenje o opozivu nije poslato", zaposleniUserId, e);
-  }
-}
-
-/**
- * Spisak aktivnih zaposlenih upisa, uz broj vaučera koje je svaki potvrdio (za
- * ugovore tog upisa) — davalac odgovara za njihove potvrde. Samo korisniku koji vodi upis.
- */
-export async function spisakZaposlenih(davalacUserId: string, upisId: string) {
-  const upis = await upisKojiVodi(davalacUserId, upisId);
-  const redovi = await prisma.davalacZaposleni.findMany({
-    where: { upisId: upis.id, opozvanAt: null },
-    orderBy: { dodatAt: "asc" },
-    select: { id: true, dodatAt: true, zaposleniUserId: true, zaposleni: { select: { pseudonim: true } } },
-  });
-  const potvrde = redovi.length
-    ? await prisma.vaucer.groupBy({
-        by: ["potvrdioId"],
-        where: {
-          potvrdioId: { in: redovi.map((r) => r.zaposleniUserId) },
-          ugovor: { upisId: upis.id },
-        },
-        _count: { _all: true },
-      })
-    : [];
-  return redovi.map((r) => ({
-    id: r.id,
-    pseudonim: r.zaposleni.pseudonim,
-    dodatAt: r.dodatAt.toISOString(),
-    potvrdjeno: potvrde.find((p) => p.potvrdioId === r.zaposleniUserId)?._count._all ?? 0,
-  }));
-}
-
-/**
- * Pokrovitelji za koje korisnik potvrđuje vaučere — samo naziv i logotip (javni
- * podaci upisa), ništa o ugovorima.
- */
-export async function davaociZaposlenog(userId: string) {
-  const redovi = await prisma.davalacZaposleni.findMany({
-    where: { zaposleniUserId: userId, opozvanAt: null, upis: { obrisanAt: null } },
-    orderBy: { dodatAt: "asc" },
-    select: { upis: { select: { id: true, naziv: true, logoUrl: true } } },
-  });
-  return redovi.flatMap((r) => (r.upis ? [{ upisId: r.upis.id, naziv: r.upis.naziv, logoUrl: r.upis.logoUrl }] : []));
-}
-
-/**
- * Gašenje naloga bilo koje strane: sva aktivna ovlašćenja prestaju, druga strana
- * se obaveštava. Ne baca.
- */
-export async function opozoviZaposlenePriGasenjuNaloga(userId: string) {
-  try {
-    const redovi = await prisma.davalacZaposleni.findMany({
-      where: {
-        opozvanAt: null,
-        OR: [{ davalacUserId: userId }, { zaposleniUserId: userId }, { upis: { vlasnikUserId: userId } }],
-      },
-      select: { id: true, zaposleniUserId: true, upis: { select: { naziv: true } }, davalac: { select: { pseudonim: true } } },
-    });
-    if (redovi.length === 0) return;
-    await prisma.davalacZaposleni.updateMany({
-      where: { id: { in: redovi.map((r) => r.id) }, opozvanAt: null },
-      data: { opozvanAt: new Date(), opozvanRazlog: "GASENJE_NALOGA" },
-    });
-    // Obaveštava se samo zaposleni čiji je davalac ugasio nalog; davaocu čiji je
-    // zaposleni ugasio nalog spisak se sam ažurira.
-    for (const r of redovi) {
-      if (r.zaposleniUserId !== userId) await obavestiOPrestanku(r.zaposleniUserId, r.upis?.naziv ?? r.davalac.pseudonim);
-    }
-  } catch (e) {
-    console.error("[vaucer] opoziv zaposlenih pri gašenju naloga nije uspeo", userId, e);
-  }
+  ugovor: { podnosilacId: string; upis?: { vlasnikUserId: string } | null },
+): boolean {
+  return !!korisnikId && korisnikId === (ugovor.upis?.vlasnikUserId ?? ugovor.podnosilacId);
 }
 
 // ─── Istek (nabavke čl. 34 st. 4) ───────────────────────────────────────────
@@ -1321,6 +988,37 @@ export async function raskiniUgovorDobra(
   const razlog = typeof obrazlozenje === "string" ? obrazlozenje.trim() : "";
   if (razlog.length < 10) throw new VaucerGreska("Upiši obrazloženje; ide podnosiocu i u dnevnik izmena.");
 
+  // Raskid ide samo po prigovoru imaoca na vaučer OVOG ugovora, koji nije odbijen.
+  const vp = await prisma.vaucer.findFirst({ where: { id: vaucerPrigovoraId, ugovorId }, select: { id: true, imalacId: true } });
+  if (!vp || !vp.imalacId) throw new VaucerGreska("Raskid se vrši po prigovoru imaoca vaučera ovog ugovora.", 409);
+  const prigovor = await prisma.prigovorNaOdluku.findFirst({
+    where: { tipOdluke: "VAUCER", predmetId: vp.id, userId: vp.imalacId, status: { not: "ODBIJENO" } },
+    select: { id: true },
+  });
+  if (!prigovor) throw new VaucerGreska("Raskid se vrši samo po prigovoru imaoca vaučera.", 409);
+  return izvrsiRaskid(ugovorId, adminId, razlog, { vrsta: "PRIGOVOR", vaucerId: vp.id, prigovorId: prigovor.id });
+}
+
+/**
+ * Raskid ugovora sa vaučerima koji važe, pri brisanju upisa na zahtev firme (donacije čl. 18
+ * st. 5 → čl. 35 st. 2–4, bez liste zabrane). Poziva se samo iz `obrisiUpisNaZahtevFirme`. Vraća broj raskinutih.
+ */
+export async function raskiniUgovoreObrisanogUpisa(upisId: string, adminId: string, razlog: string): Promise<number> {
+  const ugovori = await prisma.ugovorDobra.findMany({
+    where: {
+      upisId, status: "POTPISAN", vaziDo: { gt: new Date() },
+      vauceri: { some: { status: { in: ["SLOBODAN", "DODELJEN"] } } },
+    },
+    select: { id: true },
+  });
+  for (const u of ugovori) await izvrsiRaskid(u.id, adminId, razlog, { vrsta: "BRISANJE_UPISA" });
+  return ugovori.length;
+}
+
+type OsnovRaskida = { vrsta: "PRIGOVOR"; vaucerId: string; prigovorId: string } | { vrsta: "BRISANJE_UPISA" };
+
+async function izvrsiRaskid(ugovorId: string, adminId: string, razlog: string, osnov: OsnovRaskida) {
+  const poPrigovoru = osnov.vrsta === "PRIGOVOR";
   const u = await prisma.ugovorDobra.findUnique({
     where: { id: ugovorId },
     select: {
@@ -1333,16 +1031,6 @@ export async function raskiniUgovorDobra(
   });
   if (!u) throw new VaucerGreska("Ugovor nije pronađen.", 404);
   if (u.status !== "POTPISAN") throw new VaucerGreska("Raskida se samo potpisan ugovor.", 409);
-
-  // Raskid ide samo po prigovoru imaoca na vaučer OVOG ugovora, koji nije odbijen.
-  const vp = u.vauceri.find((v) => v.id === vaucerPrigovoraId);
-  if (!vp || !vp.imalacId) throw new VaucerGreska("Raskid se vrši po prigovoru imaoca vaučera ovog ugovora.", 409);
-  const prigovor = await prisma.prigovorNaOdluku.findFirst({
-    where: { tipOdluke: "VAUCER", predmetId: vp.id, userId: vp.imalacId, status: { not: "ODBIJENO" } },
-    select: { id: true },
-  });
-  if (!prigovor) throw new VaucerGreska("Raskid se vrši samo po prigovoru imaoca vaučera.", 409);
-
   const podWalletId = u.podnosilac.wallet?.id;
   if (!podWalletId) throw new VaucerGreska("Podnosilac nema zapis u Protokolu.", 500);
 
@@ -1353,7 +1041,7 @@ export async function raskiniUgovorDobra(
   if (stanjeEvidencije === "U_TOKU")
     throw new VaucerGreska("Doprinos po ovom ugovoru se upravo zapisuje. Pokušaj ponovo za minut.", 409);
   const evidentiran = stanjeEvidencije === "EVIDENTIRAN" ? (u.poenEvidentirano ?? 0) : 0;
-  const uRaskidu = u.vauceri.filter((v) => ulaziURaskid(v, vp.id));
+  const uRaskidu = u.vauceri.filter((v) => ulaziURaskid(v, osnov.vrsta === "PRIGOVOR" ? osnov.vaucerId : ""));
   const poVauceru = otpisPoVauceru(evidentiran, u.brojVaucera);
   const otpis = otpisPriRaskidu(evidentiran, u.brojVaucera, uRaskidu.length);
   const zaIspravku = uRaskidu.filter((v) => v.imalacId && v.ponisteno > 0);
@@ -1382,8 +1070,9 @@ export async function raskiniUgovorDobra(
 
     // Čl. 35 st. 5 — lista zabrane, do odluke Fondacije. Davalac koji je već na
     // listi ne dobija drugi aktivan red.
-    // Lista zabrane se vezuje za upis (čl. 18 st. 3).
-    const vecNaListi = await tx.zabranaDavaoca.findFirst({
+    // Lista zabrane se vezuje za upis (čl. 18 st. 3). 🔴 Firma koju je neko upisao bez njenog
+    // znanja ne ide na listu (čl. 18 st. 5, odluka vlasnika 25.12.2026): upisuje je pravi vlasnik.
+    const naListu = poPrigovoru && !(await tx.zabranaDavaoca.findFirst({
       where: { skinutoAt: null, OR: [
         ...(u.upisId ? [{ upisId: u.upisId }] : []),
         // Isti broj u drugoj državi je drugi davalac; red bez upisa je zatečen, iz Srbije.
@@ -1391,8 +1080,8 @@ export async function raskiniUgovorDobra(
         ...(drzavaUgovora === "RS" ? [{ ...kljuc, upisId: null }] : []),
       ] },
       select: { id: true },
-    });
-    if (!vecNaListi)
+    }));
+    if (naListu)
       await tx.zabranaDavaoca.create({
         data: {
           upisId: u.upisId,
@@ -1454,7 +1143,19 @@ export async function raskiniUgovorDobra(
   const stanje = await prisma.wallet.findUnique({ where: { id: podWalletId }, select: { balance: true } });
   try {
     const uMinusu = (stanje?.balance ?? 0) < 0;
-    if (stanjeEvidencije === "ZABELEZEN") {
+    if (!poPrigovoru) {
+      await obavesti(u.podnosilacId, {
+        tip: "pokroviteljstvo_dobra",
+        kljuc: uMinusu ? "notifikacije.pokroviteljstvo_dobra_raskid_brisanje_minus" : "notifikacije.pokroviteljstvo_dobra_raskid_brisanje",
+        parametri: { opis, poen: otpis, broj: uRaskidu.length, stanje: stanje?.balance ?? 0, razlog },
+        naslov: uMinusu ? "Ugovor o vaučerima je raskinut: zapis je u minusu" : "Ugovor o vaučerima je raskinut",
+        tekst:
+          `Upis se briše na zahtev firme, pa je raskinut i ugovor „${opis}“. Prestali su vaučeri koji nisu iskorišćeni (${uRaskidu.length}), a otpisano je ${otpis} POEN.` +
+          (uMinusu ? ` Tvoj zapis je sada ${stanje?.balance ?? 0} POEN; POEN koji pristigne prvo popunjava minus.` : "") +
+          ` Razlog: ${razlog}`,
+        link: "/novcanik",
+      });
+    } else if (stanjeEvidencije === "ZABELEZEN") {
       await obavesti(u.podnosilacId, {
         tip: "pokroviteljstvo_dobra",
         kljuc: "notifikacije.pokroviteljstvo_dobra_raskid_ponisteno",
@@ -1485,10 +1186,12 @@ export async function raskiniUgovorDobra(
     try {
       await obavesti(i.userId, {
         tip: "vaucer",
-        kljuc: "notifikacije.vaucer_raskid_ispravka",
+        kljuc: poPrigovoru ? "notifikacije.vaucer_raskid_ispravka" : "notifikacije.vaucer_raskid_brisanje",
         parametri: { opis, poen: i.poen },
         naslov: "Vaučer je prestao, poništenje je ispravljeno",
-        tekst: `Ugovor za vaučer „${opis}" je raskinut jer davalac nije izvršio obavezu. Vaučer je prestao, a u tvoj zapis je vraćeno ${i.poen} POEN.`,
+        tekst: poPrigovoru
+          ? `Ugovor za vaučer „${opis}" je raskinut jer davalac nije izvršio obavezu. Vaučer je prestao, a u tvoj zapis je vraćeno ${i.poen} POEN.`
+          : `Vaučer „${opis}“ više ne važi, jer je upis davaoca obrisan. U tvoj zapis je vraćeno ${i.poen} POEN.`,
         link: "/pijaca?tip=VAUCERI",
       });
     } catch (e) {
@@ -1497,7 +1200,7 @@ export async function raskiniUgovorDobra(
   }
 
   await logAdminAkcija(adminId, "UGOVOR_DOBRA_RASKID", u.id,
-    `vaučera u raskidu ${uRaskidu.length}, otpis ${otpis} POEN${stanjeEvidencije === "ZABELEZEN" ? " (zabeleženo poništeno pre evidentiranja)" : ""}, ispravki ${ispravljeno.length}; prigovor ${prigovor.id}; lista zabrane; razlog: ${razlog}`);
+    `vaučera u raskidu ${uRaskidu.length}, otpis ${otpis} POEN${stanjeEvidencije === "ZABELEZEN" ? " (zabeleženo poništeno pre evidentiranja)" : ""}, ispravki ${ispravljeno.length}; ${osnov.vrsta === "PRIGOVOR" ? `prigovor ${osnov.prigovorId}` : "brisanje upisa na zahtev firme"}${poPrigovoru ? "; lista zabrane" : ""}; razlog: ${razlog}`);
   return { otpis, uRaskidu: uRaskidu.length, ispravki: ispravljeno.length };
 }
 
@@ -1557,8 +1260,8 @@ export async function dozvoliNaredniUgovor(ugovorId: string, adminId: string, ob
 
 /** Odgovor rute na izuzetak iz ovog modula — poruka i status iz `VaucerGreska`. */
 export async function odgovorNaGresku(e: unknown) {
-  const { greska } = await import("@/lib/greska-api");
-  if (e instanceof VaucerGreska) return greska(e.message, e.status);
+  const { greska, greskaPoPoljima } = await import("@/lib/greska-api");
+  if (e instanceof VaucerGreska) return e.polja ? greskaPoPoljima(e.message, e.polja, e.status) : greska(e.message, e.status);
   console.error("[pokroviteljstvo-dobra]", e);
   return greska(e instanceof Error ? e.message : "Greška.", 500);
 }

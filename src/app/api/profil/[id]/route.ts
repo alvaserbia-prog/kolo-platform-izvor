@@ -63,7 +63,6 @@ export async function GET(
         select: {
           punoIme: true,
           opis: true,
-          prikaziLokaciju: true,
           prikaziOpis: true,
           prikaziPunoIme: true,
           prikaziTelefon: true,
@@ -246,7 +245,7 @@ export async function GET(
     createdAt: korisnik.createdAt,
     krug: suzen ? null : krug,
     // Opcioni podaci
-    lokacija: (jeVlasnik || podaci?.prikaziLokaciju) ? korisnik.location : null,
+    lokacija: korisnik.location,
     opis: (!suzen && (jeVlasnik || podaci?.prikaziOpis)) ? podaci?.opis ?? null : null,
     punoIme: (!suzen && (jeVlasnik || podaci?.prikaziPunoIme)) ? podaci?.punoIme ?? null : null,
     // Telefon ostaje zatvoren i identifikovanom članu: Politika čl. 12 st. 2 obećava da ga

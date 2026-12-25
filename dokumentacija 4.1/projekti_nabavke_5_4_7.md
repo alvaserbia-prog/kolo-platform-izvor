@@ -278,7 +278,7 @@ Projekat koji nije kolektivna nabavka, raspodela vaučera ni podrška zadruzi po
 
 ### Član 31 — Broj POEN-a po vaučeru
 
-(1) Broj POEN-a koji se poništava po vaučeru jednak je broju POEN-a koji bi po ugovoru bio evidentiran bez uvećanja po koeficijentu evidencije, podeljenom brojem vaučera i zaokruženom na najbliži ceo broj. Kada je predmet vaučera hrana, broj POEN-a obuhvata i uvećanje po koeficijentu evidencije hrane (član 22 stav 4 Pravilnika o pokroviteljstvu i donacijama).
+(1) Broj POEN-a koji se poništava po vaučeru jednak je broju POEN-a koji bi po ugovoru bio evidentiran bez uvećanja po koeficijentu evidencije, podeljenom brojem vaučera i zaokruženom na najbliži ceo broj.
 
 (2) Broj POEN-a po vaučeru tako odgovara dinarskoj vrednosti dobara iz cenovnika davaoca, podeljenoj brojem vaučera (član 16 stav 4 Pravilnika o KOLO sistemu). Uz vaučer se prikazuje broj POEN-a, a dinarska vrednost se ne prikazuje; vrednost ugovora objavljuje se u izveštaju iz člana 37 stav 2.
 
@@ -302,7 +302,7 @@ Projekat koji nije kolektivna nabavka, raspodela vaučera ni podrška zadruzi po
 
 ### Član 34 — Iskorišćenje i istek vaučera
 
-(1) Davalac, odnosno učesnik koga je davalac odredio (član 32 stav 3 Pravilnika o pokroviteljstvu i donacijama), pri proveri vaučera vidi njegov opis, rok važenja i pseudonim imaoca i potvrđuje predaju robe, odnosno pružanje usluge.
+(1) Korisnik koji vodi upis davaoca pri proveri vaučera vidi njegov opis, rok važenja i pseudonim imaoca i potvrđuje predaju robe, odnosno pružanje usluge.
 
 (2) Potvrdom je vaučer iskorišćen i beleži se kod davaoca, uz pseudonim imaoca.
 
@@ -360,7 +360,7 @@ Protiv utvrđenog reda i ishoda nabavke korisnik može podneti prigovor po član
 
 ### Član 40 — Ugovor o donaciji stoke i mleka
 
-(1) Nosilac gazdinstva zaključuje sa Fondacijom ugovor o donaciji kojim se obavezuje da bez naknade preda stoku, odnosno mleko, uz podatke iz člana 28 stav 2 tačka 6 Pravilnika o pokroviteljstvu i donacijama, na osnovu kojih se utvrđuje poreklo (član 22 stav 5 tog pravilnika).
+(1) Nosilac gazdinstva zaključuje sa Fondacijom ugovor o donaciji kojim se obavezuje da bez naknade preda stoku, odnosno mleko, uz podatke iz člana 22 stav 5 Pravilnika o pokroviteljstvu i donacijama, na osnovu kojih se utvrđuje poreklo.
 
 (2) Svojina prelazi na Fondaciju predajom u objektu. Masa se utvrđuje vagom objekta i upisuje u zapisnik o primopredaji, uz oznake životinja.
 

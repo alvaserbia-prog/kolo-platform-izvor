@@ -33,6 +33,8 @@ export interface MeData {
   dnevniBrojevi: DnevniBrojevi | null;
   nadzorBroj: number;
   politikaPotrebno: boolean;
+  /** Zatečen nalog bez upisanog mesta: `AppShell` pokazuje `MestoPotrebno`. */
+  mestoPotrebno?: boolean;
   /** Ima upisano ZRNO (i zamrznuto) — meni korisniku tada nudi ZRNO. */
   imaZrno?: boolean;
   /**

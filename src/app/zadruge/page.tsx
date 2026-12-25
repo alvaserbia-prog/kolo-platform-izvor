@@ -65,14 +65,13 @@ export default async function ZadrugePage() {
       avatar: true,
       location: true,
       createdAt: true,
-      podaci: { select: { prikaziLokaciju: true } },
       wallet: { select: { balance: true } },
     },
   });
 
   // Prikaz lokacija čita samo lokaciju, potvrđenost i stanje za rang-listu;
   // polja koja `Clan` nosi za druge kartice `/sistem` ovde ostaju prazna.
-  const clanovi: Clan[] = korisnici.map((u, i) => u.podaci?.prikaziLokaciju === false ? bezImena(u, i) : ({
+  const clanovi: Clan[] = korisnici.map((u) => ({
     id: u.id,
     pseudonim: u.pseudonim,
     verified: u.verified,
