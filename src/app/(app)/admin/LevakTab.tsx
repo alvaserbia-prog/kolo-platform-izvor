@@ -25,9 +25,20 @@ interface Korak {
   udeo: number | null;
 }
 
+interface GlavniBroj {
+  kljuc: string;
+  dana: number;
+  osnova: number;
+  broj: number;
+  udeo: number | null;
+}
+
 interface Odgovor {
   od: string;
   do: string;
+  /** Radnje u roku od otvaranja naloga, samo za naloge kojima je rok istekao. */
+  glavni: GlavniBroj[];
+  nedelje: { nedelja: string; nalozi: number; glavni: GlavniBroj[] }[];
   talas: {
     koraci: Korak[];
     grana: Korak[];
@@ -58,7 +69,7 @@ const procenat = (u: number | null) => (u === null ? "—" : `${u}%`);
 export default function LevakTab() {
   const t = useTranslations("admin");
   const danas = dan(new Date());
-  const [od, setOd] = useState(dan(new Date(Date.now() - 29 * DAN_MS)));
+  const [od, setOd] = useState(dan(new Date(Date.now() - 59 * DAN_MS)));
   const [doD, setDoD] = useState(danas);
   const [podaci, setPodaci] = useState<Odgovor | null>(null);
   const [greska, setGreska] = useState(false);
@@ -128,7 +139,7 @@ export default function LevakTab() {
           <input type="date" value={doD} min={od} max={danas} onChange={(e) => e.target.value && setDoD(e.target.value)} className={`${KLASE_UNOSA} mt-1 w-auto`} />
         </label>
         <div className="flex flex-wrap gap-2">
-          {([7, 30, null] as const).map((d) => (
+          {([7, 30, 60, null] as const).map((d) => (
             <button
               key={String(d)}
               onClick={() => brzo(d)}
@@ -156,6 +167,55 @@ export default function LevakTab() {
               <p className="text-sm text-kolo-muted">{t("levak_bez_perioda")}</p>
             ) : (
               <>
+                <h3 className="text-sm font-semibold text-kolo-text">{t("levak_naslov_glavni")}</h3>
+                <p className="text-xs text-kolo-muted">{t("levak_glavni_opis")}</p>
+                <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+                  {podaci.glavni.map((g) => (
+                    <StatKartica
+                      key={g.kljuc}
+                      oznaka={t(`levak_g_${g.kljuc}`, { dana: g.dana })}
+                      vrednost={procenat(g.udeo)}
+                      podnaslov={g.osnova === 0 ? t("levak_rok_tece") : t("levak_od_naloga", { broj: g.broj, osnova: g.osnova })}
+                    />
+                  ))}
+                </div>
+
+                <h3 className="text-sm font-semibold text-kolo-text">{t("levak_naslov_nedelje")}</h3>
+                <p className="text-xs text-kolo-muted">{t("levak_nedelje_opis")}</p>
+                <div className={`${klaseKartice({ padding: "nema" })} overflow-x-auto`}>
+                  <table className={KLASE_TABELE}>
+                    <thead>
+                      <tr className={KLASE_ZAGLAVLJA}>
+                        <th className={klaseTh()}>{t("levak_kolona_nedelja")}</th>
+                        <th className={klaseTh("desno")}>{t("levak_kolona_nalozi")}</th>
+                        {podaci.glavni.map((g) => (
+                          <th key={g.kljuc} className={klaseTh("desno")}>{t(`levak_g_${g.kljuc}`, { dana: g.dana })}</th>
+                        ))}
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {podaci.nedelje.map((n) => (
+                        <tr key={n.nedelja} className={KLASE_REDA}>
+                          <td className={`${klaseTd()} whitespace-nowrap text-kolo-text`}>
+                            {new Date(n.nedelja).toLocaleDateString("sr-RS", { timeZone: "UTC" })}
+                          </td>
+                          <td className={`${klaseTd("desno")} font-semibold text-kolo-text`}>{n.nalozi}</td>
+                          {n.glavni.map((g) => (
+                            <td key={g.kljuc} className={`${klaseTd("desno")} whitespace-nowrap text-kolo-text`}>
+                              {g.osnova === 0 ? "—" : (
+                                <>
+                                  <span className="font-semibold">{procenat(g.udeo)}</span>{" "}
+                                  <span className="text-xs text-kolo-muted">{g.broj}/{g.osnova}</span>
+                                </>
+                              )}
+                            </td>
+                          ))}
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+
                 <h3 className="text-sm font-semibold text-kolo-text">{t("levak_naslov_put")}</h3>
                 {tabela(podaci.talas.koraci, ukupno)}
 

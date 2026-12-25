@@ -21,6 +21,16 @@
  * `src/app/api/admin/levak/route.ts`.
  */
 
+/**
+ * Poslednji ekran vodiča kroz vreme. Vodič od 21.12.2026. ima dva ekrana (ranije tri),
+ * pa je levak posle te objave pokazivao nulu. `od` je trenutak objave na ekolo.rs.
+ * 🔴 Kad se promeni broj ekrana u `dobrodosli/page.tsx`, ovde ide NOV red (test čuva).
+ */
+export const KRAJ_VODICA: ReadonlyArray<{ ekran: number; od: Date | null }> = [
+  { ekran: 3, od: null },
+  { ekran: 2, od: new Date("2026-12-21T16:31:00Z") },
+];
+
 /** Glavni niz koraka, redom kojim ih čovek obično prolazi. */
 export const KORACI = [
   "otvorili_nalog",
@@ -122,6 +132,82 @@ export interface LevakTalas {
 }
 
 const DAN_MS = 24 * 60 * 60 * 1000;
+
+// ── Glavni brojevi: isti rok za svakoga ────────────────────────────────────
+
+/**
+ * Radnja i rok u danima od otvaranja naloga. Računaju se samo nalozi kojima je rok
+ * ISTEKAO, i samo ono što su uradili u roku: inače nalog od juče obara udeo, a stari
+ * nalog ima više vremena, pa se talasi ne mogu porediti (odluka vlasnika 25.12.2026).
+ */
+export const GLAVNI = [
+  { kljuc: "ponuda", dana: 7 },
+  { kljuc: "povratak", dana: 7 },
+  { kljuc: "u_kolu", dana: 30 },
+  { kljuc: "razmena", dana: 30 },
+] as const;
+
+export type Glavni = (typeof GLAVNI)[number]["kljuc"];
+
+export interface GlavniBroj {
+  kljuc: Glavni;
+  dana: number;
+  /** Nalozi kojima je rok istekao. */
+  osnova: number;
+  /** Od njih, koliko je radnju uradilo u roku. */
+  broj: number;
+  /** null dok nijednom nalogu nije istekao rok. */
+  udeo: number | null;
+}
+
+export interface GlavniUlaz {
+  datumi: Record<Glavni, Map<string, Date>>;
+  sada: Date;
+  /** Početak dnevnika aktivnosti: povratak ranijih naloga se ne zna, pa ne ulaze u osnovu. */
+  dnevnikOd: Date | null;
+}
+
+export function glavniBrojevi(ljudi: { id: string; createdAt: Date }[], ulaz: GlavniUlaz): GlavniBroj[] {
+  return GLAVNI.map(({ kljuc, dana }) => {
+    const rok = (k: { createdAt: Date }) => k.createdAt.getTime() + dana * DAN_MS;
+    const zreli = ljudi.filter(
+      (k) =>
+        rok(k) <= ulaz.sada.getTime() &&
+        (kljuc !== "povratak" || (ulaz.dnevnikOd !== null && k.createdAt >= ulaz.dnevnikOd)),
+    );
+    const broj = zreli.filter((k) => {
+      const kad = ulaz.datumi[kljuc].get(k.id);
+      return kad !== undefined && kad.getTime() <= rok(k);
+    }).length;
+    return { kljuc, dana, osnova: zreli.length, broj, udeo: udeo(broj, zreli.length) };
+  });
+}
+
+export interface LevakNedelja {
+  /** Ponedeljak te nedelje, YYYY-MM-DD. */
+  nedelja: string;
+  nalozi: number;
+  glavni: GlavniBroj[];
+}
+
+/** Talasi po nedelji otvaranja naloga, najnoviji prvi. `danNaloga` daje srpski kalendarski dan. */
+export function poNedeljama(
+  ljudi: { id: string; createdAt: Date }[],
+  ulaz: GlavniUlaz,
+  danNaloga: (d: Date) => Date,
+): LevakNedelja[] {
+  const grupe = new Map<string, { id: string; createdAt: Date }[]>();
+  for (const k of ljudi) {
+    const d = danNaloga(k.createdAt);
+    const ponedeljak = new Date(d.getTime() - ((d.getUTCDay() + 6) % 7) * DAN_MS).toISOString().slice(0, 10);
+    const niz = grupe.get(ponedeljak);
+    if (niz) niz.push(k);
+    else grupe.set(ponedeljak, [k]);
+  }
+  return [...grupe]
+    .sort(([a], [b]) => (a < b ? 1 : -1))
+    .map(([nedelja, niz]) => ({ nedelja, nalozi: niz.length, glavni: glavniBrojevi(niz, ulaz) }));
+}
 
 function udeo(broj: number, osnova: number): number | null {
   return osnova === 0 ? null : Math.round((broj / osnova) * 100);

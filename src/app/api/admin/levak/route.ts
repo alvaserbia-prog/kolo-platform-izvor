@@ -10,11 +10,15 @@ import { zbirBrojacaPozivnice } from "@/lib/protokol/pozivnica-brojac";
 import { beogradskiDan, ponocUSrbiji } from "@/lib/protokol/obracunski-dan";
 import {
   drugaStranaPoruke,
+  glavniBrojevi,
   izdvojiTalas,
   izracunajLevak,
+  KRAJ_VODICA,
   kljucMesta,
+  poNedeljama,
   prvaIDrugaRazmena,
   razgovoriSaOdgovorom,
+  type GlavniUlaz,
   type KorisnikRed,
   type LevakUlaz,
 } from "@/lib/levak";
@@ -23,7 +27,8 @@ import {
  * GET /api/admin/levak?od=YYYY-MM-DD&do=YYYY-MM-DD — levak jednog talasa.
  *
  * Talas su punoletni nalozi otvoreni od `od` do `do` (oba dana uključena, po
- * srpskom vremenu); bez parametara poslednjih 30 dana. Osnivači nisu u talasu.
+ * srpskom vremenu); bez parametara poslednjih 60 dana (da bude naloga
+ * kojima je istekao rok od 30 dana). Osnivači nisu u talasu.
  *
  * Samo superadmin, kao i dnevnik aktivnosti iz kog se tri koraka izvode. Vraća
  * isključivo ZBIROVE: nijedan pseudonim, id, tekst poruke ni ko je koga zvao.
@@ -56,7 +61,7 @@ export async function GET(req: Request) {
   const url = new URL(req.url);
   const danas = beogradskiDan();
   const doDan = procitajDan(url.searchParams.get("do")) ?? danas;
-  const odDan = procitajDan(url.searchParams.get("od")) ?? new Date(doDan.getTime() - 29 * DAN_MS);
+  const odDan = procitajDan(url.searchParams.get("od")) ?? new Date(doDan.getTime() - 59 * DAN_MS);
   if (odDan > doDan) return NextResponse.json({ error: "Početak je posle kraja." }, { status: 400 });
   const od = ponocUSrbiji(odDan);
   const doIskljucivo = ponocUSrbiji(new Date(doDan.getTime() + DAN_MS));
@@ -77,6 +82,7 @@ export async function GET(req: Request) {
     aktivni7,
     najstarijaAktivnost,
     pozivnice,
+    povratak,
   ] = await Promise.all([
     // Osnivači su koren lanca — njihove radnje bi iskrivile svaki korak.
     prisma.user.findMany({
@@ -96,7 +102,12 @@ export async function GET(req: Request) {
     }),
     prisma.aktivnostLog.groupBy({
       by: ["userId"],
-      where: { putanja: { startsWith: "/dobrodosli/korak-3" } },
+      where: {
+        OR: KRAJ_VODICA.map((k) => ({
+          putanja: `/dobrodosli/korak-${k.ekran}`,
+          ...(k.od ? { createdAt: { gte: k.od } } : {}),
+        })),
+      },
       _min: { createdAt: true },
     }),
     prisma.aktivnostLog.groupBy({
@@ -145,6 +156,13 @@ export async function GET(req: Request) {
     }),
     prisma.aktivnostLog.findFirst({ orderBy: { createdAt: "asc" }, select: { createdAt: true } }),
     zbirBrojacaPozivnice(odDan, doDan),
+    // Povratak: prva poseta posle dana (po srpskom vremenu) kad je nalog otvoren.
+    prisma.$queryRaw<{ userId: string; kad: Date }[]>`
+      SELECT l."userId", min(l."createdAt") AS kad
+        FROM "AktivnostLog" l JOIN "User" u ON u.id = l."userId"
+       WHERE l."createdAt" >= (((u."createdAt" AT TIME ZONE 'UTC' AT TIME ZONE 'Europe/Belgrade')::date + 1)::timestamp
+                               AT TIME ZONE 'Europe/Belgrade') AT TIME ZONE 'UTC'
+       GROUP BY l."userId"`,
   ]);
 
   const ziv = (u: { status: string; deaktiviranAt: Date | null }) =>
@@ -245,6 +263,17 @@ export async function GET(req: Request) {
     },
   };
 
+  const glavniUlaz: GlavniUlaz = {
+    datumi: {
+      ponuda: objaviliPonudu,
+      povratak: new Map(povratak.map((p) => [p.userId, p.kad])),
+      u_kolu: uKolu,
+      razmena: prva,
+    },
+    sada,
+    dnevnikOd: najstarijaAktivnost?.createdAt ?? null,
+  };
+
   // ── Druga strana ─────────────────────────────────────────────────────────
   const aktivniSkoro = new Set(aktivni7.map((a) => a.userId));
   const oglasivaci = new Set(aktivnePonude.map((o) => o.sellerId));
@@ -264,6 +293,8 @@ export async function GET(req: Request) {
   return NextResponse.json({
     od: odDan.toISOString().slice(0, 10),
     do: doDan.toISOString().slice(0, 10),
+    glavni: glavniBrojevi(ulaz.korisnici, glavniUlaz),
+    nedelje: poNedeljama(ulaz.korisnici, glavniUlaz, beogradskiDan),
     talas: izracunajLevak(ulaz),
     drugaStrana: {
       poruke: drugaStranaPoruke(konvOdraslih, poruke, od, doIskljucivo),

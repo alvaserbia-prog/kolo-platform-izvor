@@ -315,7 +315,7 @@ The sponsor, the giver, or the partner, meets the tax obligations under sponsors
 
 (2) The price is entered by the giver from its own price list. The Foundation does not appraise, compare or determine the price.
 
-(3) The value of a single agreement is at least 10,000 dinars. The value of a giver's first agreement is at most 40,000 dinars, while the value of a subsequent agreement concluded under paragraph 4 is not limited.
+(3) The value of a single agreement is at least 10,000 dinars. The maximum value of a giver's first agreement is determined by the Foundation and published on the Platform, while the value of a subsequent agreement concluded under paragraph 4 is not limited.
 
 (4) The giver may conclude a subsequent agreement when at least half of the vouchers issued under the previous agreement have been used. The expiry of the vouchers' validity period does not open the possibility of a subsequent agreement. The Foundation may, by its own decision and with a statement of reasons, permit a subsequent agreement even before half of the vouchers have been used.
 

@@ -1364,7 +1364,7 @@
     },
     "pravilnik": {
       "naslov": "Poriadky systému KOLO",
-      "ver": "5.4.8",
+      "ver": "5.5.0",
       "sviPravilnici": "← Všetky poriadky",
       "pravilnici": "Poriadky"
     },
@@ -1399,7 +1399,7 @@
     "meta_whitepaper_title": "Whitepaper · KOLO",
     "meta_whitepaper_desc": "KOLO Whitepaper, verzia 5.4.7",
     "meta_pravilnik_title": "Akty · KOLO",
-    "meta_pravilnik_desc": "Register poriadkov systému KOLO, verzia 5.4.8",
+    "meta_pravilnik_desc": "Register poriadkov systému KOLO, verzia 5.5.0",
     "rb": {
       "kolo-sistem": {
         "naziv": "Poriadok systému KOLO",

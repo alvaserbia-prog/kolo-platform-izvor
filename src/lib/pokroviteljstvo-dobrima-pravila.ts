@@ -49,8 +49,9 @@ import { oznakaBrojaFirme, VALUTA_DAVAOCA, uDinare, type DrzavaDavaoca, type Val
 export const MIN_VREDNOST_UGOVORA_RSD = 10_000;
 
 /**
- * Čl. 29 st. 3 — najveća vrednost PRVOG ugovora davaoca (RSD). Naredni ugovor, zaključen po
- * st. 4, nema gornju granicu (set 5.4.5, odluka vlasnika 24.12.2026).
+ * Čl. 29 st. 3 — najveća vrednost PRVOG ugovora davaoca (RSD). Iznos određuje Fondacija, a akt ga
+ * ne nosi (set 5.5.0): menja se ovde, u poruci ispod, u čestim pitanjima i u `status_registra_AKTIVAN_posledica`.
+ * Naredni ugovor, zaključen po st. 4, nema gornju granicu.
  */
 export const MAX_VREDNOST_PRVOG_UGOVORA_RSD = 40_000;
 

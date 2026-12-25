@@ -1364,7 +1364,7 @@
     },
     "pravilnik": {
       "naslov": "Регламенты системы КОЛО",
-      "ver": "5.4.8",
+      "ver": "5.5.0",
       "sviPravilnici": "← Все регламенты",
       "pravilnici": "Регламенты"
     },
@@ -1399,7 +1399,7 @@
     "meta_whitepaper_title": "Whitepaper · КОЛО",
     "meta_whitepaper_desc": "KOLO Whitepaper, версия 5.4.7",
     "meta_pravilnik_title": "Акты · KOLO",
-    "meta_pravilnik_desc": "Указатель регламентов системы КОЛО, версия 5.4.8",
+    "meta_pravilnik_desc": "Указатель регламентов системы КОЛО, версия 5.5.0",
     "rb": {
       "kolo-sistem": {
         "naziv": "Регламент о системе КОЛО",
