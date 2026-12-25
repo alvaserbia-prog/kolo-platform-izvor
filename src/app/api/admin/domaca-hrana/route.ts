@@ -4,11 +4,11 @@ import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { jeAdmin } from "@/lib/dozvole";
-import { DomacaHranaGreska, obeleziDomacuHranu, oglasiDomaceHrane, oglasiHraneBezOznake, skloniSaSpiskaHrane } from "@/lib/protokol/domaca-hrana";
+import { DomacaHranaGreska, naPutuDoTriOglasa, obeleziDomacuHranu, oglasiDomaceHrane, oglasiHraneBezOznake, skloniSaSpiskaHrane } from "@/lib/protokol/domaca-hrana";
 
 const ODOBRENIH = 100;
 
-/** GET — proizvođači domaće hrane na pregledu, sa oglasima, i poslednji odobreni. */
+/** GET — proizvođači domaće hrane na pregledu, sa oglasima, ljudi na putu do tri oglasa i poslednji odobreni. */
 export async function GET() {
   const session = await getServerSession(authOptions);
   if (!session || !jeAdmin(session.user)) return await greska("Nemaš pristup ovome.", 403);
@@ -16,13 +16,15 @@ export async function GET() {
     id: true, userId: true, podnetoAt: true, odlucenoAt: true, mesto: true,
     user: { select: { id: true, pseudonim: true } },
   } as const;
-  const [naPregledu, odobreni, oglasivaci] = await Promise.all([
+  const [naPregledu, odobreni, oglasivaci, naPutu] = await Promise.all([
     prisma.proizvodjacHrane.findMany({ where: { status: "NA_PREGLEDU" }, orderBy: { podnetoAt: "asc" }, select: izbor }),
     prisma.proizvodjacHrane.findMany({ where: { status: "ODOBREN" }, orderBy: { odlucenoAt: "desc" }, take: ODOBRENIH, select: izbor }),
     oglasiHraneBezOznake(),
+    naPutuDoTriOglasa(),
   ]);
   return NextResponse.json({
     oglasivaci,
+    naPutu,
     naPregledu: await Promise.all(
       naPregledu.map(async (p) => ({
         id: p.id, korisnik: p.user, podnetoAt: p.podnetoAt.toISOString(),

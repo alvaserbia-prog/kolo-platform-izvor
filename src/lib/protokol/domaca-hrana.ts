@@ -16,7 +16,7 @@ import {
 import { oglasIspunjavaMinimum } from "@/lib/doprinos-pravila";
 import { emitujPoen } from "./emisija";
 import { PROTOKOL_WALLET_ID } from "./zrno";
-import { ucitajStatus, jeVerifikovan } from "./status";
+import { IZBOR_STATUSA, ucitajStatus, jeVerifikovan, statusUcesnika } from "./status";
 
 export * from "@/lib/domaca-hrana-pravila";
 
@@ -102,6 +102,35 @@ export async function oglasiHraneBezOznake() {
     ljudi.set(o.seller.id, c);
   }
   return [...ljudi.values()];
+}
+
+/**
+ * Ko je na putu do tri oglasa (odluka vlasnika 25.12.2026): ljudi sa bar jednim važećim oglasom
+ * domaće hrane, a bez tri. Prvi su oni kojima najmanje fali. Samo pregled: ništa se ne šalje i ne
+ * ulazi u broj uz tab. Izostaju oni na pregledu, odobreni i oni sa poništenim odobrenjem.
+ */
+export async function naPutuDoTriOglasa() {
+  const oglasi = await prisma.marketplaceListing.findMany({
+    where: {
+      tip: "PONUDA", category: KATEGORIJA_HRANE, status: "ACTIVE", uklonjenAt: null, domacaHranaAt: { not: null },
+      seller: {
+        status: "ACTIVE", deaktiviranAt: null,
+        OR: [{ proizvodjacHrane: null }, { proizvodjacHrane: { status: ProizvodjacStatus.VRACEN } }],
+      },
+    },
+    orderBy: { createdAt: "asc" },
+    select: { ...OGLAS_ZA_PREGLED, seller: { select: { id: true, pseudonim: true, ...IZBOR_STATUSA } } },
+  });
+  const ljudi = new Map<string, { korisnik: { id: string; pseudonim: string }; uKolu: boolean; oglasi: { id: string; title: string }[] }>();
+  for (const o of oglasi.filter(racunaSeUTri)) {
+    const { id, pseudonim } = o.seller;
+    const c = ljudi.get(id) ?? { korisnik: { id, pseudonim }, uKolu: jeVerifikovan(statusUcesnika(o.seller)), oglasi: [] };
+    c.oglasi.push({ id: o.id, title: o.title });
+    ljudi.set(id, c);
+  }
+  return [...ljudi.values()]
+    .filter((c) => c.oglasi.length < MIN_OGLASA_DOMACE_HRANE)
+    .sort((a, b) => b.oglasi.length - a.oglasi.length);
 }
 
 /**

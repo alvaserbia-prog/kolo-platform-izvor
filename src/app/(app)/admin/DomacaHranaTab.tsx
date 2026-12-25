@@ -26,6 +26,7 @@ import { useDijalog } from "@/components/ui/Dijalog";
 type Korisnik = { id: string; pseudonim: string };
 type NaPregledu = { id: string; korisnik: Korisnik; podnetoAt: string; oglasi: { id: string; title: string; opis: string; location: string | null }[] };
 type Oglasivac = { korisnik: Korisnik; oglasi: { id: string; title: string }[] };
+type NaPutu = Oglasivac & { uKolu: boolean };
 type Odobren = { id: string; korisnik: Korisnik; mesto: string | null; odlucenoAt: string | null };
 
 export default function DomacaHranaTab({ jeSuperadmin, onDone }: { jeSuperadmin: boolean; onDone?: () => void }) {
@@ -33,6 +34,7 @@ export default function DomacaHranaTab({ jeSuperadmin, onDone }: { jeSuperadmin:
   const iznos = IZNOS_DOMACA_HRANA.toLocaleString("sr-RS");
   const [naPregledu, setNaPregledu] = useState<NaPregledu[]>([]);
   const [odobreni, setOdobreni] = useState<Odobren[]>([]);
+  const [naPutu, setNaPutu] = useState<NaPutu[]>([]);
   const [oglasivaci, setOglasivaci] = useState<Oglasivac[]>([]);
   const [izabrani, setIzabrani] = useState<string[]>([]);
   const [salje, setSalje] = useState(false);
@@ -50,6 +52,7 @@ export default function DomacaHranaTab({ jeSuperadmin, onDone }: { jeSuperadmin:
       if (!res.ok) return setGreska(d.error ?? t("dh_greska"));
       setNaPregledu(d.naPregledu ?? []);
       setOdobreni(d.odobreni ?? []);
+      setNaPutu(d.naPutu ?? []);
       setOglasivaci(d.oglasivaci ?? []);
     } finally {
       setUcitava(false);
@@ -159,6 +162,28 @@ export default function DomacaHranaTab({ jeSuperadmin, onDone }: { jeSuperadmin:
           </div>
         ))}
       </section>
+
+      {naPutu.length > 0 && (
+        <section className="space-y-3">
+          <NaslovSekcije nivo={3}>{t("dh_na_putu", { n: naPutu.length })}</NaslovSekcije>
+          <ul className={`${klaseKartice({ padding: "sm" })} divide-y divide-kolo-border`}>
+            {naPutu.map((c) => (
+              <li key={c.korisnik.id} className="py-3 text-sm">
+                <p>
+                  <Link href={profilHref(c.korisnik)} className="font-semibold hover:underline"><Pseudonim>{c.korisnik.pseudonim}</Pseudonim></Link>
+                  <span className="text-kolo-muted"> · {t(c.uKolu ? "dh_u_kolu" : "dh_nije_u_kolu")} · </span>
+                  <span className="font-semibold">{t("dh_ima", { n: c.oglasi.length, broj: MIN_OGLASA_DOMACE_HRANE })}</span>
+                </p>
+                <p className="mt-1 flex flex-wrap gap-x-4 gap-y-1">
+                  {c.oglasi.map((o) => (
+                    <Link key={o.id} href={izAdmina(`/pijaca/${o.id}`)} className="text-kolo-green-700 hover:underline">{o.title}</Link>
+                  ))}
+                </p>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       <section className="space-y-3">
         <NaslovSekcije nivo={3}>{t("dh_odobreni")}</NaslovSekcije>
