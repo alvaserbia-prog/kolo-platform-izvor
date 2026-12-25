@@ -3971,15 +3971,12 @@
   "kontakt": {
     "fali_pristanak": "Tick that you agree.",
     "naslov": "I'd like someone to call me",
-    "uvod": "Don't know anyone in the Kolo? Leave your number and a Kolo member will call you within {rok} days.",
-    "uvod_osnov": "Leave your number and a Kolo member will call you within {rok} days.",
+    "uvod": "Don't know anyone in the Kolo? Leave your number and one of the members will call you to make sure you have understood the rules and to bring you into the Kolo using your code.",
+    "uvod_osnov": "Leave your number and one of the members will call you to make sure you have understood the rules and to bring you into the Kolo using your code.",
     "zasto_naslov": "Why a conversation",
     "zasto": "In the Kolo people know one another, and trust rests on that.",
-    "zasto_razgovor": "In the conversation you get to know each other and you ask anything that isn't clear to you.",
-    "zasto_kod": "During the conversation the Kolo member brings you into the Kolo: they type in the code you read out to them.",
     "zasto_potvrda": "The conversation is for getting acquainted: the Kolo keeper sees that you are a real person and that the rules are clear to you, and you ask them anything that isn't clear to you.",
     "zasto_potvrda_kod": "During the conversation they can confirm you by typing in the code you read out to them.",
-    "u_kolu": "Once you join, you see advertisers' phone numbers and can write to anyone in the Kolo, and the mark saying you are not in the Kolo disappears from your listings.",
     "osnov_donacija": "The Foundation has established receipt of your donation.",
     "osnov_pokroviteljstvo": "The Foundation has established receipt of the sponsorship under your application.",
     "osnov_gazdinstvo_rpg": "Your home-produced food listings are with the Foundation.",
@@ -4021,7 +4018,7 @@
     "pristanak_prikazi": "Show the full text",
     "izmeni_podatke": "Edit details",
     "obavezno_osim_poslednjeg": "All fields except the last one are required.",
-    "ime_i_broj_napomena": "Your name and phone number are seen by the Kolo member who calls you. They are shown on your profile only if you turn that on.",
+    "ime_i_broj_napomena": "Your name and phone number are seen by the Kolo member who calls you.",
     "broj_inostranstvo": "If you are from abroad, enter a number where you use Viber or WhatsApp. We will call you via Viber or WhatsApp."
   },
   "spisak": {

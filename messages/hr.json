@@ -3971,15 +3971,12 @@
   "kontakt": {
     "fali_pristanak": "Označi da pristaješ.",
     "naslov": "Želim da me netko nazove",
-    "uvod": "Ne poznaješ nikoga u Kolu? Ostavi broj i nazvat će te član Kola, najkasnije za {rok} dana.",
-    "uvod_osnov": "Ostavi broj i nazvat će te član Kola, najkasnije za {rok} dana.",
+    "uvod": "Ne poznaješ nikoga u Kolu? Ostavi broj i nazvat će te netko od članova da se uvjeri da si razumio pravila i da te preko koda uvede u Kolo.",
+    "uvod_osnov": "Ostavi broj i nazvat će te netko od članova da se uvjeri da si razumio pravila i da te preko koda uvede u Kolo.",
     "zasto_naslov": "Zašto razgovor",
     "zasto": "U Kolu se ljudi međusobno poznaju, i na tome stoji povjerenje.",
-    "zasto_razgovor": "U razgovoru se upoznate i pitaš sve što ti nije jasno.",
-    "zasto_kod": "Tijekom razgovora član Kola uvodi te u Kolo: upiše kod koji mu izdiktiraš.",
     "zasto_potvrda": "Razgovor služi da se upoznate: čuvar Kola vidi da si stvaran čovjek i da su ti pravila jasna, a ti ga pitaš sve što ti nije jasno.",
     "zasto_potvrda_kod": "Tijekom razgovora može te potvrditi tako što upiše kod koji mu izdiktiraš.",
-    "u_kolu": "Kad uđeš, vidiš brojeve telefona oglašivača i možeš pisati svakome u Kolu, a s tvojih oglasa nestaje oznaka da nisi u Kolu.",
     "osnov_donacija": "Zaklada je utvrdila primitak tvoje donacije.",
     "osnov_pokroviteljstvo": "Zaklada je utvrdila primitak pokroviteljstva po tvojoj prijavi.",
     "osnov_gazdinstvo_rpg": "Tvoji oglasi domaće hrane su kod Zaklade.",
@@ -4021,7 +4018,7 @@
     "pristanak_prikazi": "Prikaži cijeli tekst",
     "izmeni_podatke": "Izmijeni podatke",
     "obavezno_osim_poslednjeg": "Obavezno je sve osim posljednjeg polja.",
-    "ime_i_broj_napomena": "Ime i broj telefona vidi član Kola koji te zove. Na profilu se vide samo ako to uključiš.",
+    "ime_i_broj_napomena": "Ime i broj telefona vidi član Kola koji te zove.",
     "broj_inostranstvo": "Ako si iz inozemstva, upiši broj na kojem imaš Viber ili WhatsApp. Zvat ćemo te Viberom ili WhatsAppom."
   },
   "spisak": {

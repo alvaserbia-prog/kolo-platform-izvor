@@ -3971,15 +3971,12 @@
   "kontakt": {
     "fali_pristanak": "Indica che dai il consenso.",
     "naslov": "Vorrei che qualcuno mi chiamasse",
-    "uvod": "Non conosci nessuno nel Kolo? Lascia il tuo numero e un membro del Kolo ti chiamerà, al più tardi entro {rok} giorni.",
-    "uvod_osnov": "Lascia il tuo numero e un membro del Kolo ti chiamerà, al più tardi entro {rok} giorni.",
+    "uvod": "Non conosci nessuno nel Kolo? Lascia il tuo numero e uno dei membri ti chiamerà per assicurarsi che le regole ti siano chiare e per introdurti nel Kolo tramite il codice.",
+    "uvod_osnov": "Lascia il tuo numero e uno dei membri ti chiamerà per assicurarsi che le regole ti siano chiare e per introdurti nel Kolo tramite il codice.",
     "zasto_naslov": "Perché una conversazione",
     "zasto": "Nel Kolo le persone si conoscono tra loro, ed è su questo che si regge la fiducia.",
-    "zasto_razgovor": "Parlando vi conoscete, e puoi chiedere tutto quello che non ti è chiaro.",
-    "zasto_kod": "Durante la conversazione il membro del Kolo ti introduce nel Kolo: digita il codice che gli detti.",
     "zasto_potvrda": "La conversazione serve a conoscervi: il custode del Kolo vede che sei una persona reale e che le regole ti sono chiare, e tu chiedi tutto quello che non ti è chiaro.",
     "zasto_potvrda_kod": "Durante la conversazione può confermarti digitando il codice che gli detti.",
-    "u_kolu": "Quando entri, vedi i numeri di telefono degli inserzionisti e puoi scrivere a chiunque nel Kolo, e dai tuoi annunci sparisce l’indicazione che non sei nel Kolo.",
     "osnov_donacija": "La Fondazione ha accertato l’arrivo della tua donazione.",
     "osnov_pokroviteljstvo": "La Fondazione ha accertato l’arrivo della sponsorizzazione della tua domanda.",
     "osnov_gazdinstvo_rpg": "I tuoi annunci di cibo nostrano sono alla Fondazione.",
@@ -4021,7 +4018,7 @@
     "pristanak_prikazi": "Mostra tutto il testo",
     "izmeni_podatke": "Modifica i dati",
     "obavezno_osim_poslednjeg": "È tutto obbligatorio, tranne l’ultimo campo.",
-    "ime_i_broj_napomena": "Nome e numero di telefono li vede il membro del Kolo che ti chiama. Sul profilo compaiono solo se li attivi.",
+    "ime_i_broj_napomena": "Nome e numero di telefono li vede il membro del Kolo che ti chiama.",
     "broj_inostranstvo": "Se vivi all’estero, inserisci un numero su cui hai Viber o WhatsApp. Ti chiameremo con Viber o WhatsApp."
   },
   "spisak": {

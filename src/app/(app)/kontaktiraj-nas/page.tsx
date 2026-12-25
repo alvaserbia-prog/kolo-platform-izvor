@@ -15,7 +15,6 @@ import {
 } from "@/lib/protokol/zahtev-razgovor";
 import KontaktObrazac from "./KontaktObrazac";
 import { prisma } from "@/lib/prisma";
-import { ROK_POZIVA_DANA } from "@/lib/potvrda-clana-pravila";
 import NaslovStranice from "@/components/ui/NaslovStranice";
 import Stranica from "@/components/ui/Stranica";
 
@@ -91,26 +90,17 @@ export default async function KontaktirajNasPage({
           radiPotvrde
             ? t("uvod_potvrda")
             : osnov === "ZAHTEV"
-              ? t("uvod", { rok: ROK_POZIVA_DANA })
-              : `${t(`osnov_${osnov.toLowerCase()}`)} ${t("uvod_osnov", { rok: ROK_POZIVA_DANA })}`
+              ? t("uvod")
+              : `${t(`osnov_${osnov.toLowerCase()}`)} ${t("uvod_osnov")}`
         }
       />
-      {/* Zašto razgovor (odluka vlasnika 29.11.2026): poverenje i pravila, i šta se u
-          Kolu dobija. Ranije je stranica tražila ime i broj pre nego što kaže zašto
-          (simulirani korisnici: „šta dobijam, ne piše" → odustajanje). */}
-      {/* 172 (20.12.2026): isti tekst u jednom pasusu, da obrazac počne na prvom ekranu
-          telefona; šta se u Kolu dobija stoji odmah ispod, sitnije. */}
-      {!moj && (
-        <div className="mb-3 space-y-1.5 text-sm leading-relaxed text-kolo-text">
-          <p>
-            <span className="font-semibold">{t("zasto_naslov")}: </span>
-            {t("zasto")} {radiPotvrde ? t("zasto_potvrda") : t("zasto_razgovor")}{" "}
-            {/* Uvođenje, odnosno potvrda, može i tokom razgovora (dokaz stvarnosti čl. 12
-                st. 2, set 5.2.2: „u razgovoru", trenutak se ne određuje). */}
-            {radiPotvrde ? t("zasto_potvrda_kod") : t("zasto_kod")}
-          </p>
-          {!radiPotvrde && <p className="text-kolo-muted">{t("u_kolu")}</p>}
-        </div>
+      {/* Na zahtevu za razgovor stoji samo uvod (odluka vlasnika 25.12.2026); „Zašto
+          razgovor" ostaje kod razgovora radi potvrde. */}
+      {!moj && radiPotvrde && (
+        <p className="mb-3 text-sm leading-relaxed text-kolo-text">
+          <span className="font-semibold">{t("zasto_naslov")}: </span>
+          {t("zasto")} {t("zasto_potvrda")} {t("zasto_potvrda_kod")}
+        </p>
       )}
       {/* Ko je već na spisku prvo vidi karticu stanja (od kada je na spisku i do kada
           ga zovu); obrazac se otvara tek na „Izmeni podatke". Obaveštenje pre ulaska

@@ -3971,15 +3971,12 @@
   "kontakt": {
     "fali_pristanak": "Gib an, dass du einwilligst.",
     "naslov": "Ich möchte angerufen werden",
-    "uvod": "Du kennst niemanden im Kolo? Hinterlass deine Nummer, und ein Kolo-Mitglied ruft dich an, spätestens in {rok} Tagen.",
-    "uvod_osnov": "Hinterlass deine Nummer, und ein Kolo-Mitglied ruft dich an, spätestens in {rok} Tagen.",
+    "uvod": "Du kennst niemanden im Kolo? Hinterlass deine Nummer, und eines der Mitglieder ruft dich an, um sich zu vergewissern, dass du die Regeln verstanden hast, und dich über deinen Code ins Kolo zu bringen.",
+    "uvod_osnov": "Hinterlass deine Nummer, und eines der Mitglieder ruft dich an, um sich zu vergewissern, dass du die Regeln verstanden hast, und dich über deinen Code ins Kolo zu bringen.",
     "zasto_naslov": "Warum ein Gespräch",
     "zasto": "Im Kolo kennen sich die Menschen untereinander, und darauf beruht das Vertrauen.",
-    "zasto_razgovor": "Im Gespräch lernt ihr euch kennen, und du fragst alles, was dir nicht klar ist.",
-    "zasto_kod": "Während des Gesprächs bringt dich das Kolo-Mitglied ins Kolo: Es gibt den Code ein, den du ihm diktierst.",
     "zasto_potvrda": "Das Gespräch ist zum Kennenlernen da: Der Kolo-Hüter sieht, dass du ein echter Mensch bist und die Regeln kennst, und du fragst alles, was dir nicht klar ist.",
     "zasto_potvrda_kod": "Während des Gesprächs kann er dich bestätigen, indem er den Code eingibt, den du ihm diktierst.",
-    "u_kolu": "Im Kolo siehst du die Telefonnummern der Inserenten und kannst jedem im Kolo schreiben, und an deinen Anzeigen steht nicht mehr, dass du nicht im Kolo bist.",
     "osnov_donacija": "Die Stiftung hat den Eingang deiner Spende festgestellt.",
     "osnov_pokroviteljstvo": "Die Stiftung hat den Eingang des Sponsorings aus deiner Anmeldung festgestellt.",
     "osnov_gazdinstvo_rpg": "Deine Anzeigen für hausgemachte Lebensmittel sind bei der Stiftung.",
@@ -4021,7 +4018,7 @@
     "pristanak_prikazi": "Ganzen Text anzeigen",
     "izmeni_podatke": "Daten ändern",
     "obavezno_osim_poslednjeg": "Alles ist Pflicht außer dem letzten Feld.",
-    "ime_i_broj_napomena": "Name und Telefonnummer sieht das Kolo-Mitglied, das dich anruft. Auf deinem Profil stehen sie nur, wenn du das einschaltest.",
+    "ime_i_broj_napomena": "Name und Telefonnummer sieht das Kolo-Mitglied, das dich anruft.",
     "broj_inostranstvo": "Wenn du im Ausland bist, gib die Nummer an, mit der du Viber oder WhatsApp nutzt. Wir rufen dich über Viber oder WhatsApp an."
   },
   "spisak": {

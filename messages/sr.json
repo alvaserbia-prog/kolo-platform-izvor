@@ -5227,15 +5227,12 @@
   "kontakt": {
     "fali_pristanak": "Označi da pristaješ.",
     "naslov": "Želim da me neko nazove",
-    "uvod": "Ne poznaješ nikoga u Kolu? Ostavi broj i nazvaće te član Kola, najkasnije za {rok} dana.",
-    "uvod_osnov": "Ostavi broj i nazvaće te član Kola, najkasnije za {rok} dana.",
+    "uvod": "Ne poznaješ nikoga u Kolu? Ostavi broj i nazvaće te neko od članova da se uveri da si razumeo pravila i da te preko koda uvede u Kolo.",
+    "uvod_osnov": "Ostavi broj i nazvaće te neko od članova da se uveri da si razumeo pravila i da te preko koda uvede u Kolo.",
     "zasto_naslov": "Zašto razgovor",
     "zasto": "U Kolu se ljudi međusobno znaju, i na tome stoji poverenje.",
-    "zasto_razgovor": "U razgovoru se upoznate i pitaš sve što ti nije jasno.",
-    "zasto_kod": "Tokom razgovora te član Kola uvodi u Kolo: ukuca kod koji mu izdiktiraš.",
     "zasto_potvrda": "Razgovor služi da se upoznate: čuvar Kola vidi da si stvaran čovek i da su ti pravila jasna, a ti ga pitaš sve što ti nije jasno.",
     "zasto_potvrda_kod": "Tokom razgovora može da te potvrdi tako što ukuca kod koji mu izdiktiraš.",
-    "u_kolu": "Kad uđeš, vidiš brojeve telefona oglašivača i možeš da pišeš svakome u Kolu, a sa tvojih oglasa nestaje oznaka da nisi u Kolu.",
     "osnov_donacija": "Fondacija je utvrdila prijem tvoje donacije.",
     "osnov_pokroviteljstvo": "Fondacija je utvrdila prijem pokroviteljstva po tvojoj prijavi.",
     "osnov_gazdinstvo_rpg": "Tvoji oglasi domaće hrane su kod Fondacije.",
@@ -5277,7 +5274,7 @@
     "pristanak_prikazi": "Prikaži ceo tekst",
     "izmeni_podatke": "Izmeni podatke",
     "obavezno_osim_poslednjeg": "Obavezno je sve osim poslednjeg polja.",
-    "ime_i_broj_napomena": "Ime i broj telefona vidi član Kola koji te zove. Na profilu se vide samo ako to uključiš.",
+    "ime_i_broj_napomena": "Ime i broj telefona vidi član Kola koji te zove.",
     "broj_inostranstvo": "Ako si iz inostranstva, upiši broj na kome imaš Viber ili WhatsApp. Zvaćemo te Viberom ili WhatsAppom."
   },
   "spisak": {

@@ -3971,15 +3971,12 @@
   "kontakt": {
     "fali_pristanak": "Coche la case pour donner ton accord.",
     "naslov": "Je veux qu’on m’appelle",
-    "uvod": "Tu ne connais personne dans le Kolo ? Laisse ton numéro et un membre du Kolo t’appellera, dans un délai de {rok} jours au plus tard.",
-    "uvod_osnov": "Laisse ton numéro et un membre du Kolo t’appellera, dans un délai de {rok} jours au plus tard.",
+    "uvod": "Tu ne connais personne dans le Kolo ? Laisse ton numéro et l’un des membres t’appellera pour s’assurer que tu as compris les règles et te faire entrer dans le Kolo grâce à ton code.",
+    "uvod_osnov": "Laisse ton numéro et l’un des membres t’appellera pour s’assurer que tu as compris les règles et te faire entrer dans le Kolo grâce à ton code.",
     "zasto_naslov": "Pourquoi une conversation",
     "zasto": "Dans le Kolo, les gens se connaissent entre eux, et c’est là-dessus que repose la confiance.",
-    "zasto_razgovor": "Pendant la conversation, vous faites connaissance et tu poses toutes tes questions.",
-    "zasto_kod": "Pendant la conversation, le membre du Kolo te fait entrer dans le Kolo : il saisit le code que tu lui dictes.",
     "zasto_potvrda": "La conversation sert à faire connaissance : le gardien du Kolo voit que tu es une personne réelle et que les règles sont claires pour toi, et tu lui poses toutes tes questions.",
     "zasto_potvrda_kod": "Pendant la conversation, il peut te confirmer en saisissant le code que tu lui dictes.",
-    "u_kolu": "Une fois entré, tu vois les numéros de téléphone des annonceurs et tu peux écrire à tout le monde dans le Kolo ; la mention indiquant que tu n’es pas dans le Kolo disparaît de tes annonces.",
     "osnov_donacija": "La Fondation a constaté la réception de ton don.",
     "osnov_pokroviteljstvo": "La Fondation a constaté la réception du mécénat de ta demande.",
     "osnov_gazdinstvo_rpg": "Tes annonces d’aliments maison sont à la Fondation.",
@@ -4021,7 +4018,7 @@
     "pristanak_prikazi": "Afficher tout le texte",
     "izmeni_podatke": "Modifier mes données",
     "obavezno_osim_poslednjeg": "Tout est obligatoire, sauf le dernier champ.",
-    "ime_i_broj_napomena": "Le membre du Kolo qui t’appelle voit ton nom et ton numéro de téléphone. Ils ne sont visibles sur ton profil que si tu l’actives.",
+    "ime_i_broj_napomena": "Le membre du Kolo qui t’appelle voit ton nom et ton numéro de téléphone.",
     "broj_inostranstvo": "Si tu es à l’étranger, saisis le numéro sur lequel tu as Viber ou WhatsApp. Nous t’appellerons par Viber ou WhatsApp."
   },
   "spisak": {

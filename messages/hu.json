@@ -3971,15 +3971,12 @@
   "kontakt": {
     "fali_pristanak": "Jelöld be, hogy hozzájárulsz.",
     "naslov": "Szeretném, ha felhívna valaki",
-    "uvod": "Nem ismersz senkit a Kolóban? Hagyd meg a számodat, és egy Kolo-tag legkésőbb {rok} napon belül felhív.",
-    "uvod_osnov": "Hagyd meg a számodat, és egy Kolo-tag legkésőbb {rok} napon belül felhív.",
+    "uvod": "Nem ismersz senkit a Kolóban? Hagyd meg a számodat, és az egyik tag felhív, hogy meggyőződjön arról, hogy érted a szabályokat, és a kódod segítségével bevezessen a Kolóba.",
+    "uvod_osnov": "Hagyd meg a számodat, és az egyik tag felhív, hogy meggyőződjön arról, hogy érted a szabályokat, és a kódod segítségével bevezessen a Kolóba.",
     "zasto_naslov": "Miért a beszélgetés",
     "zasto": "A Kolóban az emberek ismerik egymást, és erre épül a bizalom.",
-    "zasto_razgovor": "A beszélgetésben megismerkedtek, és mindent megkérdezhetsz, ami nem világos.",
-    "zasto_kod": "A beszélgetés során a Kolo-tag bevezet a Kolóba: beírja a kódot, amelyet lediktálsz neki.",
     "zasto_potvrda": "A beszélgetés arra szolgál, hogy megismerkedjetek: a Kolo-őrző látja, hogy valódi ember vagy, és hogy érted a szabályokat, te pedig megkérdezel tőle mindent, ami nem világos számodra.",
     "zasto_potvrda_kod": "A beszélgetés közben megerősíthet úgy, hogy beírja a kódot, amelyet lediktálsz neki.",
-    "u_kolu": "Amikor belépsz, látod a hirdetők telefonszámát, és bárkinek írhatsz a Kolóban, a hirdetéseidről pedig eltűnik a jelölés, hogy nem vagy a Kolóban.",
     "osnov_donacija": "Az Alapítvány megállapította az adományod beérkezését.",
     "osnov_pokroviteljstvo": "Az Alapítvány megállapította a bejelentésed szerinti pártfogás beérkezését.",
     "osnov_gazdinstvo_rpg": "A házi élelmiszer-hirdetéseid az Alapítványnál vannak.",
@@ -4021,7 +4018,7 @@
     "pristanak_prikazi": "A teljes szöveg megjelenítése",
     "izmeni_podatke": "Adatok szerkesztése",
     "obavezno_osim_poslednjeg": "Az utolsó mező kivételével minden kötelező.",
-    "ime_i_broj_napomena": "A nevedet és a telefonszámodat a téged hívó Kolo-tag látja. A profilodon csak akkor látszanak, ha ezt bekapcsolod.",
+    "ime_i_broj_napomena": "A nevedet és a telefonszámodat a téged hívó Kolo-tag látja.",
     "broj_inostranstvo": "Ha külföldről vagy, olyan számot adj meg, amelyen van Vibered vagy WhatsAppod. Viberen vagy WhatsAppon hívunk majd."
   },
   "spisak": {

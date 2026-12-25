@@ -3971,15 +3971,12 @@
   "kontakt": {
     "fali_pristanak": "Označ, že súhlasíš.",
     "naslov": "Chcem, aby mi niekto zavolal",
-    "uvod": "Nepoznáš nikoho v Kole? Nechaj číslo a zavolá ti člen Kola, najneskôr do {rok} dní.",
-    "uvod_osnov": "Nechaj číslo a zavolá ti člen Kola, najneskôr do {rok} dní.",
+    "uvod": "Nepoznáš nikoho v Kole? Nechaj číslo a zavolá ti niekto z členov, aby sa presvedčil, že rozumieš pravidlám, a aby ťa pomocou kódu uviedol do Kola.",
+    "uvod_osnov": "Nechaj číslo a zavolá ti niekto z členov, aby sa presvedčil, že rozumieš pravidlám, a aby ťa pomocou kódu uviedol do Kola.",
     "zasto_naslov": "Prečo rozhovor",
     "zasto": "V Kole sa ľudia navzájom poznajú a na tom stojí dôvera.",
-    "zasto_razgovor": "V rozhovore sa zoznámite a môžeš sa opýtať na všetko, čo ti nie je jasné.",
-    "zasto_kod": "Počas rozhovoru ťa člen Kola uvedie do Kola: zadá kód, ktorý mu nadiktuješ.",
     "zasto_potvrda": "Rozhovor slúži na to, aby ste sa zoznámili: strážca Kola vidí, že si skutočný človek a že ti sú pravidlá jasné, a ty sa ho môžeš opýtať na všetko, čo ti nie je jasné.",
     "zasto_potvrda_kod": "Počas rozhovoru ťa môže potvrdiť tak, že zadá kód, ktorý mu nadiktuješ.",
-    "u_kolu": "Keď vstúpiš, vidíš telefónne čísla inzerentov a môžeš písať komukoľvek v Kole a z tvojich inzerátov zmizne označenie, že nie si v Kole.",
     "osnov_donacija": "Fondácia zistila prijatie tvojho daru.",
     "osnov_pokroviteljstvo": "Fondácia zistila prijatie patronátu podľa tvojej prihlášky.",
     "osnov_gazdinstvo_rpg": "Tvoje inzeráty domácich potravín sú u Fondácie.",
@@ -4021,7 +4018,7 @@
     "pristanak_prikazi": "Zobraziť celý text",
     "izmeni_podatke": "Upraviť údaje",
     "obavezno_osim_poslednjeg": "Povinné je všetko okrem posledného poľa.",
-    "ime_i_broj_napomena": "Meno a telefónne číslo vidí člen Kola, ktorý ti volá. Na profile sú viditeľné iba vtedy, ak to zapneš.",
+    "ime_i_broj_napomena": "Meno a telefónne číslo vidí člen Kola, ktorý ti volá.",
     "broj_inostranstvo": "Ak si zo zahraničia, uveď číslo, na ktorom máš Viber alebo WhatsApp. Zavoláme ti cez Viber alebo WhatsApp."
   },
   "spisak": {
