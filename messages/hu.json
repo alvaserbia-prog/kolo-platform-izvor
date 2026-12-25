@@ -3253,6 +3253,8 @@
     "gazdinstvo_prijava_ukinuta_tekst": "Házi élelmiszerhez elég három hirdetés, amelyen bejelölöd, hogy magad állítod elő. A nyilvántartásba bejegyzett gazdaságot pártfogóként jegyezheted be, és utalványokat adhatsz. A megkapott POEN megmarad.",
     "domaca_hrana_obelezena_naslov": "{n} házi élelmiszer-hirdetésed van a szükséges {broj} közül",
     "domaca_hrana_obelezena_tekst": "Adj hozzá még {jos} hirdetést, és {iznos} POEN-t kapsz, amikor az Alapítvány átnézi és jóváhagyja őket. Ha még nem vagy a Kolóban, akkor jegyzik be, amikor belépsz. A jelölést az Alapítvány tette fel: ha az élelmiszert nem magad állítod elő, vedd le a hirdetés szerkesztésekor.",
+    "domaca_hrana_obelezena_odobren_naslov": "Az élelmiszer-hirdetésed mostantól DOMAĆE jelölést visel",
+    "domaca_hrana_obelezena_odobren_tekst": "A jelölést az Alapítvány tette fel, mert a hirdetésen nem szerepelt. Ha ezt az élelmiszert nem magad állítod elő, vedd le a hirdetés szerkesztésekor.",
     "domaca_hrana_obelezena_sve_naslov": "{broj} házi élelmiszer-hirdetésed van",
     "domaca_hrana_obelezena_sve_tekst": "Amikor az Alapítvány átnézi és jóváhagyja őket, {iznos} POEN-t kapsz. Ha még nem vagy a Kolóban, akkor jegyzik be, amikor belépsz. A jelölést az Alapítvány tette fel: ha az élelmiszert nem magad állítod elő, vedd le a hirdetés szerkesztésekor.",
     "upis_pokrovitelja_obrisan_naslov": "A bejegyzést törölték",

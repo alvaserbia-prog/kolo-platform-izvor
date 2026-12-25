@@ -3253,6 +3253,8 @@
     "gazdinstvo_prijava_ukinuta_tekst": "Für hausgemachte Lebensmittel genügen drei Anzeigen, bei denen du angibst, dass du sie selbst erzeugst. Einen im Register eingetragenen Hof kannst du als Sponsor eintragen und Gutscheine geben. Die POEN, die du bekommen hast, bleiben.",
     "domaca_hrana_obelezena_naslov": "Du hast {n} von {broj} Anzeigen für hausgemachte Lebensmittel",
     "domaca_hrana_obelezena_tekst": "Gib noch {jos} auf und du bekommst {iznos} POEN, sobald die Stiftung sie geprüft und genehmigt hat. Wenn du noch nicht im Kolo bist, werden sie dir eingetragen, sobald du hineinkommst. Das Zeichen hat die Stiftung gesetzt: Wenn du die Lebensmittel nicht selbst erzeugst, nimm es beim Ändern der Anzeige heraus.",
+    "domaca_hrana_obelezena_odobren_naslov": "Dein Lebensmittelangebot trägt jetzt das Zeichen DOMAĆE",
+    "domaca_hrana_obelezena_odobren_tekst": "Das Zeichen hat die Stiftung gesetzt, weil es in der Anzeige fehlte. Wenn du diese Lebensmittel nicht selbst erzeugst, nimm es beim Ändern der Anzeige heraus.",
     "domaca_hrana_obelezena_sve_naslov": "Du hast {broj} Anzeigen für hausgemachte Lebensmittel",
     "domaca_hrana_obelezena_sve_tekst": "Sobald die Stiftung sie geprüft und genehmigt hat, bekommst du {iznos} POEN. Wenn du noch nicht im Kolo bist, werden sie dir eingetragen, sobald du hineinkommst. Das Zeichen hat die Stiftung gesetzt: Wenn du die Lebensmittel nicht selbst erzeugst, nimm es beim Ändern der Anzeige heraus.",
     "upis_pokrovitelja_obrisan_naslov": "Der Eintrag ist gelöscht",

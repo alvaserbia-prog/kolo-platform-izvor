@@ -3253,6 +3253,8 @@
     "gazdinstvo_prijava_ukinuta_tekst": "Per il cibo nostrano bastano tre annunci in cui indichi che lo produci tu. Se l’azienda agricola è iscritta nel registro, puoi registrarla come sponsor e offrire buoni. I POEN che hai ricevuto restano.",
     "domaca_hrana_obelezena_naslov": "Hai {n} annunci di cibo nostrano su {broj}",
     "domaca_hrana_obelezena_tekst": "Aggiungine ancora {jos} e ricevi {iznos} POEN, quando la Fondazione li esamina e li approva. Se non sei ancora nel Kolo, ti vengono annotati quando entri. L’etichetta l’ha messa la Fondazione: se il cibo non lo produci tu, toglila modificando l’annuncio.",
+    "domaca_hrana_obelezena_odobren_naslov": "La tua offerta di cibo ora porta l’etichetta NOSTRANO",
+    "domaca_hrana_obelezena_odobren_tekst": "L’etichetta l’ha messa la Fondazione, perché l’annuncio ne era privo. Se quel cibo non lo produci tu, toglila modificando l’annuncio.",
     "domaca_hrana_obelezena_sve_naslov": "Hai {broj} annunci di cibo nostrano",
     "domaca_hrana_obelezena_sve_tekst": "Quando la Fondazione li esamina e li approva, ricevi {iznos} POEN. Se non sei ancora nel Kolo, ti vengono annotati quando entri. L’etichetta l’ha messa la Fondazione: se il cibo non lo produci tu, toglila modificando l’annuncio.",
     "upis_pokrovitelja_obrisan_naslov": "La registrazione è stata eliminata",

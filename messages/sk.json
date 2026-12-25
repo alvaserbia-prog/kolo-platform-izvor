@@ -3253,6 +3253,8 @@
     "gazdinstvo_prijava_ukinuta_tekst": "Na domáce potraviny stačia tri inzeráty, na ktorých označíš, že ich sám vyrábaš. Usadlosť zapísanú v registri môžeš zapísať ako patróna a dávať poukážky. POENY, ktoré si dostal, zostávajú.",
     "domaca_hrana_obelezena_naslov": "Máš {n} z {broj} inzerátov domácich potravín",
     "domaca_hrana_obelezena_tekst": "Pridaj ešte {jos} a dostaneš {iznos} POENOV, keď ich Fondácia posúdi a schváli. Ak ešte nie si v Kole, zapíšu sa ti, keď vstúpiš. Označenie pridala Fondácia: ak potraviny sám nevyrábaš, odstráň ho pri úprave inzerátu.",
+    "domaca_hrana_obelezena_odobren_naslov": "Tvoja ponuka potravín odteraz nesie označenie DOMAĆE",
+    "domaca_hrana_obelezena_odobren_tekst": "Označenie pridala Fondácia, lebo inzerát ho nemal. Ak tieto potraviny sám nevyrábaš, odstráň ho pri úprave inzerátu.",
     "domaca_hrana_obelezena_sve_naslov": "Máš {broj} inzeráty domácich potravín",
     "domaca_hrana_obelezena_sve_tekst": "Keď ich Fondácia posúdi a schváli, dostaneš {iznos} POENOV. Ak ešte nie si v Kole, zapíšu sa ti, keď vstúpiš. Označenie pridala Fondácia: ak potraviny sám nevyrábaš, odstráň ho pri úprave inzerátu.",
     "upis_pokrovitelja_obrisan_naslov": "Zápis je vymazaný",

@@ -3253,6 +3253,8 @@
     "gazdinstvo_prijava_ukinuta_tekst": "Para los alimentos caseros bastan tres anuncios en los que marques que los produces tú. Una explotación inscrita en el registro la puedes inscribir como patrocinadora y ofrecer vales. Los POEN que has recibido se mantienen.",
     "domaca_hrana_obelezena_naslov": "Tienes {n} de {broj} anuncios de alimentos caseros",
     "domaca_hrana_obelezena_tekst": "Añade {jos} más y recibirás {iznos} POEN cuando la Fundación los revise y apruebe. Si aún no estás en el Kolo, se te anotan cuando entres. La marca la ha puesto la Fundación: si no produces tú la comida, quítala editando el anuncio.",
+    "domaca_hrana_obelezena_odobren_naslov": "Tu oferta de alimentos lleva ahora la etiqueta CASERO",
+    "domaca_hrana_obelezena_odobren_tekst": "La etiqueta la ha puesto la Fundación, porque el anuncio no la tenía. Si no produces tú esa comida, quítala editando el anuncio.",
     "domaca_hrana_obelezena_sve_naslov": "Tienes {broj} anuncios de alimentos caseros",
     "domaca_hrana_obelezena_sve_tekst": "Cuando la Fundación los revise y apruebe, recibirás {iznos} POEN. Si aún no estás en el Kolo, se te anotan cuando entres. La marca la ha puesto la Fundación: si no produces tú la comida, quítala editando el anuncio.",
     "upis_pokrovitelja_obrisan_naslov": "La inscripción se ha eliminado",

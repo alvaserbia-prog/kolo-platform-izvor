@@ -3253,6 +3253,8 @@
     "gazdinstvo_prijava_ukinuta_tekst": "Za domaću hranu su dovoljna tri oglasa na kojima označiš da je sam proizvodiš. Gazdinstvo upisano u registar možeš upisati kao pokrovitelja i davati vaučere. POENI koje si dobio ostaju.",
     "domaca_hrana_obelezena_naslov": "Imaš {n} od {broj} oglasa domaće hrane",
     "domaca_hrana_obelezena_tekst": "Dodaj još {jos} i dobijaš {iznos} POENA, kad ih Fondacija pregleda i odobri. Ako još nisi u Kolu, upisuju ti se kad uđeš. Oznaku je stavila Fondacija: ako hranu ne proizvodiš sam, skini je u izmjeni oglasa.",
+    "domaca_hrana_obelezena_odobren_naslov": "Tvoja ponuda hrane sada nosi oznaku DOMAĆE",
+    "domaca_hrana_obelezena_odobren_tekst": "Oznaku je stavila Fondacija, jer je oglas bio bez nje. Ako tu hranu ne proizvodiš sam, skini je u izmjeni oglasa.",
     "domaca_hrana_obelezena_sve_naslov": "Imaš {broj} oglasa domaće hrane",
     "domaca_hrana_obelezena_sve_tekst": "Kad ih Fondacija pregleda i odobri, dobijaš {iznos} POENA. Ako još nisi u Kolu, upisuju ti se kad uđeš. Oznaku je stavila Fondacija: ako hranu ne proizvodiš sam, skini je u izmjeni oglasa.",
     "upis_pokrovitelja_obrisan_naslov": "Upis je obrisan",

@@ -68,13 +68,20 @@ const NEOZNACEN_OGLAS_HRANE = {
 const AKCIJA_OBELEZENO = "DOMACA_HRANA_OBELEZENA";
 
 /**
- * Oglasi hrane bez oznake, po oglašivaču, za Admin → Domaća hrana. Izostaju ljudi koji već imaju
- * odluku ili su na pregledu, oni čijoj državi domaća hrana nije otvorena, i oglasi koje je Fondacija
+ * Oglasi hrane bez oznake, po oglašivaču, za Admin → Domaća hrana i broj uz taj tab. Ulaze i oglasi
+ * odobrenih proizvođača (odluka vlasnika 25.12.2026). Izostaju ljudi na pregledu, vraćeni na dopunu i
+ * oni sa poništenim odobrenjem, oni čijoj državi domaća hrana nije otvorena, i oglasi koje je Fondacija
  * već jednom označila: oglašivač je tada oznaku skinuo, a njegova reč je poslednja.
  */
 export async function oglasiHraneBezOznake() {
   const oglasi = await prisma.marketplaceListing.findMany({
-    where: { ...NEOZNACEN_OGLAS_HRANE, seller: { status: "ACTIVE", deaktiviranAt: null, proizvodjacHrane: null } },
+    where: {
+      ...NEOZNACEN_OGLAS_HRANE,
+      seller: {
+        status: "ACTIVE", deaktiviranAt: null,
+        OR: [{ proizvodjacHrane: null }, { proizvodjacHrane: { status: ProizvodjacStatus.ODOBREN } }],
+      },
+    },
     orderBy: { createdAt: "asc" },
     select: { id: true, title: true, seller: { select: { id: true, pseudonim: true, location: true } } },
   });
@@ -91,6 +98,11 @@ export async function oglasiHraneBezOznake() {
     ljudi.set(o.seller.id, c);
   }
   return [...ljudi.values()];
+}
+
+/** Koliko oglasa hrane bez oznake čeka Fondaciju: isti spisak koji tab prikazuje. */
+export async function brojOglasaHraneBezOznake(): Promise<number> {
+  return (await oglasiHraneBezOznake()).reduce((z, c) => z + c.oglasi.length, 0);
 }
 
 /**
@@ -122,6 +134,19 @@ export async function obeleziDomacuHranu(adminId: string, izabrani: unknown): Pr
 }
 
 async function javiObelezeno(userId: string) {
+  const p = await prisma.proizvodjacHrane.findUnique({ where: { userId }, select: { status: true } });
+  // Odobren proizvođač ne skuplja oglase za doprinos: oglas odmah nosi DOMAĆE.
+  if (p?.status === ProizvodjacStatus.ODOBREN) {
+    await obavesti(userId, {
+      tip: AKCIJA_OBELEZENO,
+      kljuc: "notifikacije.domaca_hrana_obelezena_odobren",
+      parametri: {},
+      naslov: "Tvoja ponuda hrane sada nosi oznaku DOMAĆE",
+      tekst: "Oznaku je stavila Fondacija, jer je oglas bio bez nje. Ako tu hranu ne proizvodiš sam, skini je u izmeni oglasa.",
+      link: "/profil/oglasi",
+    });
+    return;
+  }
   const n = (await oglasiDomaceHrane(userId)).length;
   const sve = n >= MIN_OGLASA_DOMACE_HRANE;
   const iznos = IZNOS_DOMACA_HRANA.toLocaleString("sr-RS");

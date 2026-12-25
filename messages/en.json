@@ -3253,6 +3253,8 @@
     "gazdinstvo_prijava_ukinuta_tekst": "For home-produced food, three listings on which you tick that you make it yourself are enough. A farm entered in the register can be entered as a sponsor and give vouchers. The POEN you have received remain.",
     "domaca_hrana_obelezena_naslov": "You have {n} of {broj} home-produced food listings",
     "domaca_hrana_obelezena_tekst": "Add {jos} more and you get {iznos} POEN, once the Foundation reviews and approves them. If you are not in the Kolo yet, they are recorded when you join. The mark was set by the Foundation: if you do not make the food yourself, remove it when editing the listing.",
+    "domaca_hrana_obelezena_odobren_naslov": "Your food listing now carries the DOMAĆE label",
+    "domaca_hrana_obelezena_odobren_tekst": "The label was added by the Foundation, because the listing did not have it. If you do not make that food yourself, remove it when editing the listing.",
     "domaca_hrana_obelezena_sve_naslov": "You have {broj} home-produced food listings",
     "domaca_hrana_obelezena_sve_tekst": "Once the Foundation reviews and approves them, you get {iznos} POEN. If you are not in the Kolo yet, they are recorded when you join. The mark was set by the Foundation: if you do not make the food yourself, remove it when editing the listing.",
     "upis_pokrovitelja_obrisan_naslov": "The entry has been deleted",

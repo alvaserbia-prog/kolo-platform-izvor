@@ -3,8 +3,8 @@
 /**
  * Domaća hrana — Fondacija pregleda tri oglasa proizvođača i odobrava 5.000 POEN-a (odluka
  * vlasnika 23.12.2026). Vraćanje traži razlog; oglasi ostaju na Pijaci. Poništenje
- * odobrenja (neistinita izjava) otpisuje POEN i vidi ga samo superadmin. Zatečene oglase hrane
- * bez oznake označava Fondacija, a oglašivač dobija obaveštenje i može da skine oznaku.
+ * odobrenja (neistinita izjava) otpisuje POEN i vidi ga samo superadmin. Oglase hrane
+ * bez oznake, i odobrenih proizvođača, označava Fondacija, a oglašivač dobija obaveštenje i može da skine oznaku.
  */
 
 import { useCallback, useEffect, useState } from "react";
@@ -94,6 +94,7 @@ export default function DomacaHranaTab({ jeSuperadmin, onDone }: { jeSuperadmin:
       setObelezeno(d.obelezeno ?? 0);
       setIzabrani([]);
       await ucitaj();
+      onDone?.();
     } finally {
       setSalje(false);
     }

@@ -3253,6 +3253,8 @@
     "gazdinstvo_prijava_ukinuta_tekst": "Pour les aliments maison, trois annonces suffisent, dans lesquelles tu indiques que tu les produis toi-même. Une exploitation inscrite au registre peut être inscrite comme mécène et donner des bons. Les POEN que tu as reçus te restent.",
     "domaca_hrana_obelezena_naslov": "Tu as {n} annonces d’aliments maison sur {broj}",
     "domaca_hrana_obelezena_tekst": "Ajoutes-en encore {jos} et tu reçois {iznos} POEN, une fois que la Fondation les a examinées et approuvées. Si tu n’es pas encore dans le Kolo, ils te seront inscrits quand tu y entreras. C’est la Fondation qui a ajouté la mention : si tu ne produis pas ces aliments toi-même, retire-la en modifiant l’annonce.",
+    "domaca_hrana_obelezena_odobren_naslov": "Ton offre d’aliments porte désormais la mention DOMAĆE",
+    "domaca_hrana_obelezena_odobren_tekst": "C’est la Fondation qui a ajouté la mention, car l’annonce ne l’avait pas. Si tu ne produis pas ces aliments toi-même, retire-la en modifiant l’annonce.",
     "domaca_hrana_obelezena_sve_naslov": "Tu as {broj} annonces d’aliments maison",
     "domaca_hrana_obelezena_sve_tekst": "Quand la Fondation les aura examinées et approuvées, tu recevras {iznos} POEN. Si tu n’es pas encore dans le Kolo, ils te seront inscrits quand tu y entreras. C’est la Fondation qui a ajouté la mention : si tu ne produis pas ces aliments toi-même, retire-la en modifiant l’annonce.",
     "upis_pokrovitelja_obrisan_naslov": "L’inscription est supprimée",
