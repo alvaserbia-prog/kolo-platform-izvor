@@ -288,7 +288,7 @@ Ukupan upisani iznos, broj koraka i preostalo do granice stoje na stranici „Os
         pitanje: `Šta su pokrovitelji i koja je razlika u odnosu na donaciju?`,
         odgovor: `Donaciju daje čovjek, u novcu. Pokrovitelj je firma, udruženje ili registrovano gazdinstvo koje daje robu ili usluge preko vaučera, iz Srbije, Bosne i Hercegovine, Crne Gore ili Hrvatske. Pokroviteljstvo u novcu još nije počelo.
 
-Firmu ili gazdinstvo upisuje neko ko je u Kolu, na strani „Firme i gazdinstva“. Kad Fondacija odobri upis, pravi vaučere: napiše šta se dobija, koliko vaučera i cijenu iz cjenovnika. Njemu se upisuje onoliko POENA kolika je vrijednost ugovora: jedan dinar, jedan POEN. Najmanja vrijednost je 10.000 dinara, a prvi put najviše 50.000. Cijena u markama i eurima računa se ovako: 1 KM je 60 dinara, 1 euro 120 dinara.
+Firmu ili gazdinstvo upisuje neko ko je u Kolu, na strani „Firme i gazdinstva“. Kad Fondacija odobri upis, pravi vaučere: napiše šta se dobija, koliko vaučera i cijenu iz cjenovnika. Njemu se upisuje onoliko POENA kolika je vrijednost ugovora: jedan dinar, jedan POEN. Najmanja vrijednost je 10.000 dinara, a prvi put najviše 40.000. Cijena u markama i eurima računa se ovako: 1 KM je 60 dinara, 1 euro 120 dinara.
 
 Pokrovitelji su javno prikazani na stranici „Pokrovitelji“. Poreze i knjiženje pokrovitelj vodi sam, a sa platforme preuzima potvrdu o predaji.`,
       },

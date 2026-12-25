@@ -288,7 +288,7 @@ El total anotado, el número de pasos y lo que falta hasta el límite están en 
         pitanje: `¿Qué son los patrocinadores y en qué se diferencian de una donación?`,
         odgovor: `La donación la hace una persona, en dinero. El patrocinador es una empresa, una asociación o una explotación agrícola registrada, de Serbia, Bosnia y Herzegovina, Montenegro o Croacia, que da productos o servicios con vales. El patrocinio en dinero aún no ha empezado.
 
-Una empresa o explotación la inscribe alguien que está en el Kolo, en la página «Empresas y explotaciones». Cuando la Fundación aprueba la inscripción, crea vales: escribe qué se recibe, cuántos vales hay y el precio de la lista de precios. Se le anotan tantos POEN como vale el contrato: un dinar, un POEN. El valor mínimo es de 10.000 dinares y, la primera vez, como máximo de 50.000. Los precios en marcos y euros se calculan así: 1 KM son 60 dinares y 1 euro, 120 dinares.
+Una empresa o explotación la inscribe alguien que está en el Kolo, en la página «Empresas y explotaciones». Cuando la Fundación aprueba la inscripción, crea vales: escribe qué se recibe, cuántos vales hay y el precio de la lista de precios. Se le anotan tantos POEN como vale el contrato: un dinar, un POEN. El valor mínimo es de 10.000 dinares y, la primera vez, como máximo de 40.000. Los precios en marcos y euros se calculan así: 1 KM son 60 dinares y 1 euro, 120 dinares.
 
 Los patrocinadores aparecen públicamente en la página «Patrocinadores». De los impuestos y la contabilidad se ocupa el propio patrocinador, que descarga de la plataforma el justificante de entrega.`,
       },

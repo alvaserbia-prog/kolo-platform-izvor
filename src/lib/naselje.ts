@@ -19,7 +19,7 @@ import { MESTA_PO_VELICINI } from "./naselja-velicina";
 import { CG_PO_VELICINI, MESTA_CG } from "./naselja-cg";
 import { HR_PO_VELICINI, MESTA_HR } from "./naselja-hr";
 import { NAZIV_DRZAVE, bezOznakeDrzave, drzavaMesta, drzavaSaSpiska, mestoVanSrbije, saOznakomDrzave } from "./drzava-pravila";
-import { GRAD_BEOGRAD, opstinaUBeogradu } from "./beograd-pravila";
+import { GRAD_BEOGRAD, jeUBeogradu, opstinaUBeogradu } from "./beograd-pravila";
 
 const ABECEDA = new Intl.Collator("sr-Latn");
 const poNazivu = (a: { vrednost: string }, b: { vrednost: string }) => ABECEDA.compare(a.vrednost, b.vrednost);
@@ -144,6 +144,17 @@ export function normalizujNaselje(s: string): string {
     .replace(/đ/g, "d")
     .replace(/\s+/g, " ")
     .trim();
+}
+
+/**
+ * Da li mesto odgovara otkucanom tekstu (pretraga mesta u filteru Pijace): bez kvačica, a crtica
+ * i razmak su isto. „Beograd”, i početak te reči, obuhvata svako beogradsko mesto.
+ */
+export function mestoOdgovara(mesto: string, trazeno: string): boolean {
+  const uporedi = (s: string) => normalizujNaselje(s).replace(/-/g, " ");
+  const q = uporedi(trazeno);
+  if (q.length >= 3 && uporedi(GRAD_BEOGRAD).startsWith(q) && jeUBeogradu(mesto)) return true;
+  return uporedi(mesto).includes(q);
 }
 
 // Pune se pri prvoj upotrebi (`opstinaMesta`), pa i pre gradnje indeksa ispod.

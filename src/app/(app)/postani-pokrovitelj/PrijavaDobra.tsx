@@ -48,7 +48,7 @@ export default function PrijavaDobra({
   /** Mesto, adresa i tačka iz upisa. */
   predaja: MestoUnos;
   uPrekidu?: boolean;
-  /** Pokrovitelj još nema zaključen ugovor — vrednost najviše 50.000 dinara (čl. 29 st. 3). */
+  /** Pokrovitelj još nema zaključen ugovor — vrednost najviše 40.000 dinara (čl. 29 st. 3). */
   prviUgovor: boolean;
   /** Država registra pokrovitelja: cena se upisuje u njenoj valuti, a vrednost je u dinarima. */
   drzava?: DrzavaDavaoca;

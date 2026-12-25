@@ -288,7 +288,7 @@ L’importo complessivo annotato, il numero di passi e quanto manca al limite si
         pitanje: `Chi sono gli sponsor e che differenza c’è rispetto a una donazione?`,
         odgovor: `La donazione la fa una persona, in denaro. Lo sponsor è un’impresa, un’associazione o un’azienda agricola registrata, di Serbia, Bosnia ed Erzegovina, Montenegro o Croazia, che dà beni o servizi con i buoni. La sponsorizzazione in denaro non è ancora iniziata.
 
-Un’impresa o un’azienda agricola la registra qualcuno che è nel Kolo, nella pagina “Imprese e aziende agricole”. Quando la Fondazione approva la registrazione, crea i buoni: scrive che cosa si riceve, quanti sono i buoni e il prezzo del listino. Gli vengono annotati tanti POEN quanto vale il contratto: un dinaro, un POEN. Il valore minimo è di 10.000 dinari e la prima volta al massimo di 50.000. I prezzi in marchi e in euro si calcolano così: 1 KM vale 60 dinari, 1 euro 120 dinari.
+Un’impresa o un’azienda agricola la registra qualcuno che è nel Kolo, nella pagina “Imprese e aziende agricole”. Quando la Fondazione approva la registrazione, crea i buoni: scrive che cosa si riceve, quanti sono i buoni e il prezzo del listino. Gli vengono annotati tanti POEN quanto vale il contratto: un dinaro, un POEN. Il valore minimo è di 10.000 dinari e la prima volta al massimo di 40.000. I prezzi in marchi e in euro si calcolano così: 1 KM vale 60 dinari, 1 euro 120 dinari.
 
 Gli sponsor sono mostrati pubblicamente nella pagina “Sponsor”. Imposte e contabilità le gestisce lo sponsor, che dalla piattaforma scarica la conferma di consegna.`,
       },

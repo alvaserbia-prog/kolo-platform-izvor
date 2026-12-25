@@ -288,7 +288,7 @@ Celková zapísaná suma, počet krokov a zostatok do hranice sú na stránke �
         pitanje: `Čo sú patróni a aký je rozdiel oproti daru?`,
         odgovor: `Dar dáva človek, v peniazoch. Patrón je firma, združenie alebo registrovaná usadlosť zo Srbska, Bosny a Hercegoviny, Čiernej Hory alebo Chorvátska, ktorá dáva tovar alebo služby prostredníctvom poukážok. Patronát v peniazoch sa ešte nezačal.
 
-Firmu alebo usadlosť zapisuje niekto, kto je v Kole, na stránke „Firmy a usadlosti“. Keď Fondácia zápis schváli, vytvára poukážky: napíše, čo sa dostane, koľko je poukážok a cenu z cenníka. Zapíše sa mu toľko POENOV, aká je hodnota zmluvy: jeden dinár, jeden POEN. Najmenšia hodnota je 10 000 dinárov a prvýkrát najviac 50 000. Cena v markách a eurách sa počíta takto: 1 KM je 60 dinárov, 1 euro 120 dinárov.
+Firmu alebo usadlosť zapisuje niekto, kto je v Kole, na stránke „Firmy a usadlosti“. Keď Fondácia zápis schváli, vytvára poukážky: napíše, čo sa dostane, koľko je poukážok a cenu z cenníka. Zapíše sa mu toľko POENOV, aká je hodnota zmluvy: jeden dinár, jeden POEN. Najmenšia hodnota je 10 000 dinárov a prvýkrát najviac 40 000. Cena v markách a eurách sa počíta takto: 1 KM je 60 dinárov, 1 euro 120 dinárov.
 
 Patróni sú verejne zobrazení na stránke „Patróni“. Dane a účtovníctvo si patrón vedie sám a z platformy si stiahne potvrdenie o odovzdaní.`,
       },

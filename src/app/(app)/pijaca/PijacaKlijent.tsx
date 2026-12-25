@@ -13,7 +13,7 @@ import CategoryChips from "@/components/CategoryChips";
 import { formatCenaGlavni, iznosZaJedinicu, prikaziJedinicuCene } from "@/lib/cena-oglas";
 import { KATEGORIJE, kategorijaKljuc, kategorijaEmoji } from "@/lib/kategorije";
 import { RADIJUSI_KM, koordinateZaMesto, najblizaUdaljenost, radijusIzTeksta } from "@/lib/udaljenost";
-import { NEIZABRANO } from "@/lib/naselje";
+import { NEIZABRANO, mestoOdgovara } from "@/lib/naselje";
 import LokacijaSearch from "@/components/LokacijaSearch";
 import { mestaOglasa } from "@/lib/mesta-pravila";
 import { GRAD_BEOGRAD, jeUBeogradu, mestoUIzboru } from "@/lib/beograd-pravila";
@@ -197,10 +197,19 @@ export default function PijacaKlijent({
   const [sort, setSort] = useStanjeUAdresi("sort", "novo");
   const [minCena, setMinCena] = useStanjeUAdresi("od");
   const [maxCena, setMaxCena] = useStanjeUAdresi("do");
-  const [showCena, setShowCena] = useState(false);
-  const [showSort, setShowSort] = useState(false);
+  // Otvoren je najviše jedan meni filtera: novi zatvara prethodni, da se ne preklapaju
+  // (odluka vlasnika 25.12.2026).
+  const [meni, setMeni] = useState<MeniFiltera | null>(null);
+  const prebaciMeni = (m: MeniFiltera) => {
+    setTrazenoMesto("");
+    setMeni((v) => (v === m ? null : m));
+  };
+  const showCena = meni === "cena";
+  const showSort = meni === "sort";
   // Filter lokacije: multi-select lokacija iz samih oglasa; prazan izbor = sve lokacije.
-  const [showLokacija, setShowLokacija] = useState(false);
+  const showLokacija = meni === "mesta";
+  /** Pretraga unutar menija mesta. */
+  const [trazenoMesto, setTrazenoMesto] = useState("");
   const searchParams = useSearchParams();
   // Veza na drugi tab dok je Pijaca već otvorena (obaveštenje o vaučeru, meni) menja samo
   // adresu, a ekran se ne montira iznova. Čita se `window.location`, jer je ona uvek sveža.
@@ -228,17 +237,35 @@ export default function PijacaKlijent({
   // Filter države, pored mesta. Dok nisu učitane sve strane, oglase države daje server.
   const [drzavaIzAdrese, setDrzava] = useStanjeUAdresi("drzava");
   const drzava = DRZAVE_U_FILTERU.find((d) => d === drzavaIzAdrese) ?? null;
-  const [showDrzava, setShowDrzava] = useState(false);
+  const showDrzava = meni === "drzava";
+  // Država sužava spisak mesta, pa izbor države skida mesta iz drugih država.
+  const izaberiDrzavu = (d: Drzava | null) => {
+    setDrzava(d ?? "");
+    if (d) setLokacijeIzabrane(lokacijeIzabrane.filter((m) => drzavaMesta(m) === d));
+    setMeni(null);
+  };
   useEffect(() => {
     if (jeVauceri || !imaJos || !drzava) return;
     void traziNaServeru({ drzava });
   }, [drzava, imaJos, traziNaServeru, jeVauceri]);
   const cekaDrzavu = imaJos && !!drzava && ishodi[kljucUpita({ drzava })] === undefined;
+  // Mesta među svim oglasima: i ono što se traži u meniju, i ono što je izabrano.
+  useEffect(() => {
+    const q = trazenoMesto.trim();
+    if (jeVauceri || !imaJos || q.length < 2) return;
+    const tajmer = setTimeout(() => void traziNaServeru({ mesto: q }), 350);
+    return () => clearTimeout(tajmer);
+  }, [trazenoMesto, imaJos, traziNaServeru, jeVauceri]);
+  useEffect(() => {
+    if (jeVauceri || !imaJos) return;
+    for (const mesto of lokacijeIzabrane) void traziNaServeru({ mesto });
+  }, [lokacijeIzabrane, imaJos, traziNaServeru, jeVauceri]);
+  const cekaMesta = imaJos && lokacijeIzabrane.some((mesto) => ishodi[kljucUpita({ mesto })] === undefined);
   // „Blizu mene” (sve tri kartice): od mesta iz profila, a ko ga nema (i gost) bira mesto sa spiska.
   const [radijusIzAdrese, setRadijus] = useStanjeUAdresi("radijus");
   const [odakle, setOdakle] = useStanjeUAdresi("odakle");
   const [unosMesta, setUnosMesta] = useState(odakle);
-  const [showUdaljenost, setShowUdaljenost] = useState(false);
+  const showUdaljenost = meni === "blizu";
   const mojeKoord = useMemo(() => koordinateZaMesto(mojaLokacija), [mojaLokacija]);
   const refMesto = mojeKoord ? mojaLokacija : odakle || null;
   const refKoord = useMemo(() => koordinateZaMesto(refMesto), [refMesto]);
@@ -331,15 +358,20 @@ export default function PijacaKlijent({
       // Krovni „Beograd” broji oglas jednom, ma koliko beogradskih mesta nosio.
       if (mesta.some(jeUBeogradu)) brojaci.set(GRAD_BEOGRAD, (brojaci.get(GRAD_BEOGRAD) ?? 0) + 1);
     }
+    // Izabrano mesto ostaje na spisku i kad u ovom tabu nema stavki, da može da se skine.
+    for (const lok of lokacijeIzabrane) if (!brojaci.has(lok)) brojaci.set(lok, 0);
     // Beogradska mesta stoje odmah ispod krovnog „Beograd”.
     const grupa = (lok: string) => (jeUBeogradu(lok) ? GRAD_BEOGRAD : lok);
-    return [...brojaci.entries()].sort(
+    return [...brojaci.entries()].filter(([lok]) => !drzava || drzavaMesta(lok) === drzava).sort(
       (a, b) =>
         grupa(a[0]).localeCompare(grupa(b[0]), "sr") ||
         Number(b[0] === GRAD_BEOGRAD) - Number(a[0] === GRAD_BEOGRAD) ||
         a[0].localeCompare(b[0], "sr"),
     );
-  }, [stavkeTaba]);
+  }, [stavkeTaba, drzava, lokacijeIzabrane]);
+  const prikazanaMesta = trazenoMesto.trim()
+    ? lokacijeOpcije.filter(([lok]) => mestoOdgovara(lok, trazenoMesto))
+    : lokacijeOpcije;
 
   const toggleLokacija = useCallback(
     (lok: string) =>
@@ -409,7 +441,7 @@ export default function PijacaKlijent({
   );
 
   // Pretraga je već pitala server, pa prazan spisak znači da takvog oglasa nema.
-  const pretragaSaServera = (pretraga ?? "").trim().length >= 2 || !!drzava || samoDomace || sviURadijusu;
+  const pretragaSaServera = (pretraga ?? "").trim().length >= 2 || !!drzava || lokacijeIzabrane.length > 0 || samoDomace || sviURadijusu;
   const nazivSorta = (s: string) => t(s === "novo" && radijus ? "sort_blizu" : `sort_${s}`);
 
   const brojAktivnihFiltera =
@@ -543,22 +575,22 @@ export default function PijacaKlijent({
               </Filter>
             )}
             {/* Država — jedan izbor, na sve tri kartice. */}
-            <div className="relative">
+            <div className={`relative ${showDrzava ? "w-full sm:w-auto" : ""}`}>
               <button
                 type="button"
-                onClick={() => setShowDrzava((v) => !v)}
+                onClick={() => prebaciMeni("drzava")}
                 aria-expanded={showDrzava}
                 className={klaseFiltera(!!drzava)}
               >
                 {drzava ? nazivUFilteru(drzava) : t("drzava_sve")}
               </button>
               {showDrzava && (
-                <div className="absolute z-20 left-0 mt-1 min-w-[12rem] bg-kolo-surface rounded-kontrola border border-kolo-border shadow-lg p-1">
+                <div className={`${KLASE_MENIJA} p-1 sm:min-w-[12rem]`}>
                   {([null, ...DRZAVE_U_FILTERU] as const).map((d) => (
                     <button
                       key={d ?? "sve"}
                       type="button"
-                      onClick={() => { setDrzava(d ?? ""); setShowDrzava(false); }}
+                      onClick={() => izaberiDrzavu(d)}
                       className={`block w-full min-h-10 text-left px-3 py-1.5 rounded-kontrola text-sm transition-colors ${
                         drzava === d ? "bg-kolo-green-100 text-kolo-green-900 font-medium" : "text-kolo-text hover:bg-kolo-bg"
                       }`}
@@ -572,10 +604,10 @@ export default function PijacaKlijent({
 
             {/* Lokacija — dropdown sa multi-select listom lokacija iz oglasa.
                 Podrazumevano „Sve lokacije" (prazan izbor = bez filtriranja). */}
-            <div className="relative">
+            <div className={`relative ${showLokacija ? "w-full sm:w-auto" : ""}`}>
               <button
                 type="button"
-                onClick={() => setShowLokacija((v) => !v)}
+                onClick={() => prebaciMeni("mesta")}
                 aria-expanded={showLokacija}
                 className={klaseFiltera(lokacijeIzabrane.length > 0)}
               >
@@ -586,7 +618,17 @@ export default function PijacaKlijent({
                     : `${bezDodatka(lokacijeIzabrane[0])} +${lokacijeIzabrane.length - 1}`}
               </button>
               {showLokacija && (
-                <div className="absolute z-20 left-0 mt-1 min-w-[14rem] max-h-72 overflow-y-auto bg-kolo-surface rounded-kontrola border border-kolo-border shadow-lg p-1">
+                <div className={`${KLASE_MENIJA} p-1 sm:w-80`}>
+                  <input
+                    type="search"
+                    placeholder={t("mesto_trazi")}
+                    aria-label={t("mesto_trazi")}
+                    value={trazenoMesto}
+                    onChange={(e) => setTrazenoMesto(e.target.value)}
+                    className={`${KLASE_UNOSA} mb-1`}
+                  />
+                  <div className="max-h-72 overflow-y-auto">
+                  {!trazenoMesto.trim() && (
                   <button
                     type="button"
                     onClick={() => setLokacijeIzabrane([])}
@@ -598,7 +640,11 @@ export default function PijacaKlijent({
                   >
                     {t("lokacija_sve")}
                   </button>
-                  {lokacijeOpcije.map(([lok, broj]) => {
+                  )}
+                  {prikazanaMesta.length === 0 && trazenoMesto.trim() && (
+                    <p className="px-3 py-2 text-sm text-kolo-muted">{trazi ? "…" : t("mesto_nema")}</p>
+                  )}
+                  {prikazanaMesta.map(([lok, broj]) => {
                     const izabrana = lokacijeIzabrane.includes(lok);
                     return (
                       <button
@@ -609,7 +655,7 @@ export default function PijacaKlijent({
                           izabrana ? "bg-kolo-green-100 text-kolo-green-900 font-medium" : "text-kolo-text hover:bg-kolo-bg"
                         }`}
                       >
-                        <span className={`truncate ${lok !== GRAD_BEOGRAD && jeUBeogradu(lok) ? "pl-4" : ""}`}>
+                        <span className={`min-w-0 break-words ${lok !== GRAD_BEOGRAD && jeUBeogradu(lok) ? "pl-4" : ""}`}>
                           {izabrana && <span className="mr-1.5">✓</span>}
                           {lok}
                         </span>
@@ -617,6 +663,7 @@ export default function PijacaKlijent({
                       </button>
                     );
                   })}
+                  </div>
                 </div>
               )}
             </div>
@@ -626,14 +673,14 @@ export default function PijacaKlijent({
             <div className={`relative ${showUdaljenost ? "w-full sm:w-auto" : ""}`}>
               <button
                 type="button"
-                onClick={() => setShowUdaljenost((v) => !v)}
+                onClick={() => prebaciMeni("blizu")}
                 aria-expanded={showUdaljenost}
                 className={klaseFiltera(!!radijus)}
               >
                 {radijus ? t("filter_blizu", { km: radijus }) : t("blizu_mene")}
               </button>
               {showUdaljenost && (
-                <div className="mt-2 bg-kolo-surface rounded-kontrola border border-kolo-border p-1 sm:absolute sm:left-0 sm:z-20 sm:mt-1 sm:min-w-[16rem] sm:shadow-lg">
+                <div className={`${KLASE_MENIJA} p-1 sm:min-w-[16rem]`}>
                   {!mojeKoord && (
                     <div className="p-2">
                       <label htmlFor="udaljenost-odakle" className="mb-1 block text-xs font-medium text-kolo-muted">
@@ -654,7 +701,7 @@ export default function PijacaKlijent({
                       key={km ?? "sve"}
                       type="button"
                       disabled={km !== null && !refKoord}
-                      onClick={() => { setRadijus(km ? String(km) : ""); setShowUdaljenost(false); }}
+                      onClick={() => { setRadijus(km ? String(km) : ""); setMeni(null); }}
                       className={`block w-full min-h-10 text-left px-3 py-1.5 rounded-kontrola text-sm transition-colors disabled:cursor-not-allowed disabled:opacity-50 ${
                         radijus === km ? "bg-kolo-green-100 text-kolo-green-900 font-medium" : "text-kolo-text hover:bg-kolo-bg"
                       }`}
@@ -673,7 +720,7 @@ export default function PijacaKlijent({
             <div className={`relative ${showCena ? "w-full sm:w-auto" : ""}`}>
               <button
                 type="button"
-                onClick={() => setShowCena((v) => !v)}
+                onClick={() => prebaciMeni("cena")}
                 aria-expanded={showCena}
                 className={klaseFiltera(!!(minCena || maxCena))}
               >
@@ -681,7 +728,7 @@ export default function PijacaKlijent({
                 {minCena || maxCena ? ` (${minCena || "0"}–${maxCena || "∞"})` : ""}
               </button>
               {showCena && (
-                <div className="mt-2 flex items-center gap-2 rounded-kontrola border border-kolo-border bg-kolo-surface p-3 sm:absolute sm:left-0 sm:z-20 sm:mt-1 sm:shadow-lg">
+                <div className={`${KLASE_MENIJA} flex items-center gap-2 p-3`}>
                   <input
                     type="number"
                     inputMode="numeric"
@@ -715,22 +762,22 @@ export default function PijacaKlijent({
 
             {/* Sortiranje — dropdown (isti dizajn kao Cena), default Najnovije. Kod potražnje nema sortiranja po ceni. */}
             {!jePotraznja && (
-            <div className="relative">
+            <div className={`relative ${showSort ? "w-full sm:w-auto" : ""}`}>
               <button
                 type="button"
-                onClick={() => setShowSort((v) => !v)}
+                onClick={() => prebaciMeni("sort")}
                 aria-expanded={showSort}
                 className={klaseFiltera(sort !== "novo")}
               >
                 {nazivSorta(sort)}
               </button>
               {showSort && (
-                <div className="absolute z-20 left-0 mt-1 min-w-[10rem] bg-kolo-surface rounded-kontrola border border-kolo-border shadow-lg p-1">
+                <div className={`${KLASE_MENIJA} p-1 sm:min-w-[10rem]`}>
                   {(["novo", "jeftino", "skupo"] as const).map((val) => (
                     <button
                       key={val}
                       type="button"
-                      onClick={() => { setSort(val); setShowSort(false); }}
+                      onClick={() => { setSort(val); setMeni(null); }}
                       className={`block w-full min-h-10 text-left px-3 py-1.5 rounded-kontrola text-sm transition-colors ${
                         sort === val ? "bg-kolo-green-100 text-kolo-green-900 font-medium" : "text-kolo-text hover:bg-kolo-bg"
                       }`}
@@ -755,7 +802,7 @@ export default function PijacaKlijent({
         />
       ) : (<>
       {/* Lista oglasa */}
-      {filtrirani.length === 0 && (trazi || cekaDrzavu || cekaDomace || cekaRadijus) ? (
+      {filtrirani.length === 0 && (trazi || cekaDrzavu || cekaMesta || cekaDomace || cekaRadijus) ? (
         <Ucitavanje className="py-12 text-center" />
       ) : filtrirani.length === 0 && samoDomace && !jePotraznja && !listings.some((l) => l.domace) ? (
         <div className={klaseKartice({ padding: "md" })}>
@@ -826,6 +873,15 @@ export default function PijacaKlijent({
     </div>
   );
 }
+
+type MeniFiltera = "drzava" | "mesta" | "blizu" | "cena" | "sort";
+
+/**
+ * Sadržaj menija filtera: na telefonu stoji u redu ispod dugmeta, celom širinom, jer plutajući
+ * prozor izlazi van ekrana; na većem ekranu pluta ispod dugmeta.
+ */
+const KLASE_MENIJA =
+  "mt-2 rounded-kontrola border border-kolo-border bg-kolo-surface sm:absolute sm:left-0 sm:z-20 sm:mt-1 sm:shadow-lg";
 
 const kljucUpita = (parametri: Record<string, string>) => new URLSearchParams(parametri).toString().toLowerCase();
 

@@ -288,7 +288,7 @@ Le montant total inscrit, le nombre d’étapes et ce qu’il reste jusqu’au p
         pitanje: `Que sont les mécènes et quelle est la différence avec un don ?`,
         odgovor: `Un don est fait par une personne, en argent. Un mécène est une entreprise, une association ou une exploitation agricole enregistrée, de Serbie, de Bosnie-Herzégovine, du Monténégro ou de Croatie, qui donne des biens ou des services par des bons. Le mécénat en argent n’a pas encore commencé.
 
-Une entreprise ou une exploitation est inscrite par une personne du Kolo, sur la page « Entreprises et exploitations ». Quand la Fondation approuve l’inscription, cette personne crée des bons : elle écrit ce que l’on reçoit, le nombre de bons et le prix du tarif. On lui inscrit autant de POEN que vaut le contrat : un dinar, un POEN. La valeur minimale est de 10 000 dinars et, la première fois, de 50 000 au maximum. Les prix en marks et en euros se calculent ainsi : 1 KM fait 60 dinars, 1 euro fait 120 dinars.
+Une entreprise ou une exploitation est inscrite par une personne du Kolo, sur la page « Entreprises et exploitations ». Quand la Fondation approuve l’inscription, cette personne crée des bons : elle écrit ce que l’on reçoit, le nombre de bons et le prix du tarif. On lui inscrit autant de POEN que vaut le contrat : un dinar, un POEN. La valeur minimale est de 10 000 dinars et, la première fois, de 40 000 au maximum. Les prix en marks et en euros se calculent ainsi : 1 KM fait 60 dinars, 1 euro fait 120 dinars.
 
 Les mécènes sont présentés publiquement sur la page « Mécènes ». Le mécène gère lui-même ses impôts et sa comptabilité, et télécharge l’attestation de remise sur la plateforme.`,
       },

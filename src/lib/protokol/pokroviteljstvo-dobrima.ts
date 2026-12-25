@@ -225,7 +225,7 @@ export async function podnesiPrijavu(
   const drzava = drzavaDavaoca(upis.drzava);
   if (podaci.valuta.kod !== VALUTA_DAVAOCA[drzava].kod) throw new VaucerGreska("Cena nije u valuti pokrovitelja. Osveži stranicu.", 409);
   // Čl. 29 st. 6 (set 5.2.6): davalac u prekidu delatnosti — samo najmanji broj vaučera do 10.000.
-  // Čl. 29 st. 3 (set 5.4.5): najviše 50.000 dinara važi samo za prvi ugovor.
+  // Čl. 29 st. 3 (set 5.4.9): najviše 40.000 dinara važi samo za prvi ugovor.
   const obim = obimPoStatusu(upis.statusURegistru, podaci.brojVaucera, podaci.cenaPoJedinici, !prethodni);
   if (!obim.ok) throw new VaucerGreska(obim.razlog, 409, { cenaPoJedinici: obim.razlog });
 

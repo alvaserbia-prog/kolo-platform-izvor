@@ -288,7 +288,7 @@ Der insgesamt eingetragene Betrag, die Zahl der Schritte und der Rest bis zur Gr
         pitanje: `Was sind Sponsoren, und was ist der Unterschied zu einer Spende?`,
         odgovor: `Eine Spende gibt ein Mensch, in Geld. Ein Sponsor ist eine Firma, ein Verein oder ein registrierter Hof aus Serbien, Bosnien und Herzegowina, Montenegro oder Kroatien, der über Gutscheine Waren oder Leistungen gibt. Das Sponsoring in Geld hat noch nicht begonnen.
 
-Eine Firma oder einen Hof trägt jemand ein, der im Kolo ist, auf der Seite „Firmen und Höfe“. Sobald die Stiftung den Eintrag genehmigt, erstellt diese Person Gutscheine: Sie schreibt, was man bekommt, wie viele Gutscheine es gibt und welcher Preis in der Preisliste steht. Ihr werden so viele POEN eingetragen, wie der Vertrag wert ist: ein Dinar, ein POEN. Der kleinste Wert beträgt 10.000 Dinar, beim ersten Mal höchstens 50.000. Preise in Mark und Euro werden so gerechnet: 1 KM sind 60 Dinar, 1 Euro sind 120 Dinar.
+Eine Firma oder einen Hof trägt jemand ein, der im Kolo ist, auf der Seite „Firmen und Höfe“. Sobald die Stiftung den Eintrag genehmigt, erstellt diese Person Gutscheine: Sie schreibt, was man bekommt, wie viele Gutscheine es gibt und welcher Preis in der Preisliste steht. Ihr werden so viele POEN eingetragen, wie der Vertrag wert ist: ein Dinar, ein POEN. Der kleinste Wert beträgt 10.000 Dinar, beim ersten Mal höchstens 40.000. Preise in Mark und Euro werden so gerechnet: 1 KM sind 60 Dinar, 1 Euro sind 120 Dinar.
 
 Die Sponsoren sind öffentlich auf der Seite „Sponsoren“ zu sehen. Um Steuern und Buchführung kümmert sich der Sponsor selbst; auf der Plattform lädt er eine Bestätigung der Übergabe herunter.`,
       },

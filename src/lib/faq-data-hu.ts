@@ -299,7 +299,7 @@ A teljes bejegyzett összeg, a lépések száma és a határig hátralévő rés
         pitanje: `Kik a pártfogók, és mi a különbség az adományhoz képest?`,
         odgovor: `Adományt ember ad, pénzben. A pártfogó szerbiai, bosznia-hercegovinai, montenegrói vagy horvátországi cég, egyesület vagy bejegyzett gazdaság, amely utalványokkal árut vagy szolgáltatást ad. A pénzbeli pártfogás még nem indult el.
 
-A céget vagy gazdaságot olyan valaki jegyzi be, aki a Kolóban van, a „Cégek és gazdaságok” oldalon. Amikor az Alapítvány jóváhagyja a bejegyzést, utalványokat készít: leírja, mit kap az ember, hány utalvány van, és mennyi az ár az árjegyzékben. Annyi POEN-t jegyeznek be neki, amennyi a szerződés értéke: egy dinár, egy POEN. A legkisebb érték 10 000 dinár, első alkalommal pedig legfeljebb 50 000. A márkában és euróban megadott ár így számít: 1 KM 60 dinár, 1 euró 120 dinár.
+A céget vagy gazdaságot olyan valaki jegyzi be, aki a Kolóban van, a „Cégek és gazdaságok” oldalon. Amikor az Alapítvány jóváhagyja a bejegyzést, utalványokat készít: leírja, mit kap az ember, hány utalvány van, és mennyi az ár az árjegyzékben. Annyi POEN-t jegyeznek be neki, amennyi a szerződés értéke: egy dinár, egy POEN. A legkisebb érték 10 000 dinár, első alkalommal pedig legfeljebb 40 000. A márkában és euróban megadott ár így számít: 1 KM 60 dinár, 1 euró 120 dinár.
 
 A pártfogók nyilvánosan szerepelnek a „Pártfogók” oldalon. Az adókat és a könyvelést a pártfogó maga intézi, és a platformról letölti az átadási igazolást.`,
       },

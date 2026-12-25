@@ -52,7 +52,7 @@ export const MIN_VREDNOST_UGOVORA_RSD = 10_000;
  * Čl. 29 st. 3 — najveća vrednost PRVOG ugovora davaoca (RSD). Naredni ugovor, zaključen po
  * st. 4, nema gornju granicu (set 5.4.5, odluka vlasnika 24.12.2026).
  */
-export const MAX_VREDNOST_PRVOG_UGOVORA_RSD = 50_000;
+export const MAX_VREDNOST_PRVOG_UGOVORA_RSD = 40_000;
 
 /**
  * Tehnička granica unosa, ne granica iz akta: POEN je ceo broj (`INTEGER`, do 2,1 milijarde),
@@ -165,7 +165,7 @@ export function brojVauceraUPrekidu(cenaPoJedinici: number): number | null {
 /**
  * Provera obima ugovora prema statusu davaoca u registru (čl. 29 st. 3 i 6). Za davaoca u
  * prekidu broj vaučera mora biti tačno `brojVauceraUPrekidu(cena)`; za ostale važi najmanje
- * 10.000 dinara, a za prvi ugovor davaoca i najviše 50.000.
+ * 10.000 dinara, a za prvi ugovor davaoca i najviše 40.000.
  */
 export function obimPoStatusu(
   statusURegistru: string | null | undefined,
@@ -220,10 +220,10 @@ export function vrednostUgovora(brojVaucera: number, cenaPoJedinici: number): nu
 // (`protokol/lanac.ts`). Kolone `stips*` nose zatečene ugovore i ne pišu se.
 
 const PORUKA_NAJMANJA_VREDNOST = "Ukupno mora biti najmanje 10.000 RSD.";
-const PORUKA_NAJVECA_VREDNOST_PRVOG = "Prvi put ukupno može biti najviše 50.000 RSD.";
+const PORUKA_NAJVECA_VREDNOST_PRVOG = "Prvi put ukupno može biti najviše 40.000 RSD.";
 const PORUKA_PREVELIKA_VREDNOST = "Vrednost ugovora je prevelika. Proveri broj vaučera i cenu.";
 
-/** Čl. 29 st. 3 — svaki ugovor najmanje 10.000 RSD, a prvi ugovor davaoca najviše 50.000 RSD. */
+/** Čl. 29 st. 3 — svaki ugovor najmanje 10.000 RSD, a prvi ugovor davaoca najviše 40.000 RSD. */
 export function uGranicamaVrednosti(vrednostRsd: number, prviUgovor: boolean): boolean {
   return (
     Number.isFinite(vrednostRsd) &&

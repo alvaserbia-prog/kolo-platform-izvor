@@ -241,8 +241,9 @@ const PRAVILNICI: Record<string, { fajl: string; verzija: string }> = {
     // 5.4.5 — čl. 29 st. 3: najviše 50.000 dinara važi samo za prvi ugovor o dobrima (24.12.2026).
     // 5.4.6 — čl. 15, 16 i 28: države pokrovitelja se ne nabrajaju, nudi ih Platforma pri upisu (24.12.2026).
     // 5.4.7 — čl. 16–35: upis firme i gazdinstva bez odnosa i izjava, potpis bez koda, hrana uz vaučer 1:1, kandidat ne upisuje pokrovitelja (odluke vlasnika 24.12.2026).
-    fajl: "donacije_5_4_8.md",
-    verzija: "5.4.8",
+    // 5.4.9 — čl. 29 st. 3: prvi ugovor o dobrima najviše 40.000 dinara (odluka vlasnika 25.12.2026).
+    fajl: "donacije_5_4_9.md",
+    verzija: "5.4.9",
   },
   // 4.4.4 — pravna priroda operativnog doprinosa (čl. 27): nema naručioca, nema
   // naknade, rezultat ide u zajedničko dobro pod licencama iz Glave II. Brisan
