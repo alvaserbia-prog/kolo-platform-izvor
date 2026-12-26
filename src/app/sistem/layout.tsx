@@ -1,3 +1,4 @@
+import PamtiSkrol from "@/components/PamtiSkrol";
 import AppShell from "@/components/AppShell";
 import PublicHeader from "@/components/PublicHeader";
 import PublicFooter from "@/components/PublicFooter";
@@ -31,6 +32,7 @@ export default async function SistemLayout({ children }: { children: React.React
   return (
     <TekstoviDela deo="sistemGost">
       <div className="min-h-screen bg-kolo-bg flex flex-col">
+        <PamtiSkrol />
         <PublicHeader />
         <main className="w-full flex-1 px-4 py-5 md:px-8 md:py-6">
           {/* Isti okvir kao `AppShell` i Pijaca: centriran okvir široke mere, a uska

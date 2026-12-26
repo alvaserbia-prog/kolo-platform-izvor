@@ -2,90 +2,133 @@
 
 import { useEffect, useRef } from "react";
 import { usePathname, useSearchParams } from "next/navigation";
+import { jePovratak } from "@/lib/povratak";
 
-// Pamćenje pozicije skrola za unutrašnji scroll kontejner (AppShell).
-// Browser i Next.js vraćaju poziciju pri back/forward navigaciji samo za
-// window skrol; naš sadržaj skroluje u <div overflow-y-auto>, pa se pozicija
-// inače gubi. Čuvamo scrollTop po URL-u u sessionStorage i vraćamo ga
-// ISKLJUČIVO pri popstate (back/forward) navigaciji — obična navigacija
-// zadržava postojeće ponašanje (Next skroluje sadržaj na vrh).
+// Pamćenje mesta na strani za povratak (back/forward). Na računaru sadržaj skroluje u
+// <div overflow-y-auto> iz `AppShell`-a, a na telefonu i na javnim stranama skroluje ceo
+// prozor; pamte se oba. Pregledač poziciju prozora vraća odmah, dok je spisak još kratak,
+// pa ni tada ne pogodi mesto. Čuva se po adresi, a vraća ISKLJUČIVO pri povratku.
+//
+// Uz mesto se pamti i koji su sklopivi delovi (<details>) bili otvoreni.
+type Mesto = { y: number; otvoreni: number[] };
+
+/** Koliko se najduže čeka da spisak stigne sa servera i dobije punu visinu. */
+const ROK_MS = 4000;
+
+const kljuc = () => `skrol:${location.pathname}${location.search}`;
+
+function procitaj(): Mesto | null {
+  try {
+    const v = JSON.parse(sessionStorage.getItem(kljuc()) ?? "null") as Mesto | null;
+    return v && typeof v === "object" ? v : null;
+  } catch {
+    return null;
+  }
+}
+
+/** Element koji se na ovoj širini ekrana zaista skroluje. */
+function skroler(el: HTMLElement | null): HTMLElement {
+  if (el && getComputedStyle(el).overflowY === "auto") return el;
+  return document.documentElement;
+}
+
 export function useSkrolPamcenje<T extends HTMLElement>() {
   const ref = useRef<T | null>(null);
   const pathname = usePathname();
   const searchParams = useSearchParams();
-  const jePopRef = useRef(false);
+  // Mesto na koje treba vratiti. Dok čeka, ništa se ne upisuje: adresa je već nova, a na
+  // ekranu je još stara strana, pa bi njen skrol prepisao zapamćeno mesto.
+  const ciljRef = useRef<Mesto | null>(null);
+  const cekaRef = useRef(false);
+  const prviRef = useRef(true);
 
   useEffect(() => {
     const el = ref.current;
-    if (!el) return;
+    let rok: ReturnType<typeof setTimeout> | undefined;
 
     const sacuvaj = () => {
+      if (cekaRef.current) return;
       try {
-        sessionStorage.setItem(
-          `skrol:${location.pathname}${location.search}`,
-          String(el.scrollTop),
-        );
+        const otvoreni = [...document.querySelectorAll("details")].flatMap((d, i) => (d.open ? [i] : []));
+        sessionStorage.setItem(kljuc(), JSON.stringify({ y: skroler(el).scrollTop, otvoreni }));
       } catch {
         // sessionStorage nedostupan (privatni mod i sl.) — bez pamćenja.
       }
     };
     const naPop = () => {
-      jePopRef.current = true;
+      ciljRef.current = procitaj();
+      cekaRef.current = true;
+      // Povratak koji ne menja stranu (npr. `#deo`) ne pokreće vraćanje ispod.
+      clearTimeout(rok);
+      rok = setTimeout(() => { cekaRef.current = false; }, ROK_MS + 1000);
     };
 
-    el.addEventListener("scroll", sacuvaj, { passive: true });
+    el?.addEventListener("scroll", sacuvaj, { passive: true });
+    window.addEventListener("scroll", sacuvaj, { passive: true });
+    // Klik na vezu: filter je mogao da promeni adresu posle poslednjeg skrola.
+    window.addEventListener("click", sacuvaj, true);
     window.addEventListener("popstate", naPop);
     return () => {
-      el.removeEventListener("scroll", sacuvaj);
+      clearTimeout(rok);
+      el?.removeEventListener("scroll", sacuvaj);
+      window.removeEventListener("scroll", sacuvaj);
+      window.removeEventListener("click", sacuvaj, true);
       window.removeEventListener("popstate", naPop);
     };
   }, []);
 
   useEffect(() => {
-    if (!jePopRef.current) return;
-    jePopRef.current = false;
+    // Povratak u drugi deo sajta (sa profila na Pijacu) montira nov okvir, koji
+    // `popstate` nije ni čuo.
+    if (prviRef.current && jePovratak()) {
+      ciljRef.current = procitaj();
+      cekaRef.current = true;
+    }
+    prviRef.current = false;
+    if (!cekaRef.current) return;
 
-    const el = ref.current;
-    if (!el) return;
-
-    let sacuvano = 0;
-    try {
-      sacuvano = Number(
-        sessionStorage.getItem(`skrol:${location.pathname}${location.search}`) ?? 0,
-      );
-    } catch {
+    const cilj = ciljRef.current;
+    ciljRef.current = null;
+    if (!cilj || (!cilj.y && cilj.otvoreni.length === 0)) {
+      cekaRef.current = false;
       return;
     }
-    if (!sacuvano) return;
 
-    // Next posle commit-a nove stranice sam skroluje sadržaj na vrh, a sadržaj
-    // može da se doraduje kroz još koji frejm — zato poziciju namećemo kroz
-    // više uzastopnih frejmova umesto jednom. Spiskovi koji se dižu tek posle
-    // montiranja (admin tabovi, kartice na početnoj) dostignu punu visinu tek
-    // kad stigne odgovor, pa se pokušava dok pozicija ne „legne" ili do ~2 s.
-    // Čim korisnik sam skroluje, prestaje se — ne otima mu se ekran.
-    const kraj = performance.now() + 2000;
+    // Next posle nove stranice sam skroluje na vrh, a spiskovi koji stižu sa servera
+    // dobijaju punu visinu tek kasnije, pa se mesto nameće dok ne „legne" ili ne istekne
+    // rok. Čim korisnik sam skroluje, prestaje se — ne otima mu se ekran.
+    const s = skroler(ref.current);
+    const kraj = performance.now() + ROK_MS;
+    const zaOtvaranje = new Set(cilj.otvoreni);
     let stabilnih = 0;
     let raf = 0;
-    let prekinuto = false;
-    const prekini = () => {
-      prekinuto = true;
+    const zavrsi = () => {
+      cancelAnimationFrame(raf);
+      cekaRef.current = false;
     };
     const vrati = () => {
-      if (prekinuto) return;
-      el.scrollTop = sacuvano;
-      stabilnih = Math.abs(el.scrollTop - sacuvano) < 2 ? stabilnih + 1 : 0;
-      if (stabilnih < 8 && performance.now() < kraj) raf = requestAnimationFrame(vrati);
+      if (zaOtvaranje.size > 0) {
+        const svi = document.querySelectorAll("details");
+        for (const i of zaOtvaranje) {
+          if (!svi[i]) continue;
+          svi[i].open = true;
+          zaOtvaranje.delete(i);
+        }
+      }
+      s.scrollTop = cilj.y;
+      stabilnih = Math.abs(s.scrollTop - cilj.y) < 2 ? stabilnih + 1 : 0;
+      if ((stabilnih < 8 || zaOtvaranje.size > 0) && performance.now() < kraj) raf = requestAnimationFrame(vrati);
+      else zavrsi();
     };
     raf = requestAnimationFrame(vrati);
-    el.addEventListener("wheel", prekini, { passive: true });
-    el.addEventListener("touchstart", prekini, { passive: true });
-    window.addEventListener("keydown", prekini);
+    window.addEventListener("wheel", zavrsi, { passive: true });
+    window.addEventListener("touchstart", zavrsi, { passive: true });
+    window.addEventListener("keydown", zavrsi);
     return () => {
-      cancelAnimationFrame(raf);
-      el.removeEventListener("wheel", prekini);
-      el.removeEventListener("touchstart", prekini);
-      window.removeEventListener("keydown", prekini);
+      zavrsi();
+      window.removeEventListener("wheel", zavrsi);
+      window.removeEventListener("touchstart", zavrsi);
+      window.removeEventListener("keydown", zavrsi);
     };
   }, [pathname, searchParams]);
 

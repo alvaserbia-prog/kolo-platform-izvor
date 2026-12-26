@@ -1,5 +1,6 @@
 "use client";
 
+import { usePamcenjePovratka, useZapamcenoStanje } from "@/hooks/useZapamcenoStanje";
 import { adresaSlikeOglasa } from "@/lib/slika-oglasa-pravila";
 import { useState, useMemo, useCallback, useEffect, useRef, memo } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
@@ -173,6 +174,23 @@ export default function PijacaKlijent({
       setIshodi((pre) => ({ ...pre, [kljuc]: uspeo }));
     }
   }, [oglasivacId]);
+  const [selektovaneKat, setSelektovaneKat] = useState<string[]>(initialKat);
+  // „Nazad" sa oglasa zatiče sve strane učitane dugmetom „Pokaži još" (zahtev vlasnika
+  // 26.12.2026). Prva strana je sa servera, pa njeni oglasi imaju prednost nad zapamćenim.
+  usePamcenjePovratka(
+    `pijaca:${oglasivacId ?? ""}`,
+    useMemo(() => ({ listings, imaJos, kursor, ishodi, selektovaneKat }), [listings, imaJos, kursor, ishodi, selektovaneKat]),
+    (z) => {
+      const vec = new Set(prvaStrana.map((l) => l.id));
+      setListings([...prvaStrana, ...z.listings.filter((l) => !vec.has(l.id))]);
+      setImaJos(z.imaJos);
+      setKursor(z.kursor);
+      setIshodi(z.ishodi);
+      for (const [k, uspeo] of Object.entries(z.ishodi)) if (uspeo) trazeno.current.add(k);
+      // Prop pri povratku nosi adresu kakva je bila pre izbora kategorija.
+      setSelektovaneKat(z.selektovaneKat);
+    },
+  );
 
   // Filteri žive u adresi (vidi `useStanjeUAdresi`): „nazad" sa oglasa vraća
   // isti izbor — tab, pretragu, sort, cenu i mesta — a ne celu Pijacu iznova.
@@ -188,7 +206,6 @@ export default function PijacaKlijent({
     if (v === "VAUCERI" && oglasivacId) router.push("/pijaca?tip=VAUCERI");
     else postaviTip(v);
   };
-  const [selektovaneKat, setSelektovaneKat] = useState<string[]>(initialKat);
   const [pretraga, setPretraga] = useStanjeUAdresi("q");
   useEffect(() => {
     const q = (pretraga ?? "").trim();
@@ -234,7 +251,7 @@ export default function PijacaKlijent({
   }, []);
   // Blok čipova kategorija je sklopiv (dugme-strelica desno od tabova).
   // Otvoren je odmah samo kad URL već nosi izabrane kategorije (?kat=).
-  const [showKategorije, setShowKategorije] = useState(initialKat.length > 0);
+  const [showKategorije, setShowKategorije] = useZapamcenoStanje("pijaca-kategorije", initialKat.length > 0);
   const [kontaktLoadingId, setKontaktLoadingId] = useState<string | null>(null);
   // Filter države, pored mesta. Dok nisu učitane sve strane, oglase države daje server.
   const [drzavaIzAdrese, setDrzava] = useStanjeUAdresi("drzava");
@@ -294,7 +311,7 @@ export default function PijacaKlijent({
   }, [samoDomace, imaJos, traziNaServeru, jeVauceri]);
   const cekaDomace = imaJos && samoDomace && ishodi[kljucUpita({ domace: "1" })] === undefined;
   // Na telefonu su filteri iza dugmeta „Filteri (n)", pretraga ostaje vidljiva.
-  const [filteriOtvoreni, setFilteriOtvoreni] = useState(false);
+  const [filteriOtvoreni, setFilteriOtvoreni] = useZapamcenoStanje("pijaca-filteri", false);
 
   // Stanje filtera živi u URL-u (?kat=slug1,slug2) — link je deljiv, a SSR
   // otvara stranicu sa predizabranim čipovima. replaceState ne okida novu

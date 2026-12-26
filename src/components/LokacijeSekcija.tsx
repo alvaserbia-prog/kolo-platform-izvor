@@ -5,9 +5,10 @@
 // (odluka vlasnika 23.12.2026; `rangMesta`), sa istim brojevima i redosledom.
 // Zadruge nastaju po lokalitetima (docs/zadruge-model.md, t. 2.10).
 
+import { useZapamcenoStanje } from "@/hooks/useZapamcenoStanje";
 import { klaseKartice } from "@/components/ui/Kartica";
 import NaslovSekcije from "@/components/ui/NaslovSekcije";
-import { useState, useMemo } from "react";
+import { useMemo } from "react";
 import Link from "next/link";
 import { useTranslations, useLocale } from "next-intl";
 import { intlTag } from "@/lib/format";
@@ -59,7 +60,7 @@ export default function LokacijeSekcija({
 }) {
   const locale = useLocale();
   const t = useTranslations("sistem");
-  const [pretraga, setPretraga] = useState("");
+  const [pretraga, setPretraga] = useZapamcenoStanje("mesta-pretraga", "");
 
   const { lokacije, bezLokacije } = useMemo(() => {
     const mapa = new Map<
@@ -200,7 +201,7 @@ function LokacijaKartica({
   zadruge: ZadrugaNaLokaciji[];
 }) {
   const locale = useLocale();
-  const [otvoreno, setOtvoreno] = useState(false);
+  const [otvoreno, setOtvoreno] = useZapamcenoStanje(`mesto:${l.naziv}`, false);
 
   // Kad u mestu već postoji zadruga, uslov od 50 je ispunjen zauvek za to mesto:
   // sledeća zadruga traži samo pet zadrugara, pa se napredak ne meri ponovo.

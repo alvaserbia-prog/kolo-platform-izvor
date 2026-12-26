@@ -1,5 +1,6 @@
 "use client";
 
+import { useZapamcenoStanje } from "@/hooks/useZapamcenoStanje";
 import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { useLocale, useTranslations } from "next-intl";
@@ -393,7 +394,7 @@ const NA_PRAGU = ["prag_1", "prag_2"] as const;
 function PutKola({ opticaj, najviseUMestu }: { opticaj: number; najviseUMestu: number }) {
   const t = useTranslations("sistem");
   const locale = useLocale();
-  const [otvoreno, setOtvoreno] = useState(false);
+  const [otvoreno, setOtvoreno] = useZapamcenoStanje("sistem-put-kola", false);
   const procenat = Math.min((opticaj / PRAG_FAZE_2_POEN) * 100, 100);
   const prag = PRAG_FAZE_2_POEN.toLocaleString(intlTag(locale));
   return (

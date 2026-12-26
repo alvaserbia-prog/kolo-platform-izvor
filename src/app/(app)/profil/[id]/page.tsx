@@ -1,7 +1,8 @@
 "use client";
 
+import { useZapamcenoStanje } from "@/hooks/useZapamcenoStanje";
 import { adresaSlikeOglasa } from "@/lib/slika-oglasa-pravila";
-import { useEffect, useState, useCallback, useRef } from "react";
+import { useEffect, useMemo, useState, useCallback, useRef } from "react";
 import PreporukaRed, { PreporukeSpisak, type StanjePreporuka } from "@/components/profil/PreporukaRed";
 import SlikaProfila from "@/components/profil/SlikaProfila";
 import SlikaOglasa from "@/components/SlikaOglasa";
@@ -178,11 +179,14 @@ export default function JavniProfilPage() {
   };
 
   const [ucitavamJos, setUcitavamJos] = useState(false);
-  const [cursor, setCursor] = useState<string | null>(null);
-  const [sveTrx, setSveTrx] = useState<Transakcija[]>([]);
+  // Redovi dopisani dugmetom „Prikaži više", uz profil na koji se odnose; povratak ih zatiče.
+  const [dopisano, setDopisano] = useZapamcenoStanje<{ za: string; redovi: Transakcija[]; cursor: string | null } | null>(
+    `profil-knjiga:${adresa}`,
+    null,
+  );
   // Preporuke: broj i dugme stoje u boksu, spisak ispod — oba dela čitaju isto stanje.
   const [preporuke, setPreporuke] = useState<StanjePreporuka | null>(null);
-  const [opisCeo, setOpisCeo] = useState(false);
+  const [opisCeo, setOpisCeo] = useZapamcenoStanje(`profil-opis:${adresa}`, false);
   // „Prikaži više" samo kad je opis zaista odsečen (zavisi od širine ekrana, ne od dužine).
   const opisRef = useRef<HTMLParagraphElement>(null);
   const [opisOdsecen, setOpisOdsecen] = useState(false);
@@ -225,11 +229,17 @@ export default function JavniProfilPage() {
     }
   }, [profil?.pseudonim]);
 
-  // Iniciraj lokalnu listu transakcija/kursor iz učitanog profila (paginacija ih dalje proširuje).
+  // Prva strana stiže uz profil, a dopisani redovi idu iza nje.
+  const dodatak = dopisano?.za === adresa ? dopisano : null;
+  const sveTrx = useMemo(() => {
+    const prva = profil?.transakcije ?? [];
+    const vec = new Set(prva.map((x) => x.id));
+    return [...prva, ...(dodatak?.redovi ?? []).filter((x) => !vec.has(x.id))];
+  }, [profil, dodatak]);
+  const cursor = dodatak ? dodatak.cursor : (profil?.nextCursor ?? null);
+
   useEffect(() => {
     if (profil) {
-      setSveTrx(profil.transakcije);
-      setCursor(profil.nextCursor);
       setPreporuke(profil.preporuke ?? null);
     }
   }, [profil]);
@@ -248,10 +258,13 @@ export default function JavniProfilPage() {
     setUcitavamJos(true);
     const res = await fetch(`/api/profil/${encodeURIComponent(adresa)}?cursor=${cursor}`);
     const data = await res.json();
-    setSveTrx((prev) => [...prev, ...data.transakcije]);
-    setCursor(data.nextCursor);
+    setDopisano((pre) => ({
+      za: adresa,
+      redovi: [...(pre?.za === adresa ? pre.redovi : []), ...data.transakcije],
+      cursor: data.nextCursor,
+    }));
     setUcitavamJos(false);
-  }, [adresa, cursor, ucitavamJos]);
+  }, [adresa, cursor, ucitavamJos, setDopisano]);
 
   if (ucitavam) {
     return (

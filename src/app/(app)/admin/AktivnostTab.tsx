@@ -1,6 +1,7 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { usePamcenjePovratka } from "@/hooks/useZapamcenoStanje";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { intlTag } from "@/lib/format";
 import { useTranslations, useLocale } from "next-intl";
@@ -159,6 +160,18 @@ export default function AktivnostTab() {
     postaviOtvorene(nove);
   };
   const [imaJos, setImaJos] = useState(false);
+  // Povratak zatiče i delove učitane dugmetom „Učitaj još", bez novog učitavanja.
+  const vracen = useRef(false);
+  usePamcenjePovratka(
+    "admin-dnevnik",
+    useMemo(() => ({ dnevnik, imaJos }), [dnevnik, imaJos]),
+    (z) => {
+      if (z.dnevnik.length === 0) return;
+      vracen.current = true;
+      setDnevnik(z.dnevnik);
+      setImaJos(z.imaJos);
+    },
+  );
   const [aktivanQ, postaviAktivanQ] = useStanjeUAdresi("q");
   const setAktivanQ = (v: string) => {
     zapamtiOtvorene(new Set());
@@ -215,7 +228,10 @@ export default function AktivnostTab() {
   );
 
   useEffect(() => {
+    const izPamcenja = vracen.current;
+    vracen.current = false;
     if (view === "pregled") void ucitajPregled();
+    else if (izPamcenja) postaviOtvorene(procitajOtvorene());
     else void ucitajDnevnik(aktivanQ, null);
   }, [view, aktivanQ, ucitajPregled, ucitajDnevnik]);
 

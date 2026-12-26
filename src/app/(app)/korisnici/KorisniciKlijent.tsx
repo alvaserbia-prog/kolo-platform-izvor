@@ -1,6 +1,7 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useZapamcenoStanje } from "@/hooks/useZapamcenoStanje";
+import { useMemo } from "react";
 import Link from "next/link";
 import { useLocale, useTranslations } from "next-intl";
 import { intlTag } from "@/lib/format";
@@ -43,7 +44,7 @@ export default function KorisniciKlijent({
   const [mesto, setMesto] = useStanjeUAdresi("mesto");
   const [oglas, setOglas] = useStanjeUAdresi("oglas");
   const [trazi, setTrazi] = useStanjeUAdresi("q");
-  const [koliko, setKoliko] = useState(PO_STRANI);
+  const [koliko, setKoliko] = useZapamcenoStanje("korisnici", PO_STRANI);
   const redosled = redosledIz(red);
 
   const mesta = useMemo(() => mestaUSpisku(spisak), [spisak]);

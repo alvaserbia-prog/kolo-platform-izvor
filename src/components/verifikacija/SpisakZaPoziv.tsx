@@ -1,5 +1,6 @@
 "use client";
 
+import { useZapamcenoStanje } from "@/hooks/useZapamcenoStanje";
 import { useCallback, useEffect, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import Link from "next/link";
@@ -68,7 +69,7 @@ export default function SpisakZaPoziv() {
   const [sada, setSada] = useState(() => Date.now());
   // Prvih nekoliko zahteva, ostali iza „Prikaži sve" (odluka vlasnika 05.12.2026):
   // spisak od 40 i više zahteva gurao je „Poznajemo se" hiljadama piksela niže.
-  const [sviVidljivi, setSviVidljivi] = useState(false);
+  const [sviVidljivi, setSviVidljivi] = useZapamcenoStanje("spisak-za-poziv", false);
   const { dijalog, potvrdi } = useDijalog();
 
   const ucitaj = useCallback(async () => {

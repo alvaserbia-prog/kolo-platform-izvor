@@ -1,6 +1,7 @@
 "use client";
 
-import { useState, useMemo, memo } from "react";
+import { useStanjeUAdresi } from "@/hooks/useStanjeUAdresi";
+import { useMemo, memo } from "react";
 import { intlTag } from "@/lib/format";
 import { useTranslations, useLocale } from "next-intl";
 import Pseudonim from "@/components/Pseudonim";
@@ -25,11 +26,14 @@ export type Transakcija = {
 };
 
 
-type Filter = "sve" | "primljeno" | "poslato" | "emisije";
+const FILTERI = ["sve", "primljeno", "poslato", "emisije"] as const;
+type Filter = (typeof FILTERI)[number];
 
 export default function IstorijaKlijent({ transakcije, pseudonim }: { transakcije: Transakcija[]; pseudonim: string }) {
   const t = useTranslations("novcanik");
-  const [filter, setFilter] = useState<Filter>("sve");
+  // U adresi: veza ka profilu ponovo učitava celu stranu, pa memorija ne bi opstala.
+  const [filterIzAdrese, setFilter] = useStanjeUAdresi("zapisi", "sve");
+  const filter = FILTERI.find((f) => f === filterIzAdrese) ?? "sve";
 
   const filtered = useMemo(() => transakcije.filter((tx) => {
     if (filter === "primljeno") return tx.primio && tx.medjuClanovima;

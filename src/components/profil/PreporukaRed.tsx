@@ -12,6 +12,7 @@
  * Stanje drži stranica (oba dela pokazuju isto posle davanja ili povlačenja). „Ne verujem" ne postoji (odluka
  * vlasnika). Odluku da li sme donosi server.
  */
+import { useZapamcenoStanje } from "@/hooks/useZapamcenoStanje";
 import { useEffect, useId, useRef, useState } from "react";
 import Link from "next/link";
 import { useLocale, useTranslations } from "next-intl";
@@ -174,7 +175,8 @@ export default function PreporukaRed({
 export function PreporukeSpisak({ stanje, className = "" }: { stanje: StanjePreporuka; className?: string }) {
   const t = useTranslations("profil");
   const locale = useLocale();
-  const [sve, setSve] = useState(false);
+  // Drugi profil ima druge preporuke, pa i svoj ključ.
+  const [sve, setSve] = useZapamcenoStanje(`preporuke:${stanje.spisak?.map((p) => p.autor.id).join() ?? ""}`, false);
   // Preporuke sa tekstom idu pre onih bez teksta; unutar obe grupe ostaje redosled po datumu.
   const spisak = [...(stanje.spisak ?? [])].sort((a, b) => Number(!a.tekst) - Number(!b.tekst));
   if (spisak.length === 0) return null;

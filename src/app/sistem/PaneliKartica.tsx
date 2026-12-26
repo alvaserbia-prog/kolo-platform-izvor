@@ -7,6 +7,7 @@
  * 🔴 Šta ko vidi odlučuje server (`/api/pocetna/liste`, `page.tsx`); ovde se samo kaže zašto
  * spiska nema: gostu `ZatvorenoGostu`, kandidatu `ZatvorenoKandidatu`.
  */
+import { useZapamcenoStanje } from "@/hooks/useZapamcenoStanje";
 import { useEffect, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { useInfiniteQuery, useQuery } from "@tanstack/react-query";
@@ -81,7 +82,7 @@ function JosDugme({ onClick, disabled = false }: { onClick: () => void; disabled
 
 /** Redovi po `PO_UCITAVANJU`; ostatak stiže dugmetom. */
 function PoDelovima<T>({ stavke, red }: { stavke: T[]; red: (stavka: T, i: number, sve: T[]) => ReactNode }) {
-  const [koliko, setKoliko] = useState(PO_UCITAVANJU);
+  const [koliko, setKoliko] = useZapamcenoStanje("sistem-spisak", PO_UCITAVANJU);
   return (
     <>
       <ul>{stavke.slice(0, koliko).map((s, i) => red(s, i, stavke))}</ul>
@@ -275,7 +276,7 @@ type VrstaZapisa = "protokol" | "svi";
 function Zapisi({ verified }: { verified: boolean }) {
   const t = useTranslations("sistem");
   const tc = useTranslations("common");
-  const [vrsta, setVrsta] = useState<VrstaZapisa>("protokol");
+  const [vrsta, setVrsta] = useZapamcenoStanje<VrstaZapisa>("sistem-zapisi", "protokol");
   const { data, isError, hasNextPage, fetchNextPage, isFetchingNextPage } = useInfiniteQuery({
     queryKey: ["sistem-zapisi", vrsta],
     queryFn: async ({ pageParam }): Promise<{ stavke: Transakcija[]; imaJos: boolean }> => {
@@ -286,6 +287,8 @@ function Zapisi({ verified }: { verified: boolean }) {
     initialPageParam: 0,
     getNextPageParam: (zadnja, sve) => (zadnja.imaJos ? sve.length * PO_UCITAVANJU : undefined),
     staleTime: 60_000,
+    // Učitani delovi čekaju povratak i posle dužeg zadržavanja na drugoj strani.
+    gcTime: 30 * 60_000,
   });
   // Zapis stigao između dva učitavanja pomera redove, pa isti red ume da dođe dvaput.
   const zapisi = [...new Map((data?.pages ?? []).flatMap((p) => p.stavke).map((z) => [z.id, z])).values()];

@@ -1,3 +1,4 @@
+import PamtiSkrol from "@/components/PamtiSkrol";
 import AppShell from "@/components/AppShell";
 import PublicHeader from "@/components/PublicHeader";
 import PublicFooter from "@/components/PublicFooter";
@@ -26,6 +27,7 @@ export default async function PijacaLayout({ children }: { children: React.React
   return (
     <TekstoviDela deo="pijacaGost">
       <div className="min-h-screen bg-kolo-bg flex flex-col">
+        <PamtiSkrol />
         <PublicHeader />
         {/* Isti razmaci i isti okvir kao u `AppShell`-u (centriran okvir široke mere);
             širinu sadržaja daje `Stranica` u samoj stranici (`siroka` za Pijacu, `uska` za
