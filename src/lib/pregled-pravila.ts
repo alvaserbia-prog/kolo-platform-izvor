@@ -46,3 +46,14 @@ export function najslabijiKorak(glavni: GlavniBroj[]): Glavni | null {
   }
   return najgori?.kljuc ?? null;
 }
+
+/**
+ * Kome se prvo javiti: prvo oni koje čekaju nepročitane poruke (više poruka pre), pa ko je
+ * skorije bio na sajtu, jer se lakše vraća. Ko nema nijednu zabeleženu posetu je poslednji.
+ */
+export function redZaJavljanje(
+  a: { neprocitanih: number; poslednji: string | null },
+  b: { neprocitanih: number; poslednji: string | null },
+): number {
+  return b.neprocitanih - a.neprocitanih || (b.poslednji ?? "").localeCompare(a.poslednji ?? "");
+}

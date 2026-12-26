@@ -294,7 +294,12 @@ export async function GET(req: Request) {
 
   // ── Druga strana ─────────────────────────────────────────────────────────
   const aktivniSkoro = new Set(aktivni7.map((a) => a.userId));
-  const oglasivaci = new Set(aktivnePonude.map((o) => o.sellerId));
+  // Isti uslov kao spisak `/api/admin/oglasivaci`, da kartica i spisak imaju isti broj.
+  const zivi = new Map(
+    sviNalozi.filter((k) => k.status === "ACTIVE" && !k.deaktiviranAt && !k.oauthPending).map((k) => [k.id, k]),
+  );
+  const zivePonude = oglasi.filter((o) => o.tip === "PONUDA" && o.status === "ACTIVE" && zivi.has(o.sellerId));
+  const oglasivaci = new Set(zivePonude.map((o) => o.sellerId));
   const oglasivaciAktivni = [...oglasivaci].filter((id) => aktivniSkoro.has(id)).length;
 
   const kategorijePonude = new Map<string, Set<string>>();
@@ -309,9 +314,6 @@ export async function GET(req: Request) {
   ).length;
 
   // ── Nedelja i živo stanje (`docs/merenje-stanja.md`) ─────────────────────
-  const zivi = new Map(
-    sviNalozi.filter((k) => k.status === "ACTIVE" && !k.deaktiviranAt && !k.oauthPending).map((k) => [k.id, k]),
-  );
   const ziveRazmene = razmene.filter(
     (r) => zivi.has(r.fromWallet?.userId ?? "") && zivi.has(r.toWallet?.userId ?? ""),
   );
@@ -319,7 +321,6 @@ export async function GET(req: Request) {
   const medjuClanovima = ziveRazmene.filter(
     (r) => !zivi.get(r.fromWallet!.userId!)!.jeOsnivac && !zivi.get(r.toWallet!.userId!)!.jeOsnivac,
   );
-  const zivePonude = oglasi.filter((o) => o.tip === "PONUDA" && o.status === "ACTIVE" && zivi.has(o.sellerId));
 
   const glavni = glavniBrojevi(ulaz.korisnici, glavniUlaz);
 

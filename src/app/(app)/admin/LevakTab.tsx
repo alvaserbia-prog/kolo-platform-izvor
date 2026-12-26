@@ -21,6 +21,7 @@ import StatKartica from "@/components/ui/StatKartica";
 import { KLASE_UNOSA } from "@/components/ui/Polje";
 import NaslovSekcije from "@/components/ui/NaslovSekcije";
 import { klaseDugmeta } from "@/components/ui/Dugme";
+import OglasivaciSpisak from "./OglasivaciSpisak";
 import type { Tab } from "./tabovi";
 import type { ZivoStanje } from "./admin-tipovi";
 
@@ -90,6 +91,7 @@ export default function LevakTab({ stanje, idiNa }: {
   const [doD, setDoD] = useState(danas);
   const [podaci, setPodaci] = useState<Odgovor | null>(null);
   const [greska, setGreska] = useState(false);
+  const [spisakOtvoren, setSpisakOtvoren] = useState(false);
 
   const ucitaj = useCallback(async (a: string, b: string) => {
     setGreska(false);
@@ -146,15 +148,16 @@ export default function LevakTab({ stanje, idiNa }: {
   const najslabiji = podaci?.glavni.find((g) => g.kljuc === podaci.najslabiji);
   const ukupno = podaci?.talas.koraci[0]?.broj ?? 0;
 
-  /** Kočnica: koliko od koliko, i dugme koje vodi tamo gde se rešava. Bez osnove se ne crta. */
-  const kocnica = (kljuc: string, broj: number, od: number, tab: Tab, podnaslov?: string) => od > 0 && (
+  /** Kočnica: koliko od koliko, i dugme koje vodi tamo gde se rešava (`null`: otvara spisak ispod). Bez osnove se ne crta. */
+  const kocnica = (kljuc: string, broj: number, od: number, tab: Tab | null, podnaslov?: string) => od > 0 && (
     <div key={kljuc} className={`${klaseKartice({ padding: "sm" })} flex flex-col gap-1`}>
       <p className="text-lg font-bold text-kolo-text">{t("pregled_od", { broj, od })}</p>
       <p className="text-sm text-kolo-text">{t(`pregled_k_${kljuc}`)}</p>
       {podnaslov && <p className="text-xs text-kolo-muted">{podnaslov}</p>}
       <button
         type="button"
-        onClick={() => idiNa(tab)}
+        onClick={() => (tab ? idiNa(tab) : setSpisakOtvoren((o) => !o))}
+        aria-expanded={tab ? undefined : spisakOtvoren}
         className={klaseDugmeta({ varijanta: "sekundarno", velicina: "md" }) + " mt-auto self-start"}
       >
         {t(`pregled_k_${kljuc}_dugme`)}
@@ -294,7 +297,7 @@ export default function LevakTab({ stanje, idiNa }: {
               "oglasivaci",
               podaci.drugaStrana.oglasivaci - podaci.drugaStrana.oglasivaciAktivni7,
               podaci.drugaStrana.oglasivaci,
-              "danas",
+              null,
             )}
             {kocnica(
               "poruke",
@@ -310,6 +313,7 @@ export default function LevakTab({ stanje, idiNa }: {
             {kocnica("mesto", podaci.talas.bezPonudeUMestu, podaci.talas.saMestom, "korisnici")}
             {kocnica("potraznja", podaci.drugaStrana.potraznjaBezPonude, podaci.drugaStrana.potraznja, "pijaca")}
           </div>
+          {spisakOtvoren && <OglasivaciSpisak />}
         </section>
       )}
 
