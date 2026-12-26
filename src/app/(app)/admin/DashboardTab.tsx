@@ -9,9 +9,14 @@ import type { StatusUcesnika } from "@/lib/status-ucesnika-pravila";
 import { klaseDugmeta } from "@/components/ui/Dugme";
 import NaslovSekcije from "@/components/ui/NaslovSekcije";
 import StatKartica from "@/components/ui/StatKartica";
-import type { DashboardData } from "./admin-tipovi";
+import type { DashboardData, ZivoStanje } from "./admin-tipovi";
 
-export default function DashboardTab({ data, onRefresh }: { data: DashboardData; onRefresh: () => void }) {
+/** Pregled, deo „Stanje sistema“: živi brojevi i provera ravnoteže, ostalo sklopljeno. */
+export default function DashboardTab({ data, zivo, onRefresh }: {
+  data: DashboardData;
+  zivo?: ZivoStanje;
+  onRefresh: () => void;
+}) {
   const locale = useLocale();
   const t = useTranslations("admin");
   const [zeroSum, setZeroSum] = useState<{ zbir: number; ok: boolean } | null>(null);
@@ -24,21 +29,39 @@ export default function DashboardTab({ data, onRefresh }: { data: DashboardData;
     setLoadingZS(false);
   }
 
+  const br = (n: number) => n.toLocaleString(intlTag(locale));
+
   return (
-    <div className="space-y-5">
-      {/* Stanje sistema */}
-      <NaslovSekcije varijanta="oznaka">{t("dashboard_sistem_naslov")}</NaslovSekcije>
-      <div className="grid grid-cols-2 md:grid-cols-5 gap-3">
-        {([
-          [t("dashboard_korisnici_ukupno"), data.korisnici.ukupno],
-          [t("dashboard_registrovani"), data.korisnici.registrovani],
-          [t("dashboard_aktivni"), data.korisnici.aktivni],
-          [t("dashboard_brisani"), data.korisnici.brisani],
-          [t("dashboard_suspendovani"), data.korisnici.suspendovani],
-        ] as [string, number][]).map(([labela, broj]) => (
-          <StatKartica key={labela} oznaka={labela} vrednost={broj.toLocaleString(intlTag(locale))} />
-        ))}
+    <section className="space-y-3">
+      <NaslovSekcije
+        radnja={
+          <button onClick={onRefresh} className={klaseDugmeta({ varijanta: "sekundarno", velicina: "md" })}>
+            {t("dashboard_osvjezi")}
+          </button>
+        }
+      >
+        {t("dashboard_sistem_naslov")}
+      </NaslovSekcije>
+      <div className={`grid grid-cols-2 gap-3 ${zivo ? "md:grid-cols-5" : ""}`}>
+        {zivo && (
+          <>
+            <StatKartica oznaka={t("pregled_s_nalozi")} vrednost={br(zivo.nalozi)} />
+            <StatKartica
+              oznaka={t("pregled_s_ponude")}
+              vrednost={br(zivo.ponude)}
+              podnaslov={t("pregled_s_ponudjaci", { broj: zivo.ponudjaci })}
+            />
+            <StatKartica
+              oznaka={t("pregled_s_razmene")}
+              vrednost={br(zivo.razmene)}
+              podnaslov={t("pregled_s_razmene_vaucerom", { broj: zivo.razmeneVaucerom })}
+            />
+          </>
+        )}
+        <StatKartica oznaka={t("dashboard_opticaj")} vrednost={br(data.finansije.opticaj)} />
+        <StatKartica oznaka={t("dashboard_zrno_kod_korisnika")} vrednost={br(data.zrno.kodKorisnika)} />
       </div>
+
       {/* Učesnici po statusu (set 4.8.2): naziv statusa crta samo `OznakaStatusa`.
           Osnivači su početni čuvari Kola, pa su u kartici čuvara (broj osnivača u
           podnaslovu); u podacima ostaju dva zasebna statusa. */}
@@ -62,21 +85,6 @@ export default function DashboardTab({ data, onRefresh }: { data: DashboardData;
         </>
       )}
 
-      {/* Finansije */}
-      <div className="grid grid-cols-2 gap-3">
-        <StatKartica oznaka={t("dashboard_opticaj")} vrednost={data.finansije.opticaj.toLocaleString(intlTag(locale))} />
-        <StatKartica oznaka={t("dashboard_ukupno_transakcija")} vrednost={data.ukupnoTransakcija.toLocaleString(intlTag(locale))} />
-      </div>
-
-      {/* ZRNO */}
-      <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
-        <StatKartica oznaka={t("dashboard_zrno_kod_korisnika")} vrednost={data.zrno.kodKorisnika.toLocaleString(intlTag(locale))} />
-        <StatKartica oznaka={t("dashboard_zrno_u_protokolu")} vrednost={data.zrno.uProtokolu.toLocaleString(intlTag(locale))} />
-        <div className="col-span-2 md:col-span-1">
-          <StatKartica oznaka={t("dashboard_ukupno_zrna")} vrednost={data.zrno.ukupno.toLocaleString(intlTag(locale))} />
-        </div>
-      </div>
-
       {/* Zero-sum provjera */}
       <div className={`${klaseKartice({ padding: "nema" })} px-5 py-4 flex items-center justify-between gap-4`}>
         <div>
@@ -93,10 +101,23 @@ export default function DashboardTab({ data, onRefresh }: { data: DashboardData;
         </button>
       </div>
 
-      <button onClick={onRefresh}
-        className={klaseDugmeta({ varijanta: "sekundarno", velicina: "md" }) + " w-full"}>
-        {t("dashboard_osvjezi")}
-      </button>
-    </div>
+      <details className={klaseKartice()}>
+        <summary className="cursor-pointer text-sm font-semibold text-kolo-text">{t("pregled_jos_brojeva")}</summary>
+        <div className="mt-4 grid grid-cols-2 md:grid-cols-4 gap-3">
+          {([
+            [t("dashboard_korisnici_ukupno"), data.korisnici.ukupno],
+            [t("dashboard_registrovani"), data.korisnici.registrovani],
+            [t("dashboard_aktivni"), data.korisnici.aktivni],
+            [t("dashboard_brisani"), data.korisnici.brisani],
+            [t("dashboard_suspendovani"), data.korisnici.suspendovani],
+            [t("dashboard_ukupno_transakcija"), data.ukupnoTransakcija],
+            [t("dashboard_zrno_u_protokolu"), data.zrno.uProtokolu],
+            [t("dashboard_ukupno_zrna"), data.zrno.ukupno],
+          ] as [string, number][]).map(([labela, broj]) => (
+            <StatKartica key={labela} oznaka={labela} vrednost={br(broj)} />
+          ))}
+        </div>
+      </details>
+    </section>
   );
 }

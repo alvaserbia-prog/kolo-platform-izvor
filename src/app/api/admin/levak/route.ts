@@ -22,6 +22,8 @@ import {
   type KorisnikRed,
   type LevakUlaz,
 } from "@/lib/levak";
+import { najslabijiKorak, porediNedelje } from "@/lib/pregled-pravila";
+import { razmeneVaucerom } from "@/lib/protokol/razmene-vaucerom";
 
 /**
  * GET /api/admin/levak?od=YYYY-MM-DD&do=YYYY-MM-DD — levak jednog talasa.
@@ -33,6 +35,10 @@ import {
  * Samo superadmin, kao i dnevnik aktivnosti iz kog se tri koraka izvode. Vraća
  * isključivo ZBIROVE: nijedan pseudonim, id, tekst poruke ni ko je koga zvao.
  * Iz poruka se čita samo ko je pisao, kada i da li je pročitano.
+ *
+ * Ruta hrani celu stranu Pregled: uz levak i poređenje poslednjih 7 dana sa prethodnih
+ * 7 (`nedelja`) i živo stanje oglasa i razmena (`stanje`), oba nezavisna od izabranog
+ * perioda.
  *
  * Pored levka vraća i „drugu stranu“ — da li odgovaraju oni kojima novi ljudi
  * pišu i da li su oglašivači tu. To je stanje danas (oglašivači, potražnja),
@@ -68,7 +74,7 @@ export async function GET(req: Request) {
   const sada = new Date();
 
   const [
-    korisnici,
+    sviNalozi,
     vodic,
     forma,
     stranicaPoziva,
@@ -83,12 +89,14 @@ export async function GET(req: Request) {
     najstarijaAktivnost,
     pozivnice,
     povratak,
+    posete14,
+    vauceri,
   ] = await Promise.all([
-    // Osnivači su koren lanca — njihove radnje bi iskrivile svaki korak.
     prisma.user.findMany({
-      where: { jeOsnivac: false },
       select: {
         id: true,
+        jeOsnivac: true,
+        oauthPending: true,
         createdAt: true,
         oauthProvider: true,
         status: true,
@@ -163,7 +171,17 @@ export async function GET(req: Request) {
        WHERE l."createdAt" >= (((u."createdAt" AT TIME ZONE 'UTC' AT TIME ZONE 'Europe/Belgrade')::date + 1)::timestamp
                                AT TIME ZONE 'Europe/Belgrade') AT TIME ZONE 'UTC'
        GROUP BY l."userId"`,
+    // Po čoveku i po nedelji jedan red, da se ne čita ceo dnevnik.
+    prisma.$queryRaw<{ userId: string; kad: Date }[]>`
+      SELECT "userId", max("createdAt") AS kad
+        FROM "AktivnostLog"
+       WHERE "createdAt" > ${new Date(sada.getTime() - 14 * DAN_MS)}
+       GROUP BY "userId", ("createdAt" > ${new Date(sada.getTime() - 7 * DAN_MS)})`,
+    razmeneVaucerom(),
   ]);
+
+  // Osnivači su koren lanca, pa bi njihove radnje iskrivile svaki korak levka.
+  const korisnici = sviNalozi.filter((k) => !k.jeOsnivac);
 
   const ziv = (u: { status: string; deaktiviranAt: Date | null }) =>
     u.status !== "EXCLUDED" && !u.deaktiviranAt;
@@ -290,10 +308,44 @@ export async function GET(req: Request) {
     (o) => ![...(kategorijePonude.get(o.category) ?? [])].some((id) => id !== o.sellerId),
   ).length;
 
+  // ── Nedelja i živo stanje (`docs/merenje-stanja.md`) ─────────────────────
+  const zivi = new Map(
+    sviNalozi.filter((k) => k.status === "ACTIVE" && !k.deaktiviranAt && !k.oauthPending).map((k) => [k.id, k]),
+  );
+  const ziveRazmene = razmene.filter(
+    (r) => zivi.has(r.fromWallet?.userId ?? "") && zivi.has(r.toWallet?.userId ?? ""),
+  );
+  // Merilo kritične mase: razmena u kojoj nijedna strana nije osnivač.
+  const medjuClanovima = ziveRazmene.filter(
+    (r) => !zivi.get(r.fromWallet!.userId!)!.jeOsnivac && !zivi.get(r.toWallet!.userId!)!.jeOsnivac,
+  );
+  const zivePonude = oglasi.filter((o) => o.tip === "PONUDA" && o.status === "ACTIVE" && zivi.has(o.sellerId));
+
+  const glavni = glavniBrojevi(ulaz.korisnici, glavniUlaz);
+
   return NextResponse.json({
+    nedelja: {
+      razmene: porediNedelje(medjuClanovima.map((r) => ({ kad: r.createdAt })), sada),
+      nalozi: porediNedelje([...zivi.values()].map((k) => ({ kad: k.createdAt })), sada),
+      aktivni: porediNedelje(
+        posete14.filter((p) => zivi.has(p.userId)).map((p) => ({ kad: p.kad, kljuc: p.userId })),
+        sada,
+      ),
+      oglasi: porediNedelje(oglasi.filter((o) => zivi.has(o.sellerId)).map((o) => ({ kad: o.createdAt })), sada),
+      razgovori: porediNedelje(poruke.map((p) => ({ kad: p.createdAt, kljuc: p.konverzacijaId })), sada),
+    },
+    stanje: {
+      nalozi: zivi.size,
+      razmeneMedjuClanovima: medjuClanovima.length,
+      ponude: zivePonude.length,
+      ponudjaci: new Set(zivePonude.map((o) => o.sellerId)).size,
+      razmene: ziveRazmene.length + vauceri.broj,
+      razmeneVaucerom: vauceri.broj,
+    },
+    najslabiji: najslabijiKorak(glavni),
     od: odDan.toISOString().slice(0, 10),
     do: doDan.toISOString().slice(0, 10),
-    glavni: glavniBrojevi(ulaz.korisnici, glavniUlaz),
+    glavni,
     nedelje: poNedeljama(ulaz.korisnici, glavniUlaz, beogradskiDan),
     talas: izracunajLevak(ulaz),
     drugaStrana: {

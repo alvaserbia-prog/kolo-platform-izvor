@@ -23,6 +23,7 @@
 // „tim-kola" = upis odluke UO o otvaranju i zatvaranju odseka Tima Kola, zaključen ugovor o
 // volontiranju, prestanak i koordinator (operativni čl. 26–31). Bez POEN-a (čl. 31).
 // „danas" = prvi ekran (krug 12, odluka vlasnika 20.12.2026): „Čeka te" i Aktivnost (samo
-// superadmin). „dashboard" je od tada kartica „Brojke"; stara adresa `?tab=dashboard` radi.
+// superadmin). „dashboard" je kartica „Pregled": od 25.12.2026. nosi i merenje
+// (raniji „levak"), pa `?tab=levak` vodi na nju.
 export const ADMIN_TABOVI = ["danas", "dashboard", "programi", "ped", "pokrovitelji", "donacije", "prigovori", "korisnici", "pijaca", "prvi-oglasi", "domaca-hrana", "potvrde", "razmene", "nabavke", "lanci", "zadruge", "emisija", "osnivaci", "vesti", "obavestenja", "politika", "audit", "aktivnost", "levak", "nadzor", "odluke", "tim-kola"] as const;
 export type Tab = (typeof ADMIN_TABOVI)[number];

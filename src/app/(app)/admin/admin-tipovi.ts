@@ -28,6 +28,17 @@ export interface KorisnikInfo {
   createdAt: string;
 }
 
+/** Živo stanje oglasa i razmena; stiže sa merenjem, pa ga ima samo superadmin. */
+export interface ZivoStanje {
+  /** Aktivni nalozi, sa osnivačima. */
+  nalozi: number;
+  razmeneMedjuClanovima: number;
+  ponude: number;
+  ponudjaci: number;
+  razmene: number;
+  razmeneVaucerom: number;
+}
+
 export interface DashboardData {
   korisnici: BrojeviClanova;
   /** Brojevi po statusu; dok ih server ne šalje, red se ne crta. */

@@ -318,7 +318,7 @@
 
 (2) Uz prijavu novčanog pokroviteljstva obrađuju se podaci o doprinosu i veza između pokrovitelja i korisnika u čiji se zapis doprinos evidentira. Podnosilac upisuje ime i prezime na profilu (član 24). Pokroviteljstvo ne potvrđuje stvarnost.
 
-(3) Na spisku pokrovitelja objavljuju se naziv, logotip i iznos doprinosa u dinarima; brojevi iz registra i ime korisnika koji upis vodi ne objavljuju se. Na mapi se pokrovitelj prikazuje nazivom, logotipom, mestom i adresom, uz ponudu vaučera.
+(3) Na spisku pokrovitelja objavljuju se naziv, logotip i iznos doprinosa u dinarima; brojevi iz registra i ime korisnika koji upis vodi ne objavljuju se. Na mapi se pokrovitelj prikazuje nazivom, logotipom, mestom i adresom, uz ponudu vaučera. Vaučeri u ponudi prikazuju se i na profilu korisnika koji vodi upis pokrovitelja, korisnicima koji taj profil vide u punom obimu.
 
 (4) Svrha obrade: evidencija pokrovitelja i pokroviteljstva, uključujući partnerstvo, u kome partner usluge pruža Fondaciji (Glava V Pravilnika o pokroviteljstvu i donacijama), i vođenje finansijske evidencije Fondacije. Uz prijavu partnerstva obrađuju se isti podaci kao uz prijavu pokroviteljstva dobrima.
 

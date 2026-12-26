@@ -162,8 +162,9 @@ export const AKT_POLITIKA: Akt = {
   // 5.4.6 — čl. 4 i 38: lice iz bilo koje države; čl. 22: broj firme iz druge države bez nabrajanja; čl. 38 st. 4: nadzorni organ u Hrvatskoj.
   // 5.4.7 — čl. 22, 23, 24 i 29: upis bez odnosa i sedišta, bez fotografije cenovnika; vaučer potvrđuje samo ko vodi upis; čl. 16 st. 1 (24.12.2026).
   // 5.4.8 — čl. 6 i 7: mesto je podatak naloga (osnov: ugovor), ne dobrovoljan; čl. 37: briše se prestankom statusa.
-  verzija: "5.4.8",
-  fajl: "politika_5_4_8.md",
+  // 5.5.1 — čl. 22 st. 3: vaučeri u ponudi prikazuju se i na profilu onoga ko vodi upis (26.12.2026).
+  verzija: "5.5.1",
+  fajl: "politika_5_5_1.md",
 };
 
 /**

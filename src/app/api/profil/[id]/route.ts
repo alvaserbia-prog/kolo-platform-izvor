@@ -11,6 +11,7 @@ import { jeAdmin, smeProsireno } from "@/lib/dozvole";
 import { razresiKorisnikaIzAdrese } from "@/lib/pseudonim";
 import { stanjePreporuka } from "@/lib/protokol/preporuka";
 import { ucitajStatus } from "@/lib/protokol/status";
+import { uslovVauceraKorisnika } from "@/lib/protokol/ponuda-vaucera";
 
 export async function GET(
   req: NextRequest,
@@ -195,6 +196,31 @@ export async function GET(
   // Adrese slika ne izlaze — sličica ide kroz `/api/pijaca/slika/[id]/0`, kao na Pijaci.
   const oglasi = oglasiRedovi.map(({ images, ...o }) => ({ ...o, slike: images.length }));
 
+  // Vaučeri u ponudi firme, odnosno gazdinstva koje ovaj korisnik vodi (zahtev vlasnika
+  // 26.12.2026). 🔴 Sužen pregled ih ne dobija: šta kandidat Kola vidi na tuđem profilu
+  // nabrojano je u Uslovima čl. 16 st. 3. Dinarska vrednost se nikad ne vraća.
+  const vauceri = suzen
+    ? []
+    : (
+        await prisma.ugovorDobra.findMany({
+          where: uslovVauceraKorisnika(id),
+          orderBy: { potpisanoAt: "desc" },
+          select: {
+            id: true, upisId: true, opis: true, vrsta: true, naziv: true, poenaPoVauceru: true,
+            upis: { select: { naziv: true } },
+            _count: { select: { vauceri: { where: { status: "SLOBODAN" } } } },
+          },
+        })
+      ).map((u) => ({
+        id: u.id,
+        upisId: u.upisId,
+        opis: u.opis,
+        vrsta: u.vrsta,
+        davalac: u.upis?.naziv ?? u.naziv,
+        poen: u.poenaPoVauceru ?? 0,
+        preostalo: u._count.vauceri,
+      }));
+
   // Preporuka člana (dokaz stvarnosti čl. 20): broj, da li ju je posmatrač dao i — od
   // seta 5.3.5 — spisak sa autorom i tekstom. 🔴 Spisak dobija samo onaj ko vidi pun
   // profil i vlasnik profila; sužen pregled (kandidat Kola) vidi samo broj (Uslovi čl. 16 st. 3).
@@ -262,6 +288,7 @@ export async function GET(
     suzen,
     oglasi,
     oglasiUkupno,
+    vauceri,
     adminOznake,
   });
 }

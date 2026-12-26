@@ -320,7 +320,7 @@
 
 (2) With an application for sponsorship in money, the data on the contribution and the link between the sponsor and the user in whose record the contribution is recorded are processed. The applicant enters their first and last name on the profile (Article 24). A sponsorship does not confirm reality.
 
-(3) The name, logo and amount of the contribution in dinars are published on the list of sponsors; the numbers from the register and the name of the user who maintains the entry are not published. On the map, the sponsor is displayed with its name, logo, place and address, together with the offer of vouchers.
+(3) The name, logo and amount of the contribution in dinars are published on the list of sponsors; the numbers from the register and the name of the user who maintains the entry are not published. On the map, the sponsor is displayed with its name, logo, place and address, together with the offer of vouchers. Vouchers on offer are also displayed on the profile of the user who maintains the sponsor's entry, to users who see that profile in full.
 
 (4) Purpose of processing: the register of sponsors and of sponsorship, including partnership, in which the partner provides services to the Foundation (Chapter V of the Rulebook on Sponsorship and Donations), and keeping the financial records of the Foundation. With an application for partnership the same data are processed as with an application for sponsorship in goods and services.
 

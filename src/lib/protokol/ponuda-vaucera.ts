@@ -18,6 +18,20 @@ export function uslovPonudeVaucera(ja: string | null, sada: Date = new Date()): 
   };
 }
 
+/**
+ * Ugovori u ponudi čiji je davalac upis koji vodi ovaj korisnik — za profil (zahtev vlasnika
+ * 26.12.2026). Ko vodi vaučere određuje se kao u `smePotvrditiVaucer`: korisnik koji vodi upis,
+ * a za ranije ugovore bez upisa podnosilac.
+ */
+export function uslovVauceraKorisnika(korisnikId: string): Prisma.UgovorDobraWhereInput {
+  return {
+    AND: [
+      uslovPonudeVaucera(null),
+      { OR: [{ upis: { vlasnikUserId: korisnikId } }, { upisId: null, podnosilacId: korisnikId }] },
+    ],
+  };
+}
+
 /** Broj slobodnih vaučera u ponudi (zbir „preostalo" sa spiska). */
 export function brojVauceraUPonudi(ja: string | null): Promise<number> {
   return prisma.vaucer.count({ where: { status: "SLOBODAN", ugovor: uslovPonudeVaucera(ja) } });

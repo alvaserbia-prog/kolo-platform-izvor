@@ -140,7 +140,7 @@ export default function AdminKlijent({ users, opticaj, adminProgrami, adminPed, 
   // Pet celina (krug 12, odluka vlasnika 20.12.2026): redom po tome šta se najviše koristi;
   // delovi koji nisu počeli su poslednja celina, sklopljena dok se ne izabere. Ništa se ne briše.
   const GRUPE: Grupa[] = ([
-    { kljuc: "danas", oznaka: t("grupa_danas"), tabovi: ["danas", "levak", "dashboard"] },
+    { kljuc: "danas", oznaka: t("grupa_danas"), tabovi: ["danas", "dashboard"] },
     { kljuc: "ljudi", oznaka: t("grupa_ljudi"), tabovi: ["korisnici", "potvrde", "pijaca", "prvi-oglasi", "domaca-hrana", "pokrovitelji"] },
     { kljuc: "prijave", oznaka: t("grupa_prijave"), tabovi: ["nadzor", "razmene", "prigovori", "odluke"] },
     { kljuc: "zapisi", oznaka: t("grupa_zapisi"), tabovi: ["vesti", "obavestenja", "politika", "audit", "osnivaci", "tim-kola"] },
@@ -150,7 +150,9 @@ export default function AdminKlijent({ users, opticaj, adminProgrami, adminPed, 
     .filter((g) => g.tabovi.length > 0);
   // `emisija` nema svoj podtab (spojena sa Donacijama), ali stara adresa radi.
   // Aktivnost je deo prvog ekrana („Danas"); stara adresa `?tab=aktivnost` vodi tamo.
-  const aktivniTab: Tab = tab === "emisija" ? "donacije" : tab === "aktivnost" ? "danas" : tab;
+  // Levak je deo Pregleda (25.12.2026); stara adresa `?tab=levak` vodi tamo.
+  const aktivniTab: Tab =
+    tab === "emisija" ? "donacije" : tab === "aktivnost" ? "danas" : tab === "levak" ? "dashboard" : tab;
   const aktivnaGrupa = GRUPE.find((g) => g.tabovi.includes(aktivniTab)) ?? GRUPE[0];
   const brojGrupe = (g: Grupa) => g.tabovi.reduce((z, k) => z + (broj[k] ?? 0), 0);
   const hitnoGrupe = (g: Grupa) => g.tabovi.reduce((z, k) => z + (hitno[k] ?? 0), 0);
@@ -260,7 +262,17 @@ export default function AdminKlijent({ users, opticaj, adminProgrami, adminPed, 
           )}
         </section>
       )}
-      {tab === "dashboard" && <DashboardTab data={dashboard} onRefresh={() => router.refresh()} />}
+      {/* Pregled: merenje vidi samo superadmin (isto proverava i ruta), stanje sistema svaki admin. */}
+      {aktivniTab === "dashboard" && (viewerJeSuperadmin ? (
+        <LevakTab
+          idiNa={setTab}
+          stanje={(zivo, osvezi) => (
+            <DashboardTab data={dashboard} zivo={zivo} onRefresh={() => { router.refresh(); osvezi(); }} />
+          )}
+        />
+      ) : (
+        <DashboardTab data={dashboard} onRefresh={() => router.refresh()} />
+      ))}
 
       {/* Programi */}
       {tab === "programi" && <AdminProgramiTab data={adminProgrami} opticaj={opticaj} sme={viewerJeSuperadmin} onDone={() => router.refresh()} />}
@@ -344,9 +356,6 @@ export default function AdminKlijent({ users, opticaj, adminProgrami, adminPed, 
       {/* Dnevnik aktivnosti korisnika (samo superadmin) */}
       {/* Aktivnost na prvom ekranu (krug 12); vidi je samo superadmin, kao i server. */}
       {aktivniTab === "danas" && viewerJeSuperadmin && <AktivnostTab />}
-
-      {/* Levak: agregatni pogled na isti dnevnik aktivnosti — superadmin, kao i Aktivnost. */}
-      {tab === "levak" && viewerJeSuperadmin && <LevakTab />}
     </div>
   );
 }

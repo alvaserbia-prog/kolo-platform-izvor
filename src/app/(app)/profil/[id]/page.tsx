@@ -4,6 +4,8 @@ import { useEffect, useState, useCallback, useRef } from "react";
 import PreporukaRed, { PreporukeSpisak, type StanjePreporuka } from "@/components/profil/PreporukaRed";
 import SlikaProfila from "@/components/profil/SlikaProfila";
 import SlikaOglasa from "@/components/SlikaOglasa";
+import IkonaVaucera from "@/components/IkonaVaucera";
+import { ikonaVaucera } from "@/lib/vaucer-ikona-pravila";
 import PozoviMeni from "@/components/profil/PozoviMeni";
 import type { GrubaStarost } from "@/lib/profil-aktivnost-pravila";
 import { vezePoziva } from "@/lib/telefon-pravila";
@@ -53,6 +55,16 @@ interface Oglas {
   slike: number;
 }
 
+interface VaucerProfila {
+  id: string;
+  upisId: string | null;
+  opis: string;
+  vrsta: "DOBRO" | "USLUGA" | null;
+  davalac: string;
+  poen: number;
+  preostalo: number;
+}
+
 interface ProfilData {
   id: string;
   pseudonim: string;
@@ -96,6 +108,8 @@ interface ProfilData {
   oglasi: Oglas[];
   /** Ukupan broj aktivnih oglasa (na profilu ih stoji najviše šest). */
   oglasiUkupno: number;
+  /** Vaučeri u ponudi firme ili gazdinstva koje korisnik vodi; prazno u suženom pregledu. */
+  vauceri: VaucerProfila[];
   adminOznake: {
     dolazne: { pseudonim: string; oznaka: string }[];
     odlazne: { pseudonim: string; oznaka: string }[];
@@ -106,6 +120,7 @@ export default function JavniProfilPage() {
   const locale = useLocale();
   const t = useTranslations("profil");
   const tPijaca = useTranslations("pijaca");
+  const tVauceri = useTranslations("vauceri");
   const tc = useTranslations("common");
   const params = useParams();
   // U adresi stoji pseudonim (`/profil/Marko`); API prima i njega i interni id i
@@ -479,6 +494,43 @@ export default function JavniProfilPage() {
             </Kartica>
           )}
 
+
+      {/* Vaučeri firme ili gazdinstva koje korisnik vodi (zahtev vlasnika 26.12.2026). Veza vodi
+          na Pijacu, na ponudu tog davaoca; vlasnika profila na njegov upis, jer svoje vaučere
+          na Pijaci ne vidi (donacije čl. 36). 🔴 Uz POEN se dinarska vrednost ne prikazuje. */}
+      {profil.vauceri.length > 0 && (
+        <Kartica id="vauceri" padding="nema" className="scroll-mt-20">
+          <div className="px-5 py-3 border-b border-kolo-border">
+            <NaslovSekcije>{tPijaca("tab_vauceri")}</NaslovSekcije>
+          </div>
+          <ul className="grid grid-cols-1 lg:grid-cols-2 gap-2 p-3">
+            {profil.vauceri.map((v) => (
+              <li key={v.id}>
+                <Link
+                  href={
+                    profil.jaSam
+                      ? (v.upisId ? `/postani-pokrovitelj/${v.upisId}` : "/postani-pokrovitelj")
+                      : `/pijaca?tip=VAUCERI${v.upisId ? `&upis=${v.upisId}` : ""}`
+                  }
+                  className="flex items-center gap-3 rounded-kontrola p-2 hover:bg-kolo-bg"
+                >
+                  <span className="flex size-14 shrink-0 items-center justify-center rounded-kontrola bg-kolo-gold-100 text-kolo-green-700">
+                    <IkonaVaucera ikona={ikonaVaucera(v.opis, v.vrsta)} velicina={32} />
+                  </span>
+                  <span className="min-w-0 flex-1">
+                    <span className="block text-sm font-medium text-kolo-text line-clamp-2 break-words">{v.opis}</span>
+                    <span className="block truncate text-xs text-kolo-muted">{v.davalac}</span>
+                  </span>
+                  <span className="shrink-0 text-right">
+                    <span className="block text-sm font-semibold text-kolo-green-700">{tVauceri("poen_po_vauceru_n", { n: v.poen })}</span>
+                    <span className="block text-xs text-kolo-muted">{tVauceri("preostalo", { broj: v.preostalo })}</span>
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </Kartica>
+      )}
 
       {(imaPreporuke || imaKnjigu) && (
         <div className={`grid grid-cols-1 ${imaPreporuke && imaKnjigu ? "lg:grid-cols-2" : ""} gap-4 items-start`}>
