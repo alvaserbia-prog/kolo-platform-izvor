@@ -18,6 +18,7 @@ import { formatCenaGlavni, iznosZaJedinicu, prikaziJedinicuCene } from "@/lib/ce
 import { KATEGORIJE } from "@/lib/kategorije";
 import { klaseDugmeta } from "@/components/ui/Dugme";
 import MapaNaslovne from "@/components/MapaNaslovne";
+import TekstoviDela from "@/components/TekstoviDela";
 import { KARTICA as kartica, VEZA, NaslovBloka, UvodBloka } from "@/components/strana/Blok";
 import ZavrsniPoziv, { DUGME_NA_TAMNOM, NAZOVI } from "@/components/strana/ZavrsniPoziv";
 import { mestaZaMapu } from "@/lib/mapa-korisnika-pravila";
@@ -432,7 +433,9 @@ export default async function Home() {
             {naMapi.length > 0 && (
               <div className={`${kartica} p-4 sm:p-6 md:p-8 flex flex-col gap-4`}>
                 <p className="text-base text-kolo-text leading-normal">{t("mape_uvod")}</p>
-                <MapaNaslovne mesta={naMapi} />
+                <TekstoviDela deo="mapaNaslovne">
+                  <MapaNaslovne mesta={naMapi} />
+                </TekstoviDela>
               </div>
             )}
           </div>

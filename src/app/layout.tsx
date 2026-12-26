@@ -10,6 +10,7 @@ import CirilicaProvider from "@/components/CirilicaProvider";
 import { Analitika, VercelAnalitika } from "@/components/Analitika";
 import { AktivnostTracker } from "@/components/AktivnostTracker";
 import { CookieConsent } from "@/components/CookieConsent";
+import { porukeZaDeo } from "@/lib/oblasti-klijenta";
 import {
   SITE_URL,
   SITE_NAME,
@@ -172,23 +173,10 @@ export default async function RootLayout({
   // produkcijom).
   const gaId = IS_PRODUCTION ? (process.env.GA_MEASUREMENT_ID ?? GA_MEASUREMENT_ID) : null;
 
-  // Klijentski i18n payload: NextIntlClientProvider serijalizuje poruke u HTML i
-  // šalje ih klijentu na SVAKOJ stranici. Ceo set je ~118KB; ovi namespace-ovi se
-  // koriste ISKLJUČIVO u serverskim komponentama (preko `getTranslations`) — javne
-  // sadržajne stranice (pravni akti, landing, „o sistemu"…). Izbacujemo ih iz
-  // klijentskog providera (~40KB manje) bez uticaja na server render (server čita
-  // pun set nezavisno od ovog prop-a). Denylist (ne allowlist): nov namespace se
-  // podrazumevano UKLJUČUJE → nema rizika od regresije kad se doda klijentski tekst.
-  // VAŽNO: namespace dodati ovde tek pošto se potvrdi da ga NE koristi nijedna
-  // klijentska komponenta (`useTranslations`).
-  const SERVER_ONLY_NS = new Set([
-    "pravne", "landing", "oSistemu", "kakoFunkcionisePage",
-    "zajednickoDobroPage", "osnivackiDoprinosPage", "pokroviteljPage", "podrziPage",
-    "stranaKako", "stranaPoen", "stranaONama", "stranaPetStvari",
-  ]);
-  const clientMessages = Object.fromEntries(
-    Object.entries(messages).filter(([ns]) => !SERVER_ONLY_NS.has(ns)),
-  );
+  // Provajder upisuje poruke u HTML SVAKE strane, pa koren nosi samo ono što sam koristi;
+  // svaki deo sajta u svom rasporedu daje svoje oblasti (`TekstoviDela`). Spiskovi i
+  // pravila: `src/lib/oblasti-klijenta.ts`, brana `oblasti-klijenta-izvor.test.ts`.
+  const clientMessages = porukeZaDeo(messages, "koren");
 
   // Ćirilični korisnici dobijaju Inter sa ćirilicom (lenjo, bez preload-a);
   // svi ostali podrazumevani latinički Inter. Obuhvata i "ru" i "mk" — bez toga bi ruski

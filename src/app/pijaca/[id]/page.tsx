@@ -1,6 +1,7 @@
 import { getServerSession } from "next-auth";
 import { jeDomace } from "@/lib/domaca-hrana-pravila";
 import { notFound } from "next/navigation";
+import { getTranslations } from "next-intl/server";
 import type { Metadata } from "next";
 import { authOptions } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
@@ -148,6 +149,7 @@ export default async function OglasPage({ params }: { params: Promise<{ id: stri
       jePrijavljen={!!session?.user}
       smePisati={razgovor.ok}
       smePrepisati={smePrepisati}
+      natpisPanela={(await getTranslations("admin"))("panel_naslov")}
     />
   );
 }

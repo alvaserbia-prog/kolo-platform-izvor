@@ -96,6 +96,8 @@ interface Props {
    * prepis i dalje odlučuje ruta.
    */
   smePrepisati?: boolean;
+  /** Natpis strelice nazad u admin panel; oblast `admin` ne stiže u pregledač van panela. */
+  natpisPanela: string;
 }
 
 export default function OglasDetalj({
@@ -104,12 +106,12 @@ export default function OglasDetalj({
   jePrijavljen,
   smePisati = false,
   smePrepisati = false,
+  natpisPanela,
 }: Props) {
   const locale = useLocale();
   const t = useTranslations("pijaca");
   const tc = useTranslations("common");
   const router = useRouter();
-  const tAdmin = useTranslations("admin");
   // Otvoren iz admin panela (`?iz=admin`): strelica vraća u panel, na isti tab i
   // filter (odluka vlasnika 29.11.2026); bez istorije (nova kartica) vodi na /admin.
   const izAdminPanela = useSearchParams().get("iz") === IZ_ADMINA;
@@ -228,7 +230,7 @@ export default function OglasDetalj({
       <NaslovStranice
         nazad={
           izAdminPanela
-            ? { onClick: () => (window.history.length > 1 ? router.back() : router.push("/admin")), oznaka: tAdmin("panel_naslov") }
+            ? { onClick: () => (window.history.length > 1 ? router.back() : router.push("/admin")), oznaka: natpisPanela }
             : { href: "/pijaca", oznaka: t("naslov") }
         }
         naslov={oglas.title}

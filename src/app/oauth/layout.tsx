@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import PublicHeader from "@/components/PublicHeader";
+import TekstoviDela from "@/components/TekstoviDela";
 
 /**
  * Ceo ovaj deo je van pretrage.
@@ -20,11 +21,13 @@ export const metadata: Metadata = {
 
 export default function OAuthLayout({ children }: { children: React.ReactNode }) {
   return (
-    <div className="min-h-screen bg-kolo-bg">
-      <PublicHeader />
-      <div className="flex justify-center px-6 py-12">
-        {children}
+    <TekstoviDela deo="oauth">
+      <div className="min-h-screen bg-kolo-bg">
+        <PublicHeader />
+        <div className="flex justify-center px-6 py-12">
+          {children}
+        </div>
       </div>
-    </div>
+    </TekstoviDela>
   );
 }

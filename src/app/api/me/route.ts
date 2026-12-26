@@ -35,6 +35,10 @@ export async function GET() {
     pristanak,
     dnevniBrojevi,
     nadzorBroj,
+    brojTimVolonter,
+    brojTimPrijava,
+    pozivnica,
+    brojFirmi,
   ] = await Promise.all([
     prisma.wallet.findUnique({ where: { userId: meId }, select: { balance: true } }),
     prisma.user.findUnique({
@@ -66,6 +70,14 @@ export async function GET() {
     // uslov po potvrdi ostavljao te badge-eve trajno prazne.
     izracunajDnevniBrojeve(meId, session.user),
     nadzornik ? izracunajNadzorBroj(meId, session.user) : Promise.resolve(0),
+    // Meni (135): „Uđi u Tim" dok čovek nije u Timu Kola, posle „Tim Kola".
+    prisma.timVolonter.count({ where: { userId: meId, status: { not: "PRESTAO" } } }),
+    prisma.timPrijava.count({ where: { userId: meId } }),
+    // Pozivnica: kod stiže unapred, jer deljenje na telefonu radi samo neposredno posle
+    // dodira (`usePozovi`). Ko nije u Kolu nema kod; status se čita iz baze, ne iz sesije.
+    mojKodPozivnice(meId).then(async (kod) => ({ kod, stiglo: kod ? await brojStiglih(meId) : 0 })),
+    // „Moje firme" u meniju profila samo onome ko ima upis pokrovitelja (177).
+    prisma.upisPokrovitelja.count({ where: { vlasnikUserId: meId, obrisanAt: null } }),
   ]);
 
   // Zvonce se prevodi ovde, a ne samo u /api/notifikacije: listu koju Header
@@ -84,19 +96,9 @@ export async function GET() {
     };
   });
 
-  // Meni (135): „Uđi u Tim" dok čovek nije u Timu Kola, posle „Tim Kola".
-  const uTimu =
-    (await prisma.timVolonter.count({ where: { userId: meId, status: { not: "PRESTAO" } } })) > 0 ||
-    (await prisma.timPrijava.count({ where: { userId: meId } })) > 0;
-
-  // Pozivnica: kod stiže unapred, jer deljenje na telefonu radi samo neposredno posle
-  // dodira (`usePozovi`). Ko nije u Kolu nema kod; status se čita iz baze, ne iz sesije.
-  const kodPozivnice = await mojKodPozivnice(meId);
-  const stigloPozivnicom = kodPozivnice ? await brojStiglih(meId) : 0;
-
   return NextResponse.json({
-    kodPozivnice,
-    stigloPozivnicom,
+    kodPozivnice: pozivnica.kod,
+    stigloPozivnicom: pozivnica.stiglo,
     balance: wallet?.balance ?? 0,
     avatar: user?.avatar ?? null,
     neprocitanoPoruke,
@@ -118,8 +120,7 @@ export async function GET() {
     // ispisuje napomenu; radnju odbija server (`proveriDeoSistema`). Za Srbiju prazno.
     zatvoreniDelovi: zatvoreniDelovi(drzavaMesta(user?.location)),
     drzava: drzavaMesta(user?.location),
-    uTimu,
-    // „Moje firme" u meniju profila samo onome ko ima upis pokrovitelja (177).
-    imaFirmu: (await prisma.upisPokrovitelja.count({ where: { vlasnikUserId: meId, obrisanAt: null } })) > 0,
+    uTimu: brojTimVolonter > 0 || brojTimPrijava > 0,
+    imaFirmu: brojFirmi > 0,
   });
 }
