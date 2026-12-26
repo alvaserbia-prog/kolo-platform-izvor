@@ -1,3 +1,4 @@
+import { oznakaSlike } from "@/lib/slika-oglasa-pravila";
 import { NextRequest, NextResponse } from "next/server";
 import { straneVidiKandidat, USLOV_RAZMENE } from "@/lib/razmena-brojac-pravila";
 import { grubaStarost } from "@/lib/profil-aktivnost-pravila";
@@ -194,7 +195,7 @@ export async function GET(
     prisma.marketplaceListing.count({ where: { sellerId: id, status: "ACTIVE" } }),
   ]);
   // Adrese slika ne izlaze — sličica ide kroz `/api/pijaca/slika/[id]/0`, kao na Pijaci.
-  const oglasi = oglasiRedovi.map(({ images, ...o }) => ({ ...o, slike: images.length }));
+  const oglasi = oglasiRedovi.map(({ images, ...o }) => ({ ...o, slike: images.length, oznakaSlike: oznakaSlike(images[0]) }));
 
   // Vaučeri u ponudi firme, odnosno gazdinstva koje ovaj korisnik vodi (zahtev vlasnika
   // 26.12.2026). 🔴 Sužen pregled ih ne dobija: šta kandidat Kola vidi na tuđem profilu

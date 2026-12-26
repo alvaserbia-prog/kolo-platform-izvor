@@ -1,5 +1,6 @@
 "use client";
 
+import { adresaSlikeOglasa } from "@/lib/slika-oglasa-pravila";
 import { useEffect, useState, useCallback, useRef } from "react";
 import PreporukaRed, { PreporukeSpisak, type StanjePreporuka } from "@/components/profil/PreporukaRed";
 import SlikaProfila from "@/components/profil/SlikaProfila";
@@ -53,6 +54,7 @@ interface Oglas {
   createdAt: string;
   /** Broj fotografija oglasa; sličica ide kroz `/api/pijaca/slika/[id]/0`. */
   slike: number;
+  oznakaSlike: string | null;
 }
 
 interface VaucerProfila {
@@ -462,7 +464,7 @@ export default function JavniProfilPage() {
                       <div className="relative aspect-square overflow-hidden rounded-kontrola bg-kolo-bg flex items-center justify-center">
                         {oglas.slike > 0 ? (
                           <SlikaOglasa
-                            src={`/api/pijaca/slika/${oglas.id}/0`}
+                            src={adresaSlikeOglasa(oglas.id, 0, oglas.oznakaSlike)}
                             alt={oglas.title}
                             fill
                             sizes="(max-width: 640px) 33vw, 180px"

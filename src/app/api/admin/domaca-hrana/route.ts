@@ -1,3 +1,4 @@
+import { oznakaSlike } from "@/lib/slika-oglasa-pravila";
 import { NextResponse } from "next/server";
 import { greska } from "@/lib/greska-api";
 import { getServerSession } from "next-auth";
@@ -28,7 +29,7 @@ export async function GET() {
     naPregledu: await Promise.all(
       naPregledu.map(async (p) => ({
         id: p.id, korisnik: p.user, podnetoAt: p.podnetoAt.toISOString(),
-        oglasi: (await oglasiDomaceHrane(p.userId)).map((o) => ({ id: o.id, title: o.title, opis: o.description, location: o.location })),
+        oglasi: (await oglasiDomaceHrane(p.userId)).map((o) => ({ id: o.id, title: o.title, opis: o.description, location: o.location, oznakaSlike: oznakaSlike(o.images[0]) })),
       })),
     ),
     odobreni: odobreni.map((p) => ({ id: p.id, korisnik: p.user, mesto: p.mesto, odlucenoAt: p.odlucenoAt?.toISOString() ?? null })),

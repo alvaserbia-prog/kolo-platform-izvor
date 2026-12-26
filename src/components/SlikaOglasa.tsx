@@ -22,9 +22,11 @@ export default function SlikaOglasa({
   className = "",
   ...props
 }: ImageProps & { rezerva: ReactNode; ispuna?: boolean }) {
-  const [pala, setPala] = useState(false);
+  // Pamti se izvor koji nije stigao, pa zamenjena fotografija dobija novu priliku.
+  const [palaSrc, setPalaSrc] = useState<ImageProps["src"] | null>(null);
+  const pala = palaSrc !== null && palaSrc === props.src;
   if (pala) return <>{rezerva}</>;
-  if (!ispuna) return <Image {...props} className={className} onError={() => setPala(true)} />;
+  if (!ispuna) return <Image {...props} className={className} onError={() => setPalaSrc(props.src)} />;
   return (
     <>
       <Image
@@ -36,10 +38,10 @@ export default function SlikaOglasa({
         // prazninu, a preko nje blag svetao sloj, da pozadina ne konkuriše fotografiji.
         className="object-cover scale-150 opacity-70"
         style={{ filter: "blur(96px) saturate(1.3)" }}
-        onError={() => setPala(true)}
+        onError={() => setPalaSrc(props.src)}
       />
       <span aria-hidden className="absolute inset-0 bg-white/30" />
-      <Image {...props} className={`object-contain ${className}`} onError={() => setPala(true)} />
+      <Image {...props} className={`object-contain ${className}`} onError={() => setPalaSrc(props.src)} />
     </>
   );
 }

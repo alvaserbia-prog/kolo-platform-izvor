@@ -1,3 +1,4 @@
+import { adresaSlikeOglasa, oznakaSlike } from "@/lib/slika-oglasa-pravila";
 import type { Metadata } from "next";
 import { intlTag } from "@/lib/format";
 import Image from "next/image";
@@ -331,7 +332,7 @@ export default async function Home() {
                   <div className="relative w-full h-28 md:h-44 bg-kolo-bg overflow-hidden">
                     {oglas.images.length > 0 ? (
                       <SlikaOglasa
-                        src={`/api/pijaca/slika/${oglas.id}/0`}
+                        src={adresaSlikeOglasa(oglas.id, 0, oznakaSlike(oglas.images[0]))}
                         alt={oglas.title}
                         fill
                         sizes="(max-width: 768px) 50vw, 300px"

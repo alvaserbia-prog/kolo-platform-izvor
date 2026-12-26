@@ -1,3 +1,4 @@
+import { oznakaSlike } from "@/lib/slika-oglasa-pravila";
 import { NextRequest, NextResponse } from "next/server";
 import { greska } from "@/lib/greska-api";
 import { getServerSession } from "next-auth";
@@ -64,7 +65,7 @@ export async function GET(
   });
   const povod =
     cekaPovod?.povodOglas && cekaPovod.povodOglas.sellerId !== session.user.id
-      ? { id: cekaPovod.povodOglas.id, naslov: cekaPovod.povodOglas.title, imaSliku: cekaPovod.povodOglas.images.length > 0 }
+      ? { id: cekaPovod.povodOglas.id, naslov: cekaPovod.povodOglas.title, imaSliku: cekaPovod.povodOglas.images.length > 0, oznakaSlike: oznakaSlike(cekaPovod.povodOglas.images[0]) }
       : null;
 
   return NextResponse.json({
@@ -77,7 +78,7 @@ export async function GET(
       tekst: p.tekst,
       moja: p.posiljacId === session.user.id,
       createdAt: p.createdAt.toISOString(),
-      oglas: p.oglas ? { id: p.oglas.id, naslov: p.oglas.title, imaSliku: p.oglas.images.length > 0 } : null,
+      oglas: p.oglas ? { id: p.oglas.id, naslov: p.oglas.title, imaSliku: p.oglas.images.length > 0, oznakaSlike: oznakaSlike(p.oglas.images[0]) } : null,
     })),
   });
 }

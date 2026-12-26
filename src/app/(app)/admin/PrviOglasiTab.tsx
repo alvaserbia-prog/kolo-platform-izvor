@@ -13,6 +13,7 @@
  * Podaci se učitavaju lenjo, iz taba — server stranica šalje samo broj za badge.
  */
 
+import { adresaSlikeOglasa } from "@/lib/slika-oglasa-pravila";
 import { useState, useEffect, useCallback } from "react";
 import { intlTag } from "@/lib/format";
 import { useLocale, useTranslations } from "next-intl";
@@ -49,6 +50,7 @@ interface Stavka {
     location: string | null;
     status: string;
     brojSlika: number;
+    oznakaSlike: string | null;
     createdAt: string;
   } | null;
 }
@@ -183,7 +185,7 @@ export default function PrviOglasiTab({ onDone }: { onDone?: () => void }) {
                     className="shrink-0 relative w-24 h-24 rounded-lg overflow-hidden bg-kolo-bg"
                   >
                     <Image
-                      src={`/api/pijaca/slika/${s.oglas.id}/0`}
+                      src={adresaSlikeOglasa(s.oglas.id, 0, s.oglas.oznakaSlike)}
                       alt={s.oglas.title}
                       fill
                       sizes="96px"

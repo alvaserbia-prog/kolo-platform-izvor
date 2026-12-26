@@ -1,5 +1,6 @@
 "use client";
 
+import { adresaSlikeOglasa } from "@/lib/slika-oglasa-pravila";
 import { useState, useEffect, useRef, useCallback, memo, Suspense } from "react";
 import { intlTag } from "@/lib/format";
 import { useRouter, useSearchParams } from "next/navigation";
@@ -32,7 +33,7 @@ type Poruka = {
   moja: boolean;
   createdAt: string;
   /** Oglas povodom kog je razgovor pokrenut — kartica stoji iznad poruke. */
-  oglas?: { id: string; naslov: string; imaSliku: boolean } | null;
+  oglas?: { id: string; naslov: string; imaSliku: boolean; oznakaSlike: string | null } | null;
 };
 
 /**
@@ -70,7 +71,7 @@ function PorukeContent() {
   const [drugiId, setDrugiId] = useState("");
   const [drugiAvatar, setDrugiAvatar] = useState<string | null>(null);
   // Oglas povodom kog je razgovor otvoren, a poruka još nije napisana.
-  const [povod, setPovod] = useState<{ id: string; naslov: string; imaSliku: boolean } | null>(null);
+  const [povod, setPovod] = useState<{ id: string; naslov: string; imaSliku: boolean; oznakaSlike: string | null } | null>(null);
   const [mojAvatar, setMojAvatar] = useState<string | null>(null);
   const [mojPseudonim, setMojPseudonim] = useState("");
   const [mobilniPrikaz, setMobilniPrikaz] = useState<"lista" | "chat">("lista");
@@ -438,7 +439,7 @@ function PorukeContent() {
                 >
                   {povod.imaSliku ? (
                     // eslint-disable-next-line @next/next/no-img-element
-                    <img src={`/api/pijaca/slika/${povod.id}/0`} alt="" className="w-8 h-8 rounded-lg object-cover shrink-0 bg-white" />
+                    <img src={adresaSlikeOglasa(povod.id, 0, povod.oznakaSlike)} alt="" className="w-8 h-8 rounded-lg object-cover shrink-0 bg-white" />
                   ) : (
                     <span className="w-8 h-8 rounded-lg bg-white shrink-0 flex items-center justify-center text-sm">🏷️</span>
                   )}
@@ -572,7 +573,7 @@ const PorukaBubble = memo(function PorukaBubble({
           >
             {p.oglas.imaSliku ? (
               // eslint-disable-next-line @next/next/no-img-element
-              <img src={`/api/pijaca/slika/${p.oglas.id}/0`} alt="" className="w-9 h-9 rounded-lg object-cover shrink-0 bg-white" />
+              <img src={adresaSlikeOglasa(p.oglas.id, 0, p.oglas.oznakaSlike)} alt="" className="w-9 h-9 rounded-lg object-cover shrink-0 bg-white" />
             ) : (
               <span className="w-9 h-9 rounded-lg bg-white/80 shrink-0 flex items-center justify-center text-base">🏷️</span>
             )}

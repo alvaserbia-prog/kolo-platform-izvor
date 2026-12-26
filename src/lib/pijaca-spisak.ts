@@ -1,3 +1,4 @@
+import { oznakaSlike } from "@/lib/slika-oglasa-pravila";
 import { prisma } from "@/lib/prisma";
 import type { Prisma } from "@/generated/prisma/client";
 import { jeDomace } from "@/lib/domaca-hrana-pravila";
@@ -122,6 +123,7 @@ export async function ucitajOglasePijace({
     cenaDo: l.cenaDo,
     category: l.category,
     slike: l.images.length,
+    oznakaSlike: oznakaSlike(l.images[0]),
     location: l.location ?? null,
     dodatnaMesta: l.dodatnaMesta ?? [],
     createdAt: l.createdAt.toISOString(),

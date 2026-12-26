@@ -7,6 +7,7 @@
  * bez oznake su rezerva: Fondacija oglas označi, uz obaveštenje oglašivaču, ili ga skloni sa spiska.
  */
 
+import { adresaSlikeOglasa } from "@/lib/slika-oglasa-pravila";
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
@@ -24,7 +25,7 @@ import PraznoStanje from "@/components/ui/PraznoStanje";
 import { useDijalog } from "@/components/ui/Dijalog";
 
 type Korisnik = { id: string; pseudonim: string };
-type NaPregledu = { id: string; korisnik: Korisnik; podnetoAt: string; oglasi: { id: string; title: string; opis: string; location: string | null }[] };
+type NaPregledu = { id: string; korisnik: Korisnik; podnetoAt: string; oglasi: { id: string; title: string; opis: string; location: string | null; oznakaSlike: string | null }[] };
 type Oglasivac = { korisnik: Korisnik; oglasi: { id: string; title: string }[] };
 type NaPutu = Oglasivac & { uKolu: boolean };
 type Odobren = { id: string; korisnik: Korisnik; mesto: string | null; odlucenoAt: string | null };
@@ -136,7 +137,7 @@ export default function DomacaHranaTab({ jeSuperadmin, onDone }: { jeSuperadmin:
                 <li key={o.id}>
                   <Link href={izAdmina(`/pijaca/${o.id}`)} className="flex gap-3 hover:underline">
                     <span className="relative size-20 shrink-0 overflow-hidden rounded-kontrola bg-kolo-bg">
-                      <Image src={`/api/pijaca/slika/${o.id}/0`} alt="" fill sizes="80px" className="object-cover" />
+                      <Image src={adresaSlikeOglasa(o.id, 0, o.oznakaSlike)} alt="" fill sizes="80px" className="object-cover" />
                     </span>
                     <span className="min-w-0 text-sm">
                       <span className="block font-semibold text-kolo-green-700">{o.title}</span>

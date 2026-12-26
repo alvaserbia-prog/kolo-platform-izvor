@@ -1,5 +1,6 @@
 "use client";
 
+import { adresaSlikeOglasa } from "@/lib/slika-oglasa-pravila";
 import { useState, useMemo, useCallback, useEffect, useRef, memo } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useStanjeUAdresi, upisiUAdresu } from "@/hooks/useStanjeUAdresi";
@@ -49,6 +50,7 @@ interface Listing {
   cenaDo: number | null;
   category: string;
   slike: number;
+  oznakaSlike: string | null;
   location: string | null;
   /** Dodatna mesta oglasa (uz `location`); filter i prikaz čitaju sva kroz `mestaOglasa`. */
   dodatnaMesta?: string[];
@@ -928,7 +930,7 @@ const OglasKartica = memo(function OglasKartica({
           // `sizes` opisuje stvarnu širinu (1 kolona mobilno, 2 desktop). Prve 2 kartice
           // (iznad pregiba) dobijaju `priority` da browser odmah povuče LCP sliku.
           <SlikaOglasa
-            src={`/api/pijaca/slika/${oglas.id}/0`}
+            src={adresaSlikeOglasa(oglas.id, 0, oglas.oznakaSlike)}
             alt={oglas.title}
             fill
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 400px"

@@ -1,5 +1,6 @@
 "use client";
 
+import { adresaSlikeOglasa, oznakaSlike } from "@/lib/slika-oglasa-pravila";
 import DodatnaMestaPolje from "@/components/DodatnaMestaPolje";
 import LokacijaSearch from "@/components/LokacijaSearch";
 import { MAX_MESTA_OGLASA, mestaOglasa } from "@/lib/mesta-pravila";
@@ -118,7 +119,8 @@ export default function OglasDetalj({
   const [activeSlika, setActiveSlika] = useState(0);
   // Slika koja nije stigla se ne crta kao polomljena ikonica sa `alt` tekstom —
   // detalj tada izgleda kao oglas bez slike.
-  const [slikaPala, setSlikaPala] = useState(false);
+  // Pamti se ADRESA koja nije stigla: posle izmene oglasa nova slika dobija novu priliku.
+  const [palaAdresa, setPalaAdresa] = useState<string | null>(null);
   const [deaktiviranjeLoading, setDeaktiviranjeLoading] = useState(false);
   const [editMode, setEditMode] = useState(false);
   const [chatLoading, setChatLoading] = useState(false);
@@ -194,7 +196,10 @@ export default function OglasDetalj({
   const klasaKontaktDugmeta =
     "rounded-kontrola font-semibold text-white transition-colors disabled:opacity-50 min-h-12 bg-kolo-green-700 px-5 text-base hover:bg-kolo-green-800";
 
-  const imaSlika = oglas.images.length > 0 && !slikaPala;
+  // Izmena može da ukloni sliku koja je bila izabrana.
+  const redniAktivne = activeSlika < oglas.images.length ? activeSlika : 0;
+  const adresaAktivne = adresaSlikeOglasa(oglas.id, redniAktivne, oznakaSlike(oglas.images[redniAktivne]));
+  const imaSlika = oglas.images.length > 0 && palaAdresa !== adresaAktivne;
   const dostupan = oglas.status === "ACTIVE";
 
   async function handleDeaktiviraj() {
@@ -248,10 +253,10 @@ export default function OglasDetalj({
                   (45vh), da dugme za kontakt ostane na prvom ekranu. */}
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src={`/api/pijaca/slika/${oglas.id}/${activeSlika}`}
+                src={adresaAktivne}
                 alt={oglas.title}
                 className="w-auto h-auto max-h-[45vh] sm:max-h-[70vh] max-w-full object-contain"
-                onError={() => setSlikaPala(true)}
+                onError={() => setPalaAdresa(adresaAktivne)}
               />
             </div>
             {oglas.images.length > 1 && (
@@ -262,11 +267,11 @@ export default function OglasDetalj({
                     type="button"
                     onClick={() => setActiveSlika(i)}
                     className={`relative w-16 h-12 rounded-kontrola overflow-hidden border-2 transition-colors ${
-                      activeSlika === i ? "border-kolo-green-500" : "border-transparent"
+                      redniAktivne === i ? "border-kolo-green-500" : "border-transparent"
                     }`}
                   >
                     <Image
-                      src={`/api/pijaca/slika/${oglas.id}/${i}`}
+                      src={adresaSlikeOglasa(oglas.id, i, oznakaSlike(oglas.images[i]))}
                       alt=""
                       fill
                       sizes="64px"
@@ -886,7 +891,7 @@ function IzmeniOglas({
               keepIndices.includes(idx) && (
                 <div key={`e-${idx}`} className="relative w-20 h-20 rounded-kontrola border border-kolo-border overflow-hidden bg-kolo-bg">
                   <Image
-                    src={`/api/pijaca/slika/${oglas.id}/${idx}`}
+                    src={adresaSlikeOglasa(oglas.id, idx, oznakaSlike(oglas.images[idx]))}
                     alt=""
                     fill
                     sizes="80px"

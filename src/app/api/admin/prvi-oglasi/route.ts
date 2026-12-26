@@ -1,3 +1,4 @@
+import { oznakaSlike } from "@/lib/slika-oglasa-pravila";
 import { NextRequest, NextResponse } from "next/server";
 import { greska } from "@/lib/greska-api";
 import { getServerSession } from "next-auth";
@@ -72,6 +73,7 @@ export async function GET(req: NextRequest) {
             location: d.oglas.location,
             status: d.oglas.status,
             brojSlika: d.oglas.images.length,
+            oznakaSlike: oznakaSlike(d.oglas.images[0]),
             createdAt: d.oglas.createdAt.toISOString(),
           }
         : null,
