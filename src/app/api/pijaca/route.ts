@@ -10,6 +10,7 @@ import { jeKategorija, parsirajKatParam } from "@/lib/kategorije";
 import { emitujNoviOglas } from "@/lib/oglas-dogadjaji";
 import { razresiMesto, PORUKA_MESTO_IZ_SPISKA } from "@/lib/naselje";
 import { MAX_MESTA_OGLASA, procitajDodatnaMesta } from "@/lib/mesta-pravila";
+import { upisiMestoSaOglasa } from "@/lib/mesto-sa-oglasa";
 import { smeDaPostaviOglas, zabeleziDoprinos } from "@/lib/protokol/doprinos-sadrzaju";
 import { jeDomace, oglasiDomaceHrane, probajEvidentiratiDomacuHranu, probajPoslatiNaPregled, smeOznakaDomaceHrane } from "@/lib/protokol/domaca-hrana";
 import { proveriDeoSistema } from "@/lib/protokol/drzava";
@@ -241,6 +242,9 @@ export async function POST(req: NextRequest) {
       domacaHranaAt: domacaHrana ? new Date() : null,
     },
   });
+
+  // Nalog bez mesta dobija mesto sa oglasa. Ne baca.
+  await upisiMestoSaOglasa(session.user.id, mesto);
 
   // Doprinos sadržaju platforme (Pravilnik čl. 38) — 1.000 POEN za PRVU ponudu koja ispunjava
   // sadržinski minimum. Od 2026-08-11 se evidentira ODMAH, i korisniku čija stvarnost

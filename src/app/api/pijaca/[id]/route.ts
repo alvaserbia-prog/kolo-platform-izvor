@@ -10,6 +10,7 @@ import { MAX_PO_SLICI, MAX_SLIKA } from "@/lib/slika-upload";
 import { parsirajCenu } from "@/lib/cena-oglas";
 import { razresiMesto, PORUKA_MESTO_IZ_SPISKA } from "@/lib/naselje";
 import { MAX_MESTA_OGLASA, procitajDodatnaMesta } from "@/lib/mesta-pravila";
+import { upisiMestoSaOglasa } from "@/lib/mesto-sa-oglasa";
 import { oglasIspunjavaMinimum, smeDaPostaviOglas, zabeleziDoprinos } from "@/lib/protokol/doprinos-sadrzaju";
 import { smeProsireno } from "@/lib/dozvole";
 import { writeFile, mkdir } from "fs/promises";
@@ -262,6 +263,9 @@ export async function PATCH(
         images: [...zadrzaneSlike, ...noveSlike],
       },
     });
+
+    // Nalog bez mesta dobija mesto sa oglasa. Ne baca.
+    await upisiMestoSaOglasa(session.user.id, mesto);
 
     // Doprinos sadržaju platforme (Pravilnik čl. 38) i pri IZMENI, ne samo pri objavi.
     //
