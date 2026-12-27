@@ -1,6 +1,5 @@
 "use client";
 
-import { useZapamcenoStanje } from "@/hooks/useZapamcenoStanje";
 import { useCallback, useEffect, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import Link from "next/link";
@@ -13,9 +12,6 @@ import Obavestenje from "@/components/ui/Obavestenje";
 import Kartica from "@/components/ui/Kartica";
 import NaslovSekcije from "@/components/ui/NaslovSekcije";
 import { useDijalog } from "@/components/ui/Dijalog";
-
-/** Koliko zahteva se vidi pre „Prikaži sve". */
-const PRVIH = 5;
 
 type Red = {
   id: string;
@@ -49,7 +45,8 @@ type Otvoreno = {
 /**
  * „Žele da ih neko nazove" — spisak za poziv za člana Kola (dokaz stvarnosti čl.
  * 8–12; set 4.8.3). Bez propova; server odbija svakog ko nije član
- * Kola, pa se tada ne prikazuje ništa (gost Kola spisak ne vidi). Zahteve
+ * Kola, pa se tada ne prikazuje ništa (gost Kola spisak ne vidi). Spisak stoji ceo, bez
+ * dugmeta za ostatak (odluka vlasnika 27.12.2026, menja onu od 05.12.2026). Zahteve
  * radi potvrde (čl. 10 st. 1, 16) server šalje samo čuvarima Kola; upisnik ZRNA je prvi.
  *
  * 🔴 Ime i broj dolaze sa servera SAMO u odgovoru na „Otvori ime i broj" i drže se
@@ -67,9 +64,6 @@ export default function SpisakZaPoziv() {
   const [greska, setGreska] = useState<string | null>(null);
   const [radi, setRadi] = useState<string | null>(null);
   const [sada, setSada] = useState(() => Date.now());
-  // Prvih nekoliko zahteva, ostali iza „Prikaži sve" (odluka vlasnika 05.12.2026):
-  // spisak od 40 i više zahteva gurao je „Poznajemo se" hiljadama piksela niže.
-  const [sviVidljivi, setSviVidljivi] = useZapamcenoStanje("spisak-za-poziv", false);
   const { dijalog, potvrdi } = useDijalog();
 
   const ucitaj = useCallback(async () => {
@@ -178,9 +172,8 @@ export default function SpisakZaPoziv() {
       {redovi.length === 0 ? (
         <p className="text-sm text-kolo-muted">{t("prazan")}</p>
       ) : (
-        <>
         <ul className="divide-y divide-kolo-border">
-          {(sviVidljivi ? redovi : redovi.slice(0, PRVIH)).map((z) => {
+          {redovi.map((z) => {
             const o = otvoreno[z.id];
             const inostrani = o ? vezeInostranogPoziva(o.telefon, z.mesto) : null;
             return (
@@ -272,12 +265,6 @@ export default function SpisakZaPoziv() {
             );
           })}
         </ul>
-        {!sviVidljivi && redovi.length > PRVIH && (
-          <Dugme varijanta="sekundarno" velicina="sm" onClick={() => setSviVidljivi(true)}>
-            {t("prikazi_sve", { n: redovi.length })}
-          </Dugme>
-        )}
-        </>
       )}
     </Kartica>
   );

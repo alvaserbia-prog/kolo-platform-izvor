@@ -4076,7 +4076,6 @@
     "skini": "Vyradiť zo zoznamu",
     "skini_potvrda": "Vyradiť „{pseudonim}“ zo zoznamu? Dostane oznámenie a bude sa môcť zapísať znova.",
     "zakasnelih_n": "{n, plural, one {# žiadosť čaká} few {# žiadosti čakajú} many {# žiadosti čaká} other {# žiadostí čaká}} dlhšie, ako je lehota. Tieto žiadosti sú na vrchu zoznamu.",
-    "prikazi_sve": "Zobraziť všetky ({n})",
     "oznaka_isti_telefon": "Rovnaké telefónne číslo je už pri inom účte.",
     "oznaka_isto_ime": "Rovnaké meno a priezvisko je už pri inom účte — miesto: {mesta}.",
     "oznaka_mesto_nepoznato": "nie je zapísané",

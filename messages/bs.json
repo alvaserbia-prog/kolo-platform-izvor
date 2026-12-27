@@ -4076,7 +4076,6 @@
     "skini": "Skini sa spiska",
     "skini_potvrda": "Skinuti „{pseudonim}“ sa spiska? Dobit će obavještenje i moći će se ponovo upisati.",
     "zakasnelih_n": "{n, plural, one {# zahtjev čeka} few {# zahtjeva čekaju} other {# zahtjeva čeka}} duže od roka. Ti zahtjevi su na vrhu spiska.",
-    "prikazi_sve": "Prikaži sve ({n})",
     "oznaka_isti_telefon": "Isti broj telefona već stoji uz drugi nalog.",
     "oznaka_isto_ime": "Isto ime i prezime već stoji uz drugi nalog — mjesto: {mesta}.",
     "oznaka_mesto_nepoznato": "nije upisano",

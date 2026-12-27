@@ -4076,7 +4076,6 @@
     "skini": "Togli dall’elenco",
     "skini_potvrda": "Togliere “{pseudonim}” dall’elenco? Riceverà una notifica e potrà iscriversi di nuovo.",
     "zakasnelih_n": "{n, plural, one {# richiesta attende} other {# richieste attendono}} oltre il termine. Queste richieste sono in cima all’elenco.",
-    "prikazi_sve": "Mostra tutto ({n})",
     "oznaka_isti_telefon": "Lo stesso numero di telefono compare già su un altro account.",
     "oznaka_isto_ime": "Lo stesso nome e cognome compare già su un altro account — luogo: {mesta}.",
     "oznaka_mesto_nepoznato": "non inserito",

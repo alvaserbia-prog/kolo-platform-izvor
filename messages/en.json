@@ -4076,7 +4076,6 @@
     "skini": "Remove from the list",
     "skini_potvrda": "Remove “{pseudonim}” from the list? They will be notified and can add themselves again.",
     "zakasnelih_n": "{n, plural, one {# request has} other {# requests have}} been waiting past the deadline. Those requests are at the top of the list.",
-    "prikazi_sve": "Show all ({n})",
     "oznaka_isti_telefon": "The same phone number is already listed with another account.",
     "oznaka_isto_ime": "The same first and last name is already listed with another account — place: {mesta}.",
     "oznaka_mesto_nepoznato": "not entered",

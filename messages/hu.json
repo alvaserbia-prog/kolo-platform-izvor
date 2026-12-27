@@ -4076,7 +4076,6 @@
     "skini": "Levétel a listáról",
     "skini_potvrda": "Leveszed „{pseudonim}” felhasználót a listáról? Értesítést kap, és újra feliratkozhat.",
     "zakasnelih_n": "{n, plural, one {# kérés vár} other {# kérés vár}} a határidőnél tovább. Ezek a kérések a lista elején vannak.",
-    "prikazi_sve": "Összes megjelenítése ({n})",
     "oznaka_isti_telefon": "Ugyanez a telefonszám már egy másik fióknál szerepel.",
     "oznaka_isto_ime": "Ugyanez a vezeték- és utónév már egy másik fióknál szerepel — település: {mesta}.",
     "oznaka_mesto_nepoznato": "nincs megadva",

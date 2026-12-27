@@ -4076,7 +4076,6 @@
     "skini": "Von der Liste nehmen",
     "skini_potvrda": "„{pseudonim}“ von der Liste nehmen? Die Person bekommt eine Benachrichtigung und kann sich wieder eintragen.",
     "zakasnelih_n": "{n, plural, one {# Anfrage wartet} other {# Anfragen warten}} schon über die Frist hinaus. Diese Anfragen stehen oben in der Liste.",
-    "prikazi_sve": "Alle anzeigen ({n})",
     "oznaka_isti_telefon": "Dieselbe Telefonnummer steht schon bei einem anderen Konto.",
     "oznaka_isto_ime": "Derselbe Vor- und Nachname steht schon bei einem anderen Konto — Ort: {mesta}.",
     "oznaka_mesto_nepoznato": "nicht eingetragen",

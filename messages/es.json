@@ -4076,7 +4076,6 @@
     "skini": "Quitar de la lista",
     "skini_potvrda": "¿Quitar a «{pseudonim}» de la lista? Recibirá un aviso y podrá volver a apuntarse.",
     "zakasnelih_n": "{n, plural, one {# petición espera} other {# peticiones esperan}} más allá del plazo. Están al principio de la lista.",
-    "prikazi_sve": "Mostrar todo ({n})",
     "oznaka_isti_telefon": "El mismo teléfono ya figura en otra cuenta.",
     "oznaka_isto_ime": "El mismo nombre y apellidos ya figuran en otra cuenta. Localidad: {mesta}.",
     "oznaka_mesto_nepoznato": "sin indicar",
