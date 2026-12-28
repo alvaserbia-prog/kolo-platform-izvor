@@ -4,6 +4,7 @@ import { Fragment, useState, useMemo } from "react";
 import { intlTag } from "@/lib/format";
 import { useTranslations, useLocale } from "next-intl";
 import { jeSuperadmin } from "@/lib/dozvole";
+import { korisnikOdgovara } from "@/lib/admin-pretraga-pravila";
 import { klaseKartice } from "@/components/ui/Kartica";
 import { useDijalog } from "@/components/ui/Dijalog";
 import Pseudonim from "@/components/Pseudonim";
@@ -17,6 +18,9 @@ import Fioka from "@/components/ui/Fioka";
 import type { KorisnikInfo } from "./admin-tipovi";
 import { adminNivoLabel, ADMIN_NIVOI, statusBoja, statusLabel } from "./admin-tipovi";
 
+/** Koliko redova se crta odjednom; pretraga i filteri uvek rade nad svim nalozima. */
+const PO_STRANI = 50;
+
 export default function KorisniciTab({ users, onDone, viewerJeSuperadmin, viewerId }: { users: KorisnikInfo[]; onDone: () => void; viewerJeSuperadmin: boolean; viewerId: string }) {
   const locale = useLocale();
   const t = useTranslations("admin");
@@ -24,20 +28,16 @@ export default function KorisniciTab({ users, onDone, viewerJeSuperadmin, viewer
   const [filter, setFilter] = useState("");
   // Filter po statusu. Nazive statusa ispisuje samo `OznakaStatusa`.
   const [poStatusu, setPoStatusu] = useState<"svi" | "KORISNIK" | "CLAN_BEZ_POTVRDE" | "CLAN_KOLA" | "suspendovani">("svi");
+  const [prikazano, setPrikazano] = useState(PO_STRANI);
   const [otvoren, setOtvoren] = useState<string | null>(null);
   const [loadingId, setLoadingId] = useState<string | null>(null);
   const [izmeniKorisnik, setIzmeniKorisnik] = useState<KorisnikInfo | null>(null);
   const [maloletno, setMaloletno] = useState<KorisnikInfo | null>(null);
 
-  const q = filter.toLowerCase().trim();
   const filtered = useMemo(
     () =>
       users.filter((u) => {
-        const tekst =
-          u.pseudonim.toLowerCase().includes(q) ||
-          (u.location ?? "").toLowerCase().includes(q) ||
-          (u.telefon ?? "").toLowerCase().includes(q);
-        if (!tekst) return false;
+        if (!korisnikOdgovara(u, filter)) return false;
         const s = u.statusUcesnika;
         switch (poStatusu) {
           case "svi": return true;
@@ -46,8 +46,9 @@ export default function KorisniciTab({ users, onDone, viewerJeSuperadmin, viewer
           default: return s === poStatusu;
         }
       }),
-    [users, q, poStatusu]
+    [users, filter, poStatusu]
   );
+  const vidljivi = filtered.slice(0, prikazano);
   const anl = useMemo(() => adminNivoLabel(t), [t]);
   const sl = useMemo(() => statusLabel(t), [t]);
 
@@ -164,7 +165,7 @@ export default function KorisniciTab({ users, onDone, viewerJeSuperadmin, viewer
       <input
         type="text"
         value={filter}
-        onChange={(e) => setFilter(e.target.value)}
+        onChange={(e) => { setFilter(e.target.value); setPrikazano(PO_STRANI); }}
         placeholder={t("korisnici_pretrazi_placeholder")}
         aria-label={t("korisnici_pretrazi_placeholder")}
         className={KLASE_UNOSA}
@@ -175,7 +176,7 @@ export default function KorisniciTab({ users, onDone, viewerJeSuperadmin, viewer
             <button
               type="button"
               aria-pressed={poStatusu === f.kljuc}
-              onClick={() => setPoStatusu(f.kljuc)}
+              onClick={() => { setPoStatusu(f.kljuc); setPrikazano(PO_STRANI); }}
               className={`inline-flex min-h-10 items-center rounded-kontrola border px-3 text-sm font-medium transition-colors ${
                 poStatusu === f.kljuc ? "border-kolo-green-700 ring-2 ring-kolo-green-700/30 bg-kolo-surface" : "border-kolo-border bg-kolo-surface text-kolo-muted hover:border-kolo-green-500"
               }`}
@@ -190,11 +191,11 @@ export default function KorisniciTab({ users, onDone, viewerJeSuperadmin, viewer
         {filtered.length === 0 ? (
           <PraznoStanje naslov={t("korisnici_nema")} />
         ) : (
-          filtered.map((u, i) => {
+          vidljivi.map((u, i) => {
             const imaRadnje = !jeSuperadmin(u) || (viewerJeSuperadmin && u.id !== viewerId);
             const otvoreno = otvoren === u.id;
             return (
-            <div key={u.id} className={`px-4 py-3 ${i < filtered.length - 1 ? "border-b border-kolo-border" : ""}`}>
+            <div key={u.id} className={`px-4 py-3 ${i < vidljivi.length - 1 ? "border-b border-kolo-border" : ""}`}>
               <div className="flex items-start justify-between gap-3">
                 <div className="min-w-0">
                   <div className="flex items-center gap-2 flex-wrap">
@@ -314,6 +315,19 @@ export default function KorisniciTab({ users, onDone, viewerJeSuperadmin, viewer
           })
         )}
       </div>
+
+      {filtered.length > 0 && (
+        <div className="flex flex-col items-center gap-3">
+          <p className="text-sm text-kolo-muted" aria-live="polite">
+            {t("korisnici_prikazano", { prikazano: vidljivi.length, ukupno: filtered.length })}
+          </p>
+          {vidljivi.length < filtered.length && (
+            <button type="button" onClick={() => setPrikazano((n) => n + PO_STRANI)} className={klaseDugmeta({ varijanta: "sekundarno" })}>
+              {t("korisnici_prikazi_jos")}
+            </button>
+          )}
+        </div>
+      )}
 
       {izmeniKorisnik && (
         <IzmeniKorisnikaForma

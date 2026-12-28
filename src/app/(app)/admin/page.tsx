@@ -44,8 +44,9 @@ export default async function AdminPage({
   ] = await Promise.all([
     prisma.user.findMany({
       select: { id: true, pseudonim: true, email: true, telefon: true, location: true, ...IZBOR_STATUSA, admin: true, status: true, suspendedReason: true, createdAt: true, wallet: { select: { balance: true } } },
+      // 🔴 Bez `take`: pretraga i filteri u `KorisniciTab` rade nad ovim spiskom, pa bi
+      // granica sakrila starije naloge. Ekran ih crta deo po deo („Prikaži još“).
       orderBy: { createdAt: "desc" },
-      take: 100,
     }),
     prisma.wallet.findUnique({ where: { id: "banka-singleton" }, select: { balance: true } }),
     Promise.all([
