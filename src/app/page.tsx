@@ -25,8 +25,8 @@ import ZavrsniPoziv, { DUGME_NA_TAMNOM, NAZOVI } from "@/components/strana/Zavrs
 import { mestaZaMapu } from "@/lib/mapa-korisnika-pravila";
 
 /**
- * Oglasi na naslovnoj samo iz ovih šest kategorija (novi koncept, U21, odluka vlasnika
- * 18.12.2026). Pravilo po kategoriji, a ne ručni izbor, da niko ne odlučuje čiji oglas
+ * Oglasi na naslovnoj samo iz ovih kategorija (novi koncept, U21, odluka vlasnika
+ * 18.12.2026: šest; „Časovi i učenje" su izdvojeni iz znanja 27.12.2026, pa i dalje ulaze). Pravilo po kategoriji, a ne ručni izbor, da niko ne odlučuje čiji oglas
  * ide na početnu.
  */
 const KATEGORIJE_NASLOVNE = [
@@ -35,6 +35,7 @@ const KATEGORIJE_NASLOVNE = [
   "popravke-i-gradjevina",
   "pomoc-u-kuci",
   "znanje-i-kreativa",
+  "casovi-i-ucenje",
   "rucni-rad-i-pokloni",
 ] as const;
 

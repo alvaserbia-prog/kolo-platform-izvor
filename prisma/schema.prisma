@@ -1642,7 +1642,7 @@ model DoprinosRazmeni {
 
 // Kategorije Pijace koje korisnik prati (čipovi u profilu). Pri objavi oglasa
 // pratioci dobijaju obaveštenje — `emitujNoviOglas` u src/lib/oglas-dogadjaji.ts.
-// Vrednost `category` je jedan od 13 slugova iz src/lib/kategorije.ts
+// Vrednost `category` je jedan od 16 slugova iz src/lib/kategorije.ts
 // (validira se u API sloju).
 model FollowedCategory {
   id        String   @id @default(uuid())

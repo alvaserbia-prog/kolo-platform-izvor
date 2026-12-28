@@ -312,6 +312,21 @@ export default async function VerifikacijaPage() {
           kraća kolona ne rasteže u praznu karticu (pregled izgleda 05.12.2026). */}
       <div className={`grid items-start gap-6 ${korisnik ? "" : "lg:grid-cols-2"}`}>
         <div className="flex flex-col gap-6">
+          {/* Kartica za kod je uvek prva, a spisak za poziv ispod nje (odluka vlasnika
+              28.12.2026, menja onu od 24.10.2026). */}
+          {mozeDaVerifikuje && (
+            <VerifikujNekoga
+              mozeDaVerifikuje={mozeDaVerifikuje}
+              potvrdaUProzoru={vremenaPotvrda.length}
+              sledecaOd={sledecaOd?.toISOString() ?? null}
+              rezim={bezPotvrde ? "UVODJENJE" : "POTVRDA"}
+            />
+          )}
+
+          {/* Pozivnica (456): ko je stigao preko nje, odmah ispod „Poznajemo se". Poziva se iz
+              menija i sa Početne; ovde je samo QR (odluka vlasnika 22.12.2026). */}
+          {mozeDaVerifikuje && <StigliPrekoPozivnice uvodjenje={bezPotvrde} />}
+
           {/* Status je u zelenom zaglavlju (oznaka u redu brojki), a obavezne rečenice
               gosta Kola (dokaz stvarnosti čl. 6) u polju njegovog kruga — zasebne
               kartice statusa nema (odluka vlasnika 29.11.2026). */}
@@ -325,26 +340,12 @@ export default async function VerifikacijaPage() {
             <ZelimDaMeNekoNazove osnovi={[]} mojZahtev={moj} radiPotvrde uslov={uslovRazgovora} />
           )}
 
-          {/* „Čeka na tebe" ide pre obrasca (odluka vlasnika, 24.10.2026): tuđi zahtevi
-              koji čekaju — spisak za poziv (crveni krug kad rok prođe, dokaz čl. 8
-              i 11) i spisak povezanih (dokaz čl. 17). Samo član Kola, čuvar Kola i osnivač.
-              Sidra `#zahtevi` i `#povezani` nose same komponente. */}
+          {/* Tuđi zahtevi koji čekaju: spisak za poziv (crveni krug kad rok prođe, dokaz
+              čl. 8 i 11) i spisak povezanih (dokaz čl. 17). Samo član Kola, čuvar Kola i
+              osnivač. Sidra `#zahtevi` i `#povezani` nose same komponente. */}
           {potvrdjen && <SpisakZaPoziv />}
           {potvrdjen && <SpisakRazmena />}
           {potvrdjen && <SpisakPovezanih />}
-
-          {/* Pozivnica (456): ko je stigao preko nje, iznad „Poznajemo se". Poziva se iz
-              menija i sa Početne; ovde je samo QR (odluka vlasnika 22.12.2026). */}
-          {mozeDaVerifikuje && <StigliPrekoPozivnice uvodjenje={bezPotvrde} />}
-
-          {mozeDaVerifikuje && (
-            <VerifikujNekoga
-              mozeDaVerifikuje={mozeDaVerifikuje}
-              potvrdaUProzoru={vremenaPotvrda.length}
-              sledecaOd={sledecaOd?.toISOString() ?? null}
-              rezim={bezPotvrde ? "UVODJENJE" : "POTVRDA"}
-            />
-          )}
 
           {kodPozivnice && <PozivnicaQr kod={kodPozivnice} />}
 

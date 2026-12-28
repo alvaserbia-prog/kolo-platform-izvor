@@ -15,8 +15,9 @@ import Image from "next/image";
 import Pseudonim from "@/components/Pseudonim";
 import { profilHref } from "@/lib/profil-link";
 import CenaUnos from "@/components/CenaUnos";
+import IzborKategorije, { usePrimeriKategorije } from "@/components/IzborKategorije";
 import KucicaDomacaHrana from "@/components/KucicaDomacaHrana";
-import { smeOznakaDomaceHrane } from "@/lib/domaca-hrana-pravila";
+import { KATEGORIJA_HRANE, smeOznakaDomaceHrane } from "@/lib/domaca-hrana-pravila";
 import PodeliOglas from "@/components/PodeliOglas";
 import { formatCenaGlavni, iznosZaJedinicu, prikaziJedinicuCene, parsirajCenu, type CenaTip } from "@/lib/cena-oglas";
 import { kategorijaKljuc, kategorijaEmoji } from "@/lib/kategorije";
@@ -699,7 +700,10 @@ function IzmeniOglas({
   const t = useTranslations("pijaca");
   const tc = useTranslations("common");
   const jePotraznja = oglas.tip === "POTRAZNJA";
+  const primeriKategorije = usePrimeriKategorije();
+  const [category, setCategory] = useState(oglas.category);
   const [domacaHrana, setDomacaHrana] = useState(!!oglas.domacaHrana);
+  const smeDomacaHrana = smeOznakaDomaceHrane({ tip: oglas.tip, category });
   const [title, setTitle] = useState(oglas.title);
   const [description, setDescription] = useState(oglas.description);
   const [cenaTip, setCenaTip] = useState<CenaTip>((oglas.cenaTip as CenaTip) ?? "FIKSNA");
@@ -803,7 +807,8 @@ function IzmeniOglas({
       fd.append("dodatnaMestaPoslato", "1");
       for (const m of dodatnaMesta) if (m.trim()) fd.append("dodatnoMesto", m.trim());
       fd.append("phone", phone.trim());
-      if (smeOznakaDomaceHrane(oglas)) {
+      fd.append("category", category);
+      if (smeDomacaHrana) {
         fd.append("domacaHranaPoslato", "1");
         if (domacaHrana) fd.append("domacaHrana", "1");
       }
@@ -862,6 +867,22 @@ function IzmeniOglas({
           oznaka={jePotraznja ? t("iznos_predlazes_label") : undefined}
         />
 
+        {/* Oglašivač sam menja kategoriju (odluka vlasnika 27.12.2026). */}
+        <div>
+          <Polje oznaka={t("kategorija_label")} pomoc={primeriKategorije(category)}>
+            <IzborKategorije
+              value={category}
+              onChange={(slug) => {
+                setCategory(slug);
+                if (slug !== KATEGORIJA_HRANE) setDomacaHrana(false);
+              }}
+            />
+          </Polje>
+          {smeDomacaHrana && (
+            <KucicaDomacaHrana oznaceno={domacaHrana} onOznaci={setDomacaHrana} saDoprinosom={!oglas.domace} />
+          )}
+        </div>
+
         <Polje oznaka={<>{t("lokacija_label")} <span className="text-kolo-muted font-normal">{t("lokacija_opciono")}</span></>}>
           <LokacijaSearch vanSrbije oznakaVanSrbije={tc("mesto_van_srbije_oglas")} value={location} onChange={setLocation}
             placeholder={t("lokacija_placeholder")} />
@@ -875,10 +896,6 @@ function IzmeniOglas({
             placeholder={t("kontakt_placeholder")}
             className={KLASE_UNOSA} />
         </Polje>
-
-        {smeOznakaDomaceHrane(oglas) && (
-          <KucicaDomacaHrana oznaceno={domacaHrana} onOznaci={setDomacaHrana} saDoprinosom={!oglas.domace} />
-        )}
 
         {/* Slike */}
         <div>

@@ -126,7 +126,7 @@ export async function POST(req: NextRequest) {
   const cena = parsirajCenu(cenaTipRaw, priceRaw, cenaDoRaw);
   if (!cena.ok)
     return await greska(cena.error, 400);
-  // Serverska validacija: kategorija mora biti jedan od 13 slugova.
+  // Serverska validacija: kategorija mora biti jedan od 16 slugova.
   if (!category || !jeKategorija(category))
     return await greska("Izaberi kategoriju sa spiska.", 400);
 

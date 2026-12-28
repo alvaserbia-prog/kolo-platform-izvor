@@ -11,7 +11,7 @@ import CenaUnos from "@/components/CenaUnos";
 import KucicaDomacaHrana from "@/components/KucicaDomacaHrana";
 import { useRecenicaDomaceHrane } from "@/components/DomacaHranaStanje";
 import Dugme from "@/components/ui/Dugme";
-import { KATEGORIJE, kategorijaEmoji, kategorijaKljuc } from "@/lib/kategorije";
+import IzborKategorije, { usePrimeriKategorije } from "@/components/IzborKategorije";
 import { MAX_CENA_TEKST, parsirajCenu, type CenaParseRezultat, type CenaTip } from "@/lib/cena-oglas";
 import { jeBeogradBezOpstine, razresiMesto } from "@/lib/naselje";
 import { IZNOS, oglasIspunjavaMinimum } from "@/lib/doprinos-pravila";
@@ -159,6 +159,7 @@ export default function NoviOglasForma({
   const [price, setPrice] = useState("");
   const [cenaDo, setCenaDo] = useState("");
   const [category, setCategory] = useState("");
+  const primeriKategorije = usePrimeriKategorije();
   const [location, setLocation] = useState(defaultLocation);
   const [dodatnaMesta, setDodatnaMesta] = useState<string[]>([]);
   const [phone, setPhone] = useState(defaultPhone);
@@ -704,46 +705,23 @@ export default function NoviOglasForma({
           jedinica={t("cena_jedinica")}
         />
 
-        {/* Kategorija — padajući meni, obavezno polje. Trinaest čipova je u
-            obrascu pravilo prelom u tri-četiri reda i guralo ostala polja
-            nadole; ovde se bira tačno jedna, pa je meni tačniji oblik. Native
-            <select> namerno: na telefonu otvara sistemski birač i ne traži
-            sopstveno hvatanje klika izvan panela. Čipovi ostaju na Pijaci i u
-            profilu, gde je izbor višestruk. */}
+        {/* Kategorija — obavezno polje; bira se sa spiska sa primerima u dve grupe
+            (odluka vlasnika 27.12.2026, umesto padajućeg menija). */}
         <div>
           <Polje
             oznaka={t("kategorija_label")}
             greska={greske.kategorija}
-            // Pomoć uz dve kategorije koje su se mešale (29.11.2026): proizvod ide u hranu i
-            // poljoprivredne proizvode, a posao na njivi u radove. Napomena o propisima za
-            // hranu (P1-M3) je uklonjena odlukom vlasnika; odgovornost nosi Uslovi čl. 22 st. 3.
-            pomoc={
-              category === "hrana-i-pice"
-                ? t("kategorija_hrana_primeri")
-                : category === "njiva-basta-zivotinje"
-                  ? t("kategorija_njiva_primeri")
-                  : undefined
-            }
+            pomoc={primeriKategorije(category)}
           >
-            <select
+            <IzborKategorije
               id={ID_POLJA.kategorija}
               value={category}
-              onChange={(e) => {
-                setCategory(e.target.value);
-                if (e.target.value !== KATEGORIJA_HRANE) setDomacaHrana(false);
+              onChange={(slug) => {
+                setCategory(slug);
+                if (slug !== KATEGORIJA_HRANE) setDomacaHrana(false);
                 ocisti("kategorija");
               }}
-              className={`${KLASE_UNOSA.replace(" text-kolo-text", "")} ${
-                category ? "text-kolo-text" : "text-kolo-muted"
-              }`}
-            >
-              <option value="">{t("kategorija_izaberi")}</option>
-              {KATEGORIJE.map((slug) => (
-                <option key={slug} value={slug} className="text-kolo-text">
-                  {kategorijaEmoji(slug)} {t(`kategorija_${kategorijaKljuc(slug)}`)}
-                </option>
-              ))}
-            </select>
+            />
           </Polje>
           {prikaziDomacuHranu && (
             <KucicaDomacaHrana

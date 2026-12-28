@@ -60,6 +60,9 @@ async function ucitajFotografiju(images: string[]): Promise<string | null> {
 const BOJA_KATEGORIJE: Record<Kategorija, [string, string]> = {
   "hrana-i-pice": ["#6E2A0C", "#B0521C"],
   "njiva-basta-zivotinje": ["#1F4D1A", "#3F7D2B"],
+  "biljke-i-zivotinje": ["#2F4A0E", "#567C1E"],
+  "hobi-sport-knjige": ["#5E1616", "#9C2F2F"],
+  "casovi-i-ucenje": ["#0B3A7A", "#1F66B5"],
   "odeca-i-obuca": ["#3B1F5C", "#6B3FA0"],
   "pokucstvo-i-tehnika": ["#1E3A5F", "#2F6497"],
   "rucni-rad-i-pokloni": ["#6B1E3F", "#A63D68"],

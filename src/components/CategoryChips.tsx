@@ -1,15 +1,15 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { KATEGORIJE, kategorijaKljuc } from "@/lib/kategorije";
+import { KATEGORIJE_PO_GRUPAMA, kategorijaKljuc, type Kategorija } from "@/lib/kategorije";
 import Filter from "@/components/ui/Filter";
 
 // Čipovi kategorija Pijace — višestruki izbor (filter na Pijaci, praćene
-// kategorije u profilu). Svih 13 kategorija je stalno vidljivo u flex-wrap
-// rasporedu; čip je zajednički `Filter` (40 px, ista težina fonta kao ostali
+// kategorije u profilu). Svih 16 kategorija je stalno vidljivo, u dve grupe
+// sa malim natpisima („Stvari", „Usluge"), „Ostalo" na kraju; čip je zajednički `Filter` (40 px, ista težina fonta kao ostali
 // filteri na Pijaci — pregled izgleda 02.11.2026).
 // Forma za objavu oglasa NE koristi čipove — tamo se bira tačno jedna
-// kategorija, pa stoji padajući meni (raniji mod „single" je uklonjen).
+// kategorija, kroz `IzborKategorije`.
 // `counts` (samo filter): prikazuje broj u čipu; kategorija sa 0 oglasa je
 // prigušena, ali i dalje klikabilna.
 
@@ -36,27 +36,37 @@ export default function CategoryChips({ selected, onChange, counts, leadingChip 
     );
   }
 
+  function cip(slug: Kategorija) {
+    const aktivna = selected.includes(slug);
+    const broj = counts?.[slug] ?? 0;
+    const prigusena = counts !== undefined && broj === 0 && !aktivna;
+    return (
+      <Filter
+        key={slug}
+        ukljucen={aktivna}
+        onClick={() => toggle(slug)}
+        className={prigusena ? "opacity-50" : ""}
+      >
+        {t(`kategorija_${kategorijaKljuc(slug)}`)}
+        {counts !== undefined && <span className="font-normal opacity-80">({broj})</span>}
+      </Filter>
+    );
+  }
+
   return (
-    <div className="flex flex-wrap gap-2" role="group">
+    <div className="space-y-3">
       {leadingChip && (
         <Filter ukljucen={leadingChip.active} onClick={leadingChip.onClick}>
           {leadingChip.label}
         </Filter>
       )}
-      {KATEGORIJE.map((slug) => {
-        const aktivna = selected.includes(slug);
-        const broj = counts?.[slug] ?? 0;
-        const prigusena = counts !== undefined && broj === 0 && !aktivna;
+      {KATEGORIJE_PO_GRUPAMA.map(({ grupa, kategorije }) => {
+        const natpis = grupa ? t(`kategorije_grupa_${grupa}`) : undefined;
         return (
-          <Filter
-            key={slug}
-            ukljucen={aktivna}
-            onClick={() => toggle(slug)}
-            className={prigusena ? "opacity-50" : ""}
-          >
-            {t(`kategorija_${kategorijaKljuc(slug)}`)}
-            {counts !== undefined && <span className="font-normal opacity-80">({broj})</span>}
-          </Filter>
+          <div key={grupa ?? "bez-grupe"} role="group" aria-label={natpis}>
+            {natpis && <p aria-hidden="true" className="mb-1.5 text-xs font-medium text-kolo-muted">{natpis}</p>}
+            <div className="flex flex-wrap gap-2">{kategorije.map(cip)}</div>
+          </div>
         );
       })}
     </div>

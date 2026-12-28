@@ -8,6 +8,7 @@ import { prisma } from "@/lib/prisma";
 import { sacuvajNaR2, obrisiSaR2, r2Konfigurisan } from "@/lib/skladiste";
 import { MAX_PO_SLICI, MAX_SLIKA } from "@/lib/slika-upload";
 import { parsirajCenu } from "@/lib/cena-oglas";
+import { jeKategorija } from "@/lib/kategorije";
 import { razresiMesto, PORUKA_MESTO_IZ_SPISKA } from "@/lib/naselje";
 import { MAX_MESTA_OGLASA, procitajDodatnaMesta } from "@/lib/mesta-pravila";
 import { upisiMestoSaOglasa } from "@/lib/mesto-sa-oglasa";
@@ -153,18 +154,24 @@ export async function PATCH(
       if (!mesto && d.length > 0) return await greska("Prvo izaberi glavno mesto oglasa.", 400);
       dodatnaMesta = d;
     }
+    // Kategoriju menja sam oglašivač (odluka vlasnika 27.12.2026); bez polja ostaje zatečena.
+    const category = fd.has("category") ? String(fd.get("category")).trim() : listing.category;
+    if (category !== listing.category && !jeKategorija(category))
+      return await greska("Izaberi kategoriju sa spiska.", 400);
     // „Domaća hrana” se menja samo kad je obrazac šalje; vreme prve izjave ostaje.
     let domacaHranaAt: Date | null | undefined;
     if (fd.has("domacaHranaPoslato")) {
       const oznaceno = fd.get("domacaHrana") === "1";
       if (oznaceno && !listing.domacaHranaAt) {
-        if (!smeOznakaDomaceHrane(listing))
+        if (!smeOznakaDomaceHrane({ tip: listing.tip, category }))
           return await greska("Kao domaća hrana označava se samo ponuda u kategoriji hrane.", 400);
         const zatvoreno = await proveriDeoSistema(session.user.id, "GAZDINSTVA");
         if (zatvoreno) return zatvoreno;
         domacaHranaAt = new Date();
       } else if (!oznaceno) domacaHranaAt = null;
     }
+    // Oglas koji izađe iz hrane gubi izjavu, i kad je obrazac ne pošalje.
+    if (listing.domacaHranaAt && !smeOznakaDomaceHrane({ tip: listing.tip, category })) domacaHranaAt = null;
     // Iznos se čita za oba smera: i potražnja nosi iznos koji naručilac predlaže
     // (Fiksan / Raspon / Po dogovoru, odluka vlasnika 29.11.2026). Zatečena potražnja
     // dolazi sa `DOGOVOR`, pa izmena ostalih polja ne traži da se iznos upiše.
@@ -203,7 +210,7 @@ export async function PATCH(
         tip: listing.tip,
         title,
         description,
-        category: listing.category,
+        category,
         location: mesto,
         images: Array(ukupno + brojNovih).fill(""),
       });
@@ -256,6 +263,7 @@ export async function PATCH(
         cenaTip: cena.cenaTip,
         price: cena.price,
         cenaDo: cena.cenaDo,
+        category,
         location: mesto,
         ...(dodatnaMesta !== undefined && { dodatnaMesta }),
         ...(domacaHranaAt !== undefined && { domacaHranaAt }),
@@ -286,7 +294,7 @@ export async function PATCH(
       tip: listing.tip,
       title,
       description,
-      category: listing.category,
+      category,
       location: mesto,
       images: [...zadrzaneSlike, ...noveSlike],
     });
