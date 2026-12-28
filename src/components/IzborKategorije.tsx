@@ -16,6 +16,59 @@ export function usePrimeriKategorije(): (slug: string) => string | undefined {
 }
 
 /**
+ * Spisak kategorija u dve grupe — isti pri objavi, u izmeni oglasa i u filteru na Pijaci.
+ * Bez `brojevi` uz kategoriju stoje primeri; sa njima (filter) broj oglasa u kategoriji.
+ */
+export function SpisakKategorija({
+  izabrane,
+  onIzbor,
+  brojevi,
+}: {
+  izabrane: string[];
+  onIzbor: (slug: string) => void;
+  /** Broj po slugu; `null` dok se ne zna, pa se ne prikazuje. */
+  brojevi?: Record<string, number> | null;
+}) {
+  const t = useTranslations("pijaca");
+  const primeri = usePrimeriKategorije();
+  return KATEGORIJE_PO_GRUPAMA.map(({ grupa, kategorije }) => {
+    const natpis = grupa ? t(`kategorije_grupa_${grupa}`) : undefined;
+    return (
+      <div key={grupa ?? "bez-grupe"} role="group" aria-label={natpis}>
+        {natpis && <h3 className="mb-1 text-sm font-semibold text-kolo-muted">{natpis}</h3>}
+        {kategorije.map((slug) => {
+          const izabrana = izabrane.includes(slug);
+          const broj = brojevi ? (brojevi[slug] ?? 0) : null;
+          return (
+            <button
+              key={slug}
+              type="button"
+              aria-pressed={izabrana}
+              onClick={() => onIzbor(slug)}
+              className={`flex min-h-11 w-full items-start gap-3 rounded-kontrola px-2 py-2 text-left ${
+                izabrana ? "bg-kolo-green-100" : "hover:bg-kolo-bg"
+              }`}
+            >
+              <span aria-hidden="true" className="text-xl leading-6">{kategorijaEmoji(slug)}</span>
+              <span className="min-w-0 flex-1">
+                <span className="block font-medium leading-6 text-kolo-text">
+                  {t(`kategorija_${kategorijaKljuc(slug)}`)}
+                </span>
+                {brojevi === undefined && primeri(slug) && (
+                  <span className="block text-sm text-kolo-muted">{primeri(slug)}</span>
+                )}
+              </span>
+              {izabrana && <span aria-hidden="true" className="leading-6 text-kolo-green-700">✓</span>}
+              {broj !== null && <span className="shrink-0 text-sm leading-6 text-kolo-muted">{broj}</span>}
+            </button>
+          );
+        })}
+      </div>
+    );
+  });
+}
+
+/**
  * Izbor jedne kategorije oglasa (odluka vlasnika 27.12.2026): polje na dodir otvara fioku
  * sa spiskom u dve grupe, i uz svaku kategoriju stoje primeri. Jedan dodir bira i zatvara.
  * Koriste ga objava i izmena oglasa; `id` i `aria-*` mu daje `Polje`.
@@ -32,7 +85,6 @@ export default function IzborKategorije({
   "aria-invalid"?: boolean;
 }) {
   const t = useTranslations("pijaca");
-  const primeri = usePrimeriKategorije();
   const [otvoreno, setOtvoreno] = useState(false);
   const dugme = useRef<HTMLButtonElement>(null);
   const zatvori = useCallback(() => {
@@ -66,39 +118,13 @@ export default function IzborKategorije({
       </button>
       {otvoreno && (
         <Fioka naslov={t("kategorija_izaberi")} onZatvori={zatvori}>
-          {KATEGORIJE_PO_GRUPAMA.map(({ grupa, kategorije }) => {
-            const natpis = grupa ? t(`kategorije_grupa_${grupa}`) : undefined;
-            return (
-              <div key={grupa ?? "bez-grupe"} role="group" aria-label={natpis}>
-                {natpis && <h3 className="mb-1 text-sm font-semibold text-kolo-muted">{natpis}</h3>}
-                {kategorije.map((slug) => {
-                  const izabrana = slug === value;
-                  return (
-                    <button
-                      key={slug}
-                      type="button"
-                      aria-pressed={izabrana}
-                      onClick={() => {
-                        onChange(slug);
-                        zatvori();
-                      }}
-                      className={`flex min-h-11 w-full items-start gap-3 rounded-kontrola px-2 py-2 text-left hover:bg-kolo-bg ${
-                        izabrana ? "bg-kolo-bg" : ""
-                      }`}
-                    >
-                      <span aria-hidden="true" className="text-xl leading-6">{kategorijaEmoji(slug)}</span>
-                      <span className="min-w-0">
-                        <span className="block font-medium leading-6 text-kolo-text">
-                          {t(`kategorija_${kategorijaKljuc(slug)}`)}
-                        </span>
-                        {primeri(slug) && <span className="block text-sm text-kolo-muted">{primeri(slug)}</span>}
-                      </span>
-                    </button>
-                  );
-                })}
-              </div>
-            );
-          })}
+          <SpisakKategorija
+            izabrane={value ? [value] : []}
+            onIzbor={(slug) => {
+              onChange(slug);
+              zatvori();
+            }}
+          />
         </Fioka>
       )}
     </>

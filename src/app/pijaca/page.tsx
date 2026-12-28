@@ -52,7 +52,7 @@ export default async function PijacaPage({
   // ovog korisnika" sa profila (09.12.2026). Proveru (`vidljivOglasivac`) deli sa „Pokaži još".
   const oglasivacFilter = await vidljivOglasivac(oglasivacParam);
 
-  const [{ oglasi, imaJos, ukupno }, brojVaucera, upisi] = await Promise.all([
+  const [{ oglasi, imaJos, poKategoriji }, brojVaucera, upisi] = await Promise.all([
     ucitajOglasePijace({
       oglasivacId: oglasivacFilter?.id ?? null,
     }),
@@ -102,7 +102,7 @@ export default async function PijacaPage({
       <PijacaKlijent
         listings={oglasi}
         imaJos={imaJos}
-        ukupno={ukupno}
+        poKategoriji={poKategoriji}
         brojVaucera={brojVaucera}
         ocitavaVaucere={ocitavaVaucere}
         vauceriZatvoreni={vauceriZatvoreni}

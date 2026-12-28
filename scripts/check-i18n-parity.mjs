@@ -150,6 +150,7 @@ const ISTO_KAO_EN_PO_JEZIKU = {
   ]),
   // Francuski i engleski dele mnogo reči: „Messages“, „Description“, „Date“, „Version“, „Phase 1“, „Photos“, „Contact“…
   fr: new Set([
+    "pijaca.kategorije_grupa_usluge",
     "nav.poruke",
     "header.obavestenja",
     "header.aria_poruke",

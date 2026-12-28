@@ -5,11 +5,15 @@ import { jeDomace } from "@/lib/domaca-hrana-pravila";
 import { razresiKorisnikaIzAdrese } from "@/lib/pseudonim";
 import { drzavaMesta, type Drzava } from "@/lib/drzava-pravila";
 import { mestaOglasa } from "@/lib/mesta-pravila";
+import type { Kategorija } from "@/lib/kategorije";
 import { mestoOdgovara } from "@/lib/naselje";
 import { najblizaUdaljenost, type Koordinate } from "@/lib/udaljenost";
 
 /** Koliko oglasa Pijaca učitava odjednom; ostali stižu na „Pokaži još". */
 export const OGLASA_PO_STRANI = 60;
+
+/** Broj oglasa po kategoriji (slug), odvojeno za ponude i potražnju. */
+export type BrojPoKategoriji = Record<"ponuda" | "potraznja", Record<string, number>>;
 
 /**
  * Jedan ulaz za spisak Pijace: prvu stranu čita `src/app/pijaca/page.tsx`, a
@@ -29,6 +33,7 @@ export async function ucitajOglasePijace({
   mesto = null,
   domace = false,
   radijus = null,
+  kategorije = [],
 }: {
   /** Već proveren oglašivač (`vidljivOglasivac`), ili `null`. */
   oglasivacId?: string | null;
@@ -50,6 +55,11 @@ export async function ucitajOglasePijace({
    * strana), jer se ređaju od najbližeg, a ne po datumu.
    */
   radijus?: { od: Koordinate; km: number } | null;
+  /**
+   * Filter kategorija, među SVIM oglasima (28.12.2026: ranije se biralo samo među učitanim).
+   * Vraća sve oglase tih kategorija odjednom, da „Prikaži N oglasa" bude tačno.
+   */
+  kategorije?: Kategorija[];
 }) {
   const osnov: Prisma.MarketplaceListingWhereInput = oglasivacId
     ? { status: "ACTIVE", sellerId: oglasivacId }
@@ -74,6 +84,8 @@ export async function ucitajOglasePijace({
     uslov = { AND: [uslov, { domacaHranaAt: { not: null }, seller: { proizvodjacHrane: { status: "ODOBREN" } } }] };
   }
 
+  if (kategorije.length > 0) uslov = { AND: [uslov, { category: { in: kategorije } }] };
+
   // Država, mesto i udaljenost čitaju se iz naziva mesta, i to iz svih mesta oglasa, pa se
   // biraju u kodu: baza ne ume da traži deo teksta unutar niza `dodatnaMesta`.
   if (drzava || mesto || radijus) {
@@ -94,12 +106,13 @@ export async function ucitajOglasePijace({
     uslov = { AND: [uslov, { id: { in: izabrani } }] };
   }
 
+  const sveOdjednom = !!radijus || !!mesto || kategorije.length > 0;
   const redovi = await prisma.marketplaceListing.findMany({
     where: uslov,
     orderBy: [{ createdAt: "desc" }, { id: "desc" }],
     ...(posleId ? { cursor: { id: posleId }, skip: 1 } : {}),
     // Jedan više od strane: ako stigne, postoji i sledeća strana.
-    take: radijus || mesto ? undefined : OGLASA_PO_STRANI + 1,
+    take: sveOdjednom ? undefined : OGLASA_PO_STRANI + 1,
     select: {
       id: true, title: true, description: true, tip: true,
       cenaTip: true, price: true, cenaDo: true,
@@ -110,7 +123,7 @@ export async function ucitajOglasePijace({
     },
   });
 
-  const imaJos = !radijus && !mesto && redovi.length > OGLASA_PO_STRANI;
+  const imaJos = !sveOdjednom && redovi.length > OGLASA_PO_STRANI;
   const strana = imaJos ? redovi.slice(0, OGLASA_PO_STRANI) : redovi;
 
   const oglasi = strana.map((l) => ({
@@ -134,16 +147,19 @@ export async function ucitajOglasePijace({
   }));
 
   // Tačan broj oglasa na karticama „Ponude" i „Potražnja" (13.12.2026: broj učitanih
-  // sa „+" nije govorio koliko oglasa ima). Broji se istim uslovom kao spisak, pa
-  // filteri važe i za broj; računa se samo uz prvu stranu.
-  const ukupno = posleId || q || drzava || mesto || domace || radijus
+  // sa „+" nije govorio koliko oglasa ima) i uz svaku kategoriju (28.12.2026). Broji se
+  // istim uslovom kao spisak; računa se samo uz prvu stranu bez filtera.
+  const poKategoriji = posleId || q || drzava || mesto || domace || radijus || kategorije.length > 0
     ? null
-    : await Promise.all([
-        prisma.marketplaceListing.count({ where: uslov }),
-        prisma.marketplaceListing.count({ where: { AND: [uslov, { tip: "POTRAZNJA" }] } }),
-      ]).then(([sve, potraznja]) => ({ ponuda: sve - potraznja, potraznja }));
+    : await prisma.marketplaceListing
+        .groupBy({ by: ["tip", "category"], where: uslov, _count: { _all: true } })
+        .then((redovi) => {
+          const zbir: BrojPoKategoriji = { ponuda: {}, potraznja: {} };
+          for (const r of redovi) zbir[r.tip === "POTRAZNJA" ? "potraznja" : "ponuda"][r.category] = r._count._all;
+          return zbir;
+        });
 
-  return { oglasi, imaJos, ukupno };
+  return { oglasi, imaJos, poKategoriji };
 }
 
 /**

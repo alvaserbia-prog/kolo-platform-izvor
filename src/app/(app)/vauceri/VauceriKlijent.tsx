@@ -174,7 +174,8 @@ export default function VauceriKlijent({
       })),
     [dostupni, upisFilter, refKoord],
   );
-  useEffect(() => onPonuda(ponuda), [ponuda, onPonuda]);
+  // Tek kad ponuda stigne: do tada forma ne zna brojeve, pa ih ni ne piše.
+  useEffect(() => { if (!ucitava) onPonuda(ponuda); }, [ponuda, onPonuda, ucitava]);
   const prikazani = useMemo(() => filtrirajVaucere(ponuda, filter), [ponuda, filter]);
   // Forma pretražuje ponudu: ko promeni filter dok gleda svoje vaučere, vraća se na nju.
   useEffect(() => setPogled("DOSTUPNI"), [filter]);

@@ -51,10 +51,17 @@ export type VaucerZaFilter = {
   mestaPrikaz: string[];
   poen: number;
   km: number | null;
+  /** Slobodni vaučeri iste ponude; broj na tabu Pijace je njihov zbir. */
+  preostalo?: number;
 };
 
 export function kategorijaVaucera(v: Pick<VaucerZaFilter, "opis" | "vrsta" | "hrana">): Kategorija {
   return v.hrana ? "hrana-i-pice" : KATEGORIJA_IKONE[ikonaVaucera(v.opis, v.vrsta)];
+}
+
+/** Koliko je to vaučera (zbir „preostalo"), isto brojanje kao na tabu Pijace. */
+export function zbirVaucera(vauceri: Pick<VaucerZaFilter, "preostalo">[]): number {
+  return vauceri.reduce((n, v) => n + (v.preostalo ?? 1), 0);
 }
 
 /** Naselja iz mesta predaje, bez adrese i bez ponavljanja; zarez u zagradi („Grab (Bijelo Polje, Crna Gora)”) je deo naziva. */
