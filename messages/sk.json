@@ -1336,7 +1336,7 @@
     "otvoriDokument": "Otvoriť dokument →",
     "uslovi": {
       "naslov": "Podmienky používania platformy KOLO",
-      "ver": "5.4.8"
+      "ver": "5.5.2"
     },
     "privatnost": {
       "naslov": "Zásady ochrany súkromia platformy KOLO",
@@ -1385,7 +1385,7 @@
       "odluke": "Rozhodnutia Fondácie"
     },
     "meta_uslovi_title": "Podmienky používania · KOLO",
-    "meta_uslovi_desc": "Podmienky používania platformy KOLO, verzia 5.4.8",
+    "meta_uslovi_desc": "Podmienky používania platformy KOLO, verzia 5.5.2",
     "meta_privatnost_title": "Zásady ochrany súkromia · KOLO",
     "meta_privatnost_desc": "Zásady ochrany súkromia platformy KOLO, verzia 5.5.1",
     "meta_statut_title": "Štatút KOLO Fondácie · KOLO",
@@ -2125,7 +2125,6 @@
     "lokacija_label": "Miesto",
     "lokacija_opciono": "(nepovinné)",
     "kontakt_telefon": "Kontaktný telefón",
-    "slike_label": "Fotografie",
     "slike_count": "({count}/5)",
     "slike_hint": "Znak × odstráni fotografiu. Zelený rámik označuje novú fotografiu, ktorá ešte nie je uložená.",
     "slika_prevelika": "Fotografia je väčšia ako 5 MB.",
@@ -2159,7 +2158,6 @@
     "dodatno_mesto_placeholder": "Ďalšie miesto, napr. Bezdan",
     "lokacija_placeholder": "napr. Sombor",
     "kontakt_placeholder": "napr. 064 123 4567",
-    "slike_do": "(do {max}, nepovinné)",
     "cena_greska_unos": "Zadaj sumu číslicami.",
     "fali_naslov": "Zadaj názov inzerátu (aspoň 3 písmená).",
     "fali_kategorija": "Vyber kategóriu inzerátu.",

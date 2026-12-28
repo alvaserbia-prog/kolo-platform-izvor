@@ -1336,7 +1336,7 @@
     "otvoriDokument": "Отвори го документот →",
     "uslovi": {
       "naslov": "Услови за користење на платформата KOLO",
-      "ver": "5.4.8"
+      "ver": "5.5.2"
     },
     "privatnost": {
       "naslov": "Политика за приватност на платформата KOLO",
@@ -1385,7 +1385,7 @@
       "odluke": "Одлуки на Фондацијата"
     },
     "meta_uslovi_title": "Услови за користење · KOLO",
-    "meta_uslovi_desc": "Услови за користење на платформата KOLO, верзија 5.4.8",
+    "meta_uslovi_desc": "Услови за користење на платформата KOLO, верзија 5.5.2",
     "meta_privatnost_title": "Политика за приватност · KOLO",
     "meta_privatnost_desc": "Политика за приватност на платформата KOLO, верзија 5.5.1",
     "meta_statut_title": "Статут на KOLO Фондацијата · KOLO",
@@ -2125,7 +2125,6 @@
     "lokacija_label": "Место",
     "lokacija_opciono": "(по избор)",
     "kontakt_telefon": "Контакт-телефон",
-    "slike_label": "Фотографии",
     "slike_count": "({count}/5)",
     "slike_hint": "Знакот × ја отстранува фотографијата. Зелената рамка означува нова фотографија, која сè уште не е зачувана.",
     "slika_prevelika": "Фотографијата е поголема од 5 MB.",
@@ -2159,7 +2158,6 @@
     "dodatno_mesto_placeholder": "Уште едно место, на пр. Bezdan",
     "lokacija_placeholder": "на пр. Sombor",
     "kontakt_placeholder": "на пр. 064 123 4567",
-    "slike_do": "(до {max}, по избор)",
     "cena_greska_unos": "Запиши го износот со цифри.",
     "fali_naslov": "Запиши го насловот на огласот (најмалку 3 букви).",
     "fali_kategorija": "Избери ја категоријата на огласот.",

@@ -1336,7 +1336,7 @@
     "otvoriDokument": "Ouvrir le document →",
     "uslovi": {
       "naslov": "Conditions d’utilisation de la plateforme KOLO",
-      "ver": "5.4.8"
+      "ver": "5.5.2"
     },
     "privatnost": {
       "naslov": "Politique de confidentialité de la plateforme KOLO",
@@ -1385,7 +1385,7 @@
       "odluke": "Décisions de la Fondation"
     },
     "meta_uslovi_title": "Conditions d’utilisation · KOLO",
-    "meta_uslovi_desc": "Conditions d’utilisation de la plateforme KOLO, version 5.4.8",
+    "meta_uslovi_desc": "Conditions d’utilisation de la plateforme KOLO, version 5.5.2",
     "meta_privatnost_title": "Politique de confidentialité · KOLO",
     "meta_privatnost_desc": "Politique de confidentialité de la plateforme KOLO, version 5.5.1",
     "meta_statut_title": "Statuts de la Fondation KOLO · KOLO",
@@ -2125,7 +2125,6 @@
     "lokacija_label": "Localité",
     "lokacija_opciono": "(facultatif)",
     "kontakt_telefon": "Téléphone",
-    "slike_label": "Photos",
     "slike_count": "({count}/5)",
     "slike_hint": "Le signe × retire la photo. Le cadre vert indique une nouvelle photo, pas encore enregistrée.",
     "slika_prevelika": "La photo dépasse 5 Mo.",
@@ -2159,7 +2158,6 @@
     "dodatno_mesto_placeholder": "Une autre localité, p. ex. Bezdan",
     "lokacija_placeholder": "p. ex. Sombor",
     "kontakt_placeholder": "p. ex. 064 123 4567",
-    "slike_do": "({max} au maximum, facultatif)",
     "cena_greska_unos": "Saisis le montant en chiffres.",
     "fali_naslov": "Saisis le titre de l’annonce (au moins 3 lettres).",
     "fali_kategorija": "Choisis la catégorie de l’annonce.",

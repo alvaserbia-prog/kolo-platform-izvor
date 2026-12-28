@@ -12,7 +12,7 @@ import { jeKategorija } from "@/lib/kategorije";
 import { razresiMesto, PORUKA_MESTO_IZ_SPISKA } from "@/lib/naselje";
 import { MAX_MESTA_OGLASA, procitajDodatnaMesta } from "@/lib/mesta-pravila";
 import { upisiMestoSaOglasa } from "@/lib/mesto-sa-oglasa";
-import { oglasIspunjavaMinimum, smeDaPostaviOglas, zabeleziDoprinos } from "@/lib/protokol/doprinos-sadrzaju";
+import { smeDaPostaviOglas, zabeleziDoprinos } from "@/lib/protokol/doprinos-sadrzaju";
 import { smeProsireno } from "@/lib/dozvole";
 import { writeFile, mkdir } from "fs/promises";
 import path from "path";
@@ -203,19 +203,20 @@ export async function PATCH(
       where: { id: session.user.id },
       select: { verified: true },
     });
-    // Sadržinski minimum se pri IZMENI proverava iz istog razloga iz kog i pri
-    // objavi — inače se zaobilazi u dva poteza.
-    if (!vlasnik?.verified) {
-      const minimum = oglasIspunjavaMinimum({
+    // Uslovi objave važe i pri IZMENI, inače se zaobilaze u dva poteza: fotografija za
+    // svakoga (odluka vlasnika 28.12.2026), ceo sadržinski minimum za neverifikovanog.
+    const smem = smeDaPostaviOglas({
+      verifikovan: !!vlasnik?.verified,
+      oglas: {
         tip: listing.tip,
         title,
         description,
         category,
         location: mesto,
         images: Array(ukupno + brojNovih).fill(""),
-      });
-      if (!minimum.ok) return await greska(minimum.razlog, minimum.status);
-    }
+      },
+    });
+    if (!smem.ok) return await greska(smem.razlog, smem.status);
 
     // Nove slike — R2 u produkciji, fallback na lokalni disk za dev. Na
     // serverless-u je disk samo za čitanje, pa nepodešeno skladište mora da se

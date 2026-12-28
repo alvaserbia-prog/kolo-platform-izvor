@@ -1336,7 +1336,7 @@
     "otvoriDokument": "Open document →",
     "uslovi": {
       "naslov": "Terms of Use of the KOLO Platform",
-      "ver": "5.4.8"
+      "ver": "5.5.2"
     },
     "privatnost": {
       "naslov": "Privacy Policy of the KOLO Platform",
@@ -1385,7 +1385,7 @@
       "odluke": "Foundation decisions"
     },
     "meta_uslovi_title": "Terms of Use · KOLO",
-    "meta_uslovi_desc": "Terms of Use of the KOLO Platform, version 5.4.8",
+    "meta_uslovi_desc": "Terms of Use of the KOLO Platform, version 5.5.2",
     "meta_privatnost_title": "Privacy Policy · KOLO",
     "meta_privatnost_desc": "Privacy Policy of the KOLO Platform, version 5.5.1",
     "meta_statut_title": "Statute of the KOLO Foundation · KOLO",
@@ -2125,7 +2125,6 @@
     "lokacija_label": "Place",
     "lokacija_opciono": "(optional)",
     "kontakt_telefon": "Contact phone",
-    "slike_label": "Photos",
     "slike_count": "({count}/5)",
     "slike_hint": "The × sign removes a photo. A green frame marks a new photo that has not been saved yet.",
     "slika_prevelika": "The photo is larger than 5 MB.",
@@ -2159,7 +2158,6 @@
     "dodatno_mesto_placeholder": "Another place, e.g. Bezdan",
     "lokacija_placeholder": "e.g. Sombor",
     "kontakt_placeholder": "e.g. 064 123 4567",
-    "slike_do": "(up to {max}, optional)",
     "cena_greska_unos": "Enter the amount in digits.",
     "fali_naslov": "Enter a listing title (at least 3 letters).",
     "fali_kategorija": "Choose a listing category.",

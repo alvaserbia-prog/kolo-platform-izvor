@@ -28,6 +28,8 @@ export type OglasMinimum = {
   images: string[];
 };
 
+const BEZ_FOTOGRAFIJE: Provera = { ok: false, razlog: "Oglas mora imati bar jednu fotografiju.", status: 400 };
+
 /**
  * Sadržinski minimum iz Uslova: naslov, opis, bar jedna fotografija, kategorija
  * i mesto. Naslov i opis moraju POSTOJATI, ali im dužina nije uslov.
@@ -39,9 +41,10 @@ export type OglasMinimum = {
  * izričitog naloga; ako ikad ponovo bude uslov, ovde je jedino mesto gde se dodaje.
  *
  * Minimum ima dve uloge i one se ne poklapaju:
- *  - USLOV ZA OBJAVU važi samo za neverifikovanog korisnika (vidi `smeDaPostaviOglas`);
+ *  - USLOV ZA OBJAVU: ceo minimum samo za neverifikovanog korisnika, a fotografija za
+ *    svakoga (odluka vlasnika 28.12.2026; vidi `smeDaPostaviOglas`);
  *  - USLOV ZA DOPRINOS važi za svakoga (Pravilnik čl. 38 st. 1; Uslovi čl. 18 st. 1), pa i za verifikovanog.
- * Verifikovanom se, dakle, oglas ispod minimuma i dalje objavljuje — samo mu se
+ * Verifikovanom se, dakle, oglas sa slikom a ispod minimuma i dalje objavljuje — samo mu se
  * povodom njega ne beleži doprinos.
  */
 export function oglasIspunjavaMinimum(oglas: OglasMinimum): Provera {
@@ -49,8 +52,7 @@ export function oglasIspunjavaMinimum(oglas: OglasMinimum): Provera {
     return { ok: false, razlog: "Naslov je obavezan.", status: 400 };
   if (!(oglas.description ?? "").trim())
     return { ok: false, razlog: "Opis je obavezan.", status: 400 };
-  if (oglas.images.length === 0)
-    return { ok: false, razlog: "Oglas mora imati bar jednu fotografiju.", status: 400 };
+  if (oglas.images.length === 0) return BEZ_FOTOGRAFIJE;
   if (!oglas.category)
     return { ok: false, razlog: "Kategorija je obavezna.", status: 400 };
   if (!oglas.location)
@@ -59,9 +61,12 @@ export function oglasIspunjavaMinimum(oglas: OglasMinimum): Provera {
 }
 
 /**
- * Sme li korisnik da objavi ovaj oglas.
+ * Sme li korisnik da objavi ovaj oglas. Isto važi i pri izmeni i pri vraćanju iz arhive.
  *
- * Potvrđen član — bez ograničenja (zatečeno ponašanje se ne dira).
+ * 🔴 Bez fotografije nema oglasa, ni ponude ni potražnje, ni učesniku ni kandidatu
+ * (odluka vlasnika 28.12.2026; Uslovi čl. 18 st. 1). Zatečeni oglasi bez slike ostaju
+ * objavljeni, a slika se traži pri prvoj izmeni.
+ * Potvrđen član — osim toga bez ograničenja.
  * Nov član — od seta 4.8.1 (odluka vlasnika 20.10.2026) sme i potražnju i više od
  * tri aktivna oglasa (Uslovi čl. 14 st. 2); od njega se pri objavi traži samo
  * sadržinski minimum, jer iza naloga još niko ne jemči za sadržaj.
@@ -72,6 +77,7 @@ export function smeDaPostaviOglas(input: {
   verifikovan: boolean;
   oglas: OglasMinimum;
 }): Provera {
+  if (input.oglas.images.length === 0) return BEZ_FOTOGRAFIJE;
   if (input.verifikovan) return { ok: true };
   return oglasIspunjavaMinimum(input.oglas);
 }

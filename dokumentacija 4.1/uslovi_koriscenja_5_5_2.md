@@ -154,7 +154,7 @@ Korisnik može imati status kandidata Kola, gosta Kola, člana Kola ili čuvara 
 
 ### Član 18 — Oglas i sadržinski minimum
 
-(1) Sadržinski minimum oglasa je naslov, opis, najmanje jedna fotografija, kategorija i mesto, pri čemu dužina naslova i opisa nije uslov. Oglas kandidata Kola koji ne ispunjava sadržinski minimum ne objavljuje se; isti uslov važi i pri izmeni objavljenog oglasa. Učesniku se takav oglas objavljuje, ali mu se povodom njega ne evidentira doprinos.
+(1) Sadržinski minimum oglasa je naslov, opis, najmanje jedna fotografija, kategorija i mesto, pri čemu dužina naslova i opisa nije uslov. Oglas bez fotografije ne objavljuje se. Kandidatu Kola ne objavljuje se ni oglas koji ne ispunjava ostale uslove sadržinskog minimuma, a učesniku se takav oglas objavljuje, ali mu se povodom njega ne evidentira doprinos. Isti uslovi važe i pri izmeni objavljenog oglasa.
 
 (2) Oglas kandidata Kola nosi vidljivu oznaku da oglašivač nije u Kolu. Oznaka je dostupna svima kojima je dostupan i sam oglas, uključujući neprijavljena lica.
 

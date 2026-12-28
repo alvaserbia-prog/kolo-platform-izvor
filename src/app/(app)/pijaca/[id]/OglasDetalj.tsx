@@ -794,6 +794,7 @@ function IzmeniOglas({
     if (titleVal.length < 3) { setError(t("naslov_greska")); return; }
     const cena = parsirajCenu(cenaTip, price, cenaDo);
     if (!cena.ok) { setError(cena.error ?? t("cena_greska")); return; }
+    if (ukupnoSlika === 0) { setError(t("fali_slika")); return; }
 
     setLoading(true);
     try {
@@ -900,7 +901,7 @@ function IzmeniOglas({
         {/* Slike */}
         <div>
           <p className="block text-sm font-semibold text-kolo-muted mb-2">
-            {t("slike_label")} <span className="text-kolo-muted font-normal">{t("slike_count", { count: ukupnoSlika })}</span>
+            {t("slike_label_obavezno")} <span className="text-kolo-muted font-normal">{t("slike_count", { count: ukupnoSlika })}</span>
           </p>
           <div className="flex flex-wrap gap-2">
             {/* Postojeće slike */}

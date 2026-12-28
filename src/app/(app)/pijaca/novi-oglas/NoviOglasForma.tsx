@@ -324,7 +324,7 @@ export default function NoviOglasForma({
   /**
    * Sve greške odjednom, redom polja na stranici. Sadržinski minimum (naslov,
    * opis, bar jedna fotografija, kategorija, mesto; Uslovi čl. 18) je uslov objave
-   * samo nepotvrđenom — ista pravila kao `oglasIspunjavaMinimum` na serveru.
+   * samo nepotvrđenom, a fotografija svakome (odluka vlasnika 28.12.2026) — ista pravila kao `oglasIspunjavaMinimum` na serveru.
    */
   function proveri(): { g: Greske; cena: CenaParseRezultat } {
     const g: Greske = {};
@@ -339,7 +339,7 @@ export default function NoviOglasForma({
     else if (!verifikovan && !mesto) g.mesto = t("fali_mesto");
     const losaDodatna = mesto ? dodatnaMesta.find((m) => m.trim() && !razresiMesto(m)) : undefined;
     if (losaDodatna) g.dodatnaMesta = jeBeogradBezOpstine(losaDodatna) ? tc("beograd_opstina") : tc("mesto_iz_spiska");
-    if (!verifikovan && slike.length === 0) g.slike = t("fali_slika");
+    if (slike.length === 0) g.slike = t("fali_slika");
     return { g, cena };
   }
 
@@ -587,9 +587,9 @@ export default function NoviOglasForma({
             dnu; obrada teče dok čovek piše opis. Bar jedna je uslov samo nepotvrđenom. */}
         <div id={ID_BLOKA_SLIKA}>
           <p className="block text-sm font-semibold text-kolo-text mb-2">
-            {verifikovan ? t("slike_label") : t("slike_label_obavezno")}{" "}
+            {t("slike_label_obavezno")}{" "}
             <span className="text-kolo-muted font-normal">
-              {verifikovan ? t("slike_do", { max: MAX_IMAGES }) : t("slike_do_obavezno", { max: MAX_IMAGES })}
+              {t("slike_do_obavezno", { max: MAX_IMAGES })}
             </span>
           </p>
           <div className="flex flex-wrap gap-2">

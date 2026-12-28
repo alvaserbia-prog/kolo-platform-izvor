@@ -97,8 +97,9 @@ export const AKT_USLOVI: Akt = {
   // infrastruktura, bez odluke po državi (Pravilnik čl. 53, odluka vlasnika 24.12.2026).
   // 5.4.7 — čl. 14 st. 4 i 5: kandidat Kola ne upisuje pokrovitelja i ne podnosi prijavu pokroviteljstva (24.12.2026).
   // 5.4.8 — čl. 9 st. 1: mesto je obavezno pri registraciji; čl. 16 st. 3: mesto se ne sakriva (25.12.2026).
-  verzija: "5.4.8",
-  fajl: "uslovi_koriscenja_5_4_8.md",
+  // 5.5.2 — čl. 18 st. 1: oglas bez fotografije ne objavljuje se, ni učesniku (odluka vlasnika 28.12.2026).
+  verzija: "5.5.2",
+  fajl: "uslovi_koriscenja_5_5_2.md",
 };
 
 export const AKT_POLITIKA: Akt = {

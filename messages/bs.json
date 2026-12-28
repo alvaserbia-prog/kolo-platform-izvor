@@ -1336,7 +1336,7 @@
     "otvoriDokument": "Otvori dokument →",
     "uslovi": {
       "naslov": "Uslovi korištenja KOLO platforme",
-      "ver": "5.4.8"
+      "ver": "5.5.2"
     },
     "privatnost": {
       "naslov": "Politika privatnosti KOLO platforme",
@@ -1385,7 +1385,7 @@
       "odluke": "Odluke Fondacije"
     },
     "meta_uslovi_title": "Uslovi korištenja · KOLO",
-    "meta_uslovi_desc": "Uslovi korištenja KOLO platforme, verzija 5.4.8",
+    "meta_uslovi_desc": "Uslovi korištenja KOLO platforme, verzija 5.5.2",
     "meta_privatnost_title": "Politika privatnosti · KOLO",
     "meta_privatnost_desc": "Politika privatnosti KOLO platforme, verzija 5.5.1",
     "meta_statut_title": "Statut KOLO Fondacije · KOLO",
@@ -2125,7 +2125,6 @@
     "lokacija_label": "Mjesto",
     "lokacija_opciono": "(opcionalno)",
     "kontakt_telefon": "Kontakt telefon",
-    "slike_label": "Fotografije",
     "slike_count": "({count}/5)",
     "slike_hint": "Znak × uklanja fotografiju. Zeleni okvir označava novu fotografiju, koja još nije sačuvana.",
     "slika_prevelika": "Fotografija je veća od 5 MB.",
@@ -2159,7 +2158,6 @@
     "dodatno_mesto_placeholder": "Još jedno mjesto, npr. Bezdan",
     "lokacija_placeholder": "npr. Sombor",
     "kontakt_placeholder": "npr. 064 123 4567",
-    "slike_do": "(do {max}, opcionalno)",
     "cena_greska_unos": "Upiši iznos ciframa.",
     "fali_naslov": "Upiši naslov oglasa (najmanje 3 slova).",
     "fali_kategorija": "Izaberi kategoriju oglasa.",

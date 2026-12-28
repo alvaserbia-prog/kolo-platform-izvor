@@ -1336,7 +1336,7 @@
     "otvoriDokument": "Dokumentum megnyitása →",
     "uslovi": {
       "naslov": "A KOLO platform felhasználási feltételei",
-      "ver": "5.4.8"
+      "ver": "5.5.2"
     },
     "privatnost": {
       "naslov": "A KOLO platform adatvédelmi szabályzata",
@@ -1385,7 +1385,7 @@
       "odluke": "Az Alapítvány határozatai"
     },
     "meta_uslovi_title": "Felhasználási feltételek · KOLO",
-    "meta_uslovi_desc": "A KOLO platform felhasználási feltételei, 5.4.8-os verzió",
+    "meta_uslovi_desc": "A KOLO platform felhasználási feltételei, 5.5.2-os verzió",
     "meta_privatnost_title": "Adatvédelmi szabályzat · KOLO",
     "meta_privatnost_desc": "A KOLO platform adatvédelmi szabályzata, 5.5.1-os verzió",
     "meta_statut_title": "A KOLO Alapítvány alapszabálya · KOLO",
@@ -2125,7 +2125,6 @@
     "lokacija_label": "Település",
     "lokacija_opciono": "(nem kötelező)",
     "kontakt_telefon": "Kapcsolattartó telefonszám",
-    "slike_label": "Fényképek",
     "slike_count": "({count}/5)",
     "slike_hint": "Az × jel eltávolítja a fényképet. A zöld keret új, még el nem mentett fényképet jelöl.",
     "slika_prevelika": "A fénykép nagyobb 5 MB-nál.",
@@ -2159,7 +2158,6 @@
     "dodatno_mesto_placeholder": "Újabb hely, pl. Bezdán",
     "lokacija_placeholder": "pl. Zombor",
     "kontakt_placeholder": "pl. 064 123 4567",
-    "slike_do": "(legfeljebb {max}, nem kötelező)",
     "cena_greska_unos": "Az összeget számjegyekkel írd be.",
     "fali_naslov": "Add meg a hirdetés címét (legalább 3 betű).",
     "fali_kategorija": "Válassz kategóriát a hirdetéshez.",

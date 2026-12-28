@@ -156,7 +156,7 @@ A user may hold the status of a Kolo candidate, a Kolo guest, a Kolo member, or 
 
 ### Article 18 — Listing and content minimum
 
-(1) The content minimum of a listing is a title, a description, at least one photograph, a category, and a place, whereby the length of the title and the description is not a condition. A listing of a Kolo candidate that does not meet the content minimum is not published; the same condition applies when a published listing is edited. For a participant such a listing is published, but no contribution is recorded for them on account of it.
+(1) The content minimum of a listing is a title, a description, at least one photograph, a category, and a place, whereby the length of the title and the description is not a condition. A listing without a photograph is not published. For a Kolo candidate, a listing that does not meet the other conditions of the content minimum is not published either, while for a participant such a listing is published, but no contribution is recorded for them on account of it. The same conditions apply when a published listing is edited.
 
 (2) A listing of a Kolo candidate carries a visible mark indicating that the advertiser is not in the Kolo. The mark is available to everyone to whom the listing itself is available, including persons who are not signed in.
 
