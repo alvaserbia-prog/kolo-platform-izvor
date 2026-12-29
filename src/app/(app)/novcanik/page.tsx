@@ -92,8 +92,9 @@ export default async function NovcanikPage({
   // (Pravilnik čl. 38) dobija karticu „Objavi šta nudiš ili umeš" — kad mu je i
   // raspoloživo nula, odlučuje kartica. Bez zapisa o doprinosu rečenica o prvom
   // oglasu je tačna; status se čita iz jezgra, ne iz keš kolone.
+  const jeKandidat = (await ucitajStatus(session.user.id)) === "KORISNIK";
   const korisnikBezPonude =
-    (await ucitajStatus(session.user.id)) === "KORISNIK" &&
+    jeKandidat &&
     (await prisma.marketplaceListing.count({ where: { sellerId: session.user.id, tip: "PONUDA" } })) === 0 &&
     (await prisma.doprinosSadrzaju.count({ where: { userId: session.user.id } })) === 0;
 
@@ -122,6 +123,7 @@ export default async function NovcanikPage({
         // Kandidat Kola prepisuje i prima prepis (Uslovi čl. 14 st. 3);
         // da li dugme stoji, odlučuje samo `smeDaSalje`.
         smeDaSalje={smePrepis}
+        jeKandidat={jeKandidat}
         korisnikBezPonude={korisnikBezPonude}
       />
 

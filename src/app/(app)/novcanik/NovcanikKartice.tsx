@@ -72,9 +72,11 @@ interface Props {
    * oglas (odlučuje server). Uz nulu na zapisu dobija jednu karticu ka Pijaci.
    */
   korisnikBezPonude?: boolean;
+  /** Kandidat Kola: poruka da prepis još nije moguć mu se ne prikazuje (odluka vlasnika 29.12.2026). */
+  jeKandidat?: boolean;
 }
 
-export default function NovcanikKartice({ balance, pseudonim, memberHash, platiPseudonim, prefillIznos, prefillOpis, zabelezenDoprinos = 0, zabelezenGazdinstvo = 0, zabelezenePotvrdeMoje = 0, zabelezenePotvrdeTudje = 0, cekamPotvrdjene = [], rezervisanoNabavka = 0, zabelezenPokroviteljstvo = 0, smeDaSalje = true, korisnikBezPonude = false }: Props) {
+export default function NovcanikKartice({ balance, pseudonim, memberHash, platiPseudonim, prefillIznos, prefillOpis, zabelezenDoprinos = 0, zabelezenGazdinstvo = 0, zabelezenePotvrdeMoje = 0, zabelezenePotvrdeTudje = 0, cekamPotvrdjene = [], rezervisanoNabavka = 0, zabelezenPokroviteljstvo = 0, smeDaSalje = true, korisnikBezPonude = false, jeKandidat = false }: Props) {
   const locale = useLocale();
   const router = useRouter();
   const t = useTranslations("novcanik");
@@ -192,8 +194,8 @@ export default function NovcanikKartice({ balance, pseudonim, memberHash, platiP
         )}
 
         {/* Došao je da prepiše (`?plati=` sa profila, oglasa ili QR-a), a nema šta:
-            ekran to kaže umesto da ćuti. */}
-        {smeDaPrepisuje && !imaZaPrepis && !!platiPseudonim && (
+            ekran to kaže umesto da ćuti. Kandidatu Kola ne (odluka vlasnika 29.12.2026). */}
+        {!jeKandidat && smeDaPrepisuje && !imaZaPrepis && !!platiPseudonim && (
           <Obavestenje vrsta="info">{t("prepis_nema_raspolozivog")}</Obavestenje>
         )}
 
