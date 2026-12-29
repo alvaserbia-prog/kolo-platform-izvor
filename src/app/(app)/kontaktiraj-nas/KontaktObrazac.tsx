@@ -6,10 +6,12 @@ import { useTranslations } from "next-intl";
 import LokacijaSearch from "@/components/LokacijaSearch";
 import SklopivaIzjava from "@/components/SklopivaIzjava";
 import { StanjeNaSpisku } from "@/components/verifikacija/ZelimDaMeNekoNazove";
-import { MAX_DOSTUPNOST, MAX_OPIS_ZAHTEVA, ispravanTelefon } from "@/lib/nov-clan-pravila";
+import { DANI, TERMINI, UVEK_DOSTUPAN, procitajDostupnost, zapisiDostupnost, type Dostupnost } from "@/lib/dostupnost-pravila";
+import { MAX_OPIS_ZAHTEVA, ispravanTelefon } from "@/lib/nov-clan-pravila";
 import { procitajImePrezime } from "@/lib/identitet-pravila";
 import { drzavaMesta } from "@/lib/drzava-pravila";
 import Dugme from "@/components/ui/Dugme";
+import Filter from "@/components/ui/Filter";
 import PokaziKodDugme from "@/components/verifikacija/PokaziKodDugme";
 import Obavestenje from "@/components/ui/Obavestenje";
 import Kartica, { klaseKartice } from "@/components/ui/Kartica";
@@ -33,8 +35,8 @@ type Greske = Partial<Record<keyof Podaci | "pristanak", string>>;
  * slanje, i uz izmenu.
  *
  * Ime i prezime, mesto i broj telefona su obavezni za svaki osnov (set 4.8.4,
- * N4-M2); opis samo za osnov ZAHTEV, a dostupnost za ZAHTEV i POTVRDA — ista
- * pravila kao `proveriZahtev`, koje i dalje proverava server.
+ * N4-M2), a vreme za poziv bira se dugmićima — ista pravila kao `proveriZahtev`,
+ * koje i dalje proverava server.
  *
  * Ko je već na spisku prvo vidi karticu stanja (od kada je na spisku i do kada ga
  * zovu); obrazac ostaje sklopljen dok ne klikne „Izmeni podatke". 🔴 Podnosiocu se
@@ -64,6 +66,9 @@ export default function KontaktObrazac({
   const tc = useTranslations("common");
   const router = useRouter();
   const [p, setP] = useState<Podaci>(pocetno);
+  // Dugmići su unapred svi uključeni (odluka vlasnika 29.12.2026); zatečen slobodan
+  // tekst se pri izmeni zamenjuje izborom.
+  const [kada, setKada] = useState<Dostupnost>(() => procitajDostupnost(pocetno.dostupnost) ?? UVEK_DOSTUPAN);
   const [pristanak, setPristanak] = useState(false);
   const [poslat, setPoslat] = useState(poslatPocetno);
   const [od, setOd] = useState<string | null>(naSpiskuOd);
@@ -77,7 +82,6 @@ export default function KontaktObrazac({
   const radiPotvrde = osnov === "POTVRDA";
   // Polje „Reci nešto o sebi" je neobavezno (165, 167; odluka vlasnika 20.12.2026).
   const opisObavezan = false;
-  const dostupnostObavezna = osnov === "ZAHTEV" || radiPotvrde;
 
   /** Sva polja odjednom — ista pravila kao `proveriZahtev`, ali bez zaustavljanja na prvom. */
   function proveri(): Greske {
@@ -85,7 +89,7 @@ export default function KontaktObrazac({
     if (!imeUpisano && !procitajImePrezime(p.imePrezime).ok) g.imePrezime = t("greska_ime");
     if (!p.mesto.trim()) g.mesto = t("greska_mesto");
     if (!ispravanTelefon(p.telefon)) g.telefon = t("greska_telefon");
-    if (dostupnostObavezna && !p.dostupnost.trim()) g.dostupnost = t("greska_dostupnost");
+    if (!zapisiDostupnost(kada)) g.dostupnost = t("greska_dostupnost");
     if (opisObavezan && !p.opis.trim()) g.opis = t("greska_opis");
     if (!pristanak) g.pristanak = t("fali_pristanak");
     return g;
@@ -103,7 +107,7 @@ export default function KontaktObrazac({
     const r = await fetch("/api/zahtev-razgovor", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ ...p, osnov, pristanak }),
+      body: JSON.stringify({ ...p, dostupnost: zapisiDostupnost(kada), osnov, pristanak }),
     }).catch(() => null);
     setRadi(false);
     if (!r || !r.ok) {
@@ -139,6 +143,14 @@ export default function KontaktObrazac({
   function postavi<K extends keyof Podaci>(kljuc: K, vrednost: Podaci[K]) {
     setP((pre) => ({ ...pre, [kljuc]: vrednost }));
     if (greske[kljuc]) setGreske((pre) => ({ ...pre, [kljuc]: undefined }));
+  }
+  /** Uključuje ili isključuje jedan dugmić i skida poruku o grešci. */
+  function prebaci<K extends keyof Dostupnost>(kljuc: K, v: Dostupnost[K][number]) {
+    setKada((pre) => {
+      const lista = pre[kljuc] as string[];
+      return { ...pre, [kljuc]: lista.includes(v) ? lista.filter((x) => x !== v) : [...lista, v] };
+    });
+    if (greske.dostupnost) setGreske((pre) => ({ ...pre, dostupnost: undefined }));
   }
   const neobavezno = (obavezno: boolean) => (obavezno ? undefined : `(${t("neobavezno")})`);
   /** Oznaka obaveznog polja: zvezdica (ranije je greška stizala tek posle slanja). */
@@ -231,17 +243,27 @@ export default function KontaktObrazac({
               />
             </Polje>
           </div>
-          <Polje oznaka={obavezno(t("dostupnost"), dostupnostObavezna)} opciono={neobavezno(dostupnostObavezna)} greska={greske.dostupnost}>
-            <input
-              id="kontakt-dostupnost"
-              value={p.dostupnost}
-              onChange={(e) => postavi("dostupnost", e.target.value)}
-              maxLength={MAX_DOSTUPNOST}
-              placeholder={t("dostupnost_placeholder")}
-              aria-required={dostupnostObavezna}
-              className={KLASE_UNOSA}
-            />
-          </Polje>
+          <fieldset aria-describedby="kontakt-dostupnost-pomoc">
+            <legend className="block text-sm font-medium text-kolo-text">{obavezno(t("dostupnost"), true)}</legend>
+            <p id="kontakt-dostupnost-pomoc" className="mb-2 mt-0.5 text-sm text-kolo-muted">{t("dostupnost_pomoc")}</p>
+            <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+              {TERMINI.map((v) => (
+                <Filter key={v} ukljucen={kada.termini.includes(v)} onClick={() => prebaci("termini", v)} className="justify-center">
+                  <Kvacica vidljiva={kada.termini.includes(v)} />
+                  {v} h
+                </Filter>
+              ))}
+            </div>
+            <div className="mt-2 grid grid-cols-2 gap-2">
+              {DANI.map((v) => (
+                <Filter key={v} ukljucen={kada.dani.includes(v)} onClick={() => prebaci("dani", v)} className="justify-center">
+                  <Kvacica vidljiva={kada.dani.includes(v)} />
+                  {t(v === "vikendom" ? "vikendom" : "radnim_danima")}
+                </Filter>
+              ))}
+            </div>
+            {greske.dostupnost && <p role="alert" className="mt-1 text-sm text-kolo-danger">{greske.dostupnost}</p>}
+          </fieldset>
           <Polje oznaka={obavezno(t("opis"), opisObavezan)} opciono={neobavezno(opisObavezan)} greska={greske.opis}>
             <textarea
               id="kontakt-opis"
@@ -290,5 +312,14 @@ export default function KontaktObrazac({
       )}
 
     </div>
+  );
+}
+
+/** Kvačica na uključenom dugmiću; mesto joj ostaje i kad je isključen, da se red ne pomera. */
+function Kvacica({ vidljiva }: { vidljiva: boolean }) {
+  return (
+    <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" className={vidljiva ? "" : "invisible"}>
+      <path d="M20 6 9 17l-5-5" />
+    </svg>
   );
 }

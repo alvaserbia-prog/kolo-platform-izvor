@@ -12,6 +12,7 @@
  *
  * Bez Prisme: uvozi ga i pretraživač.
  */
+import { procitajDostupnost } from "./dostupnost-pravila";
 import type { OsnovSpiska } from "./spisak-za-poziv-pravila";
 import { procitajImePrezime } from "./identitet-pravila";
 
@@ -62,9 +63,8 @@ export function smePokrenutiRazgovor(
 /** Koliko dugo je poziv (ime i broj) otvoren jednom članu Kola (dokaz stvarnosti čl. 10 st. 2). */
 export const BROJ_OTVOREN_MINUTA = 10;
 
-/** Najduži opis „čime se baviš" i dostupnosti. */
+/** Najduži opis „čime se baviš". */
 export const MAX_OPIS_ZAHTEVA = 300;
-export const MAX_DOSTUPNOST = 120;
 
 /**
  * Broj telefona: cifre, razmaci, crtice, kose crte, zagrade i vodeći „+". Najmanje
@@ -116,9 +116,10 @@ export function proveriZahtev(u: UnosZahteva): Provera {
   if (u.opis.length > MAX_OPIS_ZAHTEVA)
     return { ok: false, razlog: `Opis može imati najviše ${MAX_OPIS_ZAHTEVA} znakova.`, status: 400 };
   if ((zahtev || radiPotvrde) && !u.dostupnost.trim())
-    return { ok: false, razlog: "Napiši kada si dostupan za razgovor.", status: 400 };
-  if (u.dostupnost.length > MAX_DOSTUPNOST)
-    return { ok: false, razlog: `Dostupnost može imati najviše ${MAX_DOSTUPNOST} znakova.`, status: 400 };
+    return { ok: false, razlog: "Ostavi bar jedno vreme i bar jedne dane.", status: 400 };
+  // Samo izbor dugmićima (odluka vlasnika 29.12.2026); slobodan tekst se više ne prima.
+  if (u.dostupnost.trim() && !procitajDostupnost(u.dostupnost.trim()))
+    return { ok: false, razlog: "Ostavi bar jedno vreme i bar jedne dane.", status: 400 };
   if (!ispravanTelefon(u.telefon)) return { ok: false, razlog: "Upiši ispravan broj telefona.", status: 400 };
   return { ok: true };
 }
