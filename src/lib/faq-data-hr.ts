@@ -92,7 +92,7 @@ Najbolje je da se nađete uživo. Tako je rizik manji, a nastaje i poznanstvo iz
       {
         id: 7,
         pitanje: `Kako ulazim u Kolo i što time dobivam?`,
-        odgovor: `U Kolo te uvodi netko tko je već u njemu. Ako te potvrdi član Kola koji te osobno poznaje, postaješ član Kola. Ako te uvede član Kola nakon razgovora telefonom ili gost Kola koji te poznaje, postaješ gost Kola. U oba slučaja pokažeš ili izdiktiraš svoj kod. Dokumenti se ne traže.
+        odgovor: `U Kolo te uvodi netko tko je već u njemu. Ako te potvrdi član Kola koji te osobno poznaje, postaješ član Kola. Ako te uvede član Kola nakon razgovora telefonom ili gost Kola koji te poznaje, postaješ gost Kola. Onome tko te osobno poznaje pokažeš ili izdiktiraš svoj kod, a nakon razgovora telefonom kod nije potreban. Dokumenti se ne traže.
 
 Što možeš i prije ulaska: objavljuješ oglase, koliko želiš, odgovaraš onima koji ti se jave, prepisuješ i primaš POENE, uzimaš vaučere i sam pišeš oglašivačima, do tri nova razgovora dnevno. Dok nisi u Kolu, tvoj oglas nosi oznaku da još nisi u lancu poznanstava.
 

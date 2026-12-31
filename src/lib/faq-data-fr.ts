@@ -92,7 +92,7 @@ Le mieux est de vous rencontrer en personne. Le risque est plus petit, et vous f
       {
         id: 7,
         pitanje: `Comment entrer dans le Kolo et qu’est-ce que cela m’apporte ?`,
-        odgovor: `Quelqu’un qui est déjà dans le Kolo t’y fait entrer. Si un membre du Kolo qui te connaît personnellement te confirme, tu deviens membre du Kolo. Si c’est un membre du Kolo qui te fait entrer après une conversation téléphonique, ou un invité du Kolo qui te connaît, tu deviens invité du Kolo. Dans les deux cas, tu montres ou tu dictes ton code. Aucun document n’est demandé.
+        odgovor: `Quelqu’un qui est déjà dans le Kolo t’y fait entrer. Si un membre du Kolo qui te connaît personnellement te confirme, tu deviens membre du Kolo. Si c’est un membre du Kolo qui te fait entrer après une conversation téléphonique, ou un invité du Kolo qui te connaît, tu deviens invité du Kolo. À la personne qui te connaît personnellement, tu montres ou tu dictes ton code ; après une conversation téléphonique, aucun code n’est nécessaire. Aucun document n’est demandé.
 
 Ce que tu peux faire avant d’entrer : publier autant d’annonces que tu veux, répondre à ceux qui t’écrivent, transférer et recevoir des POEN, prendre des bons et écrire toi-même aux annonceurs, avec trois nouvelles conversations par jour au maximum. Tant que tu n’es pas dans le Kolo, ton annonce porte une mention indiquant que tu n’es pas encore dans la chaîne de connaissances.
 

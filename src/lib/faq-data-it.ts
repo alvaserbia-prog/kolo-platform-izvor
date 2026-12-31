@@ -92,7 +92,7 @@ La cosa migliore è incontrarsi di persona. Così il rischio è minore e nasce a
       {
         id: 7,
         pitanje: `Come entro nel Kolo e che cosa ottengo?`,
-        odgovor: `Nel Kolo ti introduce qualcuno che ne fa già parte. Se ti conferma un membro del Kolo che ti conosce personalmente, diventi membro del Kolo. Se ti introduce un membro del Kolo dopo una conversazione telefonica, o un ospite del Kolo che ti conosce, diventi ospite del Kolo. In entrambi i casi mostri o detti il tuo codice. Non si chiedono documenti.
+        odgovor: `Nel Kolo ti introduce qualcuno che ne fa già parte. Se ti conferma un membro del Kolo che ti conosce personalmente, diventi membro del Kolo. Se ti introduce un membro del Kolo dopo una conversazione telefonica, o un ospite del Kolo che ti conosce, diventi ospite del Kolo. A chi ti conosce personalmente mostri o detti il tuo codice; dopo una conversazione telefonica il codice non serve. Non si chiedono documenti.
 
 Che cosa puoi fare anche prima di entrare: pubblichi annunci, quanti ne vuoi, rispondi a chi ti contatta, passi e ricevi POEN, prendi buoni e scrivi tu agli inserzionisti, fino a tre nuove conversazioni al giorno. Finché non sei nel Kolo, il tuo annuncio porta un’etichetta che dice che non sei ancora nella catena di conoscenze.
 

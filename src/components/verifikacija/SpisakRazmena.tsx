@@ -13,15 +13,15 @@ type Razmena = { id: string; pseudonim: string };
  * „Razmenili ste" — na stranici Poznanstva (ruta `/verifikacija`), sidro `#razmene`
  * (Pravilnik o dokazu stvarnosti čl. 5 st. 1 t. 1 i st. 5; set 5.2.3).
  *
- * Bez propova. Član Kola vidi goste Kola sa kojima je razmenio. Prazan spisak se ne crta.
+ * `pocetni` stiže sa stranom, da se kartica ne pojavi naknadno. Član Kola vidi goste Kola sa kojima je razmenio. Prazan spisak se ne crta.
  *
  * 🔴 Razmena nikoga ne potvrđuje: svaka osoba se označava posebno, uz izjavu da se
  * član Kola sa njom sreo pri razmeni. Svaka označena osoba je posebna potvrda gosta
  * Kola — ulazi u dnevni tempo i u nadzor, bez POEN-a.
  */
-export default function SpisakRazmena() {
+export default function SpisakRazmena({ pocetni }: { pocetni: Razmena[] | null }) {
   const t = useTranslations("verifikacija");
-  const [lista, setLista] = useState<Razmena[] | null>(null);
+  const [lista, setLista] = useState<Razmena[] | null>(pocetni);
   const [znam, setZnam] = useState<Record<string, boolean>>({});
   const [radi, setRadi] = useState<string | null>(null);
   const [poruka, setPoruka] = useState<{ tekst: string; greska: boolean } | null>(null);
@@ -32,7 +32,7 @@ export default function SpisakRazmena() {
       if (!res.ok) throw new Error();
       setLista((await res.json()).razmene ?? []);
     } catch {
-      setLista([]);
+      setLista((pre) => pre ?? []);
     }
   }, []);
 

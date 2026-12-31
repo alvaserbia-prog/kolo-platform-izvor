@@ -71,7 +71,10 @@ import {
 } from "@/lib/nov-clan-pravila";
 import {
   PRAG_POTVRDE_UPLATOM_RSD,
+  PRISTANAK_SA_UVODJENJEM,
   jeOsnovSpiska,
+  pocetakRokaUvodjenja,
+  pristaoNaUvodjenje,
   smeNaSpisak,
   smeNaSpisakRadiPotvrde,
   smeVidetiRed,
@@ -95,7 +98,7 @@ export class ZahtevGreska extends Error {
  * tekst (`kontakt.pristanak`) se ne snima; vreme nosi `createdAt` zahteva.
  */
 export function zapisPristankaZahteva(osnov: string): string {
-  const sta = osnov === "POTVRDA" ? "Razgovor radi potvrde" : "Spisak za poziv";
+  const sta = osnov === "POTVRDA" ? "Razgovor radi potvrde" : PRISTANAK_SA_UVODJENJEM;
   return `${sta}: pristanak, Politika privatnosti ${AKT_POLITIKA.verzija}`;
 }
 
@@ -181,13 +184,41 @@ export async function upisaoZrno(userId: string, db: Klijent = prisma): Promise<
   return !!z && z.slobodno + z.aktivno > 0;
 }
 
+/** Ko je od ovih naloga upisao ZRNO — jedan upit za ceo spisak. */
+async function upisniciZrna(ids: string[]): Promise<Set<string>> {
+  if (ids.length === 0) return new Set();
+  const z = await prisma.zrnoStanje.findMany({
+    where: { userId: { in: ids } },
+    select: { userId: true, slobodno: true, aktivno: true },
+  });
+  return new Set(z.filter((x) => x.slobodno + x.aktivno > 0).map((x) => x.userId));
+}
+
+/** Poslednje otvaranje po pozvanom — jedan upit za ceo spisak. */
+async function poslednjaOtvaranja(ids: string[]): Promise<Map<string, Date>> {
+  if (ids.length === 0) return new Map();
+  const o = await prisma.zapisOtvaranjaPoziva.groupBy({
+    by: ["pozvaniId"],
+    where: { pozvaniId: { in: ids } },
+    _max: { otvorenoAt: true },
+  });
+  return new Map(o.flatMap((x) => (x._max.otvorenoAt ? [[x.pozvaniId, x._max.otvorenoAt] as const] : [])));
+}
+
 /** Sopstveni upis na spisak (bez obzira na to da li je poziv trenutno otvoren). */
 export async function mojZahtev(userId: string) {
   const z = await prisma.zahtevZaRazgovor.findUnique({
     where: { userId },
-    select: { id: true, osnov: true, mesto: true, opis: true, dostupnost: true, telefon: true, createdAt: true },
+    select: { id: true, osnov: true, mesto: true, opis: true, dostupnost: true, telefon: true, createdAt: true, pristanakTekst: true },
   });
-  return z ? { ...z, createdAt: z.createdAt.toISOString() } : null;
+  if (!z) return null;
+  const { pristanakTekst, ...ostalo } = z;
+  return {
+    ...ostalo,
+    createdAt: z.createdAt.toISOString(),
+    // Kod mu za poziv ne treba (dokaz stvarnosti čl. 15 st. 4).
+    bezKoda: pristaoNaUvodjenje({ osnov: z.osnov, pristanakTekst }),
+  };
 }
 
 /**
@@ -346,6 +377,34 @@ export async function jeOtvorioPoziv(verifikatorId: string, pozvaniId: string, t
   return n > 0;
 }
 
+/**
+ * Zahtev po kome član Kola sme da uvede korisnika bez koda (čl. 15 st. 4): korisnik je na
+ * to pristao, a baš taj član je otvorio poziv posle dolaska na spisak i u roku
+ * (`pocetakRokaUvodjenja`). Ne proverava da li je razgovora bilo — to izjavljuje član Kola.
+ */
+export async function zahtevZaUvodjenje(clanId: string, zahtevId: string, tx: Klijent = prisma): Promise<{ userId: string }> {
+  const z = await tx.zahtevZaRazgovor.findUnique({
+    where: { id: zahtevId },
+    select: {
+      userId: true,
+      osnov: true,
+      pristanakTekst: true,
+      createdAt: true,
+      user: { select: { status: true, deaktiviranAt: true } },
+    },
+  });
+  if (!z || z.user.status !== UserStatus.ACTIVE || z.user.deaktiviranAt)
+    throw new ZahtevGreska("Ova osoba više nije na spisku.", 404);
+  if (!pristaoNaUvodjenje(z))
+    throw new ZahtevGreska("Za ovu osobu treba kod. Unesi kod koji ti izdiktira.", 409);
+  const rok = pocetakRokaUvodjenja();
+  const otvaranja = await tx.zapisOtvaranjaPoziva.count({
+    where: { otvorioId: clanId, pozvaniId: z.userId, otvorenoAt: { gte: z.createdAt > rok ? z.createdAt : rok } },
+  });
+  if (otvaranja === 0) throw new ZahtevGreska("Prvo otvori ime i broj.", 409);
+  return { userId: z.userId };
+}
+
 /** Link na obrazac sa unapred izabranim osnovom (ruta ostaje — pravilo 12). */
 export function linkSpiska(osnov: OsnovSpiska): string {
   return osnov === "ZAHTEV" ? "/kontaktiraj-nas" : `/kontaktiraj-nas?osnov=${osnov}`;
@@ -472,8 +531,7 @@ async function proveriClanaKola(userId: string): Promise<StatusUcesnika> {
 export async function spisakZaPoziv(posmatracId: string) {
   const posmatrac = await proveriClanaKola(posmatracId);
   const sada = new Date();
-  await ocistiIstekla(sada);
-  const redovi = await prisma.zahtevZaRazgovor.findMany({
+  const upitSpiska = prisma.zahtevZaRazgovor.findMany({
     where: {
       userId: { not: posmatracId },
       user: { status: UserStatus.ACTIVE, deaktiviranAt: null },
@@ -486,31 +544,48 @@ export async function spisakZaPoziv(posmatracId: string) {
       opis: true,
       dostupnost: true,
       createdAt: true,
+      pristanakTekst: true,
       otvorioId: true,
       otvorenDo: true,
       user: { select: { id: true, pseudonim: true } },
     },
   });
+  // Isteklo otvaranje se ovde čita po vremenu (`brojZakljucan`), pa čišćenje ne mora da prethodi.
+  const [redovi, mojiZapisi] = await Promise.all([
+    upitSpiska,
+    prisma.zapisOtvaranjaPoziva.findMany({
+      where: { otvorioId: posmatracId, otvorenoAt: { gte: pocetakRokaUvodjenja(sada) } },
+      orderBy: { otvorenoAt: "asc" },
+      select: { pozvaniId: true, otvorenoAt: true },
+    }),
+    ocistiIstekla(sada),
+  ]);
   // Zahtev radi potvrde vide samo čuvari Kola (čl. 10 st. 1); upisnik ZRNA je prvi.
   const vidljivi = redovi.filter((z) => smeVidetiRed(z.osnov, posmatrac));
-  const sPrioritetom = await Promise.all(
-    vidljivi.map(async (z) => {
-      const prioritet = z.osnov === "POTVRDA" && (await upisaoZrno(z.user.id));
-      const otvorenPosleUlaska =
-        (await prisma.zapisOtvaranjaPoziva.count({ where: { pozvaniId: z.user.id, otvorenoAt: { gte: z.createdAt } } })) > 0;
-      return {
-        ...z,
-        prioritet,
-        otvorenPosleUlaska,
-        // Isti uslov kao crveni krug u meniju (`jePozivZakasnio`); računa se pre
-        // redosleda, jer kome je rok prošao ide odmah posle upisnika ZRNA.
-        zakasnio: jePozivZakasnio(z.createdAt, prioritet, otvorenPosleUlaska, sada),
-      };
-    }),
-  );
+  // Moja otvaranja u roku za uvođenje bez koda (čl. 15 st. 4), poslednje po pozvanom.
+  const mojaOtvaranja = new Map(mojiZapisi.map((o) => [o.pozvaniId, o.otvorenoAt] as const));
+  const [zrno, otvaranja] = await Promise.all([
+    upisniciZrna(vidljivi.filter((z) => z.osnov === "POTVRDA").map((z) => z.user.id)),
+    poslednjaOtvaranja(vidljivi.map((z) => z.user.id)),
+  ]);
+  const sPrioritetom = vidljivi.map((z) => {
+    const prioritet = zrno.has(z.user.id);
+    const poslednje = otvaranja.get(z.user.id);
+    const otvorenPosleUlaska = !!poslednje && poslednje >= z.createdAt;
+    return {
+      ...z,
+      prioritet,
+      otvorenPosleUlaska,
+      // Isti uslov kao crveni krug u meniju (`jePozivZakasnio`); računa se pre
+      // redosleda, jer kome je rok prošao ide odmah posle upisnika ZRNA.
+      zakasnio: jePozivZakasnio(z.createdAt, prioritet, otvorenPosleUlaska, sada),
+    };
+  });
   return redosledSpiska(sPrioritetom).map((z) => {
     const zakljucan = brojZakljucan(z.otvorenDo, sada);
     const moj = zakljucan && z.otvorioId === posmatracId;
+    const otvarao = mojaOtvaranja.get(z.user.id);
+    const bezKoda = pristaoNaUvodjenje(z);
     return {
       id: z.id,
       osnov: z.osnov,
@@ -525,6 +600,8 @@ export async function spisakZaPoziv(posmatracId: string) {
       clan: z.user,
       zakljucan: zakljucan && !moj,
       otvorenMeni: moj,
+      bezKoda,
+      mozeUvodjenje: bezKoda && !!otvarao && otvarao >= z.createdAt,
       otvorenDo: moj ? z.otvorenDo?.toISOString() ?? null : null,
     };
   });
@@ -543,15 +620,17 @@ async function zakasneliPozivi(sada: Date = new Date()) {
     },
     select: { userId: true, osnov: true, createdAt: true },
   });
-  const izlaz: { userId: string; osnov: OsnovSpiska }[] = [];
-  for (const z of redovi) {
-    const upisnik = z.osnov === "POTVRDA" && (await upisaoZrno(z.userId));
-    const otvoren = await prisma.zapisOtvaranjaPoziva.count({
-      where: { pozvaniId: z.userId, otvorenoAt: { gte: z.createdAt } },
-    });
-    if (jePozivZakasnio(z.createdAt, upisnik, otvoren > 0, sada)) izlaz.push({ userId: z.userId, osnov: z.osnov });
-  }
-  return izlaz;
+  // Zove ga `/api/me` na svakih pola minuta, pa se baza pita jednom za sve redove.
+  const [zrno, otvaranja] = await Promise.all([
+    upisniciZrna(redovi.filter((z) => z.osnov === "POTVRDA").map((z) => z.userId)),
+    poslednjaOtvaranja(redovi.map((z) => z.userId)),
+  ]);
+  return redovi
+    .filter((z) => {
+      const poslednje = otvaranja.get(z.userId);
+      return jePozivZakasnio(z.createdAt, zrno.has(z.userId), !!poslednje && poslednje >= z.createdAt, sada);
+    })
+    .map((z) => ({ userId: z.userId, osnov: z.osnov }));
 }
 
 /**

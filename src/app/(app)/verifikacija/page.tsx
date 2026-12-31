@@ -29,8 +29,8 @@ import { izracunajNadzorBroj } from "@/lib/chrome-podaci";
 import Link from "next/link";
 import PokaziKodDugme from "@/components/verifikacija/PokaziKodDugme";
 import { sledecaMogucaOd } from "@/lib/potvrde-dnevno-pravila";
-import { vremenaPotvrdaUProzoru } from "@/lib/protokol/verifikacija-service";
-import { mojZahtev, osnoviZaSpisak, upisaoZrno, uslovRazgovoraRadiPotvrde } from "@/lib/protokol/zahtev-razgovor";
+import { spisakPovezanihZa, spisakRazmenaZa, vremenaPotvrdaUProzoru } from "@/lib/protokol/verifikacija-service";
+import { mojZahtev, osnoviZaSpisak, spisakZaPoziv, upisaoZrno, uslovRazgovoraRadiPotvrde } from "@/lib/protokol/zahtev-razgovor";
 import OznakaStatusa from "@/components/OznakaStatusa";
 import { dohvatiZabelezenePotvrde } from "@/lib/protokol/potvrda-poen";
 import SpisakCekanja from "@/components/SpisakCekanja";
@@ -53,7 +53,7 @@ import Kartica, { klaseKartice } from "@/components/ui/Kartica";
 import NaslovSekcije from "@/components/ui/NaslovSekcije";
 import Stranica from "@/components/ui/Stranica";
 import KrugoviKola, { type Dugme, type KodKruga, type Krug } from "@/components/verifikacija/KrugoviKola";
-import { mojKodPozivnice, stanjePozvanog } from "@/lib/protokol/pozivnica";
+import { mojKodPozivnice, stanjePozvanog, stigliPrekoPozivnice } from "@/lib/protokol/pozivnica";
 import PozivnicaQr from "@/components/pozivnica/PozivnicaQr";
 import StigliPrekoPozivnice from "@/components/pozivnica/StigliPrekoPozivnice";
 import PozivnicaStanjePozvanog from "@/components/pozivnica/PozivnicaStanjePozvanog";
@@ -62,6 +62,14 @@ import PozivnicaStanjePozvanog from "@/components/pozivnica/PozivnicaStanjePozva
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("verifikacija");
   return { title: t("page_naslov") };
+}
+
+/** Spisak koji ne uspe ne ruši stranu: kartica ga tada sama zatraži iz pregledača. */
+function iliNull<T>(p: Promise<T>): Promise<T | null> {
+  return p.catch((e) => {
+    console.error("[verifikacija] spisak nije pročitan uz stranu", e);
+    return null;
+  });
 }
 
 const POLJA_POTVRDJENOSTI = {
@@ -121,7 +129,29 @@ export default async function VerifikacijaPage() {
   // član Kola, čuvar i osnivač POTVRĐUJU. Kočnica je dnevni tempo (čl. 21), a broj
   // verifikacija u poslednja 24 časa ide formi, koja sama pokazuje upozorenje.
   const mozeDaVerifikuje = jeVerifikovan(status);
-  const vremenaPotvrda = mozeDaVerifikuje ? await vremenaPotvrdaUProzoru(userId) : [];
+  // Sve što strana prikazuje čita se ovde, uporedo. 🔴 Spiskovi se ne prepuštaju pregledaču:
+  // tada se kartice pojavljuju tek posle, kad strana već stoji (odluka vlasnika 31.12.2026).
+  const jeNadzornik = mozeNadzor(session.user);
+  const [vremenaPotvrda, zabelezenePotvrde, cekaDate, kodPozivnice, brojZaNadzor, zaPoziv, razmene, povezani, stigli] =
+    await Promise.all([
+      mozeDaVerifikuje ? vremenaPotvrdaUProzoru(userId) : [],
+      // POEN po potvrdi čeka trag stvarnog učešća (dokaz stvarnosti čl. 19). Red stoji i
+      // onome ko je potvrdu dobio i onome ko ju je dao — on čeka TUĐI potez.
+      dohvatiZabelezenePotvrde(userId),
+      prisma.verifikacionaVeza.findMany({
+        where: { verifikatorId: userId, poenStatus: PotvrdaPoenStatus.ZABELEZEN },
+        select: { id: true, verifikovani: { select: { id: true, pseudonim: true } } },
+        orderBy: { vremenskiZig: "desc" },
+      }),
+      mozeDaVerifikuje ? mojKodPozivnice(userId) : null,
+      // Nadzor kao blok na Poznanstvima (141): broj predmeta, isti izvor kao u meniju.
+      jeNadzornik ? izracunajNadzorBroj(userId, session.user) : 0,
+      potvrdjen ? iliNull(spisakZaPoziv(userId)) : null,
+      potvrdjen ? iliNull(spisakRazmenaZa(userId)) : null,
+      potvrdjen ? iliNull(spisakPovezanihZa(userId)) : null,
+      mozeDaVerifikuje ? iliNull(stigliPrekoPozivnice(userId)) : null,
+    ]);
+  const sadaServera = new Date().getTime();
   const sledecaOd = sledecaMogucaOd(vremenaPotvrda);
   // „Moj kod" služi onome ko verifikaciju još može da primi: korisnik (od bilo kog
   // verifikovanog) i gost Kola (samo potvrdu člana Kola). Osnivač nikad.
@@ -157,15 +187,7 @@ export default async function VerifikacijaPage() {
     }))
     .sort((a, b) => Number(b.cekaDoprinos) - Number(a.cekaDoprinos));
 
-  // POEN po potvrdi čeka trag stvarnog učešća (dokaz stvarnosti čl. 19). Red stoji i
-  // onome ko je potvrdu dobio i onome ko ju je dao — on čeka TUĐI potez.
-  const zabelezenePotvrde = await dohvatiZabelezenePotvrde(userId);
   const cekaMoje = zabelezenePotvrde.kaoPotvrdjeni;
-  const cekaDate = await prisma.verifikacionaVeza.findMany({
-    where: { verifikatorId: userId, poenStatus: PotvrdaPoenStatus.ZABELEZEN },
-    select: { id: true, verifikovani: { select: { id: true, pseudonim: true } } },
-    orderBy: { vremenskiZig: "desc" },
-  });
   const cekaDateLjudi = cekaDate.map((v) => ({
     id: v.verifikovani.id,
     pseudonim: v.verifikovani.pseudonim,
@@ -230,11 +252,6 @@ export default async function VerifikacijaPage() {
   // Pozivnica (stavke 444–468): kandidat vidi stanje svoje pozivnice, a ko je u Kolu
   // svoj link i one koji su stigli preko njega.
   const pozivnicaPozvanog = korisnik ? await stanjePozvanog(userId) : null;
-  const kodPozivnice = mozeDaVerifikuje ? await mojKodPozivnice(userId) : null;
-
-  // Nadzor kao blok na Poznanstvima (141): broj predmeta, isti izvor kao u meniju.
-  const jeNadzornik = mozeNadzor(session.user);
-  const brojZaNadzor = jeNadzornik ? await izracunajNadzorBroj(userId, session.user) : 0;
 
   return (
     <Stranica sirina="siroka">
@@ -325,7 +342,7 @@ export default async function VerifikacijaPage() {
 
           {/* Pozivnica (456): ko je stigao preko nje, odmah ispod „Poznajemo se". Poziva se iz
               menija i sa Početne; ovde je samo QR (odluka vlasnika 22.12.2026). */}
-          {mozeDaVerifikuje && <StigliPrekoPozivnice uvodjenje={bezPotvrde} />}
+          {mozeDaVerifikuje && <StigliPrekoPozivnice uvodjenje={bezPotvrde} pocetni={stigli} />}
 
           {/* Status je u zelenom zaglavlju (oznaka u redu brojki), a obavezne rečenice
               gosta Kola (dokaz stvarnosti čl. 6) u polju njegovog kruga — zasebne
@@ -343,9 +360,9 @@ export default async function VerifikacijaPage() {
           {/* Tuđi zahtevi koji čekaju: spisak za poziv (crveni krug kad rok prođe, dokaz
               čl. 8 i 11) i spisak povezanih (dokaz čl. 17). Samo član Kola, čuvar Kola i
               osnivač. Sidra `#zahtevi` i `#povezani` nose same komponente. */}
-          {potvrdjen && <SpisakZaPoziv />}
-          {potvrdjen && <SpisakRazmena />}
-          {potvrdjen && <SpisakPovezanih />}
+          {potvrdjen && <SpisakZaPoziv pocetni={zaPoziv} sadaServera={sadaServera} />}
+          {potvrdjen && <SpisakRazmena pocetni={razmene?.map((p) => ({ id: p.userId, pseudonim: p.pseudonim })) ?? null} />}
+          {potvrdjen && <SpisakPovezanih pocetni={povezani?.map((p) => ({ id: p.userId, pseudonim: p.pseudonim, smer: p.smer })) ?? null} />}
 
           {kodPozivnice && <PozivnicaQr kod={kodPozivnice} />}
 

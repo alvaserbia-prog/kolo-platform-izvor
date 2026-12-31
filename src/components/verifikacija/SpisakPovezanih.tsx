@@ -13,16 +13,16 @@ type Povezan = { id: string; pseudonim: string; smer: "NANIZE" | "NAVISE" };
  * Spisak povezanih — na stranici Potvrde, sidro `#povezani` (Pravilnik o dokazu
  * stvarnosti čl. 17; set 4.8.3).
  *
- * Bez propova. Član Kola vidi one koje je uveo u Kolo dok je bio gost Kola i
+ * `pocetni` stiže sa stranom, da se kartica ne pojavi naknadno. Član Kola vidi one koje je uveo u Kolo dok je bio gost Kola i
  * onoga ko je njega uveo, dok su još gosti Kola. Prazan spisak se ne crta.
  *
  * 🔴 Ništa se ne potvrđuje automatski: svaka osoba se označava posebno, uz izjavu da je
  * potvrđivač lično zna. Svaka označena osoba je posebna potvrda — ulazi u dnevni tempo
  * i u nadzor, bez POEN-a; potvrda uvodioca je uvek u nadzoru (st. 3).
  */
-export default function SpisakPovezanih() {
+export default function SpisakPovezanih({ pocetni }: { pocetni: Povezan[] | null }) {
   const t = useTranslations("verifikacija");
-  const [lista, setLista] = useState<Povezan[] | null>(null);
+  const [lista, setLista] = useState<Povezan[] | null>(pocetni);
   const [znam, setZnam] = useState<Record<string, boolean>>({});
   const [radi, setRadi] = useState<string | null>(null);
   const [poruka, setPoruka] = useState<{ tekst: string; greska: boolean } | null>(null);
@@ -33,7 +33,7 @@ export default function SpisakPovezanih() {
       if (!res.ok) throw new Error();
       setLista((await res.json()).povezani ?? []);
     } catch {
-      setLista([]);
+      setLista((pre) => pre ?? []);
     }
   }, []);
 

@@ -83,3 +83,26 @@ export function donacijaVodiNaSpisak(u: DonacijaZaSpisak): boolean {
     u.iznosRsd >= PRAG_POTVRDE_UPLATOM_RSD
   );
 }
+
+/**
+ * Uvođenje u Kolo bez koda (dokaz stvarnosti čl. 15 st. 4; set 5.5.3; odluka vlasnika
+ * 31.12.2026): zahtev za razgovor ima dejstvo koda prema članu Kola koji je otvorio poziv,
+ * ovoliko sati od otvaranja, ako je korisnik na to pristao pri slanju zahteva.
+ */
+export const UVODJENJE_POSLE_POZIVA_SATI = 24;
+
+/** Otvaranja starija od ovog trenutka više ne daju uvođenje bez koda. */
+export function pocetakRokaUvodjenja(sada: Date = new Date()): Date {
+  return new Date(sada.getTime() - UVODJENJE_POSLE_POZIVA_SATI * 3_600_000);
+}
+
+/** Početak zapisa pristanka koji obuhvata i uvođenje posle razgovora. */
+export const PRISTANAK_SA_UVODJENJEM = "Spisak za poziv i uvođenje u Kolo posle razgovora";
+
+/**
+ * Da li je korisnik pristao da ga član Kola uvede bez koda. Ko je na spisak došao pre
+ * seta 5.5.3 nije pristao, pa za njega važi kod; zahtev radi potvrde ovo nikad ne nosi.
+ */
+export function pristaoNaUvodjenje(z: { osnov: OsnovSpiska; pristanakTekst: string }): boolean {
+  return z.osnov !== "POTVRDA" && z.pristanakTekst.startsWith(PRISTANAK_SA_UVODJENJEM);
+}

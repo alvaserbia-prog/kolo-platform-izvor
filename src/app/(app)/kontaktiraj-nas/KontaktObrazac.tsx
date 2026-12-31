@@ -49,6 +49,7 @@ export default function KontaktObrazac({
   imeUpisano = false,
   naSpiskuOd = null,
   upisnikZrna = false,
+  bezKoda: bezKodaPocetno = false,
   otvoriIzmenu = false,
 }: {
   osnov: string;
@@ -59,6 +60,8 @@ export default function KontaktObrazac({
   naSpiskuOd?: string | null;
   /** Upisnik ZRNA koji traži potvrdu — kraći rok (čl. 11 st. 2). */
   upisnikZrna?: boolean;
+  /** Već je pristao na uvođenje posle razgovora, pa mu kod za poziv ne treba (čl. 15 st. 4). */
+  bezKoda?: boolean;
   /** `?izmena=1` sa Potvrda: obrazac otvoren odmah. */
   otvoriIzmenu?: boolean;
 }) {
@@ -70,6 +73,7 @@ export default function KontaktObrazac({
   // tekst se pri izmeni zamenjuje izborom.
   const [kada, setKada] = useState<Dostupnost>(() => procitajDostupnost(pocetno.dostupnost) ?? UVEK_DOSTUPAN);
   const [pristanak, setPristanak] = useState(false);
+  const [bezKoda, setBezKoda] = useState(bezKodaPocetno);
   const [poslat, setPoslat] = useState(poslatPocetno);
   const [od, setOd] = useState<string | null>(naSpiskuOd);
   const [prikaziFormu, setPrikaziFormu] = useState(!poslatPocetno || otvoriIzmenu);
@@ -118,6 +122,7 @@ export default function KontaktObrazac({
     setPoslat(true);
     if (!bioNaSpisku) setOd(new Date().toISOString());
     setPristanak(false);
+    setBezKoda(!radiPotvrde);
     setPrikaziFormu(false);
     setPoruka(bioNaSpisku ? t("izmenjen") : radiPotvrde ? t("poslat_potvrda") : t("poslat"));
     router.refresh();
@@ -169,10 +174,14 @@ export default function KontaktObrazac({
             <div className="min-w-0 space-y-1">
               {od && <StanjeNaSpisku od={od} radiPotvrde={radiPotvrde} upisnikZrna={upisnikZrna} />}
               {poruka && <p className="text-sm text-kolo-muted">{poruka}</p>}
-              {/* Član Kola uvodi (čuvar potvrđuje) unosom koda koji mu korisnik izdiktira
-                  (`izvrsiVerifikaciju`) — novi korisnik to nigde nije saznavao. */}
-              <p className="text-sm text-kolo-text">{radiPotvrde ? t("kod_potvrda") : t("kod")}</p>
-              <PokaziKodDugme tekst={t("kod_dugme")} zaClanaBezPotvrde={radiPotvrde} className="mt-1" />
+              {/* Kod treba za potvrdu gosta Kola i onome ko je na spisak došao pre pristanka
+                  na uvođenje posle razgovora (dokaz stvarnosti čl. 15 st. 4). */}
+              {!bezKoda && (
+                <>
+                  <p className="text-sm text-kolo-text">{radiPotvrde ? t("kod_potvrda") : t("kod")}</p>
+                  <PokaziKodDugme tekst={t("kod_dugme")} zaClanaBezPotvrde={radiPotvrde} className="mt-1" />
+                </>
+              )}
             </div>
           </div>
           {!prikaziFormu && (

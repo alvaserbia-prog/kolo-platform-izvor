@@ -103,7 +103,7 @@ A legjobb, ha személyesen találkoztok. Így kisebb a kockázat, és ismeretsé
       {
         id: 7,
         pitanje: `Hogyan lépek be a Kolóba, és mit nyerek vele?`,
-        odgovor: `A Kolóba valaki vezet be, aki már benne van. Ha egy Kolo-tag erősít meg, aki személyesen ismer, Kolo-tag leszel. Ha egy Kolo-tag telefonbeszélgetés után, vagy egy téged ismerő Kolo-vendég vezet be, Kolo-vendég leszel. Mindkét esetben megmutatod vagy lediktálod a kódodat. Dokumentumokat nem kérünk.
+        odgovor: `A Kolóba valaki vezet be, aki már benne van. Ha egy Kolo-tag erősít meg, aki személyesen ismer, Kolo-tag leszel. Ha egy Kolo-tag telefonbeszélgetés után, vagy egy téged ismerő Kolo-vendég vezet be, Kolo-vendég leszel. Annak, aki személyesen ismer, megmutatod vagy lediktálod a kódodat, telefonbeszélgetés után pedig nincs szükség kódra. Dokumentumokat nem kérünk.
 
 Mit tehetsz már a belépés előtt: hirdetéseket adsz fel, amennyit akarsz, válaszolsz azoknak, akik megkeresnek, POEN-t írsz át és kapsz, utalványokat veszel fel, és magad is írhatsz a hirdetőknek, naponta legfeljebb három új beszélgetést kezdve. Amíg nem vagy a Kolóban, a hirdetéseden jelölés mutatja, hogy még nem vagy az ismeretségi láncban.
 

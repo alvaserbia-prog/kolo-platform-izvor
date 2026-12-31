@@ -17,6 +17,8 @@ export type MojZahtevNaSpisku = {
   createdAt?: string;
   /** Upisnik ZRNA koji traži potvrdu — kraći rok (dokaz stvarnosti čl. 11 st. 2). */
   upisnikZrna?: boolean;
+  /** Pristao je na uvođenje posle razgovora, pa se rečenica o kodu ne prikazuje. */
+  bezKoda?: boolean;
 } | null;
 
 /**
@@ -186,7 +188,7 @@ export default function ZelimDaMeNekoNazove({
       )}
       {/* Sklopljeno „Šta treba da znaš" je ukinuto (odluka vlasnika 29.11.2026): ponavljalo
           je obrazac i pristanak. Ostaje samo ono što treba kad telefon zazvoni: kod. */}
-      {moj && <p className="text-sm text-kolo-text">{radiPotvrde ? t("nazove_kod_potvrda") : t("nazove_kod")}</p>}
+      {moj && !moj.bezKoda && <p className="text-sm text-kolo-text">{radiPotvrde ? t("nazove_kod_potvrda") : t("nazove_kod")}</p>}
       {poruka && <Obavestenje vrsta="uspeh">{poruka}</Obavestenje>}
       {greska && <Obavestenje vrsta="greska">{greska}</Obavestenje>}
     </Kartica>

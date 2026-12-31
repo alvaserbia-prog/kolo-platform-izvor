@@ -92,7 +92,7 @@ It is best to meet in person. That way the risk is smaller, and an acquaintance 
       {
         id: 7,
         pitanje: `How do I join the Kolo and what do I get from it?`,
-        odgovor: `Someone who is already in the Kolo brings you in. If a Kolo member who knows you personally confirms you, you become a Kolo member. If a Kolo member brings you in after a phone conversation, or a Kolo guest who knows you brings you in, you become a Kolo guest. In both cases you show or read out your code. No documents are required.
+        odgovor: `Someone who is already in the Kolo brings you in. If a Kolo member who knows you personally confirms you, you become a Kolo member. If a Kolo member brings you in after a phone conversation, or a Kolo guest who knows you brings you in, you become a Kolo guest. You show or read out your code to someone who knows you personally; after a phone conversation no code is needed. No documents are required.
 
 What you can do even before joining: you post as many listings as you like, reply to those who contact you, re-register and receive POEN, take vouchers and write to advertisers yourself, up to three new conversations a day. While you are not in the Kolo, your listing carries a label saying you are not yet in the chain of acquaintances.
 

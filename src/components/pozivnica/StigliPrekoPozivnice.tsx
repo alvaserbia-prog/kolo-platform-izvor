@@ -16,18 +16,18 @@ type Uspeh = { pseudonim: string; vrsta: string | null; upozorenje: number | nul
 /**
  * „Stigli preko tvoje pozivnice" na strani Poznanstva (stavka 456, sidro
  * `#pozivnica-stigli`). Prikazuje se samo kad ima nekoga: oni koji su otvorili nalog
- * preko pozivnice i rekli „Poznajemo se".
+ * preko pozivnice i rekli „Poznajemo se". `pocetni` stiže sa stranom, da se kartica ne pojavi naknadno.
  *
  * 🔴 Ništa automatski: upis traži izjavu uz kućicu (isti tekst kao uz kod) i ide kroz
  * isti servis verifikacije — vrsta po statusu, dnevni tempo, nadzor, POEN po čl. 19.
  * Kod se ne unosi i način se ne bira (uvek lično).
  */
-export default function StigliPrekoPozivnice({ uvodjenje }: { uvodjenje: boolean }) {
+export default function StigliPrekoPozivnice({ uvodjenje, pocetni }: { uvodjenje: boolean; pocetni: Red[] | null }) {
   const t = useTranslations("pozivnica");
   const tv = useTranslations("verifikacija");
   const tc = useTranslations("common");
   const router = useRouter();
-  const [lista, setLista] = useState<Red[] | null>(null);
+  const [lista, setLista] = useState<Red[] | null>(pocetni);
   const [znam, setZnam] = useState<Record<string, boolean>>({});
   const [radi, setRadi] = useState<string | null>(null);
   const [greska, setGreska] = useState<string | null>(null);
@@ -42,7 +42,7 @@ export default function StigliPrekoPozivnice({ uvodjenje }: { uvodjenje: boolean
       if (!res.ok) throw new Error();
       setLista((await res.json()).stigli ?? []);
     } catch {
-      setLista([]);
+      setLista((pre) => pre ?? []);
     }
   }, []);
 

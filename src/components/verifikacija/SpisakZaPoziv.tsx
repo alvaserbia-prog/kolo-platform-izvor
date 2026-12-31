@@ -2,7 +2,10 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
+import { useRouter } from "next/navigation";
 import Link from "next/link";
+import { dogadjaj } from "@/lib/analitika";
+import { MAKS_POTVRDA } from "@/lib/potvrde-dnevno-pravila";
 import { DANI, TERMINI, odgovaraSada, procitajDostupnost, spojeniTermini } from "@/lib/dostupnost-pravila";
 import { profilHref } from "@/lib/profil-link";
 import { vezeInostranogPoziva } from "@/lib/telefon-pravila";
@@ -14,7 +17,7 @@ import Kartica from "@/components/ui/Kartica";
 import NaslovSekcije from "@/components/ui/NaslovSekcije";
 import { useDijalog } from "@/components/ui/Dijalog";
 
-type Red = {
+export type RedSpiska = {
   id: string;
   osnov: string;
   mesto: string | null;
@@ -25,6 +28,10 @@ type Red = {
   zakljucan: boolean;
   otvorenMeni: boolean;
   otvorenDo: string | null;
+  /** Pristao je da ga uvede onaj ko ga pozove, pa kod ne treba (čl. 15 st. 4). */
+  bezKoda?: boolean;
+  /** Baš ja sam otvorio poziv u poslednja 24 sata, pa smem da ga uvedem. */
+  mozeUvodjenje?: boolean;
   /** Upisnik ZRNA koji traži potvrdu — prvi na spisku (čl. 8 st. 4; set 4.8.3). */
   prioritet?: boolean;
   /** Do kada Fondacija obezbeđuje poziv upisniku ZRNA. */
@@ -45,7 +52,8 @@ type Otvoreno = {
 
 /**
  * „Žele da ih neko nazove" — spisak za poziv za člana Kola (dokaz stvarnosti čl.
- * 8–12; set 4.8.3). Bez propova; server odbija svakog ko nije član
+ * 8–12; set 4.8.3). `pocetni` stiže sa stranom, da spisak stoji odmah; posle se osvežava
+ * u pozadini, a bez njega (greška na serveru) traži se iz pregledača. Server odbija svakog ko nije član
  * Kola, pa se tada ne prikazuje ništa (gost Kola spisak ne vidi). Spisak stoji ceo, bez
  * dugmeta za ostatak; „Mogu sada" je samo filter (odluka vlasnika 27.12.2026, menja onu od 05.12.2026). Zahteve
  * radi potvrde (čl. 10 st. 1, 16) server šalje samo čuvarima Kola; upisnik ZRNA je prvi.
@@ -54,24 +62,41 @@ type Otvoreno = {
  * samo u stanju ove komponente dok je poziv otvoren. Sidro `#zahtevi` ostaje zbog
  * starih linkova iz obaveštenja.
  *
+ * „Razgovarali smo, uvedi u Kolo" (odluka vlasnika 31.12.2026) pojavi se kad se pritisne
+ * „Pozovi", Viber ili WhatsApp, a ostaje 24 sata od otvaranja — i kad se ime i broj
+ * sakriju, jer nekim telefonima internet ne radi tokom poziva. Ko je na spisak došao pre
+ * tog pristanka uvodi se kodom.
+ *
  * Kad je rok poziva prošao, onaj ko je poziv otvorio može korisnika da skine sa
  * spiska (dokaz stvarnosti čl. 12 st. 5); korisnik dobija obaveštenje i može ponovo.
  */
-export default function SpisakZaPoziv() {
+export default function SpisakZaPoziv({ pocetni, sadaServera }: { pocetni: RedSpiska[] | null; sadaServera: number }) {
   const t = useTranslations("spisak");
   const locale = useLocale();
-  const [redovi, setRedovi] = useState<Red[] | null>(null);
+  const [redovi, setRedovi] = useState<RedSpiska[] | null>(pocetni);
   const [otvoreno, setOtvoreno] = useState<Record<string, Otvoreno>>({});
   const [greska, setGreska] = useState<string | null>(null);
   const [radi, setRadi] = useState<string | null>(null);
-  const [sada, setSada] = useState(() => Date.now());
+  const [sada, setSada] = useState(sadaServera);
   const [samoSada, setSamoSada] = useState(false);
   const { dijalog, potvrdi } = useDijalog();
+  const router = useRouter();
+  const tv = useTranslations("verifikacija");
+  const tc = useTranslations("common");
+  /** Pritisnuto „Pozovi" u ovoj poseti — samo za prikaz dugmeta, ne beleži se. */
+  const [pozvano, setPozvano] = useState<Record<string, boolean>>({});
+  /** Kartica na kojoj je otvorena izjava o razgovoru. */
+  const [izjavaZa, setIzjavaZa] = useState<string | null>(null);
+  const [razgovarao, setRazgovarao] = useState(false);
+  const [uveden, setUveden] = useState<{ pseudonim: string; upozorenje: number | null } | null>(null);
 
   const ucitaj = useCallback(async () => {
-    const r = await fetch("/api/zahtev-razgovor", { cache: "no-store" });
+    const r = await fetch("/api/zahtev-razgovor", { cache: "no-store" }).catch(() => null);
+    // Bez interneta (npr. dok traje poziv) spisak ostaje na ekranu kakav je bio.
+    if (!r) return;
     if (!r.ok) {
-      setRedovi(null);
+      // Prolazna greška ne sklanja spisak sa ekrana; ko više ne sme da ga vidi, ne vidi ga.
+      if (r.status === 401 || r.status === 403) setRedovi(null);
       return;
     }
     const d = await r.json();
@@ -79,7 +104,7 @@ export default function SpisakZaPoziv() {
       setRedovi(null);
       return;
     }
-    const lista: Red[] = d.zahtevi ?? [];
+    const lista: RedSpiska[] = d.zahtevi ?? [];
     setRedovi(lista);
     setSada(Date.now());
     // Ime i broj se čuvaju samo za pozive koji su posmatraču i dalje otvoreni.
@@ -121,8 +146,12 @@ export default function SpisakZaPoziv() {
     const r = await fetch(`/api/zahtev-razgovor/${id}/broj`, {
       method: "POST",
       cache: "no-store",
-    });
+    }).catch(() => null);
     setRadi(null);
+    if (!r) {
+      setGreska(tv("greska_mreza"));
+      return;
+    }
     if (!r.ok) {
       setGreska((await r.json().catch(() => ({}))).error ?? null);
       await ucitaj();
@@ -136,8 +165,13 @@ export default function SpisakZaPoziv() {
 
   async function zatvori(id: string) {
     setRadi(id);
-    await fetch(`/api/zahtev-razgovor/${id}/broj`, { method: "DELETE" });
+    setGreska(null);
+    const r = await fetch(`/api/zahtev-razgovor/${id}/broj`, { method: "DELETE" }).catch(() => null);
     setRadi(null);
+    if (!r) {
+      setGreska(tv("greska_mreza"));
+      return;
+    }
     setOtvoreno((pre) => {
       const ostaje = { ...pre };
       delete ostaje[id];
@@ -150,10 +184,42 @@ export default function SpisakZaPoziv() {
     if (!(await potvrdi({ poruka: t("skini_potvrda", { pseudonim }), dugme: t("skini") }))) return;
     setRadi(id);
     setGreska(null);
-    const r = await fetch(`/api/zahtev-razgovor/${id}/skini`, { method: "POST" });
+    const r = await fetch(`/api/zahtev-razgovor/${id}/skini`, { method: "POST" }).catch(() => null);
     setRadi(null);
-    if (!r.ok) setGreska((await r.json().catch(() => ({}))).error ?? null);
+    if (!r) setGreska(tv("greska_mreza"));
+    else if (!r.ok) setGreska((await r.json().catch(() => ({}))).error ?? null);
     await ucitaj();
+  }
+
+  async function uvedi(z: RedSpiska) {
+    setRadi(z.id);
+    setGreska(null);
+    setUveden(null);
+    const r = await fetch(`/api/zahtev-razgovor/${z.id}/uvedi`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ potvrdaRazgovora: razgovarao }),
+    }).catch(() => null);
+    setRadi(null);
+    if (!r) {
+      setGreska(tv("greska_mreza"));
+      return;
+    }
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok) {
+      setGreska(d.error ?? tv("greska_opsta"));
+      await ucitaj();
+      return;
+    }
+    dogadjaj("potvrda_data");
+    setIzjavaZa(null);
+    setRazgovarao(false);
+    setUveden({
+      pseudonim: d.verifikovaniPseudonim ?? z.clan.pseudonim,
+      upozorenje: typeof d.upozorenjeDnevno === "number" ? d.upozorenjeDnevno : null,
+    });
+    await ucitaj();
+    router.refresh();
   }
 
   if (redovi === null) return null;
@@ -189,6 +255,14 @@ export default function SpisakZaPoziv() {
       {dijalog}
       <NaslovSekcije opis={redovi.length > 0 ? t("opis_clan_kola") : undefined}>{t("naslov")}</NaslovSekcije>
       {greska && <Obavestenje vrsta="greska">{greska}</Obavestenje>}
+      {uveden && (
+        <Obavestenje vrsta="uspeh">
+          <span className="font-semibold">@{uveden.pseudonim}</span> {tv("vn_uspeh_opis_uvodjenje")}
+          {uveden.upozorenje !== null && (
+            <span className="mt-2 block">{tv("vn_upozorenje_posle", { redni: uveden.upozorenje, maks: MAKS_POTVRDA })}</span>
+          )}
+        </Obavestenje>
+      )}
       {redovi.length === 0 ? (
         <p className="text-sm text-kolo-muted">{t("prazan")}</p>
       ) : (
@@ -209,6 +283,9 @@ export default function SpisakZaPoziv() {
           {g.redovi.map((z) => {
             const o = otvoreno[z.id];
             const inostrani = o ? vezeInostranogPoziva(o.telefon, z.mesto) : null;
+            // Dok su ime i broj na ekranu, dugme čeka „Pozovi"; kad se sakriju, ostaje onome ko ih je otvorio.
+            const uvodjenje = !!z.mozeUvodjenje && (!o || !!pozvano[z.id]);
+            const zovem = () => setPozvano((pre) => ({ ...pre, [z.id]: true }));
             const kada = kadaOdgovara(z.dostupnost);
             const kasniDana = z.rokPozivaDo ? Math.max(1, Math.floor((sada - new Date(z.rokPozivaDo).getTime()) / 86_400_000)) : 0;
             return (
@@ -244,13 +321,13 @@ export default function SpisakZaPoziv() {
                       <p className="text-xl font-semibold tabular-nums text-kolo-text select-all">{o.telefon}</p>
                     </div>
                     <div className="flex flex-wrap gap-2">
-                      <a href={`tel:${o.telefon.replace(/[^0-9+]/g, "")}`} className={`${klaseDugmeta({ velicina: "lg" })} flex-1`}>
+                      <a href={`tel:${o.telefon.replace(/[^0-9+]/g, "")}`} onClick={zovem} className={`${klaseDugmeta({ velicina: "lg" })} flex-1`}>
                         {t("pozovi")}
                       </a>
                       {inostrani && (
                         <>
-                          <a href={inostrani.viber} className={`${klaseDugmeta({ velicina: "lg" })} flex-1`}>Viber</a>
-                          <a href={inostrani.whatsapp} target="_blank" rel="noopener noreferrer" className={`${klaseDugmeta({ velicina: "lg" })} flex-1`}>WhatsApp</a>
+                          <a href={inostrani.viber} onClick={zovem} className={`${klaseDugmeta({ velicina: "lg" })} flex-1`}>Viber</a>
+                          <a href={inostrani.whatsapp} onClick={zovem} target="_blank" rel="noopener noreferrer" className={`${klaseDugmeta({ velicina: "lg" })} flex-1`}>WhatsApp</a>
                         </>
                       )}
                     </div>
@@ -268,9 +345,11 @@ export default function SpisakZaPoziv() {
                         <span className="block text-xs">{t("oznaka_objasnjenje")}</span>
                       </Obavestenje>
                     )}
-                    <p className="text-sm text-kolo-text">
-                      {z.osnov === "POTVRDA" ? t("posle_razgovora_potvrda") : t("posle_razgovora")}
-                    </p>
+                    {!z.bezKoda && (
+                      <p className="text-sm text-kolo-text">
+                        {z.osnov === "POTVRDA" ? t("posle_razgovora_potvrda") : t("posle_razgovora")}
+                      </p>
+                    )}
                     {z.osnov !== "POTVRDA" && <p className="text-xs text-kolo-muted">{t("sumnja")}</p>}
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <span className="text-xs text-kolo-muted tabular-nums">
@@ -300,6 +379,26 @@ export default function SpisakZaPoziv() {
                   <Dugme punaSirina onClick={() => otvori(z.id)} disabled={radi === z.id}>
                     {z.otvorenMeni ? t("prikazi_ponovo") : t("otvori")}
                   </Dugme>
+                )}
+                {uvodjenje && izjavaZa !== z.id && (
+                  <div className="space-y-1">
+                    <Dugme punaSirina velicina="lg" onClick={() => { setIzjavaZa(z.id); setRazgovarao(false); }} disabled={radi === z.id}>
+                      {t("razgovarali_dugme")}
+                    </Dugme>
+                    <p className="text-xs text-kolo-muted">{t("razgovarali_napomena")}</p>
+                  </div>
+                )}
+                {uvodjenje && izjavaZa === z.id && (
+                  <div className="space-y-3 rounded-kontrola border border-kolo-border p-4">
+                    <label className="flex items-start gap-2 text-sm text-kolo-text">
+                      <input type="checkbox" className="mt-0.5" checked={razgovarao} onChange={(e) => setRazgovarao(e.target.checked)} />
+                      <span>{t("razgovarali_izjava")}</span>
+                    </label>
+                    <div className="flex flex-wrap gap-2">
+                      <Dugme onClick={() => uvedi(z)} disabled={!razgovarao || radi === z.id}>{tv("vn_dugme_uvedi")}</Dugme>
+                      <Dugme varijanta="sekundarno" onClick={() => setIzjavaZa(null)} disabled={radi === z.id}>{tc("otkazi")}</Dugme>
+                    </div>
+                  </div>
                 )}
               </li>
             );

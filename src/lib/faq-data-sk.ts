@@ -92,7 +92,7 @@ Najlepšie je stretnúť sa osobne. Riziko je tak menšie a vznikne aj známosť
       {
         id: 7,
         pitanje: `Ako vstúpim do Kola a čo tým získam?`,
-        odgovor: `Do Kola ťa uvedie niekto, kto už v ňom je. Ak ťa potvrdí člen Kola, ktorý ťa osobne pozná, staneš sa členom Kola. Ak ťa uvedie člen Kola po telefonickom rozhovore alebo hosť Kola, ktorý ťa pozná, staneš sa hosťom Kola. V oboch prípadoch ukážeš alebo nadiktuješ svoj kód. Doklady sa nevyžadujú.
+        odgovor: `Do Kola ťa uvedie niekto, kto už v ňom je. Ak ťa potvrdí člen Kola, ktorý ťa osobne pozná, staneš sa členom Kola. Ak ťa uvedie člen Kola po telefonickom rozhovore alebo hosť Kola, ktorý ťa pozná, staneš sa hosťom Kola. Tomu, kto ťa osobne pozná, ukážeš alebo nadiktuješ svoj kód, po telefonickom rozhovore kód netreba. Doklady sa nevyžadujú.
 
 Čo môžeš aj pred vstupom: zverejňovať inzeráty, koľko chceš, odpovedať tým, ktorí sa ti ozvú, prepisovať a prijímať POENY, brať poukážky a sám písať inzerentom, najviac tri nové rozhovory denne. Kým nie si v Kole, tvoj inzerát nesie označenie, že ešte nie si v reťazi známostí.
 

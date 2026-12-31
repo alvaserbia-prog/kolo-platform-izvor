@@ -49,6 +49,8 @@ import {
   ukloniSaSpiskaPoVerifikaciji,
   uslovRazgovoraRadiPotvrde,
   porukaUslovaRazgovora,
+  zahtevZaUvodjenje,
+  ZahtevGreska,
 } from "@/lib/protokol/zahtev-razgovor";
 import { spisakPovezanih, type Povezan } from "@/lib/potvrda-clana-pravila";
 import { MIN_POEN_RAZMENE, USLOV_RAZMENE } from "@/lib/razmena-brojac-pravila";
@@ -814,6 +816,51 @@ export function obavestiVerifikovanog(rez: IzvrsiVerifikacijuRezultat): void {
     link: "/verifikacija",
     emailDugme: "Otvori Potvrde",
   }).catch(() => {});
+}
+
+/**
+ * Uvođenje u Kolo posle razgovora telefonom, bez koda (dokaz stvarnosti čl. 12 st. 2 i 15
+ * st. 4; set 5.5.3; odluka vlasnika 31.12.2026). Pristanak dat uz zahtev za razgovor ima
+ * dejstvo koda prema članu Kola koji je otvorio poziv (`zahtevZaUvodjenje`).
+ *
+ * 🔴 Isto jezgro kao posle unetog koda: pošto je poziv otvorio, vrsta je uvek uvođenje
+ * (`poPozivu`), uz dnevni tempo, nadzor, lanac bez kruga i POEN po čl. 19 van transakcije.
+ * 🔴 Traži izjavu člana Kola da je razgovarao; platforma razgovor ne može da utvrdi.
+ */
+export async function izvrsiUvodjenjePoslePoziva(input: {
+  verifikatorId: string;
+  zahtevId: string;
+  potvrdaRazgovora: boolean;
+}): Promise<IzvrsiVerifikacijuRezultat> {
+  const { verifikatorId, zahtevId } = input;
+  if (!input.potvrdaRazgovora) {
+    throw new VerifikacijaGreska("Označi da si razgovarao sa ovom osobom.", 400);
+  }
+  let fazaJedan: FazaJedan;
+  try {
+    fazaJedan = await prisma.$transaction(async (tx) => {
+      const ja = await tx.user.findUnique({ where: { id: verifikatorId }, select: IZBOR_UCESNIKA });
+      // Sa spiska uvodi samo član Kola (čl. 12 st. 2) — i ako je u međuvremenu izgubio potvrdu.
+      if (!ja || !jePotvrdjen(statusUcesnika(ja))) {
+        throw new VerifikacijaGreska("Spisak za poziv vide samo članovi Kola.", 403);
+      }
+      const { userId } = await zahtevZaUvodjenje(verifikatorId, zahtevId, tx);
+      const meta = await tx.user.findUnique({ where: { id: userId }, select: IZBOR_UCESNIKA });
+      if (!meta || statusUcesnika(meta) !== "KORISNIK") {
+        throw new VerifikacijaGreska("Ova osoba više nije na spisku.", 409);
+      }
+      return izvrsiJezgroVerifikacije(tx, verifikatorId, userId, null, { nacin: "TELEFONOM" });
+    }, { isolationLevel: Prisma.TransactionIsolationLevel.Serializable });
+  } catch (e) {
+    if (e instanceof ZahtevGreska) throw new VerifikacijaGreska(e.message, e.status);
+    if (e instanceof VerifikacijaGreska && e.zaustavljeno) {
+      await javiZaustavljanje(verifikatorId);
+    }
+    mapTransakcijaGreska(e);
+  }
+  const rez = await dovrsiVerifikaciju(fazaJedan);
+  obavestiVerifikovanog(rez);
+  return rez;
 }
 
 /**

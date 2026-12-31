@@ -92,7 +92,7 @@ Am besten trefft ihr euch persönlich. So ist das Risiko kleiner, und es entsteh
       {
         id: 7,
         pitanje: `Wie komme ich ins Kolo, und was habe ich davon?`,
-        odgovor: `Ins Kolo bringt dich jemand, der schon darin ist. Wenn dich ein Kolo-Mitglied bestätigt, das dich persönlich kennt, wirst du Kolo-Mitglied. Wenn dich ein Kolo-Mitglied nach einem Telefongespräch oder ein Kolo-Gast, der dich kennt, ins Kolo bringt, wirst du Kolo-Gast. In beiden Fällen zeigst oder diktierst du deinen Code. Dokumente werden nicht verlangt.
+        odgovor: `Ins Kolo bringt dich jemand, der schon darin ist. Wenn dich ein Kolo-Mitglied bestätigt, das dich persönlich kennt, wirst du Kolo-Mitglied. Wenn dich ein Kolo-Mitglied nach einem Telefongespräch oder ein Kolo-Gast, der dich kennt, ins Kolo bringt, wirst du Kolo-Gast. Wer dich persönlich kennt, dem zeigst oder diktierst du deinen Code; nach einem Telefongespräch ist kein Code nötig. Dokumente werden nicht verlangt.
 
 Was du schon vorher kannst: Anzeigen aufgeben, so viele du willst, allen antworten, die sich bei dir melden, POEN umschreiben und bekommen, Gutscheine nehmen und selbst Inserenten schreiben, bis zu drei neue Gespräche am Tag. Solange du nicht im Kolo bist, steht an deiner Anzeige, dass du noch nicht in der Bekanntschaftskette bist.
 

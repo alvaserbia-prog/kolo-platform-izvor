@@ -118,6 +118,7 @@ export default async function KontaktirajNasPage({
         poslat={!!moj}
         naSpiskuOd={moj?.createdAt ?? null}
         upisnikZrna={upisnikZrna}
+        bezKoda={moj?.bezKoda ?? false}
         otvoriIzmenu={izmena}
       />
     </Stranica>
