@@ -1034,7 +1034,7 @@ const OglasKartica = memo(function OglasKartica({
               disabled={kontaktLoading}
               className="shrink-0 min-h-10 rounded-kontrola bg-kolo-green-700 px-4 text-sm font-semibold text-white transition-colors hover:bg-kolo-green-800 disabled:opacity-60"
             >
-              {kontaktLoading ? "..." : oglas.tip === "POTRAZNJA" ? t("javi_se") : t("kontaktiraj")}
+              {kontaktLoading ? "..." : oglas.tip === "POTRAZNJA" ? t("javi_se") : t("kontakt_posalji")}
             </button>
           ) : (
             /* Neverifikovanom se više ne nudi verifikacija kao prvi korak: gost

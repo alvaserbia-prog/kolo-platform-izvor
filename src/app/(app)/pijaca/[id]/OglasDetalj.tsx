@@ -462,25 +462,27 @@ export default function OglasDetalj({
             </Obavestenje>
           )}
 
-          {/* Ko, odakle i kada, bez natpisa ispred podataka (odluka vlasnika 30.12.2026):
-              natpisi ostaju samo za čitač ekrana. Telefon je dugme sa brojem, desno, a na
-              uskom ekranu ispod. */}
-          <div className="flex flex-wrap items-center gap-3 rounded-kontrola bg-kolo-bg px-4 py-3">
-            <div className="min-w-0 flex-1 basis-48 space-y-0.5">
-              <p className="flex flex-wrap items-center gap-x-2 gap-y-1">
-                <span className="sr-only">{jePotraznja ? t("narucilac") : t("prodavac")}: </span>
-                <Link
-                  href={profilHref({ id: oglas.sellerId, pseudonim: oglas.sellerPseudonim })}
-                  className="min-w-0 break-words text-base font-semibold text-kolo-green-700 hover:underline"
-                >
-                  <Pseudonim>{oglas.sellerPseudonim}</Pseudonim>
-                </Link>
+          {/* Levo ko i odakle, desno (poravnato uz ivicu) oznaka i datum objave; natpis stoji
+              samo uz datum, ostali su za čitač ekrana (odluke vlasnika 30. i 31.12.2026).
+              Telefon je dugme sa brojem, ispod. */}
+          <div className="space-y-3 rounded-kontrola bg-kolo-bg px-4 py-3">
+            <div className="space-y-1">
+              <div className="flex items-center justify-between gap-3">
+                <p className="min-w-0 break-words">
+                  <span className="sr-only">{jePotraznja ? t("narucilac") : t("prodavac")}: </span>
+                  <Link
+                    href={profilHref({ id: oglas.sellerId, pseudonim: oglas.sellerPseudonim })}
+                    className="text-base font-semibold text-kolo-green-700 hover:underline"
+                  >
+                    <Pseudonim>{oglas.sellerPseudonim}</Pseudonim>
+                  </Link>
+                </p>
                 {!oglas.sellerVerified && !oglas.isMine && oznakaNijeUKolu}
-              </p>
-              <p className="text-sm text-kolo-muted">
+              </div>
+              <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 text-sm text-kolo-muted">
                 {/* Naselje vodi na Pijacu suženu na to mesto (isti `?mesto=` koji čita filter lokacije). */}
                 {oglas.location && (
-                  <>
+                  <p className="min-w-0">
                     <span className="sr-only">{t("lokacija")}: </span>
                     {mestaOglasa(oglas).map((m, i) => (
                       <span key={m}>
@@ -490,21 +492,21 @@ export default function OglasDetalj({
                         </Link>
                       </span>
                     ))}
-                    {" · "}
-                  </>
+                  </p>
                 )}
-                <span className="sr-only">{t("objavljeno")}: </span>
-                <span className="whitespace-nowrap">{new Date(oglas.createdAt).toLocaleDateString(intlTag(locale))}</span>
-                {/* Brojač vidi samo oglašivač — povratna informacija njemu, a ne
-                    javna objava koliko je Pijaca (ne)posećena. */}
-                {oglas.isMine && <span className="whitespace-nowrap">{` · ${t("pregleda")}: ${oglas.pregledi}`}</span>}
-              </p>
+                <p className="ml-auto whitespace-nowrap text-right">
+                  {t("objavljeno")} {new Date(oglas.createdAt).toLocaleDateString(intlTag(locale))}
+                </p>
+              </div>
+              {/* Brojač vidi samo oglašivač — povratna informacija njemu, a ne
+                  javna objava koliko je Pijaca (ne)posećena. */}
+              {oglas.isMine && <p className="text-right text-sm text-kolo-muted">{t("pregleda")}: {oglas.pregledi}</p>}
             </div>
             {oglas.phone && isVerified && (
               <a
                 href={`tel:${oglas.phone}`}
                 aria-label={`${t("kontakt_telefon")}: ${oglas.phone}`}
-                className={klaseDugmeta({ varijanta: "sekundarno" }) + " grow sm:grow-0"}
+                className={klaseDugmeta({ varijanta: "sekundarno", punaSirina: true })}
               >
                 <svg aria-hidden="true" viewBox="0 0 24 24" className="size-4 shrink-0 fill-current">
                   <path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25c1.1.37 2.3.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z" />
