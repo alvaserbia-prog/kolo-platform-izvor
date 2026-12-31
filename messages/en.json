@@ -646,6 +646,8 @@
     "vn_nema_prava": "You cannot confirm or introduce others yet: no one has introduced you into the Kolo or confirmed you yet.",
     "vn_upozorenje_dnevno": "In the last 24 hours you have confirmed {redni, plural, =3 {2 people. You can confirm 3 more.} =4 {3 people. You can confirm 2 more.} =5 {4 people. You can confirm 1 more.} other {several people. You can confirm {maks} at most.}}",
     "vn_upozorenje_posle": "In the last 24 hours you have confirmed {redni} people, and the maximum is {maks}. Each confirmation stops counting after 24 hours.",
+    "vn_upozorenje_dnevno_uvodjenje": "In the last 24 hours you have introduced {redni, plural, =3 {2 people into the Kolo. You can introduce 3 more.} =4 {3 people into the Kolo. You can introduce 2 more.} =5 {4 people into the Kolo. You can introduce 1 more.} other {several people into the Kolo. You can introduce {maks} at most.}}",
+    "vn_upozorenje_posle_uvodjenje": "In the last 24 hours you have introduced {redni} people into the Kolo, and the maximum is {maks}.",
     "vn_zaustavljeno_n": "In the last 24 hours you have given {broj, plural, one {# confirmation} other {# confirmations}}, which is the maximum. You can give the next one after {vreme}. Everything else works as usual.",
     "vn_potvrdi_obavezno": "Tick that you know the person personally.",
     "vn_uspeh_naslov": "Recorded",

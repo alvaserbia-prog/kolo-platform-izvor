@@ -646,6 +646,8 @@
     "vn_nema_prava": "Du kannst andere noch nicht bestätigen oder ins Kolo bringen: Dich selbst hat noch niemand ins Kolo gebracht oder bestätigt.",
     "vn_upozorenje_dnevno": "In den letzten 24 Stunden hast du {redni, plural, =3 {2 Menschen bestätigt. Du kannst noch 3 bestätigen.} =4 {3 Menschen bestätigt. Du kannst noch 2 bestätigen.} =5 {4 Menschen bestätigt. Du kannst noch 1 Person bestätigen.} other {mehrere Menschen bestätigt. Höchstens {maks} sind möglich.}}",
     "vn_upozorenje_posle": "In den letzten 24 Stunden hast du {redni} Menschen bestätigt, höchstens {maks} sind möglich. Jede Bestätigung zählt nach 24 Stunden nicht mehr mit.",
+    "vn_upozorenje_dnevno_uvodjenje": "In den letzten 24 Stunden hast du {redni, plural, =3 {2 Menschen ins Kolo gebracht. Du kannst noch 3 ins Kolo bringen.} =4 {3 Menschen ins Kolo gebracht. Du kannst noch 2 ins Kolo bringen.} =5 {4 Menschen ins Kolo gebracht. Du kannst noch 1 Person ins Kolo bringen.} other {mehrere Menschen ins Kolo gebracht. Höchstens {maks} sind möglich.}}",
+    "vn_upozorenje_posle_uvodjenje": "In den letzten 24 Stunden hast du {redni} Menschen ins Kolo gebracht, höchstens {maks} sind möglich.",
     "vn_zaustavljeno_n": "In den letzten 24 Stunden hast du {broj, plural, one {# Bestätigung} other {# Bestätigungen}} gegeben, mehr sind nicht möglich. Die nächste geht nach {vreme}. Alles andere funktioniert wie gewohnt.",
     "vn_potvrdi_obavezno": "Gib an, dass du die Person persönlich kennst.",
     "vn_uspeh_naslov": "Eingetragen",

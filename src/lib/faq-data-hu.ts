@@ -124,7 +124,7 @@ A Kolo-vendéget később egy Kolo-tag erősíti meg, aki személyesen ismeri. A
       {
         id: 118,
         pitanje: `Hány embert erősíthetek meg vagy vezethetek be?`,
-        odgovor: `A szám nincs korlátozva, csak a tempó: 24 órán belül legfeljebb öt megerősítés. Minden megerősítésed és bevezetésed beleszámít, a kapcsolódók listájáról adottak is. Mindegyik 24 órával a megadása után már nem számít, és csak akkor adhatod a következőt. A harmadiknál, a negyediknél és az ötödiknél figyelmeztetést kapsz. Minden más a szokásos módon működik. Ha több embert vezetsz be, oszd el a megerősítéseket néhány napra.`,
+        odgovor: `A szám nincs korlátozva, csak a tempó: 24 órán belül legfeljebb öt megerősítés. Minden megerősítésed és bevezetésed beleszámít, a kapcsolódók listájáról adottak is. Mindegyik 24 órával a megadása után már nem számít, és csak akkor adhatod a következőt. A harmadiknál, a negyediknél és az ötödiknél látod, hány embert erősítettél meg, és még hányat erősíthetsz meg. Minden más a szokásos módon működik. Ha több embert vezetsz be, oszd el a megerősítéseket néhány napra.`,
       },
       {
         id: 119,

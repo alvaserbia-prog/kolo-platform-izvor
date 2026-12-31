@@ -646,6 +646,8 @@
     "vn_nema_prava": "Još ne možeš da potvrđuješ ni da uvodiš druge: tebe još niko nije uveo u Kolo ni potvrdio.",
     "vn_upozorenje_dnevno": "U poslednja 24 časa potvrdio si {redni, plural, =3 {dvoje ljudi. Možeš da potvrdiš još troje.} =4 {troje ljudi. Možeš da potvrdiš još dvoje.} =5 {četvoro ljudi. Možeš da potvrdiš još jednu osobu.} other {više ljudi. Možeš najviše {maks}.}}",
     "vn_upozorenje_posle": "U poslednja 24 časa potvrdio si {redni, plural, =3 {troje} =4 {četvoro} =5 {petoro} other {#}} ljudi, a možeš najviše {maks, plural, =5 {petoro} other {#}}. Svaka potvrda prestaje da se broji posle 24 časa.",
+    "vn_upozorenje_dnevno_uvodjenje": "U poslednja 24 časa uveo si {redni, plural, =3 {dvoje ljudi. Možeš da uvedeš još troje.} =4 {troje ljudi. Možeš da uvedeš još dvoje.} =5 {četvoro ljudi. Možeš da uvedeš još jednu osobu.} other {više ljudi. Možeš najviše {maks}.}}",
+    "vn_upozorenje_posle_uvodjenje": "U poslednja 24 časa uveo si {redni, plural, =3 {troje} =4 {četvoro} =5 {petoro} other {#}} ljudi, a možeš najviše {maks, plural, =5 {petoro} other {#}}.",
     "vn_zaustavljeno_n": "U poslednja 24 časa imaš {broj, plural, one {# potvrdu} few {# potvrde} other {# potvrda}}, koliko je i najviše. Sledeću možeš posle {vreme}. Sve ostalo radi normalno.",
     "vn_potvrdi_obavezno": "Označi da osobu lično znaš.",
     "vn_uspeh_naslov": "Upisano",

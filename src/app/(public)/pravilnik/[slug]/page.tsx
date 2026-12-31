@@ -183,8 +183,10 @@ const PRAVILNICI: Record<string, { fajl: string; verzija: string }> = {
     // 5.4.7 — čl. 8: pokroviteljstvo više ne dovodi na spisak za poziv (odluke vlasnika 24.12.2026).
     // 5.5.3 — čl. 15 st. 4: zahtev za razgovor ima dejstvo koda prema članu Kola koji je otvorio
     // poziv, 24 sata od otvaranja, uz pristanak korisnika (odluka vlasnika 31.12.2026).
-    fajl: "dokaz_stvarnosti_5_5_3.md",
-    verzija: "5.5.3",
+    // 5.5.4 — čl. 21 st. 2: pre treće, četvrte i pete verifikacije prikazuje se koliko je dato i
+    // koliko je ostalo, umesto upozorenja o zloupotrebi (odluka vlasnika 31.12.2026).
+    fajl: "dokaz_stvarnosti_5_5_4.md",
+    verzija: "5.5.4",
   },
   // 4.4.3 — obrazloženje koeficijenta evidencije (čl. 4) i definicija koeficijenta
   // bez jedinične formulacije „po jednom dinaru" (čl. 2).

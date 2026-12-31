@@ -108,7 +108,7 @@ export default function StigliPrekoPozivnice({ uvodjenje, pocetni }: { uvodjenje
           <span className="font-semibold">@{uspeh.pseudonim}</span>{" "}
           {uspeh.vrsta === "UVODJENJE" ? tv("vn_uspeh_opis_uvodjenje") : tv("vn_uspeh_opis")}
           {uspeh.upozorenje !== null && (
-            <span className="mt-2 block">{tv("vn_upozorenje_posle", { redni: uspeh.upozorenje, maks: MAKS_POTVRDA })}</span>
+            <span className="mt-2 block">{tv(uvodjenje ? "vn_upozorenje_posle_uvodjenje" : "vn_upozorenje_posle", { redni: uspeh.upozorenje, maks: MAKS_POTVRDA })}</span>
           )}
         </Obavestenje>
       )}

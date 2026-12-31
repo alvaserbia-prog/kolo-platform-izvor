@@ -113,7 +113,7 @@ L’ospite del Kolo viene poi confermato da un membro del Kolo che lo conosce pe
       {
         id: 118,
         pitanje: `Quante persone posso confermare o introdurre?`,
-        odgovor: `Il numero non è limitato, è limitato il ritmo: al massimo cinque conferme in 24 ore. Si contano tutte le tue conferme e introduzioni, anche quelle dall’elenco delle persone collegate. Ognuna smette di contare 24 ore dopo essere stata data, e solo allora puoi dare la successiva. Con la terza, la quarta e la quinta arriva un avviso. Tutto il resto funziona come sempre. Se introduci più persone, distribuisci le conferme su qualche giorno.`,
+        odgovor: `Il numero non è limitato, è limitato il ritmo: al massimo cinque conferme in 24 ore. Si contano tutte le tue conferme e introduzioni, anche quelle dall’elenco delle persone collegate. Ognuna smette di contare 24 ore dopo essere stata data, e solo allora puoi dare la successiva. Con la terza, la quarta e la quinta vedi quante persone hai confermato e quante ne puoi ancora confermare. Tutto il resto funziona come sempre. Se introduci più persone, distribuisci le conferme su qualche giorno.`,
       },
       {
         id: 119,

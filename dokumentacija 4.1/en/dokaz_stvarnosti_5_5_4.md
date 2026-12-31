@@ -272,7 +272,7 @@
 
 (1) The number of verifications a verifier may perform is not limited. What is limited is the pace: no more than five verifications by the same verifier are recorded within 24 hours, including confirmations of Kolo guests, confirmations from the list of linked users and confirmations on the basis of a telephone conversation. Each verification stops counting once 24 hours have passed since it was performed.
 
-(2) Before the third, fourth and fifth verification within 24 hours, the verifier is warned that rapidly confirming a larger number of persons is regarded as a sign of possible abuse of the chain of acquaintances.
+(2) Before the third, fourth and fifth verification within 24 hours, the verifier is shown how many persons they have verified and how many more they may verify.
 
 (3) A sixth verification within 24 hours is not recorded. The verifier may verify again once the number of their verifications in the last 24 hours falls below five. The Foundation is notified of an attempted sixth verification. The stop applies exclusively to verifying other users; other platform functions remain available.
 

@@ -270,7 +270,7 @@
 
 (1) Broj verifikacija koje verifikator može da obavi nije ograničen. Ograničava se tempo: u 24 časa evidentira se najviše pet verifikacija istog verifikatora, uključujući potvrde gosta Kola, potvrde sa spiska povezanih i potvrde na osnovu razgovora telefonom. Svaka verifikacija prestaje da se broji kada protekne 24 časa od kada je obavljena.
 
-(2) Pre treće, četvrte i pete verifikacije u 24 časa verifikator se upozorava da se brzo potvrđivanje većeg broja lica smatra znakom moguće zloupotrebe lanca poznanstava.
+(2) Pre treće, četvrte i pete verifikacije u 24 časa verifikatoru se prikazuje koliko je lica verifikovao i koliko još može da verifikuje.
 
 (3) Šesta verifikacija u 24 časa se ne evidentira. Verifikator ponovo može da verifikuje kada broj njegovih verifikacija u poslednja 24 časa padne ispod pet. O pokušaju šeste verifikacije obaveštava se Fondacija. Zaustavljanje se odnosi isključivo na verifikovanje drugih korisnika; ostale funkcije platforme ostaju dostupne.
 

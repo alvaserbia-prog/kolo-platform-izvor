@@ -113,7 +113,7 @@ Hosťa Kola neskôr potvrdí člen Kola, ktorý ho osobne pozná. Člen Kola na 
       {
         id: 118,
         pitanje: `Koľko ľudí môžem potvrdiť alebo uviesť?`,
-        odgovor: `Počet nie je obmedzený, obmedzené je tempo: najviac päť potvrdení za 24 hodín. Počítajú sa všetky tvoje potvrdenia a uvedenia, aj tie zo zoznamu na zavolanie. Každé sa prestáva počítať 24 hodín po tom, čo bolo dané, a až potom môžeš dať ďalšie. Pri treťom, štvrtom a piatom príde upozornenie. Všetko ostatné funguje ako obvykle. Ak uvádzaš viac ľudí, rozlož potvrdenia na niekoľko dní.`,
+        odgovor: `Počet nie je obmedzený, obmedzené je tempo: najviac päť potvrdení za 24 hodín. Počítajú sa všetky tvoje potvrdenia a uvedenia, aj tie zo zoznamu na zavolanie. Každé sa prestáva počítať 24 hodín po tom, čo bolo dané, a až potom môžeš dať ďalšie. Pri treťom, štvrtom a piatom vidíš, koľko ľudí si potvrdil a koľko ešte môžeš. Všetko ostatné funguje ako obvykle. Ak uvádzaš viac ľudí, rozlož potvrdenia na niekoľko dní.`,
       },
       {
         id: 119,

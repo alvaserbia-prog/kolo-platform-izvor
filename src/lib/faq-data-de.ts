@@ -113,7 +113,7 @@ Einen Kolo-Gast bestätigt später ein Kolo-Mitglied, das ihn persönlich kennt.
       {
         id: 118,
         pitanje: `Wie viele Menschen kann ich bestätigen oder ins Kolo bringen?`,
-        odgovor: `Die Zahl ist nicht begrenzt, nur das Tempo: höchstens fünf Bestätigungen in 24 Stunden. Es zählen alle deine Bestätigungen und alle, die du ins Kolo bringst, auch die von der Liste der Verbundenen. Jede zählt 24 Stunden, nachdem sie gegeben wurde, nicht mehr mit, und erst dann ist die nächste möglich. Bei der dritten, vierten und fünften bekommst du einen Hinweis. Alles andere funktioniert wie sonst. Wenn du mehrere Menschen mitbringst, verteile die Bestätigungen auf einige Tage.`,
+        odgovor: `Die Zahl ist nicht begrenzt, nur das Tempo: höchstens fünf Bestätigungen in 24 Stunden. Es zählen alle deine Bestätigungen und alle, die du ins Kolo bringst, auch die von der Liste der Verbundenen. Jede zählt 24 Stunden, nachdem sie gegeben wurde, nicht mehr mit, und erst dann ist die nächste möglich. Bei der dritten, vierten und fünften siehst du, wie viele Menschen du bestätigt hast und wie viele du noch bestätigen kannst. Alles andere funktioniert wie sonst. Wenn du mehrere Menschen mitbringst, verteile die Bestätigungen auf einige Tage.`,
       },
       {
         id: 119,

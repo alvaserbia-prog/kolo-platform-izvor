@@ -113,7 +113,7 @@ Un invité du Kolo est ensuite confirmé par un membre du Kolo qui le connaît p
       {
         id: 118,
         pitanje: `Combien de personnes puis-je confirmer ou faire entrer ?`,
-        odgovor: `Le nombre n’est pas limité, c’est le rythme qui l’est : cinq confirmations au maximum en 24 heures. Toutes tes confirmations et les entrées que tu fais comptent, y compris celles de la liste des personnes liées. Chacune cesse de compter 24 heures après avoir été donnée, et ce n’est qu’alors que tu peux donner la suivante. Un avertissement accompagne la troisième, la quatrième et la cinquième. Tout le reste fonctionne comme d’habitude. Si tu fais entrer plusieurs personnes, répartis les confirmations sur quelques jours.`,
+        odgovor: `Le nombre n’est pas limité, c’est le rythme qui l’est : cinq confirmations au maximum en 24 heures. Toutes tes confirmations et les entrées que tu fais comptent, y compris celles de la liste des personnes liées. Chacune cesse de compter 24 heures après avoir été donnée, et ce n’est qu’alors que tu peux donner la suivante. À la troisième, la quatrième et la cinquième, tu vois combien de personnes tu as confirmées et combien tu peux encore en confirmer. Tout le reste fonctionne comme d’habitude. Si tu fais entrer plusieurs personnes, répartis les confirmations sur quelques jours.`,
       },
       {
         id: 119,

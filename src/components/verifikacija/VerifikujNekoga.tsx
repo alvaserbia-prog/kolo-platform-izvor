@@ -162,7 +162,7 @@ export default function VerifikujNekoga({
                 : t("vn_uspeh_opis")}
             {uspehUpozorenje !== null && (
               <span className="block mt-2 text-kolo-gold-700">
-                {t("vn_upozorenje_posle", { redni: uspehUpozorenje, maks: MAKS_POTVRDA })}
+                {t(uvodjenje ? "vn_upozorenje_posle_uvodjenje" : "vn_upozorenje_posle", { redni: uspehUpozorenje, maks: MAKS_POTVRDA })}
               </span>
             )}
           </>
@@ -186,7 +186,7 @@ export default function VerifikujNekoga({
 
       {tempo.upozorenje && (
         <Obavestenje vrsta="upozorenje" className="mb-3">
-          {t("vn_upozorenje_dnevno", { redni: tempo.sledeca, maks: MAKS_POTVRDA })}
+          {t(uvodjenje ? "vn_upozorenje_dnevno_uvodjenje" : "vn_upozorenje_dnevno", { redni: tempo.sledeca, maks: MAKS_POTVRDA })}
         </Obavestenje>
       )}
 

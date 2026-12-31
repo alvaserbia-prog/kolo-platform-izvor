@@ -646,6 +646,8 @@
     "vn_nema_prava": "Még nem erősíthetsz meg és nem vezethetsz be másokat: téged még senki sem vezetett be a Kolóba, és nem is erősített meg.",
     "vn_upozorenje_dnevno": "Az elmúlt 24 órában {redni, plural, =3 {2 embert erősítettél meg. Még 3 embert erősíthetsz meg.} =4 {3 embert erősítettél meg. Még 2 embert erősíthetsz meg.} =5 {4 embert erősítettél meg. Még 1 embert erősíthetsz meg.} other {több embert erősítettél meg. Legfeljebb {maks} lehet.}}",
     "vn_upozorenje_posle": "Az elmúlt 24 órában {redni} embert erősítettél meg, és legfeljebb {maks} lehet. Minden megerősítés 24 óra után már nem számít.",
+    "vn_upozorenje_dnevno_uvodjenje": "Az elmúlt 24 órában {redni, plural, =3 {2 embert vezettél be. Még 3 embert vezethetsz be.} =4 {3 embert vezettél be. Még 2 embert vezethetsz be.} =5 {4 embert vezettél be. Még 1 embert vezethetsz be.} other {több embert vezettél be. Legfeljebb {maks} lehet.}}",
+    "vn_upozorenje_posle_uvodjenje": "Az elmúlt 24 órában {redni} embert vezettél be, és legfeljebb {maks} lehet.",
     "vn_zaustavljeno_n": "Az elmúlt 24 órában {broj, plural, one {# megerősítést} other {# megerősítést}} adtál, ennyi a legtöbb. A következőt ez után adhatod: {vreme}. Minden más rendesen működik.",
     "vn_potvrdi_obavezno": "Jelöld be, hogy személyesen ismered az illetőt.",
     "vn_uspeh_naslov": "Bejegyezve",

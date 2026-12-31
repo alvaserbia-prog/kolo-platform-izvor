@@ -646,6 +646,8 @@
     "vn_nema_prava": "Zatiaľ nemôžeš potvrdzovať ani uvádzať iných: teba ešte nikto neuviedol do Kola ani nepotvrdil.",
     "vn_upozorenje_dnevno": "Tvoje potvrdenia za posledných 24 hodín: {redni, plural, =3 {2 ľudia. Môžeš potvrdiť ešte 3.} =4 {3 ľudia. Môžeš potvrdiť ešte 2.} =5 {4 ľudia. Môžeš potvrdiť ešte 1.} other {viacerí ľudia. Najviac môžeš {maks}.}}",
     "vn_upozorenje_posle": "Tvoje potvrdenia za posledných 24 hodín: {redni}, najviac ich môže byť {maks}. Každé potvrdenie sa po 24 hodinách prestáva počítať.",
+    "vn_upozorenje_dnevno_uvodjenje": "Ľudia, ktorých si za posledných 24 hodín uviedol do Kola: {redni, plural, =3 {2. Môžeš uviesť ešte 3.} =4 {3. Môžeš uviesť ešte 2.} =5 {4. Môžeš uviesť ešte 1.} other {viacerí. Najviac môžeš {maks}.}}",
+    "vn_upozorenje_posle_uvodjenje": "Ľudia, ktorých si za posledných 24 hodín uviedol do Kola: {redni}, najviac ich môže byť {maks}.",
     "vn_zaustavljeno_n": "Za posledných 24 hodín máš {broj, plural, one {# potvrdenie} few {# potvrdenia} many {# potvrdenia} other {# potvrdení}}, čo je najviac. Ďalšie môžeš dať po {vreme}. Všetko ostatné funguje normálne.",
     "vn_potvrdi_obavezno": "Označ, že osobu osobne poznáš.",
     "vn_uspeh_naslov": "Zapísané",

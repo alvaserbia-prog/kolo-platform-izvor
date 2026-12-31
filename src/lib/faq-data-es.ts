@@ -113,7 +113,7 @@ Al invitado del Kolo lo confirma más tarde un miembro del Kolo que lo conoce pe
       {
         id: 118,
         pitanje: `¿A cuántas personas puedo confirmar o introducir?`,
-        odgovor: `El número no está limitado; lo está el ritmo: como máximo cinco confirmaciones en 24 horas. Cuentan todas tus confirmaciones e introducciones, también las de la lista de personas vinculadas. Cada una deja de contar 24 horas después de darla, y solo entonces puedes dar la siguiente. En la tercera, la cuarta y la quinta recibes un aviso. Todo lo demás funciona como siempre. Si introduces a más gente, reparte las confirmaciones en varios días.`,
+        odgovor: `El número no está limitado; lo está el ritmo: como máximo cinco confirmaciones en 24 horas. Cuentan todas tus confirmaciones e introducciones, también las de la lista de personas vinculadas. Cada una deja de contar 24 horas después de darla, y solo entonces puedes dar la siguiente. En la tercera, la cuarta y la quinta ves a cuántas personas has confirmado y a cuántas más puedes confirmar. Todo lo demás funciona como siempre. Si introduces a más gente, reparte las confirmaciones en varios días.`,
       },
       {
         id: 119,
