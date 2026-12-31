@@ -363,26 +363,16 @@ export default function OglasDetalj({
                         {tc("odustani")}
                       </button>
                     </div>
-                    {/* Razgovor ne traži POEN — ko ga nema, ne treba da misli da ne sme da piše. */}
-                    <p className="text-center text-sm text-kolo-muted">
-                      {t("kontakt_bez_poena")}
-                    </p>
                     {kontaktGreska && <Obavestenje vrsta="greska">{kontaktGreska}</Obavestenje>}
                   </div>
                 ) : (
-                  <>
-                    <button
-                      type="button"
-                      onClick={() => setPisanje(true)}
-                      className={`w-full ${klasaKontaktDugmeta}`}
-                    >
-                      {jePotraznja ? t("javi_se_narucilac") : t("kontaktiraj_prodavca")}
-                    </button>
-                    {/* Razgovor ne traži POEN — ko ga nema, ne treba da misli da ne sme da piše. */}
-                    <p className="text-center text-sm text-kolo-muted">
-                      {t("kontakt_bez_poena")}
-                    </p>
-                  </>
+                  <button
+                    type="button"
+                    onClick={() => setPisanje(true)}
+                    className={`w-full ${klasaKontaktDugmeta}`}
+                  >
+                    {jePotraznja ? t("javi_se_narucilac") : t("kontakt_posalji")}
+                  </button>
                 )
               ) : null}
               {/* Prepis oglašivaču — samo uz ponudu (kod potražnje POEN ide u
@@ -472,54 +462,57 @@ export default function OglasDetalj({
             </Obavestenje>
           )}
 
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-kolo-muted pt-3 border-t border-kolo-border">
-            <span className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
-              <span>
-                {jePotraznja ? t("narucilac") : t("prodavac")}:{" "}
+          {/* Ko, odakle i kada, bez natpisa ispred podataka (odluka vlasnika 30.12.2026):
+              natpisi ostaju samo za čitač ekrana. Telefon je dugme sa brojem, desno, a na
+              uskom ekranu ispod. */}
+          <div className="flex flex-wrap items-center gap-3 rounded-kontrola bg-kolo-bg px-4 py-3">
+            <div className="min-w-0 flex-1 basis-48 space-y-0.5">
+              <p className="flex flex-wrap items-center gap-x-2 gap-y-1">
+                <span className="sr-only">{jePotraznja ? t("narucilac") : t("prodavac")}: </span>
                 <Link
                   href={profilHref({ id: oglas.sellerId, pseudonim: oglas.sellerPseudonim })}
-                  className="font-bold text-kolo-green-700 hover:underline"
+                  className="min-w-0 break-words text-base font-semibold text-kolo-green-700 hover:underline"
                 >
                   <Pseudonim>{oglas.sellerPseudonim}</Pseudonim>
                 </Link>
-              </span>
-              {!oglas.sellerVerified && !oglas.isMine && oznakaNijeUKolu}
-            </span>
-            {/* Naselje vodi na Pijacu suženu na to mesto (isti `?mesto=` koji čita filter lokacije). */}
-            {oglas.location && (
-              <span>
-                {t("lokacija")}:{" "}
-                {mestaOglasa(oglas).map((m, i) => (
-                  <span key={m}>
-                    {i > 0 && ", "}
-                    <Link
-                      href={`/pijaca?mesto=${encodeURIComponent(m)}`}
-                      className="font-bold text-kolo-green-700 hover:underline"
-                    >
-                      {m}
-                    </Link>
-                  </span>
-                ))}
-              </span>
-            )}
-            <span>{t("objavljeno")}: {new Date(oglas.createdAt).toLocaleDateString(intlTag(locale))}</span>
-            {/* Brojač vidi samo oglašivač — povratna informacija njemu, a ne
-                javna objava koliko je Pijaca (ne)posećena. */}
-            {oglas.isMine && (
-              <span>
-                {t("pregleda")}: <strong className="text-kolo-muted">{oglas.pregledi}</strong>
-              </span>
-            )}
-          </div>
-
-          {oglas.phone && isVerified && (
-            <div className="flex items-center gap-2 bg-kolo-bg rounded-kontrola px-4 py-3">
-              <span className="text-xs text-kolo-muted">{t("kontakt_telefon_label")}</span>
-              <a href={`tel:${oglas.phone}`} className="text-sm font-semibold text-kolo-green-700 hover:underline">
+                {!oglas.sellerVerified && !oglas.isMine && oznakaNijeUKolu}
+              </p>
+              <p className="text-sm text-kolo-muted">
+                {/* Naselje vodi na Pijacu suženu na to mesto (isti `?mesto=` koji čita filter lokacije). */}
+                {oglas.location && (
+                  <>
+                    <span className="sr-only">{t("lokacija")}: </span>
+                    {mestaOglasa(oglas).map((m, i) => (
+                      <span key={m}>
+                        {i > 0 && ", "}
+                        <Link href={`/pijaca?mesto=${encodeURIComponent(m)}`} className="text-kolo-text hover:underline">
+                          {m}
+                        </Link>
+                      </span>
+                    ))}
+                    {" · "}
+                  </>
+                )}
+                <span className="sr-only">{t("objavljeno")}: </span>
+                <span className="whitespace-nowrap">{new Date(oglas.createdAt).toLocaleDateString(intlTag(locale))}</span>
+                {/* Brojač vidi samo oglašivač — povratna informacija njemu, a ne
+                    javna objava koliko je Pijaca (ne)posećena. */}
+                {oglas.isMine && <span className="whitespace-nowrap">{` · ${t("pregleda")}: ${oglas.pregledi}`}</span>}
+              </p>
+            </div>
+            {oglas.phone && isVerified && (
+              <a
+                href={`tel:${oglas.phone}`}
+                aria-label={`${t("kontakt_telefon")}: ${oglas.phone}`}
+                className={klaseDugmeta({ varijanta: "sekundarno" }) + " grow sm:grow-0"}
+              >
+                <svg aria-hidden="true" viewBox="0 0 24 24" className="size-4 shrink-0 fill-current">
+                  <path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25c1.1.37 2.3.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z" />
+                </svg>
                 {oglas.phone}
               </a>
-            </div>
-          )}
+            )}
+          </div>
 
           {/* Status badge */}
           {oglas.status === "RAZMENJEN" && (
