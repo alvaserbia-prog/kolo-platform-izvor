@@ -7,7 +7,7 @@ import ProfilKlijent from "./ProfilKlijent";
 import Stranica from "@/components/ui/Stranica";
 import { getTranslations } from "next-intl/server";
 import { prikazStatusa } from "@/lib/status-prikaz";
-import { stanjeDomaceHrane } from "@/lib/protokol/domaca-hrana";
+import { ponudaMestaGazdinstva, stanjeDomaceHrane } from "@/lib/protokol/domaca-hrana";
 
 // Naslov kartice pregledača (iza „ — KOLO" iz korenskog šablona); tekst iz prevoda.
 export async function generateMetadata(): Promise<Metadata> {
@@ -27,6 +27,7 @@ export default async function ProfilPage() {
 
   // Status učesnika (set 4.8.2) — izvodi ga jezgro; ekran ga samo crta.
   const [prikaz, hrana] = await Promise.all([prikazStatusa(user.id), stanjeDomaceHrane(user.id)]);
+  const ponudaMesta = hrana?.status === "ODOBREN" && !hrana.mesto ? await ponudaMestaGazdinstva(user.id) : null;
 
   return (
     <Stranica>
@@ -40,6 +41,7 @@ export default async function ProfilPage() {
               mesto: hrana.mesto ?? null,
               adresa: hrana.adresa ?? null,
               tacka: hrana.adresa && hrana.lat != null && hrana.lng != null ? { lat: hrana.lat, lng: hrana.lng } : null,
+              ponuda: ponudaMesta && { mesto: ponudaMesta.mesto, adresa: ponudaMesta.adresa },
             }
           : null
       }

@@ -383,11 +383,11 @@ function DnevniZbirPrograma({ stavke, otvoren }: { stavke: ProgramPregled[]; otv
 
 // ── Domaća hrana, Firme, Vaučeri ────────────────────────────────────────────────
 
-export type ProizvodjacNaKartici = { id: string; naziv: string; mesto: string };
-export type FirmaNaKartici = { id: string; naziv: string; mesto: string; vaucera: number };
+export type ProizvodjacNaKartici = { id: string; naziv: string; mesto: string | null };
+export type FirmaNaKartici = { id: string; naziv: string; mesto: string; vrsta: "FIRMA" | "GAZDINSTVO"; vaucera: number };
 export type VaucerNaKartici = { id: string; opis: string; davalac: string; mesto: string; poen: number; preostalo: number };
 
-function RedVeze({ href, naslov, opis, desno }: { href?: string; naslov: string; opis: string; desno?: ReactNode }) {
+function RedVeze({ href, naslov, opis, desno }: { href?: string; naslov: ReactNode; opis: string | null; desno?: ReactNode }) {
   return (
     <li className={RED}>
       <div className="min-w-0 flex-1">
@@ -396,7 +396,7 @@ function RedVeze({ href, naslov, opis, desno }: { href?: string; naslov: string;
         ) : (
           <p className="truncate text-sm font-semibold">{naslov}</p>
         )}
-        <p className="truncate text-xs text-kolo-muted">{opis}</p>
+        {opis && <p className="truncate text-xs text-kolo-muted">{opis}</p>}
       </div>
       {desno && <span className="shrink-0 text-right text-xs font-semibold text-kolo-text">{desno}</span>}
     </li>
@@ -425,7 +425,12 @@ export function PanelFirme({ firme }: { firme: FirmaNaKartici[] }) {
         <RedVeze
           key={f.id}
           href={f.vaucera > 0 ? `/pijaca?tip=VAUCERI&upis=${encodeURIComponent(f.id)}` : undefined}
-          naslov={f.naziv}
+          naslov={
+            <>
+              {f.naziv}
+              {f.vrsta === "GAZDINSTVO" && <span className="ml-2 text-xs font-normal text-kolo-muted">{tf("oznaka_gazdinstvo")}</span>}
+            </>
+          }
           opis={f.mesto}
           desno={f.vaucera > 0 && tf("vaucera_n", { n: f.vaucera })}
         />

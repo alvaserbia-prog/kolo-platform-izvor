@@ -16,6 +16,23 @@ export const MIN_OGLASA_DOMACE_HRANE = 3;
 export const KATEGORIJA_HRANE = "hrana-i-pice";
 export const MAX_ADRESA_PROIZVODJACA = 120;
 
+type UpisNaMapi = { mapaMesto: string | null; mapaAdresa: string | null; mapaLat: number | null; mapaLng: number | null };
+
+/**
+ * Gazdinstvo čije mesto odobren proizvođač može da preuzme jednim dodirom (odluka vlasnika
+ * 31.12.2026): samo dok sopstveno mesto nije upisao i samo kad na mapi vodi tačno jedno
+ * gazdinstvo. `gazdinstva` su odobreni, neobrisani upisi vrste GAZDINSTVO tog lica; firme ne ulaze.
+ */
+export function gazdinstvoZaPreuzimanje<T extends UpisNaMapi>(
+  proizvodjac: { status: string; mesto: string | null } | null,
+  gazdinstva: T[],
+): (T & { mapaMesto: string }) | null {
+  if (proizvodjac?.status !== "ODOBREN" || proizvodjac.mesto) return null;
+  if (gazdinstva.length !== 1) return null;
+  const g = gazdinstva[0];
+  return g.mapaMesto && g.mapaLat !== null && g.mapaLng !== null ? { ...g, mapaMesto: g.mapaMesto } : null;
+}
+
 /** Kućica „domaća hrana” postoji samo uz ponudu u kategoriji hrane. */
 export function smeOznakaDomaceHrane(o: { tip: string; category: string }): boolean {
   return o.tip === "PONUDA" && o.category === KATEGORIJA_HRANE;

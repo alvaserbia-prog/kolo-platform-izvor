@@ -204,7 +204,7 @@ export function PreporukeSpisak({ stanje, className = "" }: { stanje: StanjePrep
                   <Pseudonim>{p.autor.pseudonim}</Pseudonim>
                 </Link>
                 {" · "}
-                {fmtDatum(p.datum, locale, { day: "numeric", month: "short", year: "numeric" })}
+                {fmtDatum(p.datum, locale, { day: "numeric", month: "short", year: "numeric", timeZone: "Europe/Belgrade" })}
                 {p.izmenjenAt && ` · ${t("preporuka_izmenjena")}`}
               </p>
               {p.tekst && <p className="mt-0.5 text-kolo-text break-words">{p.tekst}</p>}

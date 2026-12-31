@@ -5,10 +5,12 @@ import { useTranslations } from "next-intl";
 import "leaflet/dist/leaflet.css";
 import { dodajPodlogu } from "@/lib/mapa-podloga";
 import type { Map as LeafletMap, LayerGroup } from "leaflet";
-import { grupisi, prikaziLabelu, pijacaHref, vauceriHref, type TackaMape } from "@/lib/mapa-pravila";
+import { grupisi, mozeDaSeRazdvoji, prikaziLabelu, pijacaHref, vauceriHref, type TackaMape } from "@/lib/mapa-pravila";
 
 /** Centar Srbije — početni pogled kad nema tačaka. */
 const SRBIJA: [number, number] = [44.2, 20.9];
+/** Najveće uvećanje podloge (`mapa-podloga.ts`). */
+const NAJVECI_ZUM = 18;
 
 /**
  * Oznaka pokrovitelja na mapi: logotip u belom zaobljenom kvadratu sa zlatnim rubom,
@@ -195,12 +197,26 @@ export default function MapaDomacih({
             iconSize: [36, 36],
             iconAnchor: [18, 18],
           });
-          L.marker(granice.getCenter(), { icon: ikona, title: tekstovi.grupa(grupa.length), keyboard: true })
-            .on("click", () => {
-              const isto = granice.getNorthEast().equals(granice.getSouthWest());
-              if (isto) m.setView(granice.getCenter(), Math.min(zum + 3, 18));
-              else m.fitBounds(granice, { padding: [40, 40], maxZoom: 18 });
-            })
+          if (mozeDaSeRazdvoji(grupa.map((g) => g.t), zum, NAJVECI_ZUM)) {
+            L.marker(granice.getCenter(), { icon: ikona, title: tekstovi.grupa(grupa.length), keyboard: true })
+              .on("click", () => m.fitBounds(granice, { padding: [40, 40], maxZoom: NAJVECI_ZUM }))
+              .addTo(sloj.current);
+            continue;
+          }
+          // Uvećanje ne pomaže: dodir otvara kartice svih tačaka, jednu ispod druge.
+          const spisak = document.createElement("div");
+          grupa.forEach((g, i) => {
+            const k = kartica(g.t);
+            if (i > 0) {
+              k.style.marginTop = "10px";
+              k.style.paddingTop = "10px";
+              k.style.borderTop = "1px solid #ddd";
+            }
+            spisak.appendChild(k);
+          });
+          const nazivi = [...new Set(grupa.map((g) => g.t.naziv))].join(", ");
+          L.marker(granice.getCenter(), { icon: ikona, title: nazivi, keyboard: true })
+            .bindPopup(spisak, { maxHeight: 220, autoPanPaddingTopLeft: [52, 10] })
             .addTo(sloj.current);
           continue;
         }

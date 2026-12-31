@@ -62,7 +62,7 @@
 
 ### Article 7 — Map
 
-(1) After approval, a home food producer enters a place and is displayed on the public map and on the list of producers, under their pseudonym, with a link to their listings.
+(1) After approval, a home food producer is displayed on the list of producers, under their pseudonym and with a link to their listings, and on the public map once they enter a place.
 
 (2) They enter an address if they wish. Without an address, the point stands at the centre of the place. An address that has been entered is visible on the map, and the user may change or delete it at any time.
 

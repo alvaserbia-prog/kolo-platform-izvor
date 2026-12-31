@@ -1,10 +1,10 @@
-import { oznakaSlike } from "@/lib/slika-oglasa-pravila";
 import { NextRequest, NextResponse } from "next/server";
 import { greska } from "@/lib/greska-api";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { posleNovePoruke } from "@/lib/poruka-obavestenja";
+import { ucitajRazgovor } from "@/lib/poruke-citanje";
 
 async function getKonv(konvId: string, meId: string) {
   const k = await prisma.konverzacija.findUnique({ where: { id: konvId } });
@@ -21,66 +21,16 @@ export async function GET(
   if (!session) return await greska("Unauthorized", 401);
   const { konvId } = await params;
 
-  const k = await getKonv(konvId, session.user.id);
-  if (!k) return await greska("Konverzacija nije pronađena.", 404);
-
-  const drugiId = k.user1Id === session.user.id ? k.user2Id : k.user1Id;
-  const [drugiUser, jaUser] = await Promise.all([
-    prisma.user.findUnique({
-      where: { id: drugiId },
-      select: { id: true, pseudonim: true, avatar: true },
-    }),
-    prisma.user.findUnique({
-      where: { id: session.user.id },
-      select: { avatar: true },
-    }),
-  ]);
-
-  const poruke = await prisma.poruka.findMany({
-    where: { konverzacijaId: konvId },
-    orderBy: { createdAt: "asc" },
-    take: 50,
-    select: {
-      id: true,
-      tekst: true,
-      posiljacId: true,
-      procitana: true,
-      createdAt: true,
-      // Povod razgovora: kartica oglasa stoji iznad poruke kojom je pokrenut,
-      // da se i posle mesec dana zna o čemu se pričalo.
-      oglas: { select: { id: true, title: true, images: true } },
-    },
-  });
+  const razgovor = await ucitajRazgovor(konvId, { id: session.user.id, pseudonim: session.user.pseudonim });
+  if (!razgovor) return await greska("Konverzacija nije pronađena.", 404);
 
   // Označi primljene poruke kao pročitane
   await prisma.poruka.updateMany({
-    where: { konverzacijaId: konvId, posiljacId: drugiId, procitana: false },
+    where: { konverzacijaId: konvId, posiljacId: { not: session.user.id }, procitana: false },
     data: { procitana: true },
   });
 
-  // Povod koji još čeka na prvu poruku — podsetnik iznad polja za kucanje.
-  const cekaPovod = await prisma.konverzacija.findUnique({
-    where: { id: konvId },
-    select: { povodOglas: { select: { id: true, title: true, images: true, sellerId: true } } },
-  });
-  const povod =
-    cekaPovod?.povodOglas && cekaPovod.povodOglas.sellerId !== session.user.id
-      ? { id: cekaPovod.povodOglas.id, naslov: cekaPovod.povodOglas.title, imaSliku: cekaPovod.povodOglas.images.length > 0, oznakaSlike: oznakaSlike(cekaPovod.povodOglas.images[0]) }
-      : null;
-
-  return NextResponse.json({
-    drugiUser,
-    povod,
-    mojAvatar: jaUser?.avatar ?? null,
-    mojPseudonim: session.user.pseudonim,
-    poruke: poruke.map((p) => ({
-      id: p.id,
-      tekst: p.tekst,
-      moja: p.posiljacId === session.user.id,
-      createdAt: p.createdAt.toISOString(),
-      oglas: p.oglas ? { id: p.oglas.id, naslov: p.oglas.title, imaSliku: p.oglas.images.length > 0, oznakaSlike: oznakaSlike(p.oglas.images[0]) } : null,
-    })),
-  });
+  return NextResponse.json(razgovor);
 }
 
 // POST — pošalji poruku

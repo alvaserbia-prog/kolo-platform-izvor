@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
-import { getServerSession } from "next-auth";
 import { redirect } from "next/navigation";
-import { authOptions } from "@/lib/auth";
+import { sesija } from "@/lib/sesija";
 import { prisma } from "@/lib/prisma";
 import NoviOglasForma from "./NoviOglasForma";
 import { deoOtvorenZaMesto } from "@/lib/drzava-pravila";
@@ -19,7 +18,7 @@ export default async function NoviOglasPage({
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
   const parametri = await searchParams;
-  const session = await getServerSession(authOptions);
+  const session = await sesija();
   if (!session) {
     // Posle prijave nazad na obrazac, sa istim upitom (?tip=).
     const upit = new URLSearchParams();
@@ -34,31 +33,31 @@ export default async function NoviOglasPage({
   const prvi = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v);
   const tip = prvi(parametri.tip);
 
-  // Forma je otvorena i neverifikovanom korisniku (Pravilnik 4.1.1 čl. 16 st. 5).
-  // Verifikovanost se čita IZ BAZE, ne iz sesije: token se osvežava sa zakašnjenjem,
-  // pa bi tek verifikovan korisnik još neko vreme gledao zaključan izbor tipa oglasa.
-  const korisnik = await prisma.user.findUnique({
-    where: { id: session.user.id },
-    select: {
-      location: true, telefon: true, verified: true,
-      // Živ doprinos (za domaću hranu ili zatečen, gazdinstva) je jedan po licu.
-      doprinosiGazdinstva: { where: { aktivanKljuc: { not: null } }, select: { id: true } },
-      proizvodjacHrane: { select: { status: true } },
-    },
-  });
+  const [korisnik, mojDoprinos, mojZahtev] = await Promise.all([
+    // Forma je otvorena i neverifikovanom korisniku (Pravilnik 4.1.1 čl. 16 st. 5).
+    // Verifikovanost se čita IZ BAZE, ne iz sesije: token se osvežava sa zakašnjenjem,
+    // pa bi tek verifikovan korisnik još neko vreme gledao zaključan izbor tipa oglasa.
+    prisma.user.findUnique({
+      where: { id: session.user.id },
+      select: {
+        location: true, telefon: true, verified: true,
+        // Živ doprinos (za domaću hranu ili zatečen, gazdinstva) je jedan po licu.
+        doprinosiGazdinstva: { where: { aktivanKljuc: { not: null } }, select: { id: true } },
+        proizvodjacHrane: { select: { status: true } },
+      },
+    }),
+    prisma.doprinosSadrzaju.findUnique({ where: { userId: session.user.id }, select: { id: true } }),
+    prisma.zahtevZaRazgovor.findUnique({ where: { userId: session.user.id }, select: { id: true } }),
+  ]);
   const verifikovan = korisnik?.verified ?? false;
 
   // Doprinos za prvi oglas (Pravilnik čl. 38) je jednokratan: kad zapis postoji
   // (zabeležen, evidentiran ili poništen), kanal je iskorišćen i obrazac ga više
   // ne obećava. Odbijen doprinos se briše, pa se tada ponovo nudi.
-  const doprinos = verifikovan
-    ? null
-    : await prisma.doprinosSadrzaju.findUnique({ where: { userId: session.user.id }, select: { id: true } });
+  const doprinos = verifikovan ? null : mojDoprinos;
   // Posle objave korisniku se nudi sledeći korak — „Želim da me neko nazove" — osim
   // kad je već na spisku za poziv (29.11.2026).
-  const naSpisku = verifikovan
-    ? false
-    : !!(await prisma.zahtevZaRazgovor.findUnique({ where: { userId: session.user.id }, select: { id: true } }));
+  const naSpisku = !verifikovan && !!mojZahtev;
 
   return (
     <NoviOglasForma

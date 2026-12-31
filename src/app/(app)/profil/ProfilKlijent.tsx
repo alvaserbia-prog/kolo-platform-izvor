@@ -20,7 +20,7 @@ import Obavestenje from "@/components/ui/Obavestenje";
 import { KLASE_UNOSA } from "@/components/ui/Polje";
 import Prekidac from "@/components/ui/Prekidac";
 import NaslovStranice from "@/components/ui/NaslovStranice";
-import DomacaHranaMesto from "./DomacaHranaMesto";
+import DomacaHranaNaMapi from "./DomacaHranaNaMapi";
 import NaslovSekcije from "@/components/ui/NaslovSekcije";
 import Kartica from "@/components/ui/Kartica";
 import Fioka from "@/components/ui/Fioka";
@@ -65,7 +65,7 @@ interface ProfilProps {
   status?: StatusUcesnika | null;
   zrno?: ZrnoPolozaj;
   /** Odobren proizvođač domaće hrane upisuje mesto i, ako hoće, adresu za mapu; `null` za sve ostale. */
-  domacaHrana?: { mesto: string | null; adresa: string | null; tacka: { lat: number; lng: number } | null } | null;
+  domacaHrana?: { mesto: string | null; adresa: string | null; tacka: { lat: number; lng: number } | null; ponuda: { mesto: string; adresa: string | null } | null } | null;
 }
 
 /** Predmeti prigovora i izjašnjenja koja se od korisnika traže (Uslovi čl. 40). */
@@ -750,8 +750,8 @@ export default function ProfilKlijent({ user, praceneKategorije, status = null, 
       {/* Mesto na mapi domaće hrane (odluka vlasnika 23.12.2026: posebne strane nema). */}
       {domacaHrana && (
         <section id="domaca-hrana" className="scroll-mt-24 space-y-3">
-          <NaslovSekcije opis={domacaHrana.mesto ? undefined : tHrana("upisi_mesto")}>{tHrana("mapa_naslov")}</NaslovSekcije>
-          <DomacaHranaMesto
+          <DomacaHranaNaMapi
+            ponuda={domacaHrana.ponuda}
             pocetno={{ mesto: domacaHrana.mesto ?? user.location ?? "", adresa: domacaHrana.adresa ?? "", tacka: domacaHrana.tacka }}
             sacuvano={!!domacaHrana.mesto}
           />

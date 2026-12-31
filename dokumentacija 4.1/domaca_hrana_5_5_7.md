@@ -60,7 +60,7 @@
 
 ### Član 7 — Mapa
 
-(1) Posle odobrenja proizvođač domaće hrane upisuje mesto i prikazuje se na javnoj mapi i na spisku proizvođača, pod pseudonimom, uz vezu ka svojim oglasima.
+(1) Posle odobrenja proizvođač domaće hrane prikazuje se na spisku proizvođača, pod pseudonimom i uz vezu ka svojim oglasima, a na javnoj mapi kada upiše mesto.
 
 (2) Adresu upisuje ako želi. Bez adrese tačka stoji u središtu mesta. Upisana adresa vidi se na mapi i korisnik je može izmeniti ili obrisati u svakom trenutku.
 

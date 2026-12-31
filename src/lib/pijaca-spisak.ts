@@ -107,21 +107,36 @@ export async function ucitajOglasePijace({
   }
 
   const sveOdjednom = !!radijus || !!mesto || kategorije.length > 0;
-  const redovi = await prisma.marketplaceListing.findMany({
-    where: uslov,
-    orderBy: [{ createdAt: "desc" }, { id: "desc" }],
-    ...(posleId ? { cursor: { id: posleId }, skip: 1 } : {}),
-    // Jedan više od strane: ako stigne, postoji i sledeća strana.
-    take: sveOdjednom ? undefined : OGLASA_PO_STRANI + 1,
-    select: {
-      id: true, title: true, description: true, tip: true,
-      cenaTip: true, price: true, cenaDo: true,
-      category: true, images: true, location: true, dodatnaMesta: true, createdAt: true,
-      sellerId: true,
-      domacaHranaAt: true,
-      seller: { select: { pseudonim: true, verified: true, proizvodjacHrane: { select: { status: true } } } },
-    },
-  });
+  const prvaBezFiltera = !(posleId || q || drzava || mesto || domace || radijus || kategorije.length > 0);
+  const [redovi, poKategoriji] = await Promise.all([
+    prisma.marketplaceListing.findMany({
+      where: uslov,
+      orderBy: [{ createdAt: "desc" }, { id: "desc" }],
+      ...(posleId ? { cursor: { id: posleId }, skip: 1 } : {}),
+      // Jedan više od strane: ako stigne, postoji i sledeća strana.
+      take: sveOdjednom ? undefined : OGLASA_PO_STRANI + 1,
+      select: {
+        id: true, title: true, description: true, tip: true,
+        cenaTip: true, price: true, cenaDo: true,
+        category: true, images: true, location: true, dodatnaMesta: true, createdAt: true,
+        sellerId: true,
+        domacaHranaAt: true,
+        seller: { select: { pseudonim: true, verified: true, proizvodjacHrane: { select: { status: true } } } },
+      },
+    }),
+    // Tačan broj oglasa na karticama „Ponude" i „Potražnja" (13.12.2026: broj učitanih
+    // sa „+" nije govorio koliko oglasa ima) i uz svaku kategoriju (28.12.2026). Broji se
+    // istim uslovom kao spisak; računa se samo uz prvu stranu bez filtera.
+    prvaBezFiltera
+      ? prisma.marketplaceListing
+          .groupBy({ by: ["tip", "category"], where: uslov, _count: { _all: true } })
+          .then((grupe) => {
+            const zbir: BrojPoKategoriji = { ponuda: {}, potraznja: {} };
+            for (const g of grupe) zbir[g.tip === "POTRAZNJA" ? "potraznja" : "ponuda"][g.category] = g._count._all;
+            return zbir;
+          })
+      : null,
+  ]);
 
   const imaJos = !sveOdjednom && redovi.length > OGLASA_PO_STRANI;
   const strana = imaJos ? redovi.slice(0, OGLASA_PO_STRANI) : redovi;
@@ -145,19 +160,6 @@ export async function ucitajOglasePijace({
     sellerVerified: l.seller.verified,
     domace: jeDomace(l),
   }));
-
-  // Tačan broj oglasa na karticama „Ponude" i „Potražnja" (13.12.2026: broj učitanih
-  // sa „+" nije govorio koliko oglasa ima) i uz svaku kategoriju (28.12.2026). Broji se
-  // istim uslovom kao spisak; računa se samo uz prvu stranu bez filtera.
-  const poKategoriji = posleId || q || drzava || mesto || domace || radijus || kategorije.length > 0
-    ? null
-    : await prisma.marketplaceListing
-        .groupBy({ by: ["tip", "category"], where: uslov, _count: { _all: true } })
-        .then((redovi) => {
-          const zbir: BrojPoKategoriji = { ponuda: {}, potraznja: {} };
-          for (const r of redovi) zbir[r.tip === "POTRAZNJA" ? "potraznja" : "ponuda"][r.category] = r._count._all;
-          return zbir;
-        });
 
   return { oglasi, imaJos, poKategoriji };
 }

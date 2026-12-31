@@ -1,9 +1,30 @@
+import { cache } from "react";
 import { getLocale } from "next-intl/server";
 import { prisma } from "@/lib/prisma";
 import { opisTransakcije } from "@/lib/prevod-servera";
 import { PROTOKOL_WALLET_ID } from "@/lib/protokol/zrno";
 import IstorijaKlijent from "./IstorijaKlijent";
 import Kartica from "@/components/ui/Kartica";
+
+/** Poslednjih 100 zapisa; jednom po zahtevu, pa strana čitanje započne pre komponente. */
+export const procitajIstoriju = cache(async (userId: string) =>
+  prisma.transaction.findMany({
+    where: {
+      OR: [
+        { toWallet: { userId } },
+        { fromWallet: { userId } },
+      ],
+    },
+    orderBy: { createdAt: "desc" },
+    take: 100,
+    include: {
+      fromWallet: { include: { user: { select: { id: true, pseudonim: true } } } },
+      toWallet: { include: { user: { select: { id: true, pseudonim: true } } } },
+      // Status prijave neispunjene razmene — po njemu se bira da li se uz red
+      // nudi dugme za prijavu ili stoji oznaka da je već prijavljeno.
+    },
+  }),
+);
 
 /**
  * Serverska komponenta sa najtežim upitom novčanika (100 transakcija + ugnežđeni
@@ -19,22 +40,7 @@ export default async function IstorijaTransakcija({
   walletId: string;
   pseudonim: string;
 }) {
-  const transakcije = await prisma.transaction.findMany({
-    where: {
-      OR: [
-        { toWallet: { userId } },
-        { fromWallet: { userId } },
-      ],
-    },
-    orderBy: { createdAt: "desc" },
-    take: 100,
-    include: {
-      fromWallet: { include: { user: { select: { id: true, pseudonim: true } } } },
-      toWallet: { include: { user: { select: { id: true, pseudonim: true } } } },
-      // Status prijave neispunjene razmene — po njemu se bira da li se uz red
-      // nudi dugme za prijavu ili stoji oznaka da je već prijavljeno.
-    },
-  });
+  const transakcije = await procitajIstoriju(userId);
 
   const locale = await getLocale();
   const txData = transakcije.map((t) => {

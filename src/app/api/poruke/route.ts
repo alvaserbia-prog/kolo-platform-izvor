@@ -7,45 +7,15 @@ import { prisma } from "@/lib/prisma";
 import { smePokrenutiRazgovor } from "@/lib/nov-clan-pravila";
 import { pocetakDana } from "@/lib/potvrde-dnevno-pravila";
 import { posleNovePoruke } from "@/lib/poruka-obavestenja";
+import { spisakRazgovora } from "@/lib/poruke-citanje";
 
 // GET — lista konverzacija za trenutnog korisnika
 export async function GET() {
   const session = await getServerSession(authOptions);
   if (!session) return await greska("Unauthorized", 401);
-  const meId = session.user.id;
-
-  const konverzacije = await prisma.konverzacija.findMany({
-    where: { OR: [{ user1Id: meId }, { user2Id: meId }] },
-    orderBy: { lastMessageAt: "desc" },
-    include: {
-      user1: { select: { id: true, pseudonim: true, avatar: true } },
-      user2: { select: { id: true, pseudonim: true, avatar: true } },
-      poruke: {
-        orderBy: { createdAt: "desc" },
-        take: 1,
-        select: { tekst: true, posiljacId: true, createdAt: true, procitana: true },
-      },
-    },
-  });
-
-  const data = konverzacije.map((k) => {
-    const drugiUser = k.user1Id === meId ? k.user2 : k.user1;
-    const poslednja = k.poruke[0] ?? null;
-    const neprocitano = k.poruke.filter((p) => !p.procitana && p.posiljacId !== meId).length;
-    return {
-      id: k.id,
-      drugiId: drugiUser.id,
-      drugiPseudonim: drugiUser.pseudonim,
-      drugiAvatar: drugiUser.avatar,
-      poslednjaPorukaIznos: poslednja?.tekst ?? null,
-      poslednjaPosiljacJa: poslednja?.posiljacId === meId,
-      poslednjeVreme: poslednja?.createdAt.toISOString() ?? k.createdAt.toISOString(),
-      neprocitano,
-    };
-  });
 
   return NextResponse.json({
-    konverzacije: data,
+    konverzacije: await spisakRazgovora(session.user.id),
     verified: session.user.verified,
   });
 }

@@ -1,14 +1,13 @@
 import type { Metadata } from "next";
-import { getServerSession } from "next-auth";
 import Kartica from "@/components/ui/Kartica";
 import NaslovSekcije from "@/components/ui/NaslovSekcije";
-import { prikazStatusa } from "@/lib/status-prikaz";
+import { ucitajStatus } from "@/lib/protokol/status";
 import CekaNaTebe from "@/components/CekaNaTebe";
 import { smeVidetiRed } from "@/lib/spisak-za-poziv-pravila";
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import { redirect } from "next/navigation";
-import { authOptions } from "@/lib/auth";
+import { sesija } from "@/lib/sesija";
 import { prisma } from "@/lib/prisma";
 import PocetnaKlijent from "./PocetnaKlijent";
 import { jeAdmin } from "@/lib/dozvole";
@@ -26,61 +25,70 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function PocetnaPage() {
-  const session = await getServerSession(authOptions);
+  const session = await sesija();
   if (!session) redirect("/login");
 
-  // Status učesnika (set 4.8.2): jezgro ga izvodi, ekran ga samo crta.
-  const prikaz = await prikazStatusa(session.user.id);
-
-  // Korisniku Početna vodi isti put kao vodič (odluke vlasnika 29.11.2026): kartica
-  // „Tvoja tri koraka" — nalog, prvi oglas, upoznavanje — sa stanjem svakog koraka.
-  const jeKorisnik = prikaz?.status === "KORISNIK";
-  // Bilo koji oglas kojim nudi, u bilo kom stanju (i istekao, i uklonjen): kartica
-  // govori o PRVOM oglasu, pa je onome ko je već objavio ponudu ne nudi.
-  const imaPonudu = jeKorisnik
-    ? (await prisma.marketplaceListing.count({ where: { sellerId: session.user.id, tip: "PONUDA" } })) > 0
-    : true;
-  // Kartica „Tvoja tri koraka" (29.11.2026): stanje prvog oglasa i zahteva za poziv.
-  // 🔴 Korisnik mora da vidi do kog dana će ga nazvati (dokaz stvarnosti čl. 11 st. 3),
-  // pa Početna čita i SOPSTVENI zahtev — ranije ga nije čitala i posle slanja je
-  // i dalje pisala „Još nisi u Kolu." sa istim dugmetom.
-  const [mojDoprinos, mojZahtevNaSpisku] = jeKorisnik
-    ? await Promise.all([
-        prisma.doprinosSadrzaju.findUnique({ where: { userId: session.user.id }, select: { status: true } }),
-        prisma.zahtevZaRazgovor.findUnique({ where: { userId: session.user.id }, select: { createdAt: true } }),
-      ])
-    : [null, null];
-  const prviOglas =
-    mojDoprinos?.status === "EVIDENTIRAN" ? "ODOBREN" : mojDoprinos?.status === "ZABELEZEN" ? "CEKA" : null;
-
-  // Članu Kola, čuvaru i osnivaču Početna kaže šta čeka baš njega (spisak za
-  // poziv; nadzor dodaje klijent iz `useMe`).
-  const jePotvrdjen =
-    prikaz?.status === "CLAN_KOLA" || prikaz?.status === "CUVAR_KOLA" || prikaz?.status === "OSNIVAC";
-  const naSpisku = jePotvrdjen
-    ? await         // Broj, ne spisak: `spisakZaPoziv` usput čisti istekla otvaranja (upis), a
-        // Početna se otvara često. Isti uslov kao spisak na Potvrdama.
-        // 🔴 Broje se samo redovi koje posmatrač sme da vidi (radi potvrde samo
-        // čuvar, `smeVidetiRed`), isto kao crveni broj uz Poznanstva u meniju —
-        // ranije je Početna brojala ceo spisak, pa su se dva broja razilazila.
-      prisma.zahtevZaRazgovor
-          .findMany({
-            where: {
-              userId: { not: session.user.id },
-              user: { status: "ACTIVE", deaktiviranAt: null },
-            },
-            select: { osnov: true },
-          })
-          .then((redovi) => redovi.filter((r) => prikaz && smeVidetiRed(r.osnov, prikaz.status)).length)
-    : 0;
-  const tPocetna = await getTranslations("pocetna");
-  // Pozivnica (459, 463): kandidat vidi koga čeka, a ko je u Kolu koliko ih je stiglo.
-  const pozivnicaPozvanog = jeKorisnik ? await stanjePozvanog(session.user.id) : null;
-  const stigliPrekoPozivnice = jeKorisnik ? 0 : await brojStiglih(session.user.id);
-
+  // Sve što strana prikazuje čita se uporedo: ono što zavisi od statusa u svom nizu
+  // (`poStatusu`), a ostalo ga ne čeka (`docs/brzina-sajta-2026-12-26.md`).
   // Brojke zajednice (korisnici, oglasi, razmene, ukupno POEN-a) više nisu na
   // Početnoj — ostaju na /sistem (odluka vlasnika 02.11.2026).
-  const [blogObjave, chatPoruke] = await Promise.all([
+  const poStatusu = async () => {
+    // Status učesnika (set 4.8.2): jezgro ga izvodi, ekran ga samo crta.
+    const status = await ucitajStatus(session.user.id);
+    // Korisniku Početna vodi isti put kao vodič (odluke vlasnika 29.11.2026): kartica
+    // „Tvoja tri koraka" — nalog, prvi oglas, upoznavanje — sa stanjem svakog koraka.
+    const jeKorisnik = status === "KORISNIK";
+    // Članu Kola, čuvaru i osnivaču Početna kaže šta čeka baš njega (spisak za
+    // poziv; nadzor dodaje klijent iz `useMe`).
+    const jePotvrdjen = status === "CLAN_KOLA" || status === "CUVAR_KOLA" || status === "OSNIVAC";
+    const [ponuda, mojDoprinos, mojZahtevNaSpisku, pozivnicaPozvanog, stigliPrekoPozivnice, naSpisku] = await Promise.all([
+      // Bilo koji oglas kojim nudi, u bilo kom stanju (i istekao, i uklonjen): kartica
+      // govori o PRVOM oglasu, pa je onome ko je već objavio ponudu ne nudi.
+      jeKorisnik ? prisma.marketplaceListing.count({ where: { sellerId: session.user.id, tip: "PONUDA" } }) : 0,
+      // Kartica „Tvoja tri koraka" (29.11.2026): stanje prvog oglasa i zahteva za poziv.
+      // 🔴 Korisnik mora da vidi do kog dana će ga nazvati (dokaz stvarnosti čl. 11 st. 3),
+      // pa Početna čita i SOPSTVENI zahtev — ranije ga nije čitala i posle slanja je
+      // i dalje pisala „Još nisi u Kolu." sa istim dugmetom.
+      jeKorisnik
+        ? prisma.doprinosSadrzaju.findUnique({ where: { userId: session.user.id }, select: { status: true } })
+        : null,
+      jeKorisnik
+        ? prisma.zahtevZaRazgovor.findUnique({ where: { userId: session.user.id }, select: { createdAt: true } })
+        : null,
+      // Pozivnica (459, 463): kandidat vidi koga čeka, a ko je u Kolu koliko ih je stiglo.
+      jeKorisnik ? stanjePozvanog(session.user.id) : null,
+      jeKorisnik ? 0 : brojStiglih(session.user.id),
+      // Broj, ne spisak: `spisakZaPoziv` usput čisti istekla otvaranja (upis), a
+      // Početna se otvara često. Isti uslov kao spisak na Potvrdama.
+      // 🔴 Broje se samo redovi koje posmatrač sme da vidi (radi potvrde samo
+      // čuvar, `smeVidetiRed`), isto kao crveni broj uz Poznanstva u meniju —
+      // ranije je Početna brojala ceo spisak, pa su se dva broja razilazila.
+      jePotvrdjen
+        ? prisma.zahtevZaRazgovor
+            .findMany({
+              where: {
+                userId: { not: session.user.id },
+                user: { status: "ACTIVE", deaktiviranAt: null },
+              },
+              select: { osnov: true },
+            })
+            .then((redovi) => redovi.filter((r) => smeVidetiRed(r.osnov, status)).length)
+        : 0,
+    ]);
+    return {
+      status, jeKorisnik, jePotvrdjen, imaPonudu: !jeKorisnik || ponuda > 0,
+      mojDoprinos, mojZahtevNaSpisku, pozivnicaPozvanog, stigliPrekoPozivnice, naSpisku,
+    };
+  };
+
+  const [
+    { status, jeKorisnik, jePotvrdjen, imaPonudu, mojDoprinos, mojZahtevNaSpisku, pozivnicaPozvanog, stigliPrekoPozivnice, naSpisku },
+    blogObjave,
+    chatPoruke,
+    noviOglasiRedovi,
+    tPocetna,
+  ] = await Promise.all([
+    poStatusu(),
     // Na Početnoj jedna vest, najnovija, i veza „Sve vesti" (129).
     prisma.blogPost.findMany({
       orderBy: { publishedAt: "desc" },
@@ -94,17 +102,18 @@ export default async function PocetnaPage() {
       take: 100,
       include: { user: { select: { id: true, pseudonim: true, verified: true, avatar: true } } },
     }),
-  ]);
-
-  // „Novo na Pijaci" (128): nekoliko najnovijih ponuda, istim uslovom kao spisak na Pijaci.
-  const noviOglasi = (
-    await prisma.marketplaceListing.findMany({
+    // „Novo na Pijaci" (128): nekoliko najnovijih ponuda, istim uslovom kao spisak na Pijaci.
+    prisma.marketplaceListing.findMany({
       where: { status: "ACTIVE", tip: "PONUDA" },
       orderBy: { createdAt: "desc" },
       take: 4,
       select: { id: true, title: true, images: true, location: true },
-    })
-  ).map((o) => ({ id: o.id, naslov: o.title, slika: o.images[0] ?? null, mesto: o.location }));
+    }),
+    getTranslations("pocetna"),
+  ]);
+  const prviOglas =
+    mojDoprinos?.status === "EVIDENTIRAN" ? "ODOBREN" : mojDoprinos?.status === "ZABELEZEN" ? "CEKA" : null;
+  const noviOglasi = noviOglasiRedovi.map((o) => ({ id: o.id, naslov: o.title, slika: o.images[0] ?? null, mesto: o.location }));
 
   const blog = blogObjave.map((o) => ({
     id: o.id,
@@ -152,7 +161,7 @@ export default async function PocetnaPage() {
               pozivnicaCeka={pozivnicaPozvanog?.stanje === "CEKA_POZIVAOCA" ? pozivnicaPozvanog.pseudonim : null}
             />
           </div>
-        ) : prikaz?.status === "CLAN_BEZ_POTVRDE" ? (
+        ) : status === "CLAN_BEZ_POTVRDE" ? (
           // Gost Kola (176): kartica „Postani član Kola" sa jednom rečenicom i Pijacom.
           <div className="grid grid-cols-1 gap-4 items-start lg:grid-cols-[repeat(auto-fit,minmax(20rem,1fr))]">
             <Kartica padding="lg">

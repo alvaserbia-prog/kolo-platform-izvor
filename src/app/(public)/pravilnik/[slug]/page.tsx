@@ -380,8 +380,9 @@ const PRAVILNICI: Record<string, { fajl: string; verzija: string }> = {
     // 5.4.2 — ceo akt: Pravilnik o domaćoj hrani umesto Pravilnika o gazdinstvima (odluka vlasnika
     // 23.12.2026). Adresa ostaje `/pravilnik/gazdinstva` zbog zatečenih veza.
     // 5.4.3 — čl. 3 st. 4: zatečen oglas hrane može da označi i Fondacija (odluka vlasnika 23.12.2026).
-    fajl: "domaca_hrana_5_4_3.md",
-    verzija: "5.4.3",
+    // 5.5.7 — čl. 7 st. 1: na spisku posle odobrenja, na mapi kad upiše mesto (odluka vlasnika 31.12.2026).
+    fajl: "domaca_hrana_5_5_7.md",
+    verzija: "5.5.7",
   },
 };
 

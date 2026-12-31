@@ -1,9 +1,9 @@
-import { getServerSession } from "next-auth";
 import { jeDomace } from "@/lib/domaca-hrana-pravila";
 import { notFound } from "next/navigation";
+import { cache } from "react";
 import { getTranslations } from "next-intl/server";
 import type { Metadata } from "next";
-import { authOptions } from "@/lib/auth";
+import { sesija } from "@/lib/sesija";
 import { prisma } from "@/lib/prisma";
 import { SITE_NAME, SITE_DESCRIPTION, absoluteUrl } from "@/lib/seo";
 import OglasDetalj from "../../(app)/pijaca/[id]/OglasDetalj";
@@ -17,16 +17,23 @@ import { smePokrenutiRazgovor } from "@/lib/nov-clan-pravila";
 // oblik koji Viber i Messenger pouzdano prikazuju pri PRVOM deljenju linka.
 // Twitter/X bez sopstvene slike pada nazad na og:image.
 
+/** Oglas, jednom po zahtevu: isti red treba i naslovu kartice (`generateMetadata`) i strani. */
+const ucitajOglas = cache(async (id: string) =>
+  prisma.marketplaceListing.findUnique({
+    where: { id },
+    include: {
+      seller: { select: { id: true, pseudonim: true, verified: true, proizvodjacHrane: { select: { status: true } } } },
+    },
+  }),
+);
+
 export async function generateMetadata({
   params,
 }: {
   params: Promise<{ id: string }>;
 }): Promise<Metadata> {
   const { id } = await params;
-  const listing = await prisma.marketplaceListing.findUnique({
-    where: { id },
-    select: { title: true, description: true },
-  });
+  const listing = await ucitajOglas(id);
   if (!listing) return {};
 
   // Opis sa kartice (početni deo), fallback na opšti opis sistema.
@@ -68,19 +75,27 @@ async function pokrenutihDanas(userId: string): Promise<number> {
 }
 
 export default async function OglasPage({ params }: { params: Promise<{ id: string }> }) {
-  const session = await getServerSession(authOptions);
+  const session = await sesija();
   const { id } = await params;
 
-  const listing = await prisma.marketplaceListing.findUnique({
-    where: { id },
-    include: {
-      seller: { select: { id: true, pseudonim: true, verified: true, proizvodjacHrane: { select: { status: true } } } },
-    },
-  });
+  const posmatracId = session?.user?.id ?? null;
+  const uKolu = session?.user?.verified ?? false;
+
+  // Podaci o posmatraču ne čekaju oglas.
+  const [listing, ja, danasPokrenuto] = await Promise.all([
+    ucitajOglas(id),
+    posmatracId
+      ? prisma.user.findUnique({
+          where: { id: posmatracId },
+          select: { tipKorisnika: true, wallet: { select: { id: true, balance: true } } },
+        })
+      : null,
+    // Dnevni limit važi samo za onoga ko nije u Kolu.
+    posmatracId && !uKolu ? pokrenutihDanas(posmatracId) : 0,
+  ]);
 
   if (!listing) notFound();
 
-  const posmatracId = session?.user?.id ?? null;
   const prodavac = listing.seller;
 
   /**
@@ -89,9 +104,9 @@ export default async function OglasPage({ params }: { params: Promise<{ id: stri
    */
   const razgovor = posmatracId
     ? smePokrenutiRazgovor(
-        (session?.user?.verified ?? false) || (await imaRazgovor(posmatracId, prodavac.id)),
+        uKolu || (await imaRazgovor(posmatracId, prodavac.id)),
         // Nov član sa stranice oglasa: povod je ovaj oglas (Uslovi čl. 14 st. 2).
-        { povodOglasom: true, pokrenutihDanas: await pokrenutihDanas(posmatracId) },
+        { povodOglasom: true, pokrenutihDanas: danasPokrenuto },
       )
     : ({ ok: false, razlog: "", status: 403 } as const);
 
@@ -103,12 +118,8 @@ export default async function OglasPage({ params }: { params: Promise<{ id: stri
    * ograničeni iznos (donacije čl. 6 st. 7), isto kao u `izvrsiPrepis`. Pri stanju 0
    * `jeNadoknada` je `false`, pa je dugme stajalo i onome ko nema nijedan POEN.
    */
-  const smePrepisati = await (async () => {
+  const smePrepisati = (() => {
     if (!posmatracId || posmatracId === prodavac.id) return false;
-    const ja = await prisma.user.findUnique({
-      where: { id: posmatracId },
-      select: { tipKorisnika: true, wallet: { select: { id: true, balance: true } } },
-    });
     if (!ja?.wallet) return false;
     if (!smeDaSalje(ja.tipKorisnika)) return false;
     if (jeNadoknada(ja.wallet.balance)) return false;
@@ -145,7 +156,7 @@ export default async function OglasPage({ params }: { params: Promise<{ id: stri
         uklonjenRazlog:
           listing.seller.id === session?.user?.id ? (listing.uklonjenRazlog ?? null) : null,
       }}
-      isVerified={session?.user?.verified ?? false}
+      isVerified={uKolu}
       jePrijavljen={!!session?.user}
       smePisati={razgovor.ok}
       smePrepisati={smePrepisati}

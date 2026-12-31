@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
-import { getServerSession } from "next-auth";
 import { getTranslations } from "next-intl/server";
-import { authOptions } from "@/lib/auth";
+import { sesija } from "@/lib/sesija";
 import { prisma } from "@/lib/prisma";
 import { pageMetadata } from "@/lib/seo";
 import { parsirajKatParam } from "@/lib/kategorije";
@@ -30,49 +29,49 @@ export default async function PijacaPage({
 }: {
   searchParams: Promise<{ kat?: string; oglasivac?: string }>;
 }) {
-  const session = await getServerSession(authOptions);
+  const session = await sesija();
   const t = await getTranslations("pijaca");
 
   // Predizabrane kategorije iz URL-a (?kat=slug1,slug2) — deljivi linkovi, SSR.
   const { kat, oglasivac: oglasivacParam } = await searchParams;
   const initialKat = parsirajKatParam(kat);
 
-  // Praćene kategorije (čip „Samo praćene") + lokacija iz profila
-  // (početna referenca za filter udaljenosti).
-  const korisnik = session
-    ? await prisma.user.findUnique({
-        where: { id: session.user.id },
-        select: { location: true, praceneKategorije: { select: { category: true } } },
-      })
-    : null;
-  const pracene = korisnik?.praceneKategorije.map((p) => p.category) ?? [];
+  const isVerified = session?.user?.verified ?? false;
 
   // Prva strana i „Pokaži još" (`GET /api/pijaca/jos`) idu kroz isti upit, `ucitajOglasePijace`.
   // Oglasi jednog korisnika (?oglasivac=<pseudonim ili id>) — veza „Pogledaj sve oglase
   // ovog korisnika" sa profila (09.12.2026). Proveru (`vidljivOglasivac`) deli sa „Pokaži još".
-  const oglasivacFilter = await vidljivOglasivac(oglasivacParam);
+  // Spisak čeka samo oglašivača; ostalo se čita uporedo sa njima.
+  const spisakOglasa = async () => {
+    const oglasivacFilter = await vidljivOglasivac(oglasivacParam);
+    return { oglasivacFilter, ...(await ucitajOglasePijace({ oglasivacId: oglasivacFilter?.id ?? null })) };
+  };
 
-  const [{ oglasi, imaJos, poKategoriji }, brojVaucera, upisi] = await Promise.all([
-    ucitajOglasePijace({
-      oglasivacId: oglasivacFilter?.id ?? null,
-    }),
+  const [{ oglasivacFilter, oglasi, imaJos, poKategoriji }, brojVaucera, upisi, korisnik, imaOglas] = await Promise.all([
+    spisakOglasa(),
     brojVauceraUPonudi(session?.user.id ?? null),
     session ? mojiUpisi(session.user.id) : [],
+    // Praćene kategorije (čip „Samo praćene") + lokacija iz profila
+    // (početna referenca za filter udaljenosti).
+    session
+      ? prisma.user.findUnique({
+          where: { id: session.user.id },
+          select: { location: true, praceneKategorije: { select: { category: true } } },
+        })
+      : null,
+    // Traka „Postavi svoj prvi oglas" stoji samo dok korisnik nema nijedan oglas
+    // (29.11.2026: ostajala je i posle objave).
+    session && !isVerified
+      ? prisma.marketplaceListing.count({ where: { sellerId: session.user.id } }).then((n) => n > 0)
+      : true,
   ]);
+  const pracene = korisnik?.praceneKategorije.map((p) => p.category) ?? [];
   // Dugme „Očitaj vaučer“ (425, Z14) vidi samo ko vodi odobren upis.
   // Ovlašćenje i dalje proverava server.
   const ocitavaVaucere = upisi.some((u) => u.status === "ODOBREN" && !u.obrisanAt);
   // Lice iz države kojoj vaučeri nisu otvoreni vidi napomenu na tabu (Pravilnik čl. 53 st. 4).
   const vauceriZatvoreni =
     session && !deoOtvorenZaMesto("VAUCERI", korisnik?.location) ? drzavaMesta(korisnik?.location) : null;
-
-  const isVerified = session?.user?.verified ?? false;
-  // Traka „Postavi svoj prvi oglas" stoji samo dok korisnik nema nijedan oglas
-  // (29.11.2026: ostajala je i posle objave).
-  const imaOglas =
-    session && !isVerified
-      ? (await prisma.marketplaceListing.count({ where: { sellerId: session.user.id } })) > 0
-      : true;
 
   return (
     <Stranica sirina="siroka">

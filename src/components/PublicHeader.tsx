@@ -1,5 +1,4 @@
-import { getServerSession } from "next-auth";
-import { authOptions } from "@/lib/auth";
+import { sesija } from "@/lib/sesija";
 import { Link } from "@/i18n/navigation";
 import Logo from "@/components/ui/Logo";
 import { klaseDugmeta } from "@/components/ui/Dugme";
@@ -10,7 +9,7 @@ import { getTranslations } from "next-intl/server";
 import PridruziSeZaglavlje from "@/components/PridruziSeZaglavlje";
 
 export default async function PublicHeader() {
-  const session = await getServerSession(authOptions);
+  const session = await sesija();
   const t = await getTranslations("javneKomponente");
 
   return (

@@ -6,7 +6,7 @@ import { redirect } from "next/navigation";
 import { prisma } from "@/lib/prisma";
 import { sesija } from "@/lib/sesija";
 import NovcanikKartice from "./NovcanikKartice";
-import IstorijaTransakcija, { IstorijaSkeleton } from "./IstorijaTransakcija";
+import IstorijaTransakcija, { IstorijaSkeleton, procitajIstoriju } from "./IstorijaTransakcija";
 import { dohvatiZabelezen } from "@/lib/protokol/doprinos-sadrzaju";
 import { dohvatiZabelezenePotvrde } from "@/lib/protokol/potvrda-poen";
 import { smeDaSalje as smePrepisPravilo } from "@/lib/doprinos-pravila";
@@ -21,6 +21,21 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: t("novcanik") };
 }
 
+/**
+ * Korisnik koji još nije objavio nijednu ponudu i nema doprinos za prvi oglas
+ * (Pravilnik čl. 38) dobija karticu „Objavi šta nudiš ili umeš" — kad mu je i
+ * raspoloživo nula, odlučuje kartica. Bez zapisa o doprinosu rečenica o prvom
+ * oglasu je tačna.
+ */
+async function kandidatBezPonude(userId: string) {
+  if ((await ucitajStatus(userId)) !== "KORISNIK") return { jeKandidat: false, korisnikBezPonude: false };
+  const [ponuda, doprinosa] = await Promise.all([
+    prisma.marketplaceListing.count({ where: { sellerId: userId, tip: "PONUDA" } }),
+    prisma.doprinosSadrzaju.count({ where: { userId } }),
+  ]);
+  return { jeKandidat: true, korisnikBezPonude: ponuda === 0 && doprinosa === 0 };
+}
+
 export default async function NovcanikPage({
   searchParams,
 }: {
@@ -32,10 +47,16 @@ export default async function NovcanikPage({
   if (!session) redirect("/login");
   const { plati, primalac, iznos, description } = await searchParams;
 
+  // Istorija se čita odmah, uporedo sa karticom; komponenta ispod sačeka isto čitanje
+  // (`cache`). Grešku prijavljuje ona, ne ovaj poziv.
+  void procitajIstoriju(session.user.id).catch(() => {});
+
   // Laki upiti potrebni za gornju karticu (stanje POEN). ZRNO kartica je
   // privremeno uklonjena iz Novčanika (ostaje dostupna preko sidebara /zrno).
   const [wallet, dbUser, zabelezenOglas, rezervisano,
     zabelezenePotvrde, zabelezenGazdinstva,
+    zabelezenPokr, zabelezenDobra, zabelezenPartnerstvo, zabelezenDonacija,
+    { jeKandidat, korisnikBezPonude },
   ] = await Promise.all([
     prisma.wallet.findUnique({
       where: { userId: session.user.id },
@@ -59,13 +80,11 @@ export default async function NovcanikPage({
     dohvatiZabelezenuDomacuHranu(session.user.id),
     // 🔴 Za vaučere nema reda „rezervisano": POEN se poništava pri dodeli (nabavke
     // čl. 33), pa je već van stanja.
-  ]);
-  // Set 5.0.9: zabeleženo pokroviteljstvo (čeka naredni obračunski period) — zaseban red,
-  // nikad uz stanje.
-  // Set 5.1.2: i doprinos po zaključenom ugovoru o pokroviteljstvu dobrima (donacije čl. 33).
-  // Set 5.1.2: i doprinos po potvrđenom izvršenju partnerstva (donacije čl. 40 st. 1).
-  // Set 5.3.2 (O8): i lična donacija do noćnog obračuna.
-  const [zabelezenPokr, zabelezenDobra, zabelezenPartnerstvo, zabelezenDonacija] = await Promise.all([
+    // Set 5.0.9: zabeleženo pokroviteljstvo (čeka naredni obračunski period) — zaseban red,
+    // nikad uz stanje.
+    // Set 5.1.2: i doprinos po zaključenom ugovoru o pokroviteljstvu dobrima (donacije čl. 33).
+    // Set 5.1.2: i doprinos po potvrđenom izvršenju partnerstva (donacije čl. 40 st. 1).
+    // Set 5.3.2 (O8): i lična donacija do noćnog obračuna.
     prisma.pokroviteljBonusEmisija.aggregate({
       where: { vlasnikId: session.user.id, cekaPeriod: true, transactionId: null },
       _sum: { bonusPoen: true },
@@ -79,6 +98,8 @@ export default async function NovcanikPage({
       where: { userId: session.user.id, cekaPeriod: true, poenTxId: null, javno: true },
       _sum: { poenEmitted: true },
     }),
+    // Status se čita iz jezgra, ne iz keš kolone; prvi oglas se proverava samo kandidatu.
+    kandidatBezPonude(session.user.id),
   ]);
   const zabelezenDoprinos = zabelezenOglas;
 
@@ -87,16 +108,6 @@ export default async function NovcanikPage({
   // prepisan uslov `tipKorisnika !== "NEVERIFIKOVAN"`, pa je ekran ostao stroži od
   // rute.
   const smePrepis = smePrepisPravilo(dbUser?.tipKorisnika ?? "NEVERIFIKOVAN");
-
-  // Korisnik koji još nije objavio nijednu ponudu i nema doprinos za prvi oglas
-  // (Pravilnik čl. 38) dobija karticu „Objavi šta nudiš ili umeš" — kad mu je i
-  // raspoloživo nula, odlučuje kartica. Bez zapisa o doprinosu rečenica o prvom
-  // oglasu je tačna; status se čita iz jezgra, ne iz keš kolone.
-  const jeKandidat = (await ucitajStatus(session.user.id)) === "KORISNIK";
-  const korisnikBezPonude =
-    jeKandidat &&
-    (await prisma.marketplaceListing.count({ where: { sellerId: session.user.id, tip: "PONUDA" } })) === 0 &&
-    (await prisma.doprinosSadrzaju.count({ where: { userId: session.user.id } })) === 0;
 
   return (
     <Stranica sirina="siroka">

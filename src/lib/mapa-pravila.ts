@@ -96,6 +96,15 @@ export function grupisi<T extends { x: number; y: number }>(tacke: T[], poluprec
   return grupe.map((g) => g.clanovi);
 }
 
+/**
+ * Može li se grupa razdvojiti daljim uvećanjem. Kad ne može (sve tačke na istom mestu, ili je
+ * mapa već na najvećem zumu), dodir otvara spisak tačaka (odluka vlasnika 31.12.2026).
+ */
+export function mozeDaSeRazdvoji(tacke: { lat: number; lng: number }[], zum: number, najveciZum: number): boolean {
+  if (zum >= najveciZum) return false;
+  return tacke.some((t) => t.lat !== tacke[0].lat || t.lng !== tacke[0].lng);
+}
+
 /** Da li se naziv ispisuje iznad tačke na datom zumu. */
 export function prikaziLabelu(zum: number): boolean {
   return zum >= LABELA_OD_ZUMA;

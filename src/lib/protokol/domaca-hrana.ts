@@ -11,6 +11,7 @@ import {
   KATEGORIJA_HRANE,
   MAX_ADRESA_PROIZVODJACA,
   MIN_OGLASA_DOMACE_HRANE,
+  gazdinstvoZaPreuzimanje,
   racunaSeUTri,
 } from "@/lib/domaca-hrana-pravila";
 import { oglasIspunjavaMinimum } from "@/lib/doprinos-pravila";
@@ -415,6 +416,44 @@ export async function upisiMestoProizvodjaca(userId: string, unos: { mesto: unkn
     data: { mesto, adresa: adresa || null, ...tacka },
   });
   if (r.count !== 1) throw new DomacaHranaGreska("Mesto na mapi upisuje proizvođač čije je oglase Fondacija odobrila.", 403);
+}
+
+/**
+ * Mesto i adresa gazdinstva koje lice vodi, ponuđeni za domaću hranu (odluka vlasnika 31.12.2026).
+ * 🔴 Samo ponuda: gazdinstvo je na mapi pod nazivom, a proizvođač pod pseudonimom, pa vezu
+ * između njih pravi isključivo lice svojim dodirom (`preuzmiMestoGazdinstva`).
+ */
+export async function ponudaMestaGazdinstva(userId: string): Promise<{ mesto: string; adresa: string | null; lat: number | null; lng: number | null } | null> {
+  const [proizvodjac, gazdinstva] = await Promise.all([
+    prisma.proizvodjacHrane.findUnique({ where: { userId }, select: { status: true, mesto: true } }),
+    prisma.upisPokrovitelja.findMany({
+      where: { vlasnikUserId: userId, vrsta: "GAZDINSTVO", status: "ODOBREN", obrisanAt: null },
+      select: { mapaMesto: true, mapaAdresa: true, mapaLat: true, mapaLng: true },
+      take: 2,
+    }),
+  ]);
+  const g = gazdinstvoZaPreuzimanje(proizvodjac, gazdinstva);
+  return g && { mesto: g.mapaMesto, adresa: g.mapaAdresa?.trim() || null, lat: g.mapaLat, lng: g.mapaLng };
+}
+
+/** „Da, isto mesto“: podatke čita server iz upisa, a uslov proverava ponovo. */
+export async function preuzmiMestoGazdinstva(userId: string) {
+  const ponuda = await ponudaMestaGazdinstva(userId);
+  if (!ponuda) throw new DomacaHranaGreska("Mesto gazdinstva više ne može da se preuzme. Osveži stranu i upiši mesto.", 409);
+  await upisiMestoProizvodjaca(userId, ponuda);
+}
+
+/**
+ * Svi odobreni proizvođači za „KOLO u brojkama“, i bez mesta na mapi (odluka vlasnika
+ * 31.12.2026). Mesto je ono za mapu, a bez njega mesto sa naloga; adresa i tačka ne idu u spisak.
+ */
+export async function odobreniProizvodjaci() {
+  const lista = await prisma.proizvodjacHrane.findMany({
+    where: { status: ProizvodjacStatus.ODOBREN, user: { status: "ACTIVE", deaktiviranAt: null } },
+    orderBy: { odlucenoAt: "desc" },
+    select: { userId: true, mesto: true, user: { select: { pseudonim: true, location: true } } },
+  });
+  return lista.map((p) => ({ id: p.userId, naziv: p.user.pseudonim, mesto: p.mesto || p.user.location || null }));
 }
 
 /** Tačke odobrenih proizvođača za javnu mapu; ime je nadimak, kao na oglasu. */

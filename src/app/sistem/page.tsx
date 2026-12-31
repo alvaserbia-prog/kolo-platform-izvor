@@ -1,11 +1,10 @@
-import { getServerSession } from "next-auth";
 import { redirect } from "next/navigation";
 import { javnaRangListaNovca } from "@/lib/protokol/pokrovitelj";
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { pageMetadata } from "@/lib/seo";
 import { getLocale } from "next-intl/server";
-import { authOptions } from "@/lib/auth";
+import { sesija } from "@/lib/sesija";
 import { prisma } from "@/lib/prisma";
 import { dohvatiSaldoFondacije } from "@/lib/protokol/fondacija";
 import { dnevniPregledPrograma, labelPrograma } from "@/lib/protokol/programi";
@@ -20,7 +19,7 @@ import SistemKlijent from "./SistemKlijent";
 import { danasnjeStanje } from "@/lib/protokol/pokazatelji";
 import { USLOVI_STATUSA } from "@/lib/admin-clanovi";
 import { pokroviteljiZaMapu } from "@/lib/protokol/upis-pokrovitelja";
-import { proizvodjaciZaMapu } from "@/lib/protokol/domaca-hrana";
+import { odobreniProizvodjaci } from "@/lib/protokol/domaca-hrana";
 
 /** Živ nalog (CLAUDE.md pravilo 19; `docs/merenje-stanja.md`). */
 const ZIV_NALOG = { oauthPending: false, deaktiviranAt: null, status: "ACTIVE" } as const;
@@ -48,7 +47,7 @@ export default async function SistemPage({
   // Stranica je javna (odluka vlasnika, 24.10.2026). Gost vidi kartice i zbirove;
   // spiskove (zapisi, razmene, korisnici) server za njega NE čita —
   // Politika privatnosti čl. 11 st. 4: neprijavljenom samo agregat.
-  const session = await getServerSession(authOptions);
+  const session = await sesija();
   const gost = !session;
 
   // Sekcija iz URL-a (npr. ?sekcija=lokacije) — back navigacija vraća na istu sekciju.
@@ -61,12 +60,31 @@ export default async function SistemPage({
 
   const verified = !!session?.user.verified;
 
-  // Uzeti vaučeri ulaze u spisak razmena uz prepise (odluka vlasnika 07.12.2026).
-  const vaucerZapisi = gost ? [] : await idZapisaRazmenaVaucerom(RAZMENA_NA_KARTICI);
+  // Spisak razmena → prepisi između korisnika (TRANSFER), i to oni od najmanje
+  // `MIN_POEN_RAZMENE`, kroz isti uslov kao prepisi u brojaču iznad njega, i uzeti
+  // vaučeri (zapis o poništenju, uz pseudonim imaoca; odluka vlasnika 07.12.2026)
+  // po istom uslovu kao `razmeneVaucerom` niže.
+  const spisakRazmena = async () => {
+    const vaucerZapisi = gost ? [] : await idZapisaRazmenaVaucerom(RAZMENA_NA_KARTICI);
+    return gost ? Promise.resolve([]) : prisma.transaction.findMany({
+      where: {
+        OR: [{ ...USLOV_RAZMENE, ...ZIVE_STRANE }, { id: { in: vaucerZapisi } }],
+      },
+      orderBy: { createdAt: "desc" },
+      take: RAZMENA_NA_KARTICI,
+      include: {
+        fromWallet: { include: { user: { select: { id: true, pseudonim: true } } } },
+        toWallet: { include: { user: { select: { id: true, pseudonim: true } } } },
+      },
+    });
+  };
 
+  const odNedelje = new Date(Date.now() - 7 * 24 * 3600 * 1000);
+  const odMeseca = new Date(Date.now() - 30 * 24 * 3600 * 1000);
   const danas = new Date();
   danas.setHours(0, 0, 0, 0);
 
+  // Sve što strana prikazuje čita se uporedo.
   const [
     protokol,
     verifikovanih,
@@ -84,6 +102,9 @@ export default async function SistemPage({
     vauceriDanas,
     protokolZapisao,
     protokolPonistio,
+    aktivni7, aktivni30, cuvara, osnivaca, oglasiPoTipu, vauceraPreuzeto, vauceraIskorisceno,
+    firmi, pokroviteljiNaMapi, vauceriUPonudi, proizvodjaci,
+    programiPregled, pokazateljiSistema,
   ] = await Promise.all([
     prisma.wallet.findUnique({
       where: { id: "banka-singleton" },
@@ -95,21 +116,7 @@ export default async function SistemPage({
       where: { AND: [USLOVI_STATUSA.verifikovan, ZIV_NALOG] },
     }),
     zapisanoPoDanima(14),
-    // Spisak razmena → prepisi između korisnika (TRANSFER), i to oni od najmanje
-    // `MIN_POEN_RAZMENE`, kroz isti uslov kao prepisi u brojaču iznad njega, i uzeti
-    // vaučeri (zapis o poništenju, uz pseudonim imaoca; odluka vlasnika 07.12.2026)
-    // po istom uslovu kao `razmeneVaucerom` niže.
-    gost ? Promise.resolve([]) : prisma.transaction.findMany({
-      where: {
-        OR: [{ ...USLOV_RAZMENE, ...ZIVE_STRANE }, { id: { in: vaucerZapisi } }],
-      },
-      orderBy: { createdAt: "desc" },
-      take: RAZMENA_NA_KARTICI,
-      include: {
-        fromWallet: { include: { user: { select: { id: true, pseudonim: true } } } },
-        toWallet: { include: { user: { select: { id: true, pseudonim: true } } } },
-      },
-    }),
+    spisakRazmena(),
     // Kartica „Razmene" broji prenose između korisnika (TRANSFER), ne i
     // evidentiranje Protokola (EMISIJA_*, UPIS/OTPIS_ZRNO), i ne prepise ispod praga
     // iz `razmena-brojac-pravila.ts`; preuzeti vaučeri se dodaju na kraju upita.
@@ -151,16 +158,8 @@ export default async function SistemPage({
     // „Ukupno POENA": koliko je Protokol ukupno zapisao i koliko je od toga poništeno.
     prisma.transaction.aggregate({ _sum: { amount: true }, where: { fromWalletId: "banka-singleton" } }),
     prisma.transaction.aggregate({ _sum: { amount: true }, where: { toWalletId: "banka-singleton" } }),
-  ]);
-
-  // Pokazatelji zajednice (raspored kartica od 24.10.2026). Broji se samo živo
-  // (pravilo 19, `docs/merenje-stanja.md`).
-  const odNedelje = new Date(Date.now() - 7 * 24 * 3600 * 1000);
-  const odMeseca = new Date(Date.now() - 30 * 24 * 3600 * 1000);
-  const [
-    aktivni7, aktivni30, cuvara, osnivaca, oglasiPoTipu, vauceraPreuzeto, vauceraIskorisceno,
-    firmi, pokroviteljiNaMapi, vauceriUPonudi, proizvodjaci,
-  ] = await Promise.all([
+    // Pokazatelji zajednice (raspored kartica od 24.10.2026). Broji se samo živo
+    // (pravilo 19, `docs/merenje-stanja.md`).
     prisma.aktivnostLog.findMany({
       where: { createdAt: { gte: odNedelje }, user: ZIV_NALOG },
       distinct: ["userId"], select: { userId: true },
@@ -181,7 +180,7 @@ export default async function SistemPage({
     // Vaučeri: samo komadi, nikad dinari (R-01).
     prisma.vaucer.count({ where: { status: { in: ["DODELJEN", "ISKORISCEN"] } } }),
     prisma.vaucer.count({ where: { status: "ISKORISCEN" } }),
-    prisma.upisPokrovitelja.count({ where: { status: "ODOBREN", obrisanAt: null, vrsta: "FIRMA" } }),
+    prisma.upisPokrovitelja.count({ where: { status: "ODOBREN", obrisanAt: null } }),
     // „sa vaučerima" — isti spisak kao stranica `/firme`.
     pokroviteljiZaMapu(),
     // Isti uslov kao ponuda na Pijaci. 🔴 Bez dinarske vrednosti (nabavke čl. 31 st. 2).
@@ -194,12 +193,17 @@ export default async function SistemPage({
         _count: { select: { vauceri: { where: { status: "SLOBODAN" } } } },
       },
     }),
-    proizvodjaciZaMapu(),
+    odobreniProizvodjaci(),
+    // Socijalni programi: dnevni zbir po programu stoji UMESTO pojedinačnih redova,
+    // koji su merom M-1 (R-03) izašli iz spiska zapisa Protokola. Proverljivost
+    // ostaje potpuna — zbir agregata plus ostali kanali daju promenu opticaja.
+    dnevniPregledPrograma(14),
+    // Pokazatelji sistema: samo zbirni brojevi, isti za gosta i za prijavljenog.
+    danasnjeStanje(),
   ]);
   // Samo ono što već stoji na mapi: naziv i mesto (donacije čl. 26 st. 2). Prvo one koje sada
   // imaju slobodne vaučere.
-  const firme = pokroviteljiNaMapi
-    .filter((p) => p.vrsta === "FIRMA")
+  const firme = [...pokroviteljiNaMapi]
     .sort((a, b) => b.vauceri - a.vauceri || a.naziv.localeCompare(b.naziv, "sr"));
   const oglasa = (tip: "PONUDA" | "POTRAZNJA") =>
     oglasiPoTipu.find((g) => g.tip === tip)?._count._all ?? 0;
@@ -250,13 +254,6 @@ export default async function SistemPage({
   // Kod uzetog vaučera druga strana je vaučer, ne Protokol (`vaucer`).
   const razmene = razmeneZapisi.map((t) => ({ ...zaPrikaz(t), vaucer: jeRazmenaVaucerom(t.type) }));
 
-  // Socijalni programi: dnevni zbir po programu stoji UMESTO pojedinačnih redova,
-  // koji su merom M-1 (R-03) izašli iz spiska zapisa Protokola. Proverljivost
-  // ostaje potpuna — zbir agregata plus ostali kanali daju promenu opticaja.
-  const programiPregled = await dnevniPregledPrograma(14);
-  // Pokazatelji sistema: samo zbirni brojevi, isti za gosta i za prijavljenog.
-  const pokazateljiSistema = await danasnjeStanje();
-
   return (
     <SistemKlijent
       gost={gost}
@@ -277,8 +274,8 @@ export default async function SistemPage({
       programiPregled={programiPregled.map((r) => ({ ...r, label: labelPrograma(r.program) }))}
       razmene={razmene}
       mesta={rangMesta(mesta)}
-      proizvodjaci={proizvodjaci.map(({ id, naziv, mesto }) => ({ id, naziv, mesto }))}
-      firme={firme.map((f) => ({ id: f.id, naziv: f.naziv, mesto: f.mesto, vaucera: f.vauceri }))}
+      proizvodjaci={proizvodjaci}
+      firme={firme.map((f) => ({ id: f.id, naziv: f.naziv, mesto: f.mesto, vrsta: f.vrsta, vaucera: f.vauceri }))}
       vauceri={vauceriUPonudi.map((v) => ({
         id: v.id, opis: v.opis, davalac: v.upis?.naziv ?? v.naziv, mesto: v.mesto,
         poen: v.poenaPoVauceru ?? 0, preostalo: v._count.vauceri,
