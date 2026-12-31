@@ -36,6 +36,8 @@ const TAG: Record<string, string> = {
   es: "es-ES",
   fr: "fr-FR",
   el: "el-GR",
+  sl: "sl-SI",
+  cs: "cs-CZ",
 };
 
 /** Podrazumevano srpska latinica — nepoznat locale ne sme da obori prikaz. */

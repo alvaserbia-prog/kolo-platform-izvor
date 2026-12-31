@@ -456,6 +456,11 @@ export async function GET() {
     // Pozivnica (Politika čl. 15 st. 2; stavke 444–468): čija je pozivnica i koga je
     // korisnik pozvao, dok zapis postoji.
     pozivnica: await pozivniceZaIzvoz(userId),
+    // „Nismo se upoznali lično" na spisku razmena: samo ono što je korisnik sam označio.
+    razmeneBezSusreta: await prisma.razmenaBezSusreta.findMany({
+      where: { clanId: userId },
+      select: { gost: { select: { pseudonim: true } }, createdAt: true },
+    }),
     praceneKategorije,
     // Set 5.1.2 — program raspodele hrane i lanac (nabavke Glave X i XI): prijave na poziv,
     // karike sa snimljenim ugovorom, zapisnici u kojima je korisnik predao ili primio robu, vaučeri.

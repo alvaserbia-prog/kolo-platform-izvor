@@ -92,7 +92,7 @@ Najbolje je, da se dobita v živo. Tako je tveganje manjše, nastane pa tudi poz
       {
         id: 7,
         pitanje: `Kako vstopim v Kolo in kaj s tem pridobim?`,
-        odgovor: `V Kolo te uvede nekdo, ki je že v njem. Če te potrdi član Kola, ki te osebno pozna, postaneš član Kola. Če te uvede član Kola po telefonskem pogovoru ali gost Kola, ki te pozna, postaneš gost Kola. V obeh primerih pokažeš ali narekuješ svojo kodo. Dokumenti niso potrebni.
+        odgovor: `V Kolo te uvede nekdo, ki je že v njem. Če te potrdi član Kola, ki te osebno pozna, postaneš član Kola. Če te uvede član Kola po telefonskem pogovoru ali gost Kola, ki te pozna, postaneš gost Kola. Tistemu, ki te osebno pozna, pokažeš ali narekuješ svojo kodo, po telefonskem pogovoru pa koda ni potrebna. Dokumenti niso potrebni.
 
 Kaj lahko počneš že pred vstopom: objavljaš oglase, kolikor hočeš, odgovarjaš tistim, ki se ti oglasijo, prepisuješ in prejemaš POENE, jemlješ bone in sam pišeš oglaševalcem, do treh novih pogovorov na dan. Dokler nisi v Kolu, tvoj oglas nosi oznako, da še nisi v verigi poznanstev.
 
@@ -113,7 +113,7 @@ Gosta Kola pozneje potrdi član Kola, ki ga osebno pozna. Član Kola, drugače k
       {
         id: 118,
         pitanje: `Koliko ljudi lahko potrdim ali uvedem?`,
-        odgovor: `Število ni omejeno, omejen je tempo: največ pet potrditev v 24 urah. Štejejo vse tvoje potrditve in uvedbe, tudi tiste s seznama povezanih. Vsaka se neha šteti 24 ur po tem, ko je bila dana, in šele takrat lahko daš naslednjo. Ob tretji, četrti in peti prejmeš opozorilo. Vse drugo deluje kot običajno. Če uvajaš več ljudi, potrditve razporedi na več dni.`,
+        odgovor: `Število ni omejeno, omejen je tempo: največ pet potrditev v 24 urah. Štejejo vse tvoje potrditve in uvedbe, tudi tiste s seznama povezanih. Vsaka se neha šteti 24 ur po tem, ko je bila dana, in šele takrat lahko daš naslednjo. Ob tretji, četrti in peti vidiš, koliko ljudi si potrdil in koliko jih še lahko. Vse drugo deluje kot običajno. Če uvajaš več ljudi, potrditve razporedi na več dni.`,
       },
       {
         id: 119,

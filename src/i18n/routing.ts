@@ -41,9 +41,15 @@ export const routing = defineRouting({
   // 🇬🇷 GRČKI dodat 24.12.2026 (odluka vlasnika): tekst sajta i česta pitanja. KOLO, POEN i
   // ZRNO ostaju latinicom. Termini: docs/recnik-el.md.
   //
+  // 🇸🇮 SLOVENAČKI dodat 31.12.2026 (odluka vlasnika): tekst sajta i česta pitanja.
+  // Termini: docs/recnik-sl.md.
+  //
+  // 🇨🇿 ČEŠKI dodat 31.12.2026 (odluka vlasnika): tekst sajta i česta pitanja.
+  // Termini: docs/recnik-cs.md.
+  //
   // 🇷🇺 RUSKI je aktivan i izložen u prekidaču jezika (od 2026-08-05).
   // Prevod: messages/ru.json — vidi docs/i18n-ruski-plan.md.
-  locales: ["sr", "sr-Cyrl", "en", "ru", "hr", "hu", "bs", "sk", "mk", "de", "it", "es", "fr", "el"],
+  locales: ["sr", "sr-Cyrl", "en", "ru", "hr", "hu", "bs", "sk", "mk", "de", "it", "es", "fr", "el", "sl", "cs"],
   defaultLocale: "sr",
   localePrefix: "never",
 });

@@ -752,6 +752,8 @@
     "razmene_opis": "Kolo-vendégek, akikkel cseréltél. Ha találkoztatok, és tudod, hogy valódi ember, jelöld meg, hogy ismeritek egymást, és ő Kolo-taggá válik. Ezért nem jegyeznek be POEN-t.",
     "razmene_izjava": "@{pseudonim} felhasználóval a csere során találkoztam, és saját felelősségemre állítom, hogy valós személy, és hogy a fiókot ugyanaz a személy használja. Nincs tudomásom arról, hogy más fiókja lenne a KOLO rendszerben.",
     "razmene_dugme": "Ismerjük egymást",
+    "razmene_nismo": "Személyesen nem találkoztunk",
+    "razmene_sklonjeno": "@{pseudonim} már nem szerepel ezen a listán. Ha újra cseréltek, ismét megjelenik.",
     "razmene_fali_izjava": "Jelöld be, hogy a csere során találkoztatok.",
     "razmene_uspeh": "@{pseudonim} mostantól Kolo-tag.",
     "razmene_greska": "Nem került bejegyzésre. Próbáld újra.",
@@ -1342,7 +1344,7 @@
     },
     "privatnost": {
       "naslov": "A KOLO platform adatvédelmi szabályzata",
-      "ver": "5.5.1"
+      "ver": "5.5.5"
     },
     "statut": {
       "naslov": "A KOLO Alapítvány alapszabálya",
@@ -1354,7 +1356,7 @@
     },
     "radnjeObrade": {
       "naslov": "Adatkezelési tevékenységek nyilvántartása",
-      "ver": "5.4.8"
+      "ver": "5.5.6"
     },
     "rizici": {
       "naslov": "Kockázatvállalási nyilatkozat",
@@ -1389,13 +1391,13 @@
     "meta_uslovi_title": "Felhasználási feltételek · KOLO",
     "meta_uslovi_desc": "A KOLO platform felhasználási feltételei, 5.5.2-os verzió",
     "meta_privatnost_title": "Adatvédelmi szabályzat · KOLO",
-    "meta_privatnost_desc": "A KOLO platform adatvédelmi szabályzata, 5.5.1-os verzió",
+    "meta_privatnost_desc": "A KOLO platform adatvédelmi szabályzata, 5.5.5-os verzió",
     "meta_statut_title": "A KOLO Alapítvány alapszabálya · KOLO",
     "meta_statut_desc": "A KOLO Alapítvány alapszabálya, 4.1-es verzió",
     "meta_dpia_title": "DPIA · KOLO",
     "meta_dpia_desc": "Adatvédelmi hatásvizsgálat, 5.4.8-os verzió",
     "meta_radnje_title": "Adatkezelési tevékenységek nyilvántartása · KOLO",
-    "meta_radnje_desc": "Személyes adatok kezelési tevékenységeinek nyilvántartása, 5.4.8-os verzió",
+    "meta_radnje_desc": "Személyes adatok kezelési tevékenységeinek nyilvántartása, 5.5.6-os verzió",
     "meta_rizici_title": "Kockázatvállalási nyilatkozat · KOLO",
     "meta_rizici_desc": "A KOLO rendszerben való részvétel kockázatainak elfogadásáról szóló nyilatkozat, 5.3.7-es verzió",
     "meta_whitepaper_title": "Whitepaper · KOLO",

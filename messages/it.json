@@ -752,6 +752,8 @@
     "razmene_opis": "Gli ospiti del Kolo con cui hai fatto uno scambio. Se vi siete incontrati e sai che si tratta di una persona reale, segna che vi conoscete, e l’ospite diventa membro del Kolo. Per questo non vengono annotati POEN.",
     "razmene_izjava": "Ho incontrato @{pseudonim} durante lo scambio e dichiaro, sotto la mia responsabilità, che è una persona reale e che ad accedere all’account è la stessa persona. Non mi risulta che abbia un altro account nel sistema KOLO.",
     "razmene_dugme": "Ci conosciamo",
+    "razmene_nismo": "Non ci siamo incontrati di persona",
+    "razmene_sklonjeno": "@{pseudonim} non è più in questo elenco. Se fate un altro scambio, comparirà di nuovo.",
     "razmene_fali_izjava": "Indica che vi siete incontrati durante lo scambio.",
     "razmene_uspeh": "@{pseudonim} ora è membro del Kolo.",
     "razmene_greska": "Non è stato annotato. Riprova.",
@@ -1342,7 +1344,7 @@
     },
     "privatnost": {
       "naslov": "Informativa sulla privacy della piattaforma KOLO",
-      "ver": "5.5.1"
+      "ver": "5.5.5"
     },
     "statut": {
       "naslov": "Statuto della Fondazione KOLO",
@@ -1354,7 +1356,7 @@
     },
     "radnjeObrade": {
       "naslov": "Registro delle attività di trattamento dei dati personali",
-      "ver": "5.4.8"
+      "ver": "5.5.6"
     },
     "rizici": {
       "naslov": "Dichiarazione di accettazione dei rischi",
@@ -1389,13 +1391,13 @@
     "meta_uslovi_title": "Condizioni d’uso · KOLO",
     "meta_uslovi_desc": "Condizioni d’uso della piattaforma KOLO, versione 5.5.2",
     "meta_privatnost_title": "Informativa sulla privacy · KOLO",
-    "meta_privatnost_desc": "Informativa sulla privacy della piattaforma KOLO, versione 5.5.1",
+    "meta_privatnost_desc": "Informativa sulla privacy della piattaforma KOLO, versione 5.5.5",
     "meta_statut_title": "Statuto della Fondazione KOLO · KOLO",
     "meta_statut_desc": "Statuto della Fondazione KOLO, versione 4.1",
     "meta_dpia_title": "DPIA · KOLO",
     "meta_dpia_desc": "Valutazione d’impatto sulla protezione dei dati personali, versione 5.4.8",
     "meta_radnje_title": "Registro delle attività di trattamento · KOLO",
-    "meta_radnje_desc": "Registro delle attività di trattamento dei dati personali, versione 5.4.8",
+    "meta_radnje_desc": "Registro delle attività di trattamento dei dati personali, versione 5.5.6",
     "meta_rizici_title": "Dichiarazione di accettazione dei rischi · KOLO",
     "meta_rizici_desc": "Dichiarazione di accettazione dei rischi della partecipazione al sistema KOLO, versione 5.3.7",
     "meta_whitepaper_title": "Whitepaper · KOLO",

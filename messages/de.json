@@ -752,6 +752,8 @@
     "razmene_opis": "Kolo-Gäste, mit denen du getauscht hast. Wenn ihr euch getroffen habt und du weißt, dass es ein echter Mensch ist, gib an, dass ihr euch kennt, und die Person wird Kolo-Mitglied. Dafür werden keine POEN eingetragen.",
     "razmene_izjava": "Ich habe @{pseudonim} beim Tausch getroffen und erkläre auf eigene Verantwortung, dass es eine echte Person ist und dass dieselbe Person das Konto nutzt. Mir ist nicht bekannt, dass sie ein weiteres Konto im KOLO-System hat.",
     "razmene_dugme": "Wir kennen uns",
+    "razmene_nismo": "Wir haben uns nicht persönlich getroffen",
+    "razmene_sklonjeno": "@{pseudonim} steht nicht mehr auf dieser Liste. Wenn ihr wieder tauscht, erscheint die Person erneut.",
     "razmene_fali_izjava": "Gib an, dass ihr euch beim Tausch getroffen habt.",
     "razmene_uspeh": "@{pseudonim} ist jetzt Kolo-Mitglied.",
     "razmene_greska": "Nicht eingetragen. Versuch es noch einmal.",
@@ -1342,7 +1344,7 @@
     },
     "privatnost": {
       "naslov": "Datenschutzerklärung der KOLO-Plattform",
-      "ver": "5.5.1"
+      "ver": "5.5.5"
     },
     "statut": {
       "naslov": "Satzung der KOLO-Stiftung",
@@ -1354,7 +1356,7 @@
     },
     "radnjeObrade": {
       "naslov": "Verzeichnis der Verarbeitungstätigkeiten",
-      "ver": "5.4.8"
+      "ver": "5.5.6"
     },
     "rizici": {
       "naslov": "Erklärung zur Übernahme der Risiken",
@@ -1389,13 +1391,13 @@
     "meta_uslovi_title": "Nutzungsbedingungen · KOLO",
     "meta_uslovi_desc": "Nutzungsbedingungen der KOLO-Plattform, Version 5.5.2",
     "meta_privatnost_title": "Datenschutzerklärung · KOLO",
-    "meta_privatnost_desc": "Datenschutzerklärung der KOLO-Plattform, Version 5.5.1",
+    "meta_privatnost_desc": "Datenschutzerklärung der KOLO-Plattform, Version 5.5.5",
     "meta_statut_title": "Satzung der KOLO-Stiftung · KOLO",
     "meta_statut_desc": "Satzung der KOLO-Stiftung, Version 4.1",
     "meta_dpia_title": "DPIA · KOLO",
     "meta_dpia_desc": "Datenschutz-Folgenabschätzung, Version 5.4.8",
     "meta_radnje_title": "Verzeichnis der Verarbeitungstätigkeiten · KOLO",
-    "meta_radnje_desc": "Verzeichnis der Tätigkeiten zur Verarbeitung personenbezogener Daten, Version 5.4.8",
+    "meta_radnje_desc": "Verzeichnis der Tätigkeiten zur Verarbeitung personenbezogener Daten, Version 5.5.6",
     "meta_rizici_title": "Erklärung zur Übernahme der Risiken · KOLO",
     "meta_rizici_desc": "Erklärung zur Übernahme der Risiken der Teilnahme am KOLO-System, Version 5.3.7",
     "meta_whitepaper_title": "Whitepaper · KOLO",

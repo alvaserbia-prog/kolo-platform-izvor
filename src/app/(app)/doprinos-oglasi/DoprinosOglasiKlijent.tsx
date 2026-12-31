@@ -29,13 +29,11 @@ interface OglasItem {
   mojaPrijava: string | null;
 }
 
-// Srpska promena po broju (bez ICU plural sintakse — lat2cyr transliteracija je ne podržava):
-// 1, 21, 31… → „aktivan zadatak"; 2–4, 22–24… → „aktivna zadatka"; ostalo → „aktivnih zadataka".
-function brojZadatakaKljuc(n: number): "aktivan_zadatak" | "aktivna_zadatka" | "aktivnih_zadataka" {
-  const jed = n % 10, sto = n % 100;
-  if (jed === 1 && sto !== 11) return "aktivan_zadatak";
-  if (jed >= 2 && jed <= 4 && (sto < 12 || sto > 14)) return "aktivna_zadatka";
-  return "aktivnih_zadataka";
+// Oblik po pravilu množine jezika čitaoca (u češkom i slovačkom 22 nije isto što i 2, kao u srpskom).
+function brojZadatakaKljuc(n: number, jezik: string): "aktivan_zadatak" | "aktivna_zadatka" | "aktivnih_zadataka" {
+  const oblik = new Intl.PluralRules(intlTag(jezik)).select(n);
+  if (oblik === "one") return "aktivan_zadatak";
+  return oblik === "few" || oblik === "two" ? "aktivna_zadatka" : "aktivnih_zadataka";
 }
 
 const sourceCls: Record<string, string> = {
@@ -46,6 +44,7 @@ const sourceCls: Record<string, string> = {
 
 export default function DoprinosOglasiKlijent({ oglasi, isVerified, ulazZaPotvrde = null }: { oglasi: OglasItem[]; isVerified: boolean; ulazZaPotvrde?: "OPSTE" | "ZADRUGA" | null }) {
   const t = useTranslations("doprinosOglasi");
+  const locale = useLocale();
 
   const prijavaStatusBadge: Record<string, { label: string; cls: string }> = {
     PENDING:  { label: t("prijava_cekanje"), cls: "bg-kolo-gold-100 text-kolo-gold-700 border-kolo-gold-100" },
@@ -79,7 +78,7 @@ export default function DoprinosOglasiKlijent({ oglasi, isVerified, ulazZaPotvrd
       {oglasi.length > 0 && (
         <Kartica padding="sm" className="text-center text-sm">
           <p className="text-lg font-bold text-kolo-text">{oglasi.length}</p>
-          <p className="text-xs text-kolo-muted mt-0.5">{t(brojZadatakaKljuc(oglasi.length))}</p>
+          <p className="text-xs text-kolo-muted mt-0.5">{t(brojZadatakaKljuc(oglasi.length, locale))}</p>
         </Kartica>
       )}
 

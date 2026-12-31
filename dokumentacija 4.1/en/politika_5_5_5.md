@@ -218,7 +218,7 @@
 
 (3) After the verification, the verified person receives a notification with the verifier's pseudonym and may report that they do not know the verifier (Article 15 paragraph 5 of the Rulebook on Proof of Reality).
 
-(4) When you become a Kolo member, the Platform shows you the list of linked users from the record of the chain of acquaintances (Article 17 of the Rulebook on Proof of Reality); the list does not collect new data. When, as a Kolo member, you exchange goods and services with a Kolo guest, the Platform shows you that Kolo guest from the contribution ledger between the two of you, so that you can confirm them if you met during the exchange (Article 5 paragraph 5 of the Rulebook on Proof of Reality); this does not collect new data either.
+(4) When you become a Kolo member, the Platform shows you the list of linked users from the record of the chain of acquaintances (Article 17 of the Rulebook on Proof of Reality); the list does not collect new data. When, as a Kolo member, you exchange goods and services with a Kolo guest, the Platform shows you that Kolo guest from the contribution ledger between the two of you, so that you can confirm them if you met during the exchange (Article 5 paragraph 5 of the Rulebook on Proof of Reality); this display in itself does not collect new data. If you mark that you have not met in person, the Platform records that choice and its time, so that it does not show you that Kolo guest until you exchange again; the choice changes no one's status, is not shown to other users and is deleted when the status of either of you ends.
 
 (5) Purpose of processing: establishing the reality and continuity of users and the integrity of the ledger of the common good.
 

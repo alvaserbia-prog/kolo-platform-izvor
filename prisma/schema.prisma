@@ -627,6 +627,8 @@ model User {
   // ─── Set 4.8.2: statusi, potvrda gosta Kola, spisak za poziv ──────
   potvrdeClanaPrimljene            PotvrdaClana[]                 @relation("PotvrdaClanaPotvrdjeni")
   potvrdeClanaDate                 PotvrdaClana[]                 @relation("PotvrdaClanaPotvrdio")
+  razmeneBezSusretaMoje            RazmenaBezSusreta[]            @relation("BezSusretaClan")
+  razmeneBezSusretaOMeni           RazmenaBezSusreta[]            @relation("BezSusretaGost")
   potvrdePostojanjaKaoDete         PotvrdaPostojanjaDeteta[]      @relation("PostojanjeDete")
   potvrdePostojanjaKaoRoditelj     PotvrdaPostojanjaDeteta[]      @relation("PostojanjeRoditelj")
   potvrdePostojanjaDate            PotvrdaPostojanjaDeteta[]      @relation("PostojanjePotvrdio")
@@ -667,7 +669,7 @@ model User {
   pozivnicaNevaziAt                DateTime?
   poverljivostPozivaAt             DateTime? // izjava o poverljivosti pre prvog otvaranja poziva (dokaz stvarnosti čl. 10 st. 3, S2-M1); samo trenutak
   avatar                           String?
-  // Izabrani jezik korisnika (next-intl locale): "sr" | "sr-Cyrl" | "en" | "ru" | "hr" | "hu" | "bs" | "sk" | "mk" | "de" | "it" | "es" | "fr" | "el".
+  // Izabrani jezik korisnika (next-intl locale): "sr" | "sr-Cyrl" | "en" | "ru" | "hr" | "hu" | "bs" | "sk" | "mk" | "de" | "it" | "es" | "fr" | "el" | "sl" | "cs".
   // Koristi se za jezik notifikacija/email-ova i podrazumevani prikaz po prijavi.
   jezik                            String                         @default("sr")
   // Email obaveštenja o događajima koji traže pažnju (verifikacija, odluke o
@@ -3691,6 +3693,20 @@ enum NacinPotvrdeClana {
 ///
 /// 🔴 Poništenje potvrde koja je pokrenula lanac NE obara potvrde iz lanca
 /// (`lanacOdId` je samo trag).
+/// „Nismo se upoznali lično" na spisku „Razmenili ste": član Kola sklanja gosta Kola sa
+/// svog spiska. Ništa ne potvrđuje i ne odbija; gost se vraća na spisak posle nove
+/// razmene (`createdAt` prepisa posle ovog). Vidi ga samo onaj ko je kliknuo.
+model RazmenaBezSusreta {
+  clanId    String
+  clan      User     @relation("BezSusretaClan", fields: [clanId], references: [id], onDelete: Cascade)
+  gostId    String
+  gost      User     @relation("BezSusretaGost", fields: [gostId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+
+  @@id([clanId, gostId])
+  @@index([gostId])
+}
+
 model PotvrdaClana {
   id               String             @id @default(uuid())
   verifikacijaId   String

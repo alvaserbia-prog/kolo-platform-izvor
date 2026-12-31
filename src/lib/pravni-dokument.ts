@@ -30,6 +30,8 @@ const NAPOMENA_O_JEZIKU: Record<string, string> = {
   es: "> **Los documentos están disponibles en serbio y en inglés.** A continuación se muestra la traducción al inglés. El original en serbio es el jurídicamente vinculante.",
   fr: "> **Les actes sont disponibles en serbe et en anglais.** La traduction anglaise est affichée ci-dessous. L’original serbe est juridiquement contraignant.",
   el: "> **Οι πράξεις είναι διαθέσιμες στα σερβικά και στα αγγλικά.** Πιο κάτω εμφανίζεται η αγγλική μετάφραση. Νομικά δεσμευτικό είναι το σερβικό πρωτότυπο.",
+  sl: "> **Akti so na voljo v srbščini in angleščini.** Spodaj je angleški prevod. Pravno zavezujoč je srbski izvirnik.",
+  cs: "> **Akty jsou dostupné v srbštině a angličtině.** Níže je anglický překlad. Právně závazný je srbský originál.",
   mk: "> **Актите се достапни на српски и на англиски јазик.** Подолу е српскиот оригинал, кој е правно обврзувачки.",
 };
 

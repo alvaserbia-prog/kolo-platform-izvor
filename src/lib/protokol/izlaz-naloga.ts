@@ -87,6 +87,8 @@ export type IzlazNaloga = {
  *     operativni čl. 28 st. 1): prijave na termine se brišu (čuvaju se dok traje ugovor),
  *     a datum zaključenja i prestanka ugovora ostaje (Politika čl. 30 st. 8, radnja br. 30);
  * 14. proizvođač domaće hrane — red sa mestom i adresom se briše, pa tačka nestaje sa mape.
+ * 15. „Nismo se upoznali lično" na spisku razmena — briše se i ono što je nalog označio i
+ *     ono što su drugi označili o njemu.
  */
 export async function ugasiOznakeNaloga(tx: Tx, userId: string): Promise<IzlazNaloga> {
   const u = await tx.user.findUnique({
@@ -129,6 +131,9 @@ export async function ugasiOznakeNaloga(tx: Tx, userId: string): Promise<IzlazNa
     where: { userId, donatorIme: { not: null } },
     data: { donatorIme: null, imePovucenoAt: sada },
   });
+
+  // 15. „Nismo se upoznali lično" na spisku razmena.
+  await tx.razmenaBezSusreta.deleteMany({ where: { OR: [{ clanId: userId }, { gostId: userId }] } });
 
   // 7. Predlog za nabavku.
   await tx.predlogNabavke.deleteMany({ where: { userId } });

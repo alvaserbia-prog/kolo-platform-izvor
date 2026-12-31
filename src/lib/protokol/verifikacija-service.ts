@@ -1003,7 +1003,8 @@ export async function potvrdiSaSpiskaPovezanih(
  * Spisak razmena (dokaz stvarnosti čl. 5 st. 1 t. 1 i st. 5; set 5.2.3): za člana Kola,
  * odnosno osnivača, gosti Kola sa kojima ima bar jednu razmenu (`USLOV_RAZMENE`),
  * u bilo kom smeru. Prazan za svakog ko nije potvrđen. Sastavlja se iz evidencije
- * prepisa između te dve strane; ništa se ne prikuplja i ništa se ne čuva.
+ * prepisa između te dve strane. Čuva se samo „Nismo se upoznali lično"
+ * (`RazmenaBezSusreta`): takav gost se ne prikazuje dok sa njim nema nove razmene.
  *
  * 🔴 Ovo NIJE praćenje prepisa: čita se samo da li su dve strane razmenile, da bi
  * član Kola dobio priliku da da ličnu izjavu. Bez izjave se ništa ne potvrđuje.
@@ -1020,20 +1021,31 @@ export async function spisakRazmenaZa(
   const w = ja.wallet.id;
   const prepisi = await db.transaction.findMany({
     where: { ...USLOV_RAZMENE, OR: [{ fromWalletId: w }, { toWalletId: w }] },
-    select: { fromWalletId: true, toWalletId: true },
+    select: { fromWalletId: true, toWalletId: true, createdAt: true },
   });
-  const drugi = new Set<string>();
+  const poslednja = new Map<string, Date>();
   for (const p of prepisi) {
     const id = p.fromWalletId === w ? p.toWalletId : p.fromWalletId;
-    if (id) drugi.add(id);
+    if (!id) continue;
+    const pre = poslednja.get(id);
+    if (!pre || p.createdAt > pre) poslednja.set(id, p.createdAt);
   }
-  if (drugi.size === 0) return [];
-  const ljudi = await db.user.findMany({
-    where: { wallet: { id: { in: [...drugi] } }, status: "ACTIVE", deaktiviranAt: null },
-    select: IZBOR_UCESNIKA,
-    orderBy: { pseudonim: "asc" },
-  });
+  if (poslednja.size === 0) return [];
+  const [ljudi, sklonjeni] = await Promise.all([
+    db.user.findMany({
+      where: { wallet: { id: { in: [...poslednja.keys()] } }, status: "ACTIVE", deaktiviranAt: null },
+      select: { ...IZBOR_UCESNIKA, wallet: { select: { id: true } } },
+      orderBy: { pseudonim: "asc" },
+    }),
+    db.razmenaBezSusreta.findMany({ where: { clanId: userId }, select: { gostId: true, createdAt: true } }),
+  ]);
+  const sklonjenAt = new Map(sklonjeni.map((s) => [s.gostId, s.createdAt]));
   return ljudi
+    .filter((l) => {
+      const sklonjen = sklonjenAt.get(l.id);
+      const razmena = l.wallet && poslednja.get(l.wallet.id);
+      return !sklonjen || (!!razmena && razmena > sklonjen);
+    })
     .filter((l) => statusUcesnika(l) === "CLAN_BEZ_POTVRDE")
     .map((l) => ({ userId: l.id, pseudonim: l.pseudonim }));
 }
@@ -1159,6 +1171,23 @@ export async function javiRazmenuSaGostom(aId: string, bId: string, iznos: numbe
   } catch (e) {
     console.error("[verifikacija] razmena sa gostom nije javljena", aId, bId, e);
   }
+}
+
+/**
+ * „Nismo se upoznali lično": član Kola sklanja gosta Kola sa svog spiska razmena.
+ * 🔴 Ne potvrđuje, ne odbija i ne menja ničiji status; gosta i dalje može da potvrdi
+ * neko drugi, a posle nove razmene se vraća na spisak.
+ */
+export async function skloniRazmenuBezSusreta(clanId: string, gostId: string): Promise<void> {
+  const naSpisku = (await spisakRazmenaZa(clanId)).some((p) => p.userId === gostId);
+  // Već sklonjen ili više nije gost Kola: nema šta da se skloni, spisak je već tačan.
+  if (!naSpisku) return;
+  const sada = new Date();
+  await prisma.razmenaBezSusreta.upsert({
+    where: { clanId_gostId: { clanId, gostId } },
+    create: { clanId, gostId, createdAt: sada },
+    update: { createdAt: sada },
+  });
 }
 
 /** Najkraće obrazloženje odluke Fondacije o potvrdi gosta Kola. */

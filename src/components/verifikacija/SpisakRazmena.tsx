@@ -18,6 +18,9 @@ type Razmena = { id: string; pseudonim: string };
  * 🔴 Razmena nikoga ne potvrđuje: svaka osoba se označava posebno, uz izjavu da se
  * član Kola sa njom sreo pri razmeni. Svaka označena osoba je posebna potvrda gosta
  * Kola — ulazi u dnevni tempo i u nadzor, bez POEN-a.
+ *
+ * „Nismo se upoznali lično" sklanja osobu sa spiska i ništa ne potvrđuje; vraća se
+ * posle nove razmene (odluka vlasnika 31.12.2026).
  */
 export default function SpisakRazmena({ pocetni }: { pocetni: Razmena[] | null }) {
   const t = useTranslations("verifikacija");
@@ -64,6 +67,26 @@ export default function SpisakRazmena({ pocetni }: { pocetni: Razmena[] | null }
     }
   }
 
+  async function skloni(p: Razmena) {
+    setPoruka(null);
+    setRadi(p.id);
+    try {
+      const res = await fetch("/api/verifikacija/razmene", {
+        method: "DELETE",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ userId: p.id }),
+      });
+      const data = await res.json().catch(() => null);
+      if (!res.ok) throw new Error(data?.error ?? t("razmene_greska"));
+      setPoruka({ tekst: t("razmene_sklonjeno", { pseudonim: p.pseudonim }), greska: false });
+      await ucitaj();
+    } catch (e) {
+      setPoruka({ tekst: e instanceof Error ? e.message : t("razmene_greska"), greska: true });
+    } finally {
+      setRadi(null);
+    }
+  }
+
   if (!lista || lista.length === 0) return poruka ? <Obavestenje vrsta={poruka.greska ? "greska" : "uspeh"}>{poruka.tekst}</Obavestenje> : null;
 
   return (
@@ -84,9 +107,14 @@ export default function SpisakRazmena({ pocetni }: { pocetni: Razmena[] | null }
               />
               <span>{t("razmene_izjava", { pseudonim: p.pseudonim })}</span>
             </label>
-            <Dugme disabled={radi !== null} onClick={() => potvrdi(p)} className="mt-3">
-              {t("razmene_dugme")}
-            </Dugme>
+            <div className="mt-3 flex flex-wrap gap-2">
+              <Dugme disabled={radi !== null} onClick={() => potvrdi(p)}>
+                {t("razmene_dugme")}
+              </Dugme>
+              <Dugme varijanta="sekundarno" disabled={radi !== null} onClick={() => skloni(p)}>
+                {t("razmene_nismo")}
+              </Dugme>
+            </div>
           </li>
         ))}
       </ul>

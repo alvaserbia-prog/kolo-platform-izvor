@@ -164,8 +164,9 @@ export const AKT_POLITIKA: Akt = {
   // 5.4.7 — čl. 22, 23, 24 i 29: upis bez odnosa i sedišta, bez fotografije cenovnika; vaučer potvrđuje samo ko vodi upis; čl. 16 st. 1 (24.12.2026).
   // 5.4.8 — čl. 6 i 7: mesto je podatak naloga (osnov: ugovor), ne dobrovoljan; čl. 37: briše se prestankom statusa.
   // 5.5.1 — čl. 22 st. 3: vaučeri u ponudi prikazuju se i na profilu onoga ko vodi upis (26.12.2026).
-  verzija: "5.5.1",
-  fajl: "politika_5_5_1.md",
+  // 5.5.5 — čl. 15 st. 4: „Nismo se upoznali lično“ na spisku razmena beleži izbor i vreme (31.12.2026).
+  verzija: "5.5.5",
+  fajl: "politika_5_5_5.md",
 };
 
 /**

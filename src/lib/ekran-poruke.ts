@@ -8,8 +8,8 @@
  * aplikacije ne radi ništa osim React-a.
  */
 
-/** Isti spisak kao `src/i18n/routing.ts` — kad se tamo doda jezik, dodati i ovde. */
-export type EkranJezik = "sr" | "sr-Cyrl" | "en" | "ru" | "hr" | "hu" | "bs" | "sk" | "mk" | "de" | "it" | "es" | "fr" | "el";
+/** Isti spisak kao `src/i18n/routing.ts`, uz `JEZICI_U_PRIPREMI` — kad se tamo doda jezik, dodati i ovde. */
+export type EkranJezik = "sr" | "sr-Cyrl" | "en" | "ru" | "hr" | "hu" | "bs" | "sk" | "mk" | "de" | "it" | "es" | "fr" | "el" | "sl" | "cs";
 
 export type EkranTekst = {
   oznaka: string;
@@ -144,6 +144,22 @@ export const PAD_SISTEMA: Skup = {
     dugme: "Δοκίμασε ξανά",
     pocetna: "Στην αρχική",
   },
+  sl: {
+    oznaka: "Napaka",
+    naslov: "Nekaj ni v redu",
+    telo: "Prišlo je do napake in ta del trenutno ni na voljo.",
+    dopuna: "Poglej znova malo pozneje. Tvoji zapisi so varni.",
+    dugme: "Poskusi znova",
+    pocetna: "Domov",
+  },
+  cs: {
+    oznaka: "Chyba",
+    naslov: "Něco není v pořádku",
+    telo: "Došlo k chybě a tato část je momentálně nedostupná.",
+    dopuna: "Podívej se sem znovu o něco později. Tvoje záznamy jsou v bezpečí.",
+    dugme: "Zkusit znovu",
+    pocetna: "Na úvodní stránku",
+  },
 };
 
 /**
@@ -266,6 +282,22 @@ export const ODRZAVANJE: Skup = {
     dugme: "",
     pocetna: "Στην αρχική",
   },
+  sl: {
+    oznaka: "Dela v teku",
+    naslov: "Na sistemu potekajo dela",
+    telo: "Trenutno uvajamo in izboljšujemo sistem KOLO, zato platforma za kratek čas ni na voljo.",
+    dopuna: "Poglej znova malo pozneje. Tvoji zapisi so varni.",
+    dugme: "",
+    pocetna: "Domov",
+  },
+  cs: {
+    oznaka: "Probíhají práce",
+    naslov: "Na systému probíhají práce",
+    telo: "Právě zavádíme a vylepšujeme systém KOLO, proto je platforma nakrátko nedostupná.",
+    dopuna: "Podívej se sem znovu o něco později. Tvoje záznamy jsou v bezpečí.",
+    dugme: "",
+    pocetna: "Na úvodní stránku",
+  },
 };
 
 /** 404 — stranica ne postoji. Nije pad sistema, pa i poruka mora da bude druga. */
@@ -382,9 +414,28 @@ export const NEMA_STRANICE: Skup = {
     dugme: "",
     pocetna: "Στην αρχική",
   },
+  sl: {
+    oznaka: "Napaka 404",
+    naslov: "Ta stran ne obstaja",
+    telo: "Naslov se je morda spremenil.",
+    dopuna: "Sistem deluje normalno. Vrni se domov in nadaljuj od tam.",
+    dugme: "",
+    pocetna: "Domov",
+  },
+  cs: {
+    oznaka: "Chyba 404",
+    naslov: "Tato stránka neexistuje",
+    telo: "Adresa se možná změnila.",
+    dopuna: "Systém funguje normálně. Vrať se na úvodní stránku a pokračuj odtud.",
+    dugme: "",
+    pocetna: "Na úvodní stránku",
+  },
 };
 
-export const JEZICI: EkranJezik[] = ["sr", "sr-Cyrl", "en", "ru", "hr", "hu", "bs", "sk", "mk", "de", "it", "es", "fr", "el"];
+export const JEZICI: EkranJezik[] = ["sr", "sr-Cyrl", "en", "ru", "hr", "hu", "bs", "sk", "mk", "de", "it", "es", "fr", "el", "sl", "cs"];
+
+/** Tekst ekrana je spreman, a jezik još nije uključen u `routing.ts` (čeka `messages/<kod>.json`). */
+export const JEZICI_U_PRIPREMI: EkranJezik[] = [];
 
 export function normalizujJezik(vrednost: string | undefined | null): EkranJezik {
   return JEZICI.includes(vrednost as EkranJezik) ? (vrednost as EkranJezik) : "sr";
@@ -416,5 +467,7 @@ export function htmlLang(jezik: EkranJezik): string {
   if (jezik === "it") return "it";
   if (jezik === "es") return "es";
   if (jezik === "fr") return "fr";
+  if (jezik === "sl") return "sl";
+  if (jezik === "cs") return "cs";
   return "sr";
 }

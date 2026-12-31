@@ -15,7 +15,7 @@ const IZVOR = "sr";
 // Namespace "admin" u ru.json OSTAJE srpski po odluci vlasnika; to ne remeti
 // paritet jer se porede KLJUČEVI, ne vrednosti. NE dodavati izuzetke ovde —
 // time bi se izgubila zaštita nad ostalim namespace-ovima.
-const CILJEVI = ["en", "ru", "hr", "hu", "bs", "sk", "mk", "de", "it", "es", "fr", "el"];
+const CILJEVI = ["en", "ru", "hr", "hu", "bs", "sk", "mk", "de", "it", "es", "fr", "el", "sl", "cs"];
 
 function leafKeys(obj, prefix = "") {
   let keys = [];
@@ -105,6 +105,13 @@ const ISTO_KAO_EN_PO_JEZIKU = {
     "registracija.email",
     "javneKomponente.footer_link_kolacici",
     "landing.sta_2_istakni",
+  ]),
+  // „OK“, „Software“ i „Cookies“ se na češkom pišu isto.
+  cs: new Set([
+    "common.u_redu",
+    "javneKomponente.footer_softver_label",
+    "javneKomponente.footer_link_kolacici",
+    "zajednickoDobroPage.softver_naslov",
   ]),
   // „Home“, „OK“, „Email“, „Password“, „Nickname“, „Zoom“, „Software“, „Partnership“, „Sponsor“, „Media“ i „POEN“.
   it: new Set([

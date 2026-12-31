@@ -216,7 +216,7 @@
 
 (3) Posle verifikacije verifikovani dobija obaveštenje sa pseudonimom verifikatora i može prijaviti da verifikatora ne poznaje (član 15 stav 5 Pravilnika o dokazu stvarnosti).
 
-(4) Kada postanete član Kola, Platforma Vam iz evidencije lanca poznanstava prikazuje spisak povezanih (član 17 Pravilnika o dokazu stvarnosti); spisak ne prikuplja nove podatke. Kada kao član Kola razmenite dobra sa gostom Kola, Platforma Vam iz evidencije doprinosa između vas dvoje prikazuje tog gosta Kola, da biste ga mogli potvrditi ako ste se pri razmeni sreli (član 5 stav 5 Pravilnika o dokazu stvarnosti); ni time se ne prikupljaju novi podaci.
+(4) Kada postanete član Kola, Platforma Vam iz evidencije lanca poznanstava prikazuje spisak povezanih (član 17 Pravilnika o dokazu stvarnosti); spisak ne prikuplja nove podatke. Kada kao član Kola razmenite dobra sa gostom Kola, Platforma Vam iz evidencije doprinosa između vas dvoje prikazuje tog gosta Kola, da biste ga mogli potvrditi ako ste se pri razmeni sreli (član 5 stav 5 Pravilnika o dokazu stvarnosti); taj prikaz sam po sebi ne prikuplja nove podatke. Ako označite da se niste upoznali lično, Platforma beleži taj izbor i njegovo vreme, da Vam tog gosta Kola ne bi prikazivala dok ponovo ne razmenite; izbor ničiji status ne menja, drugim korisnicima se ne prikazuje i briše se kada bilo kome od vas dvoje prestane status.
 
 (5) Svrha obrade: utvrđivanje stvarnosti i kontinuiteta korisnika i integritet evidencije zajedničkog dobra.
 

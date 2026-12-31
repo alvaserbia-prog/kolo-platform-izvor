@@ -752,6 +752,8 @@
     "razmene_opis": "Hostia Kola, s ktorými si uskutočnil výmenu. Ak ste sa stretli a vieš, že je to skutočný človek, označ, že sa poznáte, a stane sa členom Kola. POEN sa za toto nezapisuje.",
     "razmene_izjava": "S @{pseudonim} som sa stretol pri výmene a na vlastnú zodpovednosť tvrdím, že je to skutočná osoba a že k účtu pristupuje tá istá osoba. Nie je mi známe, že by mala iný účet v systéme KOLO.",
     "razmene_dugme": "Poznáme sa",
+    "razmene_nismo": "Osobne sme sa nestretli",
+    "razmene_sklonjeno": "@{pseudonim} už nie je na tomto zozname. Ak znova uskutočníte výmenu, opäť sa tu objaví.",
     "razmene_fali_izjava": "Označ, že ste sa stretli pri výmene.",
     "razmene_uspeh": "@{pseudonim} je teraz člen Kola.",
     "razmene_greska": "Nezapísalo sa. Skús to znova.",
@@ -1342,7 +1344,7 @@
     },
     "privatnost": {
       "naslov": "Zásady ochrany súkromia platformy KOLO",
-      "ver": "5.5.1"
+      "ver": "5.5.5"
     },
     "statut": {
       "naslov": "Štatút KOLO Fondácie",
@@ -1354,7 +1356,7 @@
     },
     "radnjeObrade": {
       "naslov": "Záznamy o spracovateľských činnostiach osobných údajov",
-      "ver": "5.4.8"
+      "ver": "5.5.6"
     },
     "rizici": {
       "naslov": "Vyhlásenie o prijatí rizík",
@@ -1389,13 +1391,13 @@
     "meta_uslovi_title": "Podmienky používania · KOLO",
     "meta_uslovi_desc": "Podmienky používania platformy KOLO, verzia 5.5.2",
     "meta_privatnost_title": "Zásady ochrany súkromia · KOLO",
-    "meta_privatnost_desc": "Zásady ochrany súkromia platformy KOLO, verzia 5.5.1",
+    "meta_privatnost_desc": "Zásady ochrany súkromia platformy KOLO, verzia 5.5.5",
     "meta_statut_title": "Štatút KOLO Fondácie · KOLO",
     "meta_statut_desc": "Štatút KOLO Fondácie, verzia 4.1",
     "meta_dpia_title": "DPIA · KOLO",
     "meta_dpia_desc": "Posúdenie vplyvu na ochranu osobných údajov, verzia 5.4.8",
     "meta_radnje_title": "Záznamy o spracovateľských činnostiach · KOLO",
-    "meta_radnje_desc": "Záznamy o spracovateľských činnostiach osobných údajov, verzia 5.4.8",
+    "meta_radnje_desc": "Záznamy o spracovateľských činnostiach osobných údajov, verzia 5.5.6",
     "meta_rizici_title": "Vyhlásenie o prijatí rizík · KOLO",
     "meta_rizici_desc": "Vyhlásenie o prijatí rizík účasti v systéme KOLO, verzia 5.3.7",
     "meta_whitepaper_title": "Whitepaper · KOLO",
