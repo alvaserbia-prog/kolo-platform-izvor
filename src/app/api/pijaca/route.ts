@@ -246,7 +246,7 @@ export async function POST(req: NextRequest) {
   // Nalog bez mesta dobija mesto sa oglasa. Ne baca.
   await upisiMestoSaOglasa(session.user.id, mesto);
 
-  // Doprinos sadržaju platforme (Pravilnik čl. 38) — 1.000 POEN za PRVU ponudu koja ispunjava
+  // Doprinos sadržaju platforme (Pravilnik čl. 38) — 1.200 POEN za PRVU ponudu koja ispunjava
   // sadržinski minimum. Od 2026-08-11 se evidentira ODMAH, i korisniku čija stvarnost
   // još nije potvrđena; ranije je njemu samo beležen i čekao je okidač.
   await zabeleziDoprinos(session.user.id, { id: listing.id, ...oglasZaProveru, images: imagePaths });

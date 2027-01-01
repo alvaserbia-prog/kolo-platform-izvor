@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * Domaća hrana — Fondacija pregleda tri oglasa proizvođača i odobrava 5.000 POEN-a (odluka
+ * Domaća hrana — Fondacija pregleda tri oglasa proizvođača i odobrava 6.000 POEN-a (odluka
  * vlasnika 23.12.2026). Vraćanje traži razlog; oglasi ostaju na Pijaci. Poništenje
  * odobrenja (neistinita izjava) otpisuje POEN i vidi ga samo superadmin. Oglasi hrane
  * bez oznake su rezerva: Fondacija oglas označi, uz obaveštenje oglašivaču, ili ga skloni sa spiska.

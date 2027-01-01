@@ -159,13 +159,13 @@ export function smePrijavitiIzvrsenje(p: {
 /**
  * Lice povezano sa partnerom (čl. 40 st. 2): ko vodi upis tog partnera (i raniji, obrisan
  * upis istog MB, odnosno BPG), ko je podneo prijavu partnerstva ili pokroviteljstva tog
- * partnera.
+ * partnera, i radnik koga je partner odredio da očitava vaučere (odluka vlasnika 01.01.2027).
  */
 export function jePovezanoLice(
   userId: string,
-  p: { vlasniciUpisa: string[]; podnosioci: string[] },
+  p: { vlasniciUpisa: string[]; podnosioci: string[]; radnici: string[] },
 ): boolean {
-  return p.vlasniciUpisa.includes(userId) || p.podnosioci.includes(userId);
+  return p.vlasniciUpisa.includes(userId) || p.podnosioci.includes(userId) || p.radnici.includes(userId);
 }
 
 /**

@@ -15,6 +15,7 @@ import sl from "../../messages/sl.json";
 import cs from "../../messages/cs.json";
 import { lat2cyr } from "./lat2cyr";
 import { fmtBroj } from "./format";
+import { prikazPoena, type Mera } from "./mera-pravila";
 
 /**
  * Prevod poruka NA SERVERU, van next-intl konteksta zahteva.
@@ -45,8 +46,36 @@ function dohvati(izvor: unknown, put: string): string | undefined {
 
 export type Parametri = Record<string, string | number>;
 
+/** Iznosi POENA uz koje u rečenici ne stoji reč POEN, pa se iz nje ne prepoznaju. */
+const DODATNI_IZNOSI: Record<string, readonly string[]> = {
+  "notifikacije.preracun_poena_tekst": ["stari", "hranaNovi", "hranaStari"],
+};
+
+/**
+ * Koji parametri poruke su iznosi POENA: oni uz koje u srpskoj rečenici stoji reč POEN ili POENA i
+ * parametar imena `poen`. Ostali brojevi (dinari, broj oglasa, vaučera) se ne preračunavaju. Čita se
+ * srpska rečenica, jer u prevodu reč ume da stoji na drugom mestu.
+ */
+export function iznosiPoenaUPoruci(kljuc: string): Set<string> {
+  const sr = dohvati(PORUKE.sr, kljuc) ?? "";
+  return new Set([
+    "poen",
+    ...[...sr.matchAll(/\{(\w+)\}\s+POEN/g)].map((m) => m[1]),
+    ...(DODATNI_IZNOSI[kljuc] ?? []),
+  ]);
+}
+
+/** Iznos iz parametra: sirov broj ili zatečen srpski zapis („1.000“). Sve drugo daje `null`. */
+function iznosIzParametra(v: string | number): number | null {
+  if (typeof v === "number") return v;
+  return /^[-−]?\d{1,3}(\.\d{3})*$|^[-−]?\d+$/.test(v) ? Number(v.replace(/\./g, "").replace("−", "-")) : null;
+}
+
 /**
  * Vrati prevedenu poruku. Redosled: traženi jezik → srpski → `rezerva`.
+ *
+ * `mera` je mera primaoca (`mera-pravila.ts`): iznosi POENA se ispisuju u njoj, a snimljen srpski
+ * tekst uz obaveštenje ostaje u POENIMA.
  *
  * `sr-Cyrl` nema svoj fajl — koristi srpski tekst i transliteruje ga, isto kao
  * što `CirilicaProvider` radi u pregledaču.
@@ -56,6 +85,7 @@ export function prevedi(
   kljuc: string,
   parametri?: Parametri | null,
   rezerva?: string,
+  mera: Mera = "POEN",
 ): string {
   const cirilica = locale === "sr-Cyrl";
   const jezik = cirilica ? "sr" : (locale ?? "sr");
@@ -68,10 +98,15 @@ export function prevedi(
   // Parametar koji počinje sa "@" je i sam KLJUČ i prevodi se ugnežđeno — npr.
   // naziv kategorije Pijace ("@pijaca.kategorija_hrana"). Bez toga bi u rusko
   // obaveštenje ušao srpski naziv kategorije.
+  const iznosi = mera === "POEN" ? null : iznosiPoenaUPoruci(kljuc);
   const popunjen = parametri
     ? sablon.replace(/\{(\w+)\}/g, (celo, ime: string) => {
         if (!(ime in parametri)) return celo;
         const v = parametri[ime];
+        if (iznosi?.has(ime)) {
+          const poena = iznosIzParametra(v);
+          if (poena !== null) return prikazPoena(poena, mera, jezik);
+        }
         if (typeof v === "number") return fmtBroj(v, jezik);
         const s = String(v);
         if (!s.startsWith("@")) return s;
@@ -91,7 +126,8 @@ export function prevedi(
 export function opisTransakcije(
   locale: string | null | undefined,
   t: { opisKljuc: string | null; opisParametri: unknown; description: string | null },
+  mera: Mera = "POEN",
 ): string | null {
   if (!t.opisKljuc) return t.description;
-  return prevedi(locale, t.opisKljuc, (t.opisParametri ?? undefined) as Parametri | undefined, t.description ?? "");
+  return prevedi(locale, t.opisKljuc, (t.opisParametri ?? undefined) as Parametri | undefined, t.description ?? "", mera);
 }

@@ -24,11 +24,11 @@ Dary ještě nezačaly, a až začnou, budou dobrovolné a nebudou podmínkou pr
       {
         id: 44,
         pitanje: `Jaký je můj první krok a jak se dostanu k POENŮM?`,
-        odgovor: `Prvním krokem je první inzerát: zveřejni to, co máš nebo umíš, i dřív, než vstoupíš do Kola. Inzerát musí mít název, popis, fotografii, kategorii a místo. Jakmile Nadace schválí tvůj první inzerát, kterým něco nabízíš, zapíše se ti 1 000 POENŮ, jednou za účet.
+        odgovor: `Prvním krokem je první inzerát: zveřejni to, co máš nebo umíš, i dřív, než vstoupíš do Kola. Inzerát musí mít název, popis, fotografii, kategorii a místo. Jakmile Nadace schválí tvůj první inzerát, kterým něco nabízíš, zapíše se ti 1 200 POENŮ, jednou za účet.
 
-Druhým krokem je vstup do Kola. Tobě i tomu, kdo tě potvrdil nebo uvedl, se zapíše po 1 000 POENŮ, jakmile dáš první příspěvek, například tento inzerát.
+Druhým krokem je vstup do Kola. Tobě i tomu, kdo tě potvrdil nebo uvedl, se zapíše po 1 200 POENŮ, jakmile dáš první příspěvek, například tento inzerát.
 
-Potom POENY dostáváš, když někomu něco dáš nebo uděláš, protože ti je přepíše, a když někoho uvedeš nebo potvrdíš: po 1 000 POENŮ tobě i jemu, až dá první příspěvek. Úkoly pro společenství a programy podpory ještě nezačaly.`,
+Potom POENY dostáváš, když někomu něco dáš nebo uděláš, protože ti je přepíše, a když někoho uvedeš nebo potvrdíš: po 1 200 POENŮ tobě i jemu, až dá první příspěvek. Úkoly pro společenství a programy podpory ještě nezačaly.`,
       },
       {
         id: 45,
@@ -96,7 +96,7 @@ Nejlepší je setkat se osobně. Riziko je tak menší a vznikne i známost, ze 
 
 Co můžeš i před vstupem: podáváš inzeráty, kolik chceš, odpovídáš těm, kdo se ti ozvou, přepisuješ a přijímáš POENY, bereš si poukazy a sám píšeš inzerentům, nejvýše tři nové rozhovory denně. Dokud nejsi v Kole, tvůj inzerát nese označení, že ještě nejsi v řetězu známostí.
 
-Co vstupem získáš: kontaktní telefon z inzerátu, rozhovory bez denního omezení a plný přehled záznamů i s přezdívkami. Tobě i tomu, kdo tě uvedl, se zapíše po 1 000 POENŮ, jakmile dáš první příspěvek. Až začnou, otevře ti vstup i programy podpory, družstva, nákupy a ZRNO.
+Co vstupem získáš: kontaktní telefon z inzerátu, rozhovory bez denního omezení a plný přehled záznamů i s přezdívkami. Tobě i tomu, kdo tě uvedl, se zapíše po 1 200 POENŮ, jakmile dáš první příspěvek. Až začnou, otevře ti vstup i programy podpory, družstva, nákupy a ZRNO.
 
 Hosta Kola později potvrdí člen Kola, který ho osobně zná. Člen Kola na rozdíl od hosta potvrzuje druhé za členy.`,
       },
@@ -122,7 +122,7 @@ Hosta Kola později potvrdí člen Kola, který ho osobně zná. Člen Kola na r
 
 Komu se vstup do Kola zruší, stane se kandidátem Kola: účet zůstává a do Kola ho může znovu uvést nebo potvrdit někdo, kdo ho osobně zná. Komu se zruší jen potvrzení, zůstává hostem Kola.
 
-Kdo potvrdí nebo uvede někoho, kdo není skutečnou osobou, přijde o těch 1 000 POENŮ, i když je už použil, takže mu záznam jde do minusu. Falešné potvrzení je těžším porušením Podmínek užívání a zpravidla má za následek vyloučení.`,
+Kdo potvrdí nebo uvede někoho, kdo není skutečnou osobou, přijde o těch 1 200 POENŮ, i když je už použil, takže mu záznam jde do minusu. Falešné potvrzení je těžším porušením Podmínek užívání a zpravidla má za následek vyloučení.`,
       },
       {
         id: 8,
@@ -208,6 +208,11 @@ Ze svého profilu můžeš podat námitku Nadaci do 30 dnů od přepisu. Není t
 Hodnotu v dinárech nemá. Počet POENŮ v inzerátu určuješ sám a většina lidí vyjde z ceny, kterou to tak jako tak má. Nadace počítá v dinárech jen tehdy, když zapisuje POENY za dar nebo patronát, zpravidla jeden dinár, jeden POEN. Opačně to neplatí: POEN se nepřeměňuje na dináry a Nadace ho nevykupuje ani nezaručuje jeho hodnotu.`,
       },
       {
+        id: 128,
+        pitanje: `Co jsou KM POENY a € POENY?`,
+        odgovor: `Stejné POENY, zobrazené v jiné jednotce. 1 KM POEN je 60 POENŮ a 1 € POEN je 120 POENŮ. V evidenci jsou vždy celé POENY a jednotku změníš klepnutím na svůj stav.`,
+      },
+      {
         id: 2,
         pitanje: `Mohu POEN zpeněžit nebo prodat za peníze?`,
         odgovor: `Ne. POEN nemůžeš vyměnit za dináry, cizí měnu ani žádný jiný platební prostředek. Nadace ho nevykupuje ani nesměňuje.
@@ -242,7 +247,7 @@ ZRNO se nepřepisuje jinému, nedědí se a nikdo ti za něj nic nevyplácí.`,
         pitanje: `Není to nějaká pyramida nebo krypto?`,
         odgovor: `Není to ani jedno, ani druhé.
 
-Proč to není pyramida. Pyramidové schéma funguje tak, že nově příchozí platí, aby ti dřívější vydělali. Tady se za vstup neplatí, POEN se nepřeměňuje na dináry a neexistuje úroveň pod tebou: nic neteče nahoru. Když někoho potvrdíš nebo uvedeš do Kola, zapíše se po 1 000 POENŮ tobě i jemu, jednorázově a oběma stejně. Ze všeho, co tato osoba dělá později, nemáš nic; provize z cizích příspěvků neexistuje.
+Proč to není pyramida. Pyramidové schéma funguje tak, že nově příchozí platí, aby ti dřívější vydělali. Tady se za vstup neplatí, POEN se nepřeměňuje na dináry a neexistuje úroveň pod tebou: nic neteče nahoru. Když někoho potvrdíš nebo uvedeš do Kola, zapíše se po 1 200 POENŮ tobě i jemu, jednorázově a oběma stejně. Ze všeho, co tato osoba dělá později, nemáš nic; provize z cizích příspěvků neexistuje.
 
 Proč to není krypto. Kryptoměna existuje v blockchainové síti, má tržní cenu a kupuje se a prodává na burze. POEN je záznam v evidenci, kterou vede Nadace, ne token na burze. Nadace ho neprodává a na dináry se nepřeměňuje.
 
@@ -329,7 +334,7 @@ Poukazy a POENY za domácí potraviny jsou dvě oddělené věci: můžeš uděl
       {
         id: 107,
         pitanje: `Kolik POENŮ dostanu za domácí potraviny a kdy?`,
-        odgovor: `5 000 POENŮ, jednou. Náleží ti, jakmile Nadace inzeráty schválí, a zapíšou se, když jsi v Kole. Do té doby je vidíš na obrazovce POEN jako zaznamenaný příspěvek.
+        odgovor: `6 000 POENŮ, jednou. Náleží ti, jakmile Nadace inzeráty schválí, a zapíšou se, když jsi v Kole. Do té doby je vidíš na obrazovce POEN jako zaznamenaný příspěvek.
 
 Zůstávají tvoje, i když potraviny později přestaneš nabízet. Kdo už POENY dostal přes hospodářství, nedostává je znovu.`,
       },

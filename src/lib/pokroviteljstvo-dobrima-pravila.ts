@@ -385,10 +385,10 @@ export function vaziDoOd(izdato: Date, meseci: number = ROK_VAZENJA_MESECI): Dat
  *  - korisnik sa aktivnim nalogom, i kad nije u Kolu (set 5.2.1, odluka
  *    vlasnika 29.11.2026: vaučer uzima ko ima dovoljno POEN-a; uslov potvrđene
  *    stvarnosti iz čl. 4 nabavki za vaučere više ne važi);
- *  - nije podnosilac prijave tog davaoca (donacije čl. 36; povezanost se ne može
- *    proveriti iz evidencije, pa se uz to traži izričita izjava);
- *  - dao je izjavu o nepovezanosti (čl. 33 st. 1) — bez nje se vaučer ne može uzeti.
- *    🔴 Pristanak na prikaz zapisa o poništenju uz pseudonim se NE traži (set 5.3.1,
+ *  - ne vodi upis tog davaoca i nije radnik koga je on odredio da očitava vaučere
+ *    (donacije čl. 36, odluka vlasnika 31.12.2026). 🔴 Izjava o vlasništvu i srodstvu se
+ *    ne traži: niko nije mogao da je proveri, a ovo proverava server;
+ *  - 🔴 pristanak na prikaz zapisa o poništenju uz pseudonim se NE traži (set 5.3.1,
  *    odluka vlasnika 07.12.2026): zapis se prikazuje kao svaki drugi (čl. 33 st. 2);
  *  - nema već dva uzeta, a neiskorišćena vaučera (čl. 30 st. 2);
  *  - nema već uzet, a neiskorišćen vaučer iz ISTOG ugovora (čl. 30 st. 3);
@@ -399,18 +399,19 @@ export function vaziDoOd(izdato: Date, meseci: number = ROK_VAZENJA_MESECI): Dat
 export function smeUzetiVaucer(u: UcesnikProvera & {
   userId: string;
   podnosilacId: string;
-  izjavaNepovezan: boolean;
+  /** Određen da očitava vaučere tog davaoca (neopozvano ovlašćenje). */
+  jeRadnik: boolean;
   aktivnihVaucera: number;
   aktivnihIzUgovora: number;
   raspolozivo: number;
   poenaPoVauceru: number;
 }): IshodProvere {
   if (u.userId === u.podnosilacId)
-    return { ok: false, razlog: "Podnosilac prijave ne uzima vaučere svog davaoca." };
+    return { ok: false, razlog: "Ne možeš da uzmeš vaučer firme koju vodiš." };
+  if (u.jeRadnik)
+    return { ok: false, razlog: "Ne možeš da uzmeš vaučer firme za koju očitavaš vaučere." };
   if (u.deaktiviranAt || u.status !== "ACTIVE")
     return { ok: false, razlog: "Vaučer uzimaju korisnici sa aktivnim nalogom." };
-  if (!u.izjavaNepovezan)
-    return { ok: false, razlog: "Potrebna je izjava da nisi povezano lice sa davaocem." };
   if (u.aktivnihVaucera >= MAX_AKTIVNIH_VAUCERA_PO_CLANU)
     return { ok: false, razlog: "Istovremeno možeš imati najviše dva neiskorišćena vaučera." };
   if (u.aktivnihIzUgovora >= MAX_AKTIVNIH_IZ_UGOVORA)
@@ -420,6 +421,23 @@ export function smeUzetiVaucer(u: UcesnikProvera & {
     };
   if (!(u.poenaPoVauceru > 0) || u.raspolozivo < u.poenaPoVauceru)
     return { ok: false, razlog: "Nemaš dovoljno POENA za ovaj vaučer." };
+  return { ok: true };
+}
+
+// ─── Radnik koji očitava vaučere (donacije čl. 32 st. 3, nabavke čl. 34 st. 1) ───
+
+/**
+ * Ko može da bude radnik koji očitava vaučere: korisnik sa aktivnim nalogom, različit od
+ * onoga ko vodi upis. Da li je u Kolu proverava se odvojeno (`uKolu`), jer onoga ko nije
+ * korisnik koji vodi upis može da potvrdi pri dodavanju (odluka vlasnika 31.12.2026).
+ */
+export function smeBitiZaposleni(
+  n: { id: string; status: string; deaktiviranAt: Date | null },
+  vodiId: string,
+): IshodProvere {
+  if (n.id === vodiId) return { ok: false, razlog: "Ne možeš da dodaš sebe." };
+  if (n.deaktiviranAt || n.status !== "ACTIVE")
+    return { ok: false, razlog: "Radnik mora da ima aktivan nalog." };
   return { ok: true };
 }
 
@@ -677,9 +695,10 @@ export function generisiUgovorDobraTekst(p: {
     "Član 4. Donacija je dobrovoljna i bez naknade i Davalac njome ne stiče prednost u postupcima Fondacije.",
     `Član 5. Davalac se obavezuje da do isteka roka važenja vaučera drži robu raspoloživu, odnosno obezbedi termine, i da robu, odnosno uslugu da u istom kvalitetu kao drugim licima.`,
     "Član 6. Lice kome je vaučer izdat stiče sopstveno pravo da od Davaoca zahteva predaju dobra, odnosno pružanje usluge. Fondacija ne stiče svojinu ni državinu dobara, ne pruža usluge i ne odgovara za ispunjenje obaveze Davaoca. Za kvalitet, nedostatke i bezbednost Davalac odgovara imaocu vaučera neposredno.",
-    "Član 7. Davalac se obavezuje da pri predaji dobra, odnosno pružanju usluge izda račun propisan za taj promet, kada je propisan.",
-    "Član 8. Poreske obaveze koje proizlaze iz ove donacije snosi Davalac u skladu sa propisima. Fondacija ne pruža poreski savet.",
-    "Član 9. Ugovor se zaključuje elektronskim putem na platformi KOLO. Podnosilac ga potpisuje pri podnošenju prijave, potvrdom na platformi sa sopstvenog naloga, a Fondacija ga potpisuje prihvatanjem prijave; ugovor je zaključen trenutkom prihvatanja. Tako zaključen ugovor punovažan je bez pečata i svojeručnog potpisa. Platforma beleži vreme zaključenja i kontrolni broj teksta i dostavlja Davaocu primerak ugovora za štampu.",
+    "Član 7. Predaja robe, odnosno pružanje usluge potvrđuje se na platformi KOLO, očitavanjem vaučera. Platforma Davaocu izdaje potvrdu o predaji po iskorišćenim vaučerima.",
+    "Član 8. Davalac se obavezuje da pri predaji dobra, odnosno pružanju usluge izda račun propisan za taj promet, kada je propisan.",
+    "Član 9. Poreske obaveze koje proizlaze iz ove donacije snosi Davalac u skladu sa propisima. Fondacija ne pruža poreski savet.",
+    "Član 10. Ugovor se zaključuje elektronskim putem na platformi KOLO. Podnosilac ga potpisuje pri podnošenju prijave, potvrdom na platformi sa sopstvenog naloga, a Fondacija ga potpisuje prihvatanjem prijave; ugovor je zaključen trenutkom prihvatanja. Tako zaključen ugovor punovažan je bez pečata i svojeručnog potpisa. Platforma beleži vreme zaključenja i kontrolni broj teksta i dostavlja Davaocu primerak ugovora za štampu.",
     "",
     `Potpisom ${p.zastupnikImePrezime} potvrđuje da je ugovor pročitan i da ga zaključuje u ime Davaoca, i izjavljuje da Davalac ispunjava propise koji važe za promet te robe, odnosno za pružanje te usluge.`,
   ].join("\n");

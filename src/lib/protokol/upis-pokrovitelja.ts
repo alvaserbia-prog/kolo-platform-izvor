@@ -230,7 +230,7 @@ export async function izmeniUpis(id: string, userId: string, body: Record<string
  * Brisanje upisa (čl. 18 st. 4) — samo korisnik koji vodi upis, i samo kad
  * pokrovitelj nema ugovor sa neiskorišćenim vaučerima. Prestaju prikaz na mapi i
  * ponuda vaučera; ugovori i registar ostaju. Prijave koje još nisu potpisane se
- * povlače. Doprinosi ostaju na rang-listi, osim
+ * povlače, a ovlašćenja radnika da očitavaju vaučere prestaju. Doprinosi ostaju na rang-listi, osim
  * kad korisnik zatraži i uklanjanje sa nje (`ukloniSaRangListe`).
  */
 export async function obrisiUpis(id: string, userId: string, ukloniSaRangListe: boolean) {
@@ -247,7 +247,7 @@ export async function obrisiUpis(id: string, userId: string, ukloniSaRangListe: 
   const smem = smeObrisatiUpis(vauceri, sada);
   if (!smem.ok) throw new UpisGreska(smem.razlog, 409);
 
-  await prisma.$transaction(async (tx) => {
+  const radnici = await prisma.$transaction(async (tx) => {
     const r = await tx.upisPokrovitelja.updateMany({
       where: { id, obrisanAt: null },
       data: {
@@ -270,7 +270,20 @@ export async function obrisiUpis(id: string, userId: string, ukloniSaRangListe: 
       where: { upisId: id, status: "CEKA_POTPIS" },
       data: { status: "ODBIJENA", odbijenoRazlog: "Upis pokrovitelja je obrisan." },
     });
+    const ovlascenja = await tx.davalacZaposleni.findMany({
+      where: { upisId: id, opozvanAt: null },
+      select: { zaposleniUserId: true },
+    });
+    await tx.davalacZaposleni.updateMany({
+      where: { upisId: id, opozvanAt: null },
+      data: { opozvanAt: sada, opozvanRazlog: "BRISANJE_UPISA" },
+    });
+    return ovlascenja;
   });
+  if (radnici.length > 0) {
+    const { obavestiRadnika } = await import("./pokroviteljstvo-dobrima");
+    for (const r of radnici) await obavestiRadnika(r.zaposleniUserId, u.naziv, false);
+  }
 }
 
 /** Na zahtev korisnika koji je vodio upis — pokrovitelj se uklanja i sa rang-liste (čl. 18 st. 4). */

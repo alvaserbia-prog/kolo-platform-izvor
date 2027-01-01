@@ -23,8 +23,8 @@ import Obavestenje from "@/components/ui/Obavestenje";
 import PraznoStanje from "@/components/ui/PraznoStanje";
 import { useDijalog } from "@/components/ui/Dijalog";
 import Ucitavanje from "@/components/ui/Ucitavanje";
-import SklopivaIzjava from "@/components/SklopivaIzjava";
 import VauceriPrograma, { type PocetniProgram } from "@/components/lanac/VauceriPrograma";
+import { SaZnakom, usePoen } from "@/components/Mera";
 
 // Isti QR kao „Moj QR" na ekranu POEN — učitava se lenjo.
 const QRCodeSVG = dynamic(() => import("qrcode.react").then((m) => m.QRCodeSVG), { ssr: false });
@@ -35,14 +35,14 @@ const QRCodeSVG = dynamic(() => import("qrcode.react").then((m) => m.QRCodeSVG),
  * zaglavlje su ukinuti; da uzimanje poništava POEN piše u fioci, iznad dugmeta.
  *
  * Vaučeri su dostupni od izdavanja; reda i roka za prijavu nema — vaučer uzima
- * korisnik koji ga prvi zatraži (čl. 32). Za uzimanje je obavezna izjava o
- * nepovezanosti (čl. 33 st. 1); zapis o poništenju se prikazuje uz pseudonim kao svaki
+ * korisnik koji ga prvi zatraži (čl. 32). Izjava se pri uzimanju ne traži; ko vodi upis i
+ * njegov radnik ne uzimaju vaučere te firme, što proverava server (donacije čl. 36). Zapis o poništenju se prikazuje uz pseudonim kao svaki
  * drugi, bez pristanka (čl. 33 st. 2, set 5.3.1) — ekran o tome samo obaveštava.
  *
  * Izgled (02.11.2026, po flajeru za firme i gazdinstva): vaučer je vodoravan tiket —
  * levo traka sa ikonom (bira je Platforma po opisu, `vaucer-ikona-pravila.ts`;
  * fotografiju pokrovitelj ne šalje), desno naziv pokrovitelja, opis, mesto i broj
- * POEN-a. Klik otvara fioku sa detaljem, izjavom, obaveštenjem o prikazu i dugmetom.
+ * POEN-a. Klik otvara fioku sa detaljem, obaveštenjem o prikazu i dugmetom.
  *
  * 🔴 Na ovom ekranu se uz broj POEN-a NIKAD ne prikazuje dinarska vrednost (cena,
  * vrednost ugovora) — nabavke čl. 31, R-01. Vaučer pokazuje samo: opis,
@@ -128,11 +128,12 @@ export default function VauceriKlijent({
   const tp = useTranslations("pijaca");
   const tz = useTranslations("transakcije");
   const locale = useLocale();
+  const { poenN } = usePoen();
+  const uzimanje = (x: number) => { const { n, prikaz } = poenN(x); return { poen: n, prikaz }; };
   const { dijalog } = useDijalog();
   const [dostupni, setDostupni] = useState<Dostupan[]>(pocetni?.dostupni ?? []);
   const [vauceri, setVauceri] = useState<MojVaucer[]>(pocetni?.vauceri ?? []);
   const [ucitava, setUcitava] = useState(!pocetni);
-  const [izjave, setIzjave] = useState<Record<string, boolean>>({});
   const [radi, setRadi] = useState<string | null>(null);
   const [poruka, setPoruka] = useState<{ tekst: string; ok: boolean } | null>(null);
   const [izabran, setIzabran] = useState<string | null>(null);
@@ -198,16 +199,11 @@ export default function VauceriKlijent({
   async function uzmi(id: string) {
     setPoruka(null);
     setRadi(id);
-    const r = await fetch(`/api/vauceri/ugovor/${id}/uzmi`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ izjavaNepovezan: izjave[id] === true }),
-    });
+    const r = await fetch(`/api/vauceri/ugovor/${id}/uzmi`, { method: "POST" });
     const d = await r.json().catch(() => ({}));
     setRadi(null);
     setPoruka(r.ok ? { tekst: t("uzet"), ok: true } : { tekst: d.error ?? t("greska"), ok: false });
     if (r.ok) {
-      setIzjave((s) => ({ ...s, [id]: false }));
       setIzabran(null);
       setPogled("MOJI");
       router.refresh(); // broj na tabu Pijace
@@ -273,7 +269,7 @@ export default function VauceriKlijent({
                   opis={d.opis}
                   mesto={d.mestaPrikaz.join("; ")}
                   km={d.km}
-                  poen={t("poen_po_vauceru_n", { n: d.poen })}
+                  poen={t("poen_po_vauceru_n", poenN(d.poen))}
                   onClick={() => setIzabran(d.id)}
                   pecati={
                     <>
@@ -345,7 +341,7 @@ export default function VauceriKlijent({
       {/* Program raspodele hrane i lanac (nabavke Glave X i XI) — isti ekran, zasebna sekcija. */}
       <VauceriPrograma pocetni={pocetniProgram} />
 
-      {/* ── Fioka: detalj vaučera, izjava, pristanak, „Uzmi vaučer" ─────────── */}
+      {/* ── Fioka: detalj vaučera, „Uzmi vaučer" ─────────── */}
       {r && (
         <Fioka naslov={r.opis} onZatvori={() => setIzabran(null)}>
           {/* Vaučer kao tiket, isti raspored kao kartica u listi: gore logotip i naziv
@@ -365,7 +361,7 @@ export default function VauceriKlijent({
                 <IkonaVaucera ikona={ikonaVaucera(r.opis, r.vrsta)} velicina={40} />
               </div>
               <div className="flex w-24 shrink-0 items-center justify-center border-r border-kolo-border px-2 py-4">
-                <span className="text-center text-lg font-bold leading-tight text-kolo-green-700">{t("poen_po_vauceru_n", { n: r.poen })}</span>
+                <span className="text-center text-lg font-bold leading-tight text-kolo-green-700"><SaZnakom>{t("poen_po_vauceru_n", poenN(r.poen))}</SaZnakom></span>
               </div>
               <div className="flex min-w-0 flex-1 flex-col justify-center gap-1.5 p-4 text-sm text-kolo-muted">
                 <span>{t("preostalo", { broj: r.preostalo })}</span>
@@ -392,31 +388,21 @@ export default function VauceriKlijent({
             </div>
           ) : (
           <div className="space-y-3 border-t border-kolo-border pt-4">
-            <SklopivaIzjava
-              naslov={t("izjava_nepovezan_naslov")}
-              tekst={t("izjava_nepovezan")}
-              oznaceno={izjave[r.id] === true}
-              onOznaci={(v) => setIzjave((s) => ({ ...s, [r.id]: v }))}
-              otvoriLabela={t("prikazi_tekst")}
-            />
             {/* Set 5.3.1: pristanka nema — samo obaveštenje o prikazu (čl. 33 st. 2). */}
             <p className="text-xs text-kolo-muted">
               {t("prikaz_obavestenje", { zapis: tz("vaucer_uzet", { opis: r.opis, davalac: r.davalac }) })}
             </p>
             {r.poen > 0 && (
-              <p className="text-sm font-semibold text-kolo-text">{t("uzimanje_ponistava", { poen: r.poen })}</p>
+              <p className="text-sm font-semibold text-kolo-text"><SaZnakom>{t("uzimanje_ponistava", uzimanje(r.poen))}</SaZnakom></p>
             )}
             <Dugme
               velicina="lg"
               punaSirina
               onClick={() => uzmi(r.id)}
-              disabled={radi === r.id || izjave[r.id] !== true}
+              disabled={radi === r.id}
             >
               {t("preuzmi_vaucer")}
             </Dugme>
-            {izjave[r.id] !== true && (
-              <p className="text-center text-xs text-kolo-muted">{t("uzmi_zakljucano")}</p>
-            )}
           </div>
           )}
         </Fioka>
@@ -542,7 +528,7 @@ function Tiket({
         </div>
         {poen && (
           <div className="flex w-20 shrink-0 items-center justify-center border-r border-kolo-border px-2 sm:w-24">
-            <span className="text-center text-base font-bold leading-tight text-kolo-green-700">{poen}</span>
+            <span className="text-center text-base font-bold leading-tight text-kolo-green-700"><SaZnakom>{poen}</SaZnakom></span>
           </div>
         )}
         <div className="flex min-w-0 flex-1 items-center justify-between gap-2 px-4">{dno}</div>

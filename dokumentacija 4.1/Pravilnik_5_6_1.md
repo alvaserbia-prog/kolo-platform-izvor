@@ -210,6 +210,8 @@ Donacija novca Fondaciji i pokroviteljstvo, novcem i dobrima, su nepovratni. Don
 
 (5) Niko nije dužan da primi POEN. Iznos u POEN-ima pri razmeni određuju strane same i on ne obavezuje nijednog drugog korisnika. Broj POEN-a koji se poništava pri raspodeli dobara u projektima Fondacije, uključujući kolektivnu nabavku, raspodelu vaučera iz pokroviteljstva dobrima i program raspodele hrane, utvrđuje se po pravilima te raspodele (stav 4).
 
+(6) Platforma korisniku može prikazati POEN u jedinici koju izabere: u POEN-ima, u KM POENA (60 POEN-a) ili u € POENA (120 POEN-a). Jedinica je samo način prikaza, a njen odnos prema POEN-u se ne menja; evidencija se vodi u celim POEN-ima, a jedinica ne znači da se POEN pretvara u novac.
+
 ### Član 17 — Pravilo nultog zbira i negativan zapis
 
 (1) Zbir svih zapisa POEN-a u sistemu, uključujući zapis Protokola, u svakom trenutku iznosi nula. Protokol vodi zapis koji je u svakom trenutku negativan i predstavlja protivzapis svih POEN-a evidentiranih kod korisnika i zadruga, pa svaki evidentiran doprinos ima tačan protivzapis. Zapis Protokola nije ničiji dug; smanjuje se samo poništenjem zapisa.
@@ -468,7 +470,7 @@ Obračunski period traje 24 časa, od ponoći do ponoći po vremenu u Srbiji. Na
 
 ### Član 38 — Doprinos prvim oglasom
 
-(1) Korisniku se evidentira doprinos od 1.000 POEN-a za prvi oglas kojim nudi dobro, a koji ispunjava sadržinski minimum utvrđen Uslovima korišćenja. Ovaj doprinos evidentira se najviše jednom po korisniku, nezavisno od broja objavljenih oglasa, bez obzira na to da li je korisnik u Kolu.
+(1) Korisniku se evidentira doprinos od 1.200 POEN-a za prvi oglas kojim nudi dobro, a koji ispunjava sadržinski minimum utvrđen Uslovima korišćenja. Ovaj doprinos evidentira se najviše jednom po korisniku, nezavisno od broja objavljenih oglasa, bez obzira na to da li je korisnik u Kolu.
 
 (2) Oglas se objavljuje odmah; doprinos se u trenutku objave beleži, a evidentira se u Protokolu kada Fondacija odobri oglas. Bez odobrenja Fondacije doprinos se ne evidentira; potvrda ili uvođenje korisnika u Kolo i prepis u njegovu korist nisu osnov za evidentiranje.
 
@@ -635,6 +637,8 @@ Gornje Kolo je posebno telo Fondacije koje se obrazuje ovim pravilnikom, na osno
 (2) Iznos, strane, vreme i vrsta zapisa se ne menjaju; ispravka se vrši protivzapisom. Opis zapisa koji sadrži podatak o ličnosti briše se kada prestane osnov njegove obrade, povlačenjem pristanka ili prestankom statusa korisnika; zapis ostaje.
 
 (3) Numerička istorija trajno ostaje u evidenciji. Po isteku 10 godina od prestanka statusa korisnika pseudonim uz njegove zapise zamenjuje se oznakom koja ne upućuje na lice; posredna identifikacija preko zapisa druge strane time nije isključena.
+
+(4) Izuzetno od stava 2, zapisi doprinosa po potvrdi i uvođenju u Kolo, doprinosa prvim oglasom i doprinosa za domaću hranu nastali pre objave ove izmene, zajedno sa njihovim poništenjima, jednokratno su preračunati na iznose koji važe od 1. januara 2027. godine. Preračun je izvršen u Fazi 1, kao priprema sistema, i ne ponavlja se.
 
 ### Član 56 — Dostupnost evidencije doprinosa
 

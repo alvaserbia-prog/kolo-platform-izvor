@@ -73,6 +73,7 @@ export default async function FirmePage() {
       )}
 
       <p className="text-sm flex flex-wrap gap-x-5 gap-y-1">
+        <Link href="/za-firme" className="font-medium text-kolo-green-700 hover:underline">{t("link_za_firme")}</Link>
         <Link href="/mapa?prikaz=firme" className="font-medium text-kolo-green-700 hover:underline">{t("link_mapa")}</Link>
         <Link href="/pokrovitelji" className="font-medium text-kolo-green-700 hover:underline">{t("link_rang_lista")}</Link>
       </p>

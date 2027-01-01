@@ -349,7 +349,9 @@ Poreske obaveze po pokroviteljstvu i partnerstvu pokrovitelj, davalac, odnosno p
 
 8) obavezu davaoca da pri predaji, odnosno pružanju izda račun propisan za taj promet, kada je propisan;
 
-9) izjavu podnosioca iz člana 28 stav 3.
+9) izjavu podnosioca iz člana 28 stav 3;
+
+10) način potvrde predaje, odnosno pružanja i potvrdu o predaji (član 34 Pravilnika o projektima i kolektivnim nabavkama).
 
 (3) Ugovor ne sadrži broj POEN-a ni koeficijent evidencije.
 
@@ -358,6 +360,8 @@ Poreske obaveze po pokroviteljstvu i partnerstvu pokrovitelj, davalac, odnosno p
 (1) Ugovor se zaključuje elektronskim putem na Platformi. Podnosilac ga potpisuje pri podnošenju prijave, potvrdom na Platformi sa sopstvenog naloga; potpisom potvrđuje da je ugovor pročitao i da ga zaključuje u ime davaoca. Fondacija ga potpisuje prihvatanjem prijave; ugovor je zaključen trenutkom prihvatanja. Tako zaključen ugovor je punovažan bez pečata i svojeručnog potpisa. Platforma beleži vreme potpisa podnosioca, vreme zaključenja i kontrolni broj teksta i dostavlja davaocu primerak ugovora za štampu.
 
 (2) Zaključenjem ugovora Platforma izdaje vaučere.
+
+(3) Korisnik koji vodi upis davaoca može na Platformi odrediti učesnike koji potvrđuju predaju robe, odnosno pružanje usluge po vaučeru, i to ovlašćenje u svakom trenutku opozvati. Takav učesnik potvrđuje vaučere preko sopstvenog naloga i ne stiče nijedno drugo ovlašćenje u vezi sa ugovorom; za njegove potvrde odgovara davalac.
 
 ### Član 33 — Evidentiranje
 
@@ -389,9 +393,9 @@ Poreske obaveze po pokroviteljstvu i partnerstvu pokrovitelj, davalac, odnosno p
 
 (5) Davalac čiji je ugovor raskinut upisuje se na listu zabrane i ne može zaključiti nov ugovor o pokroviteljstvu dobrima dok ga Fondacija sa te liste ne skine.
 
-### Član 36 — Isključenje povezanih lica
+### Član 36 — Ko ne uzima vaučere davaoca
 
-Vaučere jednog davaoca ne mogu uzeti podnosilac prijave, zakonski zastupnik i vlasnici davaoca, kao ni lica sa njima povezana srodstvom, brakom, vanbračnom zajednicom ili zajedničkim domaćinstvom. Korisnik pri uzimanju vaučera izjavljuje da nije takvo lice.
+Vaučere jednog davaoca ne mogu uzeti korisnik koji vodi upis davaoca ni učesnik koga je on odredio da potvrđuje vaučere (član 32 stav 3).
 
 ## V — Partnerstvo
 

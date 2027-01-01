@@ -31,6 +31,8 @@ export const JAVNE_RUTE = [
   "/mapa",
   // Spisak firmi sa vaučerima — javan kao mapa (donacije čl. 26 st. 2).
   "/firme",
+  // „Vaučeri za firme“: kako firma daje robu preko vaučera (odluka vlasnika 31.12.2026).
+  "/za-firme",
   // Link pozivnice (stavke 444–468): neprijavljen ide na otvaranje naloga, a strana
   // nosi naslov i opis za pregled linka u aplikaciji za poruke.
   "/pozivnica",
@@ -69,7 +71,7 @@ export const POZNATI_SEGMENTI = [
   "pravilnik", "pravilnik-prihvati", "pravna-pozicija", "privatnost",
   "profil", "programi", "radnje-obrade", "registracija", "reset-lozinka", "rizici",
   "sistem", "statut", "tabla-jemstva", "tim-kola", "uskoro", "uslovi", "vauceri",
-  "verifikacija", "vesti", "whitepaper", "zaboravljena-lozinka", "zadruge",
+  "verifikacija", "vesti", "whitepaper", "za-firme", "zaboravljena-lozinka", "zadruge",
   "zajednicko-dobro", "zrno",
 ];
 

@@ -10,6 +10,7 @@ import { brojVauceraUPonudi } from "@/lib/protokol/ponuda-vaucera";
 import { vauceriPrograma } from "@/lib/protokol/lanac";
 import { spisakVaucera } from "@/lib/protokol/vauceri-spisak";
 import { pocetni } from "@/lib/pocetni";
+import { davaociZaposlenog } from "@/lib/protokol/pokroviteljstvo-dobrima";
 import { mojiUpisi } from "@/lib/protokol/upis-pokrovitelja";
 import { deoOtvorenZaMesto, drzavaMesta } from "@/lib/drzava-pravila";
 import Link from "next/link";
@@ -52,10 +53,11 @@ export default async function PijacaPage({
     return { oglasivacFilter, ...(await ucitajOglasePijace({ oglasivacId: oglasivacFilter?.id ?? null })) };
   };
 
-  const [{ oglasivacFilter, oglasi, imaJos, poKategoriji }, brojVaucera, upisi, korisnik, imaOglas, pocetniVauceri, pocetniProgram] = await Promise.all([
+  const [{ oglasivacFilter, oglasi, imaJos, poKategoriji }, brojVaucera, upisi, davaoci, korisnik, imaOglas, pocetniVauceri, pocetniProgram] = await Promise.all([
     spisakOglasa(),
     brojVauceraUPonudi(session?.user.id ?? null),
     session ? mojiUpisi(session.user.id) : [],
+    session ? davaociZaposlenog(session.user.id) : [],
     // Praćene kategorije (čip „Samo praćene") + lokacija iz profila
     // (početna referenca za filter udaljenosti).
     session
@@ -74,9 +76,9 @@ export default async function PijacaPage({
     naVaucerima && session ? pocetni("lanac", vauceriPrograma(session.user.id)) : null,
   ]);
   const pracene = korisnik?.praceneKategorije.map((p) => p.category) ?? [];
-  // Dugme „Očitaj vaučer“ (425, Z14) vidi samo ko vodi odobren upis.
+  // Dugme „Očitaj vaučer“ (425, Z14) vide ko vodi odobren upis i radnik koga je odredio.
   // Ovlašćenje i dalje proverava server.
-  const ocitavaVaucere = upisi.some((u) => u.status === "ODOBREN" && !u.obrisanAt);
+  const ocitavaVaucere = upisi.some((u) => u.status === "ODOBREN" && !u.obrisanAt) || davaoci.length > 0;
   // Lice iz države kojoj vaučeri nisu otvoreni vidi napomenu na tabu (Pravilnik čl. 53 st. 4).
   const vauceriZatvoreni =
     session && !deoOtvorenZaMesto("VAUCERI", korisnik?.location) ? drzavaMesta(korisnik?.location) : null;

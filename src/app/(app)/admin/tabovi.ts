@@ -6,7 +6,7 @@
 // nadzorni predmeti koje su otvorili nadzornici (dokaz stvarnosti 4.2.0, čl. 11a).
 // Dva različita posla, namerno dva taba.
 // „prvi-oglasi" = odobravanje doprinosa iz Pravilnika čl. 38 za naloge bez potvrde. Nije
-// moderacija (to je „pijaca"): oglas ostaje, odlučuje se samo o 1.000 POEN.
+// moderacija (to je „pijaca"): oglas ostaje, odlučuje se samo o 1.200 POEN.
 // „razmene" = prijave da razmena povodom prepisa POEN-a nije ispunjena. Ni to
 // nije moderacija: odlučuje se o zapisu POEN-a, ne o sadržaju oglasa.
 // „nabavke" = sprovođenje kolektivne nabavke: ponude, kalkulacija, red, plaćanje i
@@ -17,7 +17,7 @@
 // odluka vlasnika, ne posledica svakog bumpa. Samo superadmin.
 // „zadruge" = upis zadruga, zadrugari i zapisi zadruge sa osnovom, u ime zadruge
 // po njenom nalogu (Pravilnik o zadrugama čl. 15).
-// „domaca-hrana" = pregled tri oglasa proizvođača domaće hrane i doprinos od 5.000 POEN-a.
+// „domaca-hrana" = pregled tri oglasa proizvođača domaće hrane i doprinos od 6.000 POEN-a.
 // „lanci" = program raspodele hrane i lanac proizvodnje i distribucije (nabavke Glave X i XI):
 // poziv, prijave, partije, upis odluke o lancu (samo superadmin), potvrde karika, izveštaj.
 // „tim-kola" = upis odluke UO o otvaranju i zatvaranju odseka Tima Kola, zaključen ugovor o

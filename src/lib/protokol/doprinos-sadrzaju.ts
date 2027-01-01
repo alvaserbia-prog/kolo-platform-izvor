@@ -161,7 +161,7 @@ async function najaviNaCekanju(userId: string, pseudonim: string, oglasId: strin
 
 /**
  * Fondacija odobrava doprinos za prvi oglas (čl. 38 st. 2) — glavni put za nalog
- * bez potvrde. Emituje 1.000 POEN i javlja korisniku.
+ * bez potvrde. Emituje 1.200 POEN i javlja korisniku.
  *
  * Idempotentno: prelaz se rezerviše uslovnim `updateMany` u `probajEvidentirati`,
  * pa dva klika ne mogu da emituju dvaput.
@@ -431,7 +431,7 @@ export type RevizijaDoprinosa = {
 };
 
 /**
- * Revizija kanala: ko je objavio kvalifikovan oglas, a nije dobio svojih 1.000 POEN.
+ * Revizija kanala: ko je objavio kvalifikovan oglas, a nije dobio svojih 1.200 POEN.
  *
  * ČITA, ne menja ništa — namerno odvojeno od radnji koje emituju POEN. Prvo se
  * vidi šta fali, pa se tek onda pokreće ispravka.

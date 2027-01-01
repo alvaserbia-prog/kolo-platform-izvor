@@ -24,11 +24,11 @@ Spenden haben noch nicht begonnen. Wenn es so weit ist, sind sie freiwillig und 
       {
         id: 44,
         pitanje: `Was ist mein erster Schritt, und wie komme ich zu POEN?`,
-        odgovor: `Der erste Schritt ist die erste Anzeige: Biete an, was du hast oder kannst, auch schon bevor du ins Kolo kommst. Die Anzeige braucht Titel, Beschreibung, Foto, Kategorie und Ort. Sobald die Stiftung deine erste Anzeige genehmigt, mit der du etwas anbietest, werden dir 1.000 POEN eingetragen, einmal je Konto.
+        odgovor: `Der erste Schritt ist die erste Anzeige: Biete an, was du hast oder kannst, auch schon bevor du ins Kolo kommst. Die Anzeige braucht Titel, Beschreibung, Foto, Kategorie und Ort. Sobald die Stiftung deine erste Anzeige genehmigt, mit der du etwas anbietest, werden dir 1.200 POEN eingetragen, einmal je Konto.
 
-Der zweite Schritt ist der Weg ins Kolo. Dir und der Person, die dich bestätigt oder mitgebracht hat, werden je 1.000 POEN eingetragen, sobald du deinen ersten Beitrag leistest, zum Beispiel mit dieser Anzeige.
+Der zweite Schritt ist der Weg ins Kolo. Dir und der Person, die dich bestätigt oder mitgebracht hat, werden je 1.200 POEN eingetragen, sobald du deinen ersten Beitrag leistest, zum Beispiel mit dieser Anzeige.
 
-Danach bekommst du POEN, wenn du jemandem etwas gibst oder für ihn tust, denn er schreibt sie auf dich um, und wenn du jemanden ins Kolo bringst oder bestätigst: je 1.000 POEN für dich und für ihn, sobald er seinen ersten Beitrag leistet. Aufgaben für die Gemeinschaft und Unterstützungsprogramme haben noch nicht begonnen.`,
+Danach bekommst du POEN, wenn du jemandem etwas gibst oder für ihn tust, denn er schreibt sie auf dich um, und wenn du jemanden ins Kolo bringst oder bestätigst: je 1.200 POEN für dich und für ihn, sobald er seinen ersten Beitrag leistet. Aufgaben für die Gemeinschaft und Unterstützungsprogramme haben noch nicht begonnen.`,
       },
       {
         id: 45,
@@ -96,7 +96,7 @@ Am besten trefft ihr euch persönlich. So ist das Risiko kleiner, und es entsteh
 
 Was du schon vorher kannst: Anzeigen aufgeben, so viele du willst, allen antworten, die sich bei dir melden, POEN umschreiben und bekommen, Gutscheine nehmen und selbst Inserenten schreiben, bis zu drei neue Gespräche am Tag. Solange du nicht im Kolo bist, steht an deiner Anzeige, dass du noch nicht in der Bekanntschaftskette bist.
 
-Was du im Kolo bekommst: die Telefonnummern aus den Anzeigen, Gespräche ohne Tageslimit und die volle Übersicht der Einträge mit Nutzernamen. Dir und der Person, die dich mitgebracht hat, werden je 1.000 POEN eingetragen, sobald du deinen ersten Beitrag leistest. Wenn sie beginnen, stehen dir im Kolo auch Unterstützungsprogramme, Genossenschaften, Sammelbestellungen und ZRNO offen.
+Was du im Kolo bekommst: die Telefonnummern aus den Anzeigen, Gespräche ohne Tageslimit und die volle Übersicht der Einträge mit Nutzernamen. Dir und der Person, die dich mitgebracht hat, werden je 1.200 POEN eingetragen, sobald du deinen ersten Beitrag leistest. Wenn sie beginnen, stehen dir im Kolo auch Unterstützungsprogramme, Genossenschaften, Sammelbestellungen und ZRNO offen.
 
 Einen Kolo-Gast bestätigt später ein Kolo-Mitglied, das ihn persönlich kennt. Ein Kolo-Mitglied kann, anders als ein Gast, andere als Mitglieder bestätigen.`,
       },
@@ -122,7 +122,7 @@ Einen Kolo-Gast bestätigt später ein Kolo-Mitglied, das ihn persönlich kennt.
 
 Wessen Aufnahme ins Kolo aufgehoben wird, der wird Kolo-Kandidat: Das Konto bleibt, und jemand, der ihn persönlich kennt, kann ihn wieder ins Kolo bringen oder bestätigen. Wessen Bestätigung allein aufgehoben wird, der bleibt Kolo-Gast.
 
-Wer jemanden bestätigt oder ins Kolo bringt, der keine echte Person ist, verliert diese 1.000 POEN, auch wenn er sie schon ausgegeben hat, und dann geht sein Eintrag ins Minus. Eine falsche Bestätigung ist ein schwerer Verstoß gegen die Nutzungsbedingungen und führt in der Regel zum Ausschluss.`,
+Wer jemanden bestätigt oder ins Kolo bringt, der keine echte Person ist, verliert diese 1.200 POEN, auch wenn er sie schon ausgegeben hat, und dann geht sein Eintrag ins Minus. Eine falsche Bestätigung ist ein schwerer Verstoß gegen die Nutzungsbedingungen und führt in der Regel zum Ausschluss.`,
       },
       {
         id: 8,
@@ -208,6 +208,11 @@ Wenn etwas schiefgeht, versucht es zuerst untereinander zu klären. Wenn ihr ver
 Einen Wert in Dinar hat er nicht. Den Betrag in einer Anzeige bestimmst du selbst, und die meisten gehen von dem Preis aus, den das auch sonst hat. Die Stiftung rechnet nur dann in Dinar, wenn sie POEN für eine Spende oder ein Sponsoring einträgt, in der Regel ein POEN je Dinar. Umgekehrt gilt das nicht: POEN werden nicht in Dinar umgewandelt, und die Stiftung kauft sie nicht zurück und garantiert ihren Wert nicht.`,
       },
       {
+        id: 128,
+        pitanje: `Was sind KM POEN und € POEN?`,
+        odgovor: `Dieselben POEN, in einer anderen Einheit angezeigt. 1 KM POEN sind 60 POEN und 1 € POEN sind 120 POEN. In den Aufzeichnungen stehen immer ganze POEN, und die Einheit änderst du, indem du auf deinen Stand tippst.`,
+      },
+      {
         id: 2,
         pitanje: `Kann ich POEN zu Geld machen oder für Geld verkaufen?`,
         odgovor: `Nein. POEN kannst du nicht in Dinar, eine fremde Währung oder ein anderes Zahlungsmittel tauschen. Die Stiftung kauft sie nicht zurück und tauscht sie nicht um.
@@ -242,7 +247,7 @@ ZRNO wird nicht auf andere umgeschrieben, nicht vererbt, und niemand zahlt dir e
         pitanje: `Ist das ein Schneeballsystem oder Krypto?`,
         odgovor: `Weder noch.
 
-Warum es kein Schneeballsystem ist. Ein Schneeballsystem funktioniert so, dass Neue zahlen, damit Frühere verdienen. Hier kostet der Eintritt nichts, POEN werden nicht in Dinar umgewandelt, und es gibt keine Ebene unter dir: Nichts fließt nach oben. Wenn du jemanden bestätigst oder ins Kolo bringst, werden dir und ihm je 1.000 POEN eingetragen, einmalig und für beide gleich. Von allem, was diese Person später tut, hast du nichts; Provisionen auf fremde Beiträge gibt es nicht.
+Warum es kein Schneeballsystem ist. Ein Schneeballsystem funktioniert so, dass Neue zahlen, damit Frühere verdienen. Hier kostet der Eintritt nichts, POEN werden nicht in Dinar umgewandelt, und es gibt keine Ebene unter dir: Nichts fließt nach oben. Wenn du jemanden bestätigst oder ins Kolo bringst, werden dir und ihm je 1.200 POEN eingetragen, einmalig und für beide gleich. Von allem, was diese Person später tut, hast du nichts; Provisionen auf fremde Beiträge gibt es nicht.
 
 Warum es kein Krypto ist. Eine Kryptowährung existiert in einem Blockchain-Netz, hat einen Marktpreis und wird an einer Börse gekauft und verkauft. POEN ist ein Eintrag in einem Register, das die Stiftung führt, kein Token an einer Börse. Die Stiftung verkauft ihn nicht, und in Dinar wird er nicht umgewandelt.
 
@@ -329,7 +334,7 @@ Gutscheine und POEN für hausgemachte Lebensmittel sind zwei getrennte Dinge: Du
       {
         id: 107,
         pitanje: `Wie viele POEN bekomme ich für hausgemachte Lebensmittel, und wann?`,
-        odgovor: `5.000 POEN, einmalig. Sie stehen dir zu, sobald die Stiftung deine Anzeigen genehmigt, und werden eingetragen, sobald du im Kolo bist. Bis dahin siehst du sie auf der Seite POEN als ausstehenden Beitrag.
+        odgovor: `6.000 POEN, einmalig. Sie stehen dir zu, sobald die Stiftung deine Anzeigen genehmigt, und werden eingetragen, sobald du im Kolo bist. Bis dahin siehst du sie auf der Seite POEN als ausstehenden Beitrag.
 
 Sie bleiben deine, auch wenn du später keine Lebensmittel mehr anbietest. Wer POEN schon über einen Hof bekommen hat, bekommt sie nicht noch einmal.`,
       },

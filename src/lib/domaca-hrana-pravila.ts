@@ -10,7 +10,7 @@
 import { oglasIspunjavaMinimum, type OglasMinimum } from "@/lib/doprinos-pravila";
 
 /** Jednokratan doprinos proizvođaču, samo njemu. */
-export const IZNOS_DOMACA_HRANA = 5000;
+export const IZNOS_DOMACA_HRANA = 6000;
 /** Broj oglasa domaće hrane posle kog Fondacija dobija proizvođača na pregled. */
 export const MIN_OGLASA_DOMACE_HRANE = 3;
 export const KATEGORIJA_HRANE = "hrana-i-pice";

@@ -9,7 +9,7 @@
  */
 
 /** Iznos jednokratnog doprinosa (čl. 38 st. 1). */
-export const IZNOS = 1000;
+export const IZNOS = 1200;
 
 /**
  * `status` razdvaja dve vrste odbijanja, jer nisu ista stvar:

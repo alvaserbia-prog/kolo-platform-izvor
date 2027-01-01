@@ -34,6 +34,7 @@ const JAVNE_PUTANJE: { path: string; priority: number; changeFrequency: Metadata
   // Sistem u brojkama — kartice i zbirovi, bez spiskova.
   { path: "/sistem", priority: 0.6, changeFrequency: "daily" },
   { path: "/podrzi-kolo", priority: 0.7, changeFrequency: "monthly" },
+  { path: "/za-firme", priority: 0.7, changeFrequency: "monthly" },
   { path: "/pokrovitelji", priority: 0.6, changeFrequency: "monthly" },
   { path: "/zajednicko-dobro", priority: 0.6, changeFrequency: "monthly" },
   { path: "/osnivacki-doprinos", priority: 0.5, changeFrequency: "monthly" },

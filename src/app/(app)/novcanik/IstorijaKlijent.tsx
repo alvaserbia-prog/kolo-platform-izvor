@@ -11,6 +11,7 @@ import Kartica from "@/components/ui/Kartica";
 import PraznoStanje from "@/components/ui/PraznoStanje";
 import { klaseDugmeta } from "@/components/ui/Dugme";
 import NaslovSekcije from "@/components/ui/NaslovSekcije";
+import { IznosZapisa } from "@/components/Mera";
 
 export type Transakcija = {
   id: string;
@@ -85,7 +86,7 @@ export default function IstorijaKlijent({ transakcije, pseudonim }: { transakcij
       ) : (
         <Kartica padding="nema" className="overflow-hidden">
           {/* Zaglavlje tabele — desktop */}
-          <div className="hidden sm:grid grid-cols-[7rem_4.5rem_1fr_1.5rem_1fr_minmax(0,1.5fr)_7rem] gap-x-3 px-4 py-2 border-b border-kolo-border bg-kolo-bg">
+          <div className="hidden sm:grid grid-cols-[7rem_4.5rem_1fr_1.5rem_1fr_minmax(0,1.5fr)_10rem] gap-x-3 px-4 py-2 border-b border-kolo-border bg-kolo-bg">
             <span className="text-xs font-semibold text-kolo-muted">{t("col_datum")}</span>
             <span className="text-xs font-semibold text-kolo-muted">{t("col_vreme")}</span>
             <span className="text-xs font-semibold text-kolo-muted">{t("col_posiljac")}</span>
@@ -125,7 +126,7 @@ const TxRed = memo(function TxRed({ t, pseudonim, jePoslednji }: { t: Transakcij
       className={`px-4 py-2.5 ${!jePoslednji ? "border-b border-kolo-border" : ""}`}
     >
       {/* Desktop prikaz */}
-      <div className="hidden sm:grid grid-cols-[7rem_4.5rem_1fr_1.5rem_1fr_minmax(0,1.5fr)_7rem] gap-x-3 items-center">
+      <div className="hidden sm:grid grid-cols-[7rem_4.5rem_1fr_1.5rem_1fr_minmax(0,1.5fr)_10rem] gap-x-3 items-center">
         {/* Datum — timeZone zaključan da SSR (UTC) i klijent (lokalno) daju isti
             string; inače React hydration mismatch (#418) → suvišno preiscrtavanje. */}
         <p className="text-sm text-kolo-muted leading-tight">
@@ -173,7 +174,7 @@ const TxRed = memo(function TxRed({ t, pseudonim, jePoslednji }: { t: Transakcij
         <p className="text-xs text-kolo-muted truncate" title={t.description ?? undefined}>{t.description}</p>
         {/* Iznos — svaki ulaz zeleno (i od Protokola), dato/upisano crveno */}
         <span className={`text-base font-bold text-right ${t.primio ? "text-kolo-green-700" : "text-kolo-danger"}`}>
-          {t.primio ? "+" : "−"}{t.amount.toLocaleString(intlTag(locale))}
+          {t.primio ? "+" : "−"}<IznosZapisa n={t.amount} />
         </span>
       </div>
 
@@ -214,7 +215,7 @@ const TxRed = memo(function TxRed({ t, pseudonim, jePoslednji }: { t: Transakcij
             </p>
           </div>
           <span className={`text-sm font-bold text-right shrink-0 ${t.primio ? "text-kolo-green-700" : "text-kolo-danger"}`}>
-            {t.primio ? "+" : "−"}{t.amount.toLocaleString(intlTag(locale))}
+            {t.primio ? "+" : "−"}<IznosZapisa n={t.amount} />
           </span>
         </div>
         {t.description && (

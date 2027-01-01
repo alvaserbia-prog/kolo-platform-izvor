@@ -20,6 +20,7 @@ import { razresiKorisnikaIzAdrese } from "@/lib/pseudonim";
 import { stanjePreporuka } from "@/lib/protokol/preporuka";
 import { ucitajStatus } from "@/lib/protokol/status";
 import { uslovVauceraKorisnika } from "@/lib/protokol/ponuda-vaucera";
+import { mojaMera } from "@/lib/mera";
 
 const ZAPISA_PO_STRANI = 10;
 
@@ -228,6 +229,7 @@ export async function ucitajProfil(
   // nosi oznaku nivoa ni ranga donacija. Ne vraćati — oznaka bi i otkrivala da je čovek donirao.
 
   const imaJos = zapisi.length > ZAPISA_PO_STRANI;
+  const mera = await mojaMera();
   // Opis se prevodi preko ključa na jeziku posmatrača; ključ i parametri ne idu klijentu.
   const transakcijeSlice = zapisi.slice(0, ZAPISA_PO_STRANI).map(
     ({ opisKljuc, opisParametri, ...t }) => ({
@@ -235,7 +237,7 @@ export async function ucitajProfil(
       createdAt: t.createdAt.toISOString(),
       // Smer se računa PRE maskiranja protivstrane — posle njega se iz zapisa ne vidi.
       izlaz: t.fromWallet?.user?.id === korisnik.id,
-      description: opisTransakcije(locale, { opisKljuc, opisParametri, description: t.description }),
+      description: opisTransakcije(locale, { opisKljuc, opisParametri, description: t.description }, mera),
       // Pseudonim koji opis pominje („Potvrda člana {pseudonim}"), da bi ga ekran pretvorio u
       // vezu ka profilu (10.12.2026). Snimljen je u trenutku zapisa; napušten pseudonim i dalje
       // vodi na isti profil (`razresiKorisnikaIzAdrese`).

@@ -1,7 +1,6 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
-import { intlTag } from "@/lib/format";
 import { useRouter } from "next/navigation";
 import dynamic from "next/dynamic";
 import { useTranslations, useLocale } from "next-intl";
@@ -18,6 +17,8 @@ import Kartica from "@/components/ui/Kartica";
 import NaslovSekcije from "@/components/ui/NaslovSekcije";
 import Fioka from "@/components/ui/Fioka";
 import NaslovStranice from "@/components/ui/NaslovStranice";
+import { IzborMere, SaZnakom, UnosPoena, ZnakMere, usePoen } from "@/components/Mera";
+import { brojUMeri } from "@/lib/mera-pravila";
 
 /** Puno belo dugme na zelenom zaglavlju (odluka vlasnika 02.11.2026: ne providno). */
 const KLASE_BELOG_DUGMETA =
@@ -77,7 +78,9 @@ interface Props {
 }
 
 export default function NovcanikKartice({ balance, pseudonim, memberHash, platiPseudonim, prefillIznos, prefillOpis, zabelezenDoprinos = 0, zabelezenGazdinstvo = 0, zabelezenePotvrdeMoje = 0, zabelezenePotvrdeTudje = 0, cekamPotvrdjene = [], rezervisanoNabavka = 0, zabelezenPokroviteljstvo = 0, smeDaSalje = true, korisnikBezPonude = false, jeKandidat = false }: Props) {
+  const { mera, ukljucena, poen, poenN } = usePoen();
   const locale = useLocale();
+  const [showMera, setShowMera] = useState(false);
   const router = useRouter();
   const t = useTranslations("novcanik");
   const tc = useTranslations("common");
@@ -97,6 +100,7 @@ export default function NovcanikKartice({ balance, pseudonim, memberHash, platiP
   const smeDaPrepisuje = smeDaSalje && !uNadoknadi;
   // Uz nulu raspoloživog „Prepiši POEN" i skener vode u obrazac koji ne može da
   // uspe, pa se ne prikazuju. „Moj QR" ostaje — njime se PRIMA.
+  const naKartici = smeDaSalje ? raspolozivo(balance) : 0;
   const imaZaPrepis = smeDaPrepisuje && raspolozivo(balance) > 0;
 
   const [showSend, setShowSend] = useState(imaZaPrepis && !!platiPseudonim);
@@ -162,12 +166,22 @@ export default function NovcanikKartice({ balance, pseudonim, memberHash, platiP
             {/* DESNO — stanje veliko */}
             <div className="min-w-0 text-right">
               {/* Broj i jedinica iz jedne poruke, da jedinica prati broj (1 POEN, 5 POENA, 81 POEN). */}
-              <p className="mt-0.5 text-lg text-white/85">
-                {tc.rich("poen_iznos", {
-                  n: (smeDaSalje ? raspolozivo(balance) : 0),
-                  broj: (c) => <span className="block break-words text-4xl font-bold tracking-tight tabular-nums text-white sm:text-5xl">{c}</span>,
-                })}
-              </p>
+              {mera === "POEN" && !ukljucena ? (
+                <p className="mt-0.5 text-lg text-white/85">
+                  {tc.rich("poen_iznos", {
+                    ...poenN(naKartici),
+                    broj: (c) => <span className="block break-words text-4xl font-bold tracking-tight tabular-nums text-white sm:text-5xl">{c}</span>,
+                  })}
+                </p>
+              ) : (
+                <>
+                  {/* Dodir na jedinicu otvara izbor mere, ne menja je odmah (odluka vlasnika 31.12.2026). */}
+                  <button type="button" onClick={() => setShowMera(true)} title={tc("mera_naslov")} aria-haspopup="dialog" className="mt-0.5 block w-full text-right text-lg text-white/85">
+                    <span className="block break-words text-4xl font-bold tracking-tight tabular-nums text-white sm:text-5xl">{brojUMeri(naKartici, mera, locale)}</span>
+                    <ZnakMere mera={mera} /> {tc("poen_jedinica", { n: poenN(naKartici).n })} <span aria-hidden="true" className="text-sm opacity-80">▾</span>
+                  </button>
+                </>
+              )}
               {/* Bez ove oznake veliki broj se i dalje čita kao „stanje računa". */}
               {!smeDaSalje && <p className="mt-0.5 text-sm text-white/85">{t("raspolozivo_naslov")}</p>}
             </div>
@@ -206,7 +220,7 @@ export default function NovcanikKartice({ balance, pseudonim, memberHash, platiP
           <Kartica className="space-y-3">
             <NaslovSekcije>{t("prvi_oglas_naslov")}</NaslovSekcije>
             <p className="text-sm text-kolo-text">
-              {t("prvi_oglas_opis", { iznos: tc("poen_n", { n: IZNOS_PRVOG_OGLASA }) })}
+              <SaZnakom>{t("prvi_oglas_opis", { iznos: tc("poen_n", poenN(IZNOS_PRVOG_OGLASA)) })}</SaZnakom>
             </p>
             <Link href="/pijaca/novi-oglas" className={klaseDugmeta()}>
               {t("prvi_oglas_dugme")}
@@ -225,7 +239,7 @@ export default function NovcanikKartice({ balance, pseudonim, memberHash, platiP
               <span className="flex items-baseline justify-between gap-3">
                 <span>{t("nadoknada_naslov")}</span>
                 <span className="text-lg font-bold tabular-nums">
-                  {tc("poen_n", { n: iznosNadoknade(balance) })}
+                  <SaZnakom>{tc("poen_n", poenN(iznosNadoknade(balance)))}</SaZnakom>
                 </span>
               </span>
             }
@@ -248,7 +262,7 @@ export default function NovcanikKartice({ balance, pseudonim, memberHash, platiP
             <div className="flex items-baseline justify-between gap-3">
               <p className="text-sm font-semibold text-kolo-text">{t("na_zapisu_naslov")}</p>
               <p className="text-lg font-bold tabular-nums text-kolo-green-700">
-                {tc("poen_n", { n: raspolozivo(balance) })}
+                <SaZnakom>{tc("poen_n", poenN(raspolozivo(balance)))}</SaZnakom>
               </p>
             </div>
           </Kartica>
@@ -303,7 +317,7 @@ export default function NovcanikKartice({ balance, pseudonim, memberHash, platiP
                 </svg>
               </span>
               <span className="text-lg font-bold tabular-nums text-kolo-green-700">
-                {tc("poen_n", { n: zabelezenoUkupno })}
+                <SaZnakom>{tc("poen_n", poenN(zabelezenoUkupno))}</SaZnakom>
               </span>
             </button>
 
@@ -314,7 +328,7 @@ export default function NovcanikKartice({ balance, pseudonim, memberHash, platiP
                     <div className="flex items-baseline justify-between gap-3">
                       <p className="text-sm font-semibold text-kolo-text">{t("ceka_fondaciju")}</p>
                       <p className="text-sm font-bold tabular-nums text-kolo-text">
-                        {tc("poen_n", { n: cekaFondaciju })}
+                        <SaZnakom>{tc("poen_n", poenN(cekaFondaciju))}</SaZnakom>
                       </p>
                     </div>
                     <p className="text-sm text-kolo-muted mt-1">{t("ceka_fondaciju_opis")}</p>
@@ -326,7 +340,7 @@ export default function NovcanikKartice({ balance, pseudonim, memberHash, platiP
                     <div className="flex items-baseline justify-between gap-3">
                       <p className="text-sm font-semibold text-kolo-text">{t("ceka_period")}</p>
                       <p className="text-sm font-bold tabular-nums text-kolo-text">
-                        {tc("poen_n", { n: cekaPeriod })}
+                        <SaZnakom>{tc("poen_n", poenN(cekaPeriod))}</SaZnakom>
                       </p>
                     </div>
                     <p className="text-sm text-kolo-muted mt-1">{t("ceka_period_opis")}</p>
@@ -338,14 +352,14 @@ export default function NovcanikKartice({ balance, pseudonim, memberHash, platiP
                     <div className="flex items-baseline justify-between gap-3">
                       <p className="text-sm font-semibold text-kolo-text">{t("ceka_tebe")}</p>
                       <p className="text-sm font-bold tabular-nums text-kolo-text">
-                        {tc("poen_n", { n: cekaTebe })}
+                        <SaZnakom>{tc("poen_n", poenN(cekaTebe))}</SaZnakom>
                       </p>
                     </div>
                     {zabelezenePotvrdeMoje > 0 && (
                       <p className="text-sm text-kolo-muted mt-1">
-                        {t("zabelezene_potvrde_moje", {
-                          iznos: zabelezenePotvrdeMoje.toLocaleString(intlTag(locale)),
-                        })}
+                        <SaZnakom>{t("zabelezene_potvrde_moje", {
+                          iznos: poen(zabelezenePotvrdeMoje),
+                        })}</SaZnakom>
                       </p>
                     )}
                     {/* Put do prvog doprinosa odmah uz broj (simulirani korisnici,
@@ -355,9 +369,9 @@ export default function NovcanikKartice({ balance, pseudonim, memberHash, platiP
                     </Link>
                     {zabelezenGazdinstvo > 0 && (
                       <p className="text-sm text-kolo-muted mt-1">
-                        {t("zabelezen_gazdinstvo", {
-                          iznos: zabelezenGazdinstvo.toLocaleString(intlTag(locale)),
-                        })}
+                        <SaZnakom>{t("zabelezen_gazdinstvo", {
+                          iznos: poen(zabelezenGazdinstvo),
+                        })}</SaZnakom>
                       </p>
                     )}
                   </div>
@@ -370,15 +384,15 @@ export default function NovcanikKartice({ balance, pseudonim, memberHash, platiP
                         {t("zabelezene_potvrde_naslov")}
                       </p>
                       <p className="text-sm font-bold tabular-nums text-kolo-text">
-                        {tc("poen_n", { n: cekaDruge })}
+                        <SaZnakom>{tc("poen_n", poenN(cekaDruge))}</SaZnakom>
                       </p>
                     </div>
                     {zabelezenePotvrdeTudje > 0 && (
                       <div className="mt-1">
                         <p className="text-sm text-kolo-muted">
-                          {t("zabelezene_potvrde_tudje", {
-                            iznos: zabelezenePotvrdeTudje.toLocaleString(intlTag(locale)),
-                          })}
+                          <SaZnakom>{t("zabelezene_potvrde_tudje", {
+                            iznos: poen(zabelezenePotvrdeTudje),
+                          })}</SaZnakom>
                         </p>
                         {/* Spisak ljudi stoji jednom — na Potvrdama (odluka vlasnika,
                             24.10.2026); ovde zbir i veza. */}
@@ -410,7 +424,7 @@ export default function NovcanikKartice({ balance, pseudonim, memberHash, platiP
             <div className="flex items-baseline justify-between gap-3">
               <p className="text-sm font-semibold text-kolo-text">{t("rezervisano_nabavka")}</p>
               <p className="text-lg font-bold tabular-nums text-kolo-green-700">
-                {tc("poen_n", { n: rezervisanoNabavka })}
+                <SaZnakom>{tc("poen_n", poenN(rezervisanoNabavka))}</SaZnakom>
               </p>
             </div>
             <p className="text-sm text-kolo-muted mt-1">{t("rezervisano_nabavka_opis")}</p>
@@ -419,6 +433,8 @@ export default function NovcanikKartice({ balance, pseudonim, memberHash, platiP
 
 
       </div>
+
+      {showMera && <IzborMere stanje={naKartici} onZatvori={() => setShowMera(false)} />}
 
       {/* QR modal */}
       {showQR && (
@@ -494,6 +510,7 @@ function SendForma({ onClose, onSuccess, initialPseudonim, initialIznos, initial
   const [showSugestije, setShowSugestije] = useState(false);
   const [aktivniIndex, setAktivniIndex] = useState(-1);
   const [uspeh, setUspeh] = useState<{ iznos: number; pseudonim: string } | null>(null);
+  const { mera, poen } = usePoen();
   const debounceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const wrapperRef = useRef<HTMLDivElement>(null);
   const listaRef = useRef<HTMLUListElement>(null);
@@ -587,10 +604,7 @@ function SendForma({ onClose, onSuccess, initialPseudonim, initialIznos, initial
     return (
       <UspehKartica
         naslov={t("send_uspeh_naslov")}
-        opis={t("send_uspeh_opis", {
-          iznos: uspeh.iznos.toLocaleString(intlTag(locale)),
-          pseudonim: uspeh.pseudonim,
-        })}
+        opis={<SaZnakom>{t("send_uspeh_opis", { iznos: poen(uspeh.iznos), pseudonim: uspeh.pseudonim })}</SaZnakom>}
         dugmeTekst={t("send_uspeh_dugme")}
         onDugme={onSuccess}
       />
@@ -656,13 +670,10 @@ function SendForma({ onClose, onSuccess, initialPseudonim, initialIznos, initial
           )}
         </div>
         <Polje oznaka={t("send_iznos")} greska={greske.iznos}>
-          <input
-            type="text"
-            inputMode="numeric"
-            pattern="[0-9]*"
-            value={amount}
-            onChange={(e) => { setAmount(e.target.value.replace(/[^\d]/g, "")); setGreske((g) => ({ ...g, iznos: undefined })); }}
-            placeholder={t("send_iznos_placeholder")}
+          <UnosPoena
+            vrednost={amount}
+            onPromena={(v) => { setAmount(v.replace(/[^\d]/g, "")); setGreske((g) => ({ ...g, iznos: undefined })); }}
+            placeholder={mera === "POEN" ? t("send_iznos_placeholder") : undefined}
             className={`${KLASE_UNOSA} text-base font-semibold tabular-nums`}
           />
         </Polje>
@@ -702,6 +713,7 @@ function QRModal({ pseudonim, memberHash, onClose }: { pseudonim: string; member
   const t = useTranslations("novcanik");
   const tc = useTranslations("common");
   const baseUrl = typeof window !== "undefined" ? window.location.origin : "https://ekolo.rs";
+  const { mera } = usePoen();
   const [iznos, setIznos] = useState("");
   const [opis, setOpis] = useState("");
 
@@ -732,13 +744,10 @@ function QRModal({ pseudonim, memberHash, onClose }: { pseudonim: string; member
 
         <div className="space-y-2 text-left">
           <Polje oznaka={<>{t("qr_iznos")} <span className="text-kolo-muted font-normal">({tc("opciono")})</span></>}>
-            <input
-              type="number"
-              min={1}
-              step={1}
-              value={iznos}
-              onChange={(e) => setIznos(e.target.value)}
-              placeholder={t("qr_placeholder_iznos")}
+            <UnosPoena
+              vrednost={iznos}
+              onPromena={(v) => setIznos(v.replace(/[^\d]/g, ""))}
+              placeholder={mera === "POEN" ? t("qr_placeholder_iznos") : undefined}
               className={KLASE_UNOSA + " font-mono"}
             />
           </Polje>

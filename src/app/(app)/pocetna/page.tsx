@@ -17,6 +17,7 @@ import TvojaTriKoraka from "@/components/pocetna/TvojaTriKoraka";
 import { brojStiglih, stanjePozvanog } from "@/lib/protokol/pozivnica";
 import KarticaPozovi from "@/components/pozivnica/KarticaPozovi";
 import { IZNOS as IZNOS_PRVOG_OGLASA } from "@/lib/doprinos-pravila";
+import { dajPoen } from "@/lib/mera";
 
 // Naslov kartice pregledača (iza „ — KOLO" iz korenskog šablona); tekst iz prevoda.
 export async function generateMetadata(): Promise<Metadata> {
@@ -157,7 +158,7 @@ export default async function PocetnaPage() {
               imaPonudu={imaPonudu}
               prviOglas={prviOglas}
               zahtevOd={mojZahtevNaSpisku ? mojZahtevNaSpisku.createdAt.toISOString() : null}
-              iznosOglasa={IZNOS_PRVOG_OGLASA.toLocaleString("sr-RS")}
+              iznosOglasa={(await dajPoen()).poen(IZNOS_PRVOG_OGLASA)}
               pozivnicaCeka={pozivnicaPozvanog?.stanje === "CEKA_POZIVAOCA" ? pozivnicaPozvanog.pseudonim : null}
             />
           </div>

@@ -156,6 +156,8 @@ export type IzvrsiVerifikacijuInput = {
    * verifikator otvorio poziv te osobe, verifikacija je uvek uvođenje (čl. 12 st. 2).
    */
   nacin?: NacinVerifikacije;
+  /** Kad se zna koga verifikator potvrđuje: kod koji pripada nekom drugom je nepostojeći kod. */
+  korisnikId?: string;
 };
 
 export type IzvrsiVerifikacijuRezultat = {
@@ -712,6 +714,7 @@ export async function izvrsiVerifikaciju(
       const token = await tx.verifikacijaToken.findFirst({
         where: {
           OR: [{ token: trimmed }, { brojCifara: trimmed }],
+          ...(input.korisnikId ? { korisnikId: input.korisnikId } : {}),
         },
       });
       if (!token) {

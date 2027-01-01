@@ -25,6 +25,7 @@ import { klaseKartice } from "@/components/ui/Kartica";
 import Obavestenje from "@/components/ui/Obavestenje";
 import { KLASE_UNOSA } from "@/components/ui/Polje";
 import PraznoStanje from "@/components/ui/PraznoStanje";
+import { SaZnakom, usePoen } from "@/components/Mera";
 
 const PO_STRANI = 100;
 
@@ -39,6 +40,7 @@ export default function KorisniciKlijent({
   const tp = useTranslations("profil");
   const tc = useTranslations("common");
   const locale = useLocale();
+  const { poenN } = usePoen();
   // Izbor živi u adresi, da povratak sa profila vrati isti spisak.
   const [red, setRed] = useStanjeUAdresi("red", PODRAZUMEVAN_REDOSLED);
   const [mesto, setMesto] = useStanjeUAdresi("mesto");
@@ -109,7 +111,7 @@ export default function KorisniciKlijent({
           {opis && <p className="mt-0.5 text-sm text-kolo-muted">{opis}</p>}
         </div>
         <span className="shrink-0 text-right text-sm font-bold tabular-nums text-kolo-text">
-          {tc("poen_n", { n: k.poen })}
+          <SaZnakom>{tc("poen_n", poenN(k.poen))}</SaZnakom>
         </span>
       </li>
     );

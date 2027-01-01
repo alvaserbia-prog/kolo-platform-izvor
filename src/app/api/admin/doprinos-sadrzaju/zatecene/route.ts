@@ -8,7 +8,7 @@ import { revidirajDoprinose } from "@/lib/protokol/doprinos-sadrzaju";
 /**
  * GET /api/admin/doprinos-sadrzaju/zatecene
  *
- * Revizija kanala: ko je objavio kvalifikovan oglas a nije dobio svojih 1.000 POEN.
+ * Revizija kanala: ko je objavio kvalifikovan oglas a nije dobio svojih 1.200 POEN.
  * ČITA, ne menja ništa — prvo se vidi šta fali, pa se tek onda pokreće ispravka.
  */
 export async function GET() {

@@ -3,6 +3,7 @@
 //   RASPON  → od–do (price = donja granica, cenaDo = gornja granica)
 //   DOGOVOR → bez iznosa, „po dogovoru" (price = cenaDo = null)
 // Ovaj modul je čist (bez React/Prisma zavisnosti) — koristi se i na serveru i na klijentu.
+import { brojUMeri, prikazPoena, uMeri, type Mera } from "./mera-pravila";
 
 export type CenaTip = "FIKSNA" | "RASPON" | "DOGOVOR";
 
@@ -22,17 +23,18 @@ export interface CenaPolja {
   cenaDo: number | null;
 }
 
-// Glavni deo prikaza cene (bez „POEN" oznake). Za DOGOVOR vraća prosleđenu labelu.
+// Glavni deo prikaza cene, u meri posmatrača (bez reči POEN). Za DOGOVOR vraća prosleđenu labelu.
 export function formatCenaGlavni(
   c: CenaPolja,
   poDogovoruLabel: string,
-  locale = "sr-RS",
+  mera: Mera = "POEN",
+  locale = "sr",
 ): string {
   if (c.cenaTip === "DOGOVOR" || c.price == null) return poDogovoruLabel;
   if (c.cenaTip === "RASPON" && c.cenaDo != null) {
-    return `${c.price.toLocaleString(locale)}–${c.cenaDo.toLocaleString(locale)}`;
+    return `${brojUMeri(c.price, mera, locale)}–${prikazPoena(c.cenaDo, mera, locale)}`;
   }
-  return c.price.toLocaleString(locale);
+  return prikazPoena(c.price, mera, locale);
 }
 
 /**
@@ -40,8 +42,8 @@ export function formatCenaGlavni(
  * kod raspona gornji iznos, jer reč stoji posle njega (odluka vlasnika 05.12.2026).
  * Ide u `common.poen_jedinica`, pa oblik određuje prevod, ne kod.
  */
-export function iznosZaJedinicu(c: CenaPolja): number {
-  return (c.cenaTip === "RASPON" && c.cenaDo != null ? c.cenaDo : c.price) ?? 0;
+export function iznosZaJedinicu(c: CenaPolja, mera: Mera = "POEN"): number {
+  return uMeri((c.cenaTip === "RASPON" && c.cenaDo != null ? c.cenaDo : c.price) ?? 0, mera);
 }
 
 // Da li uz cenu prikazati jedinicu (POEN). Za „po dogovoru" se ne prikazuje.

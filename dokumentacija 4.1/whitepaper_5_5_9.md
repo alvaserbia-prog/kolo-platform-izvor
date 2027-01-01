@@ -347,7 +347,7 @@ Prvi oglas kojim korisnik nudi dobro, ako ispunjava sadržinski minimum i predst
 
 Stalna ponuda hrane popunjava prostor za razmenu: to je ono što se u svakom mestu svakog dana traži. Zato domaća hrana ima sopstveni kanal. Korisnik na oglasu označi da hranu sam proizvodi; kad ima tri takva oglasa, oni stižu Fondaciji na pregled. Prijave nema i upis u registar nije uslov, pa kuća koja nudi jaja učestvuje isto kao i registrovano gazdinstvo.
 
-Kad Fondacija odobri oglase, proizvođaču se beleži doprinos od 5.000 POEN-a, a evidentira kad je u Kolu, jednom po licu. Oglasi odobrenog proizvođača nose oznaku DOMAĆE. Fondacija ne jemči poreklo, kvalitet ni bezbednost hrane; za njih odgovara onaj ko je nudi. Proizvođač se prikazuje na mapi mestom, a adresu upisuje samo ako želi. Ako se utvrdi da hranu ne proizvodi sam, odobrenje se poništava, a doprinos otpisuje, i kada zapis time postane negativan, i ne može se ponovo steći.
+Kad Fondacija odobri oglase, proizvođaču se beleži doprinos od 6.000 POEN-a, a evidentira kad je u Kolu, jednom po licu. Oglasi odobrenog proizvođača nose oznaku DOMAĆE. Fondacija ne jemči poreklo, kvalitet ni bezbednost hrane; za njih odgovara onaj ko je nudi. Proizvođač se prikazuje na mapi mestom, a adresu upisuje samo ako želi. Ako se utvrdi da hranu ne proizvodi sam, odobrenje se poništava, a doprinos otpisuje, i kada zapis time postane negativan, i ne može se ponovo steći.
 
 Registrovano poljoprivredno gazdinstvo može da bude i pokrovitelj i da daje vaučere za svoje proizvode, a u programu raspodele hrane da preda stoku ili mleko. To su zasebni putevi i ne zavise od domaće hrane.
 

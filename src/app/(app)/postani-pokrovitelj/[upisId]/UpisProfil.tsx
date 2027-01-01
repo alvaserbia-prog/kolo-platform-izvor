@@ -11,6 +11,7 @@ import LogotipPolje from "../LogotipPolje";
 import PartnerstvoUpisa, { type Partnerstvo } from "./PartnerstvoUpisa";
 import UgovoriUpisa, { type PocetniUgovori } from "./UgovoriUpisa";
 import PodaciUpisa from "./PodaciUpisa";
+import ZaposleniUpisa from "./ZaposleniUpisa";
 import Dugme from "@/components/ui/Dugme";
 import NaslovStranice from "@/components/ui/NaslovStranice";
 import Obavestenje from "@/components/ui/Obavestenje";
@@ -178,6 +179,7 @@ export default function UpisProfil({
 
       <UgovoriUpisa key={`u${osvezi}`} upisId={upis.id} naziv={upis.naziv} onPotpisano={gotovo} pocetni={osvezi === 0 ? pocetniUgovori : null} />
       {upis.drzava === "RS" && <PartnerstvoUpisa key={`p${osvezi}`} upisId={upis.id} pocetni={osvezi === 0 ? pocetnaPartnerstva : null} />}
+      {upis.status === "ODOBREN" && <ZaposleniUpisa upisId={upis.id} />}
       <PodaciUpisa upis={upis} />
     </Stranica>
   );

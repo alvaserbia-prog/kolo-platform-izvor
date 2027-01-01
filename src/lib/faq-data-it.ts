@@ -24,11 +24,11 @@ Le donazioni non sono ancora iniziate e, quando inizieranno, saranno volontarie 
       {
         id: 44,
         pitanje: `Qual è il mio primo passo e come ottengo i POEN?`,
-        odgovor: `Il primo passo è il primo annuncio: pubblica quello che hai o sai fare, anche prima di entrare nel Kolo. L’annuncio deve avere titolo, descrizione, fotografia, categoria e località. Quando la Fondazione approva il tuo primo annuncio con cui offri qualcosa, ti vengono annotati 1.000 POEN, una sola volta per account.
+        odgovor: `Il primo passo è il primo annuncio: pubblica quello che hai o sai fare, anche prima di entrare nel Kolo. L’annuncio deve avere titolo, descrizione, fotografia, categoria e località. Quando la Fondazione approva il tuo primo annuncio con cui offri qualcosa, ti vengono annotati 1.200 POEN, una sola volta per account.
 
-Il secondo passo è l’ingresso nel Kolo. A te e a chi ti ha confermato o introdotto vengono annotati 1.000 POEN ciascuno, appena dai il tuo primo contributo, per esempio quell’annuncio.
+Il secondo passo è l’ingresso nel Kolo. A te e a chi ti ha confermato o introdotto vengono annotati 1.200 POEN ciascuno, appena dai il tuo primo contributo, per esempio quell’annuncio.
 
-Dopo, ottieni POEN quando dai o fai qualcosa per qualcuno, perché è quella persona a passarteli, e quando introduci o confermi qualcuno: 1.000 POEN a te e 1.000 a quella persona, quando dà il suo primo contributo. Gli incarichi per la comunità e i programmi di sostegno non sono ancora iniziati.`,
+Dopo, ottieni POEN quando dai o fai qualcosa per qualcuno, perché è quella persona a passarteli, e quando introduci o confermi qualcuno: 1.200 POEN a te e 1.200 a quella persona, quando dà il suo primo contributo. Gli incarichi per la comunità e i programmi di sostegno non sono ancora iniziati.`,
       },
       {
         id: 45,
@@ -96,7 +96,7 @@ La cosa migliore è incontrarsi di persona. Così il rischio è minore e nasce a
 
 Che cosa puoi fare anche prima di entrare: pubblichi annunci, quanti ne vuoi, rispondi a chi ti contatta, passi e ricevi POEN, prendi buoni e scrivi tu agli inserzionisti, fino a tre nuove conversazioni al giorno. Finché non sei nel Kolo, il tuo annuncio porta un’etichetta che dice che non sei ancora nella catena di conoscenze.
 
-Che cosa ottieni entrando: il telefono di contatto degli annunci, conversazioni senza limite giornaliero e la vista completa delle annotazioni, con i nickname. A te e a chi ti ha introdotto vengono annotati 1.000 POEN ciascuno, appena dai il tuo primo contributo. Quando inizieranno, l’ingresso apre anche i programmi di sostegno, le cooperative, gli acquisti collettivi e lo ZRNO.
+Che cosa ottieni entrando: il telefono di contatto degli annunci, conversazioni senza limite giornaliero e la vista completa delle annotazioni, con i nickname. A te e a chi ti ha introdotto vengono annotati 1.200 POEN ciascuno, appena dai il tuo primo contributo. Quando inizieranno, l’ingresso apre anche i programmi di sostegno, le cooperative, gli acquisti collettivi e lo ZRNO.
 
 L’ospite del Kolo viene poi confermato da un membro del Kolo che lo conosce personalmente. Il membro del Kolo, a differenza dell’ospite, può confermare altri come membri.`,
       },
@@ -122,7 +122,7 @@ L’ospite del Kolo viene poi confermato da un membro del Kolo che lo conosce pe
 
 Chi si vede annullare l’ingresso nel Kolo diventa candidato del Kolo: l’account resta, e può essere di nuovo introdotto o confermato da qualcuno che lo conosce personalmente. Chi si vede annullare solo la conferma resta ospite del Kolo.
 
-Chi conferma o introduce qualcuno che non è una persona reale perde quei 1.000 POEN, anche se li ha già usati, e in quel caso la sua annotazione va in negativo. Una conferma falsa è una violazione grave delle Condizioni d’uso e di regola comporta l’esclusione.`,
+Chi conferma o introduce qualcuno che non è una persona reale perde quei 1.200 POEN, anche se li ha già usati, e in quel caso la sua annotazione va in negativo. Una conferma falsa è una violazione grave delle Condizioni d’uso e di regola comporta l’esclusione.`,
       },
       {
         id: 8,
@@ -208,6 +208,11 @@ Dal tuo profilo puoi presentare un reclamo alla Fondazione entro 30 giorni dal p
 Non ha un valore in dinari. L’importo dell’annuncio lo decidi tu, e la maggior parte delle persone parte dal prezzo che quella cosa ha comunque. La Fondazione conta in dinari solo quando annota POEN per una donazione o una sponsorizzazione, di regola un dinaro, un POEN. Il contrario non vale: i POEN non si convertono in dinari, e la Fondazione non li riacquista e non ne garantisce il valore.`,
       },
       {
+        id: 128,
+        pitanje: `Che cosa sono i KM POEN e gli € POEN?`,
+        odgovor: `Gli stessi POEN, mostrati in un’altra unità. 1 KM POEN è 60 POEN e 1 € POEN è 120 POEN. Nelle annotazioni ci sono sempre POEN interi, e cambi l’unità toccando il tuo saldo.`,
+      },
+      {
         id: 2,
         pitanje: `Posso convertire i POEN in denaro o venderli?`,
         odgovor: `No. Non puoi cambiare i POEN in dinari, in valuta estera o in qualsiasi altro mezzo di pagamento. La Fondazione non li riacquista e non li cambia.
@@ -242,7 +247,7 @@ Lo ZRNO non si passa a un’altra persona, non si eredita e nessuno ti versa nul
         pitanje: `È uno schema piramidale o una criptovaluta?`,
         odgovor: `Né l’uno né l’altra.
 
-Perché non è una piramide. Uno schema piramidale funziona facendo pagare i nuovi arrivati perché guadagnino quelli venuti prima. Qui l’ingresso non si paga, i POEN non si convertono in dinari e non esiste un livello sotto di te: nulla scorre verso l’alto. Quando confermi o introduci qualcuno nel Kolo, vengono annotati 1.000 POEN a te e 1.000 a quella persona, una sola volta e in misura uguale per entrambi. Da tutto quello che quella persona farà dopo, tu non ricavi nulla: non ci sono commissioni sui contributi altrui.
+Perché non è una piramide. Uno schema piramidale funziona facendo pagare i nuovi arrivati perché guadagnino quelli venuti prima. Qui l’ingresso non si paga, i POEN non si convertono in dinari e non esiste un livello sotto di te: nulla scorre verso l’alto. Quando confermi o introduci qualcuno nel Kolo, vengono annotati 1.200 POEN a te e 1.200 a quella persona, una sola volta e in misura uguale per entrambi. Da tutto quello che quella persona farà dopo, tu non ricavi nulla: non ci sono commissioni sui contributi altrui.
 
 Perché non è una criptovaluta. Una criptovaluta esiste su una rete blockchain, ha un prezzo di mercato e si compra e si vende in borsa. Il POEN è un’annotazione in un registro tenuto dalla Fondazione, non un token quotato. La Fondazione non lo vende e non si converte in dinari.
 
@@ -329,7 +334,7 @@ I buoni e i POEN per il cibo nostrano sono due cose separate: puoi fare l’una,
       {
         id: 107,
         pitanje: `Quanti POEN ottengo per il cibo nostrano e quando?`,
-        odgovor: `5.000 POEN, una sola volta. Ti spettano quando la Fondazione approva gli annunci e vengono annotati quando sei nel Kolo. Fino ad allora li vedi nella schermata POEN come contributo registrato.
+        odgovor: `6.000 POEN, una sola volta. Ti spettano quando la Fondazione approva gli annunci e vengono annotati quando sei nel Kolo. Fino ad allora li vedi nella schermata POEN come contributo registrato.
 
 Restano tuoi anche se in seguito smetti di offrire cibo. Chi ha già ottenuto POEN tramite un’azienda agricola non li ottiene di nuovo.`,
       },

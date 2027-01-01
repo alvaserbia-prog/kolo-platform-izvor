@@ -9,6 +9,7 @@ import Kartica from "@/components/ui/Kartica";
 import NaslovSekcije from "@/components/ui/NaslovSekcije";
 import Fioka from "@/components/ui/Fioka";
 import Obavestenje from "@/components/ui/Obavestenje";
+import { usePoen } from "@/components/Mera";
 
 /**
  * Vaučeri programa raspodele hrane i lanca proizvodnje i distribucije (nabavke čl. 43, 47, 52).
@@ -74,6 +75,7 @@ export default function VauceriPrograma({ pocetni = null }: { pocetni?: PocetniP
   }, [ucitaj]);
 
   const broj = (n: number) => n.toLocaleString(intlTag(locale));
+  const { poen } = usePoen();
   const datum = (s: string | null) => (s ? new Date(s).toLocaleDateString(intlTag(locale), { timeZone: "Europe/Belgrade" }) : "—");
 
   async function posalji(telo: Record<string, unknown>, uspeh: string) {
@@ -110,7 +112,7 @@ export default function VauceriPrograma({ pocetni = null }: { pocetni?: PocetniP
               <p className="text-sm text-kolo-muted">{t("davalac_objekat", { davalac: p.davalac, objekat: p.objekti.join(", ") })}</p>
               <p className="text-sm text-kolo-muted">{t("kolicina_po_vauceru", { kolicina: p.kolicinaPoVauceru })} · {p.mestoPreuzimanja}</p>
               <div className="flex items-center justify-between gap-2 pt-1">
-                <span className="text-lg font-bold text-kolo-green-700">{t("poen_po_vauceru", { poen: broj(p.poen) })}</span>
+                <span className="text-lg font-bold text-kolo-green-700">{t("poen_po_vauceru", { poen: poen(p.poen) })}</span>
                 <span className="text-sm text-kolo-muted">{t("preostalo", { broj: p.preostalo })}</span>
               </div>
               <Dugme velicina="sm" onClick={() => setIzabrana(p)}>{t("detalj")}</Dugme>
@@ -148,7 +150,7 @@ export default function VauceriPrograma({ pocetni = null }: { pocetni?: PocetniP
                   objekti: p.objekti.join(", "),
                   masa: p.masa == null ? "—" : `${broj(p.masa)} ${p.jedinica}`,
                   vaucera: p.brojVaucera,
-                  poen: broj(p.poen),
+                  poen: poen(p.poen),
                   preuzeto: p.preuzeto,
                 })}
               </li>
@@ -166,7 +168,7 @@ export default function VauceriPrograma({ pocetni = null }: { pocetni?: PocetniP
           <div className="space-y-3 text-sm">
             <p>{t("davalac_objekat", { davalac: izabrana.davalac, objekat: izabrana.objekti.join(", ") })}</p>
             <p>{t("mesto_preuzimanja", { mesto: izabrana.mestoPreuzimanja })}</p>
-            <p className="text-xl font-bold text-kolo-green-700">{t("poen_po_vauceru", { poen: broj(izabrana.poen) })}</p>
+            <p className="text-xl font-bold text-kolo-green-700">{t("poen_po_vauceru", { poen: poen(izabrana.poen) })}</p>
             <ul className="list-disc space-y-1 pl-5 text-kolo-text">
               <li>{t("tacka_ponistenje")}</li>
               <li>{t("tacka_rok")}</li>

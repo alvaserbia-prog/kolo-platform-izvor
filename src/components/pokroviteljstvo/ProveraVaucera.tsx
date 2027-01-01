@@ -18,7 +18,7 @@ const QrSkener = dynamic(() => import("@/components/verifikacija/QrSkener"), { s
  * Provera i realizacija vaučera (nabavke čl. 34 st. 1, Politika čl. 29): unos ili
  * skeniranje koda, stanje, opis, rok i PSEUDONIM imaoca; potvrda predaje.
  *
- * Koristi je samo korisnik koji vodi upis pokrovitelja (odluka vlasnika 24.12.2026, br. 14).
+ * Koriste je korisnik koji vodi upis i radnik koga je odredio (odluka vlasnika 31.12.2026).
  * Ovlašćenje proverava server (`smePotvrditiVaucer`) — za tuđ kod odgovor je „nepoznat kod".
  * 🔴 Ništa drugo o imaocu — ni ime, ni mejl, ni id.
  */

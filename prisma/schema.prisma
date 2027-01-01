@@ -672,6 +672,8 @@ model User {
   // Izabrani jezik korisnika (next-intl locale): "sr" | "sr-Cyrl" | "en" | "ru" | "hr" | "hu" | "bs" | "sk" | "mk" | "de" | "it" | "es" | "fr" | "el" | "sl" | "cs".
   // Koristi se za jezik notifikacija/email-ova i podrazumevani prikaz po prijavi.
   jezik                            String                         @default("sr")
+  /// Mera u kojoj gleda POENE (`mera-pravila.ts`): POEN, KM ili EUR; null dok je nije birao, pa važi mera po mestu.
+  mera                             String?
   // Email obaveštenja o događajima koji traže pažnju (verifikacija, odluke o
   // prijavama, nove poruke...). Opt-out: podrazumevano uključeno, korisnik gasi
   // u profilu ili linkom iz mejla. NE utiče na sistemske mejlove bez kojih nalog
@@ -1588,7 +1590,7 @@ model DoprinosSadrzaju {
   oglasId String?
   oglas   MarketplaceListing? @relation(fields: [oglasId], references: [id], onDelete: SetNull)
 
-  iznos  Int             @default(1000)
+  iznos  Int             @default(1200)
   status DoprinosStatus  @default(ZABELEZEN)
   okidac DoprinosOkidac?
 
@@ -2769,7 +2771,7 @@ model IzvorCeneDobra {
   @@unique([ugovorId, redniBroj])
 }
 
-/// Zaposleni davaoca (donacije čl. 32 st. 3, nabavke čl. 34 st. 1): korisnik koga je
+/// Radnik koji očitava vaučere (donacije čl. 32 st. 3, nabavke čl. 34 st. 1): korisnik koga je
 /// podnosilac prijave odredio da u ime davaoca potvrđuje vaučere SVIH njegovih ugovora,
 /// preko sopstvenog naloga. Nijedno drugo ovlašćenje ne stiče; opoziv u svakom trenutku.
 /// 🔴 Najviše jedan aktivan red po paru drži delimičan jedinstveni indeks u migraciji
@@ -2787,7 +2789,7 @@ model DavalacZaposleni {
   zaposleni       User              @relation("DavalacZaposleniZaposleni", fields: [zaposleniUserId], references: [id])
   dodatAt         DateTime          @default(now())
   opozvanAt       DateTime?
-  /// `DAVALAC` (opoziv) ili `GASENJE_NALOGA` (ugašen nalog jedne strane).
+  /// `DAVALAC` (opoziv), `GASENJE_NALOGA` (ugašen nalog jedne strane) ili `BRISANJE_UPISA`.
   opozvanRazlog   String?
 
   @@index([davalacUserId, opozvanAt])

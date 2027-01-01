@@ -22,6 +22,7 @@ import { klaseDugmeta } from "@/components/ui/Dugme";
 import { KLASE_UNOSA } from "@/components/ui/Polje";
 import Kartica from "@/components/ui/Kartica";
 import PraznoStanje from "@/components/ui/PraznoStanje";
+import { IznosZapisa } from "@/components/Mera";
 
 /** Zadruga upisana u sistem — prikazuje se na kartici svog lokaliteta. */
 export type ZadrugaNaLokaciji = { id: string; naziv: string; lokalitet: string | null; zadrugara: number };
@@ -360,7 +361,7 @@ function LokacijaKartica({
                     <span className="shrink-0 text-xs bg-kolo-bg text-kolo-muted px-1.5 py-0.5 rounded font-medium">?</span>
                   )}
                   <span className="ml-auto shrink-0 text-sm font-semibold tabular-nums text-kolo-text">
-                    {c.balance.toLocaleString(intlTag(locale))}
+                    <IznosZapisa n={c.balance} />
                   </span>
                 </div>
               ))}

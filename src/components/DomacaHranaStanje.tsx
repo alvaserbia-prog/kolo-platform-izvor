@@ -1,15 +1,15 @@
 "use client";
 
 import Link from "next/link";
-import { useLocale, useTranslations } from "next-intl";
-import { intlTag } from "@/lib/format";
+import { useTranslations } from "next-intl";
 import { IZNOS_DOMACA_HRANA, MIN_OGLASA_DOMACE_HRANE } from "@/lib/domaca-hrana-pravila";
 import Obavestenje from "@/components/ui/Obavestenje";
+import { usePoen } from "@/components/Mera";
 
 /** „Imaš 1 od 3 oglasa domaće hrane” — ista rečenica posle objave i u „Mojim oglasima”. */
 export function useRecenicaDomaceHrane() {
   const t = useTranslations("domaca_hrana");
-  const iznos = IZNOS_DOMACA_HRANA.toLocaleString(intlTag(useLocale()));
+  const iznos = usePoen().poen(IZNOS_DOMACA_HRANA);
   return (n: number) => {
     if (n === 0) return t("ne_racuna_se");
     if (n >= MIN_OGLASA_DOMACE_HRANE) return t("imas_sve", { broj: MIN_OGLASA_DOMACE_HRANE, iznos });

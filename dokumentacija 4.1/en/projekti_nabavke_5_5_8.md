@@ -294,7 +294,7 @@ A project that is not a collective procurement, an allocation of vouchers or sup
 
 ### Article 33 — Taking a voucher
 
-(1) A user takes a voucher on the Platform. When taking it, the user declares that they are not a person under Article 36 of the Rulebook on Sponsorship and Donations. Without the statement, the voucher cannot be taken.
+(1) A user takes a voucher on the Platform.
 
 (2) The record of the annulment, with the description of the good or service and the name of the giver, is displayed alongside the user's pseudonym in the contribution ledger (Article 56 of the Rulebook on the KOLO System), like any other record, and no separate consent is required for the display. The user is informed of the display before taking the voucher; taking a voucher is voluntary.
 
@@ -304,7 +304,7 @@ A project that is not a collective procurement, an allocation of vouchers or sup
 
 ### Article 34 — Use and expiry of a voucher
 
-(1) The user who maintains the giver's entry sees, when checking a voucher, its description, the validity period and the holder's pseudonym and confirms the handover of the good or the provision of the service.
+(1) The user who maintains the giver's entry, or the participant whom that user has designated (Article 32 paragraph 3 of the Rulebook on Sponsorship and Donations), sees, when checking a voucher, its description, the validity period and the holder's pseudonym and confirms the handover of the good or the provision of the service.
 
 (2) Upon confirmation, the voucher is used and is noted with the giver, together with the holder's pseudonym.
 

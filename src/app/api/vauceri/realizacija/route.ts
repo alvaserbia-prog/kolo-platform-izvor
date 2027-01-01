@@ -6,8 +6,8 @@ import { potvrdiRealizaciju, odgovorNaGresku } from "@/lib/protokol/pokroviteljs
 
 /**
  * POST /api/vauceri/realizacija — davalac potvrđuje da je dobro predato, odnosno
- * usluga pružena (nabavke čl. 34 st. 1). Potvrđuje samo korisnik koji vodi upis davaoca
- * (`potvrdiRealizaciju` → `smePotvrditiVaucer`); ko je potvrdio, beleži se u `Vaucer.potvrdioId`. Odgovor ne nosi podatke o imaocu.
+ * usluga pružena (nabavke čl. 34 st. 1). Potvrđuje korisnik koji vodi upis davaoca
+ * ili radnik koga je odredio (`potvrdiRealizaciju` → `smePotvrditiVaucer`); ko je potvrdio, beleži se u `Vaucer.potvrdioId`. Odgovor ne nosi podatke o imaocu.
  */
 export async function POST(req: NextRequest) {
   const session = await getServerSession(authOptions);

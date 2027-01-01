@@ -24,11 +24,11 @@ Donations have not started yet, and when they start they will be voluntary and w
       {
         id: 44,
         pitanje: `What is my first step and how do I get POEN?`,
-        odgovor: `The first step is your first listing: post what you have or can do, even before you join the Kolo. A listing must have a title, description, photo, category and place. When the Foundation approves your first listing offering something, 1,000 POEN is recorded for you, once per account.
+        odgovor: `The first step is your first listing: post what you have or can do, even before you join the Kolo. A listing must have a title, description, photo, category and place. When the Foundation approves your first listing offering something, 1,200 POEN is recorded for you, once per account.
 
-The second step is joining the Kolo. 1,000 POEN each is recorded for you and for the person who confirmed you or brought you in, as soon as you make your first contribution, for example that listing.
+The second step is joining the Kolo. 1,200 POEN each is recorded for you and for the person who confirmed you or brought you in, as soon as you make your first contribution, for example that listing.
 
-After that you get POEN when you give or do something for someone, because they re-register POEN to you, and when you bring in or confirm someone: 1,000 POEN each for you and for them, once they make their first contribution. Tasks for the community and support programmes have not started yet.`,
+After that you get POEN when you give or do something for someone, because they re-register POEN to you, and when you bring in or confirm someone: 1,200 POEN each for you and for them, once they make their first contribution. Tasks for the community and support programmes have not started yet.`,
       },
       {
         id: 45,
@@ -96,7 +96,7 @@ It is best to meet in person. That way the risk is smaller, and an acquaintance 
 
 What you can do even before joining: you post as many listings as you like, reply to those who contact you, re-register and receive POEN, take vouchers and write to advertisers yourself, up to three new conversations a day. While you are not in the Kolo, your listing carries a label saying you are not yet in the chain of acquaintances.
 
-What you get by joining: the contact phone on listings, conversations without a daily limit and a full view of the records, with nicknames. 1,000 POEN each is recorded for you and for the person who brought you in, as soon as you make your first contribution. When they start, joining also opens support programmes, cooperatives, collective purchases and ZRNO.
+What you get by joining: the contact phone on listings, conversations without a daily limit and a full view of the records, with nicknames. 1,200 POEN each is recorded for you and for the person who brought you in, as soon as you make your first contribution. When they start, joining also opens support programmes, cooperatives, collective purchases and ZRNO.
 
 A Kolo guest is later confirmed by a Kolo member who knows them personally. Unlike a guest, a Kolo member confirms others as members.`,
       },
@@ -122,7 +122,7 @@ A Kolo guest is later confirmed by a Kolo member who knows them personally. Unli
 
 Someone whose entry into the Kolo is cancelled becomes a Kolo candidate: the account remains, and someone who knows them personally can bring them into the Kolo or confirm them again. Someone whose confirmation alone is cancelled remains a Kolo guest.
 
-Anyone who confirms or brings in someone who is not a real person loses those 1,000 POEN, even if they have already spent them, in which case their record goes below zero. A false confirmation is a serious breach of the Terms of Use and as a rule leads to exclusion.`,
+Anyone who confirms or brings in someone who is not a real person loses those 1,200 POEN, even if they have already spent them, in which case their record goes below zero. A false confirmation is a serious breach of the Terms of Use and as a rule leads to exclusion.`,
       },
       {
         id: 8,
@@ -208,6 +208,11 @@ From your profile you can file a complaint with the Foundation, within 30 days o
 It has no value in dinars. You set the amount in a listing yourself, and most people start from the price the thing has anyway. The Foundation calculates in dinars only when it records POEN for a donation or sponsorship, by the rule of one dinar, one POEN. The reverse does not apply: POEN is not converted into dinars, and the Foundation does not buy it back or guarantee its value.`,
       },
       {
+        id: 128,
+        pitanje: `What are KM POEN and € POEN?`,
+        odgovor: `The same POEN, shown in a different unit. 1 KM POEN is 60 POEN, and 1 € POEN is 120 POEN. The records always hold whole POEN, and you change the unit by tapping your balance.`,
+      },
+      {
         id: 2,
         pitanje: `Can I cash in POEN or sell it for money?`,
         odgovor: `No. You cannot exchange POEN for dinars, foreign currency or any other means of payment. The Foundation does not buy it back or exchange it.
@@ -241,7 +246,7 @@ ZRNO is not re-registered to anyone else, is not inherited, and no one pays you 
         pitanje: `Is this some kind of pyramid or crypto?`,
         odgovor: `It is neither.
 
-Why it is not a pyramid. A pyramid scheme works by newcomers paying so that earlier members can profit. Here entry is not paid for, POEN is not converted into dinars and there is no level below you: nothing flows upwards. When you confirm someone or bring them into the Kolo, 1,000 POEN each is recorded for you and for them, once and the same for both. You get nothing from anything that person does later; there is no commission on other people's contributions.
+Why it is not a pyramid. A pyramid scheme works by newcomers paying so that earlier members can profit. Here entry is not paid for, POEN is not converted into dinars and there is no level below you: nothing flows upwards. When you confirm someone or bring them into the Kolo, 1,200 POEN each is recorded for you and for them, once and the same for both. You get nothing from anything that person does later; there is no commission on other people's contributions.
 
 Why it is not crypto. A cryptocurrency exists on a blockchain network, has a market price and is bought and sold on an exchange. POEN is a record in the records kept by the Foundation, not a token on an exchange. The Foundation does not sell it, and it is not converted into dinars.
 
@@ -329,7 +334,7 @@ Vouchers and POEN for home-produced food are two separate things: you can do one
       {
         id: 107,
         pitanje: `How many POEN do I get for home-produced food and when?`,
-        odgovor: `5,000 POEN, once. They are yours when the Foundation approves the listings, and they are recorded once you are in the Kolo. Until then you see them on the POEN screen as a noted contribution.
+        odgovor: `6,000 POEN, once. They are yours when the Foundation approves the listings, and they are recorded once you are in the Kolo. Until then you see them on the POEN screen as a noted contribution.
 
 They remain yours even if you later stop offering food. Anyone who already received POEN through a farm does not receive them again.`,
       },

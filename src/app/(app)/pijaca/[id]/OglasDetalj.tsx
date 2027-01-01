@@ -49,6 +49,7 @@ import Stranica from "@/components/ui/Stranica";
 import PrepisPovodomOglasa from "./PrepisPovodomOglasa";
 import PushObavestenja from "@/components/PushObavestenja";
 import { PISI_PARAM } from "@/lib/kontakt-oglas";
+import { SaZnakom, usePoen } from "@/components/Mera";
 
 interface OglasProps {
   id: string;
@@ -111,6 +112,7 @@ export default function OglasDetalj({
   natpisPanela,
 }: Props) {
   const locale = useLocale();
+  const { mera } = usePoen();
   const t = useTranslations("pijaca");
   const tc = useTranslations("common");
   const router = useRouter();
@@ -306,8 +308,8 @@ export default function OglasDetalj({
                   {t("trazi_se")}
                 </span>
               )}
-              <p className="text-2xl font-bold text-kolo-green-700">{formatCenaGlavni(oglas, t("cena_po_dogovoru"))}</p>
-              {prikaziJedinicuCene(oglas) && <p className="text-sm text-kolo-green-700">{tc("poen_jedinica", { n: iznosZaJedinicu(oglas) })}</p>}
+              <p className="text-2xl font-bold text-kolo-green-700"><SaZnakom>{formatCenaGlavni(oglas, t("cena_po_dogovoru"), mera, locale)}</SaZnakom></p>
+              {prikaziJedinicuCene(oglas) && <p className="text-sm text-kolo-green-700">{tc("poen_jedinica", { n: iznosZaJedinicu(oglas, mera) })}</p>}
             </div>
           </div>
 

@@ -37,6 +37,7 @@ import { DRZAVE_U_FILTERU, NAZIV_DRZAVE, OZNAKE, drzavaMesta, type Drzava } from
 // Samo oblik podataka; kod se ne uvozi.
 import type { PocetniVauceri } from "@/app/(app)/vauceri/VauceriKlijent";
 import type { PocetniProgram } from "@/components/lanac/VauceriPrograma";
+import { SaZnakom, UnosPoena, usePoen } from "@/components/Mera";
 
 // Treći tab; kod se učitava tek kad se otvori.
 const VauceriKlijent = dynamic(() => import("@/app/(app)/vauceri/VauceriKlijent"), {
@@ -116,6 +117,7 @@ export default function PijacaKlijent({
   const t = useTranslations("pijaca");
   const tHrana = useTranslations("domaca_hrana");
   const locale = useLocale();
+  const { poen } = usePoen();
   const router = useRouter();
   // „Pokaži još": naredne strane se dopisuju na prvu, a svi filteri i brojači rade
   // nad celim učitanim spiskom. Server bira oglase istim upitom kao za prvu stranu
@@ -741,29 +743,23 @@ export default function PijacaKlijent({
                 className={klaseFiltera(!!(minCena || maxCena))}
               >
                 {t("cena_filter")}
-                {minCena || maxCena ? ` (${minCena || "0"}–${maxCena || "∞"})` : ""}
+                {minCena || maxCena ? ` (${minCena ? poen(Number(minCena)) : "0"}–${maxCena ? poen(Number(maxCena)) : "∞"})` : ""}
               </button>
               {showCena && (
                 <div className={`${KLASE_MENIJA} flex items-center gap-2 p-3`}>
-                  <input
-                    type="number"
-                    inputMode="numeric"
-                    min={0}
+                  <UnosPoena
                     placeholder={t("min_poen")}
                     aria-label={t("min_poen")}
-                    value={minCena}
-                    onChange={(e) => setMinCena(e.target.value)}
+                    vrednost={minCena}
+                    onPromena={(v) => setMinCena(v.replace(/[^\d]/g, ""))}
                     className={`${KLASE_UNOSA} min-w-0 flex-1 sm:w-28 sm:flex-none`}
                   />
                   <span className="text-kolo-muted text-xs" aria-hidden="true">—</span>
-                  <input
-                    type="number"
-                    inputMode="numeric"
-                    min={0}
+                  <UnosPoena
                     placeholder={t("max_poen")}
                     aria-label={t("max_poen")}
-                    value={maxCena}
-                    onChange={(e) => setMaxCena(e.target.value)}
+                    vrednost={maxCena}
+                    onPromena={(v) => setMaxCena(v.replace(/[^\d]/g, ""))}
                     className={`${KLASE_UNOSA} min-w-0 flex-1 sm:w-28 sm:flex-none`}
                   />
                   {(minCena || maxCena) && (
@@ -826,7 +822,7 @@ export default function PijacaKlijent({
         <div className={klaseKartice({ padding: "md" })}>
           <PraznoStanje
             naslov={tHrana("prazno_naslov")}
-            opis={tHrana("prazno_opis", { broj: MIN_OGLASA_DOMACE_HRANE, iznos: IZNOS_DOMACA_HRANA.toLocaleString(intlTag(locale)) })}
+            opis={tHrana("prazno_opis", { broj: MIN_OGLASA_DOMACE_HRANE, iznos: poen(IZNOS_DOMACA_HRANA) })}
             radnja={<Link href="/pijaca/novi-oglas" className={klaseDugmeta()}>{tHrana("postavi_oglas")}</Link>}
           />
         </div>
@@ -937,6 +933,8 @@ const OglasKartica = memo(function OglasKartica({
   // Naziv jedinice ide kroz prevod, ne kao literal: na ćirilici i ruskom je
   // „ПОЕН", pa je hardkodovana latinica ostavljala latinicu usred ćiriličnog teksta.
   const tc = useTranslations("common");
+  const { mera } = usePoen();
+  const locale = useLocale();
 
   return (
     <div className={`${klaseKartice({ padding: "nema" })} overflow-hidden flex flex-col`}>
@@ -1006,20 +1004,20 @@ const OglasKartica = memo(function OglasKartica({
                 {t("trazi_se")}
               </span>
               <p className="text-sm font-bold text-kolo-green-700 leading-none">
-                {formatCenaGlavni(oglas, t("cena_po_dogovoru"))}
+                <SaZnakom>{formatCenaGlavni(oglas, t("cena_po_dogovoru"), mera, locale)}</SaZnakom>
                 {prikaziJedinicuCene(oglas) && (
-                  <span className="ml-1 text-xs font-semibold">{tc("poen_jedinica", { n: iznosZaJedinicu(oglas) })}</span>
+                  <span className="ml-1 text-xs font-semibold">{tc("poen_jedinica", { n: iznosZaJedinicu(oglas, mera) })}</span>
                 )}
               </p>
             </div>
           ) : (
             <div className="shrink-0 bg-kolo-green-100 rounded-kontrola px-2.5 py-1.5 text-center">
               <p className="text-base font-bold text-kolo-green-700 leading-none">
-                {formatCenaGlavni(oglas, t("cena_po_dogovoru"))}
+                <SaZnakom>{formatCenaGlavni(oglas, t("cena_po_dogovoru"), mera, locale)}</SaZnakom>
               </p>
               {prikaziJedinicuCene(oglas) && (
                 <p className="text-xs text-kolo-green-700">
-                  {tc("poen_jedinica", { n: iznosZaJedinicu(oglas) })}
+                  {tc("poen_jedinica", { n: iznosZaJedinicu(oglas, mera) })}
                 </p>
               )}
             </div>

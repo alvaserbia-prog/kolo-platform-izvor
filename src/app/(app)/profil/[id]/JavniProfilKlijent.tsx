@@ -33,6 +33,7 @@ import NaslovStranice from "@/components/ui/NaslovStranice";
 import NaslovSekcije from "@/components/ui/NaslovSekcije";
 import Stranica from "@/components/ui/Stranica";
 import UcitavanjeProfila from "./loading";
+import { IznosZapisa, SaZnakom, usePoen } from "@/components/Mera";
 
 interface Transakcija {
   id: string;
@@ -149,6 +150,7 @@ export default function JavniProfilKlijent({
   procitanAt: number;
 }) {
   const locale = useLocale();
+  const { mera, poenN } = usePoen();
   const t = useTranslations("profil");
   const tPijaca = useTranslations("pijaca");
   const tVauceri = useTranslations("vauceri");
@@ -373,7 +375,7 @@ export default function JavniProfilKlijent({
         <div className="flex flex-col items-start gap-1 rounded-kartica border border-kolo-green-200 bg-kolo-green-50 px-4 py-3">
           <span className="text-xs font-semibold uppercase tracking-wider text-kolo-green-700">{tc("poen")}</span>
           <span className="text-3xl sm:text-4xl font-bold leading-none tabular-nums text-kolo-green-900">
-            {profil.bilans.toLocaleString(intlTag(locale))}
+            <IznosZapisa n={profil.bilans} />
           </span>
         </div>
       )}
@@ -507,7 +509,7 @@ export default function JavniProfilKlijent({
                       </div>
                       <p className="mt-1 text-xs font-medium text-kolo-text line-clamp-2 break-words">{oglas.title}</p>
                       <p className="text-xs font-semibold text-kolo-green-700">
-                        {formatCenaGlavni(oglas, t("cena_po_dogovoru"))}{prikaziJedinicuCene(oglas) ? ` ${tc("poen_jedinica", { n: iznosZaJedinicu(oglas) })}` : ""}
+                        <SaZnakom>{formatCenaGlavni(oglas, t("cena_po_dogovoru"), mera, locale)}</SaZnakom>{prikaziJedinicuCene(oglas) ? ` ${tc("poen_jedinica", { n: iznosZaJedinicu(oglas, mera) })}` : ""}
                       </p>
                       <span className="sr-only">{tPijaca(`kategorija_${kategorijaKljuc(oglas.category)}`)}</span>
                     </Link>
@@ -554,7 +556,7 @@ export default function JavniProfilKlijent({
                     <span className="block truncate text-xs text-kolo-muted">{v.davalac}</span>
                   </span>
                   <span className="shrink-0 text-right">
-                    <span className="block text-sm font-semibold text-kolo-green-700">{tVauceri("poen_po_vauceru_n", { n: v.poen })}</span>
+                    <span className="block text-sm font-semibold text-kolo-green-700"><SaZnakom>{tVauceri("poen_po_vauceru_n", poenN(v.poen))}</SaZnakom></span>
                     <span className="block text-xs text-kolo-muted">{tVauceri("preostalo", { broj: v.preostalo })}</span>
                   </span>
                 </Link>
@@ -630,7 +632,7 @@ export default function JavniProfilKlijent({
                                   )}
                                 </div>
                                 <span className={`text-sm font-semibold shrink-0 ${jeIzlaz ? "text-kolo-danger" : "text-kolo-green-700"}`}>
-                                  {jeIzlaz ? "−" : "+"}{trx.amount.toLocaleString(intlTag(locale))}
+                                  {jeIzlaz ? "−" : "+"}<IznosZapisa n={trx.amount} />
                                 </span>
                               </li>
                             );

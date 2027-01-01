@@ -2,6 +2,7 @@ import { prisma } from "./prisma";
 import { zakaziPush } from "./push";
 import { posaljiEmailKorisniku } from "./email";
 import { prevedi, type Parametri } from "./prevod-servera";
+import { meraPrimaoca } from "./mera";
 
 export interface NotifikacijaOpcije {
   /**
@@ -52,11 +53,13 @@ export async function posaljiNotifikaciju(
   });
   // Jezik primaoca (ne posmatrača i ne pošiljaoca) — mejl i push idu posle
   // odgovora, van konteksta zahteva, pa se čita iz baze.
-  const jezik = opcije?.kljuc || opcije?.spoljni
-    ? (await prisma.user.findUnique({ where: { id: userId }, select: { jezik: true } }))?.jezik
+  const primalac = opcije?.kljuc || opcije?.spoljni
+    ? await prisma.user.findUnique({ where: { id: userId }, select: { jezik: true, mera: true, location: true } })
     : null;
+  const jezik = primalac?.jezik;
+  const mera = meraPrimaoca(primalac);
   const naJeziku = (sufiks: string, rezerva: string) =>
-    opcije?.kljuc ? prevedi(jezik, `${opcije.kljuc}_${sufiks}`, opcije.parametri, rezerva) : rezerva;
+    opcije?.kljuc ? prevedi(jezik, `${opcije.kljuc}_${sufiks}`, opcije.parametri, rezerva, mera) : rezerva;
 
   const naslovL = naJeziku("naslov", naslov);
   const tekstL = naJeziku("tekst", tekst);
@@ -65,10 +68,10 @@ export async function posaljiNotifikaciju(
   // dobijaju neutralan tekst koji ne otkriva sadržaj (vidi NotifikacijaOpcije).
   const sp = opcije?.spoljni;
   const spoljniNaslov = sp
-    ? prevedi(jezik, `${sp.kljuc}_naslov`, sp.parametri, sp.naslov)
+    ? prevedi(jezik, `${sp.kljuc}_naslov`, sp.parametri, sp.naslov, mera)
     : naslovL;
   const spoljniTekst = sp
-    ? prevedi(jezik, `${sp.kljuc}_tekst`, sp.parametri, sp.tekst)
+    ? prevedi(jezik, `${sp.kljuc}_tekst`, sp.parametri, sp.tekst, mera)
     : tekstL;
 
   // Push na telefon/uređaj (ako je korisnik uključio obaveštenja). Ne blokira i

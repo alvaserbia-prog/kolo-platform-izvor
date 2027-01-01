@@ -212,6 +212,8 @@ A donation of money to the Foundation and sponsorship, in money and in goods and
 
 (5) No one is obliged to accept POEN. The amount in POEN in an exchange is set by the parties themselves and binds no other user. The number of POEN annulled in the distribution of goods in the Foundation's projects, including collective procurement, the distribution of vouchers from sponsorship in goods and services and the food distribution programme, is determined under the rules of that distribution (paragraph 4).
 
+(6) The Platform may display POEN to the user in the unit they choose: in POEN, in KM POEN (60 POEN) or in € POEN (120 POEN). The unit is only a manner of display, and its ratio to POEN does not change; the ledger is kept in whole POEN, and the unit does not mean that POEN is converted into money.
+
 ### Article 17 — Zero-sum rule and negative record
 
 (1) The sum of all POEN records in the system, including the Protocol's record, equals zero at all times. The Protocol maintains a record that is negative at all times and represents the counter-entry for all POEN recorded with users and cooperatives, so every recorded contribution has an exact counter-entry. The Protocol's record is nobody's debt; it decreases only through the annulment of records.
@@ -470,7 +472,7 @@ By virtue of that position, a Kolo keeper acquires no right to a payout or to th
 
 ### Article 38 — Contribution for a first listing
 
-(1) A user has a contribution of 1,000 POEN recorded for the first listing in which they offer a good or a service and which meets the content minimum established by the Terms of Use. This contribution is recorded at most once per user, regardless of the number of listings posted, and regardless of whether the user is in the Kolo.
+(1) A user has a contribution of 1,200 POEN recorded for the first listing in which they offer a good or a service and which meets the content minimum established by the Terms of Use. This contribution is recorded at most once per user, regardless of the number of listings posted, and regardless of whether the user is in the Kolo.
 
 (2) The listing is published immediately; the contribution is noted at the moment of posting and is recorded in the Protocol when the Foundation approves the listing. Without the Foundation's approval the contribution is not recorded; a confirmation or introduction of the user into the Kolo and a re-registration in their favour are not grounds for recording.
 
@@ -637,6 +639,8 @@ The Upper Kolo is a special body of the Foundation established by this Rulebook,
 (2) The amount, parties, time and type of a record are not changed; a correction is made by a counter-entry. A description of a record that contains personal data is deleted when the basis for its processing ceases, upon withdrawal of consent or upon termination of the user's status; the record remains.
 
 (3) The numerical history remains permanently in the ledger. Upon the expiry of 10 years from the termination of the user's status, the pseudonym attached to their records is replaced with a designation that does not point to the person; indirect identification through the record of the other party is not thereby excluded.
+
+(4) By way of exception from paragraph 2, the records of the contribution by confirmation and by bringing into the Kolo, of the contribution by the first listing and of the contribution for home-made food that arose before the publication of this amendment, together with their annulments, have been recalculated once to the amounts in force from 1 January 2027. The recalculation was carried out in Phase 1, as preparation of the system, and is not repeated.
 
 ### Article 56 — Availability of the contribution ledger
 

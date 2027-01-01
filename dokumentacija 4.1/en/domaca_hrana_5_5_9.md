@@ -44,7 +44,7 @@
 
 ### Article 5 — Contribution for home-produced food
 
-(1) When the Foundation approves the listings, a contribution of 5,000 POEN is noted for the user. The contribution belongs only to the user who produces the food.
+(1) When the Foundation approves the listings, a contribution of 6,000 POEN is noted for the user. The contribution belongs only to the user who produces the food.
 
 (2) The noted contribution is recorded once the user is in the Kolo.
 

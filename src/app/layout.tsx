@@ -11,6 +11,8 @@ import { Analitika, VercelAnalitika } from "@/components/Analitika";
 import { AktivnostTracker } from "@/components/AktivnostTracker";
 import { CookieConsent } from "@/components/CookieConsent";
 import { porukeZaDeo } from "@/lib/oblasti-klijenta";
+import { MeraProvider } from "@/components/Mera";
+import { meraUkljucena, mojaMera } from "@/lib/mera";
 import {
   SITE_URL,
   SITE_NAME,
@@ -169,6 +171,9 @@ export default async function RootLayout({
     console.error("[layout] sesija nedostupna — render bez sesije", greska);
   }
 
+  // Mera POENA prijavljenog; ako baza ne odgovori, strana se prikazuje u POENIMA.
+  const mera = session ? await mojaMera().catch(() => "POEN" as const) : "POEN";
+
   // Google Analytics: samo na ekolo.rs (test i preview ne mešaju podatke sa
   // produkcijom).
   const gaId = IS_PRODUCTION ? (process.env.GA_MEASUREMENT_ID ?? GA_MEASUREMENT_ID) : null;
@@ -205,7 +210,7 @@ export default async function RootLayout({
           <Providers session={session}>
             {/* Dnevnik aktivnosti — beleži posete stranica prijavljenih korisnika. */}
             <AktivnostTracker />
-            {children}
+            <MeraProvider mera={mera} ukljucena={meraUkljucena()}>{children}</MeraProvider>
           </Providers>
           <CookieConsent />
         </NextIntlClientProvider>

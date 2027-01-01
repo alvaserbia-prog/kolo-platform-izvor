@@ -15,6 +15,7 @@ import PraznoStanje from "@/components/ui/PraznoStanje";
 import Stranica from "@/components/ui/Stranica";
 import Obavestenje from "@/components/ui/Obavestenje";
 import DomacaHranaStanje, { type StanjeDomaceHrane } from "@/components/DomacaHranaStanje";
+import { SaZnakom, usePoen } from "@/components/Mera";
 
 interface Oglas {
   id: string;
@@ -40,6 +41,7 @@ export default function MojiOglasiKlijent({
   listings, provera = false, domacaHrana = null,
 }: { listings: Oglas[]; provera?: boolean; domacaHrana?: StanjeDomaceHrane | null }) {
   const locale = useLocale();
+  const { mera } = usePoen();
   const t = useTranslations("profil");
   const tc = useTranslations("common");
   const tPijaca = useTranslations("pijaca");
@@ -121,7 +123,7 @@ export default function MojiOglasiKlijent({
                   <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 mt-1 text-xs">
                     <span className="text-kolo-muted">{tPijaca(`kategorija_${kategorijaKljuc(l.category)}`)}</span>
                     <span className="text-kolo-muted" aria-hidden>·</span>
-                    <span className="font-semibold text-kolo-green-700">{formatCenaGlavni(l, t("cena_po_dogovoru"))}{prikaziJedinicuCene(l) ? ` ${tc("poen_jedinica", { n: iznosZaJedinicu(l) })}` : ""}</span>
+                    <span className="font-semibold text-kolo-green-700"><SaZnakom>{formatCenaGlavni(l, t("cena_po_dogovoru"), mera, locale)}</SaZnakom>{prikaziJedinicuCene(l) ? ` ${tc("poen_jedinica", { n: iznosZaJedinicu(l, mera) })}` : ""}</span>
                     {l.status === "UKLONJEN" && (
                       <span className="px-1.5 py-0.5 rounded-md font-medium bg-kolo-danger-light text-kolo-danger">{tPijaca("oglas_uklonjen")}</span>
                     )}

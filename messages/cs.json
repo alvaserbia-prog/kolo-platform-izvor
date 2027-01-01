@@ -80,7 +80,8 @@
     "vaucera_n": "{n, plural, one {# poukaz} few {# poukazy} other {# poukazů}}",
     "link_mapa": "Mapa →",
     "link_rang_lista": "Seznam patronů →",
-    "oznaka_gazdinstvo": "hospodářství"
+    "oznaka_gazdinstvo": "hospodářství",
+    "link_za_firme": "Poukazy pro firmy →"
   },
   "mapa": {
     "naslov": "Mapa",
@@ -225,9 +226,12 @@
     "mesto_van_srbije_primer": "např. Mnichov",
     "mesto_van_srbije_greska": "Vyber stát a zapiš název místa, 2 až 60 písmen, bez závorek.",
     "kako_u_kolo": "Jak vstoupit do Kola",
-    "poen_n": "{n, plural, one {# POEN} few {# POENY} other {# POENŮ}}",
+    "poen_n": "{n, plural, one {{prikaz} POEN} few {{prikaz} POENY} other {{prikaz} POENŮ}}",
     "poen_jedinica": "{n, plural, one {POEN} few {POENY} other {POENŮ}}",
-    "poen_iznos": "{n, plural, one {<broj>#</broj> POEN} few {<broj>#</broj> POENY} other {<broj>#</broj> POENŮ}}"
+    "poen_iznos": "{n, plural, one {<broj>{prikaz}</broj> POEN} few {<broj>{prikaz}</broj> POENY} other {<broj>{prikaz}</broj> POENŮ}}",
+    "mera_naslov": "V jaké jednotce si prohlížíš POENY?",
+    "mera_opis": "Stav je stejný, mění se jen zobrazení. 1 KM POEN je {km} POENŮ a 1 € POEN je {evro} POENŮ.",
+    "mera_greska": "Jednotka nebyla změněna. Zkus to znovu."
   },
   "status": {
     "vise_o_statusu": "Co to znamená",
@@ -1347,7 +1351,7 @@
     },
     "privatnost": {
       "naslov": "Zásady ochrany soukromí platformy KOLO",
-      "ver": "5.5.5"
+      "ver": "5.6.2"
     },
     "statut": {
       "naslov": "Statut KOLO Fondacije",
@@ -1355,11 +1359,11 @@
     },
     "dpia": {
       "naslov": "DPIA. Posouzení vlivu na ochranu osobních údajů",
-      "ver": "5.4.8"
+      "ver": "5.5.8"
     },
     "radnjeObrade": {
       "naslov": "Registr činností zpracování osobních údajů",
-      "ver": "5.5.6"
+      "ver": "5.6.2"
     },
     "rizici": {
       "naslov": "Prohlášení o přijetí rizika",
@@ -1367,11 +1371,11 @@
     },
     "whitepaper": {
       "naslov": "KOLO Whitepaper",
-      "ver": "5.4.7"
+      "ver": "5.5.9"
     },
     "pravilnik": {
       "naslov": "Řády systému KOLO",
-      "ver": "5.5.0",
+      "ver": "5.6.1",
       "sviPravilnici": "← Všechny řády",
       "pravilnici": "Řády"
     },
@@ -1394,19 +1398,19 @@
     "meta_uslovi_title": "Podmínky užívání · KOLO",
     "meta_uslovi_desc": "Podmínky užívání platformy KOLO, verze 5.5.2",
     "meta_privatnost_title": "Zásady ochrany soukromí · KOLO",
-    "meta_privatnost_desc": "Zásady ochrany soukromí platformy KOLO, verze 5.5.5",
+    "meta_privatnost_desc": "Zásady ochrany soukromí platformy KOLO, verze 5.6.2",
     "meta_statut_title": "Statut KOLO Fondacije · KOLO",
     "meta_statut_desc": "Statut KOLO Fondacije, verze 4.1",
     "meta_dpia_title": "DPIA · KOLO",
-    "meta_dpia_desc": "Posouzení vlivu na ochranu osobních údajů, verze 5.4.8",
+    "meta_dpia_desc": "Posouzení vlivu na ochranu osobních údajů, verze 5.5.8",
     "meta_radnje_title": "Registr činností zpracování · KOLO",
-    "meta_radnje_desc": "Registr činností zpracování osobních údajů, verze 5.5.6",
+    "meta_radnje_desc": "Registr činností zpracování osobních údajů, verze 5.6.2",
     "meta_rizici_title": "Prohlášení o přijetí rizika · KOLO",
     "meta_rizici_desc": "Prohlášení o přijetí rizika účasti v systému KOLO, verze 5.3.7",
     "meta_whitepaper_title": "Whitepaper · KOLO",
-    "meta_whitepaper_desc": "KOLO Whitepaper, verze 5.4.7",
+    "meta_whitepaper_desc": "KOLO Whitepaper, verze 5.5.9",
     "meta_pravilnik_title": "Akty · KOLO",
-    "meta_pravilnik_desc": "Přehled řádů systému KOLO, verze 5.5.0",
+    "meta_pravilnik_desc": "Přehled řádů systému KOLO, verze 5.5.8",
     "rb": {
       "kolo-sistem": {
         "naziv": "Řád o systému KOLO",
@@ -1450,7 +1454,7 @@
       },
       "gazdinstva": {
         "naziv": "Řád o domácích potravinách",
-        "opis": "Tři inzeráty na potraviny, které uživatel sám vyrábí, posouzení Nadace, příspěvek 5 000 POENŮ, označení DOMAĆE, mapa a postup při nepravdivém prohlášení."
+        "opis": "Tři inzeráty na potraviny, které uživatel sám vyrábí, posouzení Nadace, příspěvek 6 000 POENŮ, označení DOMAĆE, mapa a postup při nepravdivém prohlášení."
       }
     },
     "link.rizici": "Prohlášení o přijetí rizika",
@@ -1850,8 +1854,8 @@
     "k2_opis": "Hned vidíš všechny inzeráty na Tržišti a podáváš své, kterými nabízíš nebo hledáš. Píšeš v Povídárně a inzerentům ohledně jejich inzerátů, přijímáš a přepisuješ POEN a bereš si poukazy. Kontakt z inzerátu, programy a nákupy se ti otevřou, když vstoupíš do Kola.",
     "k2_detalj": "před vstupem do Kola",
     "k3_naslov": "Seznámení a vstup do Kola",
-    "k3_opis": "Do Kola vstoupíš, když někdo z Kola potvrdí, že jsi skutečný člověk. V Kole se lidé navzájem znají a na tom stojí důvěra. Doklady se nevyžadují.\n• Znáš někoho, kdo už v Kole je? Ukaž mu svůj kód.\n• Neznáš nikoho? Zvol „Chci, aby mi někdo zavolal“: zavolá ti člen Kola a po krátkém rozhovoru tě může uvést.\nTobě i tomu, kdo tě potvrdil nebo uvedl, se zaznamená po 1 000 POENŮ, zaevidují se, až dáš první příspěvek.",
-    "k3_detalj": "v Kole hned · 1 000 POENŮ s prvním příspěvkem",
+    "k3_opis": "Do Kola vstoupíš, když někdo z Kola potvrdí, že jsi skutečný člověk. V Kole se lidé navzájem znají a na tom stojí důvěra. Doklady se nevyžadují.\n• Znáš někoho, kdo už v Kole je? Ukaž mu svůj kód.\n• Neznáš nikoho? Zvol „Chci, aby mi někdo zavolal“: zavolá ti člen Kola a po krátkém rozhovoru tě může uvést.\nTobě i tomu, kdo tě potvrdil nebo uvedl, se zaznamená po 1 200 POENŮ, zaevidují se, až dáš první příspěvek.",
+    "k3_detalj": "v Kole hned · 1 200 POENŮ s prvním příspěvkem",
     "k4_naslov": "Výměna a příspěvek",
     "k4_opis": "V Kole vidíš kontakt z inzerátu, píšeš bez denního omezení a hlásíš se do programů, nákupů a družstva ve svém místě. Lidi, které osobně znáš, uvádíš do Kola, a jako člen Kola je i potvrzuješ a voláš těm, kdo chtějí, aby jim někdo zavolal.\nPokud tě uvede někdo, kdo byl sám teprve uveden, nebo člen Kola po telefonickém rozhovoru, jsi v Kole jako host Kola: nepotvrzuješ druhé a nehlasuješ. Potvrzení ti později dá člen Kola, který tě osobně zná.",
     "k4_detalj": "v Kole",
@@ -1859,12 +1863,12 @@
     "k5_opis": "Člen Kola, který si zapíše ZRNO, se stává strážcem Kola a získává hlas v Horním Kole, které přijímá návrhy o pravidlech systému. ZRNO a Horní Kolo se zapojí, až společenství zaeviduje příspěvky za 1 000 000 POENŮ.",
     "k5_detalj": "rozhodování",
     "odgovornost_naslov": "Potvrzení nese odpovědnost.",
-    "odgovornost_tekst": "Kdo potvrdí nebo uvede do Kola někoho, kdo není skutečnou osobou, přijde o těch 1 000 POENŮ, a pokud je už použil, jeho záznam jde do minusu. Za zneužití ztrácí právo potvrzovat a za opakované může být vyloučen.",
+    "odgovornost_tekst": "Kdo potvrdí nebo uvede do Kola někoho, kdo není skutečnou osobou, přijde o těch 1 200 POENŮ, a pokud je už použil, jeho záznam jde do minusu. Za zneužití ztrácí právo potvrzovat a za opakované může být vyloučen.",
     "evidencija_naslov": "Kanály, kterými POEN vzniká v osobním záznamu: {broj}",
     "kanali_zadruga_napomena": "Kromě těchto kanálů zapisuje Protokol POEN i do záznamu družstva, když počet jeho družstevníků dosáhne prahu růstu. Tento POEN nepatří nikomu osobně.",
     "kanali_zadruga_link": "Družstva podle míst →",
     "n1_naslov": "Příspěvek k obsahu platformy",
-    "n1_iznos": "1 000 POENŮ",
+    "n1_iznos": "1 200 POENŮ",
     "n1_opis": "První inzerát, kterým nabízíš zboží, s fotografií, popisem a místem. Na Tržišti je hned a POEN se zaeviduje, až ho Nadace schválí.",
     "dve_jedinice_tag": "Dvě jednotky v systému",
     "poen_jedinica_label": "jednotka evidence příspěvků",
@@ -1907,8 +1911,8 @@
     "n3_opis": "Konkrétní práce pro společenství. Dokud není ustaveno Horní Kolo, zveřejňuje úkol Nadace jménem společenství, potom strážci Kola. POEN se zaeviduje, až se splnění potvrdí. Řád to nazývá provozní příspěvek.",
     "n3_iznos": "podle vykonané práce",
     "n2_naslov": "Důkaz skutečnosti",
-    "n2_iznos": "po 1 000 POENŮ",
-    "n2_opis": "Když tě někdo, kdo tě zná, potvrdí nebo uvede do Kola, tobě i jemu se zaznamená po 1 000 POENŮ a zaevidují se, až dáš první příspěvek. Pozdější potvrzení hosta Kola nové POENY nepřináší.",
+    "n2_iznos": "po 1 200 POENŮ",
+    "n2_opis": "Když tě někdo, kdo tě zná, potvrdí nebo uvede do Kola, tobě i jemu se zaznamená po 1 200 POENŮ a zaevidují se, až dáš první příspěvek. Pozdější potvrzení hosta Kola nové POENY nepřináší.",
     "sidra_aria": "Kapitoly stránky",
     "pogl1": "Co máš udělat",
     "pogl2": "Jak to funguje",
@@ -2561,7 +2565,8 @@
     "dobra_pregledaj": "Zkontrolovat a podepsat",
     "dobra_sazetak": "{broj} × {opis}, {cena} · celkem {vrednost} RSD",
     "dobra_rok": "Poukazy platí jeden rok.",
-    "novac_potpisano": "Podepsáno. Platební údaje jsou níže."
+    "novac_potpisano": "Podepsáno. Platební údaje jsou níže.",
+    "ocitavam_naslov": "Firmy, pro které načítám poukazy"
   },
   "doprinosOglasi": {
     "naslov": "Úkoly pro společenství",
@@ -3106,6 +3111,8 @@
     "domaca_hrana_vracena_tekst": "Příspěvek za domácí potraviny ještě není schválen: {razlog} Inzeráty zůstávají na Tržišti. Až je doplníš, znovu se dostanou k posouzení.",
     "domaca_hrana_ponistena_naslov": "Schválení pro domácí potraviny je zrušeno",
     "domaca_hrana_ponistena_tekst": "Důvod: {razlog} Inzeráty už nenesou označení DOMAĆE. Bylo ti odepsáno {iznos} POENŮ; záznam může být záporný (Řád čl. 17 odst. 2 bod 4). Příspěvek za první inzerát zůstává. Proti rozhodnutí můžeš podat námitku.",
+    "preracun_poena_naslov": "Tvůj stav je vyšší o {iznos} POENŮ",
+    "preracun_poena_tekst": "Od 1. ledna se za potvrzení nebo uvedení do Kola a za první inzerát zaznamenává {novi} POENŮ místo {stari} a za domácí potraviny {hranaNovi} místo {hranaStari}. Všechny tvoje dřívější zápisy teď nesou novou částku.",
     "domaca_hrana_evidentirana_naslov": "Zapsáno ti bylo {iznos} POENŮ za domácí potraviny",
     "domaca_hrana_evidentirana_tekst": "POENY za domácí potraviny jsou teď ve tvém záznamu: {iznos} POENŮ.",
     "gazdinstvo_otpis_naslov": "Příspěvek hospodářství odepsán",
@@ -3134,8 +3141,10 @@
     "pokroviteljstvo_dobra_evidentirano_tekst": "POENY, které čekaly podle smlouvy o věcném patronátu, jsou teď zapsány: {poen} POENŮ.",
     "vaucer_iskoriscen_naslov": "Poukaz je využit",
     "vaucer_iskoriscen_tekst": "Patron potvrdil, že poukaz „{opis}“ je využit. Pokud jsi zboží nedostal nebo služba nebyla poskytnuta, můžeš podat námitku ze svého profilu.",
-    "vaucer_zaposleni_opozvan_naslov": "Potvrzování poukazů",
-    "vaucer_zaposleni_opozvan_tekst": "Skončilo tvoje oprávnění potvrzovat poukazy jménem patrona „{davalac}“.",
+    "vaucer_zaposleni_dodat_naslov": "Načítání poukazů",
+    "vaucer_zaposleni_dodat_tekst": "Můžeš načítat poukazy pro „{davalac}“.",
+    "vaucer_zaposleni_opozvan_naslov": "Načítání poukazů",
+    "vaucer_zaposleni_opozvan_tekst": "Už nenačítáš poukazy pro „{davalac}“.",
     "vaucer_raskid_ispravka_naslov": "Poukaz zanikl, zrušení je opraveno",
     "vaucer_raskid_ispravka_tekst": "Smlouva k poukazu „{opis}“ je ukončena, protože patron nesplnil závazek. Poukaz zanikl a do tvého záznamu se vrátilo {poen} POENŮ.",
     "vaucer_uzet_naslov": "Vzal sis poukaz",
@@ -3742,9 +3751,7 @@
     "prvi_put_ukupno_moze_biti_najvise_40_000_rsd": "Poprvé může být celkem nejvýše 40 000 RSD.",
     "prethodni_vauceri_jos_cekaju_fondaciju": "Předchozí poukazy ještě čekají na Nadaci.",
     "nove_vaucere_pravis_kad_se_iskoristi_polovina_prethodnih": "Nové poukazy vytvoříš, až se využije polovina předchozích.",
-    "podnosilac_prijave_ne_uzima_vaucere_svog_davaoca": "Podatel přihlášky si nebere poukazy svého dodavatele.",
     "vaucer_uzimaju_korisnici_sa_aktivnim_nalogom": "Poukaz si berou uživatelé s aktivním účtem.",
-    "potrebna_je_izjava_da_nisi_povezano_lice_sa_davaocem": "Je potřeba prohlášení, že nejsi osoba spřízněná s dodavatelem.",
     "istovremeno_mozes_imati_najvise_dva_neiskoriscena_vaucera": "Současně můžeš mít nejvýše dva nevyužité poukazy.",
     "iz_ovog_ugovora_vec_imas_neiskoriscen_vaucer_sledeci_mozes_da_uzmes_kad_ga_iskor": "Z této smlouvy už máš nevyužitý poukaz. Další si můžeš vzít, až ho využiješ.",
     "nemas_dovoljno_poena_za_ovaj_vaucer": "Na tento poukaz nemáš dost POENŮ.",
@@ -3759,7 +3766,17 @@
     "jib_ima_13_cifara": "JIB má 13 číslic.",
     "pib_firme_iz_crne_gore_ima_8_cifara": "PIB firmy z Černé Hory má 8 číslic.",
     "upisi_oib_firme_11_cifara_ili_maticni_broj_obrta_8_cifara_pocinje_sa_9_oib_vlasn": "Zapiš OIB firmy (11 číslic) nebo identifikační číslo živnosti (8 číslic, začíná 9). OIB vlastníka se nezapisuje.",
-    "broj_vaucera_mora_biti_ceo_broj_izmedju_1_i_5_000": "Počet poukazů musí být celé číslo mezi 1 a 5 000."
+    "broj_vaucera_mora_biti_ceo_broj_izmedju_1_i_5_000": "Počet poukazů musí být celé číslo mezi 1 a 5 000.",
+    "ne_mozes_da_uzmes_vaucer_firme_koju_vodis": "Nemůžeš si vzít poukaz firmy, kterou vedeš.",
+    "ne_mozes_da_uzmes_vaucer_firme_za_koju_ocitavas_vaucere": "Nemůžeš si vzít poukaz firmy, pro kterou načítáš poukazy.",
+    "ne_mozes_da_dodas_sebe": "Nemůžeš přidat sebe.",
+    "radnik_mora_da_ima_aktivan_nalog": "Pracovník musí mít aktivní účet.",
+    "radnike_dodaje_korisnik_koji_vodi_upis": "Pracovníky přidává uživatel, který vede zápis.",
+    "upis_je_obrisan": "Zápis byl smazán.",
+    "upisi_nadimak_radnika": "Zadej přezdívku pracovníka.",
+    "korisnik_sa_tim_nadimkom_nije_pronadjen": "Uživatel s touto přezdívkou nebyl nalezen.",
+    "radnik_je_vec_dodat": "Pracovník už je přidán.",
+    "radnik_nije_pronadjen": "Pracovník nebyl nalezen."
   },
   "potvrdiEmail": {
     "naslov": "Potvrď svou adresu",
@@ -3903,11 +3920,9 @@
     "naslov": "Poukazy",
     "ucitavanje": "Načítání…",
     "greska": "Došlo k chybě. Zkus to znovu.",
-    "poen_po_vauceru_n": "{n, plural, one {# POEN} few {# POENY} other {# POENŮ}}",
+    "poen_po_vauceru_n": "{n, plural, one {{prikaz} POEN} few {{prikaz} POENY} other {{prikaz} POENŮ}}",
     "vazi_do": "Platí do {datum}",
-    "izjava_nepovezan": "Prohlašuji, že nejsem vlastníkem, zástupcem ani podatelem přihlášky tohoto patrona a nejsem s nimi spřízněn příbuzenstvím, manželstvím, nesezdaným soužitím ani společnou domácností.",
     "prikaz_obavestenje": "Vzetí poukazu je vidět v knize záznamů u tvé přezdívky jako každý přepis: „{zapis}“. Patron vidí tvou přezdívku, když poukaz ověřuje.",
-    "izjava_nepovezan_naslov": "Nemám s tímto patronem žádné spojení",
     "moji_naslov": "Moje poukazy",
     "moji_napomena": "U patrona ukaž QR kód nebo mu kód přečti a on ho potvrdí v aplikaci. Předání na poukaz je bezúplatné, takže se účtenka nevydává.",
     "status_iskoriscen": "Využitý",
@@ -3950,7 +3965,6 @@
     "potpisano_ceka_fondaciju": "Podepsáno. Až to Nadace přijme, poukazy se objeví na Tržišti a smlouva ti přijde e-mailem.",
     "dostupni_prazno": "Momentálně nejsou žádné poukazy.",
     "preostalo": "zbývá: {broj}",
-    "prikazi_tekst": "Zobrazit celý text",
     "uzet": "Poukaz je tvůj. U patrona ukaž QR kód.",
     "status_vazi": "Platí",
     "imalac": "Držitel:",
@@ -3997,11 +4011,21 @@
     "detalj_mesta": "Kde se zboží předává nebo služba poskytuje",
     "tacka_ponistenje": "POENY za poukaz se ve tvém záznamu zruší, jakmile si ho vezmeš.",
     "tacka_najvise_dva": "Současně můžeš mít nejvýše dva nevyužité poukazy a ze stejné smlouvy nejvýše jeden. Až ho využiješ, můžeš si vzít další.",
-    "uzmi_zakljucano": "Označ prohlášení, aby sis mohl vzít poukaz.",
     "moji_dugme": "Moje poukazy ({broj})",
-    "uzimanje_ponistava": "Když si poukaz vezmeš, z tvého záznamu se {poen, plural, one {zruší # POEN} few {zruší # POENY} other {zruší # POENŮ}}.",
+    "uzimanje_ponistava": "Když si poukaz vezmeš, z tvého záznamu se {poen, plural, one {zruší {prikaz} POEN} few {zruší {prikaz} POENY} other {zruší {prikaz} POENŮ}}.",
     "nema_rezultata": "Hledání neodpovídají žádné poukazy",
-    "potpis_recenica": "Podpisem potvrzuješ, že jsi smlouvu přečetl a že ji uzavíráš jménem „{naziv}“."
+    "potpis_recenica": "Podpisem potvrzuješ, že jsi smlouvu přečetl a že ji uzavíráš jménem „{naziv}“.",
+    "radnici_naslov": "Pracovníci, kteří načítají poukazy",
+    "radnik_nadimak": "Přezdívka pracovníka",
+    "radnik_dodaj": "Přidat",
+    "radnik_nije_u_kolu": "{nadimak} ještě není v Kole. Pokud ho osobně znáš, zadej jeho kód a potvrď ho.",
+    "radnik_kod": "Kód pracovníka",
+    "radnik_potvrdi_i_dodaj": "Potvrdit a přidat",
+    "radnik_stanje": "přidán {datum} · načtených poukazů: {broj}",
+    "radnik_ukloni": "Odstranit",
+    "radnik_ukloni_pitanje": "Odstranit pracovníka {nadimak}?",
+    "radnik_dodat": "Pracovník byl přidán.",
+    "radnik_uklonjen": "Pracovník byl odstraněn."
   },
   "kontakt": {
     "fali_pristanak": "Označ, že souhlasíš.",
@@ -4808,5 +4832,52 @@
     "bez_mesta": "Bez zapsaného místa",
     "nema": "Žádní takoví uživatelé. Zkus to jinak.",
     "jos": "Zobrazit další"
+  },
+  "zaFirme": {
+    "meta_title": "Poukazy pro firmy — KOLO",
+    "meta_desc": "Firma dává své zboží nebo službu prostřednictvím poukazů. Jak se zapisuje, jak probíhá předání a co to znamená pro daň.",
+    "naslov": "Poukazy pro firmy",
+    "ukratko_naslov": "Stručně",
+    "ukratko": "Firma dává své zboží nebo službu prostřednictvím poukazů. Uživatel KOLA si vezme poukaz, přijde k tobě a bez placení dostane to, co je na poukazu. Tobě, kdo jsi firmu zapsal a poukazy vytvořil, se zapíše tolik POENŮ, kolik činí hodnota podle ceníku: jeden dinár, jeden POEN.",
+    "ko_naslov": "Kdo může",
+    "ko": "Firma, podnikatel, paušalista, spolek i registrované hospodářství, plátci DPH i neplátci. Firmu zapisuje někdo, kdo je v Kole, ze svého účtu, jménem firmy.",
+    "koraci_naslov": "Kroky",
+    "korak_1": "Otevři si účet na ekolo.rs a vstup do Kola. Uvede tě někdo, kdo v něm už je; pokud nikoho neznáš, klikni na „Chci, aby mi někdo zavolal“.",
+    "korak_2": "Menu, Společenství, „Firmy a hospodářství“, potom „+ Zapsat firmu nebo hospodářství“: název, identifikační číslo a PIB, obec a adresa, logo, pokud chceš. Nadace porovná údaje s rejstříkem a zápis schválí.",
+    "korak_3": "„+ Nový poukaz“: co se za jeden poukaz dostane, kolik poukazů, cena z ceníku. Celkem nejméně 10 000 dinárů a poprvé nejvýše 40 000.",
+    "korak_4": "„Zkontrolovat a podepsat“, potom „Podepsat“. Je to darovací smlouva mezi firmou a Nadací: firma se zavazuje předat zboží bezplatně těm, kdo si vezmou poukaz. Když ji Nadace přijme, poukazy se objeví na Tržišti a platí rok a smlouva ti přijde e-mailem.",
+    "korak_5": "Uživatel přijde s poukazem. Ty nebo tvůj pracovník: „Načíst poukaz“, potom „Potvrdit“. Za to, co je na poukazu, se nic neplatí.",
+    "korak_6": "Pro své účetnictví si stáhneš potvrzení o předání, souhrnně za měsíc nebo po jednotlivých poukazech.",
+    "primer_naslov": "Příklad: restaurace",
+    "primer": "Marko má restauraci a míchané maso prodává za 3 000 dinárů. Vytvoří 10 poukazů na míchané maso.",
+    "primer_1": "Hodnota smlouvy je 10 × 3 000 = 30 000 dinárů.",
+    "primer_2": "Markovi se druhý den zapíše 30 000 POENŮ.",
+    "primer_3": "Host si vezme poukaz na Tržišti a zruší se mu 3 000 POENŮ. Marko tyto POENY nedostává.",
+    "primer_4": "Host dá za míchané maso poukaz a zbytek oběda zaplatí v dinárech.",
+    "primer_5": "Každá porce stojí Marka tolik, kolik ho stojí její příprava, například 1 200 dinárů.",
+    "poeni_naslov": "Co s POENY",
+    "poeni": "POENY jsou tvoje osobní, ne firemní. Na Tržišti KOLA za ně dostaneš to, co nabízejí ostatní: domácí potraviny, služby, poukazy jiných firem. POEN se nepřevádí na dináry. Zboží pro firmu dál nakupuješ na fakturu.",
+    "pravila_naslov": "Pravidla",
+    "pravilo_1": "Poukazy načítáš ty nebo pracovník, kterého přidáš.",
+    "pravilo_2": "Vlastní poukazy si nebereš ty ani tvoji pracovníci.",
+    "pravilo_3": "Nové poukazy vytvoříš, až se využije alespoň polovina předchozích.",
+    "pravilo_4": "Pokud někomu nedáš to, co je na poukazu, smlouva se zruší a POENY se odepíšou. Můžeš se tak dostat do minusu.",
+    "pravilo_5": "Alkoholické nápoje na poukaz nemohou být.",
+    "vidi_naslov": "Kde je firma vidět",
+    "vidi": "Název a logo jsou na poukazech, na mapě a v seznamu patronů.",
+    "porez_naslov": "Daň",
+    "porez_1": "Nadace nepočítá tvoji daň a nevystavuje faktury tvým jménem. Tady je napsáno, jak se postupuje, dokud nepřijde stanovisko ministerstva financí; na svůj případ se zeptej účetního.",
+    "porez_2": "Nic neúčtuješ, takže z tohoto zboží nemáš příjem. Zboží odchází ze zásob na základě darovací smlouvy a potvrzení o předání. To, co je na poukazu, se neúčtuje na pokladně a nejde do účtu hosta. Všechno ostatní, co si host objedná, účtuješ jako vždy.",
+    "pausalac_naslov": "Paušalista",
+    "pausalac": "DPH nepočítáš. Daň máš paušální, takže to na ní nic nemění. Hodnotu daného zboží započítej do svého obratu.",
+    "knjigas_naslov": "Vedeš účetnictví, neplátce DPH",
+    "knjigas": "DPH nepočítáš. Náklady na dané zboží neodečítej od zisku.",
+    "pdv_naslov": "Plátce DPH",
+    "pdv": "Náklady na dané zboží neodečítej od zisku. Z toho, co dáš, počítáš DPH, ale ne z ceny z ceníku: u jídla 20 % z nákladové ceny a u zboží, které jsi koupil a dáváš dál, sazbou tohoto zboží z pořizovací ceny. Marko z porce, která ho stojí 1 200 dinárů, vypočítá 240 dinárů. Řeznictví, které dává kilogram čerstvého masa pořízeného za 700 dinárů, vypočítá 10 %, tedy 70 dinárů.",
+    "knjigovodja_naslov": "Pro účetního",
+    "knjigovodja": "Dva dokumenty z platformy: smlouva o darování zboží, uzavřená elektronicky, s kontrolním číslem, a potvrzení o předání. Potvrzení u každého načteného poukazu uvádí, co bylo dáno, datum a čas, přezdívku toho, kdo převzal, přezdívku toho, kdo potvrdil, a hodnotu podle ceníku. POENY na potvrzení nejsou.",
+    "knjigovodja_pitanja": "Dotazy na",
+    "primer_ugovora": "Vzor smlouvy",
+    "primer_potvrde": "Vzor potvrzení o předání"
   }
 }

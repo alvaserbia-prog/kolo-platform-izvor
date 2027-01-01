@@ -5,6 +5,7 @@ import { opisTransakcije } from "@/lib/prevod-servera";
 import { PROTOKOL_WALLET_ID } from "@/lib/protokol/zrno";
 import IstorijaKlijent from "./IstorijaKlijent";
 import Kartica from "@/components/ui/Kartica";
+import { mojaMera } from "@/lib/mera";
 
 /** Poslednjih 100 zapisa; jednom po zahtevu, pa strana čitanje započne pre komponente. */
 export const procitajIstoriju = cache(async (userId: string) =>
@@ -43,6 +44,7 @@ export default async function IstorijaTransakcija({
   const transakcije = await procitajIstoriju(userId);
 
   const locale = await getLocale();
+  const mera = await mojaMera();
   const txData = transakcije.map((t) => {
     const primio = t.toWallet?.userId
       ? t.toWallet.userId === userId
@@ -68,7 +70,7 @@ export default async function IstorijaTransakcija({
       id: t.id,
       amount: t.amount,
       type: t.type,
-      description: opisTransakcije(locale, t),
+      description: opisTransakcije(locale, t, mera),
       primio,
       medjuClanovima,
       drugiPseudonim: drugiUser?.pseudonim ?? (medjuClanovima ? "?" : "Protokol"),

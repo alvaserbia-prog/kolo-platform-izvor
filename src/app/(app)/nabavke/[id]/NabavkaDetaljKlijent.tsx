@@ -13,6 +13,7 @@ import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { daniPeriodaPreuzimanja } from "@/lib/nabavka-pravila";
 import { rokPotvrde } from "@/lib/nabavka-pravila";
+import { usePoen } from "@/components/Mera";
 
 type Moja = {
   status: string;
@@ -58,7 +59,6 @@ export type Detalj = {
   moja: Moja | null;
 };
 
-const poen = (n: number | null) => (n === null ? "—" : n.toLocaleString("sr-RS"));
 const rsd = (n: number | null) => (n === null ? "—" : `${n.toLocaleString("sr-RS", { maximumFractionDigits: 2 })} RSD`);
 // Datumi se ispisuju po srpskom vremenu — obračunski dan, isti kao na serveru.
 const dan = (s: string | null) => (s ? new Date(s).toLocaleDateString("sr-RS", { timeZone: "Europe/Belgrade" }) : "—");
@@ -78,6 +78,8 @@ function daniPerioda(od: string | null, doD: string | null): string[] {
  */
 export default function NabavkaDetaljKlijent({ id, pocetni }: { id: string; pocetni: Detalj | null }) {
   const t = useTranslations("nabavke");
+  const { poen: ispis } = usePoen();
+  const poen = (x: number | null) => (x === null ? "—" : ispis(x));
   const [n, setN] = useState<Detalj | null>(pocetni);
   const [ucitava, setUcitava] = useState(!pocetni);
   const [radi, setRadi] = useState(false);

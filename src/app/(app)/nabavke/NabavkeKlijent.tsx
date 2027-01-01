@@ -12,6 +12,7 @@ import ZakljucanModul from "@/components/ui/ZakljucanModul";
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
+import { usePoen } from "@/components/Mera";
 
 type Registar = { nazivId: string; naziv: string; brojKorisnika: number };
 type Projekti = { godina: number; utrosenoRSD: number; brojNabavki: number };
@@ -46,6 +47,7 @@ export default function NabavkeKlijent({ zakljucano = false, pocetni, pocetniPre
   pocetniPredlog: { naziv: string } | null;
 }) {
   const t = useTranslations("nabavke");
+  const { poen } = usePoen();
 
   const [registar, setRegistar] = useState<Registar[]>(pocetni?.registar ?? []);
   const [nabavke, setNabavke] = useState<Nabavka[]>(pocetni?.nabavke ?? []);
@@ -160,7 +162,7 @@ export default function NabavkeKlijent({ zakljucano = false, pocetni, pocetniPre
                   {t("kartica_deo", {
                     velicina: n.velicinaDela ?? 0,
                     jedinica: n.jedinicaMere ?? "",
-                    poen: n.poenPoDelu.toLocaleString("sr-RS"),
+                    poen: poen(n.poenPoDelu),
                   })}
                 </p>
               )}

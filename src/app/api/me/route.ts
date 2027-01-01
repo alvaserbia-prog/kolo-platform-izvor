@@ -9,6 +9,7 @@ import { prevedi, type Parametri } from "@/lib/prevod-servera";
 import { getLocale } from "next-intl/server";
 import { drzavaMesta, zatvoreniDelovi } from "@/lib/drzava-pravila";
 import { brojStiglih, mojKodPozivnice } from "@/lib/protokol/pozivnica";
+import { meraPrimaoca } from "@/lib/mera";
 
 /**
  * GET /api/me — KONSOLIDOVAN endpoint za ceo „chrome" (Header + Sidebar).
@@ -43,7 +44,7 @@ export async function GET() {
     prisma.wallet.findUnique({ where: { userId: meId }, select: { balance: true } }),
     prisma.user.findUnique({
       where: { id: meId },
-      select: { avatar: true, vodicVidjenAt: true, location: true, zrnoStanje: { select: { slobodno: true, aktivno: true } } },
+      select: { mera: true, avatar: true, vodicVidjenAt: true, location: true, zrnoStanje: { select: { slobodno: true, aktivno: true } } },
     }),
     prisma.poruka.count({
       where: {
@@ -86,13 +87,14 @@ export async function GET() {
   // srpski tekst iz pozivnog mesta. Jezik je jezik POSMATRAČA (kolačić) —
   // isto kao u /api/notifikacije. Redovi bez ključa ostaju kakvi jesu.
   const locale = await getLocale();
+  const mera = meraPrimaoca(user);
   const notifikacijePrevedene = notifikacije.map(({ kljuc, parametri, ...n }) => {
     if (!kljuc) return n;
     const p = (parametri ?? undefined) as Parametri | undefined;
     return {
       ...n,
-      naslov: prevedi(locale, `${kljuc}_naslov`, p, n.naslov),
-      tekst: prevedi(locale, `${kljuc}_tekst`, p, n.tekst),
+      naslov: prevedi(locale, `${kljuc}_naslov`, p, n.naslov, mera),
+      tekst: prevedi(locale, `${kljuc}_tekst`, p, n.tekst, mera),
     };
   });
 

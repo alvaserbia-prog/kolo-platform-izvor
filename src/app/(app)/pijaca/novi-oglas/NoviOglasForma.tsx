@@ -33,6 +33,7 @@ import NaslovStranice from "@/components/ui/NaslovStranice";
 import Stranica from "@/components/ui/Stranica";
 import PokaziKodDugme from "@/components/verifikacija/PokaziKodDugme";
 import UspehKartica from "@/components/UspehKartica";
+import { usePoen } from "@/components/Mera";
 
 const MAX_IMAGES = MAX_SLIKA;
 const MAX_OPIS = 500;
@@ -151,6 +152,7 @@ export default function NoviOglasForma({
   const t = useTranslations("pijaca");
   const tc = useTranslations("common");
   const router = useRouter();
+  const { poen } = usePoen();
   const [tip, setTip] = useState<"PONUDA" | "POTRAZNJA">(initialTip);
   const jePotraznja = tip === "POTRAZNJA";
   const [title, setTitle] = useState("");
@@ -443,7 +445,7 @@ export default function NoviOglasForma({
 
   if (uspeh) {
     const oglas = uspeh.id ? `/pijaca/${uspeh.id}` : null;
-    const osnovni = uspeh.prvi ? t("uspeh_opis_prvi", { iznos: IZNOS.toLocaleString("sr-RS") }) : t("uspeh_opis");
+    const osnovni = uspeh.prvi ? t("uspeh_opis_prvi", { iznos: poen(IZNOS) }) : t("uspeh_opis");
     const hrana = uspeh.domaceHrane;
     const opis = hrana === null ? osnovni : (
       <>
@@ -516,7 +518,7 @@ export default function NoviOglasForma({
           sprečava grešku ili što pravila traže na ekranu. */}
       {!verifikovan && ponudiDoprinos && !jePotraznja && (
         <Obavestenje vrsta="info">
-          <p>{t("neverif_opis", { iznos: IZNOS.toLocaleString("sr-RS") })}</p>
+          <p>{t("neverif_opis", { iznos: poen(IZNOS) })}</p>
         </Obavestenje>
       )}
 

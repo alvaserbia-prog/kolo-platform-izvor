@@ -23,8 +23,7 @@ import {
   obavestiVerifikovanog,
   VerifikacijaGreska,
 } from "@/lib/protokol/verifikacija-service";
-import { rateLimit } from "@/lib/rate-limit";
-import { iscrpljenDeljen, rateLimitDeljen } from "@/lib/rate-limit-deljen";
+import { kocnicaKoda, zabeleziPromasaj } from "@/lib/potvrda-kocnica";
 
 export async function POST(req: NextRequest) {
   const session = await getServerSession(authOptions);
@@ -32,24 +31,9 @@ export async function POST(req: NextRequest) {
     return await greska("Nisi prijavljen.", 401);
   }
 
-  // Anti brute-force 6-cifrenog koda: najviše 10 pokušaja u minuti po verifikatoru.
-  const rl = rateLimit(`verifikacija:${session.user.id}`, 10, 60_000);
-  if (!rl.ok) {
-    return await greska(`Previše pokušaja. Sačekaj ${rl.retryAfterSec}s.`, 429);
-  }
-
-  // Trajna kočnica pogađanja: kod od šest cifara važi 24 sata i traži se među
-  // SVIM živim kodovima, a brojač iznad živi u memoriji jedne instance. Zato se
-  // promašaji (nepostojeći kod) broje i u bazi — 20 na dan po verifikatoru.
-  // Ispravan kod se ne broji, pa čuvar koji na skupu potvrđuje mnogo ljudi ne
-  // udara u granicu.
-  const PROMASAJI = `verifikacija-promasaj:${session.user.id}`;
-  const PROMASAJI_LIMIT = 20;
-  const PROMASAJI_PROZOR = 24 * 60 * 60 * 1000;
-  const promasaji = await iscrpljenDeljen(PROMASAJI, PROMASAJI_LIMIT);
-  if (!promasaji.ok) {
-    return await greska(`Previše pokušaja. Sačekaj ${promasaji.retryAfterSec}s.`, 429);
-  }
+  // Pogađanje koda od šest cifara: po minuti i, za promašaje, u bazi.
+  const kocnica = await kocnicaKoda(session.user.id);
+  if (kocnica) return await greska(kocnica, 429);
 
   let body: { token?: string; potvrdaPoznavanja?: boolean; oznaka?: string; nacin?: string };
   try {
@@ -89,7 +73,7 @@ export async function POST(req: NextRequest) {
   } catch (e) {
     if (e instanceof VerifikacijaGreska) {
       // 404 = kod ne postoji (promašaj); ostale greške ne znače pogađanje.
-      if (e.statusCode === 404) await rateLimitDeljen(PROMASAJI, PROMASAJI_LIMIT, PROMASAJI_PROZOR);
+      if (e.statusCode === 404) await zabeleziPromasaj(session.user.id);
       return await greska(e.message, e.statusCode);
     }
     console.error("[POST /api/verifikacija]", e);

@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { SaZnakom } from "@/components/Mera";
 
 /**
  * Kartica sa jednim brojem (Sistem, ZRNO, Programi, admin Pregled).
@@ -28,7 +29,7 @@ export default function StatKartica({
         className="broj-kartica-vrednost font-bold"
         style={{ ["--znakova" as string]: vrednost.length }}
       >
-        {vrednost}
+        <SaZnakom>{vrednost}</SaZnakom>
       </p>
       <p className={`text-sm ${istaknuta ? "text-white/90" : "text-kolo-muted"} flex items-center gap-1`}>
         {oznaka}

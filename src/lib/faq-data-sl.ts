@@ -24,11 +24,11 @@ Donacije se še niso začele, ko se bodo, pa bodo prostovoljne in ne bodo pogoj 
       {
         id: 44,
         pitanje: `Kaj je moj prvi korak in kako pridem do POENOV?`,
-        odgovor: `Prvi korak je prvi oglas: objavi, kar imaš ali znaš, lahko že pred vstopom v Kolo. Oglas mora imeti naslov, opis, fotografijo, kategorijo in kraj. Ko Fundacija odobri tvoj prvi oglas, s katerim nekaj ponujaš, se ti vpiše 1.000 POENOV, enkrat za vsak račun.
+        odgovor: `Prvi korak je prvi oglas: objavi, kar imaš ali znaš, lahko že pred vstopom v Kolo. Oglas mora imeti naslov, opis, fotografijo, kategorijo in kraj. Ko Fundacija odobri tvoj prvi oglas, s katerim nekaj ponujaš, se ti vpiše 1.200 POENOV, enkrat za vsak račun.
 
-Drugi korak je vstop v Kolo. Tebi in tistemu, ki te je potrdil ali uvedel, se vpiše po 1.000 POENOV, takoj ko daš svoj prvi prispevek, na primer ta oglas.
+Drugi korak je vstop v Kolo. Tebi in tistemu, ki te je potrdil ali uvedel, se vpiše po 1.200 POENOV, takoj ko daš svoj prvi prispevek, na primer ta oglas.
 
-Potem POENE dobivaš, ko komu kaj daš ali zanj kaj narediš, ker ti jih prepiše, in ko koga uvedeš ali potrdiš: po 1.000 POENOV tebi in njemu, ko on da svoj prvi prispevek. Naloge za skupnost in programi podpore se še niso začeli.`,
+Potem POENE dobivaš, ko komu kaj daš ali zanj kaj narediš, ker ti jih prepiše, in ko koga uvedeš ali potrdiš: po 1.200 POENOV tebi in njemu, ko on da svoj prvi prispevek. Naloge za skupnost in programi podpore se še niso začeli.`,
       },
       {
         id: 45,
@@ -96,7 +96,7 @@ Najbolje je, da se dobita v živo. Tako je tveganje manjše, nastane pa tudi poz
 
 Kaj lahko počneš že pred vstopom: objavljaš oglase, kolikor hočeš, odgovarjaš tistim, ki se ti oglasijo, prepisuješ in prejemaš POENE, jemlješ bone in sam pišeš oglaševalcem, do treh novih pogovorov na dan. Dokler nisi v Kolu, tvoj oglas nosi oznako, da še nisi v verigi poznanstev.
 
-Kaj pridobiš z vstopom: kontaktni telefon iz oglasov, pogovore brez dnevne omejitve in popoln pregled zapisov, z vzdevki. Tebi in tistemu, ki te je uvedel, se vpiše po 1.000 POENOV, takoj ko daš svoj prvi prispevek. Ko se začnejo, ti vstop odpre tudi programe podpore, zadruge, nabave in ZRNO.
+Kaj pridobiš z vstopom: kontaktni telefon iz oglasov, pogovore brez dnevne omejitve in popoln pregled zapisov, z vzdevki. Tebi in tistemu, ki te je uvedel, se vpiše po 1.200 POENOV, takoj ko daš svoj prvi prispevek. Ko se začnejo, ti vstop odpre tudi programe podpore, zadruge, nabave in ZRNO.
 
 Gosta Kola pozneje potrdi član Kola, ki ga osebno pozna. Član Kola, drugače kot gost, potrjuje druge za člane.`,
       },
@@ -122,7 +122,7 @@ Gosta Kola pozneje potrdi član Kola, ki ga osebno pozna. Član Kola, drugače k
 
 Komur se razveljavi vstop v Kolo, postane kandidat Kola: račun ostane, v Kolo pa ga lahko znova uvede ali potrdi nekdo, ki ga osebno pozna. Komur se razveljavi samo potrditev, ostane gost Kola.
 
-Kdor potrdi ali uvede nekoga, ki ni resnična oseba, izgubi tistih 1.000 POENOV, tudi če jih je že porabil; takrat gre njegov zapis v minus. Lažna potrditev je hujša kršitev Pogojev uporabe in praviloma pomeni izključitev.`,
+Kdor potrdi ali uvede nekoga, ki ni resnična oseba, izgubi tistih 1.200 POENOV, tudi če jih je že porabil; takrat gre njegov zapis v minus. Lažna potrditev je hujša kršitev Pogojev uporabe in praviloma pomeni izključitev.`,
       },
       {
         id: 8,
@@ -208,6 +208,11 @@ S svojega profila lahko vložiš ugovor pri Fundaciji, v 30 dneh od prepisa. To 
 Vrednosti v dinarjih nima. Znesek v oglasu določiš sam, večina ljudi pa izhaja iz cene, ki jo stvar tako ali tako ima. Fundacija računa v dinarjih samo takrat, ko vpisuje POENE za donacijo ali pokroviteljstvo, po pravilu en dinar, en POEN. Obratno ne velja: POEN se ne pretvarja v dinarje, Fundacija pa ga ne odkupuje in mu ne jamči vrednosti.`,
       },
       {
+        id: 128,
+        pitanje: `Kaj so KM POENI in € POENI?`,
+        odgovor: `Isti POENI, prikazani v drugi enoti. 1 KM POEN je 60 POENOV, 1 € POEN pa 120 POENOV. V evidenci so vedno celi POENI, enoto pa spremeniš z dotikom svojega stanja.`,
+      },
+      {
         id: 2,
         pitanje: `Ali lahko POEN unovčim ali ga prodam za denar?`,
         odgovor: `Ne. POENA ne moreš zamenjati za dinarje, tujo valuto ali katero koli drugo plačilno sredstvo. Fundacija ga ne odkupuje in ne menja.
@@ -242,7 +247,7 @@ ZRNO se ne prepisuje drugemu, se ne deduje in nihče ti na njegovi podlagi niče
         pitanje: `Ali je to kakšna piramida ali kripto?`,
         odgovor: `Ni ne eno ne drugo.
 
-Zakaj ni piramida. Piramidna shema deluje tako, da novinci plačujejo, da bi zaslužili tisti, ki so prišli pred njimi. Tukaj se vstop ne plača, POEN se ne pretvarja v dinarje in pod teboj ni nobene ravni: nič ne teče navzgor. Ko nekoga potrdiš ali uvedeš v Kolo, se vpiše po 1.000 POENOV tebi in njemu, enkrat in enako za oba. Od vsega, kar ta oseba počne pozneje, nimaš ničesar; provizije od tujih prispevkov ni.
+Zakaj ni piramida. Piramidna shema deluje tako, da novinci plačujejo, da bi zaslužili tisti, ki so prišli pred njimi. Tukaj se vstop ne plača, POEN se ne pretvarja v dinarje in pod teboj ni nobene ravni: nič ne teče navzgor. Ko nekoga potrdiš ali uvedeš v Kolo, se vpiše po 1.200 POENOV tebi in njemu, enkrat in enako za oba. Od vsega, kar ta oseba počne pozneje, nimaš ničesar; provizije od tujih prispevkov ni.
 
 Zakaj ni kripto. Kriptovaluta obstaja v omrežju verige blokov, ima tržno ceno ter se kupuje in prodaja na borzi. POEN je zapis v evidenci, ki jo vodi Fundacija, ne žeton na borzi. Fundacija ga ne prodaja, v dinarje pa se ne pretvarja.
 
@@ -329,7 +334,7 @@ Boni in POENI za domačo hrano so dve ločeni stvari: lahko narediš eno, drugo 
       {
         id: 107,
         pitanje: `Koliko POENOV dobim za domačo hrano in kdaj?`,
-        odgovor: `5.000 POENOV, enkrat. Pripadejo ti, ko Fundacija odobri oglase, vpišejo pa se, ko si v Kolu. Do takrat jih vidiš na zaslonu POEN kot zabeležen prispevek.
+        odgovor: `6.000 POENOV, enkrat. Pripadejo ti, ko Fundacija odobri oglase, vpišejo pa se, ko si v Kolu. Do takrat jih vidiš na zaslonu POEN kot zabeležen prispevek.
 
 Ostanejo tvoji, tudi če pozneje nehaš ponujati hrano. Kdor je POENE že dobil prek kmetije, jih ne dobi znova.`,
       },

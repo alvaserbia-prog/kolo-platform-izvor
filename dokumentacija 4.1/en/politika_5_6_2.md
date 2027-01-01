@@ -60,7 +60,7 @@
 
 ### Article 6 — Account
 
-(1) When an account is opened we process: the pseudonym you choose yourself, your email address, your password, which is kept exclusively in a form from which it cannot be read, the place where you live, the date the account was opened and the declaration of legal age. The following are also kept with the account: the selected language, the fact that you have confirmed your email address, your email notification settings, the notifications the Platform sends you and your earlier pseudonyms.
+(1) When an account is opened we process: the pseudonym you choose yourself, your email address, your password, which is kept exclusively in a form from which it cannot be read, the place where you live, the date the account was opened and the declaration of legal age. The following are also kept with the account: the selected language, the selected unit for displaying POEN, the fact that you have confirmed your email address, your email notification settings, the notifications the Platform sends you and your earlier pseudonyms.
 
 (2) An earlier pseudonym is kept so that links to your profile shared earlier lead to your account and so that another user does not take it over; it is deleted when you return to that pseudonym and upon closure of the account.
 
@@ -442,15 +442,15 @@
 
 ### Article 29 — Vouchers
 
-(1) In the allocation of vouchers from sponsorship in goods and services (Chapter VII of the Rulebook on Projects and Collective Procurement) we process: the declaration that you are not a person connected with the giver, the voucher and its code, the time of taking, the number of POEN annulled upon taking, the time of use and who confirmed it, as well as any complaint concerning the voucher.
+(1) In the allocation of vouchers from sponsorship in goods and services (Chapter VII of the Rulebook on Projects and Collective Procurement) we process: the voucher and its code, the time of taking, the number of POEN annulled upon taking, the time of use and who confirmed it, as well as any complaint concerning the voucher.
 
-(2) The user who maintains the giver's entry sees, when checking, the description of the voucher, the validity period and your pseudonym; a used voucher is recorded with the giver together with your pseudonym.
+(2) The user who maintains the giver's entry and the participants that user has designated to confirm vouchers see, when checking, the description of the voucher, the validity period and your pseudonym; a used voucher is recorded with the giver together with your pseudonym. If the user who maintains a giver's entry designates you to confirm vouchers, the data on that authorisation (who designated you, when, and when the authorisation was revoked) and on the vouchers you have confirmed are processed.
 
 (3) The record of the annulment, with the description of the good or service and the name of the giver, is displayed alongside your pseudonym in the contribution ledger accessible to participants, like any other record (Article 33 paragraph 2 of the Rulebook on Projects and Collective Procurement). Such a display may reveal data about you, including the fact that you used a service from which something about health can be inferred; you are informed of this before taking the voucher, and taking a voucher is voluntary. If you withdrew the consent to the display that was previously requested, the description of the good or service and the name of the giver remain deleted from the record.
 
 (4) Purpose of processing: carrying out the allocation and protecting the rights of the voucher holder towards the giver.
 
-(5) Legal basis: execution of a contract (Article 12 paragraph 1 point 2 of the LPDP), including the display under paragraph 3 and the insight of the user who maintains the giver's entry into your pseudonym (paragraph 2).
+(5) Legal basis: execution of a contract (Article 12 paragraph 1 point 2 of the LPDP), including the display under paragraph 3 and the insight of the user who maintains the giver's entry, and of the participants that user has designated, into your pseudonym (paragraph 2).
 
 (6) The data under this Article are kept for 10 years from the expiry of the voucher's validity period, together with the accounting documentation; the record of the annulment remains in the contribution ledger.
 
@@ -550,7 +550,7 @@
 
 11) a cooperative participating in the system, as the source of the first and last name and the pseudonym of cooperative members, and the person acting on behalf of the cooperative, to the extent under Article 26;
 
-12) a giver under sponsorship in goods and services, to the extent under Article 29;
+12) a giver under sponsorship in goods and services and the participants designated for it, to the extent under Article 29;
 
 13) a Kolo member who opens a call from the call list, to the extent under Article 16, who processes the data under the authority of the Foundation;
 

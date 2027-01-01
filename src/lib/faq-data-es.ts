@@ -24,11 +24,11 @@ Las donaciones aún no han empezado y, cuando empiecen, serán voluntarias y no 
       {
         id: 44,
         pitanje: `¿Cuál es mi primer paso y cómo consigo POEN?`,
-        odgovor: `El primer paso es el primer anuncio: publica lo que tienes o sabes hacer, incluso antes de entrar en el Kolo. El anuncio debe tener título, descripción, foto, categoría y localidad. Cuando la Fundación aprueba tu primer anuncio en el que ofreces algo, se te anotan 1000 POEN, una vez por cuenta.
+        odgovor: `El primer paso es el primer anuncio: publica lo que tienes o sabes hacer, incluso antes de entrar en el Kolo. El anuncio debe tener título, descripción, foto, categoría y localidad. Cuando la Fundación aprueba tu primer anuncio en el que ofreces algo, se te anotan 1200 POEN, una vez por cuenta.
 
-El segundo paso es entrar en el Kolo. A ti y a quien te ha confirmado o introducido se os anotan 1000 POEN a cada uno en cuanto hagas tu primera aportación, por ejemplo ese anuncio.
+El segundo paso es entrar en el Kolo. A ti y a quien te ha confirmado o introducido se os anotan 1200 POEN a cada uno en cuanto hagas tu primera aportación, por ejemplo ese anuncio.
 
-Después recibes POEN cuando le das algo a alguien o haces algo por él, porque te los traspasa, y cuando introduces o confirmas a alguien: 1000 POEN para ti y otros 1000 para esa persona, cuando haga su primera aportación. Las tareas para la comunidad y los programas de apoyo aún no han empezado.`,
+Después recibes POEN cuando le das algo a alguien o haces algo por él, porque te los traspasa, y cuando introduces o confirmas a alguien: 1200 POEN para ti y otros 1200 para esa persona, cuando haga su primera aportación. Las tareas para la comunidad y los programas de apoyo aún no han empezado.`,
       },
       {
         id: 45,
@@ -96,7 +96,7 @@ Lo mejor es que os veáis en persona. Así el riesgo es menor y además os conoc
 
 Qué puedes hacer antes de entrar: publicar cuantos anuncios quieras, responder a quienes te escriben, traspasar y recibir POEN, coger vales y escribir tú a los anunciantes, hasta tres conversaciones nuevas al día. Mientras no estés en el Kolo, tu anuncio lleva la etiqueta de que aún no estás en la cadena de conocidos.
 
-Qué ganas al entrar: el teléfono de contacto de los anuncios, conversaciones sin límite diario y la vista completa de las anotaciones, con los apodos. A ti y a quien te ha introducido se os anotan 1000 POEN a cada uno en cuanto hagas tu primera aportación. Cuando empiecen, la entrada abre también los programas de apoyo, las cooperativas, las compras y ZRNO.
+Qué ganas al entrar: el teléfono de contacto de los anuncios, conversaciones sin límite diario y la vista completa de las anotaciones, con los apodos. A ti y a quien te ha introducido se os anotan 1200 POEN a cada uno en cuanto hagas tu primera aportación. Cuando empiecen, la entrada abre también los programas de apoyo, las cooperativas, las compras y ZRNO.
 
 Al invitado del Kolo lo confirma más tarde un miembro del Kolo que lo conoce personalmente. El miembro, a diferencia del invitado, confirma a otros como miembros.`,
       },
@@ -122,7 +122,7 @@ Al invitado del Kolo lo confirma más tarde un miembro del Kolo que lo conoce pe
 
 A quien se le anula la entrada en el Kolo pasa a ser candidato al Kolo: conserva la cuenta, y puede volver a introducirlo o confirmarlo alguien que lo conozca personalmente. A quien se le anula solo la confirmación sigue siendo invitado del Kolo.
 
-Quien confirma o introduce a alguien que no es una persona real pierde esos 1000 POEN, aunque ya los haya gastado, y entonces su registro queda en negativo. Una confirmación falsa es una infracción grave de los Términos de uso y, por regla general, supone la exclusión.`,
+Quien confirma o introduce a alguien que no es una persona real pierde esos 1200 POEN, aunque ya los haya gastado, y entonces su registro queda en negativo. Una confirmación falsa es una infracción grave de los Términos de uso y, por regla general, supone la exclusión.`,
       },
       {
         id: 8,
@@ -208,6 +208,11 @@ Desde tu perfil puedes presentar una reclamación a la Fundación en un plazo de
 No tiene valor en dinares. La cantidad del anuncio la decides tú, y la mayoría parte del precio que eso tendría de todos modos. La Fundación solo calcula en dinares cuando anota POEN por una donación o un patrocinio, por regla general un dinar, un POEN. Al revés no vale: el POEN no se convierte en dinares, y la Fundación no lo recompra ni garantiza su valor.`,
       },
       {
+        id: 128,
+        pitanje: `¿Qué son los KM POEN y los € POEN?`,
+        odgovor: `Los mismos POEN, mostrados en otra unidad. 1 KM POEN son 60 POEN y 1 € POEN son 120 POEN. En los registros siempre hay POEN enteros, y cambias la unidad tocando tu saldo.`,
+      },
+      {
         id: 2,
         pitanje: `¿Puedo convertir el POEN en dinero o venderlo?`,
         odgovor: `No. No puedes cambiar el POEN por dinares, divisas ni ningún otro medio de pago. La Fundación no lo recompra ni lo cambia.
@@ -242,7 +247,7 @@ ZRNO no se traspasa a otra persona, no se hereda y nadie te paga nada por tenerl
         pitanje: `¿Es esto una pirámide o una criptomoneda?`,
         odgovor: `Ni una cosa ni la otra.
 
-Por qué no es una pirámide. Un esquema piramidal funciona haciendo que los recién llegados paguen para que ganen los anteriores. Aquí no se paga por entrar, el POEN no se convierte en dinares y no hay ningún nivel por debajo de ti: nada fluye hacia arriba. Cuando confirmas a alguien o lo introduces en el Kolo, se os anotan 1000 POEN a cada uno, una sola vez y lo mismo para los dos. De todo lo que esa persona haga después tú no recibes nada; no hay comisión por las aportaciones de otros.
+Por qué no es una pirámide. Un esquema piramidal funciona haciendo que los recién llegados paguen para que ganen los anteriores. Aquí no se paga por entrar, el POEN no se convierte en dinares y no hay ningún nivel por debajo de ti: nada fluye hacia arriba. Cuando confirmas a alguien o lo introduces en el Kolo, se os anotan 1200 POEN a cada uno, una sola vez y lo mismo para los dos. De todo lo que esa persona haga después tú no recibes nada; no hay comisión por las aportaciones de otros.
 
 Por qué no es una criptomoneda. Una criptomoneda existe en una red de cadena de bloques, tiene un precio de mercado y se compra y se vende en una bolsa. El POEN es una anotación en un registro que lleva la Fundación, no un token que cotiza. La Fundación no lo vende, y no se convierte en dinares.
 
@@ -329,7 +334,7 @@ Los vales y los POEN por alimentos caseros son dos cosas distintas: puedes hacer
       {
         id: 107,
         pitanje: `¿Cuántos POEN recibo por los alimentos caseros y cuándo?`,
-        odgovor: `5000 POEN, una sola vez. Te corresponden cuando la Fundación aprueba los anuncios y se te anotan cuando estás en el Kolo. Hasta entonces los ves en la pantalla POEN como aportación apuntada.
+        odgovor: `6000 POEN, una sola vez. Te corresponden cuando la Fundación aprueba los anuncios y se te anotan cuando estás en el Kolo. Hasta entonces los ves en la pantalla POEN como aportación apuntada.
 
 Son tuyos aunque más tarde dejes de ofrecer comida. Quien ya recibió los POEN a través de una explotación no los recibe otra vez.`,
       },

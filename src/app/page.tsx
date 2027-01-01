@@ -22,6 +22,8 @@ import TekstoviDela from "@/components/TekstoviDela";
 import { KARTICA as kartica, VEZA, NaslovBloka, UvodBloka } from "@/components/strana/Blok";
 import ZavrsniPoziv, { DUGME_NA_TAMNOM, NAZOVI } from "@/components/strana/ZavrsniPoziv";
 import { mestaZaMapu } from "@/lib/mapa-korisnika-pravila";
+import { mojaMera } from "@/lib/mera";
+import { SaZnakom } from "@/components/Mera";
 
 /**
  * Oglasi na naslovnoj samo iz ovih kategorija (novi koncept, U21, odluka vlasnika
@@ -121,6 +123,7 @@ export default async function Home() {
   if (session) redirect("/dashboard");
 
   const locale = await getLocale();
+  const mera = await mojaMera();
   const t = await getTranslations("landing");
   const tCommon = await getTranslations("common");
 
@@ -357,7 +360,7 @@ export default async function Home() {
                       {oglas.title}
                     </p>
                     <span className="text-sm font-bold text-kolo-green-700 shrink-0 whitespace-nowrap">
-                      {formatCenaGlavni(oglas, t("cena_po_dogovoru"))}{prikaziJedinicuCene(oglas) ? ` ${tCommon("poen_jedinica", { n: iznosZaJedinicu(oglas) })}` : ""}
+                      <SaZnakom>{formatCenaGlavni(oglas, t("cena_po_dogovoru"), mera, locale)}</SaZnakom>{prikaziJedinicuCene(oglas) ? ` ${tCommon("poen_jedinica", { n: iznosZaJedinicu(oglas, mera) })}` : ""}
                     </span>
                   </div>
                 </Link>

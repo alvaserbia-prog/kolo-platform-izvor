@@ -33,6 +33,7 @@ const ZIVE_STRANE = {
   toWallet: { user: USLOV_CLANA_U_SPISKU },
 };
 import { SEKCIJE, STARE_SEKCIJE, type Sekcija } from "./sekcije";
+import { mojaMera } from "@/lib/mera";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("sistem");
@@ -225,6 +226,7 @@ export default async function SistemPage({
   const ukupanIznosTx = (ukupanIznosTxRaw._sum.amount ?? 0) + vauceriUkupno.poen;
   const danasIznosTx = (danasIznosTxRaw._sum.amount ?? 0) + vauceriDanas.poen;
   const locale = await getLocale();
+  const mera = await mojaMera();
   // 🔴 Strane zapisa (pseudonim i id) dobija verifikovan posmatrač, a kandidat Kola
   // samo uz zapis razmene (Pravilnik čl. 56 st. 2; set 5.3.2, O4); inače `null` —
   // iznos i vreme bez strana, isto kao `/api/pocetna/liste`. Protokol nije osoba i
@@ -242,7 +244,7 @@ export default async function SistemPage({
     amount: t.amount,
     type: t.type,
     // Napomena uz prepis ostaje među njima dvoma; opis nosi samo uzet vaučer.
-    description: t.type === "TRANSFER" ? null : opisTransakcije(locale, t),
+    description: t.type === "TRANSFER" ? null : opisTransakcije(locale, t, mera),
     createdAt: t.createdAt.toISOString(),
     fromPseudonim: strana(t.fromWallet, razmena).pseudonim,
     fromId: strana(t.fromWallet, razmena).id,

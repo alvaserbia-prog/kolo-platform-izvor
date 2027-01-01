@@ -18,6 +18,8 @@ import StatKartica from "@/components/ui/StatKartica";
 import PraznoStanje from "@/components/ui/PraznoStanje";
 import Pseudonim from "@/components/Pseudonim";
 import ZadrugaPrepis from "./ZadrugaPrepis";
+import { dajPoen } from "@/lib/mera";
+import { IznosZapisa } from "@/components/Mera";
 
 // Naslov kartice pregledača (iza „ — KOLO" iz korenskog šablona); tekst iz prevoda.
 export async function generateMetadata(): Promise<Metadata> {
@@ -57,6 +59,7 @@ export default async function ZadrugaPage({ params }: { params: Promise<{ id: st
   const tc = await getTranslations("common");
   const locale = await getLocale();
   const verified = session.user.verified;
+  const { mera, poenN } = await dajPoen();
   const broj = (n: number) => n.toLocaleString(intlTag(locale));
 
   const [zadrugari, mojeClanstvo, ucesnika, zapisi] = await Promise.all([
@@ -107,7 +110,7 @@ export default async function ZadrugaPage({ params }: { params: Promise<{ id: st
 
       <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
         <StatKartica oznaka={t("broj_zadrugara")} vrednost={broj(zadrugari.length)} />
-        <StatKartica oznaka={t("zapis_zadruge")} vrednost={tc("poen_n", { n: z.wallet?.balance ?? 0 })} />
+        <StatKartica oznaka={t("zapis_zadruge")} vrednost={tc("poen_n", poenN(z.wallet?.balance ?? 0))} />
         <Kartica padding="sm" className="col-span-2 md:col-span-1">
           <p className="text-xs text-kolo-muted">{t("sledeci_prag")}</p>
           <p className="text-sm font-semibold mt-1">
@@ -154,14 +157,14 @@ export default async function ZadrugaPage({ params }: { params: Promise<{ id: st
                   return (
                     <li key={r.id} className="flex items-start justify-between gap-3 py-2 text-sm">
                       <div className="min-w-0">
-                        <p className="truncate">{opisTransakcije(locale, r)}</p>
+                        <p className="truncate">{opisTransakcije(locale, r, mera)}</p>
                         <p className="text-xs text-kolo-muted">
                           {izlaz ? "→" : "←"} {ime} · {r.createdAt.toLocaleDateString(intlTag(locale))}
                         </p>
                       </div>
                       <span className={`shrink-0 font-semibold tabular-nums ${izlaz ? "text-kolo-text" : "text-kolo-green-700"}`}>
                         {izlaz ? "−" : "+"}
-                        {broj(r.amount)}
+                        <IznosZapisa n={r.amount} />
                       </span>
                     </li>
                   );

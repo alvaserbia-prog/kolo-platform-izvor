@@ -9,7 +9,7 @@ import { odobriDoprinos } from "@/lib/protokol/doprinos-sadrzaju";
  * POST /api/admin/prvi-oglasi/[id]/odobri
  *
  * Fondacija odobrava doprinos za prvi oglas naloga bez potvrde (Pravilnik čl. 38 st. 2; Uslovi čl. 19):
- * emituje se 1.000 POEN i korisniku ide obaveštenje. Idempotentno — drugi klik
+ * emituje se 1.200 POEN i korisniku ide obaveštenje. Idempotentno — drugi klik
  * ne emituje po drugi put (prelaz se rezerviše uslovnim update-om).
  */
 export async function POST(_req: Request, { params }: { params: Promise<{ id: string }> }) {

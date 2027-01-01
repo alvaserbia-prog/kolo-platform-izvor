@@ -15,6 +15,7 @@ import Pseudonim from "@/components/Pseudonim";
 import PushObavestenja from "@/components/PushObavestenja";
 import { useMe, useMePatch, type Notifikacija } from "@/hooks/useMe";
 import { profilHref } from "@/lib/profil-link";
+import { SaZnakom, usePoen } from "@/components/Mera";
 
 export default function Header({ onMenuOpen }: { onMenuOpen?: () => void }) {
   const { data: session } = useSession();
@@ -118,6 +119,7 @@ export default function Header({ onMenuOpen }: { onMenuOpen?: () => void }) {
 }
 
 function BalansHeader() {
+  const { poenN } = usePoen();
   const locale = useLocale();
   const t = useTranslations("header");
   // Balans dolazi iz keširanog /api/me (React Query) — osvežava ga `balans-updated`
@@ -133,8 +135,8 @@ function BalansHeader() {
           iz jedne poruke, da jedinica prati broj (1 POEN, 5 POENA, 81 POEN). */}
       <Pojam
         termin={balans === null ? "..." : tc.rich("poen_iznos", {
-          n: raspolozivo(balans),
-          broj: (c) => <span className="font-semibold text-white text-sm">{c}</span>,
+          ...poenN(raspolozivo(balans)),
+          broj: (c) => <span className="font-semibold text-white text-sm"><SaZnakom>{String(c)}</SaZnakom></span>,
         })}
         objasnjenje={t("poen_objasnjenje")}
       />
@@ -422,8 +424,8 @@ function BellNotifikacije() {
                   <div className="flex items-start gap-2">
                     {!n.procitana && <div className="mt-1.5 w-2 h-2 rounded-full bg-kolo-danger shrink-0" />}
                     <div className={!n.procitana ? "" : "pl-4"}>
-                      <p className={`text-sm font-semibold ${TIP_BOJA[n.tip] ?? "text-kolo-text"}`}>{n.naslov}</p>
-                      <p className="text-xs text-kolo-muted mt-0.5 leading-relaxed">{n.tekst}</p>
+                      <p className={`text-sm font-semibold ${TIP_BOJA[n.tip] ?? "text-kolo-text"}`}><SaZnakom>{n.naslov}</SaZnakom></p>
+                      <p className="text-xs text-kolo-muted mt-0.5 leading-relaxed"><SaZnakom>{n.tekst}</SaZnakom></p>
                       <p className="text-xs text-kolo-muted mt-1">
                         {new Date(n.createdAt).toLocaleString(intlTag(locale), { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" })}
                       </p>

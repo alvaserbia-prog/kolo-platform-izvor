@@ -2,6 +2,7 @@ import { prisma } from "@/lib/prisma";
 import { posaljiEmailKorisniku } from "@/lib/email";
 import { prevedi } from "@/lib/prevod-servera";
 import { prozorPorukeZaPodsetnik, trebaPitanjeOOglasima } from "@/lib/podsetnici-pravila";
+import { meraPrimaoca } from "@/lib/mera";
 
 export * from "@/lib/podsetnici-pravila";
 
@@ -22,9 +23,10 @@ async function javi(
   link: string,
   dugmeKljuc: string,
 ) {
-  const u = await prisma.user.findUnique({ where: { id: userId }, select: { jezik: true } });
-  const naslov = prevedi(u?.jezik, `${kljuc}_naslov`, parametri, rezerva.naslov);
-  const tekst = prevedi(u?.jezik, `${kljuc}_tekst`, parametri, rezerva.tekst);
+  const u = await prisma.user.findUnique({ where: { id: userId }, select: { jezik: true, mera: true, location: true } });
+  const mera = meraPrimaoca(u);
+  const naslov = prevedi(u?.jezik, `${kljuc}_naslov`, parametri, rezerva.naslov, mera);
+  const tekst = prevedi(u?.jezik, `${kljuc}_tekst`, parametri, rezerva.tekst, mera);
   await prisma.notifikacija.create({
     data: { userId, tip, naslov: rezerva.naslov, tekst: rezerva.tekst, link, kljuc, parametri },
   });

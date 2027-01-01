@@ -25,7 +25,7 @@ export * from "@/lib/domaca-hrana-pravila";
  * Proizvođač domaće hrane (odluke vlasnika 23.12.2026).
  *
  * Tok: tri oglasa označena kao domaća hrana → red `ProizvodjacHrane` NA_PREGLEDU →
- * Fondacija odobrava (5.000 POEN-a se BELEŽI, a evidentira kad je lice u Kolu) ili vraća
+ * Fondacija odobrava (6.000 POEN-a se BELEŽI, a evidentira kad je lice u Kolu) ili vraća
  * uz razlog → proizvođač unosi mesto (obavezno) i, ako hoće, adresu za mapu.
  *
  * 🔴 Doprinos je red u `DoprinosGazdinstva` (ime tabele ostaje, pravilo 12), isti kanal kao

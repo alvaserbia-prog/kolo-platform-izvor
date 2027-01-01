@@ -351,7 +351,9 @@ The sponsor, the giver, or the partner, meets the tax obligations under sponsors
 
 8) the giver's obligation to issue, upon handover or provision, the invoice prescribed for that transaction, where one is prescribed;
 
-9) the applicant's declaration under Article 28 paragraph 3.
+9) the applicant's declaration under Article 28 paragraph 3;
+
+10) the manner of confirming the handover or provision and the handover confirmation (Article 34 of the Rulebook on Projects and Collective Procurement).
 
 (3) The agreement does not contain the number of POEN or the recording coefficient.
 
@@ -360,6 +362,8 @@ The sponsor, the giver, or the partner, meets the tax obligations under sponsors
 (1) The agreement is concluded electronically on the Platform. The applicant signs it upon submission of the application, by confirmation on the Platform from their own account; by signing, the applicant confirms that they have read the agreement and that they conclude it on behalf of the giver. The Foundation signs it by accepting the application; the agreement is concluded at the moment of acceptance. An agreement so concluded is valid without a seal or handwritten signature. The Platform records the time of the applicant's signature, the time of conclusion and the checksum of the text and delivers to the giver a copy of the agreement for printing.
 
 (2) Upon conclusion of the agreement, the Platform issues the vouchers.
+
+(3) The user who maintains the giver's entry may designate on the Platform participants who confirm the handover of the good or the provision of the service under a voucher, and may revoke that authorisation at any time. Such a participant confirms vouchers through their own account and acquires no other authority in connection with the agreement; the giver is responsible for their confirmations.
 
 ### Article 33 — Recording
 
@@ -391,9 +395,9 @@ The sponsor, the giver, or the partner, meets the tax obligations under sponsors
 
 (5) A giver whose agreement has been terminated is entered on the ban list and may not conclude a new agreement on sponsorship in goods and services until the Foundation removes it from that list.
 
-### Article 36 — Exclusion of connected persons
+### Article 36 — Who may not take the giver's vouchers
 
-The vouchers of a single giver may not be taken by the applicant, the legal representative and the owners of the giver, or by persons connected with them by kinship, marriage, cohabitation or a common household. When taking a voucher, a user declares that they are not such a person.
+The vouchers of a single giver may not be taken by the user who maintains the giver's entry or by a participant whom that user has designated to confirm vouchers (Article 32 paragraph 3).
 
 ## V — Partnership
 

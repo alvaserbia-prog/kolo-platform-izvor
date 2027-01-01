@@ -3,6 +3,7 @@
 import Segmenti from "@/components/ui/Segmenti";
 import { KLASE_UNOSA } from "@/components/ui/Polje";
 import type { CenaTip } from "@/lib/cena-oglas";
+import { UnosPoena, usePoen } from "@/components/Mera";
 
 // Izbor varijante cene (FIKSNA / RASPON / DOGOVOR) + odgovarajuća polja unosa.
 // Stanje drži roditeljska forma; komponenta je čisto kontrolisana (controlled).
@@ -49,20 +50,13 @@ export default function CenaUnos({
     { val: "RASPON", label: t("cena_tip_raspon") },
     { val: "DOGOVOR", label: t("cena_tip_dogovor") },
   ];
+  const { mera } = usePoen();
   const naslov = oznaka ?? t("cena_tip_label");
 
   const inputCls = `${KLASE_UNOSA} tabular-nums aria-[invalid=true]:border-kolo-danger`;
   const greskaId = greska && idPolja ? `${idPolja}-greska` : undefined;
   const losDo = !!greska && greskaPolje === "cenaDo";
   const losOd = !!greska && !losDo;
-
-  // Zajedničko za sva polja iznosa.
-  const brojcano = {
-    type: "text",
-    inputMode: "numeric",
-    autoComplete: "off",
-    maxLength: 16,
-  } as const;
 
   return (
     <div>
@@ -83,17 +77,16 @@ export default function CenaUnos({
       {/* Polja zavise od izabrane varijante */}
       {cenaTip === "FIKSNA" && (
         <div className="relative">
-          <input
-            {...brojcano}
+          <UnosPoena
             id={idPolja}
-            value={price}
-            onChange={(e) => setPrice(e.target.value)}
+            vrednost={price}
+            onPromena={setPrice}
             aria-label={jedinica ? `${t("cena_tip_fiksna")} (${jedinica})` : t("cena_tip_fiksna")}
             aria-invalid={losOd || undefined}
             aria-describedby={greskaId}
-            className={jedinica ? `${inputCls} pr-20` : inputCls}
+            className={jedinica && mera === "POEN" ? `${inputCls} pr-20` : inputCls}
           />
-          {jedinica && (
+          {jedinica && mera === "POEN" && (
             <span aria-hidden="true" className="pointer-events-none absolute inset-y-0 right-4 flex items-center text-sm text-kolo-muted">
               {jedinica}
             </span>
@@ -103,11 +96,10 @@ export default function CenaUnos({
 
       {cenaTip === "RASPON" && (
         <div className="flex items-center gap-2">
-          <input
-            {...brojcano}
+          <UnosPoena
             id={idPolja}
-            value={price}
-            onChange={(e) => setPrice(e.target.value)}
+            vrednost={price}
+            onPromena={setPrice}
             placeholder={t("cena_od")}
             aria-label={t("cena_od")}
             aria-invalid={losOd || undefined}
@@ -115,11 +107,10 @@ export default function CenaUnos({
             className={inputCls}
           />
           <span className="text-kolo-muted">—</span>
-          <input
-            {...brojcano}
+          <UnosPoena
             id={idPolja ? `${idPolja}-do` : undefined}
-            value={cenaDo}
-            onChange={(e) => setCenaDo(e.target.value)}
+            vrednost={cenaDo}
+            onPromena={setCenaDo}
             placeholder={t("cena_do")}
             aria-label={t("cena_do")}
             aria-invalid={losDo || undefined}

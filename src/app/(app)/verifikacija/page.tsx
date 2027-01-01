@@ -56,6 +56,8 @@ import { mojKodPozivnice, stanjePozvanog, stigliPrekoPozivnice } from "@/lib/pro
 import PozivnicaQr from "@/components/pozivnica/PozivnicaQr";
 import StigliPrekoPozivnice from "@/components/pozivnica/StigliPrekoPozivnice";
 import PozivnicaStanjePozvanog from "@/components/pozivnica/PozivnicaStanjePozvanog";
+import { dajPoen } from "@/lib/mera";
+import { SaZnakom } from "@/components/Mera";
 
 // Naslov kartice pregledača (iza „ — KOLO" iz korenskog šablona); tekst iz prevoda.
 export async function generateMetadata(): Promise<Metadata> {
@@ -372,15 +374,15 @@ export default async function VerifikacijaPage() {
               <NaslovSekcije>{t("ceka_naslov")}</NaslovSekcije>
               {cekaMoje > 0 && (
                 <p className="mt-2 text-sm text-kolo-text">
-                  {t("ceka_moja", { iznos: cekaMoje.toLocaleString("sr-RS") })}
+                  <SaZnakom>{t("ceka_moja", { iznos: (await dajPoen()).poen(cekaMoje) })}</SaZnakom>
                 </p>
               )}
               {cekaDate.length > 0 && (
                 <div className="mt-2">
                   <p className="text-sm text-kolo-text">
-                    {t("ceka_dao_zbir", {
-                      iznos: (cekaDate.length * POEN_VERIFIKATOR).toLocaleString("sr-RS"),
-                    })}
+                    <SaZnakom>{t("ceka_dao_zbir", {
+                      iznos: (await dajPoen()).poen(cekaDate.length * POEN_VERIFIKATOR),
+                    })}</SaZnakom>
                   </p>
                   <SpisakCekanja ljudi={cekaDateLjudi} />
                 </div>

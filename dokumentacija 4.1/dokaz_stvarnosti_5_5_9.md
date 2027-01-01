@@ -228,7 +228,7 @@
 
 ### Član 19 — POEN za verifikaciju
 
-(1) Po evidentiranju verifikacionog zapisa Protokol beleži doprinos: verifikatoru 1.000 POEN-a i verifikovanom 1.000 POEN-a. Iznos je isti za obe strane i za svakoga, a za istog verifikovanog evidentira se jednom. Niko drugi u lancu poznanstava po toj verifikaciji ne dobija ništa: ni onaj ko je verifikatora verifikovao, ni nadzornik.
+(1) Po evidentiranju verifikacionog zapisa Protokol beleži doprinos: verifikatoru 1.200 POEN-a i verifikovanom 1.200 POEN-a. Iznos je isti za obe strane i za svakoga, a za istog verifikovanog evidentira se jednom. Niko drugi u lancu poznanstava po toj verifikaciji ne dobija ništa: ni onaj ko je verifikatora verifikovao, ni nadzornik.
 
 (2) Zabeleženi doprinos upisuje se u Protokolu kada verifikovani ostvari prvi potvrđen doprinos zajedničkom dobru, a to je:
 
@@ -248,7 +248,7 @@
 
 (6) Ako verifikacioni zapis prestane da važi pre upisa, zabeleženi doprinos se gasi; poništenje zapisa POEN-a i nadoknada iz člana 36 se ne primenjuju, jer upisa nije ni bilo.
 
-(7) Nadzor verifikacije ne evidentira se kao doprinos i po njemu se nadzorniku ne upisuju POEN-i. Ukupna evidencija po jednoj verifikaciji iznosi 2.000 POEN-a.
+(7) Nadzor verifikacije ne evidentira se kao doprinos i po njemu se nadzorniku ne upisuju POEN-i. Ukupna evidencija po jednoj verifikaciji iznosi 2.400 POEN-a.
 
 (8) Evidentiranje POEN-a za verifikaciju je automatski akt Protokola (član 14 Pravilnika o KOLO sistemu), kroz kanal iz člana 19 stav 1 tačka 2 Pravilnika o KOLO sistemu.
 
@@ -442,7 +442,7 @@ Fondacija iz podataka koji se u sistemu već vode (evidencije lanca poznanstava 
 
 ### Član 35 — Obim poništavanja zapisa POEN-a
 
-(1) Poništenjem verifikacije poništavaju se isključivo zapisi POEN-a nastali po toj verifikaciji kroz kanal iz člana 19: verifikatoru 1.000 POEN-a i verifikovanom 1.000 POEN-a.
+(1) Poništenjem verifikacije poništavaju se isključivo zapisi POEN-a nastali po toj verifikaciji kroz kanal iz člana 19: verifikatoru 1.200 POEN-a i verifikovanom 1.200 POEN-a.
 
 (2) Zapisi nastali kroz druge kanale iz člana 19 Pravilnika o KOLO sistemu i POEN primljen prepisom ne poništavaju se. Na poništenje po ovom članu ne primenjuje se član 33 Pravilnika o KOLO sistemu; finansijski doprinos je nepovratan (član 13 Pravilnika o KOLO sistemu) i ne može se poništiti posredno.
 

@@ -27,6 +27,7 @@ import Fioka from "@/components/ui/Fioka";
 import Dugme from "@/components/ui/Dugme";
 import { deoJePoceo } from "@/lib/pocetak-delova-pravila";
 import EmailAdresa from "@/components/profil/EmailAdresa";
+import { SaZnakom, usePoen } from "@/components/Mera";
 
 const MAX_DISPLAY = 440;
 
@@ -80,6 +81,7 @@ type Predmeti = {
 
 export default function ProfilKlijent({ user, praceneKategorije, status = null, zrno = null, domacaHrana = null }: ProfilProps) {
   const locale = useLocale();
+  const { poen, poenN } = usePoen();
   const t = useTranslations("profil");
   const tHrana = useTranslations("domaca_hrana");
   const tc = useTranslations("common");
@@ -450,12 +452,12 @@ export default function ProfilKlijent({ user, praceneKategorije, status = null, 
             r.smer === "poslao"
               ? t("prigovor_predmet_poslao", {
                   datum: datumKratak(r.datum),
-                  iznos: r.iznos.toLocaleString(intlTag(locale)),
+                  iznos: poen(r.iznos),
                   strana: r.strana,
                 })
               : t("prigovor_predmet_ponisten", {
                   datum: datumKratak(r.datum),
-                  iznos: r.iznos.toLocaleString(intlTag(locale)),
+                  iznos: poen(r.iznos),
                   strana: r.strana,
                 }),
         }))
@@ -568,7 +570,7 @@ export default function ProfilKlijent({ user, praceneKategorije, status = null, 
             )}
             <div className="flex justify-between">
               <dt className="text-kolo-muted">{t("poen_stanje_label")}</dt>
-              <dd className="font-bold text-kolo-green-700">{tc("poen_n", { n: raspolozivo(user.balance) })}</dd>
+              <dd className="font-bold text-kolo-green-700"><SaZnakom>{tc("poen_n", poenN(raspolozivo(user.balance)))}</SaZnakom></dd>
             </div>
             {user.punoIme && (
               <div className="flex justify-between">
@@ -869,7 +871,7 @@ export default function ProfilKlijent({ user, praceneKategorije, status = null, 
                   stavka={iz}
                   datum={datumKratak(iz.datum)}
                   rok={datumKratak(iz.rokDo)}
-                  iznos={iz.iznos.toLocaleString(intlTag(locale))}
+                  iznos={poen(iz.iznos)}
                   posalji={posaljiIzjasnjenje}
                 />
               ))}

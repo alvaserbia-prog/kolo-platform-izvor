@@ -17,8 +17,8 @@ import { jeCuvar, type StatusUcesnika } from "@/lib/status-ucesnika-pravila";
 export const FUNKCIONALNI_PRAG_INDEKSA = 10; // dokaz stvarnosti čl. 3 (interni zapis)
 export const PRIRAST_INDEKSA_PO_VERIFIKACIJI = 10; // čl. 2
 export const MAX_INDEKS = 100; // čl. 2 (interni zapis)
-export const POEN_VERIFIKATOR = 1000; // čl. 19
-export const POEN_VERIFIKOVANI = 1000; // čl. 19
+export const POEN_VERIFIKATOR = 1200; // čl. 19
+export const POEN_VERIFIKOVANI = 1200; // čl. 19
 export const POEN_NADZORNIK = 500; // zatečeni upisi; od seta 4.7.5 nadzor ne nosi POEN (čl. 19 st. 8)
 // QR token TTL. Produžen sa 2 na 24 sata otkad je tabla jemstva ukinuta: dogovor
 // o verifikaciji se sada vodi kroz poruke povodom oglasa, pa dve osobe retko stoje

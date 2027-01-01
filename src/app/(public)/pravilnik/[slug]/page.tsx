@@ -133,8 +133,10 @@ const PRAVILNICI: Record<string, { fajl: string; verzija: string }> = {
     // osnova negativnog zapisa; čl. 19 st. 1: devet kanala (odluka vlasnika 18.12.2026: učešće dece se ukida).
     // 5.4.6 — čl. 53: sistem je otvoren licima iz svih država, bez odluke po državi; čl. 49 st. 3 (24.12.2026).
     // 5.4.7 — čl. 28, 31 i 37: pokrovitelja upisuje učesnik; ime se potvrđuje samo po izvodu računa (odluke vlasnika 24.12.2026).
-    fajl: "Pravilnik_5_4_8.md",
-    verzija: "5.4.8",
+    // 5.5.9 — čl. 38: prvi oglas 1.200 POEN-a; čl. 55 st. 4: jednokratan preračun starih zapisa (odluka vlasnika 31.12.2026).
+    // 5.6.1 — čl. 16 st. 6: jedinica u kojoj se POEN prikazuje (odluka vlasnika 01.01.2027).
+    fajl: "Pravilnik_5_6_1.md",
+    verzija: "5.6.1",
   },
   // 4.4.6 — čl. 12 st. 4 više ne prenosi nadležnost za opšte akte na Gornje Kolo
   // (akt nižeg ranga to ne može po sopstvenom čl. 8 st. 2); nov st. 6.
@@ -185,8 +187,9 @@ const PRAVILNICI: Record<string, { fajl: string; verzija: string }> = {
     // poziv, 24 sata od otvaranja, uz pristanak korisnika (odluka vlasnika 31.12.2026).
     // 5.5.4 — čl. 21 st. 2: pre treće, četvrte i pete verifikacije prikazuje se koliko je dato i
     // koliko je ostalo, umesto upozorenja o zloupotrebi (odluka vlasnika 31.12.2026).
-    fajl: "dokaz_stvarnosti_5_5_4.md",
-    verzija: "5.5.4",
+    // 5.5.9 — čl. 19 i 35: 1.200 POEN-a svakoj strani (odluka vlasnika 31.12.2026).
+    fajl: "dokaz_stvarnosti_5_5_9.md",
+    verzija: "5.5.9",
   },
   // 4.4.3 — obrazloženje koeficijenta evidencije (čl. 4) i definicija koeficijenta
   // bez jedinične formulacije „po jednom dinaru" (čl. 2).
@@ -247,8 +250,9 @@ const PRAVILNICI: Record<string, { fajl: string; verzija: string }> = {
     // 5.4.7 — čl. 16–35: upis firme i gazdinstva bez odnosa i izjava, potpis bez koda, hrana uz vaučer 1:1, kandidat ne upisuje pokrovitelja (odluke vlasnika 24.12.2026).
     // 5.4.9 — čl. 29 st. 3: prvi ugovor o dobrima najviše 40.000 dinara (odluka vlasnika 25.12.2026).
     // 5.5.0 — čl. 29 st. 3: iznos te granice određuje i objavljuje Fondacija, akt ga ne nosi (25.12.2026).
-    fajl: "donacije_5_5_0.md",
-    verzija: "5.5.0",
+    // 5.5.8 — čl. 31, 32 i 36: radnik koji očitava vaučere; vaučere ne uzima ko vodi upis ni njegov radnik (31.12.2026).
+    fajl: "donacije_5_5_8.md",
+    verzija: "5.5.8",
   },
   // 4.4.4 — pravna priroda operativnog doprinosa (čl. 27): nema naručioca, nema
   // naknade, rezultat ide u zajedničko dobro pod licencama iz Glave II. Brisan
@@ -330,8 +334,9 @@ const PRAVILNICI: Record<string, { fajl: string; verzija: string }> = {
     // objavljuju se uz nabavku čim je dobavljač izabran (odluka vlasnika 09.12.2026).
     // 5.3.6 — čl. 4 i 46: bez odredbi o maloletnim korisnicima; upućivanja na čl. 17 st. 2 Pravilnika po novim tačkama.
     // 5.4.7 — čl. 31, 34 i 40: hrana uz vaučer bez koeficijenta; vaučer potvrđuje samo ko vodi upis (odluke vlasnika 24.12.2026).
-    fajl: "projekti_nabavke_5_4_7.md",
-    verzija: "5.4.7",
+    // 5.5.8 — čl. 33 i 34: izjava pri uzimanju vaučera ukinuta; vaučer potvrđuje i radnik (31.12.2026).
+    fajl: "projekti_nabavke_5_5_8.md",
+    verzija: "5.5.8",
   },
   // Nov akt uz set 4.7.0 — osnov u čl. 56 Pravilnika o KOLO sistemu. Krug i
   // zadruga su isti kolektivni oblik; zapis, pragovi rasta (svaki jednom), osnovi
@@ -381,8 +386,9 @@ const PRAVILNICI: Record<string, { fajl: string; verzija: string }> = {
     // 23.12.2026). Adresa ostaje `/pravilnik/gazdinstva` zbog zatečenih veza.
     // 5.4.3 — čl. 3 st. 4: zatečen oglas hrane može da označi i Fondacija (odluka vlasnika 23.12.2026).
     // 5.5.7 — čl. 7 st. 1: na spisku posle odobrenja, na mapi kad upiše mesto (odluka vlasnika 31.12.2026).
-    fajl: "domaca_hrana_5_5_7.md",
-    verzija: "5.5.7",
+    // 5.5.9 — čl. 5 st. 1: 6.000 POEN-a (odluka vlasnika 31.12.2026).
+    fajl: "domaca_hrana_5_5_9.md",
+    verzija: "5.5.9",
   },
 };
 

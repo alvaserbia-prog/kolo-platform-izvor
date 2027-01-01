@@ -5,6 +5,7 @@ import { getLocale } from "next-intl/server";
 import { authOptions } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { prevedi, type Parametri } from "@/lib/prevod-servera";
+import { mojaMera } from "@/lib/mera";
 
 // GET — lista notifikacija za trenutnog korisnika
 export async function GET() {
@@ -25,13 +26,14 @@ export async function GET() {
   // koji idu na jeziku iz naloga. Redovi bez ključa (stari, i pozivna mesta koja
   // još nisu prebačena) prikazuju sačuvan srpski tekst.
   const locale = await getLocale();
+  const mera = await mojaMera();
   const notifikacije = redovi.map(({ kljuc, parametri, ...n }) => {
     if (!kljuc) return n;
     const p = (parametri ?? undefined) as Parametri | undefined;
     return {
       ...n,
-      naslov: prevedi(locale, `${kljuc}_naslov`, p, n.naslov),
-      tekst: prevedi(locale, `${kljuc}_tekst`, p, n.tekst),
+      naslov: prevedi(locale, `${kljuc}_naslov`, p, n.naslov, mera),
+      tekst: prevedi(locale, `${kljuc}_tekst`, p, n.tekst, mera),
     };
   });
 

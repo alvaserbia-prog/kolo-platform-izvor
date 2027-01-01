@@ -24,11 +24,11 @@ Dary sa ešte nezačali, a keď sa začnú, budú dobrovoľné a nebudú podmien
       {
         id: 44,
         pitanje: `Aký je môj prvý krok a ako sa dostanem k POENOM?`,
-        odgovor: `Prvým krokom je prvý inzerát: zverejni to, čo máš alebo vieš, ešte predtým, ako vstúpiš do Kola. Inzerát musí mať názov, popis, fotografiu, kategóriu a miesto. Keď Fondácia schváli tvoj prvý inzerát, ktorým niečo ponúkaš, zapíše sa ti 1 000 POENOV, raz na účet.
+        odgovor: `Prvým krokom je prvý inzerát: zverejni to, čo máš alebo vieš, ešte predtým, ako vstúpiš do Kola. Inzerát musí mať názov, popis, fotografiu, kategóriu a miesto. Keď Fondácia schváli tvoj prvý inzerát, ktorým niečo ponúkaš, zapíše sa ti 1 200 POENOV, raz na účet.
 
-Druhým krokom je vstup do Kola. Tebe aj tomu, kto ťa potvrdil alebo uviedol, sa zapíše po 1 000 POENOV, hneď ako dosiahneš prvý príspevok, napríklad ten inzerát.
+Druhým krokom je vstup do Kola. Tebe aj tomu, kto ťa potvrdil alebo uviedol, sa zapíše po 1 200 POENOV, hneď ako dosiahneš prvý príspevok, napríklad ten inzerát.
 
-Potom POENY dostávaš, keď niekomu niečo dáš alebo urobíš, lebo ti ich prepíše, a keď niekoho uvedieš alebo potvrdíš: po 1 000 POENOV tebe aj jemu, keď dosiahne prvý príspevok. Úlohy pre komunitu a programy podpory sa ešte nezačali.`,
+Potom POENY dostávaš, keď niekomu niečo dáš alebo urobíš, lebo ti ich prepíše, a keď niekoho uvedieš alebo potvrdíš: po 1 200 POENOV tebe aj jemu, keď dosiahne prvý príspevok. Úlohy pre komunitu a programy podpory sa ešte nezačali.`,
       },
       {
         id: 45,
@@ -96,7 +96,7 @@ Najlepšie je stretnúť sa osobne. Riziko je tak menšie a vznikne aj známosť
 
 Čo môžeš aj pred vstupom: zverejňovať inzeráty, koľko chceš, odpovedať tým, ktorí sa ti ozvú, prepisovať a prijímať POENY, brať poukážky a sám písať inzerentom, najviac tri nové rozhovory denne. Kým nie si v Kole, tvoj inzerát nesie označenie, že ešte nie si v reťazi známostí.
 
-Čo vstupom získaš: kontaktný telefón z inzerátu, rozhovory bez denného obmedzenia a úplný prehľad záznamov, s prezývkami. Tebe aj tomu, kto ťa uviedol, sa zapíše po 1 000 POENOV, hneď ako dosiahneš prvý príspevok. Keď sa začnú, vstup otvára aj programy podpory, družstvá, obstarávanie a ZRNO.
+Čo vstupom získaš: kontaktný telefón z inzerátu, rozhovory bez denného obmedzenia a úplný prehľad záznamov, s prezývkami. Tebe aj tomu, kto ťa uviedol, sa zapíše po 1 200 POENOV, hneď ako dosiahneš prvý príspevok. Keď sa začnú, vstup otvára aj programy podpory, družstvá, obstarávanie a ZRNO.
 
 Hosťa Kola neskôr potvrdí člen Kola, ktorý ho osobne pozná. Člen Kola na rozdiel od hosťa potvrdzuje iných za členov.`,
       },
@@ -122,7 +122,7 @@ Hosťa Kola neskôr potvrdí člen Kola, ktorý ho osobne pozná. Člen Kola na 
 
 Komu sa zruší vstup do Kola, stane sa kandidátom Kola: účet zostáva a do Kola ho môže znova uviesť alebo potvrdiť niekto, kto ho osobne pozná. Komu sa zruší len potvrdenie, zostáva hosťom Kola.
 
-Kto potvrdí alebo uvedie niekoho, kto nie je skutočná osoba, stratí tých 1 000 POENOV, aj keď ich už minul, a jeho záznam sa tak dostane do mínusu. Falošné potvrdenie je závažnejšie porušenie Podmienok používania a spravidla vedie k vylúčeniu.`,
+Kto potvrdí alebo uvedie niekoho, kto nie je skutočná osoba, stratí tých 1 200 POENOV, aj keď ich už minul, a jeho záznam sa tak dostane do mínusu. Falošné potvrdenie je závažnejšie porušenie Podmienok používania a spravidla vedie k vylúčeniu.`,
       },
       {
         id: 8,
@@ -208,6 +208,11 @@ Zo svojho profilu môžeš podať námietku Fondácii, do 30 dní od prepisu. Ni
 Hodnotu v dinároch nemá. Sumu v inzeráte určuješ sám a väčšina ľudí vychádza z ceny, ktorú to aj tak má. Fondácia počíta v dinároch len vtedy, keď zapisuje POENY za dar alebo patronát, spravidla jeden dinár, jeden POEN. Opačne to neplatí: POEN sa nemení na dináre a Fondácia ho nevykupuje ani mu nezaručuje hodnotu.`,
       },
       {
+        id: 128,
+        pitanje: `Čo sú KM POENY a € POENY?`,
+        odgovor: `Tie isté POENY, zobrazené v inej jednotke. 1 KM POEN je 60 POENOV a 1 € POEN je 120 POENOV. V evidencii sú vždy celé POENY a jednotku zmeníš ťuknutím na svoj stav.`,
+      },
+      {
         id: 2,
         pitanje: `Môžem POEN speňažiť alebo ho predať za peniaze?`,
         odgovor: `Nie. POEN nemôžeš vymeniť za dináre, cudziu menu ani žiadny iný platobný prostriedok. Fondácia ho nevykupuje ani nemení.
@@ -242,7 +247,7 @@ ZRNO sa neprepisuje inému, nededí sa a nikto ti za neho nič nevypláca.`,
         pitanje: `Nie je to nejaká pyramída alebo krypto?`,
         odgovor: `Nie je to ani jedno, ani druhé.
 
-Prečo to nie je pyramída. Pyramídová schéma funguje tak, že nováčikovia platia, aby skorší zarobili. Tu sa za vstup neplatí, POEN sa nemení na dináre a neexistuje úroveň pod tebou: nič netečie nahor. Keď niekoho potvrdíš alebo uvedieš do Kola, zapíše sa po 1 000 POENOV tebe aj jemu, jednorazovo a rovnako pre oboch. Zo všetkého, čo tá osoba neskôr robí, nemáš nič; provízia z cudzích príspevkov neexistuje.
+Prečo to nie je pyramída. Pyramídová schéma funguje tak, že nováčikovia platia, aby skorší zarobili. Tu sa za vstup neplatí, POEN sa nemení na dináre a neexistuje úroveň pod tebou: nič netečie nahor. Keď niekoho potvrdíš alebo uvedieš do Kola, zapíše sa po 1 200 POENOV tebe aj jemu, jednorazovo a rovnako pre oboch. Zo všetkého, čo tá osoba neskôr robí, nemáš nič; provízia z cudzích príspevkov neexistuje.
 
 Prečo to nie je krypto. Kryptomena existuje na blockchainovej sieti, má trhovú cenu a kupuje sa a predáva na burze. POEN je záznam v evidencii, ktorú vedie Fondácia, nie token na burze. Fondácia ho nepredáva a na dináre sa nemení.
 
@@ -329,7 +334,7 @@ Poukážky a POENY za domáce potraviny sú dve oddelené veci: môžeš urobiť
       {
         id: 107,
         pitanje: `Koľko POENOV dostanem za domáce potraviny a kedy?`,
-        odgovor: `5 000 POENOV, raz. Patria ti, keď Fondácia inzeráty schváli, a zapíšu sa, keď si v Kole. Dovtedy ich vidíš na obrazovke POEN ako zaznamenaný príspevok.
+        odgovor: `6 000 POENOV, raz. Patria ti, keď Fondácia inzeráty schváli, a zapíšu sa, keď si v Kole. Dovtedy ich vidíš na obrazovke POEN ako zaznamenaný príspevok.
 
 Zostávajú tvoje, aj keď neskôr prestaneš potraviny ponúkať. Kto už POENY dostal cez usadlosť, nedostane ich znova.`,
       },

@@ -230,7 +230,7 @@
 
 ### Article 19 — POEN for verification
 
-(1) Upon the recording of a verification record, the Protocol notes a contribution: 1,000 POEN to the verifier and 1,000 POEN to the verified person. The amount is the same for both parties and for everyone, and for the same verified person it is recorded once. No one else in the chain of acquaintances receives anything on account of that verification: neither the person who verified the verifier, nor the supervisor.
+(1) Upon the recording of a verification record, the Protocol notes a contribution: 1,200 POEN to the verifier and 1,200 POEN to the verified person. The amount is the same for both parties and for everyone, and for the same verified person it is recorded once. No one else in the chain of acquaintances receives anything on account of that verification: neither the person who verified the verifier, nor the supervisor.
 
 (2) The noted contribution is entered in the Protocol once the verified person makes their first confirmed contribution to the common good, namely:
 
@@ -250,7 +250,7 @@
 
 (6) If the verification record ceases to be valid before the entry, the noted contribution lapses; the annulment of POEN records and the restitution under Article 36 do not apply, since no entry was ever made.
 
-(7) Supervision of a verification is not recorded as a contribution and no POEN is entered to the supervisor for it. The total recording per verification amounts to 2,000 POEN.
+(7) Supervision of a verification is not recorded as a contribution and no POEN is entered to the supervisor for it. The total recording per verification amounts to 2,400 POEN.
 
 (8) The recording of POEN for verification is an automatic act of the Protocol (Article 14 of the Rulebook on the KOLO System), through the channel under Article 19 paragraph 1 point 2 of the Rulebook on the KOLO System.
 
@@ -444,7 +444,7 @@ From data already kept in the system (the record of the chain of acquaintances a
 
 ### Article 35 — Scope of the annulment of POEN records
 
-(1) The annulment of a verification annuls solely the POEN records that arose from that verification through the channel under Article 19: 1,000 POEN to the verifier and 1,000 POEN to the verified person.
+(1) The annulment of a verification annuls solely the POEN records that arose from that verification through the channel under Article 19: 1,200 POEN to the verifier and 1,200 POEN to the verified person.
 
 (2) Records arising through other channels under Article 19 of the Rulebook on the KOLO System and POEN received by re-registration are not annulled. Article 33 of the Rulebook on the KOLO System does not apply to the annulment under this Article; a financial contribution is non-refundable (Article 13 of the Rulebook on the KOLO System) and cannot be annulled indirectly.
 

@@ -17,6 +17,7 @@ import Stranica from "@/components/ui/Stranica";
 import { izmeniPorukuPricaonice, obrisiPorukuPricaonice } from "@/lib/pricaonica-klijent";
 import { useMe } from "@/hooks/useMe";
 import { PUT_KOLA_HREF } from "@/lib/pocetak-delova-pravila";
+import { SaZnakom, usePoen } from "@/components/Mera";
 
 interface BlogObjava {
   id: string;
@@ -67,6 +68,7 @@ export default function PocetnaKlijent({
   const { data: me } = useMe();
   const [pricaonicaOtvorena, setPricaonicaOtvorena] = useState(false);
   const locale = useLocale();
+  const { poen } = usePoen();
   const t = useTranslations("pocetna");
   const { dijalog, potvrdi, unesi } = useDijalog();
   const [poruke, setPoruke] = useState<ChatPoruka[]>(chatInicijalno);
@@ -194,7 +196,7 @@ export default function PocetnaKlijent({
       {prikaziPoen && (
         <Kartica padding="lg">
           <p className="text-lg font-semibold text-kolo-text">
-            {t("tvoj_poen", { broj: (me?.balance ?? 0).toLocaleString(intlTag(locale)) })}
+            <SaZnakom>{t("tvoj_poen", { broj: poen(me?.balance ?? 0) })}</SaZnakom>
           </p>
           <div className="mt-3 flex flex-wrap gap-3">
             <Link href="/novcanik" className={klaseDugmeta()}>{t("dugme_prepisi")}</Link>

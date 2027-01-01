@@ -2,6 +2,7 @@ import { redirect } from "next/navigation";
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import { sesija } from "@/lib/sesija";
+import { davaociZaposlenog } from "@/lib/protokol/pokroviteljstvo-dobrima";
 import { mojiUpisi } from "@/lib/protokol/upis-pokrovitelja";
 import LogotipPokrovitelja from "@/components/LogotipPokrovitelja";
 import ProveraVaucera from "@/components/pokroviteljstvo/ProveraVaucera";
@@ -20,12 +21,14 @@ export async function generateMetadata() {
 /**
  * Ulaz za proveru vaučera (nabavke čl. 34). Vaučeri, potpis i podaci firme su na njenoj strani
  * (`/postani-pokrovitelj/[id]`); ova adresa ostaje zbog starih linkova iz obaveštenja i mejlova.
+ * Radnik koji očitava vaučere (donacije čl. 32 st. 3) ovde vidi samo proveru koda.
  */
 export default async function DavalacPage() {
   const session = await sesija();
   if (!session) redirect("/login");
   const [t, tp] = await Promise.all([getTranslations("vauceri"), getTranslations("postaniPokrovitelj")]);
-  const moji = (await mojiUpisi(session.user.id)).filter((u) => !u.obrisanAt);
+  const [upisi, davaoci] = await Promise.all([mojiUpisi(session.user.id), davaociZaposlenog(session.user.id)]);
+  const moji = upisi.filter((u) => !u.obrisanAt);
 
   return (
     <Stranica>
@@ -47,7 +50,21 @@ export default async function DavalacPage() {
         </Kartica>
       )}
 
-      {moji.length > 0 ? (
+      {davaoci.length > 0 && (
+        <Kartica as="section" className="space-y-2">
+          <NaslovSekcije>{tp("ocitavam_naslov")}</NaslovSekcije>
+          <ul className="space-y-2">
+            {davaoci.map((d) => (
+              <li key={d.upisId} className="flex min-h-10 items-center gap-3 text-sm font-medium text-kolo-text">
+                <LogotipPokrovitelja url={d.logoUrl} velicina={32} />
+                {d.naziv}
+              </li>
+            ))}
+          </ul>
+        </Kartica>
+      )}
+
+      {moji.length > 0 || davaoci.length > 0 ? (
         <ProveraVaucera />
       ) : (
         <Kartica padding="nema">

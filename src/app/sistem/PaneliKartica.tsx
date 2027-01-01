@@ -30,6 +30,7 @@ import Pseudonim from "@/components/Pseudonim";
 import { SpisakZapisa, type Transakcija } from "@/components/SistemListe";
 import { klaseDugmeta } from "@/components/ui/Dugme";
 import DinarskaStranaProjekata from "./DinarskaStranaProjekata";
+import { SaZnakom, usePoen } from "@/components/Mera";
 
 // ── Zajedničko ────────────────────────────────────────────────────────────────
 
@@ -115,6 +116,7 @@ export function PanelLjudi({ vrsta, gost, verified }: { vrsta: VrstaLjudi; gost:
 }
 
 function SpisakLjudi({ vrsta }: { vrsta: VrstaLjudi }) {
+  const { poenN } = usePoen();
   const t = useTranslations("sistem");
   const tc = useTranslations("common");
   const tk = useTranslations("korisnici");
@@ -163,7 +165,7 @@ function SpisakLjudi({ vrsta }: { vrsta: VrstaLjudi }) {
               {c.mesto && vrsta !== "cuvari" && <p className="truncate text-xs text-kolo-muted">{c.mesto}</p>}
             </div>
             <span className="shrink-0 text-right text-sm font-bold tabular-nums text-kolo-text">
-              {vrsta === "oglasi" ? t("oglasa_n", { n: c.oglasa }) : tc("poen_n", { n: c.poen })}
+              {vrsta === "oglasi" ? t("oglasa_n", { n: c.oglasa }) : <SaZnakom>{tc("poen_n", poenN(c.poen))}</SaZnakom>}
             </span>
           </div>
         </li>
@@ -323,6 +325,7 @@ function Zapisi({ verified }: { verified: boolean }) {
 }
 
 function Zapisano14Dana({ dani }: { dani: ZapisanoDana[] }) {
+  const { osnovno } = usePoen();
   const locale = useLocale();
   const t = useTranslations("sistem");
   const tc = useTranslations("common");
@@ -347,13 +350,14 @@ function Zapisano14Dana({ dani }: { dani: ZapisanoDana[] }) {
         <span>{datum(danas)}</span>
       </div>
       <p className="mt-2 text-xs text-kolo-muted">
-        {t("emisija_danas")} <strong className="text-kolo-text">{tc("poen_n", { n: danas.poen })}</strong>
+        {t("emisija_danas")} <strong className="text-kolo-text">{tc("poen_n", osnovno(danas.poen))}</strong>
       </p>
     </div>
   );
 }
 
 function DnevniZbirPrograma({ stavke, otvoren }: { stavke: ProgramPregled[]; otvoren: boolean }) {
+  const { osnovno } = usePoen();
   const locale = useLocale();
   const t = useTranslations("sistem");
   const tc = useTranslations("common");
@@ -366,7 +370,7 @@ function DnevniZbirPrograma({ stavke, otvoren }: { stavke: ProgramPregled[]; otv
           <li key={`${r.datum}-${r.program}`} className="border-b border-kolo-border/40 py-2.5 last:border-b-0">
             <div className="flex items-center justify-between gap-3 text-sm">
               <span>{r.label}</span>
-              <span className="shrink-0 font-bold tabular-nums">{tc("poen_n", { n: r.poen })}</span>
+              <span className="shrink-0 font-bold tabular-nums">{tc("poen_n", osnovno(r.poen))}</span>
             </div>
             <p className="mt-0.5 flex justify-between gap-3 text-xs text-kolo-muted">
               <span>
@@ -440,6 +444,7 @@ export function PanelFirme({ firme }: { firme: FirmaNaKartici[] }) {
 }
 
 export function PanelVauceri({ vauceri }: { vauceri: VaucerNaKartici[] }) {
+  const { poenN } = usePoen();
   const t = useTranslations("sistem");
   const tc = useTranslations("common");
   const tf = useTranslations("firme");
@@ -452,7 +457,7 @@ export function PanelVauceri({ vauceri }: { vauceri: VaucerNaKartici[] }) {
           key={v.id}
           naslov={v.opis}
           opis={`${v.davalac} · ${v.mesto}`}
-          desno={<>{tc("poen_n", { n: v.poen })}<br /><span className="font-normal text-kolo-muted">{tf("vaucera_n", { n: v.preostalo })}</span></>}
+          desno={<><SaZnakom>{tc("poen_n", poenN(v.poen))}</SaZnakom><br /><span className="font-normal text-kolo-muted">{tf("vaucera_n", { n: v.preostalo })}</span></>}
         />
       )}
     />

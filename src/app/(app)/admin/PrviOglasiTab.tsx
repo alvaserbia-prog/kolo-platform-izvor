@@ -3,7 +3,7 @@
 /**
  * Prvi oglasi — odobravanje doprinosa iz Pravilnika čl. 38 za naloge BEZ POTVRDE.
  *
- * Oglas je već objavljen i vidi se na Pijaci; ovde se odlučuje samo o 1.000 POEN.
+ * Oglas je već objavljen i vidi se na Pijaci; ovde se odlučuje samo o 1.200 POEN.
  * Zato tab nudi „Odobri" i „Odbij", ali NE i uklanjanje oglasa — uklanjanje je
  * moderacija (Uslovi čl. 23, 29) i živi u tabu Pijaca. Dve različite odluke.
  *

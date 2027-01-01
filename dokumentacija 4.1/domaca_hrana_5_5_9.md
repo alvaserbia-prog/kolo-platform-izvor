@@ -42,7 +42,7 @@
 
 ### Član 5 — Doprinos za domaću hranu
 
-(1) Kada Fondacija odobri oglase, korisniku se beleži doprinos od 5.000 POEN-a. Doprinos pripada samo korisniku koji hranu proizvodi.
+(1) Kada Fondacija odobri oglase, korisniku se beleži doprinos od 6.000 POEN-a. Doprinos pripada samo korisniku koji hranu proizvodi.
 
 (2) Zabeležen doprinos evidentira se kada je korisnik u Kolu.
 

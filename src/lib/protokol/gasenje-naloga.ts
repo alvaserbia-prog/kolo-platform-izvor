@@ -356,7 +356,7 @@ export async function pseudonimizujIUgasiNalog(userId: string, opcije: OpcijePse
   });
 
   // Posledice izlaska — VAN transakcije, ne bacaju (pravilo 8): istupanje iz
-  // gazdinstva, oslobađanje vaučera, opoziv zaposlenih, brisanje upisa pokrovitelja
+  // gazdinstva, oslobađanje vaučera, opoziv radnika, brisanje upisa pokrovitelja
   // i fotografija dokaza operativnog doprinosa sa R2.
   await poslediceIzlaskaNaloga(userId, izlaz);
 

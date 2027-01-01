@@ -165,8 +165,10 @@ export const AKT_POLITIKA: Akt = {
   // 5.4.8 — čl. 6 i 7: mesto je podatak naloga (osnov: ugovor), ne dobrovoljan; čl. 37: briše se prestankom statusa.
   // 5.5.1 — čl. 22 st. 3: vaučeri u ponudi prikazuju se i na profilu onoga ko vodi upis (26.12.2026).
   // 5.5.5 — čl. 15 st. 4: „Nismo se upoznali lično“ na spisku razmena beleži izbor i vreme (31.12.2026).
-  verzija: "5.5.5",
-  fajl: "politika_5_5_5.md",
+  // 5.5.8 — čl. 29: radnik koji očitava vaučere; izjava o povezanosti sa davaocem ukinuta (31.12.2026).
+  // 5.6.2 — čl. 6 st. 1: uz nalog se vodi i izabrana jedinica prikaza POEN-a (01.01.2027).
+  verzija: "5.6.2",
+  fajl: "politika_5_6_2.md",
 };
 
 /**

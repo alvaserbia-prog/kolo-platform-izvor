@@ -5,6 +5,7 @@ import { prisma } from "@/lib/prisma";
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import { mojiUpisi } from "@/lib/protokol/upis-pokrovitelja";
+import { davaociZaposlenog } from "@/lib/protokol/pokroviteljstvo-dobrima";
 import { pripremeKorisnika } from "@/lib/protokol/priprema-pokroviteljstva";
 import LogotipPokrovitelja from "@/components/LogotipPokrovitelja";
 import ProveraVaucera from "@/components/pokroviteljstvo/ProveraVaucera";
@@ -38,17 +39,19 @@ export default async function PokroviteljstvoPage() {
   if (!session) redirect("/login");
   const t = await getTranslations("postaniPokrovitelj");
 
-  const [ja, upisi, pripreme, izvrsenjaZaPotvrdu] = await Promise.all([
+  const [ja, upisi, pripreme, izvrsenjaZaPotvrdu, davaoci] = await Promise.all([
     prisma.user.findUnique({ where: { id: session.user.id }, select: { verified: true } }),
     mojiUpisi(session.user.id),
     pripremeKorisnika(session.user.id),
     // Set 5.1.2 — izvršenja partnerstva koja potvrđuje lice koje je direktor ovlastio (donacije čl. 40 st. 1).
     izvrsenjaZaOvlascenog(session.user.id),
+    davaociZaposlenog(session.user.id),
   ]);
   const uKolu = !!ja?.verified;
   const zivi = upisi.filter((u) => !u.obrisanAt);
   const obrisani = upisi.filter((u) => u.obrisanAt);
-  // Dugme „Očitaj vaučer“ (425, Z14) vidi samo ko vodi odobren upis. Ovlašćenje proverava server.
+  // Dugme „Očitaj vaučer“ (425, Z14) na vrhu vidi ko vodi odobren upis; radnik ga ima
+  // uz svaku firmu za koju očitava (donacije čl. 32 st. 3). Ovlašćenje proverava server.
   const ocitava = zivi.some((u) => u.status === "ODOBREN");
 
   const STATUS: Record<string, string> = {
@@ -82,6 +85,23 @@ export default async function PokroviteljstvoPage() {
         </Link>
       ) : (
         <ZakljucanModul poruka={t("samo_u_kolu")} />
+      )}
+
+      {davaoci.length > 0 && (
+        <Kartica as="section" className="space-y-3">
+          <NaslovSekcije>{t("ocitavam_naslov")}</NaslovSekcije>
+          <ul className="space-y-4">
+            {davaoci.map((d) => (
+              <li key={d.upisId} className="space-y-2">
+                <p className="flex items-center gap-3 text-sm font-medium text-kolo-text">
+                  <LogotipPokrovitelja url={d.logoUrl} velicina={32} />
+                  {d.naziv}
+                </p>
+                <ProveraVaucera samoDugme />
+              </li>
+            ))}
+          </ul>
+        </Kartica>
       )}
 
       <section className="space-y-3">

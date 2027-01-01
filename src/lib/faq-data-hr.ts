@@ -24,11 +24,11 @@ Donacije još nisu počele, a kad počnu, bit će dobrovoljne i neće biti uvjet
       {
         id: 44,
         pitanje: `Koji je moj prvi korak i kako dolazim do POENA?`,
-        odgovor: `Prvi korak je prvi oglas: objavi ono što imaš ili znaš, i prije nego što uđeš u Kolo. Oglas mora imati naslov, opis, fotografiju, kategoriju i mjesto. Kad Fondacija odobri tvoj prvi oglas kojim nešto nudiš, upisuje ti se 1.000 POENA, jednom po računu.
+        odgovor: `Prvi korak je prvi oglas: objavi ono što imaš ili znaš, i prije nego što uđeš u Kolo. Oglas mora imati naslov, opis, fotografiju, kategoriju i mjesto. Kad Fondacija odobri tvoj prvi oglas kojim nešto nudiš, upisuje ti se 1.200 POENA, jednom po računu.
 
-Drugi korak je ulazak u Kolo. Tebi i onome tko te potvrdio ili uveo upisuje se po 1.000 POENA, čim ostvariš prvi doprinos, na primjer taj oglas.
+Drugi korak je ulazak u Kolo. Tebi i onome tko te potvrdio ili uveo upisuje se po 1.200 POENA, čim ostvariš prvi doprinos, na primjer taj oglas.
 
-Nakon toga POENE dobivaš kad nekome nešto daš ili napraviš, jer ti ih on prepiše, i kad nekoga uvedeš ili potvrdiš: po 1.000 POENA tebi i njemu, kad on ostvari prvi doprinos. Zadaci za zajednicu i programi podrške još nisu počeli.`,
+Nakon toga POENE dobivaš kad nekome nešto daš ili napraviš, jer ti ih on prepiše, i kad nekoga uvedeš ili potvrdiš: po 1.200 POENA tebi i njemu, kad on ostvari prvi doprinos. Zadaci za zajednicu i programi podrške još nisu počeli.`,
       },
       {
         id: 45,
@@ -96,7 +96,7 @@ Najbolje je da se nađete uživo. Tako je rizik manji, a nastaje i poznanstvo iz
 
 Što možeš i prije ulaska: objavljuješ oglase, koliko želiš, odgovaraš onima koji ti se jave, prepisuješ i primaš POENE, uzimaš vaučere i sam pišeš oglašivačima, do tri nova razgovora dnevno. Dok nisi u Kolu, tvoj oglas nosi oznaku da još nisi u lancu poznanstava.
 
-Što dobivaš ulaskom: kontakt telefon s oglasa, razgovor bez dnevnog ograničenja i pun pregled zapisa, s nadimcima. Tebi i onome tko te uveo upisuje se po 1.000 POENA, čim ostvariš prvi doprinos. Kad počnu, ulazak otvara i programe podrške, zadruge, nabave i ZRNO.
+Što dobivaš ulaskom: kontakt telefon s oglasa, razgovor bez dnevnog ograničenja i pun pregled zapisa, s nadimcima. Tebi i onome tko te uveo upisuje se po 1.200 POENA, čim ostvariš prvi doprinos. Kad počnu, ulazak otvara i programe podrške, zadruge, nabave i ZRNO.
 
 Gosta Kola kasnije potvrđuje član Kola koji ga osobno poznaje. Član Kola, za razliku od gosta, potvrđuje druge za članove.`,
       },
@@ -122,7 +122,7 @@ Gosta Kola kasnije potvrđuje član Kola koji ga osobno poznaje. Član Kola, za 
 
 Kome se poništi ulazak u Kolo, postaje kandidat Kola: račun ostaje, a u Kolo ga ponovno može uvesti ili potvrditi netko tko ga osobno poznaje. Kome se poništi samo potvrda, ostaje gost Kola.
 
-Tko potvrdi ili uvede nekoga tko nije stvarna osoba, gubi tih 1.000 POENA, i kad ih je već potrošio, pa mu zapis ide u minus. Lažna potvrda teža je povreda Uvjeta korištenja i u pravilu povlači isključenje.`,
+Tko potvrdi ili uvede nekoga tko nije stvarna osoba, gubi tih 1.200 POENA, i kad ih je već potrošio, pa mu zapis ide u minus. Lažna potvrda teža je povreda Uvjeta korištenja i u pravilu povlači isključenje.`,
       },
       {
         id: 8,
@@ -208,6 +208,11 @@ Sa svog profila možeš podnijeti prigovor Fondaciji, u roku od 30 dana od prepi
 Vrijednost u dinarima nema. Iznos u oglasu određuješ sam, a većina ljudi pođe od cijene koju to ionako ima. Fondacija računa u dinarima samo kad upisuje POENE za donaciju ili pokroviteljstvo, po pravilu jedan dinar, jedan POEN. Obrnuto ne vrijedi: POEN se ne pretvara u dinare, a Fondacija ga ne otkupljuje i ne jamči mu vrijednost.`,
       },
       {
+        id: 128,
+        pitanje: `Što su KM POENA i € POENA?`,
+        odgovor: `Isti POENI, prikazani u drugoj jedinici. 1 KM POEN je 60 POENA, a 1 € POEN je 120 POENA. U evidenciji su uvijek cijeli POENI, a jedinicu mijenjaš dodirom na svoje stanje.`,
+      },
+      {
         id: 2,
         pitanje: `Mogu li unovčiti POEN ili ga prodati za novac?`,
         odgovor: `Ne. POEN ne možeš zamijeniti za dinare, stranu valutu ni bilo koje drugo sredstvo plaćanja. Fondacija ga ne otkupljuje i ne mijenja.
@@ -241,7 +246,7 @@ ZRNO se ne prepisuje drugome, ne nasljeđuje se i nitko ti po njemu ništa ne is
         pitanje: `Je li ovo neka piramida ili kripto?`,
         odgovor: `Nije ni jedno ni drugo.
 
-Zašto nije piramida. Piramidalna shema radi tako da pridošlice plaćaju kako bi raniji zaradili. Ovdje se ulaz ne plaća, POEN se ne pretvara u dinare i ne postoji razina ispod tebe: ništa ne teče prema gore. Kad nekoga potvrdiš ili uvedeš u Kolo, upiše se po 1.000 POENA i tebi i njemu, jednokratno i jednako za oboje. Od svega što ta osoba kasnije radi ti nemaš ništa; provizije od tuđih doprinosa nema.
+Zašto nije piramida. Piramidalna shema radi tako da pridošlice plaćaju kako bi raniji zaradili. Ovdje se ulaz ne plaća, POEN se ne pretvara u dinare i ne postoji razina ispod tebe: ništa ne teče prema gore. Kad nekoga potvrdiš ili uvedeš u Kolo, upiše se po 1.200 POENA i tebi i njemu, jednokratno i jednako za oboje. Od svega što ta osoba kasnije radi ti nemaš ništa; provizije od tuđih doprinosa nema.
 
 Zašto nije kripto. Kriptovaluta postoji na blockchain mreži, ima tržišnu cijenu i kupuje se i prodaje na burzi. POEN je zapis u evidenciji koju vodi Fondacija, a ne token na burzi. Fondacija ga ne prodaje, a u dinare se ne pretvara.
 
@@ -329,7 +334,7 @@ Vaučeri i POENI za domaću hranu dvije su odvojene stvari: možeš napraviti je
       {
         id: 107,
         pitanje: `Koliko POENA dobivam za domaću hranu i kada?`,
-        odgovor: `5.000 POENA, jednom. Pripadaju ti kad Fondacija odobri oglase, a upisuju se kad si u Kolu. Do tada ih vidiš na ekranu POEN kao zabilježen doprinos.
+        odgovor: `6.000 POENA, jednom. Pripadaju ti kad Fondacija odobri oglase, a upisuju se kad si u Kolu. Do tada ih vidiš na ekranu POEN kao zabilježen doprinos.
 
 Ostaju tvoji i ako kasnije prestaneš nuditi hranu. Tko je POENE već dobio preko gospodarstva, ne dobiva ih ponovno.`,
       },

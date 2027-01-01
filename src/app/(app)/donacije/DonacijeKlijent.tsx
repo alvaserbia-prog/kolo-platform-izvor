@@ -15,6 +15,7 @@ import { intlTag } from "@/lib/format";
 import { useTranslations, useLocale } from "next-intl";
 import UplataDonacije from "./UplataDonacije";
 import PosaljiPotvrdu from "./PosaljiPotvrdu";
+import { SaZnakom, usePoen } from "@/components/Mera";
 
 interface Donacija {
   id: string;
@@ -68,6 +69,7 @@ export interface DonacijeData {
 
 export default function DonacijeKlijent({ pocetni }: { pocetni: DonacijeData | null }) {
   const locale = useLocale();
+  const { poen, poenN } = usePoen();
   const t = useTranslations("donacije");
   const tc = useTranslations("common");
   const [data, setData] = useState<DonacijeData | null>(pocetni);
@@ -110,8 +112,8 @@ export default function DonacijeKlijent({ pocetni }: { pocetni: DonacijeData | n
       }
       const pregled: { ponistava: number; stanjePosle: number } = await pr.json();
       const poruka =
-        t("anonimna_potvrda_ponistenje", { iznos: pregled.ponistava.toLocaleString(intlTag(locale)) }) +
-        (pregled.stanjePosle < 0 ? " " + t("anonimna_potvrda_minus", { stanje: pregled.stanjePosle.toLocaleString(intlTag(locale)) }) : "");
+        t("anonimna_potvrda_ponistenje", { iznos: poen(pregled.ponistava) }) +
+        (pregled.stanjePosle < 0 ? " " + t("anonimna_potvrda_minus", { stanje: poen(pregled.stanjePosle) }) : "");
       if (!(await potvrdi({ poruka, opasno: true }))) return;
       const r = await fetch(`/api/donacije/${id}/povuci-ime`, { method: "POST" });
       if (!r.ok) {
@@ -272,7 +274,7 @@ export default function DonacijeKlijent({ pocetni }: { pocetni: DonacijeData | n
                   )}
                   {(d.status === "CONFIRMED" || d.status === "NA_PROVERI") && d.poenEmitted > 0 && !d.prevedenaUAnonimnu && (
                     <p className="text-xs text-kolo-green-700 mt-1">
-                      +{tc("poen_n", { n: d.poenEmitted })}
+                      +<SaZnakom>{tc("poen_n", poenN(d.poenEmitted))}</SaZnakom>
                     </p>
                   )}
                   {/* Ugovor o donaciji (donacije čl. 14) — samo za zapise koji ga imaju;

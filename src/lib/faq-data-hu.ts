@@ -35,11 +35,11 @@ Az adományok még nem indultak el, és amikor elindulnak, önkéntesek lesznek,
       {
         id: 44,
         pitanje: `Mi az első lépésem, és hogyan jutok POEN-hez?`,
-        odgovor: `Az első lépés az első hirdetés: tedd közzé, amid van, vagy amihez értesz, még mielőtt belépsz a Kolóba. A hirdetésnek legyen címe, leírása, fényképe, kategóriája és települése. Amikor az Alapítvány jóváhagyja az első hirdetésedet, amelyben kínálsz valamit, 1000 POEN-t jegyeznek be neked, fiókonként egyszer.
+        odgovor: `Az első lépés az első hirdetés: tedd közzé, amid van, vagy amihez értesz, még mielőtt belépsz a Kolóba. A hirdetésnek legyen címe, leírása, fényképe, kategóriája és települése. Amikor az Alapítvány jóváhagyja az első hirdetésedet, amelyben kínálsz valamit, 1200 POEN-t jegyeznek be neked, fiókonként egyszer.
 
-A második lépés a belépés a Kolóba. Neked és annak, aki megerősített vagy bevezetett, fejenként 1000 POEN-t jegyeznek be, amint megteszed az első hozzájárulásodat, például azt a hirdetést.
+A második lépés a belépés a Kolóba. Neked és annak, aki megerősített vagy bevezetett, fejenként 1200 POEN-t jegyeznek be, amint megteszed az első hozzájárulásodat, például azt a hirdetést.
 
-Ezután akkor kapsz POEN-t, amikor adsz vagy megteszel valamit valakinek, mert ő átírja neked, és amikor valakit bevezetsz vagy megerősítesz: fejenként 1000 POEN neked és neki, amikor ő megteszi az első hozzájárulását. A közösségi feladatok és a támogatási programok még nem indultak el.`,
+Ezután akkor kapsz POEN-t, amikor adsz vagy megteszel valamit valakinek, mert ő átírja neked, és amikor valakit bevezetsz vagy megerősítesz: fejenként 1200 POEN neked és neki, amikor ő megteszi az első hozzájárulását. A közösségi feladatok és a támogatási programok még nem indultak el.`,
       },
       {
         id: 45,
@@ -107,7 +107,7 @@ A legjobb, ha személyesen találkoztok. Így kisebb a kockázat, és ismeretsé
 
 Mit tehetsz már a belépés előtt: hirdetéseket adsz fel, amennyit akarsz, válaszolsz azoknak, akik megkeresnek, POEN-t írsz át és kapsz, utalványokat veszel fel, és magad is írhatsz a hirdetőknek, naponta legfeljebb három új beszélgetést kezdve. Amíg nem vagy a Kolóban, a hirdetéseden jelölés mutatja, hogy még nem vagy az ismeretségi láncban.
 
-Mit nyersz a belépéssel: a hirdetésben szereplő telefonszámot, napi korlát nélküli beszélgetést és a bejegyzések teljes áttekintését, becenevekkel. Neked és annak, aki bevezetett, fejenként 1000 POEN-t jegyeznek be, amint megteszed az első hozzájárulásodat. Amikor elindulnak, a belépés a támogatási programokat, a szövetkezeteket, a beszerzéseket és a ZRNO-t is megnyitja.
+Mit nyersz a belépéssel: a hirdetésben szereplő telefonszámot, napi korlát nélküli beszélgetést és a bejegyzések teljes áttekintését, becenevekkel. Neked és annak, aki bevezetett, fejenként 1200 POEN-t jegyeznek be, amint megteszed az első hozzájárulásodat. Amikor elindulnak, a belépés a támogatási programokat, a szövetkezeteket, a beszerzéseket és a ZRNO-t is megnyitja.
 
 A Kolo-vendéget később egy Kolo-tag erősíti meg, aki személyesen ismeri. A Kolo-tag a vendéggel ellentétben másokat is megerősíthet tagnak.`,
       },
@@ -133,7 +133,7 @@ A Kolo-vendéget később egy Kolo-tag erősíti meg, aki személyesen ismeri. A
 
 Akinek a Kolóba való belépését érvénytelenítik, Kolo-jelölt lesz: a fiókja megmarad, és a Kolóba újra bevezetheti vagy megerősítheti valaki, aki személyesen ismeri. Akinek csak a megerősítését érvénytelenítik, Kolo-vendég marad.
 
-Aki olyasvalakit erősít meg vagy vezet be, aki nem valódi személy, elveszíti azt az 1000 POEN-t, akkor is, ha már elköltötte, és így a bejegyzése mínuszba kerül. A hamis megerősítés a Felhasználási feltételek súlyosabb megsértése, és rendszerint kizárással jár.`,
+Aki olyasvalakit erősít meg vagy vezet be, aki nem valódi személy, elveszíti azt az 1200 POEN-t, akkor is, ha már elköltötte, és így a bejegyzése mínuszba kerül. A hamis megerősítés a Felhasználási feltételek súlyosabb megsértése, és rendszerint kizárással jár.`,
       },
       {
         id: 8,
@@ -219,6 +219,11 @@ A profilodról kifogást nyújthatsz be az Alapítványhoz, az átírástól sz�
 Dinárban nincs értéke. A hirdetésben szereplő összeget te magad határozod meg, és a legtöbben abból az árból indulnak ki, amennyibe az adott dolog egyébként is kerül. Az Alapítvány csak akkor számol dinárban, amikor adományért vagy pártfogásért jegyez be POEN-t, egy dinár, egy POEN szabály szerint. Fordítva ez nem érvényes: a POEN nem váltható dinárra, az Alapítvány nem vásárolja vissza, és nem garantálja az értékét.`,
       },
       {
+        id: 128,
+        pitanje: `Mi a KM POEN és az € POEN?`,
+        odgovor: `Ugyanazok a POEN-ek, más egységben megjelenítve. 1 KM POEN 60 POEN, 1 € POEN pedig 120 POEN. A nyilvántartásban mindig egész POEN áll, az egységet pedig az egyenlegedre koppintva változtatod meg.`,
+      },
+      {
         id: 2,
         pitanje: `Pénzzé tehetem a POEN-t, vagy eladhatom pénzért?`,
         odgovor: `Nem. A POEN nem cserélhető dinárra, külföldi valutára vagy bármilyen más fizetőeszközre. Az Alapítvány nem vásárolja vissza és nem váltja át.
@@ -252,7 +257,7 @@ A ZRNO nem írható át másnak, nem örökölhető, és senki sem fizet ki utá
         pitanje: `Ez valami piramisjáték vagy kripto?`,
         odgovor: `Egyik sem.
 
-Miért nem piramisjáték. A piramisjáték úgy működik, hogy az újonnan érkezők fizetnek, hogy a korábbiak nyerjenek. Itt a belépés nem kerül pénzbe, a POEN nem váltható dinárra, és nincs alattad szint: semmi sem áramlik felfelé. Amikor valakit megerősítesz vagy bevezetsz a Kolóba, fejenként 1000 POEN-t jegyeznek be neked és neki, egyszeri alkalommal, mindkettőtöknek ugyanannyit. Abból, amit az illető később tesz, neked semmi sem jár; mások hozzájárulása után nincs jutalék.
+Miért nem piramisjáték. A piramisjáték úgy működik, hogy az újonnan érkezők fizetnek, hogy a korábbiak nyerjenek. Itt a belépés nem kerül pénzbe, a POEN nem váltható dinárra, és nincs alattad szint: semmi sem áramlik felfelé. Amikor valakit megerősítesz vagy bevezetsz a Kolóba, fejenként 1200 POEN-t jegyeznek be neked és neki, egyszeri alkalommal, mindkettőtöknek ugyanannyit. Abból, amit az illető később tesz, neked semmi sem jár; mások hozzájárulása után nincs jutalék.
 
 Miért nem kripto. A kriptovaluta blokklánc-hálózaton létezik, piaci ára van, és tőzsdén adják-veszik. A POEN az Alapítvány által vezetett nyilvántartás bejegyzése, nem tőzsdei token. Az Alapítvány nem adja el, és nem váltható dinárra.
 
@@ -340,7 +345,7 @@ Az utalványok és a házi élelmiszerért járó POEN két külön dolog: megte
       {
         id: 107,
         pitanje: `Hány POEN-t kapok házi élelmiszerért, és mikor?`,
-        odgovor: `5000 POEN-t, egyszer. Akkor illet meg, amikor az Alapítvány jóváhagyja a hirdetéseket, és akkor jegyzik be, amikor a Kolóban vagy. Addig a POEN képernyőn feljegyzett hozzájárulásként látod.
+        odgovor: `6000 POEN-t, egyszer. Akkor illet meg, amikor az Alapítvány jóváhagyja a hirdetéseket, és akkor jegyzik be, amikor a Kolóban vagy. Addig a POEN képernyőn feljegyzett hozzájárulásként látod.
 
 Akkor is a tiéd marad, ha később már nem kínálsz élelmiszert. Aki gazdaságon keresztül már kapott POEN-t, nem kapja meg újra.`,
       },

@@ -18,6 +18,7 @@ import {
 import { useRouter } from "next/navigation";
 import { useTranslations, useLocale } from "next-intl";
 import DatumRodjenja from "@/components/DatumRodjenja";
+import { SaZnakom, usePoen } from "@/components/Mera";
 
 type EnrollmentStatus = "PENDING" | "ACTIVE" | "INACTIVE" | "REJECTED";
 
@@ -70,6 +71,7 @@ function useStatusBadge(): Record<EnrollmentStatus, { label: string; cls: string
 
 export default function ProgramiKlijent({ programi, pedAktivan, brojAktivnih, isVerified, imaPristupProgramima, brojVerifikatora, emisioniKontekst }: Props) {
   const locale = useLocale();
+  const { poen } = usePoen();
   const t = useTranslations("programi");
   const tc = useTranslations("common");
   const router = useRouter();
@@ -120,7 +122,7 @@ export default function ProgramiKlijent({ programi, pedAktivan, brojAktivnih, is
         radnja={
           totalOcekivano > 0 ? (
             <div className="bg-kolo-green-100 rounded-kontrola px-4 py-2 text-center">
-              <p className="text-sm font-bold text-kolo-green-700">{totalOcekivano.toLocaleString(intlTag(locale))}</p>
+              <p className="text-sm font-bold text-kolo-green-700"><SaZnakom>{poen(totalOcekivano)}</SaZnakom></p>
               <p className="text-xs text-kolo-green-700">{tc("poen_dan")}</p>
             </div>
           ) : undefined
@@ -176,6 +178,7 @@ const ProgramKartica = memo(function ProgramKartica({
   brojVerifikatora: number;
 }) {
   const locale = useLocale();
+  const { poen } = usePoen();
   const t = useTranslations("programi");
   const tc = useTranslations("common");
   const statusBadge = useStatusBadge();
@@ -207,7 +210,7 @@ const ProgramKartica = memo(function ProgramKartica({
           </div>
           {enStatus === "ACTIVE" && p.enrollment!.ocekivaniDnevni > 0 && (
             <p className="text-sm text-kolo-green-700 font-medium mt-1">
-              {p.enrollment!.ocekivaniDnevni.toLocaleString(intlTag(locale))} {tc("poen_dan")}
+              <SaZnakom>{poen(p.enrollment!.ocekivaniDnevni)}</SaZnakom> {tc("poen_dan")}
             </p>
           )}
           {/* Lično razlaganje po programu (R-03, mera M-1). Opis transakcije više
@@ -217,11 +220,11 @@ const ProgramKartica = memo(function ProgramKartica({
           {p.enrollment && p.enrollment.isplacenoPoen > 0 && (
             <p className="text-xs text-kolo-muted mt-0.5">
               {t("isplaceno_ukupno", {
-                iznos: p.enrollment.isplacenoPoen.toLocaleString(intlTag(locale)),
+                iznos: poen(p.enrollment.isplacenoPoen),
               })}
             </p>
           )}
-          <p className="text-xs text-kolo-muted mt-0.5">{opisPrograma(p.type, t)}</p>
+          <p className="text-xs text-kolo-muted mt-0.5">{opisPrograma(p.type, t, poen)}</p>
         </div>
 
         {/* Akcija dugme */}
@@ -288,6 +291,7 @@ function PrijavnaForma({ type, loading, brojVerifikatora, onSubmit, onCancel }: 
   onSubmit: (meta?: Record<string, unknown>) => void;
   onCancel: () => void;
 }) {
+  const { poen } = usePoen();
   const t = useTranslations("programi");
   const tc = useTranslations("common");
   const [datumRodjenja, setDatumRodjenja] = useState("");
@@ -444,7 +448,7 @@ function PrijavnaForma({ type, loading, brojVerifikatora, onSubmit, onCancel }: 
           <Dugme varijanta="tiho" velicina="sm" onClick={() => setDeca((prev) => [...prev, { datumRodjenja: "" }])}>
             {t("dodaj_dete")}
           </Dugme>
-          <p className="text-xs text-kolo-muted">{t("majkama_napomena", { osnovica: MAJKE_OSNOVICA.toLocaleString("sr-RS"), umanjenje: MAJKE_UMANJENJE_PO_GODINI })}</p>
+          <p className="text-xs text-kolo-muted">{t("majkama_napomena", { osnovica: poen(MAJKE_OSNOVICA), umanjenje: poen(MAJKE_UMANJENJE_PO_GODINI) })}</p>
         </div>
       )}
 
@@ -480,8 +484,7 @@ function PrijavnaForma({ type, loading, brojVerifikatora, onSubmit, onCancel }: 
 const PRIMER_UZRAST_DETETA = 5;
 const PRIMER_GODINA_STARIJI = 70;
 
-function opisPrograma(type: string, t: (key: string, v?: Record<string, string | number>) => string): string {
-  const fmt = (n: number) => n.toLocaleString("sr-RS");
+function opisPrograma(type: string, t: (key: string, v?: Record<string, string | number>) => string, fmt: (n: number) => string): string {
   const mapa: Record<string, string> = {
     // Iznosi se čitaju iz pravila (pravilo 10), ne prepisuju u tekst. Umesto
     // formule stoji primer (odluka vlasnika 02.11.2026), izračunat istim pravilima

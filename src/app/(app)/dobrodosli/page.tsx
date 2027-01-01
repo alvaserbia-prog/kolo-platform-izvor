@@ -21,6 +21,7 @@ import PokaziKodDugme from "@/components/verifikacija/PokaziKodDugme";
 import PozivnicaOdgovor from "@/components/pozivnica/PozivnicaOdgovor";
 import { veziIzKolacica } from "@/lib/pozivnica-klijent";
 import type { StanjePozvanog } from "@/lib/pozivnica-pravila";
+import { usePoen } from "@/components/Mera";
 
 /** Akciona veza ekrana: dugme + (opciono) crtež koji pokazuje gde ta stranica
  *  stoji u navigaciji (vidi GdeSeNalazi). Ekran može imati više akcija.
@@ -144,10 +145,11 @@ export default function DobrodosliPage() {
   }
 
   const prvi = korak === 0;
+  const { poen } = usePoen();
   const poslednji = korak === EKRANI.length - 1;
   // Iznosi se čitaju iz pravila (pravilo 10), ne upisuju u tekst.
   const iznosi = {
-    oglas: IZNOS_PRVOG_OGLASA.toLocaleString("sr-RS"),
+    oglas: poen(IZNOS_PRVOG_OGLASA),
   };
 
   // Na kom ekranu vodiča ljudi izlaze (procena 29.11.2026: to se nije znalo).

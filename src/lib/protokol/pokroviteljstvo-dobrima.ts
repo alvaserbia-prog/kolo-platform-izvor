@@ -35,6 +35,7 @@ import { obavesti } from "@/lib/notifikacije";
 import { logAdminAkcija } from "@/lib/audit";
 import { posaljiAdminAlert } from "@/lib/adminAlert";
 import { proveriZbir, snimiZbir } from "./zbir-zapisa";
+import { gdePseudonim } from "@/lib/pseudonim";
 import { bazniUrl, emailLayout, esc, posaljiEmailRaw } from "@/lib/email";
 import { prevedi } from "@/lib/prevod-servera";
 import {
@@ -48,6 +49,7 @@ import {
   vaziDoOd,
   smeNoviUgovor,
   smeUzetiVaucer,
+  smeBitiZaposleni,
   kljucDavaoca,
   stanjeZaDavaoca,
   normalizujKod,
@@ -674,7 +676,7 @@ async function posaljiPrimerakUgovora(p: {
  *  1. zapis korisnika se zaključava (`FOR UPDATE`), pa dva istovremena uzimanja
  *     istog korisnika ne mogu oba da prođu proveru „najviše dva" ni proveru POEN-a;
  *  2. uslovi se proveravaju nad zaključanim stanjem (`smeUzetiVaucer`): korisnik
- *     iz čl. 4 nabavki, nije podnosilac, izjava data, najviše dva
+ *     iz čl. 4 nabavki, ne vodi upis i nije njegov radnik, najviše dva
  *     neiskorišćena vaučera i najviše jedan iz istog ugovora, dovoljno raspoloživih POEN-a (stanje − rezervacije
  *     nabavke) — zapis ne ide u minus;
  *  3. slobodan vaučer se uzima uz `FOR UPDATE SKIP LOCKED` i uslovnim upisom
@@ -683,16 +685,10 @@ async function posaljiPrimerakUgovora(p: {
  *     `PONISTENJE_VAUCER`, u korist Protokola, sa opisom dobra odnosno usluge i
  *     nazivom davaoca — zapis se prikazuje uz pseudonim kao svaki drugi (čl. 33 st. 2);
  *     🔴 pristanak se za to ne traži (set 5.3.1, odluka vlasnika 07.12.2026);
- *  5. uz vaučer se snima trenutak izjave. `pristanakPrikazAt`/`pristanakPrikazTekst`/
- *     `pristanakPovucenAt` nose samo zatečeni redovi i ne upisuju se više.
+ *  5. `izjavaNepovezanAt`, `pristanakPrikazAt`, `pristanakPrikazTekst` i `pristanakPovucenAt`
+ *     nose samo zatečeni redovi i ne upisuju se više (izjava ukinuta 31.12.2026).
  */
-export async function uzmiVaucer(
-  userId: string,
-  ugovorId: string,
-  unos: { izjavaNepovezan: boolean },
-) {
-  if (!unos.izjavaNepovezan) throw new VaucerGreska("Potrebna je izjava da nisi povezano lice sa davaocem.", 403);
-
+export async function uzmiVaucer(userId: string, ugovorId: string) {
   const sada = new Date();
   const ishod = await prisma.$transaction(async (tx) => {
     const korisnik = await tx.user.findUnique({
@@ -709,7 +705,7 @@ export async function uzmiVaucer(
     const u = await tx.ugovorDobra.findUnique({
       where: { id: ugovorId },
       select: {
-        status: true, podnosilacId: true, opis: true, naziv: true, vaziDo: true, vrednostRsd: true,
+        status: true, podnosilacId: true, upisId: true, opis: true, naziv: true, vaziDo: true, vrednostRsd: true,
         brojVaucera: true, poenaPoVauceru: true,
         upis: { select: { vlasnikUserId: true, obrisanAt: true, naziv: true } },
       },
@@ -719,7 +715,7 @@ export async function uzmiVaucer(
       throw new VaucerGreska("Vaučeri ovog ugovora nisu dostupni.", 404);
     const poenaPoV = u.poenaPoVauceru ?? poenaPoVauceru(Number(u.vrednostRsd), u.brojVaucera);
 
-    const [w, nab, aktivnihDobra, aktivnihLanca, aktivnihIzUgovora] = await Promise.all([
+    const [w, nab, aktivnihDobra, aktivnihLanca, aktivnihIzUgovora, ovlascenja] = await Promise.all([
       tx.wallet.findUniqueOrThrow({ where: { id: walletId }, select: { balance: true } }),
       rezervisanoZaNabavku(userId, tx),
       tx.vaucer.count({ where: { imalacId: userId, status: "DODELJEN" } }),
@@ -728,13 +724,17 @@ export async function uzmiVaucer(
       tx.lanacVaucer.count({ where: { imalacId: userId, status: "DODELJEN" } }),
       // Nabavke čl. 30 st. 3 (set 5.1.0): najviše jedan neiskorišćen iz istog ugovora.
       tx.vaucer.count({ where: { imalacId: userId, ugovorId, status: "DODELJEN" } }),
+      // Radnik koji očitava vaučere ovog upisa (donacije čl. 36).
+      u.upisId
+        ? tx.davalacZaposleni.count({ where: { upisId: u.upisId, zaposleniUserId: userId, opozvanAt: null } })
+        : 0,
     ]);
     const provera = smeUzetiVaucer({
       ...korisnik,
       userId,
       // Ni korisnik koji vodi upis ne uzima vaučere svog pokrovitelja (čl. 36).
       podnosilacId: u.upis?.vlasnikUserId === userId ? userId : u.podnosilacId,
-      izjavaNepovezan: unos.izjavaNepovezan,
+      jeRadnik: ovlascenja > 0,
       aktivnihVaucera: aktivnihDobra + aktivnihLanca,
       aktivnihIzUgovora,
       // Ograničen iznos se ne koristi (donacije čl. 6 st. 7, set 5.0.9).
@@ -756,7 +756,6 @@ export async function uzmiVaucer(
       where: { id: vaucerId, status: "SLOBODAN", imalacId: null },
       data: {
         status: "DODELJEN", imalacId: userId, dodeljenAt: sada, ponisteno: poenaPoV,
-        izjavaNepovezanAt: sada,
       },
     });
     if (r.count !== 1) throw new VaucerGreska("Vaučer je u međuvremenu uzet. Pokušaj ponovo.", 409);
@@ -821,7 +820,7 @@ export async function proveriKodZaDavaoca(korisnikId: string, kodUnos: string): 
       })
     : null;
   // Kod tuđeg davaoca ponaša se kao nepoznat.
-  if (!v || !smePotvrditiVaucer(korisnikId, v.ugovor))
+  if (!v || !(await smePotvrditiVaucer(korisnikId, v.ugovor)))
     return { stanje: "NEPOZNAT", opis: null, vaziDo: null, pseudonim: null };
   return {
     stanje: stanjeZaDavaoca({ status: v.status, vaziDo: v.ugovor.vaziDo, sada: new Date() }),
@@ -832,7 +831,7 @@ export async function proveriKodZaDavaoca(korisnikId: string, kodUnos: string): 
 }
 
 /**
- * Davalac — korisnik koji vodi upis (odnosno podnosilac ugovora) ili zaposleni koga je
+ * Davalac — korisnik koji vodi upis (odnosno podnosilac ugovora) ili radnik koga je
  * odredio za taj upis — potvrđuje predaju dobra odnosno pružanje usluge (nabavke čl.
  * 34 st. 1–2). Ko je potvrdio, beleži se u `Vaucer.potvrdioId`.
  *
@@ -849,7 +848,7 @@ export async function potvrdiRealizaciju(korisnikId: string, kodUnos: string) {
       ugovor: { select: { ...UGOVOR_ZA_OVLASCENJE, id: true, opis: true, naziv: true, vaziDo: true } },
     },
   });
-  if (!v || !smePotvrditiVaucer(korisnikId, v.ugovor))
+  if (!v || !(await smePotvrditiVaucer(korisnikId, v.ugovor)))
     throw new VaucerGreska("Nepoznat kod.", 404);
   const stanje = stanjeZaDavaoca({ status: v.status, vaziDo: v.ugovor.vaziDo, sada: new Date() });
   if (stanje !== "VAZI" || !v.imalacId) throw new VaucerGreska("Vaučer se ne može realizovati.", 409);
@@ -883,7 +882,7 @@ export async function potvrdiRealizaciju(korisnikId: string, kodUnos: string) {
 /**
  * Iskorišćeni vaučeri ugovora jednog upisa, za stranicu pokrovitelja (nabavke čl.
  * 34 st. 2: iskorišćen vaučer se beleži kod davaoca uz pseudonim imaoca). Samo
- * korisniku koji vodi upis — zaposleni ugovore ne vidi. 🔴 Samo pseudonimi imaoca i
+ * korisniku koji vodi upis — radnik ugovore ne vidi. 🔴 Samo pseudonimi imaoca i
  * potvrdioca, nikad id ni ime.
  */
 export async function iskorisceniVauceriUpisa(upisId: string) {
@@ -910,16 +909,197 @@ export async function iskorisceniVauceriUpisa(upisId: string) {
   }));
 }
 
+// ─── Radnik koji očitava vaučere (donacije čl. 32 st. 3, nabavke čl. 34 st. 1) ───
+
 /**
- * 🔴 Vaučer proverava i potvrđuje SAMO korisnik koji vodi upis davaoca (donacije čl. 32,
- * nabavke čl. 34 st. 1; odluka vlasnika 24.12.2026, br. 14: potvrđivanje u ime firme je
- * ukinuto). Zatečen ugovor bez upisa potvrđuje podnosilac prijave.
+ * Ovlašćenje kojim se vaučer sme očitati: nije opozvano, upis nije obrisan, a nalog radnika je
+ * aktivan i u Kolu U TRENUTKU provere — ko u međuvremenu izgubi status ne potvrđuje.
  */
-export function smePotvrditiVaucer(
+const vazeceOvlascenje = (userId: string) =>
+  ({
+    zaposleniUserId: userId,
+    opozvanAt: null,
+    upis: { obrisanAt: null },
+    zaposleni: { verified: true, status: "ACTIVE", deaktiviranAt: null },
+  }) satisfies Prisma.DavalacZaposleniWhereInput;
+
+/**
+ * 🔴 Vaučer proverava i potvrđuje korisnik koji vodi upis davaoca ili radnik koga je on odredio
+ * za TAJ upis, i niko drugi (donacije čl. 32 st. 3, nabavke čl. 34 st. 1; odluka vlasnika
+ * 31.12.2026). Zatečen ugovor bez upisa potvrđuje samo podnosilac prijave.
+ */
+export async function smePotvrditiVaucer(
   korisnikId: string,
-  ugovor: { podnosilacId: string; upis?: { vlasnikUserId: string } | null },
-): boolean {
-  return !!korisnikId && korisnikId === (ugovor.upis?.vlasnikUserId ?? ugovor.podnosilacId);
+  ugovor: { podnosilacId: string; upisId?: string | null; upis?: { vlasnikUserId: string } | null },
+): Promise<boolean> {
+  if (!korisnikId) return false;
+  if (korisnikId === (ugovor.upis?.vlasnikUserId ?? ugovor.podnosilacId)) return true;
+  if (!ugovor.upisId) return false;
+  return (await prisma.davalacZaposleni.count({ where: { ...vazeceOvlascenje(korisnikId), upisId: ugovor.upisId } })) > 0;
+}
+
+/** Živ upis koji vodi korisnik — inače 403/409. */
+async function upisKojiVodi(userId: string, upisId: string) {
+  const u = upisId
+    ? await prisma.upisPokrovitelja.findUnique({
+        where: { id: upisId },
+        select: { id: true, vlasnikUserId: true, obrisanAt: true, naziv: true },
+      })
+    : null;
+  if (!u || u.vlasnikUserId !== userId) throw new VaucerGreska("Radnike dodaje korisnik koji vodi upis.", 403);
+  if (u.obrisanAt) throw new VaucerGreska("Upis je obrisan.", 409);
+  return u;
+}
+
+/** Radnik nije u Kolu: ekran traži njegov kod, pa ga korisnik koji vodi upis potvrđuje. */
+export type RadnikNijeUKolu = { nijeUKolu: true; pseudonim: string; potvrdaUProzoru: number };
+export type RadnikDodat = { nijeUKolu: false; pseudonim: string; upozorenjeDnevno: number | null };
+
+/**
+ * Korisnik koji vodi upis dodaje radnika po nadimku. 🔴 Radnik mora biti u Kolu. Ako nije, a uz
+ * nadimak je stigao njegov kod, prvo ide OBIČNA potvrda kroz `izvrsiVerifikaciju` (vrsta po
+ * statusu, dnevni tempo, nadzor, POEN po dokazu stvarnosti čl. 19), pa tek onda dodavanje.
+ *
+ * 🔴 To su dve radnje jedna za drugom, nikad jedna u transakciji druge: potvrda upisuje POEN
+ * (pravilo 8). Ako potvrda ne prođe, baca njenu grešku i radnik se ne dodaje. Kod mora da pripada
+ * baš tom radniku (`korisnikId`), inače bi se potvrdio neko drugi.
+ */
+export async function odrediZaposlenog(
+  davalacUserId: string,
+  upisId: string,
+  unos: { pseudonim: string; kod?: string; potvrdaPoznavanja?: boolean },
+): Promise<RadnikNijeUKolu | RadnikDodat> {
+  const pseudonim = unos.pseudonim.trim();
+  if (!pseudonim) throw new VaucerGreska("Upiši nadimak radnika.");
+  const upis = await upisKojiVodi(davalacUserId, upisId);
+
+  const nalog = await prisma.user.findFirst({
+    where: gdePseudonim(pseudonim),
+    select: { id: true, pseudonim: true, status: true, deaktiviranAt: true, verified: true },
+  });
+  if (!nalog) throw new VaucerGreska("Korisnik sa tim nadimkom nije pronađen.", 404);
+  const provera = smeBitiZaposleni(nalog, davalacUserId);
+  if (!provera.ok) throw new VaucerGreska(provera.razlog);
+  const postoji = await prisma.davalacZaposleni.count({
+    where: { upisId: upis.id, zaposleniUserId: nalog.id, opozvanAt: null },
+  });
+  if (postoji > 0) throw new VaucerGreska("Radnik je već dodat.", 409);
+
+  let upozorenjeDnevno: number | null = null;
+  if (!nalog.verified) {
+    const { izvrsiVerifikaciju, obavestiVerifikovanog, vremenaPotvrdaUProzoru } = await import("./verifikacija-service");
+    if (!unos.kod?.trim())
+      return {
+        nijeUKolu: true,
+        pseudonim: nalog.pseudonim,
+        potvrdaUProzoru: (await vremenaPotvrdaUProzoru(davalacUserId)).length,
+      };
+    const potvrda = await izvrsiVerifikaciju({
+      verifikatorId: davalacUserId,
+      tokenIliBroj: unos.kod,
+      potvrdaPoznavanja: unos.potvrdaPoznavanja === true,
+      nacin: "LICNO",
+      korisnikId: nalog.id,
+    });
+    obavestiVerifikovanog(potvrda);
+    upozorenjeDnevno = potvrda.upozorenjeDnevno;
+  }
+
+  try {
+    await prisma.davalacZaposleni.create({
+      data: { upisId: upis.id, davalacUserId, zaposleniUserId: nalog.id },
+    });
+  } catch (e) {
+    // Delimičan jedinstveni indeks (aktivan par po upisu): istovremen dvostruki zahtev.
+    if (e instanceof PrismaVrednosti.PrismaClientKnownRequestError && e.code === "P2002")
+      throw new VaucerGreska("Radnik je već dodat.", 409);
+    throw e;
+  }
+  await obavestiRadnika(nalog.id, upis.naziv, true);
+  return { nijeUKolu: false, pseudonim: nalog.pseudonim, upozorenjeDnevno };
+}
+
+/** Obaveštenje radniku da je dodat, odnosno uklonjen. Ne baca. */
+export async function obavestiRadnika(radnikId: string, naziv: string, dodat: boolean) {
+  try {
+    await obavesti(radnikId, {
+      tip: "vaucer",
+      kljuc: dodat ? "notifikacije.vaucer_zaposleni_dodat" : "notifikacije.vaucer_zaposleni_opozvan",
+      // Ime parametra je `davalac` i u ranijim obaveštenjima u bazi.
+      parametri: { davalac: naziv },
+      naslov: "Očitavanje vaučera",
+      tekst: dodat ? `Možeš da očitavaš vaučere za „${naziv}“.` : `Više ne očitavaš vaučere za „${naziv}“.`,
+      link: "/postani-pokrovitelj",
+    });
+  } catch (e) {
+    console.error("[vaucer] obaveštenje radniku nije poslato", radnikId, e);
+  }
+}
+
+/** Korisnik koji vodi upis uklanja radnika, u svakom trenutku. Red ostaje kao istorija. */
+export async function opozoviZaposlenog(davalacUserId: string, id: string) {
+  const red = await prisma.davalacZaposleni.findFirst({
+    where: { id, opozvanAt: null, upis: { vlasnikUserId: davalacUserId } },
+    select: { id: true, zaposleniUserId: true, upis: { select: { naziv: true } } },
+  });
+  if (!red?.upis) throw new VaucerGreska("Radnik nije pronađen.", 404);
+  const r = await prisma.davalacZaposleni.updateMany({
+    where: { id: red.id, opozvanAt: null },
+    data: { opozvanAt: new Date(), opozvanRazlog: "DAVALAC" },
+  });
+  if (r.count === 1) await obavestiRadnika(red.zaposleniUserId, red.upis.naziv, false);
+}
+
+/** Radnici upisa, uz broj vaučera koje je svaki očitao. Samo korisniku koji vodi upis. */
+export async function spisakZaposlenih(davalacUserId: string, upisId: string) {
+  const upis = await upisKojiVodi(davalacUserId, upisId);
+  const redovi = await prisma.davalacZaposleni.findMany({
+    where: { upisId: upis.id, opozvanAt: null },
+    orderBy: { dodatAt: "asc" },
+    select: { id: true, dodatAt: true, zaposleniUserId: true, zaposleni: { select: { pseudonim: true } } },
+  });
+  const potvrde = redovi.length
+    ? await prisma.vaucer.groupBy({
+        by: ["potvrdioId"],
+        where: { potvrdioId: { in: redovi.map((r) => r.zaposleniUserId) }, ugovor: { upisId: upis.id } },
+        _count: { _all: true },
+      })
+    : [];
+  return redovi.map((r) => ({
+    id: r.id,
+    pseudonim: r.zaposleni.pseudonim,
+    dodatAt: r.dodatAt.toISOString(),
+    potvrdjeno: potvrde.find((p) => p.potvrdioId === r.zaposleniUserId)?._count._all ?? 0,
+  }));
+}
+
+/** Firme za koje korisnik očitava vaučere — samo naziv i logotip, ništa o ugovorima. */
+export async function davaociZaposlenog(userId: string) {
+  const redovi = await prisma.davalacZaposleni.findMany({
+    where: vazeceOvlascenje(userId),
+    orderBy: { dodatAt: "asc" },
+    select: { upis: { select: { id: true, naziv: true, logoUrl: true } } },
+  });
+  return redovi.flatMap((r) => (r.upis ? [{ upisId: r.upis.id, naziv: r.upis.naziv, logoUrl: r.upis.logoUrl }] : []));
+}
+
+/** Gašenje naloga jedne strane: ovlašćenja prestaju, a radnik se obaveštava. Ne baca. */
+export async function opozoviZaposlenePriGasenjuNaloga(userId: string) {
+  try {
+    const redovi = await prisma.davalacZaposleni.findMany({
+      where: { opozvanAt: null, OR: [{ davalacUserId: userId }, { zaposleniUserId: userId }, { upis: { vlasnikUserId: userId } }] },
+      select: { id: true, zaposleniUserId: true, upis: { select: { naziv: true } } },
+    });
+    if (redovi.length === 0) return;
+    await prisma.davalacZaposleni.updateMany({
+      where: { id: { in: redovi.map((r) => r.id) }, opozvanAt: null },
+      data: { opozvanAt: new Date(), opozvanRazlog: "GASENJE_NALOGA" },
+    });
+    for (const r of redovi)
+      if (r.zaposleniUserId !== userId && r.upis) await obavestiRadnika(r.zaposleniUserId, r.upis.naziv, false);
+  } catch (e) {
+    console.error("[vaucer] opoziv radnika pri gašenju naloga nije uspeo", userId, e);
+  }
 }
 
 // ─── Istek (nabavke čl. 34 st. 4) ───────────────────────────────────────────

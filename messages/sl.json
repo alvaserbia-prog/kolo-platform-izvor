@@ -80,7 +80,8 @@
     "vaucera_n": "{n, plural, one {# bon} two {# bona} few {# boni} other {# bonov}}",
     "link_mapa": "Zemljevid →",
     "link_rang_lista": "Seznam pokroviteljev →",
-    "oznaka_gazdinstvo": "kmetija"
+    "oznaka_gazdinstvo": "kmetija",
+    "link_za_firme": "Boni za podjetja →"
   },
   "mapa": {
     "naslov": "Zemljevid",
@@ -225,9 +226,12 @@
     "mesto_van_srbije_primer": "npr. München",
     "mesto_van_srbije_greska": "Izberi državo in vpiši ime kraja, od 2 do 60 črk, brez oklepajev.",
     "kako_u_kolo": "Kako vstopim v Kolo",
-    "poen_n": "{n, plural, one {# POEN} two {# POENA} few {# POENI} other {# POENOV}}",
+    "poen_n": "{n, plural, one {{prikaz} POEN} two {{prikaz} POENA} few {{prikaz} POENI} other {{prikaz} POENOV}}",
     "poen_jedinica": "{n, plural, one {POEN} two {POENA} few {POENI} other {POENOV}}",
-    "poen_iznos": "{n, plural, one {<broj>#</broj> POEN} other {<broj>#</broj> {n, plural, two {POENA} few {POENI} other {POENOV}}}}"
+    "poen_iznos": "{n, plural, one {<broj>{prikaz}</broj> POEN} other {<broj>{prikaz}</broj> {n, plural, two {POENA} few {POENI} other {POENOV}}}}",
+    "mera_naslov": "V kateri enoti gledaš POENE?",
+    "mera_opis": "Stanje je enako, spremeni se le prikaz. 1 KM POEN je {km} POENOV, 1 € POEN pa {evro} POENOV.",
+    "mera_greska": "Enota ni bila spremenjena. Poskusi znova."
   },
   "status": {
     "vise_o_statusu": "Kaj to pomeni",
@@ -1347,7 +1351,7 @@
     },
     "privatnost": {
       "naslov": "Politika zasebnosti platforme KOLO",
-      "ver": "5.5.5"
+      "ver": "5.6.2"
     },
     "statut": {
       "naslov": "Statut KOLO Fondacije",
@@ -1355,11 +1359,11 @@
     },
     "dpia": {
       "naslov": "DPIA. Ocena učinka na varstvo osebnih podatkov",
-      "ver": "5.4.8"
+      "ver": "5.5.8"
     },
     "radnjeObrade": {
       "naslov": "Evidenca dejavnosti obdelave osebnih podatkov",
-      "ver": "5.5.6"
+      "ver": "5.6.2"
     },
     "rizici": {
       "naslov": "Izjava o sprejemanju tveganj",
@@ -1367,11 +1371,11 @@
     },
     "whitepaper": {
       "naslov": "Whitepaper KOLO",
-      "ver": "5.4.7"
+      "ver": "5.5.9"
     },
     "pravilnik": {
       "naslov": "Pravilniki sistema KOLO",
-      "ver": "5.5.0",
+      "ver": "5.6.1",
       "sviPravilnici": "← Vsi pravilniki",
       "pravilnici": "Pravilniki"
     },
@@ -1394,19 +1398,19 @@
     "meta_uslovi_title": "Pogoji uporabe · KOLO",
     "meta_uslovi_desc": "Pogoji uporabe platforme KOLO, različica 5.5.2",
     "meta_privatnost_title": "Politika zasebnosti · KOLO",
-    "meta_privatnost_desc": "Politika zasebnosti platforme KOLO, različica 5.5.5",
+    "meta_privatnost_desc": "Politika zasebnosti platforme KOLO, različica 5.6.2",
     "meta_statut_title": "Statut KOLO Fondacije · KOLO",
     "meta_statut_desc": "Statut KOLO Fondacije, različica 4.1",
     "meta_dpia_title": "DPIA · KOLO",
-    "meta_dpia_desc": "Ocena učinka na varstvo osebnih podatkov, različica 5.4.8",
+    "meta_dpia_desc": "Ocena učinka na varstvo osebnih podatkov, različica 5.5.8",
     "meta_radnje_title": "Evidenca dejavnosti obdelave · KOLO",
-    "meta_radnje_desc": "Evidenca dejavnosti obdelave osebnih podatkov, različica 5.5.6",
+    "meta_radnje_desc": "Evidenca dejavnosti obdelave osebnih podatkov, različica 5.6.2",
     "meta_rizici_title": "Izjava o sprejemanju tveganj · KOLO",
     "meta_rizici_desc": "Izjava o sprejemanju tveganj sodelovanja v sistemu KOLO, različica 5.3.7",
     "meta_whitepaper_title": "Whitepaper · KOLO",
-    "meta_whitepaper_desc": "Whitepaper KOLO, različica 5.4.7",
+    "meta_whitepaper_desc": "Whitepaper KOLO, različica 5.5.9",
     "meta_pravilnik_title": "Akti · KOLO",
-    "meta_pravilnik_desc": "Kazalo pravilnikov sistema KOLO, različica 5.5.0",
+    "meta_pravilnik_desc": "Kazalo pravilnikov sistema KOLO, različica 5.5.8",
     "rb": {
       "kolo-sistem": {
         "naziv": "Pravilnik o sistemu KOLO",
@@ -1450,7 +1454,7 @@
       },
       "gazdinstva": {
         "naziv": "Pravilnik o domači hrani",
-        "opis": "Trije oglasi za hrano, ki jo uporabnik pridela sam, pregled Fundacije, prispevek 5.000 POENOV, oznaka DOMAĆE, zemljevid in postopek ob neresnični izjavi."
+        "opis": "Trije oglasi za hrano, ki jo uporabnik pridela sam, pregled Fundacije, prispevek 6.000 POENOV, oznaka DOMAĆE, zemljevid in postopek ob neresnični izjavi."
       }
     },
     "link.rizici": "Izjavo o sprejemanju tveganj",
@@ -1850,8 +1854,8 @@
     "k2_opis": "Takoj vidiš vse oglase na Tržnici in objavljaš svoje, s katerimi ponujaš ali iščeš. Pišeš v Klepetalnici in oglaševalcem v zvezi z njihovimi oglasi, prejemaš in prepisuješ POEN ter jemlješ bone. Kontakt iz oglasa, programi in nabave se ti odprejo, ko vstopiš v Kolo.",
     "k2_detalj": "pred vstopom v Kolo",
     "k3_naslov": "Spoznavanje in vstop v Kolo",
-    "k3_opis": "V Kolo vstopiš, ko nekdo iz Kola potrdi, da si resničen človek. V Kolu se ljudje med seboj poznajo in na tem temelji zaupanje. Dokumenti se ne zahtevajo.\n• Poznaš koga, ki je že v Kolu? Pokaži mu svojo kodo.\n• Ne poznaš nikogar? Izberi „Želim, da me nekdo pokliče“: član Kola te bo poklical in te po kratkem pogovoru lahko uvede.\nTebi in tistemu, ki te je potrdil ali uvedel, se zabeleži po 1.000 POENOV, evidentira pa se, ko daš prvi prispevek.",
-    "k3_detalj": "v Kolu takoj · 1.000 POENOV ob prvem prispevku",
+    "k3_opis": "V Kolo vstopiš, ko nekdo iz Kola potrdi, da si resničen človek. V Kolu se ljudje med seboj poznajo in na tem temelji zaupanje. Dokumenti se ne zahtevajo.\n• Poznaš koga, ki je že v Kolu? Pokaži mu svojo kodo.\n• Ne poznaš nikogar? Izberi „Želim, da me nekdo pokliče“: član Kola te bo poklical in te po kratkem pogovoru lahko uvede.\nTebi in tistemu, ki te je potrdil ali uvedel, se zabeleži po 1.200 POENOV, evidentira pa se, ko daš prvi prispevek.",
+    "k3_detalj": "v Kolu takoj · 1.200 POENOV ob prvem prispevku",
     "k4_naslov": "Menjava in prispevek",
     "k4_opis": "V Kolu vidiš kontakt iz oglasa, pišeš brez dnevne omejitve in se prijavljaš na programe, nabave in v zadrugo v svojem kraju. Ljudi, ki jih osebno poznaš, uvajaš v Kolo, kot član Kola pa jih tudi potrjuješ in se oglašaš tistim, ki želijo, da jih nekdo pokliče.\nČe te uvede nekdo, ki je tudi sam šele uveden, ali član Kola po telefonskem pogovoru, si v Kolu kot gost Kola: ne potrjuješ drugih in ne glasuješ. Potrditev ti pozneje da član Kola, ki te osebno pozna.",
     "k4_detalj": "v Kolu",
@@ -1859,12 +1863,12 @@
     "k5_opis": "Član Kola, ki vpiše ZRNO, postane varuh Kola in dobi glas v Zgornjem Kolu, ki določa predloge o pravilih sistema. ZRNO in Zgornje Kolo se vključita, ko skupnost evidentira 1.000.000 POENOV prispevka.",
     "k5_detalj": "odločanje",
     "odgovornost_naslov": "Potrditev prinaša odgovornost.",
-    "odgovornost_tekst": "Kdor potrdi ali uvede v Kolo nekoga, ki ni resnična oseba, izgubi teh 1.000 POENOV, in če jih je že porabil, gre njegov zapis v minus. Za zlorabo izgubi pravico do potrjevanja, za ponovljeno pa je lahko izključen.",
+    "odgovornost_tekst": "Kdor potrdi ali uvede v Kolo nekoga, ki ni resnična oseba, izgubi teh 1.200 POENOV, in če jih je že porabil, gre njegov zapis v minus. Za zlorabo izgubi pravico do potrjevanja, za ponovljeno pa je lahko izključen.",
     "evidencija_naslov": "{broj} kanalov, po katerih POEN nastane v osebnem zapisu",
     "kanali_zadruga_napomena": "Poleg teh kanalov Protokol vpiše POEN tudi v zapis zadruge, ko število njenih zadružnikov doseže prag rasti. Ta POEN ne pripada nikomur osebno.",
     "kanali_zadruga_link": "Zadruge po krajih →",
     "n1_naslov": "Prispevek k vsebini platforme",
-    "n1_iznos": "1.000 POENOV",
+    "n1_iznos": "1.200 POENOV",
     "n1_opis": "Prvi oglas, s katerim ponujaš dobrino, s fotografijo, opisom in krajem. Na Tržnici je takoj, POEN pa se evidentira, ko ga Fundacija odobri.",
     "dve_jedinice_tag": "Dve enoti v sistemu",
     "poen_jedinica_label": "enota evidence prispevka",
@@ -1907,8 +1911,8 @@
     "n3_opis": "Konkretno delo za skupnost. Dokler se ne vzpostavi Zgornje Kolo, nalogo objavi Fundacija v imenu skupnosti, potem pa varuhi Kola. POEN se evidentira, ko je izvedba potrjena. Pravilnik temu pravi operativni prispevek.",
     "n3_iznos": "po opravljenem delu",
     "n2_naslov": "Dokaz resničnosti",
-    "n2_iznos": "po 1.000 POENOV",
-    "n2_opis": "Ko te nekdo, ki te pozna, potrdi ali uvede v Kolo, se tebi in njemu zabeleži po 1.000 POENOV, evidentira pa se, ko daš prvi prispevek. Poznejša potrditev gosta Kola ne prinese novih POENOV.",
+    "n2_iznos": "po 1.200 POENOV",
+    "n2_opis": "Ko te nekdo, ki te pozna, potrdi ali uvede v Kolo, se tebi in njemu zabeleži po 1.200 POENOV, evidentira pa se, ko daš prvi prispevek. Poznejša potrditev gosta Kola ne prinese novih POENOV.",
     "sidra_aria": "Poglavja strani",
     "pogl1": "Kaj storiti",
     "pogl2": "Kako deluje",
@@ -2561,7 +2565,8 @@
     "dobra_pregledaj": "Preglej in podpiši",
     "dobra_sazetak": "{broj} × {opis}, {cena} · skupaj {vrednost} RSD",
     "dobra_rok": "Boni veljajo eno leto.",
-    "novac_potpisano": "Podpisano. Podatki za vplačilo so spodaj."
+    "novac_potpisano": "Podpisano. Podatki za vplačilo so spodaj.",
+    "ocitavam_naslov": "Podjetja, za katera odčitavam bone"
   },
   "doprinosOglasi": {
     "naslov": "Naloge za skupnost",
@@ -3106,6 +3111,8 @@
     "domaca_hrana_vracena_tekst": "Prispevek za domačo hrano še ni odobren: {razlog} Oglasi ostanejo na Tržnici. Ko jih dopolniš, gredo znova v pregled.",
     "domaca_hrana_ponistena_naslov": "Odobritev za domačo hrano je razveljavljena",
     "domaca_hrana_ponistena_tekst": "Razlog: {razlog} Oglasi nimajo več oznake DOMAĆE. Odpisanih ti je {iznos} POENOV; zapis je lahko negativen (Pravilnik, čl. 17, odst. 2, tč. 4). Prispevek za prvi oglas ostane. Zoper odločitev lahko vložiš ugovor.",
+    "preracun_poena_naslov": "Tvoje stanje je višje za {iznos} POENOV",
+    "preracun_poena_tekst": "Od 1. januarja se za potrditev ali uvedbo v Kolo in za prvi oglas zabeleži {novi} POENOV namesto {stari}, za domačo hrano pa {hranaNovi} namesto {hranaStari}. Vsi tvoji prejšnji zapisi zdaj nosijo novi znesek.",
     "domaca_hrana_evidentirana_naslov": "Zapisanih ti je {iznos} POENOV za domačo hrano",
     "domaca_hrana_evidentirana_tekst": "POENI za domačo hrano so zdaj v tvojem zapisu: {iznos} POENOV.",
     "gazdinstvo_otpis_naslov": "Prispevek kmetije je odpisan",
@@ -3134,8 +3141,10 @@
     "pokroviteljstvo_dobra_evidentirano_tekst": "POENI, ki so bili na čakanju po pogodbi o pokroviteljstvu v dobrinah, so zdaj zapisani: {poen} POENOV.",
     "vaucer_iskoriscen_naslov": "Bon je izkoriščen",
     "vaucer_iskoriscen_tekst": "Pokrovitelj je potrdil, da je bon „{opis}“ izkoriščen. Če blaga nisi prejel oziroma storitev ni bila opravljena, lahko vložiš ugovor s svojega profila.",
-    "vaucer_zaposleni_opozvan_naslov": "Potrjevanje bonov",
-    "vaucer_zaposleni_opozvan_tekst": "Tvoje pooblastilo za potrjevanje bonov v imenu pokrovitelja „{davalac}“ je prenehalo.",
+    "vaucer_zaposleni_dodat_naslov": "Odčitavanje bonov",
+    "vaucer_zaposleni_dodat_tekst": "Lahko odčitavaš bone za „{davalac}“.",
+    "vaucer_zaposleni_opozvan_naslov": "Odčitavanje bonov",
+    "vaucer_zaposleni_opozvan_tekst": "Bonov za „{davalac}“ ne odčitavaš več.",
     "vaucer_raskid_ispravka_naslov": "Bon je prenehal veljati, razveljavitev je popravljena",
     "vaucer_raskid_ispravka_tekst": "Pogodba za bon „{opis}“ je razdrta, ker pokrovitelj ni izpolnil obveznosti. Bon je prenehal veljati, v tvoj zapis pa je vrnjenih {poen} POENOV.",
     "vaucer_uzet_naslov": "Vzel si bon",
@@ -3742,9 +3751,7 @@
     "prvi_put_ukupno_moze_biti_najvise_40_000_rsd": "Prvič je lahko skupaj največ 40.000 RSD.",
     "prethodni_vauceri_jos_cekaju_fondaciju": "Prejšnji boni še čakajo na Fundacijo.",
     "nove_vaucere_pravis_kad_se_iskoristi_polovina_prethodnih": "Nove bone ustvariš, ko je izkoriščena polovica prejšnjih.",
-    "podnosilac_prijave_ne_uzima_vaucere_svog_davaoca": "Vlagatelj prijave ne jemlje bonov svojega dajalca.",
     "vaucer_uzimaju_korisnici_sa_aktivnim_nalogom": "Bon lahko vzamejo uporabniki z aktivnim računom.",
-    "potrebna_je_izjava_da_nisi_povezano_lice_sa_davaocem": "Potrebna je izjava, da z dajalcem nisi povezana oseba.",
     "istovremeno_mozes_imati_najvise_dva_neiskoriscena_vaucera": "Hkrati imaš lahko največ dva neizkoriščena bona.",
     "iz_ovog_ugovora_vec_imas_neiskoriscen_vaucer_sledeci_mozes_da_uzmes_kad_ga_iskor": "Iz te pogodbe že imaš neizkoriščen bon. Naslednjega lahko vzameš, ko ga izkoristiš.",
     "nemas_dovoljno_poena_za_ovaj_vaucer": "Za ta bon nimaš dovolj POENOV.",
@@ -3759,7 +3766,17 @@
     "jib_ima_13_cifara": "JIB ima 13 števk.",
     "pib_firme_iz_crne_gore_ima_8_cifara": "PIB podjetja iz Črne gore ima 8 števk.",
     "upisi_oib_firme_11_cifara_ili_maticni_broj_obrta_8_cifara_pocinje_sa_9_oib_vlasn": "Vpiši OIB podjetja (11 števk) ali matično številko obrta (8 števk, začne se z 9). OIB lastnika se ne vpisuje.",
-    "broj_vaucera_mora_biti_ceo_broj_izmedju_1_i_5_000": "Število bonov mora biti celo število med 1 in 5.000."
+    "broj_vaucera_mora_biti_ceo_broj_izmedju_1_i_5_000": "Število bonov mora biti celo število med 1 in 5.000.",
+    "ne_mozes_da_uzmes_vaucer_firme_koju_vodis": "Ne moreš vzeti bona podjetja, ki ga vodiš.",
+    "ne_mozes_da_uzmes_vaucer_firme_za_koju_ocitavas_vaucere": "Ne moreš vzeti bona podjetja, za katero odčitavaš bone.",
+    "ne_mozes_da_dodas_sebe": "Ne moreš dodati sebe.",
+    "radnik_mora_da_ima_aktivan_nalog": "Delavec mora imeti aktiven račun.",
+    "radnike_dodaje_korisnik_koji_vodi_upis": "Delavce dodaja uporabnik, ki vodi vpis.",
+    "upis_je_obrisan": "Vpis je izbrisan.",
+    "upisi_nadimak_radnika": "Vpiši vzdevek delavca.",
+    "korisnik_sa_tim_nadimkom_nije_pronadjen": "Uporabnika s tem vzdevkom ni mogoče najti.",
+    "radnik_je_vec_dodat": "Delavec je že dodan.",
+    "radnik_nije_pronadjen": "Delavca ni mogoče najti."
   },
   "potvrdiEmail": {
     "naslov": "Potrdi svoj e-poštni naslov",
@@ -3903,11 +3920,9 @@
     "naslov": "Boni",
     "ucitavanje": "Nalaganje…",
     "greska": "Prišlo je do napake. Poskusi znova.",
-    "poen_po_vauceru_n": "{n, plural, one {# POEN} two {# POENA} few {# POENI} other {# POENOV}}",
+    "poen_po_vauceru_n": "{n, plural, one {{prikaz} POEN} two {{prikaz} POENA} few {{prikaz} POENI} other {{prikaz} POENOV}}",
     "vazi_do": "Velja do {datum}",
-    "izjava_nepovezan": "Izjavljam, da nisem lastnik, zastopnik ali vlagatelj prijave tega pokrovitelja in da z njimi nisem v sorodstvu, zakonski zvezi, zunajzakonski skupnosti ali skupnem gospodinjstvu.",
     "prikaz_obavestenje": "Ko vzameš bon, je to vidno v knjigi zapisov ob tvojem vzdevku, kot vsak prepis: „{zapis}“. Pokrovitelj vidi tvoj vzdevek, ko preverja bon.",
-    "izjava_nepovezan_naslov": "S tem pokroviteljem nisem povezan",
     "moji_naslov": "Moji boni",
     "moji_napomena": "Pri pokrovitelju pokaži QR-kodo ali mu kodo preberi, on pa jo potrdi v aplikaciji. Izročitev na bon je brezplačna, zato se račun ne izda.",
     "status_iskoriscen": "Izkoriščen",
@@ -3950,7 +3965,6 @@
     "potpisano_ceka_fondaciju": "Podpisano. Ko jo Fundacija sprejme, gredo boni na Tržnico, pogodbo pa prejmeš po e-pošti.",
     "dostupni_prazno": "Trenutno ni bonov.",
     "preostalo": "preostalo: {broj}",
-    "prikazi_tekst": "Prikaži celotno besedilo",
     "uzet": "Bon je tvoj. Pri pokrovitelju pokaži QR-kodo.",
     "status_vazi": "Velja",
     "imalac": "Imetnik:",
@@ -3997,11 +4011,21 @@
     "detalj_mesta": "Kje se blago izroči oziroma storitev opravi",
     "tacka_ponistenje": "Število POENOV za bon se v tvojem zapisu razveljavi, takoj ko ga vzameš.",
     "tacka_najvise_dva": "Hkrati imaš lahko največ dva neizkoriščena bona, iz iste pogodbe pa največ enega. Ko ga izkoristiš, lahko vzameš naslednjega.",
-    "uzmi_zakljucano": "Označi izjavo, da lahko vzameš bon.",
     "moji_dugme": "Moji boni ({broj})",
-    "uzimanje_ponistava": "Ko vzameš bon, {poen, plural, one {se v tvojem zapisu razveljavi # POEN} two {se v tvojem zapisu razveljavita # POENA} few {se v tvojem zapisu razveljavijo # POENI} other {se v tvojem zapisu razveljavi # POENOV}}.",
+    "uzimanje_ponistava": "Ko vzameš bon, {poen, plural, one {se v tvojem zapisu razveljavi {prikaz} POEN} two {se v tvojem zapisu razveljavita {prikaz} POENA} few {se v tvojem zapisu razveljavijo {prikaz} POENI} other {se v tvojem zapisu razveljavi {prikaz} POENOV}}.",
     "nema_rezultata": "Ni bonov, ki ustrezajo iskanju",
-    "potpis_recenica": "S podpisom potrjuješ, da si pogodbo prebral in da jo sklepaš v imenu „{naziv}“."
+    "potpis_recenica": "S podpisom potrjuješ, da si pogodbo prebral in da jo sklepaš v imenu „{naziv}“.",
+    "radnici_naslov": "Delavci, ki odčitavajo bone",
+    "radnik_nadimak": "Vzdevek delavca",
+    "radnik_dodaj": "Dodaj",
+    "radnik_nije_u_kolu": "{nadimak} še ni v Kolu. Če ga osebno poznaš, vpiši njegovo kodo in ga potrdi.",
+    "radnik_kod": "Koda delavca",
+    "radnik_potvrdi_i_dodaj": "Potrdi in dodaj",
+    "radnik_stanje": "dodan {datum} · odčitanih bonov: {broj}",
+    "radnik_ukloni": "Odstrani",
+    "radnik_ukloni_pitanje": "Odstranim delavca {nadimak}?",
+    "radnik_dodat": "Delavec je dodan.",
+    "radnik_uklonjen": "Delavec je odstranjen."
   },
   "kontakt": {
     "fali_pristanak": "Označi, da soglašaš.",
@@ -4808,5 +4832,52 @@
     "bez_mesta": "Brez vpisanega kraja",
     "nema": "Takih uporabnikov ni. Poskusi drugače.",
     "jos": "Prikaži več"
+  },
+  "zaFirme": {
+    "meta_title": "Boni za podjetja — KOLO",
+    "meta_desc": "Podjetje daje svoje blago ali storitev prek bonov. Kako se vpiše, kako poteka predaja in kaj to pomeni za davek.",
+    "naslov": "Boni za podjetja",
+    "ukratko_naslov": "Na kratko",
+    "ukratko": "Podjetje daje svoje blago ali storitev prek bonov. Uporabnik KOLA vzame bon, pride k tebi in brez plačila dobi, kar piše na bonu. Tebi, ki si podjetje vpisal in naredil bone, se vpiše toliko POENOV, kolikor znaša vrednost po ceniku: en dinar, en POEN.",
+    "ko_naslov": "Kdo lahko",
+    "ko": "Podjetje, podjetnik, pavšalist, društvo in registrirana kmetija, v sistemu DDV ali zunaj njega. Podjetje vpiše nekdo, ki je v Kolu, s svojega računa, v imenu podjetja.",
+    "koraci_naslov": "Koraki",
+    "korak_1": "Odpri račun na ekolo.rs in vstopi v Kolo. Uvede te nekdo, ki je že v njem; če ne poznaš nikogar, klikni „Želim, da me nekdo pokliče“.",
+    "korak_2": "Meni, Skupnost, „Podjetja in kmetije“, nato „+ Vpiši podjetje ali kmetijo“: ime, matična številka in PIB, kraj in naslov, logotip, če želiš. Fundacija primerja podatke z registrom in odobri vpis.",
+    "korak_3": "„+ Nov bon“: kaj se dobi za en bon, koliko bonov, cena iz cenika. Skupaj najmanj 10.000 dinarjev, prvič pa največ 40.000.",
+    "korak_4": "„Preglej in podpiši“, nato „Podpiši“. To je pogodba o donaciji med podjetjem in Fundacijo: podjetje se zaveže, da bo blago brezplačno predalo tistim, ki vzamejo bon. Ko Fundacija sprejme, so boni na Tržnici in veljajo eno leto, pogodbo pa dobiš po e-pošti.",
+    "korak_5": "Uporabnik pride z bonom. Ti ali tvoj delavec: „Odčitaj bon“, nato „Potrdi“. Za to, kar je na bonu, se nič ne zaračuna.",
+    "korak_6": "Za svoje knjige preneseš potrdilo o predaji, zbirno za mesec ali po bonu.",
+    "primer_naslov": "Primer: restavracija",
+    "primer": "Marko ima restavracijo in mešano meso prodaja za 3.000 dinarjev. Naredi 10 bonov za mešano meso.",
+    "primer_1": "Vrednost pogodbe je 10 × 3.000 = 30.000 dinarjev.",
+    "primer_2": "Marku se naslednji dan vpiše 30.000 POENOV.",
+    "primer_3": "Gost vzame bon na Tržnici in razveljavi se mu 3.000 POENOV. Marko teh POENOV ne prejme.",
+    "primer_4": "Gost za mešano meso da bon, preostanek kosila pa plača v dinarjih.",
+    "primer_5": "Marka vsaka porcija stane toliko, kolikor stane njena priprava, na primer 1.200 dinarjev.",
+    "poeni_naslov": "Kaj pa POENI",
+    "poeni": "POENI so tvoji osebni, ne od podjetja. Na Tržnici KOLA zanje dobiš, kar ponujajo drugi: domačo hrano, storitve, bone drugih podjetij. POEN se ne pretvarja v dinarje. Blago za podjetje še naprej kupuješ z računom.",
+    "pravila_naslov": "Pravila",
+    "pravilo_1": "Bone odčitavaš ti ali delavec, ki ga dodaš.",
+    "pravilo_2": "Svojih bonov ne jemljete ne ti ne tvoji delavci.",
+    "pravilo_3": "Nove bone narediš, ko je porabljena vsaj polovica prejšnjih.",
+    "pravilo_4": "Če nekomu ne daš tega, kar je na bonu, se pogodba razdre, POENI pa se odpišejo. S tem lahko greš v minus.",
+    "pravilo_5": "Alkoholne pijače ne morejo biti na bonu.",
+    "vidi_naslov": "Kje se podjetje vidi",
+    "vidi": "Ime in logotip sta na bonih, na zemljevidu in na seznamu pokroviteljev.",
+    "porez_naslov": "Davek",
+    "porez_1": "Fundacija ne obračunava tvojega davka in ne izdaja računov v tvojem imenu. Tukaj piše, kako se ravna, dokler ne prispe mnenje ministrstva za finance; za svoj primer vprašaj računovodjo.",
+    "porez_2": "Ničesar ne zaračunaš, zato od tega blaga nimaš prihodka. Blago gre iz zaloge na podlagi pogodbe o donaciji in potrdila o predaji. Kar je na bonu, se ne vtipka v blagajno in ne gre na račun gosta. Vse drugo, kar gost naroči, zaračunaš in vtipkaš kot vedno.",
+    "pausalac_naslov": "Pavšalist",
+    "pausalac": "DDV ne obračunavaš. Davek imaš pavšalen, zato ga to ne spremeni. Vrednost danega blaga štej v svoj promet.",
+    "knjigas_naslov": "Vodiš knjige zunaj DDV",
+    "knjigas": "DDV ne obračunavaš. Stroška danega blaga ne odštevaj od dobička.",
+    "pdv_naslov": "V sistemu DDV",
+    "pdv": "Stroška danega blaga ne odštevaj od dobička. Od tega, kar daš, obračunaš DDV, vendar ne od cene iz cenika: pri obroku 20 % od lastne cene, pri blagu, ki si ga kupil in ga daješ naprej, pa po stopnji tega blaga od nabavne cene. Marko za porcijo, ki ga stane 1.200 dinarjev, obračuna 240 dinarjev. Mesnica, ki da kilogram svežega mesa, kupljenega za 700 dinarjev, obračuna 10 %, to je 70 dinarjev.",
+    "knjigovodja_naslov": "Za računovodjo",
+    "knjigovodja": "Dva dokumenta s platforme: pogodba o donaciji dobrin, sklenjena elektronsko, s kontrolno številko, in potrdilo o predaji. Na potrdilu je za vsak odčitan bon navedeno, kaj je bilo dano, datum in ura, vzdevek tistega, ki je prevzel, vzdevek tistega, ki je potrdil, in vrednost po ceniku. POENOV na potrdilu ni.",
+    "knjigovodja_pitanja": "Vprašanja na",
+    "primer_ugovora": "Primer pogodbe",
+    "primer_potvrde": "Primer potrdila o predaji"
   }
 }

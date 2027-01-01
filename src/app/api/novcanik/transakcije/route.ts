@@ -6,6 +6,7 @@ import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { PROTOKOL_WALLET_ID } from "@/lib/protokol/zrno";
+import { mojaMera } from "@/lib/mera";
 
 const TIP_LABELA: Record<string, string> = {
   TRANSFER: "Upis POENA",
@@ -77,6 +78,7 @@ export async function GET(req: NextRequest) {
   // Opis se prevodi na jeziku posmatrača. Stavke bez ključa (stare i one iz
   // nekonvertovanih kanala) prikazuju sačuvan srpski `description`.
   const locale = await getLocale();
+  const mera = await mojaMera();
   const result = txs.map((t) => {
     const primio = t.toWalletId === wallet.id;
     const drugiPseudonim =
@@ -89,7 +91,7 @@ export async function GET(req: NextRequest) {
       amount: t.amount,
       type: t.type,
       typeLabel: TIP_LABELA[t.type] ?? t.type,
-      description: opisTransakcije(locale, t),
+      description: opisTransakcije(locale, t, mera),
       primio,
       drugiPseudonim,
       createdAt: t.createdAt.toISOString(),

@@ -8,6 +8,7 @@ import { getTranslations, getLocale } from "next-intl/server";
 import type { Metadata } from "next";
 import Kartica from "@/components/ui/Kartica";
 import PraznoStanje from "@/components/ui/PraznoStanje";
+import { poenUzPrikaz } from "@/lib/mera-pravila";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("osnivackiDoprinosPage");
@@ -80,11 +81,11 @@ export default async function OsnivackiDoprinosPage() {
             </div>
             <div>
               <div className="text-xs text-kolo-muted">{t("evidentirano")}</div>
-              <div className="font-semibold text-kolo-text">{tc("poen_n", { n: status.ukupnoEvidentirano })}</div>
+              <div className="font-semibold text-kolo-text">{tc("poen_n", poenUzPrikaz(status.ukupnoEvidentirano, "POEN", locale))}</div>
             </div>
             <div>
               <div className="text-xs text-kolo-muted">{t("preostalo")}</div>
-              <div className="font-semibold text-kolo-text">{tc("poen_n", { n: status.preostalo })}</div>
+              <div className="font-semibold text-kolo-text">{tc("poen_n", poenUzPrikaz(status.preostalo, "POEN", locale))}</div>
             </div>
             <div>
               <div className="text-xs text-kolo-muted">{t("iskorisceno")}</div>
@@ -150,7 +151,7 @@ export default async function OsnivackiDoprinosPage() {
                   <tr key={k.brojKoraka} className="border-b border-kolo-border last:border-0">
                     <td className="px-3 sm:px-6 py-3 text-kolo-text">{k.brojKoraka}/{ITERATION_LIMIT}</td>
                     <td className="px-3 sm:px-6 py-3 text-kolo-muted">{fmt(k.prag)}</td>
-                    <td className="px-3 sm:px-6 py-3 text-kolo-muted">{tc("poen_n", { n: k.iznosKoraka })}</td>
+                    <td className="px-3 sm:px-6 py-3 text-kolo-muted">{tc("poen_n", poenUzPrikaz(k.iznosKoraka, "POEN", locale))}</td>
                     <td className="px-3 sm:px-6 py-3 text-kolo-muted whitespace-nowrap">
                       {new Date(k.createdAt).toLocaleDateString(
                         intlTag(locale),

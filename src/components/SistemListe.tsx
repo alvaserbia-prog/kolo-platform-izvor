@@ -13,6 +13,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { intlTag } from "@/lib/format";
 import Pseudonim from "@/components/Pseudonim";
 import { profilHref } from "@/lib/profil-link";
+import { IznosZapisa } from "@/components/Mera";
 
 export interface Transakcija {
   id: string;
@@ -136,7 +137,7 @@ export function SpisakZapisa({ zapisi, verified }: { zapisi: Transakcija[]; veri
               <DrugaStranaRazmene tx={tx} verified={verified} />
             </div>
             <span className="shrink-0 text-sm font-bold tabular-nums text-kolo-text">
-              {tx.amount.toLocaleString(intlTag(locale))}
+              <IznosZapisa n={tx.amount} />
             </span>
           </div>
           <p className="mt-0.5 text-xs text-kolo-muted">
