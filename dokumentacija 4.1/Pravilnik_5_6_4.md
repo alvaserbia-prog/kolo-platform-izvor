@@ -314,7 +314,22 @@ Donacija novca Fondaciji i pokroviteljstvo, novcem i dobrima, su nepovratni. Don
 
 (3) ZRNO upisuje učesnik; kandidat Kola ZRNO ne upisuje. Gost Kola upisano ZRNO ne aktivira i upisom ne postaje čuvar Kola dok ne bude potvrđen (član 28 stav 3).
 
-(4) Upis ZRNA može se izvršiti dok zapis učesnika iznosi najmanje 10.000 POEN-a. Učesnik u jednom obračunskom periodu može na upis ZRNA utrošiti najviše 1% svojih evidentiranih POEN-a.
+(4) Upis ZRNA može se izvršiti dok zapis učesnika iznosi najmanje 10.000 POEN-a. Učesnik u jednom obračunskom periodu može na upis ZRNA utrošiti najviše deo svojih evidentiranih POEN-a određen prema ukupnom broju POEN-a evidentiranih u sistemu:
+
+| Ukupan broj POEN-a evidentiranih u sistemu | Najviše po obračunskom periodu |
+|---|---|
+| od 1.000.000 | 0,1% |
+| od 2.000.000 | 0,2% |
+| od 4.000.000 | 0,3% |
+| od 8.000.000 | 0,4% |
+| od 12.000.000 | 0,5% |
+| od 18.000.000 | 0,6% |
+| od 24.000.000 | 0,7% |
+| od 32.000.000 | 0,8% |
+| od 40.000.000 | 0,9% |
+| od 50.000.000 | 1% |
+
+Veći deo važi od obračunskog perioda koji sledi periodu u kome je ukupan broj POEN-a prvi put dostigao prag iz tabele. Kasnije smanjenje ukupnog broja POEN-a ne vraća manji deo.
 
 (5) Upis inicira učesnik. Protokol proverava ispunjenost uslova i izvršava upis ako su uslovi ispunjeni; upis nije diskreciona odluka i nijedan akter sistema ga ne odobrava niti odbija. Pri upisu Protokol umanjuje evidentirane POEN-e tog učesnika prema obračunskom koeficijentu koji važi za tekući obračunski period.
 
@@ -528,7 +543,7 @@ Gornje Kolo je posebno telo Fondacije koje se obrazuje ovim pravilnikom, na osno
 
 (1) Odluka Gornjeg Kola ne može da izmeni principe i granice zajedničkog dobra (član 10) ni da mimoiđe zakonske obaveze Upravnog odbora.
 
-(2) Odluka Gornjeg Kola ne može da izmeni ni ukupan broj ZRNA (član 21 stav 2), ni način izračunavanja obračunskog koeficijenta (član 25 stav 2), ni pravilo glasanja po kvadratnom korenu (član 44 stav 1).
+(2) Odluka Gornjeg Kola ne može da izmeni ni ukupan broj ZRNA (član 21 stav 2), ni najveći deo evidentiranih POEN-a koji se u jednom obračunskom periodu može utrošiti na upis ZRNA (član 22 stav 4), ni način izračunavanja obračunskog koeficijenta (član 25 stav 2), ni pravilo glasanja po kvadratnom korenu (član 44 stav 1).
 
 (3) Ograničenje iz stava 2 vezuje i Upravni odbor: Fondacija se obavezuje da ta pravila ne menja ni u Fazi 1 ni u Fazi 2.
 

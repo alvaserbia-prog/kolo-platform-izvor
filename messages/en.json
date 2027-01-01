@@ -1371,11 +1371,11 @@
     },
     "whitepaper": {
       "naslov": "KOLO Whitepaper",
-      "ver": "5.5.9"
+      "ver": "5.6.4"
     },
     "pravilnik": {
       "naslov": "KOLO System Rulebooks",
-      "ver": "5.6.3",
+      "ver": "5.6.4",
       "sviPravilnici": "← All rulebooks",
       "pravilnici": "Rulebooks"
     },
@@ -1408,7 +1408,7 @@
     "meta_rizici_title": "Risk Acceptance Statement · KOLO",
     "meta_rizici_desc": "Risk acceptance statement for participation in the KOLO system, version 5.3.7",
     "meta_whitepaper_title": "Whitepaper · KOLO",
-    "meta_whitepaper_desc": "KOLO Whitepaper, version 5.5.9",
+    "meta_whitepaper_desc": "KOLO Whitepaper, version 5.6.4",
     "meta_pravilnik_title": "Acts · KOLO",
     "meta_pravilnik_desc": "Index of KOLO system rulebooks, version 5.5.8",
     "rb": {
@@ -1881,7 +1881,7 @@
     "zrno_jedinica_label": "unit of decision-making",
     "zrno_uvod": "ZRNO is what a Kolo keeper keeps. It is not spent, not sold and not transferred, and from it comes a vote in deciding on the rules of the system. It switches on when the community records 1,000,000 POEN of contribution.",
     "zrno_upis_naslov": "How it is registered",
-    "zrno_upis_prag": "You enter ZRNO yourself, from the POEN in your entry, when you are in the Kolo. Entering requires at least {prag} POEN, and in one period you can enter at most 1% of your entry. A Kolo guest does not activate entered ZRNO until a Kolo member confirms them.",
+    "zrno_upis_prag": "You enter ZRNO yourself, from the POEN in your entry, when you are in the Kolo. Entering requires at least {prag} POEN, and in one period you can enter at most {procenat}% of your entry. That share grows as the system grows, up to 1%. A Kolo guest does not activate entered ZRNO until a Kolo member confirms them.",
     "zrno_upis2": "The total quantity of ZRNO is fixed at 1,000,000, and that number never changes.",
     "zrno_upis3": "How much POEN is needed for one ZRNO is set by the accounting coefficient, which changes with the amount of POEN in circulation and can also fall.",
     "zrno_upis4": "ZRNO is not transferred and stays with the person who entered it.",
@@ -4689,7 +4689,7 @@
     "zrno_naslov": "ZRNO",
     "zrno_uvod": "ZRNO is a vote in deciding on the rules. You record it yourself, from your POEN, when you are in the Kolo. A Kolo member who records it becomes a Kolo keeper, and gets a vote once they activate it. ZRNO switches on when the total recorded contribution reaches {prag} POEN.",
     "zrno_upis_naslov": "How it is recorded",
-    "zrno_upis_1": "Recording requires at least {min} POEN, and in one accounting period you can spend at most 1% of your POEN on ZRNO.",
+    "zrno_upis_1": "Recording requires at least {min} POEN, and in one accounting period you can spend at most {procenat}% of your POEN on ZRNO. That share grows as the system grows, up to 1%.",
     "zrno_upis_2": "There are {ukupno} ZRNO in total, and that number does not change.",
     "zrno_upis_3": "The accounting coefficient tells you how many POEN one ZRNO takes. It rises when new POEN are recorded and falls when POEN are cancelled.",
     "zrno_upis_4": "ZRNO is not transferred and is not sold.",

@@ -19,7 +19,7 @@ import {
 
 // Čista pravila ZRNA i Gornjeg Kola (set 4.8.2) — jedan ulaz za server (pravilo 9).
 export * from "@/lib/gornje-kolo-pravila";
-import { najviseZaUpisZrna, upisZrnaOtvoren } from "@/lib/zrno-upis-pravila";
+import { najviseZaUpisZrna, upisZrnaOtvoren, vazeciPromilUpisa } from "@/lib/zrno-upis-pravila";
 export * from "@/lib/zrno-upis-pravila";
 
 export const UKUPNO_ZRNA = 1_000_000;
@@ -123,7 +123,10 @@ export async function izvrsiZrnoOperacije(datum: Date) {
   // 2. Obradi upise. Upis je otvoren samo u Fazi 2 (Pravilnik čl. 22 st. 1) — za
   // svakoga, i za osnivača (osnivački čl. 9): zahtev koji bi se zatekao van Faze 2
   // se ne izvršava.
-  const fazaUpisa = upisZrnaOtvoren(await prisma.zrnoKanal.findUnique({ where: { id: "singleton" } }));
+  const kanal = await prisma.zrnoKanal.findUnique({ where: { id: "singleton" } });
+  const fazaUpisa = upisZrnaOtvoren(kanal);
+  // Stepen koji je važio u periodu koji se zatvara: podiže se tek posle emisije (čl. 22 st. 4).
+  const promilUpisa = vazeciPromilUpisa(kanal);
   const upisi = await prisma.zrnoUpisZahtev.findMany({
     where: { date: { lte: doDana }, status: "PENDING" },
     include: { user: { include: { wallet: true, zrnoStanje: true } } },
@@ -145,8 +148,8 @@ export async function izvrsiZrnoOperacije(datum: Date) {
       // Proveri minimalni balans
       if (walletBalance < MINIMUM_POEN_ZA_UPIS_ZRNA) { await cancel(z.id, "upis"); continue; }
 
-      // Limit po obračunskom periodu (čl. 22 st. 4; `PROCENAT_UPISA_ZRNA_PO_PERIODU`)
-      const maxPoen = najviseZaUpisZrna(walletBalance);
+      // Limit po obračunskom periodu (čl. 22 st. 4, po stepenu)
+      const maxPoen = najviseZaUpisZrna(walletBalance, promilUpisa);
       const poenZaTrosak = Math.min(z.poenIznos, maxPoen);
 
       // Zaokruži

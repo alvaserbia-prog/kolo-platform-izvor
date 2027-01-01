@@ -1371,11 +1371,11 @@
     },
     "whitepaper": {
       "naslov": "Whitepaper KOLO",
-      "ver": "5.5.9"
+      "ver": "5.6.4"
     },
     "pravilnik": {
       "naslov": "Pravilniki sistema KOLO",
-      "ver": "5.6.3",
+      "ver": "5.6.4",
       "sviPravilnici": "← Vsi pravilniki",
       "pravilnici": "Pravilniki"
     },
@@ -1408,7 +1408,7 @@
     "meta_rizici_title": "Izjava o sprejemanju tveganj · KOLO",
     "meta_rizici_desc": "Izjava o sprejemanju tveganj sodelovanja v sistemu KOLO, različica 5.3.7",
     "meta_whitepaper_title": "Whitepaper · KOLO",
-    "meta_whitepaper_desc": "Whitepaper KOLO, različica 5.5.9",
+    "meta_whitepaper_desc": "Whitepaper KOLO, različica 5.6.4",
     "meta_pravilnik_title": "Akti · KOLO",
     "meta_pravilnik_desc": "Kazalo pravilnikov sistema KOLO, različica 5.5.8",
     "rb": {
@@ -1881,7 +1881,7 @@
     "zrno_jedinica_label": "enota odločanja",
     "zrno_uvod": "ZRNO je tisto, kar varuh Kola varuje. Ne porablja se, ne prodaja in ne prenaša, iz njega pa izhaja glas pri odločanju o pravilih sistema. Vključi se, ko skupnost evidentira 1.000.000 POENOV prispevka.",
     "zrno_upis_naslov": "Kako se vpiše",
-    "zrno_upis_prag": "ZRNO vpišeš sam, iz POENOV na svojem zapisu, ko si v Kolu. Za vpis potrebuješ najmanj {prag} POENOV, v enem obdobju pa lahko vpišeš največ 1 % zapisa. Gost Kola vpisanega ZRNA ne aktivira, dokler ga ne potrdi član Kola.",
+    "zrno_upis_prag": "ZRNO vpišeš sam, iz POENOV na svojem zapisu, ko si v Kolu. Za vpis potrebuješ najmanj {prag} POENOV, v enem obdobju pa lahko vpišeš največ {procenat} % zapisa. Ta delež raste z rastjo sistema, do 1 %. Gost Kola vpisanega ZRNA ne aktivira, dokler ga ne potrdi član Kola.",
     "zrno_upis2": "Skupna količina ZRNA je stalna, 1.000.000, in to število se nikoli ne spremeni.",
     "zrno_upis3": "Koliko POENOV je potrebnih za eno ZRNO, določa obračunski količnik, ki se spreminja s količino POENOV v obtoku in lahko tudi pade.",
     "zrno_upis4": "ZRNO se ne prenaša in ostane pri tistem, ki ga je vpisal.",
@@ -4689,7 +4689,7 @@
     "zrno_naslov": "ZRNO",
     "zrno_uvod": "ZRNO je glas pri odločanju o pravilih. Vpišeš ga sam, iz svojih POENOV, ko si v Kolu. Član Kola, ki ga vpiše, postane varuh Kola, glas pa dobi, ko ga aktivira. ZRNO se vključi, ko skupni zapisani prispevek doseže {prag} POENOV.",
     "zrno_upis_naslov": "Kako se vpiše",
-    "zrno_upis_1": "Za vpis je potrebnih najmanj {min} POENOV, v enem obračunskem obdobju pa lahko za ZRNO porabiš največ 1 % svojih POENOV.",
+    "zrno_upis_1": "Za vpis je potrebnih najmanj {min} POENOV, v enem obračunskem obdobju pa lahko za ZRNO porabiš največ {procenat} % svojih POENOV. Ta delež raste z rastjo sistema, do 1 %.",
     "zrno_upis_2": "ZRN je skupaj {ukupno} in to število se ne spreminja.",
     "zrno_upis_3": "Koliko POENOV je potrebnih za eno ZRNO, pove obračunski količnik. Ta raste, ko se vpisujejo novi POENI, in pada, ko se razveljavljajo.",
     "zrno_upis_4": "ZRNO se ne prenaša in ne prodaja.",

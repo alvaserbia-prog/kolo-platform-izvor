@@ -1371,11 +1371,11 @@
     },
     "whitepaper": {
       "naslov": "KOLO Whitepaper",
-      "ver": "5.5.9"
+      "ver": "5.6.4"
     },
     "pravilnik": {
       "naslov": "Ordnungen des KOLO-Systems",
-      "ver": "5.6.3",
+      "ver": "5.6.4",
       "sviPravilnici": "← Alle Ordnungen",
       "pravilnici": "Ordnungen"
     },
@@ -1408,7 +1408,7 @@
     "meta_rizici_title": "Erklärung zur Übernahme der Risiken · KOLO",
     "meta_rizici_desc": "Erklärung zur Übernahme der Risiken der Teilnahme am KOLO-System, Version 5.3.7",
     "meta_whitepaper_title": "Whitepaper · KOLO",
-    "meta_whitepaper_desc": "KOLO Whitepaper, Version 5.5.9",
+    "meta_whitepaper_desc": "KOLO Whitepaper, Version 5.6.4",
     "meta_pravilnik_title": "Akte · KOLO",
     "meta_pravilnik_desc": "Index der Ordnungen des KOLO-Systems, Version 5.5.8",
     "rb": {
@@ -1881,7 +1881,7 @@
     "zrno_jedinica_label": "Einheit der Entscheidung",
     "zrno_uvod": "ZRNO ist das, was ein Kolo-Hüter hütet. Es wird nicht ausgegeben, nicht verkauft und nicht übertragen, und aus ihm ergibt sich die Stimme bei Entscheidungen über die Regeln des Systems. Es startet, wenn die Gemeinschaft Beiträge von 1.000.000 POEN eingetragen hat.",
     "zrno_upis_naslov": "Wie es eingetragen wird",
-    "zrno_upis_prag": "ZRNO trägst du selbst ein, aus den POEN in deinem Eintrag, sobald du im Kolo bist. Dafür brauchst du mindestens {prag} POEN, und in einem Zeitraum kannst du höchstens 1 % deines Eintrags dafür verwenden. Ein Kolo-Gast kann eingetragenes ZRNO nicht aktivieren, bis ihn ein Kolo-Mitglied bestätigt.",
+    "zrno_upis_prag": "ZRNO trägst du selbst ein, aus den POEN in deinem Eintrag, sobald du im Kolo bist. Dafür brauchst du mindestens {prag} POEN, und in einem Zeitraum kannst du höchstens {procenat} % deines Eintrags dafür verwenden. Dieser Anteil wächst mit dem System, bis auf 1 %. Ein Kolo-Gast kann eingetragenes ZRNO nicht aktivieren, bis ihn ein Kolo-Mitglied bestätigt.",
     "zrno_upis2": "Die Gesamtmenge an ZRNO ist fest, 1.000.000, und diese Zahl ändert sich nie.",
     "zrno_upis3": "Wie viele POEN ein ZRNO braucht, bestimmt der Verrechnungskoeffizient; er ändert sich mit der Menge der POEN im Umlauf und kann auch fallen.",
     "zrno_upis4": "ZRNO wird nicht übertragen und bleibt bei dem, der es eingetragen hat.",
@@ -4689,7 +4689,7 @@
     "zrno_naslov": "ZRNO",
     "zrno_uvod": "ZRNO ist eine Stimme bei der Entscheidung über die Regeln. Du trägst es selbst ein, aus deinen POEN, sobald du im Kolo bist. Ein Kolo-Mitglied, das es einträgt, wird Kolo-Hüter und bekommt eine Stimme, wenn es das ZRNO aktiviert. ZRNO startet, sobald der gesamte eingetragene Beitrag {prag} POEN erreicht.",
     "zrno_upis_naslov": "Wie es eingetragen wird",
-    "zrno_upis_1": "Für die Eintragung brauchst du mindestens {min} POEN, und in einem Abrechnungszeitraum kannst du höchstens 1 % deiner POEN für ZRNO verwenden.",
+    "zrno_upis_1": "Für die Eintragung brauchst du mindestens {min} POEN, und in einem Abrechnungszeitraum kannst du höchstens {procenat} % deiner POEN für ZRNO verwenden. Dieser Anteil wächst mit dem System, bis auf 1 %.",
     "zrno_upis_2": "Insgesamt gibt es {ukupno} ZRNO, und diese Zahl ändert sich nicht.",
     "zrno_upis_3": "Wie viele POEN ein ZRNO braucht, sagt der Verrechnungskoeffizient. Er steigt, wenn neue POEN eingetragen werden, und fällt, wenn POEN aufgehoben werden.",
     "zrno_upis_4": "ZRNO wird nicht übertragen und nicht verkauft.",

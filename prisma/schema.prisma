@@ -2012,6 +2012,8 @@ model ZrnoKanal {
   id          String    @id @default("singleton")
   isActive    Boolean   @default(false)
   activatedAt DateTime?
+  /// Važeći stepen upisa po obračunskom periodu, u promilima (Pravilnik čl. 22 st. 4); samo raste.
+  promilUpisa Int       @default(1)
   updatedAt   DateTime  @updatedAt
 }
 

@@ -1371,11 +1371,11 @@
     },
     "whitepaper": {
       "naslov": "KOLO Whitepaper",
-      "ver": "5.5.9"
+      "ver": "5.6.4"
     },
     "pravilnik": {
       "naslov": "KOLO rendszer szabályzatai",
-      "ver": "5.6.3",
+      "ver": "5.6.4",
       "sviPravilnici": "← Összes szabályzat",
       "pravilnici": "Szabályzatok"
     },
@@ -1408,7 +1408,7 @@
     "meta_rizici_title": "Kockázatvállalási nyilatkozat · KOLO",
     "meta_rizici_desc": "A KOLO rendszerben való részvétel kockázatainak elfogadásáról szóló nyilatkozat, 5.3.7-es verzió",
     "meta_whitepaper_title": "Whitepaper · KOLO",
-    "meta_whitepaper_desc": "KOLO Whitepaper, 5.5.9-os verzió",
+    "meta_whitepaper_desc": "KOLO Whitepaper, 5.6.4-os verzió",
     "meta_pravilnik_title": "Szabályzatok · KOLO",
     "meta_pravilnik_desc": "A KOLO rendszer szabályzatainak indexe, 5.5.8-os verzió",
     "rb": {
@@ -1881,7 +1881,7 @@
     "zrno_jedinica_label": "a döntéshozatal egysége",
     "zrno_uvod": "A ZRNO az, amit a Kolo-őrző őriz. Nem költhető el, nem adható el és nem ruházható át, belőle ered a szavazat a rendszer szabályairól való döntésben. Akkor kapcsol be, amikor a közösség 1 000 000 POEN hozzájárulást tart nyilván.",
     "zrno_upis_naslov": "Hogyan jegyzik be",
-    "zrno_upis_prag": "A ZRNO-t magad jegyzed be a bejegyzéseden lévő POEN-ből, amikor a Kolóban vagy. A bejegyzéshez legalább {prag} POEN kell, egy időszakban pedig legfeljebb a bejegyzésed 1%-át jegyezheted be. Kolo-vendég a bejegyzett ZRNO-t nem aktiválja, amíg egy Kolo-tag meg nem erősíti.",
+    "zrno_upis_prag": "A ZRNO-t magad jegyzed be a bejegyzéseden lévő POEN-ből, amikor a Kolóban vagy. A bejegyzéshez legalább {prag} POEN kell, egy időszakban pedig legfeljebb a bejegyzésed {procenat}%-át jegyezheted be. Ez az arány a rendszer növekedésével együtt nő, legfeljebb 1%-ig. Kolo-vendég a bejegyzett ZRNO-t nem aktiválja, amíg egy Kolo-tag meg nem erősíti.",
     "zrno_upis2": "A ZRNO teljes mennyisége rögzített: 1.000.000, és ez a szám soha nem változik.",
     "zrno_upis3": "Hogy egy ZRNO-hoz mennyi POEN kell, azt az elszámolási együttható határozza meg, amely a forgalomban lévő POEN mennyiségével változik, és csökkenhet is.",
     "zrno_upis4": "A ZRNO nem ruházható át, annál marad, aki bejegyezte.",
@@ -4689,7 +4689,7 @@
     "zrno_naslov": "ZRNO",
     "zrno_uvod": "A ZRNO szavazat a szabályokról való döntésben. Te magad jegyzed be, a saját POEN-edből, amikor a Kolóban vagy. Az a Kolo-tag, aki bejegyzi, Kolo-őrző lesz, szavazatot pedig akkor kap, amikor aktiválja. A ZRNO akkor kapcsol be, amikor a bejegyzett hozzájárulás összesen eléri a(z) {prag} POEN-t.",
     "zrno_upis_naslov": "Hogyan jegyezzük be",
-    "zrno_upis_1": "A bejegyzéshez legalább {min} POEN kell, és egy elszámolási időszakban legfeljebb a POEN-ed 1%-át fordíthatod ZRNO-ra.",
+    "zrno_upis_1": "A bejegyzéshez legalább {min} POEN kell, és egy elszámolási időszakban legfeljebb a POEN-ed {procenat}%-át fordíthatod ZRNO-ra. Ez az arány a rendszer növekedésével együtt nő, legfeljebb 1%-ig.",
     "zrno_upis_2": "ZRNO összesen {ukupno} van, és ez a szám nem változik.",
     "zrno_upis_3": "Hogy egy ZRNO-hoz mennyi POEN kell, azt az elszámolási együttható mondja meg. Nő, amikor új POEN-t jegyeznek be, és csökken, amikor érvénytelenítik.",
     "zrno_upis_4": "A ZRNO nem ruházható át és nem adható el.",

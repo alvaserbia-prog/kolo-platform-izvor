@@ -6,7 +6,7 @@ import { ucitajStatus } from "@/lib/protokol/status";
 import { smeUpisatiZrno } from "@/lib/gornje-kolo-pravila";
 import { prisma } from "@/lib/prisma";
 import { posaljiAdminAlert } from "@/lib/adminAlert";
-import { MINIMUM_POEN_ZA_UPIS_ZRNA, najviseZaUpisZrna, upisZrnaOtvoren, PROCENAT_UPISA_ZRNA_PO_PERIODU } from "@/lib/protokol/zrno";
+import { MINIMUM_POEN_ZA_UPIS_ZRNA, najviseZaUpisZrna, procenatUpisaZaPrikaz, upisZrnaOtvoren, vazeciPromilUpisa } from "@/lib/protokol/zrno";
 import { beogradskiDan } from "@/lib/protokol/obracunski-dan";
 import { proveriDaJeDeoPoceo } from "@/lib/protokol/pocetak-delova";
 
@@ -40,10 +40,11 @@ export async function POST(req: NextRequest) {
   if (!Number.isInteger(poenIznos) || poenIznos <= 0)
     return await greska("Unesi pozitivan broj POENA.", 400);
 
-  // Najviše 1% evidentiranih POEN-a po obračunskom periodu (čl. 22 st. 4)
-  const maxPoen = najviseZaUpisZrna(wallet.balance);
+  // Najviše deo evidentiranih POEN-a po važećem stepenu (čl. 22 st. 4)
+  const promil = vazeciPromilUpisa(kanal);
+  const maxPoen = najviseZaUpisZrna(wallet.balance, promil);
   if (poenIznos > maxPoen)
-    return await greska(`Najviše ${maxPoen.toLocaleString("sr-RS")} POENA na dan (${PROCENAT_UPISA_ZRNA_PO_PERIODU}% tvog zapisa).`, 400);
+    return await greska(`Najviše ${maxPoen.toLocaleString("sr-RS")} POENA na dan (${procenatUpisaZaPrikaz(promil, "sr-RS")}% tvog zapisa).`, 400);
 
   const danas = beogradskiDan();
 

@@ -1371,11 +1371,11 @@
     },
     "whitepaper": {
       "naslov": "KOLO Whitepaper",
-      "ver": "5.5.9"
+      "ver": "5.6.4"
     },
     "pravilnik": {
       "naslov": "Règlements du système KOLO",
-      "ver": "5.6.3",
+      "ver": "5.6.4",
       "sviPravilnici": "← Tous les règlements",
       "pravilnici": "Règlements"
     },
@@ -1408,7 +1408,7 @@
     "meta_rizici_title": "Déclaration d’acceptation des risques · KOLO",
     "meta_rizici_desc": "Déclaration d’acceptation des risques liés à la participation au système KOLO, version 5.3.7",
     "meta_whitepaper_title": "Whitepaper · KOLO",
-    "meta_whitepaper_desc": "KOLO Whitepaper, version 5.5.9",
+    "meta_whitepaper_desc": "KOLO Whitepaper, version 5.6.4",
     "meta_pravilnik_title": "Actes · KOLO",
     "meta_pravilnik_desc": "Index des règlements du système KOLO, version 5.5.8",
     "rb": {
@@ -1881,7 +1881,7 @@
     "zrno_jedinica_label": "unité de décision",
     "zrno_uvod": "Les ZRNO sont ce que garde un gardien du Kolo. Ils ne se dépensent pas, ne se vendent pas et ne se transfèrent pas ; ils donnent une voix dans les décisions sur les règles du système. Ils entrent en service quand la communauté a enregistré 1 000 000 de POEN de contributions.",
     "zrno_upis_naslov": "Comment on les inscrit",
-    "zrno_upis_prag": "Tu inscris toi-même des ZRNO, avec les POEN de ton solde, quand tu es dans le Kolo. Il faut au moins {prag} POEN pour en inscrire, et tu peux utiliser au maximum 1 % de ton solde par période. Un invité du Kolo n’active pas ses ZRNO inscrits tant qu’un membre du Kolo ne l’a pas confirmé.",
+    "zrno_upis_prag": "Tu inscris toi-même des ZRNO, avec les POEN de ton solde, quand tu es dans le Kolo. Il faut au moins {prag} POEN pour en inscrire, et tu peux utiliser au maximum {procenat} % de ton solde par période. Cette part augmente à mesure que le système grandit, jusqu’à 1 %. Un invité du Kolo n’active pas ses ZRNO inscrits tant qu’un membre du Kolo ne l’a pas confirmé.",
     "zrno_upis2": "La quantité totale de ZRNO est fixe, 1 000 000, et ce nombre ne change jamais.",
     "zrno_upis3": "Le nombre de POEN nécessaires pour un ZRNO est donné par le coefficient de calcul, qui change avec la quantité de POEN en circulation et peut aussi baisser.",
     "zrno_upis4": "Les ZRNO ne se transfèrent pas et restent chez celui qui les a inscrits.",
@@ -4689,7 +4689,7 @@
     "zrno_naslov": "ZRNO",
     "zrno_uvod": "Les ZRNO sont une voix dans les décisions sur les règles. Tu les inscris toi-même, avec tes POEN, quand tu es dans le Kolo. Un membre du Kolo qui en inscrit devient gardien du Kolo, et il obtient une voix quand il les active. Les ZRNO entrent en service quand le total des contributions enregistrées atteint {prag} POEN.",
     "zrno_upis_naslov": "Comment on les inscrit",
-    "zrno_upis_1": "Il faut au moins {min} POEN pour en inscrire, et tu peux y consacrer au maximum 1 % de tes POEN par période de calcul.",
+    "zrno_upis_1": "Il faut au moins {min} POEN pour en inscrire, et tu peux y consacrer au maximum {procenat} % de tes POEN par période de calcul. Cette part augmente à mesure que le système grandit, jusqu’à 1 %.",
     "zrno_upis_2": "Il y a {ukupno} ZRNO au total et ce nombre ne change pas.",
     "zrno_upis_3": "Le coefficient de calcul indique combien de POEN il faut pour un ZRNO. Il monte quand de nouveaux POEN sont inscrits et baisse quand des POEN sont annulés.",
     "zrno_upis_4": "Les ZRNO ne se transfèrent pas et ne se vendent pas.",

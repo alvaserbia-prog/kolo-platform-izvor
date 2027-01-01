@@ -1371,11 +1371,11 @@
     },
     "whitepaper": {
       "naslov": "KOLO Whitepaper",
-      "ver": "5.5.9"
+      "ver": "5.6.4"
     },
     "pravilnik": {
       "naslov": "Pravilnici KOLO sistema",
-      "ver": "5.6.3",
+      "ver": "5.6.4",
       "sviPravilnici": "← Svi pravilnici",
       "pravilnici": "Pravilnici"
     },
@@ -1408,7 +1408,7 @@
     "meta_rizici_title": "Izjava o prihvatanju rizika · KOLO",
     "meta_rizici_desc": "Izjava o prihvatanju rizika učešća u KOLO sistemu, verzija 5.3.7",
     "meta_whitepaper_title": "Whitepaper · KOLO",
-    "meta_whitepaper_desc": "KOLO Whitepaper, verzija 5.5.9",
+    "meta_whitepaper_desc": "KOLO Whitepaper, verzija 5.6.4",
     "meta_pravilnik_title": "Akti · KOLO",
     "meta_pravilnik_desc": "Indeks pravilnika KOLO sistema, verzija 5.5.8",
     "rb": {
@@ -1881,7 +1881,7 @@
     "zrno_jedinica_label": "jedinica odlučivanja",
     "zrno_uvod": "ZRNO je ono što čuvar Kola čuva. Ne troši se, ne prodaje se i ne prenosi, a iz njega proizlazi glas u odlučivanju o pravilima sistema. Uključuje se kad zajednica evidentira 1.000.000 POENA doprinosa.",
     "zrno_upis_naslov": "Kako se upisuje",
-    "zrno_upis_prag": "ZRNO upisuješ sam, iz POENA na svom zapisu, kad si u Kolu. Za upis treba najmanje {prag} POENA, a u jednom periodu možeš upisati najviše 1% zapisa. Gost Kola upisano ZRNO ne aktivira dok ga ne potvrdi član Kola.",
+    "zrno_upis_prag": "ZRNO upisuješ sam, iz POENA na svom zapisu, kad si u Kolu. Za upis treba najmanje {prag} POENA, a u jednom periodu možeš upisati najviše {procenat}% zapisa. Taj deo raste kako sistem raste, do 1%. Gost Kola upisano ZRNO ne aktivira dok ga ne potvrdi član Kola.",
     "zrno_upis2": "Ukupna količina ZRNA je fiksna, 1.000.000, i taj broj se nikad ne menja.",
     "zrno_upis3": "Koliko POENA treba za jedno ZRNO određuje obračunski koeficijent, koji se menja sa količinom POENA u opticaju i može i da padne.",
     "zrno_upis4": "ZRNO se ne prenosi i ostaje kod onoga ko ga je upisao.",
@@ -5991,7 +5991,7 @@
     "zrno_naslov": "ZRNO",
     "zrno_uvod": "ZRNO je glas u odlučivanju o pravilima. Upisuješ ga sam, iz svojih POENA, kad si u Kolu. Član Kola koji ga upiše postaje čuvar Kola, a glas dobija kad ga aktivira. ZRNO se uključuje kad ukupan zapisan doprinos dostigne {prag} POENA.",
     "zrno_upis_naslov": "Kako se upisuje",
-    "zrno_upis_1": "Za upis treba najmanje {min} POENA, a u jednom obračunskom periodu na ZRNO možeš utrošiti najviše 1% svojih POENA.",
+    "zrno_upis_1": "Za upis treba najmanje {min} POENA, a u jednom obračunskom periodu na ZRNO možeš utrošiti najviše {procenat}% svojih POENA. Taj deo raste kako sistem raste, do 1%.",
     "zrno_upis_2": "ZRNA ima ukupno {ukupno} i taj broj se ne menja.",
     "zrno_upis_3": "Koliko POENA treba za jedno ZRNO kaže obračunski koeficijent. On raste kad se upisuju novi POENI, a pada kad se poništavaju.",
     "zrno_upis_4": "ZRNO se ne prenosi i ne prodaje.",

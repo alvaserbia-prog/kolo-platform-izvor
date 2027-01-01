@@ -12,6 +12,7 @@ import {
   smeDelegirati,
   smeOtpisatiZrno,
   smeUpisatiZrno,
+  vazeciPromilUpisa,
 } from "@/lib/protokol/zrno";
 import { ucitajStatus } from "@/lib/protokol/status";
 import { beogradskiDan } from "@/lib/protokol/obracunski-dan";
@@ -75,6 +76,7 @@ export default async function ZrnoPage() {
       poenBalans={wallet?.balance ?? 0}
       koeficijent={koeficijent}
       kanalAktivan={kanal?.isActive ?? false}
+      promilUpisa={vazeciPromilUpisa(kanal)}
       polozaj={polozajZrna(st, slobodno + aktivno)}
       jeBezPotvrde={st === "CLAN_BEZ_POTVRDE"}
       jeClanKolaBezZrna={st === "CLAN_KOLA"}

@@ -13,7 +13,7 @@ import { useDijalog } from "@/components/ui/Dijalog";
 import { useState, useCallback, type ReactNode } from "react";
 import Link from "next/link";
 import { intlTag } from "@/lib/format";
-import { najviseZaUpisZrna, PROCENAT_UPISA_ZRNA_PO_PERIODU } from "@/lib/zrno-upis-pravila";
+import { najviseZaUpisZrna, procenatUpisaZaPrikaz } from "@/lib/zrno-upis-pravila";
 import { glasackaMoc as mocIz } from "@/lib/gornje-kolo-pravila";
 import { useRouter } from "next/navigation";
 import { useTranslations, useLocale } from "next-intl";
@@ -28,6 +28,8 @@ interface Props {
   poenBalans: number;
   koeficijent: number;
   kanalAktivan: boolean;
+  /** Važeći stepen upisa po obračunskom periodu, u promilima (Pravilnik čl. 22 st. 4); stiže sa servera. */
+  promilUpisa: number;
   /** Set 4.8.2: ograničenje upisanog ZRNA koje se objašnjava (`zamrznuto` / `bez_potvrde`); prop se zove `polozaj` iz istorijskih razloga. */
   polozaj: "zamrznuto" | "bez_potvrde" | null;
   /** Gost Kola: upisom ne postaje čuvar Kola (Pravilnik čl. 22 st. 3, 28 st. 3). */
@@ -195,7 +197,7 @@ function DoPonoci({ upisZahtev, otpisZahtev, statusZahtevi, onRefresh }: Props &
  */
 function PromenaZrna(props: Props & { onRefresh: () => void }) {
   const {
-    slobodno, aktivno, poenBalans, koeficijent, minimumPoenZaUpis, jePrimalacPodrske,
+    slobodno, aktivno, poenBalans, koeficijent, promilUpisa, minimumPoenZaUpis, jePrimalacPodrske,
     upisZahtev, jeBezPotvrde, jeClanKolaBezZrna, smeUpis, smeAktivirati, polozaj, onRefresh,
   } = props;
   const t = useTranslations("zrno");
@@ -209,7 +211,7 @@ function PromenaZrna(props: Props & { onRefresh: () => void }) {
   const [poruka, setPoruka] = useState<{ text: string; ok: boolean } | null>(null);
 
   const n = Math.floor(Number(iznos) || 0);
-  const maxUpis = najviseZaUpisZrna(poenBalans);
+  const maxUpis = najviseZaUpisZrna(poenBalans, promilUpisa);
   const ispodMinimuma = poenBalans < minimumPoenZaUpis;
 
   // Zamrznuto ZRNO se ne menja (čl. 29 st. 1) — to već kaže upozorenje iznad.
@@ -309,7 +311,7 @@ function PromenaZrna(props: Props & { onRefresh: () => void }) {
             oznaka={oznaka}
             pomoc={
               radnja === "upis"
-                ? t("upis_max", { max: broj(maks), procenat: PROCENAT_UPISA_ZRNA_PO_PERIODU })
+                ? t("upis_max", { max: broj(maks), procenat: procenatUpisaZaPrikaz(promilUpisa, intlTag(locale)) })
                 : t("najvise_n", { n: broj(maks) })
             }
           >

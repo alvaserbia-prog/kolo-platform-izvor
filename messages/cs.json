@@ -1371,11 +1371,11 @@
     },
     "whitepaper": {
       "naslov": "KOLO Whitepaper",
-      "ver": "5.5.9"
+      "ver": "5.6.4"
     },
     "pravilnik": {
       "naslov": "Řády systému KOLO",
-      "ver": "5.6.3",
+      "ver": "5.6.4",
       "sviPravilnici": "← Všechny řády",
       "pravilnici": "Řády"
     },
@@ -1408,7 +1408,7 @@
     "meta_rizici_title": "Prohlášení o přijetí rizika · KOLO",
     "meta_rizici_desc": "Prohlášení o přijetí rizika účasti v systému KOLO, verze 5.3.7",
     "meta_whitepaper_title": "Whitepaper · KOLO",
-    "meta_whitepaper_desc": "KOLO Whitepaper, verze 5.5.9",
+    "meta_whitepaper_desc": "KOLO Whitepaper, verze 5.6.4",
     "meta_pravilnik_title": "Akty · KOLO",
     "meta_pravilnik_desc": "Přehled řádů systému KOLO, verze 5.5.8",
     "rb": {
@@ -1881,7 +1881,7 @@
     "zrno_jedinica_label": "jednotka rozhodování",
     "zrno_uvod": "ZRNO je to, co strážce Kola střeží. Nespotřebovává se, neprodává se a nepřevádí se a vychází z něj hlas v rozhodování o pravidlech systému. Zapojí se, až společenství zaeviduje příspěvky za 1 000 000 POENŮ.",
     "zrno_upis_naslov": "Jak se zapisuje",
-    "zrno_upis_prag": "ZRNO si zapisuješ sám, z POENŮ ve svém záznamu, když jsi v Kole. K zápisu je potřeba alespoň {prag} POENŮ a v jednom období můžeš zapsat nejvýše 1 % záznamu. Host Kola zapsané ZRNO neaktivuje, dokud ho nepotvrdí člen Kola.",
+    "zrno_upis_prag": "ZRNO si zapisuješ sám, z POENŮ ve svém záznamu, když jsi v Kole. K zápisu je potřeba alespoň {prag} POENŮ a v jednom období můžeš zapsat nejvýše {procenat} % záznamu. Tento podíl roste s růstem systému, až do 1 %. Host Kola zapsané ZRNO neaktivuje, dokud ho nepotvrdí člen Kola.",
     "zrno_upis2": "Celkové množství ZRNA je pevné, 1 000 000, a toto číslo se nikdy nemění.",
     "zrno_upis3": "Kolik POENŮ je potřeba na jedno ZRNO, určuje zúčtovací koeficient, který se mění s množstvím POENŮ v oběhu a může i klesnout.",
     "zrno_upis4": "ZRNO se nepřevádí a zůstává u toho, kdo si ho zapsal.",
@@ -4689,7 +4689,7 @@
     "zrno_naslov": "ZRNO",
     "zrno_uvod": "ZRNO je hlas v rozhodování o pravidlech. Zapisuješ si ho sám ze svých POENŮ, když jsi v Kole. Člen Kola, který si ho zapíše, se stává strážcem Kola a hlas dostane, když ho aktivuje. ZRNO se zapojí, až celkový zapsaný příspěvek dosáhne {prag} POENŮ.",
     "zrno_upis_naslov": "Jak se zapisuje",
-    "zrno_upis_1": "K zápisu je potřeba alespoň {min} POENŮ a v jednom zúčtovacím období můžeš na ZRNO vynaložit nejvýše 1 % svých POENŮ.",
+    "zrno_upis_1": "K zápisu je potřeba alespoň {min} POENŮ a v jednom zúčtovacím období můžeš na ZRNO vynaložit nejvýše {procenat} % svých POENŮ. Tento podíl roste s růstem systému, až do 1 %.",
     "zrno_upis_2": "ZRN je celkem {ukupno} a tento počet se nemění.",
     "zrno_upis_3": "Kolik POENŮ je potřeba na jedno ZRNO, říká zúčtovací koeficient. Roste, když se zapisují nové POENY, a klesá, když se ruší.",
     "zrno_upis_4": "ZRNO se nepřevádí a neprodává.",

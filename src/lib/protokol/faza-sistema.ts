@@ -20,6 +20,7 @@ const PROTOKOL_WALLET_ID = "banka-singleton";
 /** Prag prelaza Faze 1 → Faze 2 (Pravilnik čl. 41 st. 1); živi u `faza-sistema-pravila.ts`. */
 import { PRAG_FAZE_2_POEN } from "@/lib/faza-sistema-pravila";
 export { PRAG_FAZE_2_POEN };
+import { promilZaUkupnoPoena } from "@/lib/zrno-upis-pravila";
 
 export type FazaSistema = "FAZA_1" | "FAZA_2";
 
@@ -84,6 +85,21 @@ export async function proveriIAktivirajFazu2(): Promise<FazaStatus> {
     kanalAktiviranAt,
     preslaNaFazu2SadasnjomProverom: preslaSada,
   };
+}
+
+/**
+ * Podiže stepen upisa ZRNA prema ukupnom broju POEN-a na kraju obračunskog perioda
+ * (Pravilnik čl. 22 st. 4); važi od narednog perioda. Ako je pređeno više pragova,
+ * upisuje najviši. 🔴 Samo podiže: uslov `lt` ne pušta vraćanje na manji deo kad
+ * ukupan broj POEN-a opadne. Ovo je jedino mesto koje kolonu menja.
+ */
+export async function podigniStepenUpisaZrna(): Promise<{ promil: number; podignut: boolean }> {
+  const promil = promilZaUkupnoPoena(await ukupnoEvidentiranoPoen());
+  const r = await prisma.zrnoKanal.updateMany({
+    where: { id: "singleton", promilUpisa: { lt: promil } },
+    data: { promilUpisa: promil },
+  });
+  return { promil, podignut: r.count > 0 };
 }
 
 /**

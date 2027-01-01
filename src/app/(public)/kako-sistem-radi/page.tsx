@@ -9,7 +9,8 @@ import { klaseDugmeta } from "@/components/ui/Dugme";
 import { IZNOS as IZNOS_PRVOG_OGLASA } from "@/lib/doprinos-pravila";
 import { POEN_VERIFIKOVANI } from "@/lib/protokol/dokaz-stvarnosti";
 import { IZNOS_DOMACA_HRANA, MIN_OGLASA_DOMACE_HRANE } from "@/lib/domaca-hrana-pravila";
-import { MINIMUM_POEN_ZA_UPIS_ZRNA, UKUPNO_ZRNA } from "@/lib/protokol/zrno";
+import { MINIMUM_POEN_ZA_UPIS_ZRNA, procenatUpisaZaPrikaz, UKUPNO_ZRNA, vazeciPromilUpisa } from "@/lib/protokol/zrno";
+import { prisma } from "@/lib/prisma";
 import { PRAG_FAZE_2_POEN } from "@/lib/protokol/faza-sistema";
 import {
   BLOK,
@@ -60,7 +61,11 @@ export default async function PoenIZrnoPage() {
   const t = await getTranslations("stranaPoen");
   const locale = await getLocale();
   const broj = (n: number) => n.toLocaleString(intlTag(locale));
-  const session = await sesija();
+  const [session, kanal] = await Promise.all([
+    sesija(),
+    prisma.zrnoKanal.findUnique({ where: { id: "singleton" }, select: { promilUpisa: true } }),
+  ]);
+  const procenatUpisa = procenatUpisaZaPrikaz(vazeciPromilUpisa(kanal), intlTag(locale));
   const prijavljen = !!session?.user?.id && !session.user.oauthPending;
   const prag = broj(PRAG_FAZE_2_POEN);
 
@@ -123,7 +128,7 @@ export default async function PoenIZrnoPage() {
             <Spisak
               znak="zlatni"
               stavke={[
-                t("zrno_upis_1", { min: broj(MINIMUM_POEN_ZA_UPIS_ZRNA) }),
+                t("zrno_upis_1", { min: broj(MINIMUM_POEN_ZA_UPIS_ZRNA), procenat: procenatUpisa }),
                 t("zrno_upis_2", { ukupno: broj(UKUPNO_ZRNA) }),
                 t("zrno_upis_3"),
                 t("zrno_upis_4"),

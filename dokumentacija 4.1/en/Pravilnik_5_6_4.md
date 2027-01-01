@@ -316,7 +316,22 @@ A donation of money to the Foundation and sponsorship, in money and in goods and
 
 (3) ZRNO is inscribed by a participant; a Kolo candidate does not inscribe ZRNO. A Kolo guest does not activate inscribed ZRNO and does not become a Kolo keeper by inscription until confirmed (Article 28 paragraph 3).
 
-(4) ZRNO may be inscribed while the participant's record amounts to at least 10,000 POEN. In one accounting period, a participant may use at most 1% of their recorded POEN for ZRNO inscription.
+(4) ZRNO may be inscribed while the participant's record amounts to at least 10,000 POEN. In one accounting period, a participant may use for ZRNO inscription at most the share of their recorded POEN determined by the total number of POEN recorded in the system:
+
+| Total number of POEN recorded in the system | At most per accounting period |
+|---|---|
+| from 1,000,000 | 0.1% |
+| from 2,000,000 | 0.2% |
+| from 4,000,000 | 0.3% |
+| from 8,000,000 | 0.4% |
+| from 12,000,000 | 0.5% |
+| from 18,000,000 | 0.6% |
+| from 24,000,000 | 0.7% |
+| from 32,000,000 | 0.8% |
+| from 40,000,000 | 0.9% |
+| from 50,000,000 | 1% |
+
+The larger share applies from the accounting period following the period in which the total number of POEN first reached the threshold in the table. A later decrease in the total number of POEN does not restore a smaller share.
 
 (5) Inscription is initiated by the participant. The Protocol checks whether the conditions are met and executes the inscription if they are met; inscription is not a discretionary decision and no actor in the system approves or rejects it. Upon inscription, the Protocol reduces that participant's recorded POEN pursuant to the accounting coefficient applicable for the current accounting period.
 
@@ -530,7 +545,7 @@ The Upper Kolo is a special body of the Foundation established by this Rulebook,
 
 (1) A decision of the Upper Kolo may neither change the principles and limits of the common good (Article 10) nor circumvent the statutory obligations of the Management Board.
 
-(2) Nor may a decision of the Upper Kolo change the total number of ZRNO (Article 21, paragraph 2), the manner of calculating the accounting coefficient (Article 25, paragraph 2) or the rule of square-root voting (Article 44, paragraph 1).
+(2) Nor may a decision of the Upper Kolo change the total number of ZRNO (Article 21, paragraph 2), the largest share of recorded POEN that may be used for ZRNO inscription in one accounting period (Article 22, paragraph 4), the manner of calculating the accounting coefficient (Article 25, paragraph 2) or the rule of square-root voting (Article 44, paragraph 1).
 
 (3) The limitation in paragraph 2 also binds the Management Board: the Foundation undertakes not to change those rules either in Phase 1 or in Phase 2.
 

@@ -2,7 +2,7 @@ import { NextRequest, NextResponse, after } from "next/server";
 import { greska } from "@/lib/greska-api";
 import { izvrsiNocnuEmisiju } from "@/lib/protokol/programi";
 import { izvrsiZrnoOperacije } from "@/lib/protokol/zrno";
-import { proveriIAktivirajFazu2 } from "@/lib/protokol/faza-sistema";
+import { podigniStepenUpisaZrna, proveriIAktivirajFazu2 } from "@/lib/protokol/faza-sistema";
 import { zapisiDnevniSnimak } from "@/lib/protokol/pokazatelji";
 import { proveriIEvidentirajKorak } from "@/lib/protokol/osnivacki";
 import { jePonocUSrbiji } from "@/lib/protokol/obracunski-dan";
@@ -106,6 +106,19 @@ async function nocniObracun(datum: Date, opcije: { osnivacki: boolean }) {
     // jer obračun zavisi od konačnog stanja Protokola za obračunski period.
     const faza = await proveriIAktivirajFazu2();
 
+    // 3a. Stepen upisa ZRNA (Pravilnik čl. 22 st. 4): posle ZRNO operacija i emisija, pa
+    // važi od narednog perioda. Samo na stvarnom kraju perioda — ručni poziv usred perioda
+    // bi veći deo pustio u istom periodu. Izolovano: preskočeno hvata naredna noć.
+    let stepenUpisa: unknown = null;
+    if (opcije.osnivacki) {
+      try {
+        stepenUpisa = await podigniStepenUpisaZrna();
+      } catch (e) {
+        console.error("[CRON] Greška pri stepenu upisa ZRNA:", e);
+        stepenUpisa = { error: String(e) };
+      }
+    }
+
     // 4. Pokazatelji sistema (odluka vlasnika 15.11.2026): dnevni snimak zbirnih
     // brojeva, javno dostupan kroz `/api/javno/pokazatelji`. Posle svega, jer meri
     // konačno stanje perioda; izolovano — pokazatelj nema dejstvo i ne sme da obori obračun.
@@ -118,7 +131,7 @@ async function nocniObracun(datum: Date, opcije: { osnivacki: boolean }) {
       pokazatelji = { error: String(e) };
     }
 
-    return NextResponse.json({ ok: true, programi, zrno, osnivacki, pokroviteljstvo, faza, pokazatelji });
+    return NextResponse.json({ ok: true, programi, zrno, osnivacki, pokroviteljstvo, faza, stepenUpisa, pokazatelji });
   } catch (err) {
     console.error("[CRON] Greška pri nocnoj emisiji:", err);
     return await greska("Greška pri izvršavanju emisije.", 500);

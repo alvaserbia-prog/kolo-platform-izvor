@@ -136,8 +136,9 @@ const PRAVILNICI: Record<string, { fajl: string; verzija: string }> = {
     // 5.5.9 — čl. 38: prvi oglas 1.200 POEN-a; čl. 55 st. 4: jednokratan preračun starih zapisa (odluka vlasnika 31.12.2026).
     // 5.6.1 — čl. 16 st. 6: jedinica u kojoj se POEN prikazuje (odluka vlasnika 01.01.2027).
     // 5.6.3 — čl. 55 st. 4: preračunom su obuhvaćeni i početni zapisi osnivača (odluka vlasnika 01.01.2027).
-    fajl: "Pravilnik_5_6_3.md",
-    verzija: "5.6.3",
+    // 5.6.4 — čl. 22 st. 4 i čl. 45 st. 2: upis ZRNA po stepenima, 0,1% do 1% (odluke vlasnika 01.01.2027).
+    fajl: "Pravilnik_5_6_4.md",
+    verzija: "5.6.4",
   },
   // 4.4.6 — čl. 12 st. 4 više ne prenosi nadležnost za opšte akte na Gornje Kolo
   // (akt nižeg ranga to ne može po sopstvenom čl. 8 st. 2); nov st. 6.

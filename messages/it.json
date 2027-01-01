@@ -1371,11 +1371,11 @@
     },
     "whitepaper": {
       "naslov": "Whitepaper KOLO",
-      "ver": "5.5.9"
+      "ver": "5.6.4"
     },
     "pravilnik": {
       "naslov": "Regolamenti del sistema KOLO",
-      "ver": "5.6.3",
+      "ver": "5.6.4",
       "sviPravilnici": "← Tutti i regolamenti",
       "pravilnici": "Regolamenti"
     },
@@ -1408,7 +1408,7 @@
     "meta_rizici_title": "Dichiarazione di accettazione dei rischi · KOLO",
     "meta_rizici_desc": "Dichiarazione di accettazione dei rischi della partecipazione al sistema KOLO, versione 5.3.7",
     "meta_whitepaper_title": "Whitepaper · KOLO",
-    "meta_whitepaper_desc": "Whitepaper KOLO, versione 5.5.9",
+    "meta_whitepaper_desc": "Whitepaper KOLO, versione 5.6.4",
     "meta_pravilnik_title": "Atti · KOLO",
     "meta_pravilnik_desc": "Indice dei regolamenti del sistema KOLO, versione 5.5.8",
     "rb": {
@@ -1881,7 +1881,7 @@
     "zrno_jedinica_label": "unità per decidere",
     "zrno_uvod": "Lo ZRNO è ciò che il custode del Kolo custodisce. Non si consuma, non si vende e non si trasferisce, e da esso deriva il voto nelle decisioni sulle regole del sistema. Si attiva quando la comunità avrà annotato contributi per 1.000.000 di POEN.",
     "zrno_upis_naslov": "Come si annota",
-    "zrno_upis_prag": "Lo ZRNO lo annoti tu, dai POEN della tua annotazione, quando sei nel Kolo. Per farlo servono almeno {prag} POEN, e in un periodo puoi usare al massimo l’1% della tua annotazione. L’ospite del Kolo non può attivare lo ZRNO annotato finché un membro del Kolo non lo conferma.",
+    "zrno_upis_prag": "Lo ZRNO lo annoti tu, dai POEN della tua annotazione, quando sei nel Kolo. Per farlo servono almeno {prag} POEN, e in un periodo puoi usare al massimo il {procenat}% della tua annotazione. Questa quota cresce man mano che il sistema cresce, fino all’1%. L’ospite del Kolo non può attivare lo ZRNO annotato finché un membro del Kolo non lo conferma.",
     "zrno_upis2": "La quantità totale di ZRNO è fissa, 1.000.000, e questo numero non cambia mai.",
     "zrno_upis3": "Quanti POEN servono per uno ZRNO lo determina il coefficiente di calcolo, che cambia con la quantità di POEN in circolazione e può anche scendere.",
     "zrno_upis4": "Lo ZRNO non si trasferisce e resta a chi lo ha fatto annotare.",
@@ -4689,7 +4689,7 @@
     "zrno_naslov": "ZRNO",
     "zrno_uvod": "Lo ZRNO è un voto nelle decisioni sulle regole. Lo annoti tu, dai tuoi POEN, quando sei nel Kolo. Un membro del Kolo che lo annota diventa custode del Kolo, e ottiene il voto quando lo attiva. Lo ZRNO si avvia quando il contributo totale annotato raggiunge {prag} POEN.",
     "zrno_upis_naslov": "Come si annota",
-    "zrno_upis_1": "Per annotarlo servono almeno {min} POEN, e in un periodo di calcolo puoi impiegare per lo ZRNO al massimo l’1% dei tuoi POEN.",
+    "zrno_upis_1": "Per annotarlo servono almeno {min} POEN, e in un periodo di calcolo puoi impiegare per lo ZRNO al massimo il {procenat}% dei tuoi POEN. Questa quota cresce man mano che il sistema cresce, fino all’1%.",
     "zrno_upis_2": "Gli ZRNO sono in tutto {ukupno} e questo numero non cambia.",
     "zrno_upis_3": "Quanti POEN servono per uno ZRNO lo dice il coefficiente di calcolo. Sale quando vengono annotati nuovi POEN e scende quando vengono annullati.",
     "zrno_upis_4": "Lo ZRNO non si cede e non si vende.",
