@@ -129,7 +129,7 @@ Kdor potrdi ali uvede nekoga, ki ni resnična oseba, izgubi tistih 1.200 POENOV,
         pitanje: `Živim zunaj Srbije, ali lahko sodelujem?`,
         odgovor: `Lahko. KOLO je odprto za vse države, možnosti pa dodajamo, kakor prihajajo ljudje iz njih. Po državljanstvu ne sprašujemo in dokumentov ne zahtevamo. Kje živiš, se ve po kraju, ki ga vpišeš v račun.
 
-Kdor živi zunaj Srbije, odpre račun, objavlja oglase, daje in prejema, piše drugim in vstopi v Kolo kot vsi drugi: uvede ga nekdo, ki ga pozna, ta pa je lahko kjer koli. Kdor živi v Bosni in Hercegovini, Črni gori ali na Hrvaškem, dobi tudi POENE za domačo hrano in jemlje bone, ko vstopi v Kolo, pa lahko vpiše podjetje ali kmetijo in pripravi bone.
+Kdor živi zunaj Srbije, odpre račun, objavlja oglase, daje in prejema, piše drugim in vstopi v Kolo kot vsi drugi: uvede ga nekdo, ki ga pozna, ta pa je lahko kjer koli. Kdor živi v Bosni in Hercegovini, Črni gori, na Hrvaškem ali v Sloveniji, dobi tudi POENE za domačo hrano in jemlje bone, ko vstopi v Kolo, pa lahko vpiše podjetje ali kmetijo in pripravi bone.
 
 Zanje za zdaj niso na voljo donacije, pokroviteljstvo v denarju, nabave, naloge za skupnost, zadruge in programi podpore. Kdor živi v kateri drugi državi, za zdaj ne sodeluje niti pri domači hrani, bonih in pokroviteljstvu.
 
@@ -291,7 +291,7 @@ Skupni vpisani znesek, število korakov in preostanek do meje so na strani „Us
       {
         id: 24,
         pitanje: `Kaj so pokrovitelji in v čem se pokroviteljstvo razlikuje od donacije?`,
-        odgovor: `Donacijo da človek, v denarju. Pokrovitelj je podjetje, društvo ali registrirana kmetija, ki z boni daje blago ali storitve, iz Srbije, Bosne in Hercegovine, Črne gore ali Hrvaške. Pokroviteljstvo v denarju se še ni začelo.
+        odgovor: `Donacijo da človek, v denarju. Pokrovitelj je podjetje, društvo ali registrirana kmetija, ki z boni daje blago ali storitve, iz Srbije, Bosne in Hercegovine, Črne gore, Hrvaške ali Slovenije. Pokroviteljstvo v denarju se še ni začelo.
 
 Podjetje ali kmetijo vpiše nekdo, ki je v Kolu, na strani „Podjetja in kmetije“. Ko Fundacija vpis odobri, ta oseba pripravi bone: napiše, kaj se dobi, koliko je bonov in ceno iz cenika. Vpiše se ji toliko POENOV, kolikor znaša vrednost pogodbe: en dinar, en POEN. Najmanjša vrednost je 10.000 dinarjev, prvič pa največ 40.000. Cena v markah in evrih se računa takole: 1 KM je 60 dinarjev, 1 evro 120 dinarjev.
 
@@ -327,7 +327,7 @@ Ko objaviš tretji oglas, gredo vsi trije Fundaciji v pregled. Oglasi so medtem 
       {
         id: 106,
         pitanje: `Imam registrirano kmetijo. Ali lahko dajem bone?`,
-        odgovor: `Lahko, ko si v Kolu. Kmetijo vpišeš s številko iz registra (BPG), ko Fundacija vpis odobri, pa pripraviš bone. To velja tudi za kmetije iz Bosne in Hercegovine, Črne gore in Hrvaške.
+        odgovor: `Lahko, ko si v Kolu. Kmetijo vpišeš s številko iz registra (BPG), ko Fundacija vpis odobri, pa pripraviš bone. To velja tudi za kmetije iz Bosne in Hercegovine, Črne gore, Hrvaške in Slovenije.
 
 Boni in POENI za domačo hrano so dve ločeni stvari: lahko narediš eno, drugo ali oboje.`,
         link: { href: "/postani-pokrovitelj/upis?vrsta=GAZDINSTVO", label: "Vpiši podjetje ali kmetijo" },

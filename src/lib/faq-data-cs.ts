@@ -129,7 +129,7 @@ Kdo potvrdí nebo uvede někoho, kdo není skutečnou osobou, přijde o těch 1�
         pitanje: `Žiji mimo Srbsko, mohu se zapojit?`,
         odgovor: `Můžeš. KOLO je otevřené pro všechny státy a možnosti přidáváme podle toho, jak z nich lidé přicházejí. Na občanství se neptáme a doklady nevyžadujeme. Kde žiješ, se pozná podle místa, které zapíšeš k účtu.
 
-Kdo žije mimo Srbsko, otevře si účet, podává inzeráty, dává a přijímá, píše ostatním a vstupuje do Kola jako všichni ostatní: uvede ho někdo, kdo ho zná, a ten může být kdekoli. Kdo žije v Bosně a Hercegovině, Černé Hoře nebo Chorvatsku, dostává i POENY za domácí potraviny, bere si poukazy, a když vstoupí do Kola, může zapsat firmu nebo hospodářství a vytvořit poukazy.
+Kdo žije mimo Srbsko, otevře si účet, podává inzeráty, dává a přijímá, píše ostatním a vstupuje do Kola jako všichni ostatní: uvede ho někdo, kdo ho zná, a ten může být kdekoli. Kdo žije v Bosně a Hercegovině, Černé Hoře, Chorvatsku nebo Slovinsku, dostává i POENY za domácí potraviny, bere si poukazy, a když vstoupí do Kola, může zapsat firmu nebo hospodářství a vytvořit poukazy.
 
 Zatím pro ně nejsou otevřené dary, patronát v penězích, nákupy, úkoly pro společenství, družstva a programy podpory. Kdo žije v některém jiném státě, zatím se neúčastní ani domácích potravin, poukazů a patronátu.
 
@@ -291,7 +291,7 @@ Celkový zapsaný počet, počet kroků a zbytek do hranice najdeš na stránce 
       {
         id: 24,
         pitanje: `Kdo jsou patroni a jaký je rozdíl oproti daru?`,
-        odgovor: `Dar dává člověk, v penězích. Patron je firma, spolek nebo registrované hospodářství ze Srbska, Bosny a Hercegoviny, Černé Hory nebo Chorvatska, které dává zboží nebo služby prostřednictvím poukazů. Patronát v penězích ještě nezačal.
+        odgovor: `Dar dává člověk, v penězích. Patron je firma, spolek nebo registrované hospodářství ze Srbska, Bosny a Hercegoviny, Černé Hory, Chorvatska nebo Slovinska, které dává zboží nebo služby prostřednictvím poukazů. Patronát v penězích ještě nezačal.
 
 Firmu nebo hospodářství zapíše někdo, kdo je v Kole, na stránce „Firmy a hospodářství“. Jakmile Nadace zápis schválí, vytváří tento uživatel poukazy: napíše, co na poukaz člověk dostane, kolik poukazů bude a cenu z ceníku. Zapíše se mu tolik POENŮ, kolik je hodnota smlouvy: jeden dinár, jeden POEN. Nejnižší hodnota je 10 000 dinárů a napoprvé nejvýše 40 000. Cena v markách a eurech se počítá takto: 1 KM je 60 dinárů, 1 euro 120 dinárů.
 
@@ -327,7 +327,7 @@ Když podáš třetí inzerát, všechny tři se dostanou k Nadaci k posouzení.
       {
         id: 106,
         pitanje: `Mám registrované hospodářství. Mohu dávat poukazy?`,
-        odgovor: `Můžeš, když jsi v Kole. Zapíšeš hospodářství s číslem z registru (BPG), a jakmile Nadace zápis schválí, vytváříš poukazy. Platí to i pro hospodářství z Bosny a Hercegoviny, Černé Hory a Chorvatska.
+        odgovor: `Můžeš, když jsi v Kole. Zapíšeš hospodářství s číslem z registru (BPG), a jakmile Nadace zápis schválí, vytváříš poukazy. Platí to i pro hospodářství z Bosny a Hercegoviny, Černé Hory, Chorvatska a Slovinska.
 
 Poukazy a POENY za domácí potraviny jsou dvě oddělené věci: můžeš udělat jedno, druhé nebo obojí.`,
         link: { href: "/postani-pokrovitelj/upis?vrsta=GAZDINSTVO", label: "Zapiš firmu nebo hospodářství" },

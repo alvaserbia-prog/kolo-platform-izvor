@@ -129,7 +129,7 @@ Quien confirma o introduce a alguien que no es una persona real pierde esos 1200
         pitanje: `Vivo fuera de Serbia, ¿puedo participar?`,
         odgovor: `Sí. KOLO está abierto a todos los países y añadimos posibilidades a medida que llega gente de ellos. No se pregunta la nacionalidad ni se piden documentos. Dónde vives se sabe por la localidad que indicas en tu cuenta.
 
-Quien vive fuera de Serbia abre una cuenta, publica anuncios, da y recibe, escribe a otros y entra en el Kolo como todos los demás: lo introduce alguien que lo conoce, y esa persona puede estar en cualquier lugar. Quien vive en Bosnia y Herzegovina, en Montenegro o en Croacia recibe también POEN por alimentos caseros, coge vales y, cuando entra en el Kolo, puede inscribir una empresa o explotación y crear vales.
+Quien vive fuera de Serbia abre una cuenta, publica anuncios, da y recibe, escribe a otros y entra en el Kolo como todos los demás: lo introduce alguien que lo conoce, y esa persona puede estar en cualquier lugar. Quien vive en Bosnia y Herzegovina, en Montenegro, en Croacia o en Eslovenia recibe también POEN por alimentos caseros, coge vales y, cuando entra en el Kolo, puede inscribir una empresa o explotación y crear vales.
 
 Por ahora no tienen abiertas las donaciones, el patrocinio en dinero, las compras, las tareas para la comunidad, las cooperativas ni los programas de apoyo. Quien vive en otro país por ahora tampoco participa en los alimentos caseros, los vales y el patrocinio.
 
@@ -291,7 +291,7 @@ El total anotado, el número de pasos y lo que falta hasta el límite están en 
       {
         id: 24,
         pitanje: `¿Qué son los patrocinadores y en qué se diferencian de una donación?`,
-        odgovor: `La donación la hace una persona, en dinero. El patrocinador es una empresa, una asociación o una explotación agrícola registrada, de Serbia, Bosnia y Herzegovina, Montenegro o Croacia, que da productos o servicios con vales. El patrocinio en dinero aún no ha empezado.
+        odgovor: `La donación la hace una persona, en dinero. El patrocinador es una empresa, una asociación o una explotación agrícola registrada, de Serbia, Bosnia y Herzegovina, Montenegro, Croacia o Eslovenia, que da productos o servicios con vales. El patrocinio en dinero aún no ha empezado.
 
 Una empresa o explotación la inscribe alguien que está en el Kolo, en la página «Empresas y explotaciones». Cuando la Fundación aprueba la inscripción, crea vales: escribe qué se recibe, cuántos vales hay y el precio de la lista de precios. Se le anotan tantos POEN como vale el contrato: un dinar, un POEN. El valor mínimo es de 10.000 dinares y, la primera vez, como máximo de 40.000. Los precios en marcos y euros se calculan así: 1 KM son 60 dinares y 1 euro, 120 dinares.
 
@@ -327,7 +327,7 @@ Cuando publicas el tercer anuncio, los tres llegan a la Fundación para su revis
       {
         id: 106,
         pitanje: `Tengo una explotación agrícola registrada. ¿Puedo ofrecer vales?`,
-        odgovor: `Sí, cuando estés en el Kolo. Inscribes la explotación con su número de registro (BPG) y, cuando la Fundación aprueba la inscripción, creas vales. Vale también para las explotaciones de Bosnia y Herzegovina, de Montenegro y de Croacia.
+        odgovor: `Sí, cuando estés en el Kolo. Inscribes la explotación con su número de registro (BPG) y, cuando la Fundación aprueba la inscripción, creas vales. Vale también para las explotaciones de Bosnia y Herzegovina, de Montenegro, de Croacia y de Eslovenia.
 
 Los vales y los POEN por alimentos caseros son dos cosas distintas: puedes hacer una, la otra o ambas.`,
         link: { href: "/postani-pokrovitelj/upis?vrsta=GAZDINSTVO", label: "Inscribir una empresa o explotación" },

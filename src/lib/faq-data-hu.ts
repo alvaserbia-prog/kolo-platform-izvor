@@ -140,7 +140,7 @@ Aki olyasvalakit erősít meg vagy vezet be, aki nem valódi személy, elveszít
         pitanje: `Szerbián kívül élek, részt vehetek?`,
         odgovor: `Igen. A KOLO minden ország előtt nyitva áll, a lehetőségeket pedig aszerint bővítjük, ahogy onnan emberek érkeznek. Az állampolgárságot nem kérdezzük, dokumentumokat nem kérünk. Hogy hol élsz, az a fiókodban megadott településből derül ki.
 
-Aki Szerbián kívül él, ugyanúgy nyit fiókot, ad fel hirdetéseket, ad és kap, ír másoknak és lép be a Kolóba, mint bárki más: valaki vezeti be, aki ismeri, és aki bárhol lehet. Aki Bosznia-Hercegovinában, Montenegróban vagy Horvátországban él, a házi élelmiszerért is kap POEN-t, utalványokat vehet fel, és ha belépett a Kolóba, céget vagy gazdaságot jegyezhet be, és utalványokat készíthet.
+Aki Szerbián kívül él, ugyanúgy nyit fiókot, ad fel hirdetéseket, ad és kap, ír másoknak és lép be a Kolóba, mint bárki más: valaki vezeti be, aki ismeri, és aki bárhol lehet. Aki Bosznia-Hercegovinában, Montenegróban, Horvátországban vagy Szlovéniában él, a házi élelmiszerért is kap POEN-t, utalványokat vehet fel, és ha belépett a Kolóba, céget vagy gazdaságot jegyezhet be, és utalványokat készíthet.
 
 Számukra egyelőre nem érhetők el az adományok, a pénzbeli pártfogás, a beszerzések, a közösségi feladatok, a szövetkezetek és a támogatási programok. Aki más országban él, egyelőre a házi élelmiszerben, az utalványokban és a pártfogásban sem vesz részt.
 
@@ -302,7 +302,7 @@ A teljes bejegyzett összeg, a lépések száma és a határig hátralévő rés
       {
         id: 24,
         pitanje: `Kik a pártfogók, és mi a különbség az adományhoz képest?`,
-        odgovor: `Adományt ember ad, pénzben. A pártfogó szerbiai, bosznia-hercegovinai, montenegrói vagy horvátországi cég, egyesület vagy bejegyzett gazdaság, amely utalványokkal árut vagy szolgáltatást ad. A pénzbeli pártfogás még nem indult el.
+        odgovor: `Adományt ember ad, pénzben. A pártfogó szerbiai, bosznia-hercegovinai, montenegrói, horvátországi vagy szlovéniai cég, egyesület vagy bejegyzett gazdaság, amely utalványokkal árut vagy szolgáltatást ad. A pénzbeli pártfogás még nem indult el.
 
 A céget vagy gazdaságot olyan valaki jegyzi be, aki a Kolóban van, a „Cégek és gazdaságok” oldalon. Amikor az Alapítvány jóváhagyja a bejegyzést, utalványokat készít: leírja, mit kap az ember, hány utalvány van, és mennyi az ár az árjegyzékben. Annyi POEN-t jegyeznek be neki, amennyi a szerződés értéke: egy dinár, egy POEN. A legkisebb érték 10 000 dinár, első alkalommal pedig legfeljebb 40 000. A márkában és euróban megadott ár így számít: 1 KM 60 dinár, 1 euró 120 dinár.
 
@@ -338,7 +338,7 @@ Amikor feladod a harmadik hirdetést, mindhárom az Alapítványhoz kerül átn�
       {
         id: 106,
         pitanje: `Bejegyzett gazdaságom van. Adhatok utalványokat?`,
-        odgovor: `Igen, ha a Kolóban vagy. A gazdaságot a nyilvántartási számával (BPG) jegyzed be, és amikor az Alapítvány jóváhagyja a bejegyzést, utalványokat készítesz. Ez a Bosznia-Hercegovinából, Montenegróból és Horvátországból származó gazdaságokra is vonatkozik.
+        odgovor: `Igen, ha a Kolóban vagy. A gazdaságot a nyilvántartási számával (BPG) jegyzed be, és amikor az Alapítvány jóváhagyja a bejegyzést, utalványokat készítesz. Ez a Bosznia-Hercegovinából, Montenegróból, Horvátországból és Szlovéniából származó gazdaságokra is vonatkozik.
 
 Az utalványok és a házi élelmiszerért járó POEN két külön dolog: megteheted az egyiket, a másikat vagy mindkettőt.`,
         link: { href: "/postani-pokrovitelj/upis?vrsta=GAZDINSTVO", label: "Cég vagy gazdaság bejegyzése" },

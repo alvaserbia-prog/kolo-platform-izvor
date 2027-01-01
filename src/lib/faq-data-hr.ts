@@ -129,7 +129,7 @@ Tko potvrdi ili uvede nekoga tko nije stvarna osoba, gubi tih 1.200 POENA, i kad
         pitanje: `Živim izvan Srbije, mogu li sudjelovati?`,
         odgovor: `Možeš. KOLO je otvoreno za sve države, a mogućnosti dodajemo kako ljudi iz njih stižu. Državljanstvo se ne pita, a dokumenti se ne traže. Gdje živiš, zna se po mjestu koje upišeš u račun.
 
-Tko živi izvan Srbije otvara račun, objavljuje oglase, daje i prima, piše drugima i ulazi u Kolo kao i svi ostali: uvodi ga netko tko ga poznaje, a taj može biti bilo gdje. Tko živi u Bosni i Hercegovini, Crnoj Gori ili Hrvatskoj dobiva i POENE za domaću hranu, uzima vaučere, a kad uđe u Kolo, može upisati tvrtku ili gospodarstvo i izraditi vaučere.
+Tko živi izvan Srbije otvara račun, objavljuje oglase, daje i prima, piše drugima i ulazi u Kolo kao i svi ostali: uvodi ga netko tko ga poznaje, a taj može biti bilo gdje. Tko živi u Bosni i Hercegovini, Crnoj Gori, Hrvatskoj ili Sloveniji dobiva i POENE za domaću hranu, uzima vaučere, a kad uđe u Kolo, može upisati tvrtku ili gospodarstvo i izraditi vaučere.
 
 Njima zasad nisu otvoreni donacije, pokroviteljstvo u novcu, nabave, zadaci za zajednicu, zadruge i programi podrške. Tko živi u nekoj drugoj državi zasad ne sudjeluje ni u domaćoj hrani, vaučerima i pokroviteljstvu.
 
@@ -291,7 +291,7 @@ Ukupni upisani iznos, broj koraka i preostalo do granice stoje na stranici „Os
       {
         id: 24,
         pitanje: `Što su pokrovitelji i koja je razlika u odnosu na donaciju?`,
-        odgovor: `Donaciju daje čovjek, u novcu. Pokrovitelj je tvrtka, udruga ili registrirano gospodarstvo koje daje robu ili usluge putem vaučera, iz Srbije, Bosne i Hercegovine, Crne Gore ili Hrvatske. Pokroviteljstvo u novcu još nije počelo.
+        odgovor: `Donaciju daje čovjek, u novcu. Pokrovitelj je tvrtka, udruga ili registrirano gospodarstvo koje daje robu ili usluge putem vaučera, iz Srbije, Bosne i Hercegovine, Crne Gore, Hrvatske ili Slovenije. Pokroviteljstvo u novcu još nije počelo.
 
 Tvrtku ili gospodarstvo upisuje netko tko je u Kolu, na stranici „Tvrtke i gospodarstva“. Kad Fondacija odobri upis, izrađuje vaučere: napiše što se dobiva, koliko vaučera i cijenu iz cjenika. Njemu se upisuje onoliko POENA kolika je vrijednost ugovora: jedan dinar, jedan POEN. Najmanja vrijednost je 10.000 dinara, a prvi put najviše 40.000. Cijena u markama i eurima računa se ovako: 1 KM je 60 dinara, 1 euro 120 dinara.
 
@@ -327,7 +327,7 @@ Kad postaviš treći oglas, sva tri stižu Fondaciji na pregled. Oglasi su za to
       {
         id: 106,
         pitanje: `Imam registrirano gospodarstvo. Mogu li davati vaučere?`,
-        odgovor: `Možeš, kad si u Kolu. Upišeš gospodarstvo s brojem iz registra (BPG), a kad Fondacija odobri upis, izrađuješ vaučere. To vrijedi i za gospodarstva iz Bosne i Hercegovine, Crne Gore i Hrvatske.
+        odgovor: `Možeš, kad si u Kolu. Upišeš gospodarstvo s brojem iz registra (BPG), a kad Fondacija odobri upis, izrađuješ vaučere. To vrijedi i za gospodarstva iz Bosne i Hercegovine, Crne Gore, Hrvatske i Slovenije.
 
 Vaučeri i POENI za domaću hranu dvije su odvojene stvari: možeš napraviti jedno, drugo ili oboje.`,
         link: { href: "/postani-pokrovitelj/upis?vrsta=GAZDINSTVO", label: "Upiši tvrtku ili gospodarstvo" },

@@ -129,7 +129,7 @@ Kto potvrdí alebo uvedie niekoho, kto nie je skutočná osoba, stratí tých 1 
         pitanje: `Žijem mimo Srbska, môžem sa zapojiť?`,
         odgovor: `Môžeš. KOLO je otvorené pre všetky štáty a možnosti pridávame podľa toho, ako z nich ľudia prichádzajú. Na občianstvo sa nepýtame a doklady sa nevyžadujú. Kde žiješ, sa určuje podľa miesta, ktoré zapíšeš do účtu.
 
-Kto žije mimo Srbska, otvára si účet, zverejňuje inzeráty, dáva a prijíma, píše ostatným a vstupuje do Kola ako všetci ostatní: uvedie ho niekto, kto ho pozná, a ten môže byť kdekoľvek. Kto žije v Bosne a Hercegovine, Čiernej Hore alebo Chorvátsku, dostáva aj POENY za domáce potraviny, berie si poukážky, a keď vstúpi do Kola, môže zapísať firmu alebo usadlosť a vytvoriť poukážky.
+Kto žije mimo Srbska, otvára si účet, zverejňuje inzeráty, dáva a prijíma, píše ostatným a vstupuje do Kola ako všetci ostatní: uvedie ho niekto, kto ho pozná, a ten môže byť kdekoľvek. Kto žije v Bosne a Hercegovine, Čiernej Hore, Chorvátsku alebo Slovinsku, dostáva aj POENY za domáce potraviny, berie si poukážky, a keď vstúpi do Kola, môže zapísať firmu alebo usadlosť a vytvoriť poukážky.
 
 Im zatiaľ nie sú otvorené dary, peňažný patronát, obstarávanie, úlohy pre komunitu, družstvá a programy podpory. Kto žije v inom štáte, sa zatiaľ nezúčastňuje ani na domácich potravinách, poukážkach a patronáte.
 
@@ -291,7 +291,7 @@ Celková zapísaná suma, počet krokov a zostatok do hranice sú na stránke �
       {
         id: 24,
         pitanje: `Čo sú patróni a aký je rozdiel oproti daru?`,
-        odgovor: `Dar dáva človek, v peniazoch. Patrón je firma, združenie alebo registrovaná usadlosť zo Srbska, Bosny a Hercegoviny, Čiernej Hory alebo Chorvátska, ktorá dáva tovar alebo služby prostredníctvom poukážok. Patronát v peniazoch sa ešte nezačal.
+        odgovor: `Dar dáva človek, v peniazoch. Patrón je firma, združenie alebo registrovaná usadlosť zo Srbska, Bosny a Hercegoviny, Čiernej Hory, Chorvátska alebo Slovinska, ktorá dáva tovar alebo služby prostredníctvom poukážok. Patronát v peniazoch sa ešte nezačal.
 
 Firmu alebo usadlosť zapisuje niekto, kto je v Kole, na stránke „Firmy a usadlosti“. Keď Fondácia zápis schváli, vytvára poukážky: napíše, čo sa dostane, koľko je poukážok a cenu z cenníka. Zapíše sa mu toľko POENOV, aká je hodnota zmluvy: jeden dinár, jeden POEN. Najmenšia hodnota je 10 000 dinárov a prvýkrát najviac 40 000. Cena v markách a eurách sa počíta takto: 1 KM je 60 dinárov, 1 euro 120 dinárov.
 
@@ -327,7 +327,7 @@ Keď zverejníš tretí inzerát, všetky tri sa dostanú k Fondácii na posúde
       {
         id: 106,
         pitanje: `Mám registrovanú usadlosť. Môžem dávať poukážky?`,
-        odgovor: `Môžeš, keď si v Kole. Zapíšeš usadlosť s číslom z registra (BPG) a keď Fondácia zápis schváli, vytváraš poukážky. Platí to aj pre usadlosti z Bosny a Hercegoviny, Čiernej Hory a Chorvátska.
+        odgovor: `Môžeš, keď si v Kole. Zapíšeš usadlosť s číslom z registra (BPG) a keď Fondácia zápis schváli, vytváraš poukážky. Platí to aj pre usadlosti z Bosny a Hercegoviny, Čiernej Hory, Chorvátska a Slovinska.
 
 Poukážky a POENY za domáce potraviny sú dve oddelené veci: môžeš urobiť jedno, druhé alebo oboje.`,
         link: { href: "/postani-pokrovitelj/upis?vrsta=GAZDINSTVO", label: "Zapísať firmu alebo usadlosť" },

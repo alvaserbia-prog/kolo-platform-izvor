@@ -129,7 +129,7 @@ Anyone who confirms or brings in someone who is not a real person loses those 1,
         pitanje: `I live outside Serbia — can I take part?`,
         odgovor: `You can. KOLO is open to every country, and we add more as people from them arrive. Citizenship is not asked about and no documents are required. Where you live is known from the place you enter in your account.
 
-People who live outside Serbia open an account, post listings, give and receive, write to others and join the Kolo like everyone else: someone who knows them brings them in, and that person can be anywhere. People who live in Bosnia and Herzegovina, Montenegro or Croatia also get POEN for home-produced food and take vouchers, and once they join the Kolo they can enter a company or farm and make vouchers.
+People who live outside Serbia open an account, post listings, give and receive, write to others and join the Kolo like everyone else: someone who knows them brings them in, and that person can be anywhere. People who live in Bosnia and Herzegovina, Montenegro, Croatia or Slovenia also get POEN for home-produced food and take vouchers, and once they join the Kolo they can enter a company or farm and make vouchers.
 
 For now, donations, sponsorship in money, collective purchases, tasks for the community, cooperatives and support programmes are not open to them. People who live in any other country do not yet take part in home-produced food, vouchers and sponsorship either.
 
@@ -291,7 +291,7 @@ The total amount recorded, the number of steps and what remains up to the limit 
       {
         id: 24,
         pitanje: `What are sponsors and how do they differ from a donation?`,
-        odgovor: `A donation is given by a person, in money. A sponsor is a company, association or registered farm that gives goods or services through vouchers, from Serbia, Bosnia and Herzegovina, Montenegro or Croatia. Sponsorship in money has not started yet.
+        odgovor: `A donation is given by a person, in money. A sponsor is a company, association or registered farm that gives goods or services through vouchers, from Serbia, Bosnia and Herzegovina, Montenegro, Croatia or Slovenia. Sponsorship in money has not started yet.
 
 A company or farm is entered by someone who is in the Kolo, on the “Companies and farms” page. Once the Foundation approves the entry, they make vouchers: they write what a person gets, how many vouchers there are and the price from the price list. They are credited with as many POEN as the agreement is worth: one dinar, one POEN. The smallest value is 10,000 dinars, and the first time at most 40,000. Prices in marks and euros are counted like this: 1 KM is 60 dinars and 1 euro is 120 dinars.
 
@@ -327,7 +327,7 @@ When you post the third listing, all three go to the Foundation for review. The 
       {
         id: 106,
         pitanje: `I have a registered farm. Can I give vouchers?`,
-        odgovor: `Yes, once you are in the Kolo. You enter the farm with its number from the register (BPG), and once the Foundation approves the entry, you make vouchers. This also applies to farms from Bosnia and Herzegovina, Montenegro and Croatia.
+        odgovor: `Yes, once you are in the Kolo. You enter the farm with its number from the register (BPG), and once the Foundation approves the entry, you make vouchers. This also applies to farms from Bosnia and Herzegovina, Montenegro, Croatia and Slovenia.
 
 Vouchers and POEN for home-produced food are two separate things: you can do one, the other or both.`,
         link: { href: "/postani-pokrovitelj/upis?vrsta=GAZDINSTVO", label: "Enter a company or farm" },

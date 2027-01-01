@@ -68,6 +68,7 @@ export function procitajMaticniBroj(v: unknown, drzava: DrzavaDavaoca): { ok: tr
       drzava === "RS" ? "Matični broj ima 8 cifara."
       : drzava === "BA" ? `JIB ima ${CIFARA_BROJA_FIRME.BA} cifara.`
       : drzava === "ME" ? `PIB firme iz Crne Gore ima ${CIFARA_BROJA_FIRME.ME} cifara.`
+      : drzava === "SI" ? `Matični broj firme iz Slovenije ima ${CIFARA_BROJA_FIRME.SI} cifara.`
       : `Upiši OIB firme (${CIFARA_BROJA_FIRME.HR} cifara) ili matični broj obrta (${CIFARA_BROJA_OBRTA} cifara, počinje sa 9). OIB vlasnika se ne upisuje.`,
   };
 }
@@ -83,7 +84,7 @@ export type PodaciUpisa = {
   /** Država u čijem je registru pokrovitelj upisan. */
   drzava: DrzavaDavaoca;
   naziv: string;
-  /** Van Srbije: broj firme u toj državi (JIB, PIB, OIB ili matični broj obrta); `pib` je tada `null`. */
+  /** Van Srbije: broj firme u toj državi (JIB, PIB, OIB, matični broj obrta ili matični broj); `pib` je tada `null`. */
   maticniBroj: string | null;
   pib: string | null;
   bpg: string | null;

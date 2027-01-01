@@ -129,7 +129,7 @@ Celui qui confirme ou fait entrer quelqu’un qui n’est pas une personne réel
         pitanje: `Je vis hors de Serbie, puis-je participer ?`,
         odgovor: `Oui. KOLO est ouvert à tous les pays, et nous ajoutons des possibilités à mesure que des gens en arrivent. On ne te demande ni ta nationalité ni aucun document. L’endroit où tu vis est connu par la localité que tu indiques dans ton compte.
 
-Celui qui vit hors de Serbie ouvre un compte, publie des annonces, donne et reçoit, écrit aux autres et entre dans le Kolo comme tout le monde : quelqu’un qui le connaît le fait entrer, et cette personne peut être n’importe où. Celui qui vit en Bosnie-Herzégovine, au Monténégro ou en Croatie reçoit aussi des POEN pour les aliments maison, prend des bons et, une fois entré dans le Kolo, peut inscrire une entreprise ou une exploitation et créer des bons.
+Celui qui vit hors de Serbie ouvre un compte, publie des annonces, donne et reçoit, écrit aux autres et entre dans le Kolo comme tout le monde : quelqu’un qui le connaît le fait entrer, et cette personne peut être n’importe où. Celui qui vit en Bosnie-Herzégovine, au Monténégro, en Croatie ou en Slovénie reçoit aussi des POEN pour les aliments maison, prend des bons et, une fois entré dans le Kolo, peut inscrire une entreprise ou une exploitation et créer des bons.
 
 Les dons, le mécénat en argent, les achats groupés, les tâches pour la communauté, les coopératives et les programmes de soutien ne leur sont pas encore ouverts. Celui qui vit dans un autre pays ne participe pas non plus, pour l’instant, aux aliments maison, aux bons et au mécénat.
 
@@ -291,7 +291,7 @@ Le montant total inscrit, le nombre d’étapes et ce qu’il reste jusqu’au p
       {
         id: 24,
         pitanje: `Que sont les mécènes et quelle est la différence avec un don ?`,
-        odgovor: `Un don est fait par une personne, en argent. Un mécène est une entreprise, une association ou une exploitation agricole enregistrée, de Serbie, de Bosnie-Herzégovine, du Monténégro ou de Croatie, qui donne des biens ou des services par des bons. Le mécénat en argent n’a pas encore commencé.
+        odgovor: `Un don est fait par une personne, en argent. Un mécène est une entreprise, une association ou une exploitation agricole enregistrée, de Serbie, de Bosnie-Herzégovine, du Monténégro, de Croatie ou de Slovénie, qui donne des biens ou des services par des bons. Le mécénat en argent n’a pas encore commencé.
 
 Une entreprise ou une exploitation est inscrite par une personne du Kolo, sur la page « Entreprises et exploitations ». Quand la Fondation approuve l’inscription, cette personne crée des bons : elle écrit ce que l’on reçoit, le nombre de bons et le prix du tarif. On lui inscrit autant de POEN que vaut le contrat : un dinar, un POEN. La valeur minimale est de 10 000 dinars et, la première fois, de 40 000 au maximum. Les prix en marks et en euros se calculent ainsi : 1 KM fait 60 dinars, 1 euro fait 120 dinars.
 
@@ -327,7 +327,7 @@ Quand tu publies la troisième annonce, les trois sont envoyées à la Fondation
       {
         id: 106,
         pitanje: `J’ai une exploitation agricole enregistrée. Puis-je donner des bons ?`,
-        odgovor: `Oui, quand tu es dans le Kolo. Tu inscris l’exploitation avec son numéro de registre (BPG) et, quand la Fondation approuve l’inscription, tu crées des bons. Cela vaut aussi pour les exploitations de Bosnie-Herzégovine, du Monténégro et de Croatie.
+        odgovor: `Oui, quand tu es dans le Kolo. Tu inscris l’exploitation avec son numéro de registre (BPG) et, quand la Fondation approuve l’inscription, tu crées des bons. Cela vaut aussi pour les exploitations de Bosnie-Herzégovine, du Monténégro, de Croatie et de Slovénie.
 
 Les bons et les POEN pour les aliments maison sont deux choses distinctes : tu peux faire l’une, l’autre ou les deux.`,
         link: { href: "/postani-pokrovitelj/upis?vrsta=GAZDINSTVO", label: "Inscrire une entreprise ou une exploitation" },

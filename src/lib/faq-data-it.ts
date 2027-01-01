@@ -129,7 +129,7 @@ Chi conferma o introduce qualcuno che non è una persona reale perde quei 1.200 
         pitanje: `Vivo fuori dalla Serbia: posso partecipare?`,
         odgovor: `Sì. KOLO è aperto a tutti i paesi e aggiungiamo le possibilità man mano che arrivano persone da lì. Non si chiede la cittadinanza e non si chiedono documenti. Dove vivi si sa dalla località che indichi nell’account.
 
-Chi vive fuori dalla Serbia apre un account, pubblica annunci, dà e riceve, scrive agli altri ed entra nel Kolo come tutti: lo introduce qualcuno che lo conosce, e questa persona può trovarsi ovunque. Chi vive in Bosnia ed Erzegovina, in Montenegro o in Croazia ottiene anche i POEN per il cibo nostrano, prende buoni e, quando entra nel Kolo, può registrare un’impresa o un’azienda agricola e creare buoni.
+Chi vive fuori dalla Serbia apre un account, pubblica annunci, dà e riceve, scrive agli altri ed entra nel Kolo come tutti: lo introduce qualcuno che lo conosce, e questa persona può trovarsi ovunque. Chi vive in Bosnia ed Erzegovina, in Montenegro, in Croazia o in Slovenia ottiene anche i POEN per il cibo nostrano, prende buoni e, quando entra nel Kolo, può registrare un’impresa o un’azienda agricola e creare buoni.
 
 Per loro al momento non sono aperti le donazioni, la sponsorizzazione in denaro, gli acquisti collettivi, gli incarichi per la comunità, le cooperative e i programmi di sostegno. Chi vive in un altro paese per ora non partecipa neppure al cibo nostrano, ai buoni e alla sponsorizzazione.
 
@@ -291,7 +291,7 @@ L’importo complessivo annotato, il numero di passi e quanto manca al limite si
       {
         id: 24,
         pitanje: `Chi sono gli sponsor e che differenza c’è rispetto a una donazione?`,
-        odgovor: `La donazione la fa una persona, in denaro. Lo sponsor è un’impresa, un’associazione o un’azienda agricola registrata, di Serbia, Bosnia ed Erzegovina, Montenegro o Croazia, che dà beni o servizi con i buoni. La sponsorizzazione in denaro non è ancora iniziata.
+        odgovor: `La donazione la fa una persona, in denaro. Lo sponsor è un’impresa, un’associazione o un’azienda agricola registrata, di Serbia, Bosnia ed Erzegovina, Montenegro, Croazia o Slovenia, che dà beni o servizi con i buoni. La sponsorizzazione in denaro non è ancora iniziata.
 
 Un’impresa o un’azienda agricola la registra qualcuno che è nel Kolo, nella pagina “Imprese e aziende agricole”. Quando la Fondazione approva la registrazione, crea i buoni: scrive che cosa si riceve, quanti sono i buoni e il prezzo del listino. Gli vengono annotati tanti POEN quanto vale il contratto: un dinaro, un POEN. Il valore minimo è di 10.000 dinari e la prima volta al massimo di 40.000. I prezzi in marchi e in euro si calcolano così: 1 KM vale 60 dinari, 1 euro 120 dinari.
 
@@ -327,7 +327,7 @@ Quando pubblichi il terzo annuncio, tutti e tre arrivano alla Fondazione per la 
       {
         id: 106,
         pitanje: `Ho un’azienda agricola registrata. Posso dare buoni?`,
-        odgovor: `Sì, quando sei nel Kolo. Registri l’azienda agricola con il numero del registro (BPG) e, quando la Fondazione approva la registrazione, crei i buoni. Vale anche per le aziende agricole della Bosnia ed Erzegovina, del Montenegro e della Croazia.
+        odgovor: `Sì, quando sei nel Kolo. Registri l’azienda agricola con il numero del registro (BPG) e, quando la Fondazione approva la registrazione, crei i buoni. Vale anche per le aziende agricole della Bosnia ed Erzegovina, del Montenegro, della Croazia e della Slovenia.
 
 I buoni e i POEN per il cibo nostrano sono due cose separate: puoi fare l’una, l’altra o entrambe.`,
         link: { href: "/postani-pokrovitelj/upis?vrsta=GAZDINSTVO", label: "Registra un’impresa o un’azienda agricola" },

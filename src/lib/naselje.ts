@@ -1,5 +1,6 @@
 // Razrešavanje unetog mesta u naziv iz šifarnika naselja (`naselja-srbije.ts` i, za
-// države kojima je sistem otvoren po čl. 53 Pravilnika, `naselja-bih.ts`, `naselja-cg.ts` i `naselja-hr.ts`).
+// države kojima je sistem otvoren po čl. 53 Pravilnika, `naselja-bih.ts`, `naselja-cg.ts`, `naselja-hr.ts` i
+// `naselja-si.ts`).
 //
 // ZAŠTO POSTOJI: polje „mesto/lokacija" je do sada bilo SLOBODAN TEKST — padajuća
 // lista je samo predlagala naselja, a `onChange` je upisivao svaki otkucani znak.
@@ -18,6 +19,7 @@ import { DRUGI_ZAPISI_BIH, DRUGI_ZAPISI_SRBIJA, MESTA_BIH, NEJASNA_SRBIJA, OPSTI
 import { MESTA_PO_VELICINI } from "./naselja-velicina";
 import { CG_PO_VELICINI, MESTA_CG } from "./naselja-cg";
 import { HR_PO_VELICINI, MESTA_HR } from "./naselja-hr";
+import { MESTA_SI, SI_PO_VELICINI } from "./naselja-si";
 import { NAZIV_DRZAVE, bezOznakeDrzave, drzavaMesta, drzavaSaSpiska, mestoVanSrbije, saOznakomDrzave } from "./drzava-pravila";
 import { GRAD_BEOGRAD, jeUBeogradu, opstinaUBeogradu } from "./beograd-pravila";
 
@@ -58,7 +60,7 @@ const NEJASNI_BIH: string[] = [];
 /** Sve vrednosti BiH koje se prihvataju: ponuđene i raniji nejasni zapisi. */
 export const NASELJA_BIH_SA_OZNAKOM: string[] = [...BIH.map((m) => m.vrednost), ...NEJASNI_BIH];
 
-/** Mesto u Crnoj Gori ili Hrvatskoj: uz naziv stoji pun naziv države. */
+/** Mesto u Crnoj Gori, Hrvatskoj ili Sloveniji: uz naziv stoji pun naziv države. */
 type MestoSaDrzavom = { vrednost: string; ime: string; opstina: string; saOpstinom: boolean };
 
 /**
@@ -74,7 +76,8 @@ const mestaDrzave = (spisakPoOpstinama: Record<string, string>, drzava: string):
 ).sort(poNazivu);
 const CG = mestaDrzave(MESTA_CG, "Crna Gora");
 const HR = mestaDrzave(MESTA_HR, "Hrvatska");
-const SA_DRZAVOM = new Map([...CG, ...HR].map((m) => [m.vrednost, m]));
+const SI = mestaDrzave(MESTA_SI, "Slovenija");
+const SA_DRZAVOM = new Map([...CG, ...HR, ...SI].map((m) => [m.vrednost, m]));
 
 // Goli „X (Crna Gora)” imena koje nose dva mesta, a nijedno nije sedište opštine: tako je
 // mesto moglo da se upiše i ranije (slobodnim unosom), pa i dalje važi, ali se ne nudi.
@@ -84,14 +87,17 @@ const nejasniDrzave = (mesta: MestoSaDrzavom[], drzava: string): string[] => {
 };
 const NEJASNI_CG = nejasniDrzave(CG, "Crna Gora");
 const NEJASNI_HR = nejasniDrzave(HR, "Hrvatska");
+const NEJASNI_SI = nejasniDrzave(SI, "Slovenija");
 
 /** Sve vrednosti Crne Gore iz šifarnika: ponuđene i goli nejasni zapisi. */
 export const NASELJA_CG: string[] = [...CG.map((m) => m.vrednost), ...NEJASNI_CG];
 /** Isto za Hrvatsku. */
 export const NASELJA_HR: string[] = [...HR.map((m) => m.vrednost), ...NEJASNI_HR];
+/** Isto za Sloveniju. */
+export const NASELJA_SI: string[] = [...SI.map((m) => m.vrednost), ...NEJASNI_SI];
 
 /** Ceo šifarnik za izbor mesta: Srbija, pa države kojima je sistem otvoren. */
-export const SVA_NASELJA: string[] = [...NASELJA_SRBIJE, ...NASELJA_BIH_SA_OZNAKOM, ...NASELJA_CG, ...NASELJA_HR];
+export const SVA_NASELJA: string[] = [...NASELJA_SRBIJE, ...NASELJA_BIH_SA_OZNAKOM, ...NASELJA_CG, ...NASELJA_HR, ...NASELJA_SI];
 
 const izSpiska = (s: string) => s.split("|").filter(Boolean);
 
@@ -99,7 +105,7 @@ const izSpiska = (s: string) => s.split("|").filter(Boolean);
  * Goli nazivi koje nose dva mesta („Lukavica”). Ostaju u bazi uz zatečene naloge i oglase,
  * ali se ne nude: kod njih se traži izbor mesta sa opštinom (odluka vlasnika 22.12.2026).
  */
-export const NEJASNA_MESTA: ReadonlySet<string> = new Set([...izSpiska(NEJASNA_SRBIJA), ...NEJASNI_BIH, ...NEJASNI_CG, ...NEJASNI_HR]);
+export const NEJASNA_MESTA: ReadonlySet<string> = new Set([...izSpiska(NEJASNA_SRBIJA), ...NEJASNI_BIH, ...NEJASNI_CG, ...NEJASNI_HR, ...NEJASNI_SI]);
 
 export function jeNejasno(mesto: string | null | undefined): boolean {
   return !!mesto && NEJASNA_MESTA.has(mesto);
@@ -112,8 +118,9 @@ export const PONUDA_SRBIJE: string[] = NASELJA_SRBIJE.filter((n) => !NE_NUDI_SE.
 export const PONUDA_BIH: string[] = BIH.map((m) => m.vrednost);
 export const PONUDA_CG: string[] = CG.map((m) => m.vrednost);
 export const PONUDA_HR: string[] = HR.map((m) => m.vrednost);
+export const PONUDA_SI: string[] = SI.map((m) => m.vrednost);
 /** Sve što se nudi: Srbija, pa države sa sopstvenim spiskom naselja. */
-export const PONUDA_SVA: string[] = [...PONUDA_SRBIJE, ...PONUDA_BIH, ...PONUDA_CG, ...PONUDA_HR];
+export const PONUDA_SVA: string[] = [...PONUDA_SRBIJE, ...PONUDA_BIH, ...PONUDA_CG, ...PONUDA_HR, ...PONUDA_SI];
 
 /**
  * Srpska ćirilica → latinica (mala slova). Šifarnik je na latinici, a tastatura
@@ -179,8 +186,9 @@ const INDEKS: Map<string, string> = (() => {
     m.set(normalizujNaselje(stari), vrednost);
     poImenu(bezOznakeDrzave(stari), vrednost);
   }
-  // Crna Gora i Hrvatska: ključ uvek nosi državu („bar (crna gora)”).
-  for (const vrednost of [...NASELJA_CG, ...NASELJA_HR]) m.set(normalizujNaselje(vrednost), vrednost);
+  // Crna Gora, Hrvatska i Slovenija: ključ uvek nosi državu („bar (crna gora)”).
+  // Nejasni zapisi idu prvi: „Čelje (Slovenija)” ne sme da preuzme ključ ponuđenog mesta „Celje (Slovenija)”.
+  for (const vrednost of [...NEJASNI_CG, ...NEJASNI_HR, ...NEJASNI_SI, ...SA_DRZAVOM.keys()]) m.set(normalizujNaselje(vrednost), vrednost);
   // Ono što piše u izboru („Lukavica (Tutin, Srbija)”) takođe se razrešava.
   for (const naselje of PONUDA_SVA) {
     const kljuc = normalizujNaselje(oznakaMesta(naselje));
@@ -251,7 +259,7 @@ let razredi: Map<string, number> | undefined;
 /** Razred po broju stanovnika: veći broj je veće mesto, 0 je ispod 1.000 ili nepoznato. */
 export function razredMesta(mesto: string): number {
   razredi ??= new Map(
-    [...Object.entries(MESTA_PO_VELICINI), ...Object.entries(CG_PO_VELICINI), ...Object.entries(HR_PO_VELICINI)].flatMap(([r, spisak]) =>
+    [...Object.entries(MESTA_PO_VELICINI), ...Object.entries(CG_PO_VELICINI), ...Object.entries(HR_PO_VELICINI), ...Object.entries(SI_PO_VELICINI)].flatMap(([r, spisak]) =>
       spisak.split("|").map((m) => [m, Number(r)] as const),
     ),
   );
@@ -296,8 +304,10 @@ export function razresiNaseljeIliGrad(unos: unknown): string | null {
   if (typeof unos !== "string") return null;
   const s = unos.trim().replace(/\s+/g, " ");
   if (!s) return null;
-  // Mesto u Crnoj Gori i Hrvatskoj pogađa se samo celim nazivom: skraćivanjem bi „Nikšić (Crna Gora)”
+  // Mesto u Crnoj Gori, Hrvatskoj i Sloveniji pogađa se samo celim nazivom: skraćivanjem bi „Nikšić (Crna Gora)”
   // ili neprepoznat zapis postao istoimeno selo u Srbiji.
+  // Tačan naziv ide pre poređenja bez kvačica: „Čista Velika (Hrvatska)” nije „Cista Velika (Hrvatska)”.
+  if (SA_DRZAVOM.has(s)) return s;
   if (jeSaPunimNazivom(s)) return INDEKS.get(normalizujNaselje(s)) ?? null;
 
   const prviPojam = s.split(/[,/;]|\s[-–—]\s/)[0].replace(/\s*\([^)]*\)\s*$/, "");
@@ -336,7 +346,7 @@ export function razresiNaseljeUSrbiji(unos: unknown): string | null {
 /** Države čija mesta nose pun naziv države i zato su i na spisku `DRZAVE_SVETA`. */
 function jeSaPunimNazivom(mesto: string): boolean {
   const d = drzavaMesta(mesto);
-  return d === "ME" || d === "HR";
+  return d === "ME" || d === "HR" || d === "SI";
 }
 
 /** Najviše znakova u nazivu mesta van Srbije i BiH (bez države). */
@@ -360,12 +370,12 @@ export function razresiMestoVanSrbije(unos: unknown): string | null {
 }
 
 /**
- * Mesto u kome lice živi: naselje iz šifarnika (Srbija, BiH, Crna Gora, Hrvatska) ili mesto u drugoj
+ * Mesto u kome lice živi: naselje iz šifarnika (Srbija, BiH, Crna Gora, Hrvatska, Slovenija) ili mesto u drugoj
  * državi („Minhen (Nemačka)”). Samo za polja koja kažu gde lice živi ili gde je oglas —
  * registracija, profil, spisak za poziv, oglas. Delovi sistema koji van Srbije nisu
  * otvoreni (pokrovitelj, zadruga) i dalje traže naselje u Srbiji.
  * Mesto van Srbije se proverava PRE naselja: „Subotica (Nemačka)” nije Subotica. Crna
- * Gora i Hrvatska su i na spisku država i u šifarniku, pa se za njih prvo gleda šifarnik; zatečen
+ * Gora, Hrvatska i Slovenija su i na spisku država i u šifarniku, pa se za njih prvo gleda šifarnik; zatečen
  * slobodan unos („Neko Selo (Crna Gora)”) i dalje važi.
  */
 export function razresiMesto(unos: unknown): string | null {

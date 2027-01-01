@@ -14,8 +14,10 @@ import { BIH_KOORDINATE, DODATA_SRBIJA_KOORDINATE, ISPRAVKE_SRBIJA_KOORDINATE } 
 import { CG_KOORDINATE } from "./naselja-cg";
 import { MESTA_HR } from "./naselja-hr";
 import { TACKE_HR } from "./naselja-hr-tacke";
+import { MESTA_SI } from "./naselja-si";
+import { TACKE_SI } from "./naselja-si-tacke";
 import { drzavaMesta, saOznakomDrzave } from "./drzava-pravila";
-import { NASELJA_CG, NASELJA_HR, PONUDA_CG, PONUDA_HR, goloIme, jeNejasno, normalizujNaselje as normalizuj, razredMesta, razresiNaseljeIliGrad } from "./naselje";
+import { NASELJA_CG, NASELJA_HR, NASELJA_SI, PONUDA_CG, PONUDA_HR, PONUDA_SI, goloIme, jeNejasno, normalizujNaselje as normalizuj, razredMesta, razresiNaseljeIliGrad } from "./naselje";
 
 export type Koordinate = readonly [number, number];
 
@@ -25,6 +27,8 @@ export type Koordinate = readonly [number, number];
 //    istoimeni grad-sedište, npr. „Sombor" dobija tačku grada; generator
 //    preskače naselja čije ime sudara sa imenom DRUGE opštine),
 // 3) preostala naselja bez sopstvenih koordinata → centar svoje opštine.
+/** Tačke po tačnom nazivu: „Šibenik (Hrvatska)” i „Sibenik (Hrvatska)” su isti tek bez kvačica. */
+const PO_NAZIVU = new Map<string, Koordinate>();
 const INDEKS: Map<string, Koordinate> = (() => {
   const m = new Map<string, Koordinate>();
   for (const [opstina, koord] of Object.entries(OPSTINA_KOORDINATE)) {
@@ -78,16 +82,20 @@ const INDEKS: Map<string, Koordinate> = (() => {
   for (const [naselje, koord] of Object.entries(CG_KOORDINATE)) {
     m.set(normalizuj(naselje), koord);
   }
-  // Naselja Hrvatske: tačke stoje istim redom kao naselja u svojoj opštini.
-  for (const [opstina, spisak] of Object.entries(MESTA_HR)) {
-    const tacke = TACKE_HR[opstina].split("|");
-    spisak.split("|").forEach((z, i) => {
-      const [lat, lng] = tacke[i].split(" ").map(Number);
-      m.set(normalizuj(z.endsWith("*") ? `${z.slice(0, -1)} (${opstina}, Hrvatska)` : `${z} (Hrvatska)`), [lat, lng]);
-    });
+  // Naselja Hrvatske i Slovenije: tačke stoje istim redom kao naselja u svojoj opštini.
+  for (const [mesta, sveTacke, drzava] of [[MESTA_HR, TACKE_HR, "Hrvatska"], [MESTA_SI, TACKE_SI, "Slovenija"]] as const) {
+    for (const [opstina, spisak] of Object.entries(mesta)) {
+      const tacke = sveTacke[opstina].split("|");
+      spisak.split("|").forEach((z, i) => {
+        const [lat, lng] = tacke[i].split(" ").map(Number);
+        const naziv = z.endsWith("*") ? `${z.slice(0, -1)} (${opstina}, ${drzava})` : `${z} (${drzava})`;
+        PO_NAZIVU.set(naziv, [lat, lng]);
+        m.set(normalizuj(naziv), [lat, lng]);
+      });
+    }
   }
   // Goli zapis imena koje nose dva mesta dobija tačku prvog od njih po veličini.
-  for (const [naselja, ponuda] of [[NASELJA_CG, PONUDA_CG], [NASELJA_HR, PONUDA_HR]] as const) {
+  for (const [naselja, ponuda] of [[NASELJA_CG, PONUDA_CG], [NASELJA_HR, PONUDA_HR], [NASELJA_SI, PONUDA_SI]] as const) {
     const bezTacke = naselja.filter((n) => !m.has(normalizuj(n)));
     const prvo = new Map<string, string>();
     for (const v of ponuda) {
@@ -113,6 +121,8 @@ export function koordinateZaMesto(naziv: string | null | undefined): Koordinate 
   // Mesto van šifarnika („Minhen (Nemačka)”, set 5.2.9) nema tačku. Bez ovoga bi
   // „Subotica (Nemačka)” dobila koordinate srpske Subotice preko `razresiNaselje`.
   if (drzavaMesta(naziv) === "OSTALE") return null;
+  const tacna = PO_NAZIVU.get(naziv);
+  if (tacna) return tacna;
   const cel = normalizuj(naziv);
   if (INDEKS.has(cel)) return INDEKS.get(cel)!;
   // Zatečeni „Beograd” i „Beograd, Banovo brdo” dobijaju tačku grada (krovno mesto).

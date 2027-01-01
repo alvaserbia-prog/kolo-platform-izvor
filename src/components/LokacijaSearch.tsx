@@ -9,9 +9,9 @@ import { bezOznakeDrzave, drzavaSaSpiska, mestoVanSrbije } from "@/lib/drzava-pr
 
 /**
  * Države za izbor, redom po srpskoj abecedi (naziv se čuva u nazivu mesta, na srpskom).
- * Crne Gore i Hrvatske nema: njihova mesta se biraju u glavnom polju, kao i mesta BiH.
+ * Crne Gore, Hrvatske i Slovenije nema: njihova mesta se biraju u glavnom polju, kao i mesta BiH.
  */
-const SA_SIFARNIKOM = ["Crna Gora", "Hrvatska"];
+const SA_SIFARNIKOM = ["Crna Gora", "Hrvatska", "Slovenija"];
 const DRZAVE = DRZAVE_SVETA.filter((d) => !SA_SIFARNIKOM.includes(d)).sort((a, b) => a.localeCompare(b, "sr-Latn"));
 
 interface Props {
@@ -52,7 +52,7 @@ function uPolju(v: string): string {
 }
 const POZNATA = new Set(SVA_NASELJA);
 
-/** Mesto upisano slobodnim tekstom uz državu sa spiska. Crna Gora i Hrvatska nisu: imaju šifarnik. */
+/** Mesto upisano slobodnim tekstom uz državu sa spiska. Crna Gora, Hrvatska i Slovenija nisu: imaju šifarnik. */
 function slobodanUnos(v: string): boolean {
   if (v.startsWith(NEIZABRANO)) return false;
   const drzava = drzavaSaSpiska(v);
@@ -107,7 +107,7 @@ export default function LokacijaSearch(props: Props) {
   const { value, vanSrbije = false } = props;
   const tc = useTranslations("common");
   // Jedno polje (odluka vlasnika 22.12.2026): država se određuje iz izabranog mesta. Samo
-  // ko živi van Srbije, BiH, Crne Gore i Hrvatske bira „Živim u drugoj državi” i upisuje mesto i državu.
+  // ko živi van Srbije, BiH, Crne Gore, Hrvatske i Slovenije bira „Živim u drugoj državi” i upisuje mesto i državu.
   const [druga, setDruga] = useState(() => vanSrbije && slobodanUnos(value));
   const [otkucano, setOtkucano] = useState("");
   // Mesto sa naloga ume da stigne posle prvog prikaza (profil ga učitava sa servera).
@@ -196,7 +196,7 @@ function MestoVanSrbije({ value, otkucano, onChange, id }: { value: string; otku
 }
 
 /**
- * Izbor jednog naselja iz šifarnika (Srbija, BiH, Crna Gora, Hrvatska). Mesto se bira KLIKOM na
+ * Izbor jednog naselja iz šifarnika (Srbija, BiH, Crna Gora, Hrvatska, Slovenija). Mesto se bira KLIKOM na
  * spisak (odluka vlasnika 22.12.2026): otkucan tekst se ne razrešava sam, ni na Enter ni
  * na napuštanje polja.
  */
