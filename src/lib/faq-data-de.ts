@@ -210,7 +210,7 @@ Einen Wert in Dinar hat er nicht. Den Betrag in einer Anzeige bestimmst du selbs
       {
         id: 128,
         pitanje: `Was sind KM POEN und € POEN?`,
-        odgovor: `Dieselben POEN, in einer anderen Einheit angezeigt. 1 KM POEN sind 60 POEN und 1 € POEN sind 120 POEN. In den Aufzeichnungen stehen immer ganze POEN, und die Einheit änderst du, indem du auf deinen Stand tippst.`,
+        odgovor: `Dieselben POEN, in einer anderen Form angezeigt. 1 KM POEN sind 60 POEN und 1 € POEN sind 120 POEN. In den Aufzeichnungen stehen immer ganze POEN, und die Form änderst du, indem du auf deinen Stand tippst.`,
       },
       {
         id: 2,

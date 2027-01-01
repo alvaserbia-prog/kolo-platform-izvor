@@ -210,7 +210,7 @@ No tiene valor en dinares. La cantidad del anuncio la decides tú, y la mayoría
       {
         id: 128,
         pitanje: `¿Qué son los KM POEN y los € POEN?`,
-        odgovor: `Los mismos POEN, mostrados en otra unidad. 1 KM POEN son 60 POEN y 1 € POEN son 120 POEN. En los registros siempre hay POEN enteros, y cambias la unidad tocando tu saldo.`,
+        odgovor: `Los mismos POEN, mostrados en otra forma. 1 KM POEN son 60 POEN y 1 € POEN son 120 POEN. En los registros siempre hay POEN enteros, y cambias la forma tocando tu saldo.`,
       },
       {
         id: 2,

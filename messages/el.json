@@ -229,9 +229,9 @@
     "poen_n": "{n, plural, one {{prikaz} POEN} other {{prikaz} POEN}}",
     "poen_jedinica": "{n, plural, one {POEN} other {POEN}}",
     "poen_iznos": "{n, plural, one {<broj>{prikaz}</broj> POEN} other {<broj>{prikaz}</broj> POEN}}",
-    "mera_naslov": "Σε ποια μονάδα βλέπεις τα POEN σου;",
+    "mera_naslov": "Σε ποια μορφή βλέπεις τα POEN σου;",
     "mera_opis": "Το υπόλοιπο είναι το ίδιο, αλλάζει μόνο η εμφάνιση. 1 KM POEN είναι {km} POEN και 1 € POEN είναι {evro} POEN.",
-    "mera_greska": "Η μονάδα δεν άλλαξε. Δοκίμασε ξανά."
+    "mera_greska": "Η μορφή δεν άλλαξε. Δοκίμασε ξανά."
   },
   "status": {
     "vise_o_statusu": "Τι σημαίνει αυτό",
@@ -1351,7 +1351,7 @@
     },
     "privatnost": {
       "naslov": "Πολιτική απορρήτου της πλατφόρμας KOLO",
-      "ver": "5.6.2"
+      "ver": "5.6.5"
     },
     "statut": {
       "naslov": "Καταστατικό του Ιδρύματος KOLO",
@@ -1363,7 +1363,7 @@
     },
     "radnjeObrade": {
       "naslov": "Μητρώο δραστηριοτήτων επεξεργασίας προσωπικών δεδομένων",
-      "ver": "5.6.2"
+      "ver": "5.6.5"
     },
     "rizici": {
       "naslov": "Δήλωση αποδοχής κινδύνων",
@@ -1375,7 +1375,7 @@
     },
     "pravilnik": {
       "naslov": "Κανονισμοί του συστήματος KOLO",
-      "ver": "5.6.4",
+      "ver": "5.6.5",
       "sviPravilnici": "← Όλοι οι κανονισμοί",
       "pravilnici": "Κανονισμοί"
     },
@@ -1398,13 +1398,13 @@
     "meta_uslovi_title": "Όροι χρήσης · KOLO",
     "meta_uslovi_desc": "Όροι χρήσης της πλατφόρμας KOLO, έκδοση 5.5.2",
     "meta_privatnost_title": "Πολιτική απορρήτου · KOLO",
-    "meta_privatnost_desc": "Πολιτική απορρήτου της πλατφόρμας KOLO, έκδοση 5.6.2",
+    "meta_privatnost_desc": "Πολιτική απορρήτου της πλατφόρμας KOLO, έκδοση 5.6.5",
     "meta_statut_title": "Καταστατικό του Ιδρύματος KOLO · KOLO",
     "meta_statut_desc": "Καταστατικό του Ιδρύματος KOLO, έκδοση 4.1",
     "meta_dpia_title": "DPIA · KOLO",
     "meta_dpia_desc": "Εκτίμηση αντικτύπου σχετικά με την προστασία δεδομένων, έκδοση 5.5.8",
     "meta_radnje_title": "Μητρώο δραστηριοτήτων επεξεργασίας · KOLO",
-    "meta_radnje_desc": "Μητρώο δραστηριοτήτων επεξεργασίας προσωπικών δεδομένων, έκδοση 5.6.2",
+    "meta_radnje_desc": "Μητρώο δραστηριοτήτων επεξεργασίας προσωπικών δεδομένων, έκδοση 5.6.5",
     "meta_rizici_title": "Δήλωση αποδοχής κινδύνων · KOLO",
     "meta_rizici_desc": "Δήλωση αποδοχής των κινδύνων συμμετοχής στο σύστημα KOLO, έκδοση 5.3.7",
     "meta_whitepaper_title": "Whitepaper · KOLO",

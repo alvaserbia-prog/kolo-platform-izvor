@@ -210,7 +210,7 @@ Donacija novca Fondaciji i pokroviteljstvo, novcem i dobrima, su nepovratni. Don
 
 (5) Niko nije dužan da primi POEN. Iznos u POEN-ima pri razmeni određuju strane same i on ne obavezuje nijednog drugog korisnika. Broj POEN-a koji se poništava pri raspodeli dobara u projektima Fondacije, uključujući kolektivnu nabavku, raspodelu vaučera iz pokroviteljstva dobrima i program raspodele hrane, utvrđuje se po pravilima te raspodele (stav 4).
 
-(6) Platforma korisniku može prikazati POEN u jedinici koju izabere: u POEN-ima, u KM POENA (60 POEN-a) ili u € POENA (120 POEN-a). Jedinica je samo način prikaza, a njen odnos prema POEN-u se ne menja; evidencija se vodi u celim POEN-ima, a jedinica ne znači da se POEN pretvara u novac.
+(6) Platforma korisniku može prikazati POEN u obliku koji izabere: u POEN-ima, u KM POENA (60 POEN-a) ili u € POENA (120 POEN-a). Oblik je samo način prikaza, a njegov odnos prema POEN-u se ne menja; evidencija se vodi u celim POEN-ima, a oblik ne znači da se POEN pretvara u novac.
 
 ### Član 17 — Pravilo nultog zbira i negativan zapis
 

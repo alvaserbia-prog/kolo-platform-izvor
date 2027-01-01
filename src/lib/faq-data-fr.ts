@@ -210,7 +210,7 @@ Ils n’ont pas de valeur en dinars. Tu fixes toi-même le montant d’une annon
       {
         id: 128,
         pitanje: `Que sont les KM POEN et les € POEN ?`,
-        odgovor: `Les mêmes POEN, affichés dans une autre unité. 1 KM POEN correspond à 60 POEN et 1 € POEN à 120 POEN. Les registres contiennent toujours des POEN entiers, et tu changes l’unité en touchant ton solde.`,
+        odgovor: `Les mêmes POEN, affichés sous une autre forme. 1 KM POEN correspond à 60 POEN et 1 € POEN à 120 POEN. Les registres contiennent toujours des POEN entiers, et tu changes la forme en touchant ton solde.`,
       },
       {
         id: 2,

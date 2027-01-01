@@ -229,9 +229,9 @@
     "poen_n": "{n, plural, one {{prikaz} POEN} few {{prikaz} POENY} other {{prikaz} POENŮ}}",
     "poen_jedinica": "{n, plural, one {POEN} few {POENY} other {POENŮ}}",
     "poen_iznos": "{n, plural, one {<broj>{prikaz}</broj> POEN} few {<broj>{prikaz}</broj> POENY} other {<broj>{prikaz}</broj> POENŮ}}",
-    "mera_naslov": "V jaké jednotce si prohlížíš POENY?",
+    "mera_naslov": "V jaké podobě si prohlížíš POENY?",
     "mera_opis": "Stav je stejný, mění se jen zobrazení. 1 KM POEN je {km} POENŮ a 1 € POEN je {evro} POENŮ.",
-    "mera_greska": "Jednotka nebyla změněna. Zkus to znovu."
+    "mera_greska": "Podoba nebyla změněna. Zkus to znovu."
   },
   "status": {
     "vise_o_statusu": "Co to znamená",
@@ -1351,7 +1351,7 @@
     },
     "privatnost": {
       "naslov": "Zásady ochrany soukromí platformy KOLO",
-      "ver": "5.6.2"
+      "ver": "5.6.5"
     },
     "statut": {
       "naslov": "Statut KOLO Fondacije",
@@ -1363,7 +1363,7 @@
     },
     "radnjeObrade": {
       "naslov": "Registr činností zpracování osobních údajů",
-      "ver": "5.6.2"
+      "ver": "5.6.5"
     },
     "rizici": {
       "naslov": "Prohlášení o přijetí rizika",
@@ -1375,7 +1375,7 @@
     },
     "pravilnik": {
       "naslov": "Řády systému KOLO",
-      "ver": "5.6.4",
+      "ver": "5.6.5",
       "sviPravilnici": "← Všechny řády",
       "pravilnici": "Řády"
     },
@@ -1398,13 +1398,13 @@
     "meta_uslovi_title": "Podmínky užívání · KOLO",
     "meta_uslovi_desc": "Podmínky užívání platformy KOLO, verze 5.5.2",
     "meta_privatnost_title": "Zásady ochrany soukromí · KOLO",
-    "meta_privatnost_desc": "Zásady ochrany soukromí platformy KOLO, verze 5.6.2",
+    "meta_privatnost_desc": "Zásady ochrany soukromí platformy KOLO, verze 5.6.5",
     "meta_statut_title": "Statut KOLO Fondacije · KOLO",
     "meta_statut_desc": "Statut KOLO Fondacije, verze 4.1",
     "meta_dpia_title": "DPIA · KOLO",
     "meta_dpia_desc": "Posouzení vlivu na ochranu osobních údajů, verze 5.5.8",
     "meta_radnje_title": "Registr činností zpracování · KOLO",
-    "meta_radnje_desc": "Registr činností zpracování osobních údajů, verze 5.6.2",
+    "meta_radnje_desc": "Registr činností zpracování osobních údajů, verze 5.6.5",
     "meta_rizici_title": "Prohlášení o přijetí rizika · KOLO",
     "meta_rizici_desc": "Prohlášení o přijetí rizika účasti v systému KOLO, verze 5.3.7",
     "meta_whitepaper_title": "Whitepaper · KOLO",

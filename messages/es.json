@@ -229,9 +229,9 @@
     "poen_n": "{n, plural, one {{prikaz} POEN} other {{prikaz} POEN}}",
     "poen_jedinica": "{n, plural, one {POEN} other {POEN}}",
     "poen_iznos": "{n, plural, one {<broj>{prikaz}</broj> POEN} other {<broj>{prikaz}</broj> POEN}}",
-    "mera_naslov": "¿En qué unidad ves tus POEN?",
+    "mera_naslov": "¿En qué forma ves tus POEN?",
     "mera_opis": "El saldo es el mismo, solo cambia la forma de mostrarlo. 1 KM POEN son {km} POEN y 1 € POEN son {evro} POEN.",
-    "mera_greska": "La unidad no se ha cambiado. Inténtalo de nuevo."
+    "mera_greska": "La forma no se ha cambiado. Inténtalo de nuevo."
   },
   "status": {
     "vise_o_statusu": "Qué significa",
@@ -1351,7 +1351,7 @@
     },
     "privatnost": {
       "naslov": "Política de privacidad de la plataforma KOLO",
-      "ver": "5.6.2"
+      "ver": "5.6.5"
     },
     "statut": {
       "naslov": "Estatutos de la Fundación KOLO",
@@ -1363,7 +1363,7 @@
     },
     "radnjeObrade": {
       "naslov": "Registro de actividades de tratamiento de datos personales",
-      "ver": "5.6.2"
+      "ver": "5.6.5"
     },
     "rizici": {
       "naslov": "Declaración de aceptación de riesgos",
@@ -1375,7 +1375,7 @@
     },
     "pravilnik": {
       "naslov": "Reglamentos del sistema KOLO",
-      "ver": "5.6.4",
+      "ver": "5.6.5",
       "sviPravilnici": "← Todos los reglamentos",
       "pravilnici": "Reglamentos"
     },
@@ -1398,13 +1398,13 @@
     "meta_uslovi_title": "Términos de uso · KOLO",
     "meta_uslovi_desc": "Términos de uso de la plataforma KOLO, versión 5.5.2",
     "meta_privatnost_title": "Política de privacidad · KOLO",
-    "meta_privatnost_desc": "Política de privacidad de la plataforma KOLO, versión 5.6.2",
+    "meta_privatnost_desc": "Política de privacidad de la plataforma KOLO, versión 5.6.5",
     "meta_statut_title": "Estatutos de la Fundación KOLO · KOLO",
     "meta_statut_desc": "Estatutos de la Fundación KOLO, versión 4.1",
     "meta_dpia_title": "DPIA · KOLO",
     "meta_dpia_desc": "Evaluación de impacto en la protección de datos personales, versión 5.5.8",
     "meta_radnje_title": "Registro de actividades de tratamiento · KOLO",
-    "meta_radnje_desc": "Registro de actividades de tratamiento de datos personales, versión 5.6.2",
+    "meta_radnje_desc": "Registro de actividades de tratamiento de datos personales, versión 5.6.5",
     "meta_rizici_title": "Declaración de aceptación de riesgos · KOLO",
     "meta_rizici_desc": "Declaración de aceptación de los riesgos de participar en el sistema KOLO, versión 5.3.7",
     "meta_whitepaper_title": "Whitepaper · KOLO",

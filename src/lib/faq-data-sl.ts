@@ -210,7 +210,7 @@ Vrednosti v dinarjih nima. Znesek v oglasu določiš sam, večina ljudi pa izhaj
       {
         id: 128,
         pitanje: `Kaj so KM POENI in € POENI?`,
-        odgovor: `Isti POENI, prikazani v drugi enoti. 1 KM POEN je 60 POENOV, 1 € POEN pa 120 POENOV. V evidenci so vedno celi POENI, enoto pa spremeniš z dotikom svojega stanja.`,
+        odgovor: `Isti POENI, prikazani v drugi obliki. 1 KM POEN je 60 POENOV, 1 € POEN pa 120 POENOV. V evidenci so vedno celi POENI, obliko pa spremeniš z dotikom svojega stanja.`,
       },
       {
         id: 2,

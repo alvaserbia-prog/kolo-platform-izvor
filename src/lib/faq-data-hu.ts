@@ -221,7 +221,7 @@ Dinárban nincs értéke. A hirdetésben szereplő összeget te magad határozod
       {
         id: 128,
         pitanje: `Mi a KM POEN és az € POEN?`,
-        odgovor: `Ugyanazok a POEN-ek, más egységben megjelenítve. 1 KM POEN 60 POEN, 1 € POEN pedig 120 POEN. A nyilvántartásban mindig egész POEN áll, az egységet pedig az egyenlegedre koppintva változtatod meg.`,
+        odgovor: `Ugyanazok a POEN-ek, más formában megjelenítve. 1 KM POEN 60 POEN, 1 € POEN pedig 120 POEN. A nyilvántartásban mindig egész POEN áll, a formát pedig az egyenlegedre koppintva változtatod meg.`,
       },
       {
         id: 2,

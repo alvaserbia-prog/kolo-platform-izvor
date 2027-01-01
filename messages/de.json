@@ -229,9 +229,9 @@
     "poen_n": "{n, plural, other {{prikaz} POEN}}",
     "poen_jedinica": "{n, plural, one {POEN} other {POEN}}",
     "poen_iznos": "{n, plural, other {<broj>{prikaz}</broj> POEN}}",
-    "mera_naslov": "In welcher Einheit siehst du deine POEN?",
+    "mera_naslov": "In welcher Form siehst du deine POEN?",
     "mera_opis": "Der Stand bleibt gleich, nur die Anzeige ändert sich. 1 KM POEN sind {km} POEN und 1 € POEN sind {evro} POEN.",
-    "mera_greska": "Die Einheit wurde nicht geändert. Versuch es noch einmal."
+    "mera_greska": "Die Form wurde nicht geändert. Versuch es noch einmal."
   },
   "status": {
     "vise_o_statusu": "Was das bedeutet",
@@ -1351,7 +1351,7 @@
     },
     "privatnost": {
       "naslov": "Datenschutzerklärung der KOLO-Plattform",
-      "ver": "5.6.2"
+      "ver": "5.6.5"
     },
     "statut": {
       "naslov": "Satzung der KOLO-Stiftung",
@@ -1363,7 +1363,7 @@
     },
     "radnjeObrade": {
       "naslov": "Verzeichnis der Verarbeitungstätigkeiten",
-      "ver": "5.6.2"
+      "ver": "5.6.5"
     },
     "rizici": {
       "naslov": "Erklärung zur Übernahme der Risiken",
@@ -1375,7 +1375,7 @@
     },
     "pravilnik": {
       "naslov": "Ordnungen des KOLO-Systems",
-      "ver": "5.6.4",
+      "ver": "5.6.5",
       "sviPravilnici": "← Alle Ordnungen",
       "pravilnici": "Ordnungen"
     },
@@ -1398,13 +1398,13 @@
     "meta_uslovi_title": "Nutzungsbedingungen · KOLO",
     "meta_uslovi_desc": "Nutzungsbedingungen der KOLO-Plattform, Version 5.5.2",
     "meta_privatnost_title": "Datenschutzerklärung · KOLO",
-    "meta_privatnost_desc": "Datenschutzerklärung der KOLO-Plattform, Version 5.6.2",
+    "meta_privatnost_desc": "Datenschutzerklärung der KOLO-Plattform, Version 5.6.5",
     "meta_statut_title": "Satzung der KOLO-Stiftung · KOLO",
     "meta_statut_desc": "Satzung der KOLO-Stiftung, Version 4.1",
     "meta_dpia_title": "DPIA · KOLO",
     "meta_dpia_desc": "Datenschutz-Folgenabschätzung, Version 5.5.8",
     "meta_radnje_title": "Verzeichnis der Verarbeitungstätigkeiten · KOLO",
-    "meta_radnje_desc": "Verzeichnis der Tätigkeiten zur Verarbeitung personenbezogener Daten, Version 5.6.2",
+    "meta_radnje_desc": "Verzeichnis der Tätigkeiten zur Verarbeitung personenbezogener Daten, Version 5.6.5",
     "meta_rizici_title": "Erklärung zur Übernahme der Risiken · KOLO",
     "meta_rizici_desc": "Erklärung zur Übernahme der Risiken der Teilnahme am KOLO-System, Version 5.3.7",
     "meta_whitepaper_title": "Whitepaper · KOLO",

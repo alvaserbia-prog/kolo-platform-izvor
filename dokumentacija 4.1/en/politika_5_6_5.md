@@ -60,7 +60,7 @@
 
 ### Article 6 — Account
 
-(1) When an account is opened we process: the pseudonym you choose yourself, your email address, your password, which is kept exclusively in a form from which it cannot be read, the place where you live, the date the account was opened and the declaration of legal age. The following are also kept with the account: the selected language, the selected unit for displaying POEN, the fact that you have confirmed your email address, your email notification settings, the notifications the Platform sends you and your earlier pseudonyms.
+(1) When an account is opened we process: the pseudonym you choose yourself, your email address, your password, which is kept exclusively in a form from which it cannot be read, the place where you live, the date the account was opened and the declaration of legal age. The following are also kept with the account: the selected language, the selected form for displaying POEN, the fact that you have confirmed your email address, your email notification settings, the notifications the Platform sends you and your earlier pseudonyms.
 
 (2) An earlier pseudonym is kept so that links to your profile shared earlier lead to your account and so that another user does not take it over; it is deleted when you return to that pseudonym and upon closure of the account.
 

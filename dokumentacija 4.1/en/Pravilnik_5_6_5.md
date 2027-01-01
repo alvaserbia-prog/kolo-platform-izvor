@@ -212,7 +212,7 @@ A donation of money to the Foundation and sponsorship, in money and in goods and
 
 (5) No one is obliged to accept POEN. The amount in POEN in an exchange is set by the parties themselves and binds no other user. The number of POEN annulled in the distribution of goods in the Foundation's projects, including collective procurement, the distribution of vouchers from sponsorship in goods and services and the food distribution programme, is determined under the rules of that distribution (paragraph 4).
 
-(6) The Platform may display POEN to the user in the unit they choose: in POEN, in KM POEN (60 POEN) or in € POEN (120 POEN). The unit is only a manner of display, and its ratio to POEN does not change; the ledger is kept in whole POEN, and the unit does not mean that POEN is converted into money.
+(6) The Platform may display POEN to the user in the form they choose: in POEN, in KM POEN (60 POEN) or in € POEN (120 POEN). The form is only a manner of display, and its ratio to POEN does not change; the ledger is kept in whole POEN, and the form does not mean that POEN is converted into money.
 
 ### Article 17 — Zero-sum rule and negative record
 

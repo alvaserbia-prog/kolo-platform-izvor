@@ -58,7 +58,7 @@
 
 ### Član 6 — Nalog
 
-(1) Pri otvaranju naloga obrađujemo: pseudonim koji sami birate, adresu elektronske pošte, lozinku, koja se čuva isključivo u obliku iz koga se ne može pročitati, mesto u kome živite, datum otvaranja naloga i izjavu o punoletstvu. Uz nalog se vode i: izabrani jezik, izabrana jedinica prikaza POEN-a, podatak da ste potvrdili adresu elektronske pošte, podešavanje obaveštenja elektronskom poštom, obaveštenja koja Vam Platforma šalje i Vaši raniji pseudonimi.
+(1) Pri otvaranju naloga obrađujemo: pseudonim koji sami birate, adresu elektronske pošte, lozinku, koja se čuva isključivo u obliku iz koga se ne može pročitati, mesto u kome živite, datum otvaranja naloga i izjavu o punoletstvu. Uz nalog se vode i: izabrani jezik, izabrani oblik prikaza POEN-a, podatak da ste potvrdili adresu elektronske pošte, podešavanje obaveštenja elektronskom poštom, obaveštenja koja Vam Platforma šalje i Vaši raniji pseudonimi.
 
 (2) Raniji pseudonim se čuva da bi ranije podeljene veze ka Vašem profilu vodile na Vaš nalog i da ga drugi korisnik ne bi preuzeo; briše se kada se vratite na taj pseudonim i gašenjem naloga.
 

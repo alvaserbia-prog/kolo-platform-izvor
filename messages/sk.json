@@ -229,9 +229,9 @@
     "poen_n": "{n, plural, one {{prikaz} POEN} few {{prikaz} POENY} many {{prikaz} POENU} other {{prikaz} POENOV}}",
     "poen_jedinica": "{n, plural, one {POEN} few {POENY} many {POENU} other {POENOV}}",
     "poen_iznos": "{n, plural, one {<broj>{prikaz}</broj> POEN} other {<broj>{prikaz}</broj> {n, plural, few {POENY} many {POENU} other {POENOV}}}}",
-    "mera_naslov": "V akej jednotke si pozeráš POENY?",
+    "mera_naslov": "V akej podobe si pozeráš POENY?",
     "mera_opis": "Stav je rovnaký, mení sa len zobrazenie. 1 KM POEN je {km} POENOV a 1 € POEN je {evro} POENOV.",
-    "mera_greska": "Jednotka sa nezmenila. Skús to znova."
+    "mera_greska": "Podoba sa nezmenila. Skús to znova."
   },
   "status": {
     "vise_o_statusu": "Čo to znamená",
@@ -1351,7 +1351,7 @@
     },
     "privatnost": {
       "naslov": "Zásady ochrany súkromia platformy KOLO",
-      "ver": "5.6.2"
+      "ver": "5.6.5"
     },
     "statut": {
       "naslov": "Štatút KOLO Fondácie",
@@ -1363,7 +1363,7 @@
     },
     "radnjeObrade": {
       "naslov": "Záznamy o spracovateľských činnostiach osobných údajov",
-      "ver": "5.6.2"
+      "ver": "5.6.5"
     },
     "rizici": {
       "naslov": "Vyhlásenie o prijatí rizík",
@@ -1375,7 +1375,7 @@
     },
     "pravilnik": {
       "naslov": "Poriadky systému KOLO",
-      "ver": "5.6.4",
+      "ver": "5.6.5",
       "sviPravilnici": "← Všetky poriadky",
       "pravilnici": "Poriadky"
     },
@@ -1398,13 +1398,13 @@
     "meta_uslovi_title": "Podmienky používania · KOLO",
     "meta_uslovi_desc": "Podmienky používania platformy KOLO, verzia 5.5.2",
     "meta_privatnost_title": "Zásady ochrany súkromia · KOLO",
-    "meta_privatnost_desc": "Zásady ochrany súkromia platformy KOLO, verzia 5.6.2",
+    "meta_privatnost_desc": "Zásady ochrany súkromia platformy KOLO, verzia 5.6.5",
     "meta_statut_title": "Štatút KOLO Fondácie · KOLO",
     "meta_statut_desc": "Štatút KOLO Fondácie, verzia 4.1",
     "meta_dpia_title": "DPIA · KOLO",
     "meta_dpia_desc": "Posúdenie vplyvu na ochranu osobných údajov, verzia 5.5.8",
     "meta_radnje_title": "Záznamy o spracovateľských činnostiach · KOLO",
-    "meta_radnje_desc": "Záznamy o spracovateľských činnostiach osobných údajov, verzia 5.6.2",
+    "meta_radnje_desc": "Záznamy o spracovateľských činnostiach osobných údajov, verzia 5.6.5",
     "meta_rizici_title": "Vyhlásenie o prijatí rizík · KOLO",
     "meta_rizici_desc": "Vyhlásenie o prijatí rizík účasti v systéme KOLO, verzia 5.3.7",
     "meta_whitepaper_title": "Whitepaper · KOLO",

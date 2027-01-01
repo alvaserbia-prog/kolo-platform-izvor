@@ -210,7 +210,7 @@ Vrijednost u dinarima nema. Iznos u oglasu određuješ sam, a većina ljudi pođ
       {
         id: 128,
         pitanje: `Šta su KM POENA i € POENA?`,
-        odgovor: `Isti POENI, prikazani u drugoj jedinici. 1 KM POEN je 60 POENA, a 1 € POEN je 120 POENA. U evidenciji su uvijek cijeli POENI, a jedinicu mijenjaš dodirom na svoje stanje.`,
+        odgovor: `Isti POENI, prikazani u drugom obliku. 1 KM POEN je 60 POENA, a 1 € POEN je 120 POENA. U evidenciji su uvijek cijeli POENI, a oblik mijenjaš dodirom na svoje stanje.`,
       },
       {
         id: 2,

@@ -229,9 +229,9 @@
     "poen_n": "{n, plural, one {{prikaz} POEN} two {{prikaz} POENA} few {{prikaz} POENI} other {{prikaz} POENOV}}",
     "poen_jedinica": "{n, plural, one {POEN} two {POENA} few {POENI} other {POENOV}}",
     "poen_iznos": "{n, plural, one {<broj>{prikaz}</broj> POEN} other {<broj>{prikaz}</broj> {n, plural, two {POENA} few {POENI} other {POENOV}}}}",
-    "mera_naslov": "V kateri enoti gledaš POENE?",
+    "mera_naslov": "V kateri obliki gledaš POENE?",
     "mera_opis": "Stanje je enako, spremeni se le prikaz. 1 KM POEN je {km} POENOV, 1 € POEN pa {evro} POENOV.",
-    "mera_greska": "Enota ni bila spremenjena. Poskusi znova."
+    "mera_greska": "Oblika ni bila spremenjena. Poskusi znova."
   },
   "status": {
     "vise_o_statusu": "Kaj to pomeni",
@@ -1351,7 +1351,7 @@
     },
     "privatnost": {
       "naslov": "Politika zasebnosti platforme KOLO",
-      "ver": "5.6.2"
+      "ver": "5.6.5"
     },
     "statut": {
       "naslov": "Statut KOLO Fondacije",
@@ -1363,7 +1363,7 @@
     },
     "radnjeObrade": {
       "naslov": "Evidenca dejavnosti obdelave osebnih podatkov",
-      "ver": "5.6.2"
+      "ver": "5.6.5"
     },
     "rizici": {
       "naslov": "Izjava o sprejemanju tveganj",
@@ -1375,7 +1375,7 @@
     },
     "pravilnik": {
       "naslov": "Pravilniki sistema KOLO",
-      "ver": "5.6.4",
+      "ver": "5.6.5",
       "sviPravilnici": "← Vsi pravilniki",
       "pravilnici": "Pravilniki"
     },
@@ -1398,13 +1398,13 @@
     "meta_uslovi_title": "Pogoji uporabe · KOLO",
     "meta_uslovi_desc": "Pogoji uporabe platforme KOLO, različica 5.5.2",
     "meta_privatnost_title": "Politika zasebnosti · KOLO",
-    "meta_privatnost_desc": "Politika zasebnosti platforme KOLO, različica 5.6.2",
+    "meta_privatnost_desc": "Politika zasebnosti platforme KOLO, različica 5.6.5",
     "meta_statut_title": "Statut KOLO Fondacije · KOLO",
     "meta_statut_desc": "Statut KOLO Fondacije, različica 4.1",
     "meta_dpia_title": "DPIA · KOLO",
     "meta_dpia_desc": "Ocena učinka na varstvo osebnih podatkov, različica 5.5.8",
     "meta_radnje_title": "Evidenca dejavnosti obdelave · KOLO",
-    "meta_radnje_desc": "Evidenca dejavnosti obdelave osebnih podatkov, različica 5.6.2",
+    "meta_radnje_desc": "Evidenca dejavnosti obdelave osebnih podatkov, različica 5.6.5",
     "meta_rizici_title": "Izjava o sprejemanju tveganj · KOLO",
     "meta_rizici_desc": "Izjava o sprejemanju tveganj sodelovanja v sistemu KOLO, različica 5.3.7",
     "meta_whitepaper_title": "Whitepaper · KOLO",

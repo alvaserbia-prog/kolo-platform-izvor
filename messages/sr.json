@@ -229,9 +229,9 @@
     "poen_n": "{n, plural, one {{prikaz} POEN} other {{prikaz} POENA}}",
     "poen_jedinica": "{n, plural, one {POEN} other {POENA}}",
     "poen_iznos": "{n, plural, one {<broj>{prikaz}</broj> POEN} other {<broj>{prikaz}</broj> POENA}}",
-    "mera_naslov": "U kojoj jedinici gledaš POENE?",
+    "mera_naslov": "U kom obliku gledaš POENE?",
     "mera_opis": "Stanje je isto, menja se samo prikaz. 1 KM POEN je {km} POENA, a 1 € POEN je {evro} POENA.",
-    "mera_greska": "Jedinica nije promenjena. Pokušaj ponovo."
+    "mera_greska": "Oblik nije promenjen. Pokušaj ponovo."
   },
   "status": {
     "vise_o_statusu": "Šta to znači",
@@ -1351,7 +1351,7 @@
     },
     "privatnost": {
       "naslov": "Politika privatnosti KOLO platforme",
-      "ver": "5.6.2"
+      "ver": "5.6.5"
     },
     "statut": {
       "naslov": "Statut KOLO Fondacije",
@@ -1363,7 +1363,7 @@
     },
     "radnjeObrade": {
       "naslov": "Registar radnji obrade podataka o ličnosti",
-      "ver": "5.6.2"
+      "ver": "5.6.5"
     },
     "rizici": {
       "naslov": "Izjava o prihvatanju rizika",
@@ -1375,7 +1375,7 @@
     },
     "pravilnik": {
       "naslov": "Pravilnici KOLO sistema",
-      "ver": "5.6.4",
+      "ver": "5.6.5",
       "sviPravilnici": "← Svi pravilnici",
       "pravilnici": "Pravilnici"
     },
@@ -1398,13 +1398,13 @@
     "meta_uslovi_title": "Uslovi korišćenja · KOLO",
     "meta_uslovi_desc": "Uslovi korišćenja KOLO platforme, verzija 5.5.2",
     "meta_privatnost_title": "Politika privatnosti · KOLO",
-    "meta_privatnost_desc": "Politika privatnosti KOLO platforme, verzija 5.6.2",
+    "meta_privatnost_desc": "Politika privatnosti KOLO platforme, verzija 5.6.5",
     "meta_statut_title": "Statut KOLO Fondacije · KOLO",
     "meta_statut_desc": "Statut KOLO Fondacije, verzija 4.1",
     "meta_dpia_title": "DPIA · KOLO",
     "meta_dpia_desc": "Procena uticaja na zaštitu podataka o ličnosti, verzija 5.5.8",
     "meta_radnje_title": "Registar radnji obrade · KOLO",
-    "meta_radnje_desc": "Registar radnji obrade podataka o ličnosti, verzija 5.6.2",
+    "meta_radnje_desc": "Registar radnji obrade podataka o ličnosti, verzija 5.6.5",
     "meta_rizici_title": "Izjava o prihvatanju rizika · KOLO",
     "meta_rizici_desc": "Izjava o prihvatanju rizika učešća u KOLO sistemu, verzija 5.3.7",
     "meta_whitepaper_title": "Whitepaper · KOLO",

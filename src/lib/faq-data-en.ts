@@ -210,7 +210,7 @@ It has no value in dinars. You set the amount in a listing yourself, and most pe
       {
         id: 128,
         pitanje: `What are KM POEN and € POEN?`,
-        odgovor: `The same POEN, shown in a different unit. 1 KM POEN is 60 POEN, and 1 € POEN is 120 POEN. The records always hold whole POEN, and you change the unit by tapping your balance.`,
+        odgovor: `The same POEN, shown in a different form. 1 KM POEN is 60 POEN, and 1 € POEN is 120 POEN. The records always hold whole POEN, and you change the form by tapping your balance.`,
       },
       {
         id: 2,

@@ -229,9 +229,9 @@
     "poen_n": "{n, plural, one {{prikaz} POEN} other {{prikaz} POEN}}",
     "poen_jedinica": "{n, plural, one {POEN} other {POEN}}",
     "poen_iznos": "{n, plural, one {<broj>{prikaz}</broj> POEN} other {<broj>{prikaz}</broj> POEN}}",
-    "mera_naslov": "Dans quelle unité vois-tu tes POEN ?",
+    "mera_naslov": "Sous quelle forme vois-tu tes POEN ?",
     "mera_opis": "Le solde est le même, seul l’affichage change. 1 KM POEN correspond à {km} POEN et 1 € POEN à {evro} POEN.",
-    "mera_greska": "L’unité n’a pas été modifiée. Réessaie."
+    "mera_greska": "La forme n’a pas été modifiée. Réessaie."
   },
   "status": {
     "vise_o_statusu": "Ce que cela signifie",
@@ -1351,7 +1351,7 @@
     },
     "privatnost": {
       "naslov": "Politique de confidentialité de la plateforme KOLO",
-      "ver": "5.6.2"
+      "ver": "5.6.5"
     },
     "statut": {
       "naslov": "Statuts de la Fondation KOLO",
@@ -1363,7 +1363,7 @@
     },
     "radnjeObrade": {
       "naslov": "Registre des activités de traitement des données personnelles",
-      "ver": "5.6.2"
+      "ver": "5.6.5"
     },
     "rizici": {
       "naslov": "Déclaration d’acceptation des risques",
@@ -1375,7 +1375,7 @@
     },
     "pravilnik": {
       "naslov": "Règlements du système KOLO",
-      "ver": "5.6.4",
+      "ver": "5.6.5",
       "sviPravilnici": "← Tous les règlements",
       "pravilnici": "Règlements"
     },
@@ -1398,13 +1398,13 @@
     "meta_uslovi_title": "Conditions d’utilisation · KOLO",
     "meta_uslovi_desc": "Conditions d’utilisation de la plateforme KOLO, version 5.5.2",
     "meta_privatnost_title": "Politique de confidentialité · KOLO",
-    "meta_privatnost_desc": "Politique de confidentialité de la plateforme KOLO, version 5.6.2",
+    "meta_privatnost_desc": "Politique de confidentialité de la plateforme KOLO, version 5.6.5",
     "meta_statut_title": "Statuts de la Fondation KOLO · KOLO",
     "meta_statut_desc": "Statuts de la Fondation KOLO, version 4.1",
     "meta_dpia_title": "DPIA · KOLO",
     "meta_dpia_desc": "Analyse d’impact relative à la protection des données, version 5.5.8",
     "meta_radnje_title": "Registre des activités de traitement · KOLO",
-    "meta_radnje_desc": "Registre des activités de traitement des données personnelles, version 5.6.2",
+    "meta_radnje_desc": "Registre des activités de traitement des données personnelles, version 5.6.5",
     "meta_rizici_title": "Déclaration d’acceptation des risques · KOLO",
     "meta_rizici_desc": "Déclaration d’acceptation des risques liés à la participation au système KOLO, version 5.3.7",
     "meta_whitepaper_title": "Whitepaper · KOLO",

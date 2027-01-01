@@ -210,7 +210,7 @@ Hodnotu v dinárech nemá. Počet POENŮ v inzerátu určuješ sám a většina 
       {
         id: 128,
         pitanje: `Co jsou KM POENY a € POENY?`,
-        odgovor: `Stejné POENY, zobrazené v jiné jednotce. 1 KM POEN je 60 POENŮ a 1 € POEN je 120 POENŮ. V evidenci jsou vždy celé POENY a jednotku změníš klepnutím na svůj stav.`,
+        odgovor: `Stejné POENY, zobrazené v jiné podobě. 1 KM POEN je 60 POENŮ a 1 € POEN je 120 POENŮ. V evidenci jsou vždy celé POENY a podobu změníš klepnutím na svůj stav.`,
       },
       {
         id: 2,
