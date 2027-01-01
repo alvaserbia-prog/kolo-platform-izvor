@@ -296,6 +296,7 @@ The total amount recorded, the number of steps and what remains up to the limit 
 A company or farm is entered by someone who is in the Kolo, on the “Companies and farms” page. Once the Foundation approves the entry, they make vouchers: they write what a person gets, how many vouchers there are and the price from the price list. They are credited with as many POEN as the agreement is worth: one dinar, one POEN. The smallest value is 10,000 dinars, and the first time at most 40,000. Prices in marks and euros are counted like this: 1 KM is 60 dinars and 1 euro is 120 dinars.
 
 Sponsors are shown publicly on the “Sponsors” page. The sponsor handles taxes and bookkeeping themselves, and downloads a handover confirmation from the platform.`,
+        link: { href: "/za-firme", label: "Vouchers for companies" },
       },
     ],
   },

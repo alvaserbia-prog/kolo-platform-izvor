@@ -296,6 +296,7 @@ Celkový zapsaný počet, počet kroků a zbytek do hranice najdeš na stránce 
 Firmu nebo hospodářství zapíše někdo, kdo je v Kole, na stránce „Firmy a hospodářství“. Jakmile Nadace zápis schválí, vytváří tento uživatel poukazy: napíše, co na poukaz člověk dostane, kolik poukazů bude a cenu z ceníku. Zapíše se mu tolik POENŮ, kolik je hodnota smlouvy: jeden dinár, jeden POEN. Nejnižší hodnota je 10 000 dinárů a napoprvé nejvýše 40 000. Cena v markách a eurech se počítá takto: 1 KM je 60 dinárů, 1 euro 120 dinárů.
 
 Patroni jsou veřejně uvedeni na stránce „Patroni“. Daně a účetnictví si patron vede sám a z platformy si stáhne potvrzení o předání.`,
+        link: { href: "/za-firme", label: "Poukazy pro firmy" },
       },
     ],
   },

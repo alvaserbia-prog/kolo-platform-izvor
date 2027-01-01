@@ -296,6 +296,7 @@ Skupni vpisani znesek, število korakov in preostanek do meje so na strani „Us
 Podjetje ali kmetijo vpiše nekdo, ki je v Kolu, na strani „Podjetja in kmetije“. Ko Fundacija vpis odobri, ta oseba pripravi bone: napiše, kaj se dobi, koliko je bonov in ceno iz cenika. Vpiše se ji toliko POENOV, kolikor znaša vrednost pogodbe: en dinar, en POEN. Najmanjša vrednost je 10.000 dinarjev, prvič pa največ 40.000. Cena v markah in evrih se računa takole: 1 KM je 60 dinarjev, 1 evro 120 dinarjev.
 
 Pokrovitelji so javno prikazani na strani „Pokrovitelji“. Davke in knjiženje vodi pokrovitelj sam, s platforme pa prenese potrdilo o predaji.`,
+        link: { href: "/za-firme", label: "Boni za podjetja" },
       },
     ],
   },

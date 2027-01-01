@@ -296,6 +296,7 @@ Celková zapísaná suma, počet krokov a zostatok do hranice sú na stránke �
 Firmu alebo usadlosť zapisuje niekto, kto je v Kole, na stránke „Firmy a usadlosti“. Keď Fondácia zápis schváli, vytvára poukážky: napíše, čo sa dostane, koľko je poukážok a cenu z cenníka. Zapíše sa mu toľko POENOV, aká je hodnota zmluvy: jeden dinár, jeden POEN. Najmenšia hodnota je 10 000 dinárov a prvýkrát najviac 40 000. Cena v markách a eurách sa počíta takto: 1 KM je 60 dinárov, 1 euro 120 dinárov.
 
 Patróni sú verejne zobrazení na stránke „Patróni“. Dane a účtovníctvo si patrón vedie sám a z platformy si stiahne potvrdenie o odovzdaní.`,
+        link: { href: "/za-firme", label: "Poukážky pre firmy" },
       },
     ],
   },

@@ -296,6 +296,7 @@ El total anotado, el número de pasos y lo que falta hasta el límite están en 
 Una empresa o explotación la inscribe alguien que está en el Kolo, en la página «Empresas y explotaciones». Cuando la Fundación aprueba la inscripción, crea vales: escribe qué se recibe, cuántos vales hay y el precio de la lista de precios. Se le anotan tantos POEN como vale el contrato: un dinar, un POEN. El valor mínimo es de 10.000 dinares y, la primera vez, como máximo de 40.000. Los precios en marcos y euros se calculan así: 1 KM son 60 dinares y 1 euro, 120 dinares.
 
 Los patrocinadores aparecen públicamente en la página «Patrocinadores». De los impuestos y la contabilidad se ocupa el propio patrocinador, que descarga de la plataforma el justificante de entrega.`,
+        link: { href: "/za-firme", label: "Vales para empresas" },
       },
     ],
   },
