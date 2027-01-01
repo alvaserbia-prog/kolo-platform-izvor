@@ -1,7 +1,6 @@
-import { getServerSession } from "next-auth";
 import { redirect } from "next/navigation";
 import { getTranslations } from "next-intl/server";
-import { authOptions } from "@/lib/auth";
+import { sesija } from "@/lib/sesija";
 import { prisma } from "@/lib/prisma";
 import { jeAdmin, jeZadruzniAdmin } from "@/lib/dozvole";
 import Stranica from "@/components/ui/Stranica";
@@ -15,7 +14,7 @@ import ZadrugeTab from "../ZadrugeTab";
  * nivo ZADRUGA vraća `false`. Admin koji ovde dođe ide na pun tab „Zadruge".
  */
 export default async function ZadruzniAdminPage() {
-  const session = await getServerSession(authOptions);
+  const session = await sesija();
   if (!session) redirect("/login");
   if (jeAdmin(session.user)) redirect("/admin?tab=zadruge");
   const me = await prisma.user.findUnique({ where: { id: session.user.id }, select: { admin: true, adminZadrugaId: true } });

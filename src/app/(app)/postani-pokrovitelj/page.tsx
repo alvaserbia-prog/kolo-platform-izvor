@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
-import { getServerSession } from "next-auth";
 import { redirect } from "next/navigation";
-import { authOptions } from "@/lib/auth";
+import { sesija } from "@/lib/sesija";
 import { prisma } from "@/lib/prisma";
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
@@ -35,7 +34,7 @@ export async function generateMetadata(): Promise<Metadata> {
  * Adresa `/postani-pokrovitelj` ostaje (stari linkovi iz obaveštenja i mejlova).
  */
 export default async function PokroviteljstvoPage() {
-  const session = await getServerSession(authOptions);
+  const session = await sesija();
   if (!session) redirect("/login");
   const t = await getTranslations("postaniPokrovitelj");
 

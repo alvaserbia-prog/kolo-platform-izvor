@@ -65,7 +65,17 @@ type UgovorDobra = {
 /** Oznaka valute iz snimka ugovora (`UgovorDobra.valuta`). */
 const VALUTE: Record<string, string> = Object.fromEntries(Object.values(VALUTA_DAVAOCA).map((v) => [v.kod, v.oznaka]));
 
-export default function UgovoriUpisa({ upisId, naziv, onPotpisano }: {
+type Iskoriscen = { id: string; ugovorId: string; opis: string; iskoriscenAt: string | null; pseudonim: string | null; potvrdio: string | null };
+
+/** Ugovori pročitani uz stranu, u obliku ruta `prijava` i `dobra`. */
+export type PocetniUgovori = {
+  novac: { prijave: NovcanaPrijava[]; racun: string } | null;
+  dobra: { ugovori: UgovorDobra[]; iskorisceni: Iskoriscen[] } | null;
+};
+
+export default function UgovoriUpisa({ upisId, naziv, onPotpisano, pocetni }: {
+  /** `null` posle svake izmene na strani: tada važi samo ono što vrati ruta. */
+  pocetni: PocetniUgovori | null;
   upisId: string;
   naziv: string;
   /** Poruka posle potpisa; strana se posle toga osvežava. */
@@ -74,10 +84,10 @@ export default function UgovoriUpisa({ upisId, naziv, onPotpisano }: {
   const t = useTranslations("vauceri");
   const tp = useTranslations("postaniPokrovitelj");
   const locale = useLocale();
-  const [novcane, setNovcane] = useState<NovcanaPrijava[]>([]);
-  const [racun, setRacun] = useState<string>("");
-  const [dobra, setDobra] = useState<UgovorDobra[]>([]);
-  const [ucitava, setUcitava] = useState(true);
+  const [novcane, setNovcane] = useState<NovcanaPrijava[]>(pocetni?.novac?.prijave ?? []);
+  const [racun, setRacun] = useState<string>(pocetni?.novac?.racun ?? "");
+  const [dobra, setDobra] = useState<UgovorDobra[]>(pocetni?.dobra?.ugovori ?? []);
+  const [ucitava, setUcitava] = useState(!pocetni?.novac || !pocetni.dobra);
   const [otvoren, setOtvoren] = useState<string | null>(null);
   const [potvrdjeno, setPotvrdjeno] = useState(0);
   const [potpisOtvoren, setPotpisOtvoren] = useState<string | null>(null);
@@ -102,7 +112,7 @@ export default function UgovoriUpisa({ upisId, naziv, onPotpisano }: {
 
   const rsd = (n: number) => n.toLocaleString(intlTag(locale));
   const datum = (d: string | null) =>
-    d ? new Date(d).toLocaleDateString(intlTag(locale), { day: "2-digit", month: "2-digit", year: "numeric" }) : "";
+    d ? new Date(d).toLocaleDateString(intlTag(locale), { day: "2-digit", month: "2-digit", year: "numeric", timeZone: "Europe/Belgrade" }) : "";
   const STATUS_NOVAC: Record<NovcanaPrijava["status"], string> = {
     CEKA_POTPIS: tp("status_ceka_potpis"),
     POTPISANA: tp("status_potpisana"),
@@ -245,7 +255,7 @@ export default function UgovoriUpisa({ upisId, naziv, onPotpisano }: {
       {dobra.some((u) => u.status === "POTPISAN") && (
         <>
           <ProveraVaucera onRealizovano={() => { setPotvrdjeno((n) => n + 1); void ucitaj(); }} />
-          <IskorisceniVauceri key={potvrdjeno} upisId={upisId} />
+          <IskorisceniVauceri key={potvrdjeno} upisId={upisId} pocetni={potvrdjeno === 0 ? pocetni?.dobra?.iskorisceni ?? [] : []} />
         </>
       )}
     </div>
@@ -257,22 +267,22 @@ export default function UgovoriUpisa({ upisId, naziv, onPotpisano }: {
  * pseudonim onoga ko je potvrdio (nabavke čl. 34 st. 2, Politika čl. 29). 🔴 Ništa
  * drugo o imaocu.
  */
-function IskorisceniVauceri({ upisId }: { upisId: string }) {
+function IskorisceniVauceri({ upisId, pocetni }: { upisId: string; pocetni: Iskoriscen[] }) {
   const t = useTranslations("vauceri");
   const locale = useLocale();
-  const [redovi, setRedovi] = useState<{ id: string; ugovorId: string; opis: string; iskoriscenAt: string | null; pseudonim: string | null; potvrdio: string | null }[]>([]);
+  const [redovi, setRedovi] = useState<Iskoriscen[]>(pocetni);
 
   useEffect(() => {
     let ziv = true;
     fetch(`/api/pokroviteljstvo/dobra?upisId=${encodeURIComponent(upisId)}`, { cache: "no-store" })
-      .then((r) => (r.ok ? r.json() : { iskorisceni: [] }))
-      .then((d) => { if (ziv) setRedovi(d.iskorisceni ?? []); })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => { if (ziv && d) setRedovi(d.iskorisceni ?? []); })
       .catch(() => {});
     return () => { ziv = false; };
   }, [upisId]);
 
   const datum = (d: string | null) =>
-    d ? new Date(d).toLocaleDateString(intlTag(locale), { day: "2-digit", month: "2-digit", year: "numeric" }) : "";
+    d ? new Date(d).toLocaleDateString(intlTag(locale), { day: "2-digit", month: "2-digit", year: "numeric", timeZone: "Europe/Belgrade" }) : "";
 
   return (
     <Kartica as="section" className="space-y-2">

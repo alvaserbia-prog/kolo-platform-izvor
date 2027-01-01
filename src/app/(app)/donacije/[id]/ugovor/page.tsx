@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
-import { getServerSession } from "next-auth";
 import { redirect, notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import Link from "next/link";
-import { authOptions } from "@/lib/auth";
+import { sesija } from "@/lib/sesija";
 import { prisma } from "@/lib/prisma";
 import UgovorAkcije from "./UgovorAkcije";
 import Kartica from "@/components/ui/Kartica";
@@ -29,7 +28,7 @@ export default async function UgovorODonacijiPage({
   params: Promise<{ id: string }>;
 }) {
   const { id } = await params;
-  const session = await getServerSession(authOptions);
+  const session = await sesija();
   if (!session) redirect("/login");
 
   const t = await getTranslations("donacije");

@@ -1,8 +1,7 @@
-import { getServerSession } from "next-auth";
 import { redirect } from "next/navigation";
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
-import { authOptions } from "@/lib/auth";
+import { sesija } from "@/lib/sesija";
 import { mojiUpisi } from "@/lib/protokol/upis-pokrovitelja";
 import LogotipPokrovitelja from "@/components/LogotipPokrovitelja";
 import ProveraVaucera from "@/components/pokroviteljstvo/ProveraVaucera";
@@ -23,7 +22,7 @@ export async function generateMetadata() {
  * (`/postani-pokrovitelj/[id]`); ova adresa ostaje zbog starih linkova iz obaveštenja i mejlova.
  */
 export default async function DavalacPage() {
-  const session = await getServerSession(authOptions);
+  const session = await sesija();
   if (!session) redirect("/login");
   const [t, tp] = await Promise.all([getTranslations("vauceri"), getTranslations("postaniPokrovitelj")]);
   const moji = (await mojiUpisi(session.user.id)).filter((u) => !u.obrisanAt);

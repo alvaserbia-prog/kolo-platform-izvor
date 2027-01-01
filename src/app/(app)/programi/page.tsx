@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
-import { getServerSession } from "next-auth";
 import { redirect } from "next/navigation";
-import { authOptions } from "@/lib/auth";
+import { sesija } from "@/lib/sesija";
 import { prisma } from "@/lib/prisma";
 import { izracunajDnevniIznos, labelPrograma } from "@/lib/protokol/programi";
 import { dnevniLimitDanas } from "@/lib/protokol/dnevni-limit";
@@ -23,18 +22,19 @@ const SVI_TIPOVI: ProgramType[] = [
 ];
 
 export default async function ProgramiPage() {
-  const session = await getServerSession(authOptions);
+  const session = await sesija();
   if (!session) redirect("/login");
 
   const danas = new Date();
   danas.setHours(0, 0, 0, 0);
 
-  const [aktivniProgrami, enrollments, protokol, emisijaDanas, status] = await Promise.all([
+  const [aktivniProgrami, enrollments, protokol, emisijaDanas, status, potvrdioci] = await Promise.all([
     prisma.protokolProgram.findMany({ where: { isActive: true } }),
     prisma.programEnrollment.findMany({ where: { userId: session.user.id } }),
     prisma.wallet.findUnique({ where: { id: "banka-singleton" }, select: { balance: true } }),
     prisma.dailyEmissionSummary.findFirst({ where: { date: danas } }),
     ucitajStatus(session.user.id),
+    dohvatiPotvrdioceUslova(prisma, session.user.id),
   ]);
 
   // Koliko ljudi će biti zamoljeno da potvrdi — stoji u samom tekstu pristanka
@@ -42,7 +42,7 @@ export default async function ProgramiPage() {
   // korisnik prijavio, jer taj podatak otkriva posebnu kategoriju.
   // Set 4.8.2: to su članovi Kola koji podnosioca lično znaju (programi čl. 5); kad ih
   // nema, potvrđuje Fondacija i pristanak to kaže drugim tekstom.
-  const brojVerifikatora = (await dohvatiPotvrdioceUslova(prisma, session.user.id)).length;
+  const brojVerifikatora = potvrdioci.length;
 
   const aktivniTipovi = new Set(aktivniProgrami.map((p) => p.type));
 

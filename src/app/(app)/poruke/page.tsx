@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { spisakRazgovora, ucitajRazgovor } from "@/lib/poruke-citanje";
+import { pocetni } from "@/lib/pocetni";
 import { sesija } from "@/lib/sesija";
 import PorukeKlijent from "./PorukeKlijent";
 
@@ -9,14 +10,6 @@ import PorukeKlijent from "./PorukeKlijent";
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("poruke");
   return { title: t("naslov") };
-}
-
-/** Čitanje koje ne uspe ne ruši stranu: tada razgovore zatraži pregledač. */
-function iliNull<T>(p: Promise<T>): Promise<T | null> {
-  return p.catch((e) => {
-    console.error("[poruke] nije pročitano uz stranu", e);
-    return null;
-  });
 }
 
 /**
@@ -35,8 +28,8 @@ export default async function PorukePage({
   const konvId = typeof k === "string" && k ? k : null;
   const ja = { id: session.user.id, pseudonim: session.user.pseudonim };
   const [konverzacije, razgovor] = await Promise.all([
-    iliNull(spisakRazgovora(ja.id)),
-    konvId ? iliNull(ucitajRazgovor(konvId, ja)) : null,
+    pocetni("poruke", spisakRazgovora(ja.id)),
+    konvId ? pocetni("poruke", ucitajRazgovor(konvId, ja)) : null,
   ]);
 
   return (

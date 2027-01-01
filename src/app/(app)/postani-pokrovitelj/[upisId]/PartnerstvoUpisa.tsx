@@ -25,7 +25,7 @@ type Izvrsenje = {
   odbijenoRazlog: string | null;
   createdAt: string;
 };
-type Partnerstvo = {
+export type Partnerstvo = {
   id: string;
   opis: string;
   jedinicaMere: string;
@@ -45,15 +45,15 @@ type Partnerstvo = {
   izvrsenja: Izvrsenje[];
 };
 
-export default function PartnerstvoUpisa({ upisId }: { upisId: string }) {
+export default function PartnerstvoUpisa({ upisId, pocetni }: { upisId: string; pocetni: Partnerstvo[] | null }) {
   const t = useTranslations("postaniPokrovitelj");
   const locale = useLocale();
   const { dijalog, potvrdi } = useDijalog();
-  const [lista, setLista] = useState<Partnerstvo[] | null>(null);
+  const [lista, setLista] = useState<Partnerstvo[] | null>(pocetni);
   const [greska, setGreska] = useState<string | null>(null);
   const [unos, setUnos] = useState<Record<string, { obim: string; opis: string }>>({});
   const broj = (n: number) => n.toLocaleString(intlTag(locale));
-  const datum = (s: string) => new Date(s).toLocaleDateString(intlTag(locale));
+  const datum = (s: string) => new Date(s).toLocaleDateString(intlTag(locale), { timeZone: "Europe/Belgrade" });
 
   const ucitaj = useCallback(async () => {
     const r = await fetch(`/api/pokroviteljstvo/partnerstvo?upisId=${encodeURIComponent(upisId)}`);

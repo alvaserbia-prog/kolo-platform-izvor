@@ -1,6 +1,5 @@
-import { getServerSession } from "next-auth";
 import { intlTag } from "@/lib/format";
-import { authOptions } from "@/lib/auth";
+import { sesija } from "@/lib/sesija";
 import { prisma } from "@/lib/prisma";
 import { dohvatiStatusKanala, ITERATION_LIMIT, vidljivostUdela } from "@/lib/protokol/osnivacki";
 import { pageMetadata } from "@/lib/seo";
@@ -29,18 +28,12 @@ export default async function OsnivackiDoprinosPage() {
   // Javnost udela (Pravilnik o osnivačkom doprinosu čl. 11): zbirni podaci kanala
   // svima, udeli svim korisnicima (svako sa nalogom), pseudonim i napomena uz udeo
   // samo učesnicima. Pravilo je u `osnivacki-pravila.ts` (`vidljivostUdela`).
-  const session = await getServerSession(authOptions);
+  const session = await sesija();
   const vidljivost = vidljivostUdela({ prijavljen: !!session?.user, ucesnik: !!session?.user?.verified });
   const saPseudonimom = vidljivost === "UDELI_I_PSEUDONIM";
 
-  let status: Awaited<ReturnType<typeof dohvatiStatusKanala>> | null = null;
-  try {
-    status = await dohvatiStatusKanala();
-  } catch {
-    status = null;
-  }
-
-  const [osnivaci, koraci] = await Promise.all([
+  const [status, osnivaci, koraci] = await Promise.all([
+    dohvatiStatusKanala().catch(() => null),
     vidljivost === "NISTA"
       ? Promise.resolve([])
       : prisma.osnivac.findMany({

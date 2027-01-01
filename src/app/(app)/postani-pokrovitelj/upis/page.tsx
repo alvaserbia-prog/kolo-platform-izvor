@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
-import { getServerSession } from "next-auth";
 import { redirect } from "next/navigation";
 import { getTranslations } from "next-intl/server";
-import { authOptions } from "@/lib/auth";
+import { sesija } from "@/lib/sesija";
 import { prisma } from "@/lib/prisma";
 import { imeNaloga } from "@/lib/protokol/identitet";
 import { drzavaMesta } from "@/lib/drzava-pravila";
@@ -23,7 +22,7 @@ export async function generateMetadata(): Promise<Metadata> {
  * br. 13); pripadnost se čita iz baze.
  */
 export default async function UpisPage({ searchParams }: { searchParams: Promise<{ vrsta?: string }> }) {
-  const session = await getServerSession(authOptions);
+  const session = await sesija();
   if (!session) redirect("/login");
   const t = await getTranslations("postaniPokrovitelj");
   const [{ vrsta }, upisanoIme, korisnik] = await Promise.all([

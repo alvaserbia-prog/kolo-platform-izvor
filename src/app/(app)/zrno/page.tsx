@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
-import { getServerSession } from "next-auth";
 import { redirect } from "next/navigation";
-import { authOptions } from "@/lib/auth";
+import { sesija } from "@/lib/sesija";
 import { prisma } from "@/lib/prisma";
 import {
   glasackaMoc,
@@ -28,13 +27,13 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function ZrnoPage() {
-  const session = await getServerSession(authOptions);
+  const session = await sesija();
   if (!session) redirect("/login");
 
   const danas = beogradskiDan();
   const now = new Date();
 
-  const [status, stanje, wallet, upisZahtev, otpisZahtev, statusZahtevi, delegacija, kanal, koeficijent, predlozi] = await Promise.all([
+  const [status, stanje, wallet, upisZahtev, otpisZahtev, statusZahtevi, delegacija, kanal, koeficijent, predlozi, brojPodrski] = await Promise.all([
     // Status iz baze (set 4.8.2), ne iz sesije: ZRNO upisuje gost Kola i
     // član Kola, aktivira i delegira samo čuvar Kola, korisniku je zamrznuto.
     ucitajStatus(session.user.id),
@@ -56,11 +55,11 @@ export default async function ZrnoPage() {
     ucitajStatus(session.user.id).then((s) =>
       dohvatiPredlogeZaPrikaz(session.user.id, vidiPseudonimeGornjegKola(s), now),
     ),
+    prisma.programEnrollment.count({ where: { userId: session.user.id, status: "ACTIVE", type: { not: "PED" } } }),
   ]);
   // Primalac podrške (Pravilnik čl. 22 st. 6, set 5.0.3): u periodu upisa ZRNA dnevni
   // iznos programa se ne evidentira — ekran mu to kaže pre upisa. Ne imenuje program.
-  const jePrimalacPodrske =
-    (await prisma.programEnrollment.count({ where: { userId: session.user.id, status: "ACTIVE", type: { not: "PED" } } })) > 0;
+  const jePrimalacPodrske = brojPodrski > 0;
 
   const slobodno = stanje?.slobodno ?? 0;
   const aktivno = stanje?.aktivno ?? 0;

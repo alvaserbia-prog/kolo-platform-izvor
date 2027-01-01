@@ -1,7 +1,6 @@
-import { getServerSession } from "next-auth";
 import { redirect, notFound } from "next/navigation";
 import { getTranslations, getLocale } from "next-intl/server";
-import { authOptions } from "@/lib/auth";
+import { sesija } from "@/lib/sesija";
 import { NAZIV_DRZAVE } from "@/lib/drzava-pravila";
 import { oznakaBrojaFirme, drzavaDavaoca } from "@/lib/drzava-davaoca-pravila";
 import { prisma } from "@/lib/prisma";
@@ -43,7 +42,7 @@ export default async function PotvrdaPredajePage({
 }) {
   const { ugovorId } = await params;
   const sp = await searchParams;
-  const session = await getServerSession(authOptions);
+  const session = await sesija();
   if (!session) redirect("/login");
   const [t, locale] = await Promise.all([getTranslations("vauceri"), getLocale()]);
 

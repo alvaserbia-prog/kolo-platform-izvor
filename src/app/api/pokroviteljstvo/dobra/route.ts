@@ -5,13 +5,12 @@ import { authOptions } from "@/lib/auth";
 import { proveriDeoSistema } from "@/lib/protokol/drzava";
 import { prisma } from "@/lib/prisma";
 import { drzavaDavaoca } from "@/lib/drzava-davaoca-pravila";
-import { MAX_MESTA_PREDAJE, mestaPredaje, prikazMestaPredaje } from "@/lib/mesta-pravila";
+import { MAX_MESTA_PREDAJE } from "@/lib/mesta-pravila";
+import { dobraUpisa } from "@/lib/protokol/ugovori-upisa";
 import { razresiNaselje } from "@/lib/naselje";
 import {
   procitajPredmetDobra,
-  NACRT_ZAMENJEN,
   podnesiPrijavu,
-  iskorisceniVauceriUpisa,
   odgovorNaGresku,
 } from "@/lib/protokol/pokroviteljstvo-dobrima";
 
@@ -33,64 +32,10 @@ export async function GET(req: NextRequest) {
   const session = await getServerSession(authOptions);
   if (!session) return await greska("Nisi prijavljen. Prijavi se ponovo.", 401);
   const upisId = req.nextUrl.searchParams.get("upisId") ?? "";
-  const upis = upisId
-    ? await prisma.upisPokrovitelja.findUnique({ where: { id: upisId }, select: { vlasnikUserId: true } })
-    : null;
   // Ugovore vidi samo korisnik koji vodi upis.
-  if (!upis || upis.vlasnikUserId !== session.user.id) return await greska("Upis nije pronađen.", 404);
-
-  const ugovori = await prisma.ugovorDobra.findMany({
-    // Nacrt zamenjen novim pre potpisa se ne prikazuje.
-    where: { upisId, OR: [{ odbijenoRazlog: null }, { odbijenoRazlog: { not: NACRT_ZAMENJEN } }] },
-    orderBy: { createdAt: "desc" },
-    select: {
-      id: true, naziv: true, opis: true, brojVaucera: true, cenaPoJedinici: true, cenaUValuti: true, valuta: true, vrednostRsd: true, podnosilacId: true,
-      mesto: true, adresaPredaje: true, dodatnaMestaPredaje: true, dodatneAdresePredaje: true, logoUrl: true, status: true, odbijenoRazlog: true, ugovorTekst: true, potpisanoAt: true,
-      kontrolniBroj: true, vaziDo: true, createdAt: true, potpisKodIstice: true,
-      // Set 5.1.3 (donacije čl. 29 st. 1): javna provera cene — bilten i cene pijaca.
-      stipsCena: true, stipsKategorija: true, stipsJedinica: true, stipsBiltenBroj: true, stipsBiltenUrl: true,
-      stipsDatumObjave: true, stipsPijace: true,
-    },
-  });
-  const ids = ugovori.map((u) => u.id);
-  const [stanja, iskorisceni] = await Promise.all([
-    prisma.vaucer.groupBy({
-      by: ["ugovorId", "status"],
-      where: { ugovorId: { in: ids } },
-      _count: { _all: true },
-    }),
-    iskorisceniVauceriUpisa(upisId),
-  ]);
-
-  return NextResponse.json({
-    ugovori: ugovori.map(({ podnosilacId, dodatnaMestaPredaje, dodatneAdresePredaje, ...u }) => {
-      const broj = (s: string) =>
-        stanja.find((x) => x.ugovorId === u.id && x.status === s)?._count._all ?? 0;
-      return {
-        ...u,
-        mestaPrikaz: mestaPredaje({ ...u, dodatnaMestaPredaje, dodatneAdresePredaje }).map(prikazMestaPredaje),
-        // Potpisuje samo podnosilac prijave (čl. 32 st. 1).
-        mojPotpis: podnosilacId === session.user.id,
-        vrednostRsd: Number(u.vrednostRsd),
-        // Cena onako kako je upisana, u valuti davaoca.
-        cena: Number(u.cenaUValuti ?? u.cenaPoJedinici),
-        stipsCena: u.stipsCena == null ? null : Number(u.stipsCena),
-        stipsDatumObjave: u.stipsDatumObjave?.toISOString() ?? null,
-        stipsPijace: (u.stipsPijace as { pijaca: string; cena: number }[] | null) ?? null,
-        potpisanoAt: u.potpisanoAt?.toISOString() ?? null,
-        vaziDo: u.vaziDo?.toISOString() ?? null,
-        createdAt: u.createdAt.toISOString(),
-        potpisKodIstice: u.potpisKodIstice?.toISOString() ?? null,
-        vauceri: {
-          slobodno: broj("SLOBODAN"),
-          dodeljeno: broj("DODELJEN"),
-          iskorisceno: broj("ISKORISCEN"),
-          isteklo: broj("ISTEKAO") + broj("NEIZVRSEN"),
-        },
-      };
-    }),
-    iskorisceni,
-  });
+  const r = await dobraUpisa(session.user.id, upisId);
+  if (!r) return await greska("Upis nije pronađen.", 404);
+  return NextResponse.json(r);
 }
 
 export async function POST(req: NextRequest) {

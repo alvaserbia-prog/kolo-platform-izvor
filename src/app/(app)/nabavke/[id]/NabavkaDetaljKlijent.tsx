@@ -32,7 +32,7 @@ type Dopunski = {
   mozeZatraziti: boolean;
   delovi: { id: string; status: string; kod: string | null; rezervisano: number }[];
 };
-type Detalj = {
+export type Detalj = {
   id: string;
   naziv: string;
   status: string;
@@ -76,10 +76,10 @@ function daniPerioda(od: string | null, doD: string | null): string[] {
  * (čl. 18 st. 2, čl. 37 st. 2; set 5.3.4). Sve ponude i nabavna cena po jedinici su u
  * izveštaju o raspolaganju sredstvima Fondacije (`/sistem?sekcija=fondacija`).
  */
-export default function NabavkaDetaljKlijent({ id }: { id: string }) {
+export default function NabavkaDetaljKlijent({ id, pocetni }: { id: string; pocetni: Detalj | null }) {
   const t = useTranslations("nabavke");
-  const [n, setN] = useState<Detalj | null>(null);
-  const [ucitava, setUcitava] = useState(true);
+  const [n, setN] = useState<Detalj | null>(pocetni);
+  const [ucitava, setUcitava] = useState(!pocetni);
   const [radi, setRadi] = useState(false);
   const [izabranDan, setIzabranDan] = useState("");
   const [greska, setGreska] = useState<string | null>(null);

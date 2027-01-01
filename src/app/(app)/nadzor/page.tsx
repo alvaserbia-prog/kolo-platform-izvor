@@ -5,9 +5,8 @@ import type { Metadata } from "next";
  * čuvar Kola). Predmet je verifikacija, potvrda gosta Kola ili potvrda
  * postojanja deteta (čl. 22 st. 1, set 4.8.2).
  */
-import { getServerSession } from "next-auth";
 import { redirect } from "next/navigation";
-import { authOptions } from "@/lib/auth";
+import { sesija } from "@/lib/sesija";
 import { prisma } from "@/lib/prisma";
 import { listajZaNadzorSaSignalima } from "@/lib/protokol/nadzor-service";
 import { mozeNadzor } from "@/lib/dozvole";
@@ -28,7 +27,7 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function NadzorPage() {
   const t = await getTranslations("nadzor");
   const tNav = await getTranslations("nav");
-  const session = await getServerSession(authOptions);
+  const session = await sesija();
   if (!session) redirect("/login");
 
   const user = await prisma.user.findUnique({

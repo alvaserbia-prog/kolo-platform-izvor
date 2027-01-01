@@ -49,11 +49,13 @@ type Moj = {
   rok: string | null;
 };
 
-export default function VauceriPrograma() {
+export type PocetniProgram = { partije: Partija[]; moji: Moj[] };
+
+export default function VauceriPrograma({ pocetni = null }: { pocetni?: PocetniProgram | null }) {
   const t = useTranslations("lanac");
   const locale = useLocale();
-  const [partije, setPartije] = useState<Partija[] | null>(null);
-  const [moji, setMoji] = useState<Moj[]>([]);
+  const [partije, setPartije] = useState<Partija[] | null>(pocetni?.partije ?? null);
+  const [moji, setMoji] = useState<Moj[]>(pocetni?.moji ?? []);
   const [izabrana, setIzabrana] = useState<Partija | null>(null);
   const [izjava, setIzjava] = useState(false);
   const [radi, setRadi] = useState(false);
@@ -61,7 +63,8 @@ export default function VauceriPrograma() {
 
   const ucitaj = useCallback(async () => {
     const r = await fetch("/api/lanac");
-    if (!r.ok) return setPartije([]);
+    // Prolazna greška ne sklanja ono što već stoji na ekranu.
+    if (!r.ok) return setPartije((pre) => pre ?? []);
     const d = await r.json();
     setPartije(d.partije ?? []);
     setMoji(d.moji ?? []);
@@ -71,7 +74,7 @@ export default function VauceriPrograma() {
   }, [ucitaj]);
 
   const broj = (n: number) => n.toLocaleString(intlTag(locale));
-  const datum = (s: string | null) => (s ? new Date(s).toLocaleDateString(intlTag(locale)) : "—");
+  const datum = (s: string | null) => (s ? new Date(s).toLocaleDateString(intlTag(locale), { timeZone: "Europe/Belgrade" }) : "—");
 
   async function posalji(telo: Record<string, unknown>, uspeh: string) {
     setRadi(true);

@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
-import { getServerSession } from "next-auth";
 import { getTranslations } from "next-intl/server";
-import { authOptions } from "@/lib/auth";
+import { sesija } from "@/lib/sesija";
 import { pageMetadata } from "@/lib/seo";
 import { prisma } from "@/lib/prisma";
 import { USLOV_CLANA_U_SPISKU, bezImena } from "@/lib/clanovi-spisak";
@@ -33,19 +32,20 @@ export async function generateMetadata(): Promise<Metadata> {
  * može da procuri ni greškom u prikazu. Vidljivost sprovodi server, ne ekran.
  */
 export default async function ZadrugePage() {
-  const session = await getServerSession(authOptions);
+  const session = await sesija();
 
   const t = await getTranslations("zadruge");
-
-  const zadruge = await zadrugeZaPrikaz();
 
   // 🔴 Korisnik van Kola i gost dobijaju isti zbir po mestu: rang-lista lokacije
   // (pseudonim, avatar, stanje) ide samo verifikovanom (Pravilnik čl. 56).
   if (!session || !session.user.verified) {
-    const mesta = await prisma.user.findMany({
-      where: USLOV_CLANA_U_SPISKU,
-      select: { verified: true, location: true },
-    });
+    const [zadruge, mesta] = await Promise.all([
+      zadrugeZaPrikaz(),
+      prisma.user.findMany({
+        where: USLOV_CLANA_U_SPISKU,
+        select: { verified: true, location: true },
+      }),
+    ]);
     // Samo ono što zbir traži; identifikator je redni broj, ne id naloga.
     const anonimni: Clan[] = mesta.map(bezImena);
     return (
@@ -55,19 +55,22 @@ export default async function ZadrugePage() {
     );
   }
 
-  const korisnici = await prisma.user.findMany({
-    where: USLOV_CLANA_U_SPISKU,
-    orderBy: [{ wallet: { balance: "desc" } }],
-    select: {
-      id: true,
-      pseudonim: true,
-      verified: true,
-      avatar: true,
-      location: true,
-      createdAt: true,
-      wallet: { select: { balance: true } },
-    },
-  });
+  const [zadruge, korisnici] = await Promise.all([
+    zadrugeZaPrikaz(),
+    prisma.user.findMany({
+      where: USLOV_CLANA_U_SPISKU,
+      orderBy: [{ wallet: { balance: "desc" } }],
+      select: {
+        id: true,
+        pseudonim: true,
+        verified: true,
+        avatar: true,
+        location: true,
+        createdAt: true,
+        wallet: { select: { balance: true } },
+      },
+    }),
+  ]);
 
   // Prikaz lokacija čita samo lokaciju, potvrđenost i stanje za rang-listu;
   // polja koja `Clan` nosi za druge kartice `/sistem` ovde ostaju prazna.

@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
-import { getServerSession } from "next-auth";
 import { redirect } from "next/navigation";
-import { authOptions } from "@/lib/auth";
+import { sesija } from "@/lib/sesija";
 import { prisma } from "@/lib/prisma";
 import { stanjeDomaceHrane } from "@/lib/protokol/domaca-hrana";
 import MojiOglasiKlijent from "./MojiOglasiKlijent";
@@ -18,24 +17,25 @@ export default async function MojiOglasiPage({
 }: {
   searchParams: Promise<{ provera?: string | string[] }>;
 }) {
-  const session = await getServerSession(authOptions);
+  const session = await sesija();
   const sp = await searchParams;
   // `?provera=1` iz pitanja „Da li tvoji oglasi još važe?" (podsetnici, 29.11.2026).
   const provera = (Array.isArray(sp.provera) ? sp.provera[0] : sp.provera) === "1";
   if (!session) redirect("/login");
 
-  const listings = await prisma.marketplaceListing.findMany({
-    where: { sellerId: session.user.id },
-    orderBy: { createdAt: "desc" },
-    select: {
-      id: true, title: true,
-      cenaTip: true, price: true, cenaDo: true, category: true,
-      status: true, images: true, createdAt: true, razmenjenoAt: true,
-      uklonjenRazlog: true,
-    },
-  });
-
-  const hrana = await stanjeDomaceHrane(session.user.id);
+  const [listings, hrana] = await Promise.all([
+    prisma.marketplaceListing.findMany({
+      where: { sellerId: session.user.id },
+      orderBy: { createdAt: "desc" },
+      select: {
+        id: true, title: true,
+        cenaTip: true, price: true, cenaDo: true, category: true,
+        status: true, images: true, createdAt: true, razmenjenoAt: true,
+        uklonjenRazlog: true,
+      },
+    }),
+    stanjeDomaceHrane(session.user.id),
+  ]);
 
   return (
     <MojiOglasiKlijent

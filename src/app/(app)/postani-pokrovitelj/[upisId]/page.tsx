@@ -1,11 +1,13 @@
-import { getServerSession } from "next-auth";
 import { redirect, notFound } from "next/navigation";
-import { authOptions } from "@/lib/auth";
+import { sesija } from "@/lib/sesija";
 import { prisma } from "@/lib/prisma";
 import { upisNaListiZabrane, upisSpremanZaPrijavu } from "@/lib/protokol/upis-pokrovitelja";
 import { jePrviUgovor } from "@/lib/protokol/pokroviteljstvo-dobrima";
 import { statusZatvaraPokroviteljstvo } from "@/lib/pokroviteljstvo-dobrima-pravila";
 import { drzavaDavaoca } from "@/lib/drzava-davaoca-pravila";
+import { pocetni } from "@/lib/pocetni";
+import { partnerstvaUpisa } from "@/lib/protokol/partnerstvo";
+import { dobraUpisa, novcanePrijave } from "@/lib/protokol/ugovori-upisa";
 import UpisProfil from "./UpisProfil";
 
 export const metadata = { title: "Moje firme i gazdinstva — KOLO" };
@@ -19,14 +21,20 @@ export const metadata = { title: "Moje firme i gazdinstva — KOLO" };
  */
 export default async function UpisPokroviteljaPage({ params }: { params: Promise<{ upisId: string }> }) {
   const { upisId } = await params;
-  const session = await getServerSession(authOptions);
+  const session = await sesija();
   if (!session) redirect("/login");
 
   const u = await prisma.upisPokrovitelja.findUnique({ where: { id: upisId } });
   if (!u || u.vlasnikUserId !== session.user.id || u.obrisanAt) notFound();
-  const naListiZabrane = await upisNaListiZabrane(u.id);
-  // Pripadnost Kolu se čita iz baze, ne iz tokena (čl. 16 st. 1, čl. 28 st. 1).
-  const ja = await prisma.user.findUnique({ where: { id: session.user.id }, select: { verified: true } });
+  const [naListiZabrane, ja, prviUgovor, novcano, dobraU, partnerstva] = await Promise.all([
+    upisNaListiZabrane(u.id),
+    // Pripadnost Kolu se čita iz baze, ne iz tokena (čl. 16 st. 1, čl. 28 st. 1).
+    prisma.user.findUnique({ where: { id: session.user.id }, select: { verified: true } }),
+    jePrviUgovor(u.id),
+    pocetni("upis", novcanePrijave(session.user.id, u.id)),
+    pocetni("upis", dobraUpisa(session.user.id, u.id)),
+    pocetni("upis", partnerstvaUpisa(session.user.id, u.id)),
+  ]);
   const ucesnik = !!ja?.verified;
   // Zašto dugme nije dostupno — kod, a tekst bira ekran iz `messages/`. Lista zabrane zatvara
   // samo vaučere; van Srbije su otvoreni samo vaučeri.
@@ -69,7 +77,9 @@ export default async function UpisPokroviteljaPage({ params }: { params: Promise
       novac={razlog("NOVAC")}
       dobra={razlog("DOBRA")}
       partnerstvo={razlog("PARTNERSTVO")}
-      prviUgovor={await jePrviUgovor(u.id)}
+      prviUgovor={prviUgovor}
+      pocetniUgovori={{ novac: novcano, dobra: dobraU }}
+      pocetnaPartnerstva={partnerstva}
     />
   );
 }

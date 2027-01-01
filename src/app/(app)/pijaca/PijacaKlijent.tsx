@@ -34,6 +34,10 @@ import PraznoStanje from "@/components/ui/PraznoStanje";
 import { filtrirajVaucere, kategorijaVaucera, mestaVaucera, zbirVaucera, type VaucerZaFilter } from "@/lib/vaucer-filter-pravila";
 import { DRZAVE_U_FILTERU, NAZIV_DRZAVE, OZNAKE, drzavaMesta, type Drzava } from "@/lib/drzava-pravila";
 
+// Samo oblik podataka; kod se ne uvozi.
+import type { PocetniVauceri } from "@/app/(app)/vauceri/VauceriKlijent";
+import type { PocetniProgram } from "@/components/lanac/VauceriPrograma";
+
 // Treći tab; kod se učitava tek kad se otvori.
 const VauceriKlijent = dynamic(() => import("@/app/(app)/vauceri/VauceriKlijent"), {
   loading: () => <Ucitavanje className="py-12 text-center" />,
@@ -87,6 +91,9 @@ interface Props {
   pracene?: string[];
   // Lokacija iz profila ulogovanog korisnika — početna referenca za udaljenost.
   mojaLokacija?: string | null;
+  /** Vaučeri pročitani uz stranu — samo kad je otvorena na tabu Vaučeri. */
+  pocetniVauceri?: PocetniVauceri | null;
+  pocetniProgram?: PocetniProgram | null;
 }
 
 export default function PijacaKlijent({
@@ -103,6 +110,8 @@ export default function PijacaKlijent({
   initialKat = [],
   pracene = [],
   mojaLokacija = null,
+  pocetniVauceri = null,
+  pocetniProgram = null,
 }: Props) {
   const t = useTranslations("pijaca");
   const tHrana = useTranslations("domaca_hrana");
@@ -806,6 +815,8 @@ export default function PijacaKlijent({
           zatvoreno={vauceriZatvoreni}
           onPonuda={setVauceri}
           filter={filterVaucera}
+          pocetni={pocetniVauceri}
+          pocetniProgram={pocetniProgram}
         />
       ) : (<>
       {/* Lista oglasa */}

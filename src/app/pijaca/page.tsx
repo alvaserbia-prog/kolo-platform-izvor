@@ -7,6 +7,9 @@ import { parsirajKatParam } from "@/lib/kategorije";
 import PijacaKlijent from "@/app/(app)/pijaca/PijacaKlijent";
 import { ucitajOglasePijace, vidljivOglasivac } from "@/lib/pijaca-spisak";
 import { brojVauceraUPonudi } from "@/lib/protokol/ponuda-vaucera";
+import { vauceriPrograma } from "@/lib/protokol/lanac";
+import { spisakVaucera } from "@/lib/protokol/vauceri-spisak";
+import { pocetni } from "@/lib/pocetni";
 import { mojiUpisi } from "@/lib/protokol/upis-pokrovitelja";
 import { deoOtvorenZaMesto, drzavaMesta } from "@/lib/drzava-pravila";
 import Link from "next/link";
@@ -27,13 +30,13 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function PijacaPage({
   searchParams,
 }: {
-  searchParams: Promise<{ kat?: string; oglasivac?: string }>;
+  searchParams: Promise<{ kat?: string; oglasivac?: string; tip?: string }>;
 }) {
   const session = await sesija();
   const t = await getTranslations("pijaca");
 
   // Predizabrane kategorije iz URL-a (?kat=slug1,slug2) — deljivi linkovi, SSR.
-  const { kat, oglasivac: oglasivacParam } = await searchParams;
+  const { kat, oglasivac: oglasivacParam, tip } = await searchParams;
   const initialKat = parsirajKatParam(kat);
 
   const isVerified = session?.user?.verified ?? false;
@@ -41,13 +44,15 @@ export default async function PijacaPage({
   // Prva strana i „Pokaži još" (`GET /api/pijaca/jos`) idu kroz isti upit, `ucitajOglasePijace`.
   // Oglasi jednog korisnika (?oglasivac=<pseudonim ili id>) — veza „Pogledaj sve oglase
   // ovog korisnika" sa profila (09.12.2026). Proveru (`vidljivOglasivac`) deli sa „Pokaži još".
+  const naVaucerima = tip === "VAUCERI";
+
   // Spisak čeka samo oglašivača; ostalo se čita uporedo sa njima.
   const spisakOglasa = async () => {
     const oglasivacFilter = await vidljivOglasivac(oglasivacParam);
     return { oglasivacFilter, ...(await ucitajOglasePijace({ oglasivacId: oglasivacFilter?.id ?? null })) };
   };
 
-  const [{ oglasivacFilter, oglasi, imaJos, poKategoriji }, brojVaucera, upisi, korisnik, imaOglas] = await Promise.all([
+  const [{ oglasivacFilter, oglasi, imaJos, poKategoriji }, brojVaucera, upisi, korisnik, imaOglas, pocetniVauceri, pocetniProgram] = await Promise.all([
     spisakOglasa(),
     brojVauceraUPonudi(session?.user.id ?? null),
     session ? mojiUpisi(session.user.id) : [],
@@ -64,6 +69,9 @@ export default async function PijacaPage({
     session && !isVerified
       ? prisma.marketplaceListing.count({ where: { sellerId: session.user.id } }).then((n) => n > 0)
       : true,
+    // Ko je došao pravo na tab Vaučeri, dobija ih sa stranom; ostalima se ne čitaju.
+    naVaucerima ? pocetni("vauceri", spisakVaucera(session?.user.id ?? null)) : null,
+    naVaucerima && session ? pocetni("lanac", vauceriPrograma(session.user.id)) : null,
   ]);
   const pracene = korisnik?.praceneKategorije.map((p) => p.category) ?? [];
   // Dugme „Očitaj vaučer“ (425, Z14) vidi samo ko vodi odobren upis.
@@ -112,6 +120,8 @@ export default async function PijacaPage({
         initialKat={initialKat}
         pracene={pracene}
         mojaLokacija={korisnik?.location ?? null}
+        pocetniVauceri={pocetniVauceri}
+        pocetniProgram={pocetniProgram}
       />
     </Stranica>
   );

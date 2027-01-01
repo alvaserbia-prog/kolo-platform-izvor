@@ -24,7 +24,7 @@ import PraznoStanje from "@/components/ui/PraznoStanje";
 import { useDijalog } from "@/components/ui/Dijalog";
 import Ucitavanje from "@/components/ui/Ucitavanje";
 import SklopivaIzjava from "@/components/SklopivaIzjava";
-import VauceriPrograma from "@/components/lanac/VauceriPrograma";
+import VauceriPrograma, { type PocetniProgram } from "@/components/lanac/VauceriPrograma";
 
 // Isti QR kao „Moj QR" na ekranu POEN — učitava se lenjo.
 const QRCodeSVG = dynamic(() => import("qrcode.react").then((m) => m.QRCodeSVG), { ssr: false });
@@ -56,6 +56,8 @@ const QRCodeSVG = dynamic(() => import("qrcode.react").then((m) => m.QRCodeSVG),
  * `?upis=<id>` (veza „Vaučeri" sa kartice pokrovitelja na mapi) prikazuje samo
  * ponudu tog pokrovitelja, uz vezu ka celoj ponudi.
  */
+export type PocetniVauceri = { dostupni: Dostupan[]; vauceri: MojVaucer[] };
+
 type Dostupan = {
   id: string;
   upisId: string | null;
@@ -103,7 +105,12 @@ export default function VauceriKlijent({
   zatvoreno = null,
   filter,
   onPonuda,
+  pocetni = null,
+  pocetniProgram = null,
 }: {
+  /** Ponuda i „Moji vaučeri" pročitani uz stranu, kad je Pijaca otvorena na ovom tabu. */
+  pocetni?: PocetniVauceri | null;
+  pocetniProgram?: PocetniProgram | null;
   /** Pretraga, kategorije i filteri sa forme Pijace (`PijacaKlijent`). */
   filter: FilterVaucera;
   /** Javlja celu ponudu, da forma zna mesta i broj po kategoriji. */
@@ -122,9 +129,9 @@ export default function VauceriKlijent({
   const tz = useTranslations("transakcije");
   const locale = useLocale();
   const { dijalog } = useDijalog();
-  const [dostupni, setDostupni] = useState<Dostupan[]>([]);
-  const [vauceri, setVauceri] = useState<MojVaucer[]>([]);
-  const [ucitava, setUcitava] = useState(true);
+  const [dostupni, setDostupni] = useState<Dostupan[]>(pocetni?.dostupni ?? []);
+  const [vauceri, setVauceri] = useState<MojVaucer[]>(pocetni?.vauceri ?? []);
+  const [ucitava, setUcitava] = useState(!pocetni);
   const [izjave, setIzjave] = useState<Record<string, boolean>>({});
   const [radi, setRadi] = useState<string | null>(null);
   const [poruka, setPoruka] = useState<{ tekst: string; ok: boolean } | null>(null);
@@ -185,7 +192,7 @@ export default function VauceriKlijent({
   const uMojima = pogled === "MOJI" && vauceri.length > 0;
 
   const datum = (d: string | null) =>
-    d ? new Date(d).toLocaleDateString(intlTag(locale), { day: "2-digit", month: "2-digit", year: "numeric" }) : "";
+    d ? new Date(d).toLocaleDateString(intlTag(locale), { day: "2-digit", month: "2-digit", year: "numeric", timeZone: "Europe/Belgrade" }) : "";
   const broj = (n: number) => n.toLocaleString(intlTag(locale));
 
   async function uzmi(id: string) {
@@ -336,7 +343,7 @@ export default function VauceriKlijent({
       )}
 
       {/* Program raspodele hrane i lanac (nabavke Glave X i XI) — isti ekran, zasebna sekcija. */}
-      <VauceriPrograma />
+      <VauceriPrograma pocetni={pocetniProgram} />
 
       {/* ── Fioka: detalj vaučera, izjava, pristanak, „Uzmi vaučer" ─────────── */}
       {r && (

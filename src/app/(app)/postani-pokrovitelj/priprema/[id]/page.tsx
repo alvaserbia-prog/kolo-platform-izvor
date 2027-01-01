@@ -1,7 +1,6 @@
-import { getServerSession } from "next-auth";
 import { redirect, notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
-import { authOptions } from "@/lib/auth";
+import { sesija } from "@/lib/sesija";
 import { pripremaZaKorisnika } from "@/lib/protokol/priprema-pokroviteljstva";
 import NaslovStranice from "@/components/ui/NaslovStranice";
 import Stranica from "@/components/ui/Stranica";
@@ -19,7 +18,7 @@ export async function generateMetadata() {
  */
 export default async function PripremaPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-  const session = await getServerSession(authOptions);
+  const session = await sesija();
   if (!session) redirect("/login");
   const p = await pripremaZaKorisnika(id, session.user.id);
   if (!p) notFound();

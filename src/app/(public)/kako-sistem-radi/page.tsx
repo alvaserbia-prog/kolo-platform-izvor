@@ -3,8 +3,7 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { pageMetadata } from "@/lib/seo";
 import { getLocale, getTranslations } from "next-intl/server";
-import { getServerSession } from "next-auth";
-import { authOptions } from "@/lib/auth";
+import { sesija } from "@/lib/sesija";
 import { intlTag } from "@/lib/format";
 import { klaseDugmeta } from "@/components/ui/Dugme";
 import { IZNOS as IZNOS_PRVOG_OGLASA } from "@/lib/doprinos-pravila";
@@ -61,8 +60,8 @@ export default async function PoenIZrnoPage() {
   const t = await getTranslations("stranaPoen");
   const locale = await getLocale();
   const broj = (n: number) => n.toLocaleString(intlTag(locale));
-  const sesija = await getServerSession(authOptions);
-  const prijavljen = !!sesija?.user?.id && !sesija.user.oauthPending;
+  const session = await sesija();
+  const prijavljen = !!session?.user?.id && !session.user.oauthPending;
   const prag = broj(PRAG_FAZE_2_POEN);
 
   return (

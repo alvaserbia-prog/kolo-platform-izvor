@@ -12,7 +12,8 @@ import PozoviMeni from "@/components/profil/PozoviMeni";
 import type { GrubaStarost } from "@/lib/profil-aktivnost-pravila";
 import { vezePoziva } from "@/lib/telefon-pravila";
 import { intlTag } from "@/lib/format";
-import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { useQuery } from "@tanstack/react-query";
+import { useSvezPocetni } from "@/hooks/useSvezPocetni";
 import { useRouter } from "next/navigation";
 import { useSession } from "next-auth/react";
 import Link from "next/link";
@@ -242,14 +243,7 @@ export default function JavniProfilKlijent({
     initialDataUpdatedAt: procitanAt,
   });
 
-  // Profil otvoren ponovo u istoj poseti: u kešu pregledača je stariji od onog koji je upravo
-  // stigao sa stranom, a `initialData` važi samo za prazan keš.
-  const upiti = useQueryClient();
-  useEffect(() => {
-    const kljuc = ["profil", adresa];
-    if (pocetni && (upiti.getQueryState(kljuc)?.dataUpdatedAt ?? 0) < procitanAt)
-      upiti.setQueryData(kljuc, pocetni, { updatedAt: procitanAt });
-  }, [upiti, adresa, pocetni, procitanAt]);
+  useSvezPocetni("profil", adresa, pocetni, procitanAt);
 
   // Prolazna greška pri osvežavanju ne sklanja profil koji već stoji na ekranu; ko više ne
   // sme da ga vidi, ili ga više nema, ne vidi ga.

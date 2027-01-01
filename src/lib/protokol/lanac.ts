@@ -1382,6 +1382,12 @@ export async function mojiVauceriLanca(userId: string) {
 }
 
 /** Karike i prijave korisnika (gazdinstvo, objekat, partner) — radni ekran. */
+/** Sekcija programa na tabu Vaučeri: partije (čl. 47) i sopstveni vaučeri. */
+export async function vauceriPrograma(userId: string) {
+  const [partije, moji] = await Promise.all([javnePartije(userId), mojiVauceriLanca(userId)]);
+  return { partije, moji };
+}
+
 export async function mojRadULancu(userId: string) {
   const [pozivi, prijave, karike] = await Promise.all([
     prisma.lanacPoziv.findMany({ where: { zatvorenAt: null }, orderBy: { objavljenAt: "desc" }, select: { id: true, naziv: true, opis: true, uslovi: true, rokObradeDana: true, objavljenAt: true } }),

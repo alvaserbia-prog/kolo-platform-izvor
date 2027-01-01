@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
-import { getServerSession } from "next-auth";
 import { redirect, notFound } from "next/navigation";
-import { authOptions } from "@/lib/auth";
+import { sesija } from "@/lib/sesija";
 import { prisma } from "@/lib/prisma";
 import { jeVerifikovan, ucitajStatus } from "@/lib/protokol/status";
 import { statusZadatka, zauzimaMesto } from "@/lib/operativni-pravila";
@@ -25,7 +24,7 @@ export async function generateMetadata(): Promise<Metadata> {
  * u Kolu ni ne učitava. Pseudonim predlagača se ne prikazuje (#52).
  */
 export default async function OglasPage({ params }: { params: Promise<{ id: string }> }) {
-  const session = await getServerSession(authOptions);
+  const session = await sesija();
   if (!session) redirect("/login");
   const { id } = await params;
 

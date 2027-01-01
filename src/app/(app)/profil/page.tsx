@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
-import { getServerSession } from "next-auth";
 import { redirect } from "next/navigation";
-import { authOptions } from "@/lib/auth";
+import { sesija } from "@/lib/sesija";
 import { prisma } from "@/lib/prisma";
 import ProfilKlijent from "./ProfilKlijent";
 import Stranica from "@/components/ui/Stranica";
@@ -16,17 +15,20 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function ProfilPage() {
-  const session = await getServerSession(authOptions);
+  const session = await sesija();
   if (!session) redirect("/login");
 
-  const user = await prisma.user.findUnique({
-    where: { id: session.user.id },
-    include: { wallet: true, podaci: true, praceneKategorije: { select: { category: true } } },
-  });
+  // Status učesnika (set 4.8.2) — izvodi ga jezgro; ekran ga samo crta.
+  const [user, prikaz, hrana] = await Promise.all([
+    prisma.user.findUnique({
+      where: { id: session.user.id },
+      include: { wallet: true, podaci: true, praceneKategorije: { select: { category: true } } },
+    }),
+    prikazStatusa(session.user.id),
+    stanjeDomaceHrane(session.user.id),
+  ]);
   if (!user) redirect("/login");
 
-  // Status učesnika (set 4.8.2) — izvodi ga jezgro; ekran ga samo crta.
-  const [prikaz, hrana] = await Promise.all([prikazStatusa(user.id), stanjeDomaceHrane(user.id)]);
   const ponudaMesta = hrana?.status === "ODOBREN" && !hrana.mesto ? await ponudaMestaGazdinstva(user.id) : null;
 
   return (

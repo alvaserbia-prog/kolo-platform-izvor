@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
-import { getServerSession } from "next-auth";
 import { redirect } from "next/navigation";
-import { authOptions } from "@/lib/auth";
+import { sesija } from "@/lib/sesija";
 import { prisma } from "@/lib/prisma";
 import { labelPrograma } from "@/lib/protokol/programi";
 import PotvrdeKlijent from "./PotvrdeKlijent";
@@ -18,7 +17,7 @@ export async function generateMetadata(): Promise<Metadata> {
 // Verifikator NE vidi osetljive prijavljene podatke (programi čl. 21 st. 3) — potvrđuje na osnovu
 // ličnog poznavanja osobe koju je verifikovao.
 export default async function PotvrdePage() {
-  const session = await getServerSession(authOptions);
+  const session = await sesija();
   if (!session) redirect("/login");
 
   // Spisak vidi samo član Kola, odnosno osnivač (programi čl. 5).

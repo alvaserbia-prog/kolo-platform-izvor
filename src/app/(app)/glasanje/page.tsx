@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
-import { getServerSession } from "next-auth";
 import { redirect } from "next/navigation";
-import { authOptions } from "@/lib/auth";
+import { sesija } from "@/lib/sesija";
 import { prisma } from "@/lib/prisma";
 import { ucitajStatus } from "@/lib/protokol/status";
 import { dohvatiPredlogeZaPrikaz } from "@/lib/protokol/glasanje";
@@ -24,7 +23,7 @@ export async function generateMetadata(): Promise<Metadata> {
  * karticu-vezu sa brojem predloga koji čekaju glas.
  */
 export default async function GlasanjePage() {
-  const session = await getServerSession(authOptions);
+  const session = await sesija();
   if (!session) redirect("/login");
   const t = await getTranslations("glasanje");
 

@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
-import { getServerSession } from "next-auth";
 import { redirect } from "next/navigation";
 import { getTranslations } from "next-intl/server";
-import { authOptions } from "@/lib/auth";
+import { sesija } from "@/lib/sesija";
 import { prisma } from "@/lib/prisma";
 import { USLOV_CLANA_U_SPISKU } from "@/lib/clanovi-spisak";
 import { USLOV_RAZMENE } from "@/lib/razmena-brojac-pravila";
@@ -25,7 +24,7 @@ export async function generateMetadata(): Promise<Metadata> {
  * 🔴 Spisak čita samo ko je u Kolu (Uslovi čl. 16 st. 3 i 4); kandidatu server ne šalje ništa.
  */
 export default async function KorisniciPage() {
-  const session = await getServerSession(authOptions);
+  const session = await sesija();
   if (!session) redirect("/login");
   const t = await getTranslations("korisnici");
 

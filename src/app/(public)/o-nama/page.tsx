@@ -3,8 +3,7 @@ import Image from "next/image";
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
 import { getLocale, getTranslations } from "next-intl/server";
-import { getServerSession } from "next-auth";
-import { authOptions } from "@/lib/auth";
+import { sesija } from "@/lib/sesija";
 import { intlTag } from "@/lib/format";
 import { PRAG_FAZE_2_POEN } from "@/lib/protokol/faza-sistema";
 import {
@@ -47,8 +46,8 @@ export default async function ONamaPage() {
   const tn = await getTranslations("oNama");
   const ts = await getTranslations("oSistemu");
   const locale = await getLocale();
-  const sesija = await getServerSession(authOptions);
-  const prijavljen = !!sesija?.user?.id && !sesija.user.oauthPending;
+  const session = await sesija();
+  const prijavljen = !!session?.user?.id && !session.user.oauthPending;
 
   // Redosled primera (O7): Fureai Kippu · LETS · WIR · Sardex.
   const sistemi = [

@@ -8,8 +8,8 @@ import NovcanaPrijava from "../NovcanaPrijava";
 import PrijavaDobra from "../PrijavaDobra";
 import PrijavaPartnerstva from "../PrijavaPartnerstva";
 import LogotipPolje from "../LogotipPolje";
-import PartnerstvoUpisa from "./PartnerstvoUpisa";
-import UgovoriUpisa from "./UgovoriUpisa";
+import PartnerstvoUpisa, { type Partnerstvo } from "./PartnerstvoUpisa";
+import UgovoriUpisa, { type PocetniUgovori } from "./UgovoriUpisa";
 import PodaciUpisa from "./PodaciUpisa";
 import Dugme from "@/components/ui/Dugme";
 import NaslovStranice from "@/components/ui/NaslovStranice";
@@ -59,7 +59,11 @@ export default function UpisProfil({
   dobra,
   partnerstvo,
   prviUgovor,
+  pocetniUgovori,
+  pocetnaPartnerstva,
 }: {
+  pocetniUgovori: PocetniUgovori;
+  pocetnaPartnerstva: Partnerstvo[] | null;
   upis: UpisZaProfil;
   novac: KodNespremnosti | null;
   dobra: KodNespremnosti | null;
@@ -172,8 +176,8 @@ export default function UpisProfil({
         />
       )}
 
-      <UgovoriUpisa key={`u${osvezi}`} upisId={upis.id} naziv={upis.naziv} onPotpisano={gotovo} />
-      {upis.drzava === "RS" && <PartnerstvoUpisa key={`p${osvezi}`} upisId={upis.id} />}
+      <UgovoriUpisa key={`u${osvezi}`} upisId={upis.id} naziv={upis.naziv} onPotpisano={gotovo} pocetni={osvezi === 0 ? pocetniUgovori : null} />
+      {upis.drzava === "RS" && <PartnerstvoUpisa key={`p${osvezi}`} upisId={upis.id} pocetni={osvezi === 0 ? pocetnaPartnerstva : null} />}
       <PodaciUpisa upis={upis} />
     </Stranica>
   );

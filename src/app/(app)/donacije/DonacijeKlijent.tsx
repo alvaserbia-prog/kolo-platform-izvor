@@ -10,7 +10,7 @@ import Ucitavanje from "@/components/ui/Ucitavanje";
 import NaslovStranice from "@/components/ui/NaslovStranice";
 import PraznoStanje from "@/components/ui/PraznoStanje";
 import { useDijalog } from "@/components/ui/Dijalog";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { intlTag } from "@/lib/format";
 import { useTranslations, useLocale } from "next-intl";
 import UplataDonacije from "./UplataDonacije";
@@ -57,7 +57,7 @@ interface JavnaDonacija {
   createdAt: string;
 }
 
-interface DonacijeData {
+export interface DonacijeData {
   kumulativRSD: number;
   racun: string | null; // iz IPS konfiguracije (18 cifara) — null dok se račun ne otvori
   donacije: Donacija[];
@@ -66,27 +66,27 @@ interface DonacijeData {
 
 
 
-export default function DonacijeKlijent() {
+export default function DonacijeKlijent({ pocetni }: { pocetni: DonacijeData | null }) {
   const locale = useLocale();
   const t = useTranslations("donacije");
   const tc = useTranslations("common");
-  const [data, setData] = useState<DonacijeData | null>(null);
-  const [loading, setLoading] = useState(true);
+  const [data, setData] = useState<DonacijeData | null>(pocetni);
+  const [loading, setLoading] = useState(!pocetni);
   const [javno, setJavno] = useState(true);
   const [povlacenje, setPovlacenje] = useState<string | null>(null);
   const [povlacenjeGreska, setPovlacenjeGreska] = useState<string | null>(null);
   const [potvrdaZa, setPotvrdaZa] = useState<string | null>(null);
   const { dijalog, potvrdi } = useDijalog();
-  useEffect(() => {
-    fetch("/api/donacije")
-      .then((r) => r.json())
-      .then(setData)
-      .finally(() => setLoading(false));
+
+  // Prolazna greška ne sklanja ono što već stoji na ekranu.
+  const osvezi = useCallback(async () => {
+    const r = await fetch("/api/donacije").catch(() => null);
+    if (r?.ok) setData(await r.json());
   }, []);
 
-  function osvezi() {
-    fetch("/api/donacije").then((r) => r.json()).then(setData).catch(() => {});
-  }
+  useEffect(() => {
+    void osvezi().finally(() => setLoading(false));
+  }, [osvezi]);
 
   // Prevođenje javne donacije u anonimnu (donacije čl. 12, set 5.1.2). Jednosmerno:
   // ime se briše iz zapisa, a doprinos po toj donaciji se poništava, i u minus
@@ -96,7 +96,7 @@ export default function DonacijeKlijent() {
   async function otkaziNajavu(id: string) {
     if (!(await potvrdi({ poruka: t("otkazi_potvrda") }))) return;
     const r = await fetch(`/api/donacije/${id}/otkazi`, { method: "POST" });
-    if (r.ok) osvezi();
+    if (r.ok) await osvezi();
   }
 
   async function prevediUAnonimnu(id: string) {
@@ -118,8 +118,7 @@ export default function DonacijeKlijent() {
         setPovlacenjeGreska(id);
         return;
       }
-      const sveze = await fetch("/api/donacije").then((x) => x.json());
-      setData(sveze);
+      await osvezi();
     } catch {
       setPovlacenjeGreska(id);
     } finally {
@@ -217,7 +216,7 @@ export default function DonacijeKlijent() {
                     {d.amountRSD.toLocaleString(intlTag(locale))} RSD
                   </p>
                   <p className="text-xs text-kolo-muted mt-0.5">
-                    {new Date(d.createdAt).toLocaleDateString(intlTag(locale))}
+                    {new Date(d.createdAt).toLocaleDateString(intlTag(locale), { timeZone: "Europe/Belgrade" })}
                   </p>
                 </div>
                 <div className="text-right">
@@ -332,7 +331,7 @@ export default function DonacijeKlijent() {
                       : d.ime || (d.imePovuceno ? t("lista_ime_povuceno") : t("lista_anoniman"))}
                   </p>
                   <p className="text-xs text-kolo-muted mt-0.5">
-                    {new Date(d.createdAt).toLocaleDateString(intlTag(locale))} · {d.amountRSD.toLocaleString(intlTag(locale))} RSD
+                    {new Date(d.createdAt).toLocaleDateString(intlTag(locale), { timeZone: "Europe/Belgrade" })} · {d.amountRSD.toLocaleString(intlTag(locale))} RSD
                   </p>
                 </div>
               </div>

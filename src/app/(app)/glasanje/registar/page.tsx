@@ -1,8 +1,7 @@
-import { getServerSession } from "next-auth";
 import { MIN_LICA_U_ZBIRU, najmanjiBrojZaVecinu } from "@/lib/pokazatelji-pravila";
 import { intlTag } from "@/lib/format";
 import { redirect } from "next/navigation";
-import { authOptions } from "@/lib/auth";
+import { sesija } from "@/lib/sesija";
 import { dohvatiRegistarOdluka } from "@/lib/protokol/glasanje";
 import { ucitajStatus } from "@/lib/protokol/status";
 import { vidiPseudonimeGornjegKola } from "@/lib/gornje-kolo-pravila";
@@ -27,7 +26,7 @@ export async function generateMetadata() {
 // učesnici (čl. 19 st. 2) — server ih drugima ne šalje.
 export default async function RegistarOdlukaPage() {
   const locale = await getLocale();
-  const session = await getServerSession(authOptions);
+  const session = await sesija();
   if (!session) redirect("/login");
   const korisnikJeAdmin = jeAdmin(session.user);
   const t = await getTranslations("glasanje");

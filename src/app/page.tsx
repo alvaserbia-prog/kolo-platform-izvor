@@ -4,9 +4,8 @@ import { intlTag } from "@/lib/format";
 import Image from "next/image";
 import SlikaOglasa from "@/components/SlikaOglasa";
 import { kategorijaEmoji } from "@/lib/kategorije";
-import { getServerSession } from "next-auth";
 import { redirect } from "next/navigation";
-import { authOptions } from "@/lib/auth";
+import { sesija } from "@/lib/sesija";
 import { Link } from "@/i18n/navigation";
 import PublicHeader from "@/components/PublicHeader";
 import PublicFooter from "@/components/PublicFooter";
@@ -118,7 +117,7 @@ async function getAgregati() {
 }
 
 export default async function Home() {
-  const session = await getServerSession(authOptions);
+  const session = await sesija();
   if (session) redirect("/dashboard");
 
   const locale = await getLocale();

@@ -36,12 +36,12 @@ type Karika = {
   prvaPredaja: boolean;
   zaPotvrdu: { id: string; kolicina: number; oznakeZivotinja: string | null; obimUsluge: number | null }[];
 };
-type Rad = { pozivi: Poziv[]; prijave: Prijava[]; karike: Karika[] };
+export type Rad = { pozivi: Poziv[]; prijave: Prijava[]; karike: Karika[] };
 
-export default function ProgramRadKlijent() {
+export default function ProgramRadKlijent({ pocetni }: { pocetni: Rad | null }) {
   const t = useTranslations("lanac");
   const locale = useLocale();
-  const [rad, setRad] = useState<Rad | null>(null);
+  const [rad, setRad] = useState<Rad | null>(pocetni);
   const [poruka, setPoruka] = useState<{ vrsta: "uspeh" | "greska"; tekst: string } | null>(null);
   const [radi, setRadi] = useState(false);
   const [prijavaZa, setPrijavaZa] = useState<{ poziv: Poziv; uloga: "GAZDINSTVO" | "OBJEKAT" } | null>(null);
@@ -54,7 +54,8 @@ export default function ProgramRadKlijent() {
 
   const ucitaj = useCallback(async () => {
     const r = await fetch("/api/lanac?rad=1");
-    setRad(r.ok ? await r.json() : { pozivi: [], prijave: [], karike: [] });
+    if (r.ok) setRad(await r.json());
+    else setRad((pre) => pre ?? { pozivi: [], prijave: [], karike: [] });
   }, []);
   useEffect(() => {
     void ucitaj();

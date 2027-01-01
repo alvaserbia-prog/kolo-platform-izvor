@@ -1,8 +1,7 @@
-import { getServerSession } from "next-auth";
 import { redirect, notFound } from "next/navigation";
 import { getTranslations, getLocale } from "next-intl/server";
 import Link from "next/link";
-import { authOptions } from "@/lib/auth";
+import { sesija } from "@/lib/sesija";
 import { prisma } from "@/lib/prisma";
 import { jeAdmin } from "@/lib/dozvole";
 import { zaglavljePrimerka } from "@/lib/protokol/pokroviteljstvo-dobrima";
@@ -26,7 +25,7 @@ export async function generateMetadata() {
  */
 export default async function PrimerakUgovoraDobraPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-  const session = await getServerSession(authOptions);
+  const session = await sesija();
   if (!session) redirect("/login");
   const [t, locale] = await Promise.all([getTranslations("vauceri"), getLocale()]);
 

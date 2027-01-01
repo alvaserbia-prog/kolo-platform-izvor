@@ -29,6 +29,8 @@ type Nabavka = {
   moja: MojaPrijava | null;
 };
 
+export type PocetneNabavke = { registar: Registar[]; nabavke: Nabavka[]; projekti: Projekti | null };
+
 /**
  * Registar predloga i spisak nabavki.
  *
@@ -37,16 +39,21 @@ type Nabavka = {
  * (čl. 10 st. 1) — služi odlučivanju o tome šta se nabavlja, a ne uvidu u to ko
  * šta traži.
  */
-export default function NabavkeKlijent({ zakljucano = false }: { zakljucano?: boolean }) {
+export default function NabavkeKlijent({ zakljucano = false, pocetni, pocetniPredlog }: {
+  zakljucano?: boolean;
+  /** Stiže sa stranom; pregledač ga osvežava u pozadini. `null`: traži ga pregledač. */
+  pocetni: PocetneNabavke | null;
+  pocetniPredlog: { naziv: string } | null;
+}) {
   const t = useTranslations("nabavke");
 
-  const [registar, setRegistar] = useState<Registar[]>([]);
-  const [nabavke, setNabavke] = useState<Nabavka[]>([]);
-  const [moj, setMoj] = useState<{ naziv: string } | null>(null);
-  const [projekti, setProjekti] = useState<Projekti | null>(null);
+  const [registar, setRegistar] = useState<Registar[]>(pocetni?.registar ?? []);
+  const [nabavke, setNabavke] = useState<Nabavka[]>(pocetni?.nabavke ?? []);
+  const [moj, setMoj] = useState<{ naziv: string } | null>(pocetniPredlog);
+  const [projekti, setProjekti] = useState<Projekti | null>(pocetni?.projekti ?? null);
   const [unos, setUnos] = useState("");
   const [predlozi, setPredlozi] = useState<{ id: string; naziv: string }[]>([]);
-  const [ucitava, setUcitava] = useState(true);
+  const [ucitava, setUcitava] = useState(!pocetni);
   const [radi, setRadi] = useState(false);
   const [greska, setGreska] = useState<string | null>(null);
   const [poruka, setPoruka] = useState<string | null>(null);

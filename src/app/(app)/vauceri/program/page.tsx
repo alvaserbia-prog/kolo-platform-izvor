@@ -1,6 +1,7 @@
-import { getServerSession } from "next-auth";
 import { redirect } from "next/navigation";
-import { authOptions } from "@/lib/auth";
+import { sesija } from "@/lib/sesija";
+import { pocetni } from "@/lib/pocetni";
+import { mojRadULancu } from "@/lib/protokol/lanac";
 import ProgramRadKlijent from "./ProgramRadKlijent";
 
 export const metadata = { title: "Program raspodele hrane — KOLO" };
@@ -11,7 +12,7 @@ export const metadata = { title: "Program raspodele hrane — KOLO" };
  * preuzimanje; potvrda preuzimanja kodom; preuzimanje nepreuzetih delova.
  */
 export default async function ProgramRadPage() {
-  const session = await getServerSession(authOptions);
+  const session = await sesija();
   if (!session) redirect("/login");
-  return <ProgramRadKlijent />;
+  return <ProgramRadKlijent pocetni={await pocetni("lanac", mojRadULancu(session.user.id))} />;
 }

@@ -3,8 +3,7 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { pageMetadata } from "@/lib/seo";
 import { getLocale, getTranslations } from "next-intl/server";
-import { getServerSession } from "next-auth";
-import { authOptions } from "@/lib/auth";
+import { sesija } from "@/lib/sesija";
 import { intlTag } from "@/lib/format";
 import { IZNOS as IZNOS_PRVOG_OGLASA } from "@/lib/doprinos-pravila";
 import { POEN_VERIFIKOVANI } from "@/lib/protokol/dokaz-stvarnosti";
@@ -71,8 +70,8 @@ export default async function KakoFunkcionisePage() {
   const locale = await getLocale();
   const broj = (n: number) => n.toLocaleString(intlTag(locale));
   // Prijavljenom posetiocu se „Pridruži se" ne nudi — nalog već ima.
-  const sesija = await getServerSession(authOptions);
-  const prijavljen = !!sesija?.user?.id && !sesija.user.oauthPending;
+  const session = await sesija();
+  const prijavljen = !!session?.user?.id && !session.user.oauthPending;
 
   const koraci = [1, 2, 3, 4].map((n) => ({ naslov: t(`k${n}_naslov`), opis: t(`k${n}_opis`) }));
   const daje = [1, 2, 3, 4].map((n) => ({ naslov: t(`daje_${n}_naslov`), opis: t(`daje_${n}_opis`) }));

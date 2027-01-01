@@ -6,8 +6,7 @@ import { authOptions } from "@/lib/auth";
 import { proveriDeoSistema } from "@/lib/protokol/drzava";
 import { prevedi } from "@/lib/prevod-servera";
 import {
-  javnePartije,
-  mojiVauceriLanca,
+  vauceriPrograma,
   mojRadULancu,
   uzmiVaucerLanca,
   prijaviNaPoziv,
@@ -40,8 +39,7 @@ export async function GET(req: NextRequest) {
   if (!session) return await greska("Nisi prijavljen. Prijavi se ponovo.", 401);
   try {
     if (req.nextUrl.searchParams.get("rad") === "1") return NextResponse.json(await mojRadULancu(session.user.id));
-    const [partije, moji] = await Promise.all([javnePartije(session.user.id), mojiVauceriLanca(session.user.id)]);
-    return NextResponse.json({ partije, moji });
+    return NextResponse.json(await vauceriPrograma(session.user.id));
   } catch (e) {
     return await odgovorNaGreskuLanca(e);
   }

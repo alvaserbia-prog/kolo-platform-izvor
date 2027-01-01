@@ -11,9 +11,8 @@
  */
 import type { Metadata } from "next";
 import Link from "next/link";
-import { getServerSession } from "next-auth";
 import { getTranslations } from "next-intl/server";
-import { authOptions } from "@/lib/auth";
+import { sesija } from "@/lib/sesija";
 import Kartica from "@/components/ui/Kartica";
 import { klaseDugmeta } from "@/components/ui/Dugme";
 import { pozivalacPoKodu, stanjePozvanog, veziPozivnicu } from "@/lib/protokol/pozivnica";
@@ -42,7 +41,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function PozivnicaPage({ params }: Props) {
   const { kod } = await params;
   const t = await getTranslations("pozivnica");
-  const session = await getServerSession(authOptions);
+  const session = await sesija();
 
   if (!session?.user?.id || session.user.oauthPending) {
     return <PozivnicaUlaz kod={kod} />;

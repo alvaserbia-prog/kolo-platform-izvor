@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
 import Obavestenje from "@/components/ui/Obavestenje";
-import { getServerSession } from "next-auth";
 import { notFound, redirect } from "next/navigation";
 import Link from "next/link";
 import { getLocale, getTranslations } from "next-intl/server";
-import { authOptions } from "@/lib/auth";
+import { sesija } from "@/lib/sesija";
 import { prisma } from "@/lib/prisma";
 import { MIN_ZADRUGARA, sledeciPrag, zapisZamrznut } from "@/lib/zadruga-pravila";
 import { brojZadrugaraUcesnika } from "@/lib/protokol/zadruga";
@@ -34,7 +33,7 @@ export async function generateMetadata(): Promise<Metadata> {
  * ni ne traži, pa ne može da procuri ni greškom u prikazu.
  */
 export default async function ZadrugaPage({ params }: { params: Promise<{ id: string }> }) {
-  const session = await getServerSession(authOptions);
+  const session = await sesija();
   if (!session) redirect("/login");
   const { id } = await params;
 

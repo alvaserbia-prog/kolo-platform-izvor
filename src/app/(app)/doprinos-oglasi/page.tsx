@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
-import { getServerSession } from "next-auth";
 import { redirect } from "next/navigation";
-import { authOptions } from "@/lib/auth";
+import { sesija } from "@/lib/sesija";
 import { prisma } from "@/lib/prisma";
 import DoprinosOglasiKlijent from "./DoprinosOglasiKlijent";
 import { statusZadatka, zauzimaMesto } from "@/lib/operativni-pravila";
@@ -15,7 +14,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function DoprinosOglasiPage() {
-  const session = await getServerSession(authOptions);
+  const session = await sesija();
   if (!session) redirect("/login");
 
   // Pseudonim predlagača se ne čita (operativni 5.0 čl. 25; #52): zadatak objavljuje

@@ -1,6 +1,5 @@
-import { getServerSession } from "next-auth";
 import { redirect } from "next/navigation";
-import { authOptions } from "@/lib/auth";
+import { sesija } from "@/lib/sesija";
 import { prisma } from "@/lib/prisma";
 import AdminKlijent from "./AdminKlijent";
 import { ADMIN_TABOVI, type Tab } from "./tabovi";
@@ -21,7 +20,7 @@ export default async function AdminPage({
 }: {
   searchParams: Promise<{ tab?: string }>;
 }) {
-  const session = await getServerSession(authOptions);
+  const session = await sesija();
   // Zadružni admin (U2) nema pristup panelu — samo ekranu svoje zadruge.
   if (session && jeZadruzniAdmin(session.user)) redirect("/admin/zadruga");
   if (!session || !jeAdmin(session.user)) redirect("/dashboard");

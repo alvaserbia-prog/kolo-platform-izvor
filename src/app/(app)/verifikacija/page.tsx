@@ -17,9 +17,8 @@ import type { Metadata } from "next";
  * Raspored: LEVO „Moj kod", potvrđivanje i zabeležene potvrde; DESNO lanac potvrda
  * (korisniku se ne prikazuje). Na telefonu se kolone slažu jedna ispod druge.
  */
-import { getServerSession } from "next-auth";
 import { redirect } from "next/navigation";
-import { authOptions } from "@/lib/auth";
+import { sesija } from "@/lib/sesija";
 import { prisma } from "@/lib/prisma";
 import { getTranslations } from "next-intl/server";
 import { jePotvrdjen, jeVerifikovan, potvrdjenIzPolja } from "@/lib/status-ucesnika-pravila";
@@ -81,7 +80,7 @@ const POLJA_POTVRDJENOSTI = {
 
 export default async function VerifikacijaPage() {
   const t = await getTranslations("verifikacija");
-  const session = await getServerSession(authOptions);
+  const session = await sesija();
   if (!session) redirect("/login");
   const userId = session.user.id;
   const tVodic = await getTranslations("dobrodosli");

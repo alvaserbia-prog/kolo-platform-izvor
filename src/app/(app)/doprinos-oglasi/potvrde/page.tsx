@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
-import { getServerSession } from "next-auth";
 import { redirect } from "next/navigation";
-import { authOptions } from "@/lib/auth";
+import { sesija } from "@/lib/sesija";
 import {
   osnovUlazaZaPotvrde,
   pregledZaPotvrdu,
@@ -26,7 +25,7 @@ export async function generateMetadata(): Promise<Metadata> {
  * 15 st. 2, 16 st. 1, 18 st. 2). Rok samo određuje red; dejstva nema.
  */
 export default async function PotvrdePage() {
-  const session = await getServerSession(authOptions);
+  const session = await sesija();
   if (!session) redirect("/login");
   const osnov = await osnovUlazaZaPotvrde(session.user.id);
   if (!osnov) redirect("/doprinos-oglasi");

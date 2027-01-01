@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { intlTag } from "@/lib/format";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { useSvezPocetni } from "@/hooks/useSvezPocetni";
 import { useSession } from "next-auth/react";
 import { useTranslations, useLocale } from "next-intl";
 import Pseudonim from "@/components/Pseudonim";
@@ -46,7 +47,7 @@ const STATUS_STIL: Record<BugStatus, string> = {
 
 const SVI_STATUSI: BugStatus[] = ["PRIJAVLJEN", "U_RADU", "RESENO", "ODBIJENO"];
 
-export default function BagoviKlijent() {
+export default function BagoviKlijent({ pocetni, procitanAt }: { pocetni: Bag[] | null; procitanAt: number }) {
   const locale = useLocale();
   const t = useTranslations("bagovi");
   const tc = useTranslations("common");
@@ -64,10 +65,14 @@ export default function BagoviKlijent() {
     queryKey: ["bagovi"],
     queryFn: async (): Promise<Bag[]> => {
       const r = await fetch("/api/bagovi");
-      const d = await r.json();
-      return Array.isArray(d) ? d : [];
+      // Prolazna greška ne sklanja spisak koji već stoji na ekranu.
+      if (!r.ok) throw new Error(String(r.status));
+      return r.json();
     },
+    initialData: pocetni ?? undefined,
+    initialDataUpdatedAt: procitanAt,
   });
+  useSvezPocetni("bagovi", "", pocetni, procitanAt);
 
   async function posalji(e: React.FormEvent) {
     e.preventDefault();
@@ -179,7 +184,7 @@ export default function BagoviKlijent() {
                           {" · "}
                         </>
                       )}
-                      {new Date(b.createdAt).toLocaleDateString(intlTag(locale))}
+                      {new Date(b.createdAt).toLocaleDateString(intlTag(locale), { timeZone: "Europe/Belgrade" })}
                     </p>
                   </div>
                   <span

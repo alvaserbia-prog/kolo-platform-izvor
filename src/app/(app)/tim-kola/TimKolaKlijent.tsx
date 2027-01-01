@@ -44,10 +44,18 @@ type Podaci = { sektori: { kod: string; odseci: OdsekPrikaz[] }[]; moj: Moj | nu
  */
 const PRIKAZI_SEKTORE = false as boolean;
 
-export default function TimKolaKlijent({ vrsta }: { vrsta: "ucesnik" | "kandidat" }) {
+/** Zona je zaključana da server i pregledač ispišu isto vreme. */
+const U_SRBIJI = { timeZone: "Europe/Belgrade" };
+
+export default function TimKolaKlijent({ vrsta, pocetni, pocetniRaspored }: {
+  vrsta: "ucesnik" | "kandidat";
+  /** Stiže sa stranom; pregledač ga osvežava u pozadini. `null`: traži ga pregledač. */
+  pocetni: Podaci | null;
+  pocetniRaspored: RasporedOdseka | null;
+}) {
   const t = useTranslations("timKola");
   const locale = useLocale();
-  const [podaci, setPodaci] = useState<Podaci | null>(null);
+  const [podaci, setPodaci] = useState<Podaci | null>(pocetni);
   const [greska, setGreska] = useState<string | null>(null);
   const [poruka, setPoruka] = useState<string | null>(null);
   const [otvorenJavi, setOtvorenJavi] = useState<string | null>(null);
@@ -131,7 +139,7 @@ export default function TimKolaKlijent({ vrsta }: { vrsta: "ucesnik" | "kandidat
               {podaci.moj.koordinator && <Pecat ton="zlatni">{t("moj_koordinator")}</Pecat>}
             </div>
             {podaci.moj.ugovorZakljucenAt && (
-              <p className="text-sm text-kolo-muted">{t("moj_ugovor", { datum: fmtDatum(podaci.moj.ugovorZakljucenAt, locale) })}</p>
+              <p className="text-sm text-kolo-muted">{t("moj_ugovor", { datum: fmtDatum(podaci.moj.ugovorZakljucenAt, locale, U_SRBIJI) })}</p>
             )}
             {!podaci.moj.smeStatusom && <p className="text-sm text-kolo-text">{t("moj_status_ne_dozvoljava")}</p>}
             {podaci.moj.trajno ? (
@@ -139,7 +147,7 @@ export default function TimKolaKlijent({ vrsta }: { vrsta: "ucesnik" | "kandidat
             ) : (
               podaci.moj.zabranaDo &&
               new Date(podaci.moj.zabranaDo).getTime() > Date.now() && (
-                <p className="text-sm text-kolo-text">{t("zabrana", { datum: fmtDatum(podaci.moj.zabranaDo, locale) })}</p>
+                <p className="text-sm text-kolo-text">{t("zabrana", { datum: fmtDatum(podaci.moj.zabranaDo, locale, U_SRBIJI) })}</p>
               )
             )}
             {podaci.moj.posledice.length > 0 && (
@@ -148,7 +156,7 @@ export default function TimKolaKlijent({ vrsta }: { vrsta: "ucesnik" | "kandidat
                 <ul className="space-y-1 text-sm text-kolo-muted">
                   {podaci.moj.posledice.map((p, i) => (
                     <li key={i}>
-                      {fmtDatum(p.kada, locale)} — {t(`posledica_${p.posledica}`)}
+                      {fmtDatum(p.kada, locale, U_SRBIJI)} — {t(`posledica_${p.posledica}`)}
                     </li>
                   ))}
                 </ul>
@@ -159,7 +167,7 @@ export default function TimKolaKlijent({ vrsta }: { vrsta: "ucesnik" | "kandidat
             </Dugme>
           </Kartica>
           {podaci.moj.status === "AKTIVAN" && podaci.moj.smeStatusom && (
-            <Raspored odsek={podaci.moj.odsek} onGreska={setGreska} />
+            <Raspored odsek={podaci.moj.odsek} pocetni={pocetniRaspored} onGreska={setGreska} />
           )}
         </section>
       )}
@@ -262,11 +270,13 @@ type Termin = {
   prijavljeni: Prijavljeni[];
 };
 
+export type RasporedOdseka = { koordinator: boolean; termini: Termin[] };
+
 /** Raspored termina odseka: prijava i povlačenje; koordinator pravi termine i beleži dolazak. */
-function Raspored({ odsek, onGreska }: { odsek: string; onGreska: (g: string | null) => void }) {
+function Raspored({ odsek, pocetni, onGreska }: { odsek: string; pocetni: RasporedOdseka | null; onGreska: (g: string | null) => void }) {
   const t = useTranslations("timKola");
   const locale = useLocale();
-  const [podaci, setPodaci] = useState<{ koordinator: boolean; termini: Termin[] } | null>(null);
+  const [podaci, setPodaci] = useState<RasporedOdseka | null>(pocetni);
   const [nov, setNov] = useState({ pocetak: "", kraj: "", opis: "", mesta: "5" });
   const [radi, setRadi] = useState(false);
   const [napravljen, setNapravljen] = useState(false);
@@ -277,7 +287,7 @@ function Raspored({ odsek, onGreska }: { odsek: string; onGreska: (g: string | n
     const d = await r.json().catch(() => ({}));
     if (!r.ok) {
       onGreska(d.error ?? t("greska"));
-      setPodaci({ koordinator: false, termini: [] });
+      setPodaci((pre) => pre ?? { koordinator: false, termini: [] });
       return;
     }
     setPodaci(d);
@@ -338,8 +348,8 @@ function Raspored({ odsek, onGreska }: { odsek: string; onGreska: (g: string | n
             <Kartica as="li" key={tr.id} className="space-y-2">
               <div className="flex flex-wrap items-center gap-2">
                 <span className="text-sm font-semibold text-kolo-text">
-                  {fmtDatumVreme(tr.pocetak, locale, { dateStyle: "medium", timeStyle: "short" })} –{" "}
-                  {fmtDatumVreme(tr.kraj, locale, { timeStyle: "short" })}
+                  {fmtDatumVreme(tr.pocetak, locale, { dateStyle: "medium", timeStyle: "short", ...U_SRBIJI })} –{" "}
+                  {fmtDatumVreme(tr.kraj, locale, { timeStyle: "short", ...U_SRBIJI })}
                 </span>
                 {tr.otkazan && <Pecat ton="sivi">{t("termin_otkazan")}</Pecat>}
                 {tr.mojaPrijava && !tr.otkazan && <Pecat ton="zeleni">{tr.mojaPrijava === "PRIJAVLJEN" ? t("prijavljen") : t(`status_${tr.mojaPrijava}`)}</Pecat>}

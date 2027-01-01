@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
-import { getServerSession } from "next-auth";
 import { getTranslations } from "next-intl/server";
-import { authOptions } from "@/lib/auth";
+import { sesija } from "@/lib/sesija";
 import { ucitajStatus, jeVerifikovan } from "@/lib/protokol/status";
 import {
   jeOsnovSpiska,
@@ -40,7 +39,7 @@ export default async function KontaktirajNasPage({
 }: {
   searchParams: Promise<{ osnov?: string | string[]; izmena?: string | string[]; oglas?: string | string[] }>;
 }) {
-  const session = await getServerSession(authOptions);
+  const session = await sesija();
   if (!session) redirect("/login");
   const t = await getTranslations("kontakt");
 
