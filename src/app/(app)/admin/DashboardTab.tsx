@@ -9,7 +9,6 @@ import type { StatusUcesnika } from "@/lib/status-ucesnika-pravila";
 import { klaseDugmeta } from "@/components/ui/Dugme";
 import NaslovSekcije from "@/components/ui/NaslovSekcije";
 import StatKartica from "@/components/ui/StatKartica";
-import PreracunPoena from "./PreracunPoena";
 import type { DashboardData, ZivoStanje } from "./admin-tipovi";
 
 /** Pregled, deo „Stanje sistema“: živi brojevi i provera ravnoteže, ostalo sklopljeno. */
@@ -101,8 +100,6 @@ export default function DashboardTab({ data, zivo, onRefresh }: {
           {loadingZS ? t("dashboard_provjerava") : t("dashboard_provjeri")}
         </button>
       </div>
-
-      <PreracunPoena onDone={onRefresh} />
 
       <details className={klaseKartice()}>
         <summary className="cursor-pointer text-sm font-semibold text-kolo-text">{t("pregled_jos_brojeva")}</summary>

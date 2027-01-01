@@ -6,6 +6,9 @@
  * zapisa. Uz zapis koji je kasnije poništen za istu razliku raste i njegovo poništenje, pa par i
  * dalje daje nulu, a ugašen nalog ostaje na nuli.
  *
+ * Sprovedeno na produkciji 01.01.2027 (208 zapisa, +42.800), a istog dana i pet početnih zapisa osnivača
+ * („Osnivanje“, 1.000 → 1.200). Servis i ekran su uklonjeni; ovo pravilo ostaje kao zapis kako je računato.
+ *
  * 🔴 Izuzetak od pravila „istorija se ne prepravlja“ je jednokratan i ne širi se na druge zapise.
  */
 import { IZNOS } from "@/lib/doprinos-pravila";

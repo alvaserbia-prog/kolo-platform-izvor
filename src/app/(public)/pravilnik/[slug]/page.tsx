@@ -135,8 +135,9 @@ const PRAVILNICI: Record<string, { fajl: string; verzija: string }> = {
     // 5.4.7 — čl. 28, 31 i 37: pokrovitelja upisuje učesnik; ime se potvrđuje samo po izvodu računa (odluke vlasnika 24.12.2026).
     // 5.5.9 — čl. 38: prvi oglas 1.200 POEN-a; čl. 55 st. 4: jednokratan preračun starih zapisa (odluka vlasnika 31.12.2026).
     // 5.6.1 — čl. 16 st. 6: jedinica u kojoj se POEN prikazuje (odluka vlasnika 01.01.2027).
-    fajl: "Pravilnik_5_6_1.md",
-    verzija: "5.6.1",
+    // 5.6.3 — čl. 55 st. 4: preračunom su obuhvaćeni i početni zapisi osnivača (odluka vlasnika 01.01.2027).
+    fajl: "Pravilnik_5_6_3.md",
+    verzija: "5.6.3",
   },
   // 4.4.6 — čl. 12 st. 4 više ne prenosi nadležnost za opšte akte na Gornje Kolo
   // (akt nižeg ranga to ne može po sopstvenom čl. 8 st. 2); nov st. 6.

@@ -638,7 +638,7 @@ Gornje Kolo je posebno telo Fondacije koje se obrazuje ovim pravilnikom, na osno
 
 (3) Numerička istorija trajno ostaje u evidenciji. Po isteku 10 godina od prestanka statusa korisnika pseudonim uz njegove zapise zamenjuje se oznakom koja ne upućuje na lice; posredna identifikacija preko zapisa druge strane time nije isključena.
 
-(4) Izuzetno od stava 2, zapisi doprinosa po potvrdi i uvođenju u Kolo, doprinosa prvim oglasom i doprinosa za domaću hranu nastali pre objave ove izmene, zajedno sa njihovim poništenjima, jednokratno su preračunati na iznose koji važe od 1. januara 2027. godine. Preračun je izvršen u Fazi 1, kao priprema sistema, i ne ponavlja se.
+(4) Izuzetno od stava 2, zapisi doprinosa po potvrdi i uvođenju u Kolo, doprinosa prvim oglasom, doprinosa za domaću hranu i početni zapisi osnivača („Osnivanje“) nastali pre objave ove izmene, zajedno sa njihovim poništenjima, jednokratno su preračunati na iznose koji važe od 1. januara 2027. godine. Preračun je izvršen u Fazi 1, kao priprema sistema, i ne ponavlja se.
 
 ### Član 56 — Dostupnost evidencije doprinosa
 

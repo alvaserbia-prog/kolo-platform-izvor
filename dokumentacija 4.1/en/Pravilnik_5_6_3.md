@@ -640,7 +640,7 @@ The Upper Kolo is a special body of the Foundation established by this Rulebook,
 
 (3) The numerical history remains permanently in the ledger. Upon the expiry of 10 years from the termination of the user's status, the pseudonym attached to their records is replaced with a designation that does not point to the person; indirect identification through the record of the other party is not thereby excluded.
 
-(4) By way of exception from paragraph 2, the records of the contribution by confirmation and by bringing into the Kolo, of the contribution by the first listing and of the contribution for home-made food that arose before the publication of this amendment, together with their annulments, have been recalculated once to the amounts in force from 1 January 2027. The recalculation was carried out in Phase 1, as preparation of the system, and is not repeated.
+(4) By way of exception from paragraph 2, the records of the contribution by confirmation and by bringing into the Kolo, of the contribution by the first listing and of the contribution for home-made food, and the initial records of the founders (“Osnivanje”), that arose before the publication of this amendment, together with their annulments, have been recalculated once to the amounts in force from 1 January 2027. The recalculation was carried out in Phase 1, as preparation of the system, and is not repeated.
 
 ### Article 56 — Availability of the contribution ledger
 
